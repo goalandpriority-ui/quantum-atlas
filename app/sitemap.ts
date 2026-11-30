@@ -8,6 +8,7 @@ import { researchPapers } from "@/lib/content/research";
 import { learningLevels } from "@/lib/content/learning";
 import { courses } from "@/lib/content/courses";
 import { people } from "@/lib/content/people";
+import { hypeItems } from "@/lib/content/hypeCycle";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
 import { calculators } from "@/lib/content/calculators";
@@ -150,6 +151,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
+  const hypePages = hypeItems.map((h) => ({
+    url: `${BASE_URL}/hype-cycle/${h.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
   const peoplePages = people.map((p) => ({
     url: `${BASE_URL}/people/${p.slug}`,
     lastModified: now,
@@ -232,5 +240,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...learnPages,
     ...coursePages,
     ...peoplePages,
+    ...hypePages,
   ];
 }
