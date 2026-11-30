@@ -115,7 +115,7 @@ export const courses: Course[] = [
     ],
     prerequisites:
       "Basic Python programming knowledge is helpful. No prior quantum mechanics background required — concepts are introduced as you go.",
-    url: "https://learning.quantum.ibm.com/",
+    url: "https://quantum.cloud.ibm.com/learning",
   },
   {
     slug: "ibm-quantum-developer-certification",
@@ -217,6 +217,288 @@ export const courses: Course[] = [
       "Basic programming experience in any language is helpful; Q# itself is taught through the exercises, so no prior Q# knowledge is needed.",
     url: "https://github.com/microsoft/QuantumKatas",
   },
+{
+  "slug": "ibm-basics-of-quantum-information",
+  "title": "Basics of Quantum Information",
+  "provider": "IBM Quantum Learning",
+  "providerType": "vendor",
+  "cost": "free",
+  "level": "beginner",
+  "format": "Self-paced online course with lessons, exercises and runnable examples",
+  "description": "A free IBM Quantum Learning course that teaches how quantum information works: single and multiple systems, quantum circuits and the mathematics behind them. It builds on John Watrous's university-level approach, so it is more rigorous than most beginner courses while staying practical.",
+  "topics": [
+    "Quantum information in single and multiple systems",
+    "Quantum circuits and gate notation",
+    "Measurements and entanglement",
+    "Mathematical description with vectors and matrices"
+  ],
+  "prerequisites": "Linear algebra and complex numbers at an introductory level. Programming is helpful for the examples but not the main requirement.",
+  "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information"
+},
+{
+  "slug": "ibm-fundamentals-of-quantum-algorithms",
+  "title": "Fundamentals of Quantum Algorithms",
+  "provider": "IBM Quantum Learning",
+  "providerType": "vendor",
+  "cost": "free",
+  "level": "intermediate",
+  "format": "Self-paced online course",
+  "description": "A free IBM Quantum Learning course that follows the basics of quantum information and covers how quantum algorithms are built and analysed: query algorithms, phase estimation, period finding and factoring ideas.",
+  "topics": [
+    "Quantum query algorithms",
+    "Phase estimation",
+    "Period finding and factoring",
+    "Analysing algorithm cost"
+  ],
+  "prerequisites": "Complete Basics of Quantum Information or equivalent knowledge of qubits, gates and measurement.",
+  "url": "https://quantum.cloud.ibm.com/learning"
+},
+{
+  "slug": "ibm-quantum-computing-in-practice",
+  "title": "Quantum Computing in Practice",
+  "provider": "IBM Quantum Learning",
+  "providerType": "vendor",
+  "cost": "free",
+  "level": "intermediate",
+  "format": "Self-paced online course with hands-on Qiskit work",
+  "description": "A free IBM course focused on running real quantum workloads: building circuits, transpiling them for hardware, running on devices and handling noise. It sits between theory courses and production work.",
+  "topics": [
+    "Running circuits on real devices",
+    "Transpiling and hardware constraints",
+    "Noise and error mitigation basics",
+    "Working with results"
+  ],
+  "prerequisites": "Knowledge of quantum information and circuits, and working Python.",
+  "url": "https://quantum.cloud.ibm.com/learning"
+},
+{
+  "slug": "ibm-variational-algorithm-design",
+  "title": "Variational Algorithm Design",
+  "provider": "IBM Quantum Learning",
+  "providerType": "vendor",
+  "cost": "free",
+  "level": "advanced",
+  "format": "Self-paced online course",
+  "description": "A free advanced IBM course on variational quantum algorithms such as VQE and QAOA: how to design ansatz circuits, choose optimisers and deal with noise and barren plateaus.",
+  "topics": [
+    "Variational algorithms and ansatz design",
+    "Optimisers and cost functions",
+    "VQE and QAOA concepts",
+    "Noise and trainability"
+  ],
+  "prerequisites": "Experience with quantum computing and Qiskit.",
+  "url": "https://quantum.cloud.ibm.com/learning"
+},
+{
+  "slug": "qiskit-global-summer-school",
+  "title": "Qiskit Global Summer School",
+  "provider": "IBM Quantum",
+  "providerType": "vendor",
+  "cost": "free",
+  "level": "beginner",
+  "format": "Two-week virtual programme with recorded lectures, labs and optional live sessions",
+  "description": "IBM's free annual summer school. The 2026 edition ran 13 to 24 July 2026, fully virtual and self-paced, with recorded lectures, interactive labs, optional live Q and A and workshops. A beginners track exists for those new to Qiskit, and all 2026 lectures are available on YouTube.",
+  "topics": [
+    "Foundational quantum computing with Qiskit",
+    "Advanced techniques and applications",
+    "Hands-on labs",
+    "Workshops on reading papers and using GitHub"
+  ],
+  "prerequisites": "No prior quantum experience needed. Python and basic programming are recommended for the labs.",
+  "url": "https://ibm.com/quantum/blog/qiskit-summer-school-2026"
+},
+{
+  "slug": "nptel-iitm-quantum-algorithms-qiskit",
+  "title": "Introduction to Quantum Computing: Quantum Algorithms and Qiskit (NPTEL, IIT Madras with IBM)",
+  "provider": "NPTEL / IIT Madras",
+  "providerType": "university",
+  "cost": "free",
+  "level": "intermediate",
+  "format": "Four-week NPTEL course on SWAYAM with an IBM Quantum lab component",
+  "description": "An NPTEL course by IIT Madras faculty (Prabha Mandayam, Anupama Ray, Sheshashayee Raghunathan) delivered with IBM. It covers quantum computing basics, India's quantum mission, a hands-on lab with IBM Quantum Composer and Qiskit, Deutsch-Jozsa and Grover, and error correction and NISQ algorithms such as VQE and QAOA.",
+  "topics": [
+    "Linear algebra brush-up",
+    "IBM Quantum Composer and Qiskit lab",
+    "Deutsch-Jozsa and Grover's algorithm",
+    "Quantum error correction and NISQ algorithms"
+  ],
+  "prerequisites": "Basic linear algebra. Python helpful but not required. Open to students, researchers and faculty in computer science, physics, mathematics and chemistry.",
+  "url": "https://nptel.ac.in/courses/106106232"
+},
+{
+  "slug": "nptel-iitk-quantum-computing",
+  "title": "Quantum Computing (NPTEL, IIT Kanpur)",
+  "provider": "NPTEL / IIT Kanpur",
+  "providerType": "university",
+  "cost": "free",
+  "level": "intermediate",
+  "format": "NPTEL video course on SWAYAM",
+  "description": "An NPTEL course in quantum computing taught by Prof. Debabrata Goswami of IIT Kanpur. The NPTEL page lists the course but its detailed outline did not load for us, so read the syllabus on the course page before enrolling.",
+  "topics": [
+    "Quantum computing foundations as listed by NPTEL",
+    "See the syllabus PDF on the course page"
+  ],
+  "prerequisites": "Check the NPTEL course page. Expect linear algebra and basic physics.",
+  "url": "https://nptel.ac.in/courses/104104082"
+},
+{
+  "slug": "quantum-country",
+  "title": "Quantum Country",
+  "provider": "Andy Matuschak and Michael Nielsen",
+  "providerType": "platform",
+  "cost": "free",
+  "level": "beginner",
+  "format": "Free essays with built-in spaced repetition (the mnemonic medium)",
+  "description": "A free introduction to quantum computing and quantum mechanics by Andy Matuschak and Michael Nielsen. The essays are written in a mnemonic medium that quizzes you as you read, so the ideas actually stick. Topics include quantum computing basics, the search algorithm, teleportation and quantum mechanics.",
+  "topics": [
+    "Quantum computing for the very curious",
+    "How the quantum search algorithm works",
+    "How quantum teleportation works",
+    "Quantum mechanics distilled"
+  ],
+  "prerequisites": "Familiarity with the basics of linear algebra and complex numbers. The site says it teaches the rest.",
+  "url": "https://quantum.country/"
+},
+{
+  "slug": "delft-quantum-internet-and-quantum-computers",
+  "title": "The Quantum Internet and Quantum Computers: How Will They Change the World?",
+  "provider": "QuTech and TU Delft",
+  "providerType": "university",
+  "cost": "free",
+  "level": "beginner",
+  "format": "Online course on edX (TU Delft online learning)",
+  "description": "A TU Delft and QuTech MOOC for a broad audience. It covers qubits, superposition and entanglement, and applications such as quantum chemistry, quantum machine learning, secure communication, factoring and blind quantum computation. No technical background is required.",
+  "topics": [
+    "Qubits, superposition and entanglement",
+    "Quantum internet and secure communication",
+    "Quantum chemistry and machine learning applications",
+    "Blind quantum computation"
+  ],
+  "prerequisites": "No technical background required. A strong interest in the topic is enough.",
+  "url": "https://online-learning.tudelft.nl/courses/the-quantum-internet-and-quantum-computers"
+},
+{
+  "slug": "delft-hardware-of-a-quantum-computer",
+  "title": "The Hardware of a Quantum Computer",
+  "provider": "TU Delft",
+  "providerType": "university",
+  "cost": "free",
+  "level": "intermediate",
+  "format": "Six-week online course on edX",
+  "description": "A TU Delft course on how quantum computers are physically built: qubit platforms, control and readout, and the engineering challenges. Chicago Quantum's learning list marks it intermediate and as the prerequisite for several further Delft courses.",
+  "topics": [
+    "Qubit platforms and physical implementations",
+    "Control and measurement",
+    "Hardware engineering challenges"
+  ],
+  "prerequisites": "Intermediate: some physics or engineering background is expected.",
+  "url": "https://online-learning.tudelft.nl/courses/the-hardware-of-a-quantum-computer"
+},
+{
+  "slug": "aws-braket-learning-plan",
+  "title": "Amazon Braket Learning Plan and Digital Badge",
+  "provider": "Amazon Web Services",
+  "providerType": "vendor",
+  "cost": "free",
+  "level": "beginner",
+  "format": "Free self-paced learning plan on AWS Skill Builder with a Credly badge",
+  "description": "A free AWS learning series on programming quantum computers with Amazon Braket. It has two courses totalling about 2.5 hours (Getting Started, and Quantum Application Development), plus a 50-question badge assessment. A score of at least 80 percent earns a Credly digital badge.",
+  "topics": [
+    "Amazon Braket service overview",
+    "Running quantum tasks",
+    "Hybrid Jobs",
+    "Braket Pulse"
+  ],
+  "prerequisites": "Basic Python helps. No prior quantum experience is stated as required.",
+  "url": "https://aws.amazon.com/blogs/quantum-computing/introducing-the-amazon-braket-learning-plan-and-digital-badge"
+},
+{
+  "slug": "pennylane-codebook",
+  "title": "PennyLane Codebook",
+  "provider": "Xanadu / PennyLane",
+  "providerType": "platform",
+  "cost": "free",
+  "level": "beginner",
+  "format": "Interactive coding lessons on the PennyLane website",
+  "description": "Hands-on quantum programming lessons in PennyLane. The introductory module covers qubits, quantum circuits and unitary matrices, and the Codebook has further modules including quantum machine learning. Chicago Quantum lists PennyLane's QML content as free and intermediate.",
+  "topics": [
+    "All About Qubits",
+    "Quantum Circuits",
+    "Unitary Matrices",
+    "Quantum machine learning modules"
+  ],
+  "prerequisites": "The page states no prerequisites. Basic Python and linear algebra help.",
+  "url": "https://pennylane.ai/codebook"
+},
+{
+  "slug": "qctrl-black-opal",
+  "title": "Black Opal by Q-CTRL",
+  "provider": "Q-CTRL",
+  "providerType": "vendor",
+  "cost": "freemium",
+  "level": "beginner",
+  "format": "Interactive online platform with animations and hands-on tasks",
+  "description": "Q-CTRL's interactive platform with ten modules: Introduction, Superposition, Qubits, Measurement, Circuits, Entanglement, Noise, Control, Speedup and Programming. The free tier covers fundamental concepts. The full course needs a Pro subscription, whose price the page does not list.",
+  "topics": [
+    "Superposition, qubits and measurement",
+    "Circuits and entanglement",
+    "Noise and control",
+    "Speedup and programming"
+  ],
+  "prerequisites": "None listed. It aims to go from zero background to programming real quantum computers.",
+  "url": "https://q-ctrl.com/lp/black-opal/quantum-computing-beginners"
+},
+{
+  "slug": "uchicagox-intro-quantum-computing",
+  "title": "Professional Certificate in Quantum Computing for Everyone (UChicagoX)",
+  "provider": "University of Chicago via edX",
+  "providerType": "university",
+  "cost": "paid",
+  "level": "beginner",
+  "format": "Two self-paced edX courses leading to a professional certificate",
+  "description": "A UChicagoX programme with two courses: Introduction to Quantum Computing for Everyone and its sequel. It covers the basic physics, what quantum computers can and cannot solve, building programs from simple one- and two-qubit operations and quantum programming languages. edX listed about 3 months at 3 to 5 hours per week.",
+  "topics": [
+    "Basic physics of quantum computing",
+    "Strengths and limits of quantum computers",
+    "One- and two-qubit operations",
+    "Quantum programming languages"
+  ],
+  "prerequisites": "None stated on the edX page. Chicago Quantum lists Algebra I as the background.",
+  "url": "https://www.edx.org/certificates/professional-certificate/uchicagox-introduction-to-quantum-computing"
+},
+{
+  "slug": "sutd-introduction-to-quantum-computing",
+  "title": "Introduction to Quantum Computing (SUTD Academy)",
+  "provider": "Singapore University of Technology and Design",
+  "providerType": "university",
+  "cost": "paid",
+  "level": "beginner",
+  "format": "Two-day short course (9am to 5pm) through SUTD Academy",
+  "description": "A two-day short course from SUTD Academy for people who want to understand what quantum computing is and how it is used. The page lists basic mathematics and some computer science understanding as prerequisites. The page showed no current course dates and does not list fees.",
+  "topics": [
+    "What quantum computing is",
+    "Basic concepts and uses"
+  ],
+  "prerequisites": "Basic mathematics knowledge and some understanding of computer science.",
+  "url": "https://www.sutd.edu.sg/course/introduction-to-quantum-computing"
+},
+{
+  "slug": "sit-quantum-foundations-algorithms",
+  "title": "Quantum Foundations and Algorithms (SIT)",
+  "provider": "Singapore Institute of Technology (SITLEARN)",
+  "providerType": "university",
+  "cost": "paid",
+  "level": "intermediate",
+  "format": "Blended 3-month course: in-person at SIT Punggol, Zoom sessions and self-paced online",
+  "description": "A 60-hour blended course for technical professionals and graduate-level learners. The listed run was 14 September to 10 December 2026, with a Certificate of Attainment for at least 75 percent attendance and passing an online test. The listed fee was S$7,194 before funding, with funding for Singapore citizens and PRs but not for other nationalities.",
+  "topics": [
+    "Quantum foundations",
+    "Quantum algorithms",
+    "Applications across finance, healthcare, energy and logistics"
+  ],
+  "prerequisites": "A bachelor's degree in a related field (industry experience may be considered), familiarity with linear algebra, probability and complex numbers, and basic programming. The page also lists enrolment in a related laboratory and industry projects course.",
+  "url": "https://www.singaporetech.edu.sg/sitlearn/courses/infocomm-technology/quantum-foundations-algorithms"
+},
 ];
 
 export function getCoursesByCost(cost: string) {
