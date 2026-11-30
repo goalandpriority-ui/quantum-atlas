@@ -159,6 +159,17 @@ export default function CoursesPage() {
         enrolling&quot; could not be fully confirmed at our {REVIEW_DATE} review. Last reviewed: {REVIEW_DATE}.
       </p>
 
+      <Link
+        href="/tracks"
+        className="flex items-center justify-between gap-3 rounded-xl border border-quantum bg-quantum-50 px-5 py-4 mb-6 hover:shadow-[0_4px_20px_-8px_rgba(52,84,209,0.35)] transition-shadow"
+      >
+        <span className="text-sm text-ink">
+          <strong>Learning from India, Singapore or the United States?</strong> See your country track: national
+          programmes, funding, careers and a 12-week plan.
+        </span>
+        <span className="text-quantum text-sm font-medium whitespace-nowrap">Open tracks →</span>
+      </Link>
+
       <div className="rounded-xl border border-line bg-surface p-5 mb-8">
         <label className="block mb-4">
           <span className="sr-only">Search courses</span>
