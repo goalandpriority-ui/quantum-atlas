@@ -1,131 +1,112 @@
 import Link from "next/link";
-import { people } from "@/lib/content/people";
+import { people, eraInfo, PersonEra, PEOPLE_REVIEWED } from "@/lib/content/people";
 
 export const metadata = {
-  title: "Quantum Computing Pioneers | QuantumAtlas",
+  title: "Quantum Computing Pioneers: Biographies and Timeline | QuantumAtlas",
   description:
-    "The scientists who built quantum computing — biographical profiles of Feynman, Shor, Grover, Bell, Deutsch, Preskill, Bennett, Kitaev, Ekert, and Wootters.",
+    "Full biographies of the scientists who built quantum computing, from Feynman, Deutsch and Bell to Shor, Grover, Kitaev, Preskill and the 2022 Nobel laureates, with timelines, key papers and common misunderstandings.",
 };
 
-const eras = [
-  {
-    label: "Founders (1960s–1980s)",
-    description:
-      "The physicists and mathematicians who asked 'can we compute with quantum mechanics?' — before anyone knew how to build a qubit.",
-    slugs: ["john-bell", "richard-feynman", "david-deutsch", "charles-bennett", "william-wootters"],
-  },
-  {
-    label: "Algorithm Builders (1990s)",
-    description:
-      "The researchers who proved quantum computers would be worth building — by discovering algorithms with provable advantages over anything classical.",
-    slugs: ["peter-shor", "lov-grover", "artur-ekert", "alexei-kitaev"],
-  },
-  {
-    label: "Field Shapers (2000s–present)",
-    description:
-      "The scientists who named the era, built the institutions, and defined how the field talks about itself.",
-    slugs: ["john-preskill"],
-  },
+const order: PersonEra[] = ["foundations", "algorithms", "experiments", "modern"];
+
+const milestones = [
+  { year: "1964", text: "Bell’s theorem makes entanglement testable." },
+  { year: "1980", text: "Benioff describes a quantum mechanical model of computation." },
+  { year: "1981", text: "Feynman argues that simulating nature needs quantum computers." },
+  { year: "1984", text: "BB84, the first quantum key distribution protocol." },
+  { year: "1985", text: "Deutsch defines the universal quantum computer." },
+  { year: "1994", text: "Shor’s factoring algorithm." },
+  { year: "1995", text: "First quantum error-correcting code." },
+  { year: "1996", text: "Grover’s search algorithm and Lloyd’s simulation proof." },
+  { year: "1997", text: "First teleportation experiment." },
+  { year: "2018", text: "Preskill defines the NISQ era." },
+  { year: "2022", text: "Nobel Prize in Physics for Bell-test experiments (Aspect, Clauser, Zeilinger)." },
+  { year: "2023", text: "Turing Award to Bennett and Brassard; Breakthrough Prize to Bennett, Brassard, Deutsch and Shor." },
 ];
 
-const contributionHighlights = [
-  { slug: "richard-feynman", contribution: "Proposed quantum computers should exist", year: "1981" },
-  { slug: "david-deutsch", contribution: "Formally defined the quantum computer", year: "1985" },
-  { slug: "charles-bennett", contribution: "Co-invented BB84 quantum cryptography", year: "1984" },
-  { slug: "william-wootters", contribution: "Proved the no-cloning theorem", year: "1982" },
-  { slug: "john-bell", contribution: "Bell's theorem — entanglement is real", year: "1964" },
-  { slug: "peter-shor", contribution: "Shor's Algorithm — threatened RSA encryption", year: "1994" },
-  { slug: "lov-grover", contribution: "Grover's Algorithm — quantum search", year: "1996" },
-  { slug: "artur-ekert", contribution: "E91 entanglement-based QKD", year: "1991" },
-  { slug: "alexei-kitaev", contribution: "Surface code + quantum phase estimation", year: "1995–2003" },
-  { slug: "john-preskill", contribution: "Named NISQ era, coined 'quantum supremacy'", year: "2012–2018" },
-];
-
-export default function PeopleIndexPage() {
+export default function PeoplePage() {
+  const core = ["richard-feynman", "peter-shor", "lov-grover", "john-bell"];
   return (
     <div className="max-w-content mx-auto px-6 py-14">
-      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">
-        The People Behind the Science
+      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Quantum Pioneers</p>
+      <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-4">The people who built quantum computing</h1>
+      <p className="text-lg text-ink-muted max-w-3xl leading-relaxed mb-4">
+        Quantum computing did not appear overnight. It grew over six decades from arguments about the meaning of quantum
+        mechanics, through questions about the physics of information, to algorithms, error correction and working
+        hardware. This section tells that story through {people.length} people, from early life to lasting influence.
       </p>
-      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">
-        Quantum Pioneers
-      </h1>
-      <p className="text-ink-muted max-w-2xl mb-10">
-        Quantum computing wasn't built by one person or one moment — it emerged
-        from decades of work across physics, mathematics, and computer science.
-        These ten scientists contributed the theorems, algorithms, and frameworks
-        that define the field. Click any profile to see their full story and how
-        their work connects to the rest of this site.
+      <p className="text-sm text-ink-muted max-w-3xl mb-10">
+        Each profile has a timeline, a narrative, key papers, awards, and the myths that tend to attach to the person.
+        Reviewed {PEOPLE_REVIEWED}. Where a claim matters, check the linked paper or prize citation.
       </p>
 
-      {/* Quick contribution timeline */}
-      <div className="rounded-xl border border-line bg-surface p-6 mb-12 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-4">
-          Key Contributions at a Glance
-        </p>
-        <div className="space-y-2">
-          {contributionHighlights.map((item) => {
-            const person = people.find((p) => p.slug === item.slug);
-            if (!person) return null;
-            return (
-              <Link
-                key={item.slug}
-                href={`/people/${item.slug}`}
-                className="flex items-center gap-3 py-2 border-b border-line last:border-0 hover:text-quantum transition-colors group"
-              >
-                <span className="font-mono text-xs text-ink-soft w-16 shrink-0">{item.year}</span>
-                <span className="font-semibold text-ink text-sm group-hover:text-quantum transition-colors shrink-0 w-36 hidden sm:block">{person.name}</span>
-                <span className="text-sm text-ink-muted">{item.contribution}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
+      <section className="mb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">Timeline of milestones</h2>
+        <ol className="border-l-2 border-quantum-100 space-y-3 pl-5 max-w-3xl">
+          {milestones.map((m) => (
+            <li key={m.year + m.text} className="relative">
+              <span className="absolute -left-[27px] top-1.5 h-2.5 w-2.5 rounded-full bg-quantum" />
+              <span className="font-mono text-xs text-quantum mr-2">{m.year}</span>
+              <span className="text-sm text-ink-muted">{m.text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      {/* Era-grouped profiles */}
-      {eras.map((era) => {
-        const erapeople = era.slugs.map((slug) => people.find((p) => p.slug === slug)).filter(Boolean) as typeof people;
+      {order.map((era) => {
+        const list = people.filter((p) => p.era === era);
+        if (!list.length) return null;
         return (
-          <div key={era.label} className="mb-12">
-            <h2 className="font-serif text-xl font-semibold text-ink mb-1">{era.label}</h2>
-            <p className="text-sm text-ink-muted mb-5 max-w-2xl">{era.description}</p>
-            <div className="grid md:grid-cols-2 gap-5">
-              {erapeople.map((person) => (
-                <Link
-                  key={person.slug}
-                  href={`/people/${person.slug}`}
-                  className="block rounded-xl border border-line bg-surface p-5 hover:border-quantum hover:shadow-[0_4px_20px_-8px_rgba(52,84,209,0.35)] transition-all"
-                >
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-serif text-lg font-semibold text-ink">{person.name}</h3>
-                    <span className="font-mono text-xs text-ink-soft shrink-0">
-                      {person.born}{person.died ? `–${person.died}` : "–present"}
-                    </span>
-                  </div>
-                  <p className="font-mono text-xs text-quantum mb-3">
-                    {person.nationality} · {person.field}
+          <section key={era} className="mb-14">
+            <h2 className="font-serif text-2xl font-semibold text-ink mb-2">{eraInfo[era].label}</h2>
+            <p className="text-sm text-ink-muted max-w-3xl mb-5">{eraInfo[era].blurb}</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {list.map((p) => (
+                <Link key={p.slug} href={`/people/${p.slug}`} className="rounded-xl border border-line bg-surface p-5 hover:border-quantum transition-colors">
+                  <p className="font-serif text-lg font-semibold text-ink">{p.name}</p>
+                  <p className="font-mono text-xs text-quantum mb-2">
+                    {p.born ?? ""}{p.born ? (p.died ? ` – ${p.died}` : " – ") : ""} {p.field}
                   </p>
-                  <p className="text-sm text-ink-muted leading-relaxed mb-3">{person.shortBio}</p>
-                  {person.famousQuote && (
-                    <p className="text-xs text-ink-soft italic border-l-2 border-quantum pl-3">
-                      "{person.famousQuote.slice(0, 100)}…"
-                    </p>
-                  )}
+                  <p className="text-sm text-ink-muted leading-relaxed">{p.shortBio}</p>
                 </Link>
               ))}
             </div>
-          </div>
+          </section>
         );
       })}
 
-      <div className="rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Related on QuantumAtlas</p>
+      <section className="max-w-3xl mb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Who invented quantum computing?</h2>
+        <p className="text-ink-muted leading-relaxed mb-3">
+          No single person did. Benioff described a quantum model of computation in 1980, Manin and Feynman argued for
+          quantum simulation around the same time, and Deutsch defined the universal quantum computer in 1985. Shor
+          and Grover then showed what such a machine could do, and Shor, Steane and others showed that errors can be
+          corrected. Experimentalists such as Wineland, Haroche and the Bell-test groups showed that single quantum
+          systems can be controlled.
+        </p>
+        <p className="text-ink-muted leading-relaxed">
+          Start with{" "}
+          {core.map((s, i) => {
+            const p = people.find((x) => x.slug === s)!;
+            return (
+              <span key={s}>
+                <Link href={`/people/${s}`} className="text-quantum hover:underline">{p.name}</Link>
+                {i < core.length - 1 ? ", " : "."}
+              </span>
+            );
+          })}
+        </p>
+      </section>
+
+      <div className="rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-3xl">
+        <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-3">Keep exploring</p>
         <div className="flex flex-col gap-2 text-sm">
-          <Link href="/timeline" className="text-quantum hover:underline">→ Full quantum computing timeline</Link>
-          <Link href="/algorithms" className="text-quantum hover:underline">→ Algorithms Database — see their work in action</Link>
-          <Link href="/learn" className="text-quantum hover:underline">→ Learning Center</Link>
+          <Link href="/learn" className="text-quantum hover:underline">→ Learn quantum computing step by step</Link>
+          <Link href="/algorithms" className="text-quantum hover:underline">→ Algorithms these pioneers created</Link>
+          <Link href="/dictionary" className="text-quantum hover:underline">→ Quantum computing dictionary</Link>
+          <Link href="/research" className="text-quantum hover:underline">→ Research papers explained</Link>
         </div>
       </div>
     </div>
   );
-              }
+}
