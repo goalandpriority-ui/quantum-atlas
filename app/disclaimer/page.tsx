@@ -43,13 +43,9 @@ export default function DisclaimerPage() {
           <Link href="/tools" className="text-quantum hover:underline">
             Encryption Breaking Time Estimator
           </Link>
-          ,{" "}
+          {" "}and{" "}
           <Link href="/tools" className="text-quantum hover:underline">
             Qubit Infrastructure Cost Estimator
-          </Link>
-          , and{" "}
-          <Link href="/salary" className="text-quantum hover:underline">
-            Salary &amp; Skills Heatmap
           </Link>{" "}
           — present illustrative or estimated figures meant to build
           intuition, not precise, verified, real-time data. We clearly try
@@ -65,13 +61,13 @@ export default function DisclaimerPage() {
           <Link href="/research" className="text-quantum hover:underline">
             Research Papers
           </Link>{" "}
-          section presents research findings in plain language for
-          accessibility. Some entries represent illustrative summaries of
-          the kind of research being conducted in the field rather than
-          citations of specific, individually verified arXiv papers. We
-          aim to accurately represent genuine research trends and findings
-          in the field, but readers needing to cite specific primary
-          research should consult original published papers directly.
+          section summarises published work in plain language and gives
+          citation details where available. The explanations are ours and
+          simplify the originals, and details such as figures, dates and
+          venues were assembled for education and can contain mistakes.
+          Readers who need to cite or rely on specific research should
+          consult the original publications directly. If you find an error,
+          please tell us through the contact page.
         </p>
 
         <h2>Live data feeds</h2>
@@ -84,8 +80,11 @@ export default function DisclaimerPage() {
           <Link href="/jobs" className="text-quantum hover:underline">
             Jobs
           </Link>{" "}
-          pages pull live data from third-party APIs (NewsAPI and Adzuna,
-          respectively). We don't independently verify every article or
+          pages pull live data from third-party sources (public news and research feeds, and Adzuna job data), and our Salary page is calculated from those job postings. The sources are listed on our{" "}
+          <Link href="/data-sources" className="text-quantum hover:underline">
+            data sources page
+          </Link>
+          . We don't independently verify every article or
           job listing returned by these services, and availability depends
           on those third parties' uptime and data quality.
         </p>
