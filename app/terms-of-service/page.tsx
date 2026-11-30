@@ -89,7 +89,7 @@ export default function TermsPage() {
         <p>
           This site contains links to third-party websites — including
           company sites, course providers, and research papers — and pulls
-          live data from third-party APIs (NewsAPI and Adzuna). We don't
+          live data from third-party APIs (public news feeds and Adzuna). We don't
           control these external sources and aren't responsible for their
           content, accuracy, or availability.
         </p>
