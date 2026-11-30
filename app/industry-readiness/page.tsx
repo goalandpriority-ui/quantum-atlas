@@ -1,181 +1,149 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
+import {
+  readiness,
+  stageInfo,
+  scoreLabels,
+  commonVendorQs,
+  READINESS_REVIEWED,
+  Stage,
+} from "@/lib/content/industryReadiness";
+import ReadinessExplorer from "@/components/ReadinessExplorer";
+import OrgReadinessCheck from "@/components/OrgReadinessCheck";
 
-type Industry = {
-  key: string;
-  name: string;
-  icon: string;
-  applications: { name: string; maturity: "early" | "piloting" | "promising"; description: string; link?: string }[];
-  recommendation: string;
-  link: string;
+export const metadata = {
+  title: "Is My Industry Quantum-Ready? Readiness Guide for 24 Industries | QuantumAtlas",
+  description:
+    "An honest quantum readiness assessment for 24 industries: what is credible now, what is not, what to do in the next 90 days, and questions to ask vendors. Includes an organisation self-check.",
+  alternates: { canonical: "/industry-readiness" },
 };
 
-const industries: Industry[] = [
+const stageOrder: Stage[] = ["act-now", "pilot", "learn", "watch"];
+
+const faq = [
   {
-    key: "finance",
-    name: "Finance & Banking",
-    icon: "💰",
-    applications: [
-      { name: "Monte Carlo risk analysis", maturity: "promising", description: "Quantum amplitude estimation offers a proven quadratic speedup for derivatives pricing and risk simulation.", link: "/algorithms/quantum-amplitude-estimation" },
-      { name: "Portfolio optimization", maturity: "piloting", description: "QAOA-based approaches are being piloted but haven't yet beaten mature classical heuristics in most benchmarks.", link: "/algorithms/qaoa" },
-      { name: "Fraud detection (quantum ML)", maturity: "early", description: "Quantum machine learning for fraud pattern detection remains largely unproven on real-world data at scale." },
-    ],
-    recommendation: "Begin with a research partnership focused on Monte Carlo risk applications — this is the most credible near-term opportunity. Treat portfolio optimization and fraud detection as longer-term research bets.",
-    link: "/industries/finance",
+    q: "Does my company need a quantum strategy now?",
+    a: "Almost every organisation needs a post-quantum cryptography plan now, because data recorded today could be decrypted later. A broader quantum computing strategy depends on your sector. Sectors with heavy chemistry, materials or risk simulation have a stronger case for a small pilot. Most others should build awareness and watch.",
   },
   {
-    key: "healthcare",
-    name: "Healthcare & Pharma",
-    icon: "🧬",
-    applications: [
-      { name: "Molecular simulation (drug discovery)", maturity: "promising", description: "VQE-based quantum chemistry simulation is widely seen as one of the most credible practical applications, though still small-scale.", link: "/algorithms/vqe" },
-      { name: "Protein folding assistance", maturity: "early", description: "Quantum approaches to protein structure prediction remain largely theoretical compared to classical tools like AlphaFold." },
-      { name: "Clinical trial optimization", maturity: "early", description: "Quantum optimization for trial design and patient matching is speculative with minimal real-world demonstration." },
-    ],
-    recommendation: "Molecular simulation research partnerships are worth exploring now if you're in pharma R&D. Don't expect production-ready tools for clinical operations within the next several years.",
-    link: "/industries/healthcare",
+    q: "What is the difference between quantum computing and post-quantum cryptography?",
+    a: "Quantum computing uses quantum hardware to run certain calculations. Post-quantum cryptography is ordinary software and protocols designed to resist attacks from future quantum computers. You can adopt it on current hardware.",
   },
   {
-    key: "logistics",
-    name: "Logistics & Supply Chain",
-    icon: "🚚",
-    applications: [
-      { name: "Route optimization", maturity: "piloting", description: "QAOA and quantum annealing pilots for vehicle routing exist, but classical optimization heuristics remain highly competitive.", link: "/algorithms/qaoa" },
-      { name: "Warehouse/inventory optimization", maturity: "early", description: "Limited real-world quantum pilots; mostly theoretical mapping of inventory problems to quantum optimization formulations." },
-      { name: "Network resilience modeling", maturity: "early", description: "Quantum simulation of complex supply network failure modes is an active but immature research area." },
-    ],
-    recommendation: "Route optimization pilots are reasonable to monitor, but don't expect quantum to outperform your existing classical optimization tools yet. Revisit in 3-5 years.",
-    link: "/industries/logistics",
+    q: "How were the scores decided?",
+    a: "They are our editorial judgements from 1 to 5, based on published algorithms, resource estimates, demonstrations and the strength of classical alternatives. They are not measurements, and they will change as results appear.",
   },
   {
-    key: "manufacturing",
-    name: "Manufacturing & Materials",
-    icon: "🏭",
-    applications: [
-      { name: "Materials discovery", maturity: "promising", description: "Quantum chemistry simulation for new materials and catalysts shares the same credible foundation as pharma applications.", link: "/algorithms/vqe" },
-      { name: "Process optimization", maturity: "early", description: "Quantum optimization for manufacturing scheduling remains largely experimental." },
-      { name: "Quality control (quantum sensing)", maturity: "piloting", description: "Quantum sensing technology (distinct from quantum computing) is more mature and already used in some precision manufacturing contexts.", link: "/dictionary/quantum-sensing" },
-    ],
-    recommendation: "If materials science is core to your business, a quantum chemistry research partnership is worth investigating now. Quantum sensing (not computing) may offer more immediate practical value.",
-    link: "/industries/manufacturing",
-  },
-  {
-    key: "energy",
-    name: "Energy & Climate",
-    icon: "⚡",
-    applications: [
-      { name: "Battery materials research", maturity: "promising", description: "Next-generation battery chemistry simulation via VQE-style methods is an actively researched, credible application.", link: "/algorithms/vqe" },
-      { name: "Grid optimization", maturity: "early", description: "Quantum optimization for power grid balancing remains experimental, with classical methods still dominant." },
-      { name: "Carbon capture chemistry", maturity: "early", description: "Quantum simulation of carbon capture materials is speculative, limited to small academic demonstrations." },
-    ],
-    recommendation: "Battery materials research is the most credible near-term opportunity if you're in energy storage. Grid and carbon capture applications remain longer-term research bets.",
-    link: "/industries/energy",
-  },
-  {
-    key: "cybersecurity",
-    name: "Cybersecurity",
-    icon: "🔒",
-    applications: [
-      { name: "Post-quantum cryptography migration", maturity: "promising", description: "Not quantum computing itself, but an urgent, well-defined classical migration with NIST-standardized algorithms ready now.", link: "/dictionary/post-quantum-cryptography" },
-      { name: "Quantum key distribution", maturity: "piloting", description: "Real metropolitan QKD deployments exist for high-security use cases, though infrastructure requirements limit broad adoption.", link: "/algorithms/bb84-protocol" },
-      { name: "Quantum random number generation", maturity: "promising", description: "Commercially available today — genuinely unpredictable randomness for cryptographic applications.", link: "/dictionary/quantum-sensing" },
-    ],
-    recommendation: "This is the most urgent category on this list — post-quantum cryptography migration should begin now regardless of your quantum computing timeline views. Take our full Quantum Readiness Quiz for a detailed assessment.",
-    link: "/industries/cybersecurity",
+    q: "Should I hire a quantum scientist?",
+    a: "Usually not at first. Train existing simulation or optimisation staff, and partner with a university or consortium. Hire when a specific pilot needs expertise you cannot borrow.",
   },
 ];
 
-const maturityConfig = {
-  early: { label: "Early Research", color: "text-ink-muted bg-paper border border-line" },
-  piloting: { label: "Active Piloting", color: "text-collapse bg-collapse-50" },
-  promising: { label: "Most Promising", color: "text-quantum bg-quantum-50" },
-};
-
 export default function IndustryReadinessPage() {
-  const [selected, setSelected] = useState<Industry | null>(null);
-
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  const rows = readiness.map((r) => ({
+    slug: r.slug,
+    label: r.label,
+    stage: r.stage,
+    stageLabel: stageInfo[r.stage].label,
+    verdict: r.verdict,
+    scores: r.scores,
+  }));
   return (
     <div className="max-w-content mx-auto px-6 py-14">
-      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">
-        Industry Assessment
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Industry Assessment</p>
+      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">Is My Industry Quantum-Ready?</h1>
+      <p className="text-ink-muted max-w-3xl leading-relaxed mb-3">
+        Every industry gets pitched on quantum computing. This guide tells you, for {readiness.length} industries, what is credible
+        today, what is not, and what a sensible organisation should do next, rated honestly by evidence and not by marketing.
+        Each industry has its own page with a plan for the next 90 days and questions to ask vendors.
       </p>
-      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">
-        Is My Industry Quantum-Ready?
-      </h1>
-      <p className="text-ink-muted max-w-2xl mb-10">
-        Select your industry to see exactly which quantum computing
-        applications are most credible for your sector right now — honestly
-        rated by maturity, not marketing hype.
+      <p className="text-sm text-ink-muted max-w-3xl mb-10">
+        Reviewed {READINESS_REVIEWED}. Scores are editorial judgements. This is general information, not professional advice.
+        See our <Link href="/editorial-policy" className="text-quantum hover:underline">editorial policy</Link>.
       </p>
 
-      {/* Industry selector grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10">
-        {industries.map((ind) => (
-          <button
-            key={ind.key}
-            onClick={() => setSelected(ind)}
-            className={`rounded-xl border-2 p-4 text-center transition-all ${
-              selected?.key === ind.key
-                ? "border-quantum bg-quantum-50"
-                : "border-line bg-surface hover:border-quantum"
-            }`}
-          >
-            <p className="text-2xl mb-1.5">{ind.icon}</p>
-            <p className="text-xs font-medium text-ink leading-snug">{ind.name}</p>
-          </button>
-        ))}
-      </div>
-
-      {/* Selected industry detail */}
-      {selected && (
-        <div className="max-w-2xl">
-          <h2 className="font-serif text-2xl font-semibold text-ink mb-1">
-            {selected.icon} {selected.name}
-          </h2>
-          <Link href={selected.link} className="text-sm text-quantum hover:underline mb-6 inline-block">
-            View full industry coverage →
-          </Link>
-
-          <div className="space-y-3 mb-6">
-            {selected.applications.map((app) => (
-              <div key={app.name} className="rounded-xl border border-line bg-surface p-5">
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="font-semibold text-ink text-sm">{app.name}</h3>
-                  <span className={`font-mono text-[10px] uppercase tracking-wide rounded-full px-2 py-0.5 shrink-0 ${maturityConfig[app.maturity].color}`}>
-                    {maturityConfig[app.maturity].label}
-                  </span>
-                </div>
-                <p className="text-sm text-ink-muted leading-relaxed mb-2">{app.description}</p>
-                {app.link && (
-                  <Link href={app.link} className="text-xs text-quantum hover:underline">
-                    Learn more →
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-xl bg-quantum-50 border border-quantum-100 p-6">
-            <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Our recommendation</p>
-            <p className="text-sm text-ink leading-relaxed">{selected.recommendation}</p>
-          </div>
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">The four stages</h2>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {stageOrder.map((s) => (
+            <div key={s} className="rounded-xl border border-line bg-surface p-5">
+              <p className="font-mono text-xs uppercase tracking-wide text-quantum mb-1">{stageInfo[s].label}</p>
+              <p className="text-sm text-ink-muted leading-relaxed mb-2">{stageInfo[s].meaning}</p>
+              <p className="text-xs text-ink-soft">Who: {stageInfo[s].who}</p>
+              <p className="text-xs text-ink-soft mt-1">
+                {readiness.filter((r) => r.stage === s).length} industries
+              </p>
+            </div>
+          ))}
         </div>
-      )}
+      </section>
 
-      {!selected && (
-        <p className="text-ink-soft text-sm">Select an industry above to see its quantum readiness assessment.</p>
-      )}
+      <section className="mb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">Pick your industry</h2>
+        <ReadinessExplorer rows={rows} />
+      </section>
 
-      <div className="mt-12 rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">How we score</h2>
+        <p className="text-ink-muted leading-relaxed mb-3">Each industry gets four scores from 1 to 5. A higher number means more ready or more urgent.</p>
+        <ul className="list-disc pl-5 text-sm text-ink-muted space-y-1 mb-3">
+          <li><strong>{scoreLabels.fit}:</strong> how well the industry’s core problems match known quantum algorithms, such as simulation of quantum systems.</li>
+          <li><strong>{scoreLabels.hardware}:</strong> whether today’s or near-term devices can do relevant work, as opposed to needing large error-corrected machines.</li>
+          <li><strong>{scoreLabels.evidence}:</strong> how much published, independently checked evidence supports the main claims.</li>
+          <li><strong>{scoreLabels.urgency}:</strong> how costly it is to wait, mainly through security exposure or competitive pressure.</li>
+        </ul>
+        <p className="text-sm text-ink-muted leading-relaxed">
+          A high fit with low hardware readiness, as in chemistry, means a strong long-term case that needs patience. A low fit with
+          little evidence, as in retail, means the sensible move is to spend effort on classical tools first.
+          For wider context see the <Link href="/hype-cycle" className="text-quantum hover:underline">hype cycle tracker</Link> and <Link href="/future" className="text-quantum hover:underline">future predictions</Link>.
+        </p>
+      </section>
+
+      <section className="mb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Organisation self-check</h2>
+        <OrgReadinessCheck />
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Five questions to ask any quantum vendor</h2>
+        <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2">
+          {commonVendorQs.map((q) => (<li key={q}>{q}</li>))}
+        </ol>
+        <p className="text-sm text-ink-muted mt-3">
+          More help: <Link href="/news/how-to-read-quantum-news" className="text-quantum hover:underline">how to read quantum news</Link>.
+        </p>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">Frequently asked questions</h2>
+        <div className="space-y-4">
+          {faq.map((f) => (
+            <div key={f.q}>
+              <h3 className="font-semibold text-ink mb-1">{f.q}</h3>
+              <p className="text-sm text-ink-muted leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Go deeper</p>
         <div className="flex flex-col gap-2 text-sm">
-          <Link href="/quiz" className="text-quantum hover:underline">→ Full Quantum Readiness Quiz (cybersecurity-focused)</Link>
-          <Link href="/industries" className="text-quantum hover:underline">→ All Industries</Link>
-          <Link href="/future" className="text-quantum hover:underline">→ Future Predictions</Link>
+          <Link href="/industries" className="text-quantum hover:underline">→ Full industry guides</Link>
+          <Link href="/quiz" className="text-quantum hover:underline">→ Quantum readiness quiz (cybersecurity)</Link>
+          <Link href="/investment-tracker" className="text-quantum hover:underline">→ Investment tracker</Link>
+          <Link href="/jobs" className="text-quantum hover:underline">→ Quantum jobs</Link>
         </div>
       </div>
     </div>
   );
-  }
+}
