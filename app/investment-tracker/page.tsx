@@ -131,13 +131,12 @@ export default function InvestmentTrackerPage() {
           ))}
         </ol>
         <p className="text-sm text-ink-muted mt-4 leading-relaxed">
-          We have not listed 2025 and 2026 listings, mergers or announcements that we cannot confirm. If a company has listed or raised money
-          recently, check its investor-relations page and filings.
+          The 2026 entries come from our own company profiles, which were updated in September 2026. Check the company’s investor-relations page and filings for the latest status.
         </p>
       </section>
 
       <section className="mb-14 max-w-3xl">
-        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Pure-play listed companies (long-standing)</h2>
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Pure-play listed companies</h2>
         <div className="overflow-x-auto rounded-xl border border-line">
           <table className="w-full text-sm">
             <thead className="bg-surface text-left text-xs font-mono uppercase text-ink-muted">
@@ -156,7 +155,7 @@ export default function InvestmentTrackerPage() {
           </table>
         </div>
         <p className="text-sm text-ink-muted mt-3 leading-relaxed">
-          All three listed through mergers with special purpose acquisition companies in 2021 and 2022. Large technology companies with quantum
+          The first three listed through mergers with special purpose acquisition companies in 2021 and 2022. Four more listed or moved to list in 2026, according to our company profiles, which carry the dates and sources. Listing details change, so confirm tickers and status on the exchange. Large technology companies with quantum
           programmes include {bigTech.join(", ")}; their quantum spending is not reported separately. See our{" "}
           <Link href="/companies" className="text-quantum hover:underline">company profiles</Link> and{" "}
           <Link href="/hype-cycle/quantum-computing-stocks" className="text-quantum hover:underline">hype cycle entry on valuations</Link>.
@@ -222,4 +221,5 @@ export default function InvestmentTrackerPage() {
       </div>
     </div>
   );
+}
 }
