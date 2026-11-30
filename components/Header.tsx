@@ -22,6 +22,7 @@ const nav: NavItem[] = [
       [
         { href: "/learn", label: "All Articles", desc: "29 articles across 8 levels" },
         { href: "/learning-paths", label: "Learning Paths", desc: "Curated by goal" },
+        { href: "/tracks", label: "Country Tracks 🌏", desc: "India, Singapore, United States" },
         { href: "/roadmap", label: "Roadmap", desc: "Beginner → Researcher" },
         { href: "/learn/quiz-hub", label: "Quiz Hub", desc: "Test your knowledge" },
         { href: "/certification", label: "Get Certified 🎓", desc: "Earn a certificate" },
