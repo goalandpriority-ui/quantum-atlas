@@ -1,165 +1,225 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
+import {
+  programmes,
+  events,
+  publicCompanies,
+  bigTech,
+  dataSources,
+  readingRules,
+  stockChecklist,
+  INVESTMENT_REVIEWED,
+} from "@/lib/content/investment";
+import ProgrammeChart from "@/components/ProgrammeChart";
 
-type YearData = { year: number; vcFunding: number; govFunding: number; majorEvents: string[] };
+export const metadata = {
+  title: "Quantum Computing Investment Tracker: Government Funding, Listings and Rounds | QuantumAtlas",
+  description:
+    "National quantum programmes compared (US, EU, UK, India, Singapore and more), a log of company listings and funding rounds, how to read funding numbers, and where to find primary data.",
+  alternates: { canonical: "/investment-tracker" },
+};
 
-const yearlyData: YearData[] = [
-  { year: 2015, vcFunding: 60, govFunding: 200, majorEvents: ["D-Wave 2X launched (1,000+ qubits)"] },
-  { year: 2016, vcFunding: 110, govFunding: 250, majorEvents: ["China announces national quantum satellite program"] },
-  { year: 2017, vcFunding: 180, govFunding: 400, majorEvents: ["IBM Q commercial cloud access launches", "Micius satellite launched"] },
-  { year: 2018, vcFunding: 250, govFunding: 1900, majorEvents: ["US National Quantum Initiative Act signed ($1.2B)", "EU Quantum Flagship launches (€1B)"] },
-  { year: 2019, vcFunding: 450, govFunding: 600, majorEvents: ["Google claims 'quantum supremacy' with Sycamore"] },
-  { year: 2020, vcFunding: 700, govFunding: 700, majorEvents: ["Honeywell enters trapped-ion race", "IonQ announces SPAC plans"] },
-  { year: 2021, vcFunding: 1400, govFunding: 900, majorEvents: ["IonQ goes public (first pure-play quantum IPO)", "Cambridge Quantum + Honeywell merge into Quantinuum"] },
-  { year: 2022, vcFunding: 2350, govFunding: 1100, majorEvents: ["Rigetti goes public via SPAC", "D-Wave goes public via SPAC"] },
-  { year: 2023, vcFunding: 1800, govFunding: 3200, majorEvents: ["UK £2.5B National Quantum Strategy", "India National Quantum Mission approved"] },
-  { year: 2024, vcFunding: 1450, govFunding: 1400, majorEvents: ["Google Willow demonstrates below-threshold error correction"] },
-  { year: 2025, vcFunding: 2100, govFunding: 1600, majorEvents: ["PsiQuantum continues fault-tolerant photonic roadmap", "Multiple national strategies updated"] },
-  { year: 2026, vcFunding: 2400, govFunding: 1500, majorEvents: ["Quantinuum IPO (Nasdaq: QNT)", "Pasqal and Xanadu go public", "Origin Quantum open-sources Origin Pilot"] },
+const faq = [
+  {
+    q: "How much money has gone into quantum computing?",
+    a: "No single verified figure exists. Government programmes announce budgets of hundreds of millions to a few billion dollars over several years, private rounds add to that, and large companies fund work internally without disclosing it. Annual industry reports such as McKinsey’s Quantum Technology Monitor give estimates, and each counts things differently.",
+  },
+  {
+    q: "Which country spends the most on quantum?",
+    a: "It depends on what is counted. Among announced national programmes, the UK, Germany and France have large published figures. China is widely reported to fund heavily, but we have not found an official, reliable number, so we do not give one.",
+  },
+  {
+    q: "What is India’s quantum budget?",
+    a: "The National Quantum Mission was approved in April 2023 with an outlay of ₹6,003.65 crore for 2023–24 to 2030–31. Check the Department of Science and Technology for the current status.",
+  },
+  {
+    q: "Are quantum stocks a good investment?",
+    a: "We do not give investment advice. The page explains what to check in a company’s filings. Quantum computing is a long-term research field, and a company’s share price can move far from its results.",
+  },
 ];
 
-const maxValue = Math.max(...yearlyData.map(d => d.vcFunding + d.govFunding));
-
 export default function InvestmentTrackerPage() {
-  const [selectedYear, setSelectedYear] = useState<YearData | null>(yearlyData[yearlyData.length - 1]);
-
-  const totalVC = yearlyData.reduce((sum, d) => sum + d.vcFunding, 0);
-  const totalGov = yearlyData.reduce((sum, d) => sum + d.govFunding, 0);
-
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
   return (
     <div className="max-w-content mx-auto px-6 py-14">
-      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">
-        Industry Data
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Industry Data</p>
+      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">Quantum Computing Investment Tracker</h1>
+      <p className="text-ink-muted max-w-3xl leading-relaxed mb-3">
+        Who is paying for quantum computing, and how much? This page compares announced national programmes, logs notable
+        company listings and funding rounds, and explains how to read funding numbers without being misled.
       </p>
-      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">
-        Quantum Computing Investment Tracker
-      </h1>
-      <p className="text-ink-muted max-w-2xl mb-2">
-        Estimated global venture capital and government funding into quantum
-        computing, 2015–2026. Figures are approximate aggregates from public
-        reporting and industry estimates — treat as directional trends, not
-        precise totals.
+      <p className="text-sm text-ink-muted max-w-3xl mb-10">
+        Reviewed {INVESTMENT_REVIEWED}. We list only figures that come from a named announcement. Entries marked <span className="font-mono text-collapse text-xs">verify</span> were
+        summarised from memory of public announcements and should be checked against the source before you rely on them. This is not
+        investment advice: see our <Link href="/disclaimer" className="text-quantum hover:underline">disclaimer</Link>.
       </p>
-      <p className="text-xs text-ink-soft mb-8">All figures in $ millions USD, approximate.</p>
 
-      {/* Summary stats */}
-      <div className="grid grid-cols-2 gap-4 mb-10 max-w-xl">
-        <div className="rounded-xl border border-line bg-surface p-5 text-center">
-          <p className="font-mono text-2xl font-bold text-quantum">${(totalVC / 1000).toFixed(1)}B</p>
-          <p className="text-xs text-ink-muted">Total VC funding 2015–2026</p>
-        </div>
-        <div className="rounded-xl border border-line bg-surface p-5 text-center">
-          <p className="font-mono text-2xl font-bold text-collapse">${(totalGov / 1000).toFixed(1)}B</p>
-          <p className="text-xs text-ink-muted">Total government funding 2015–2026</p>
-        </div>
-      </div>
-
-      {/* Bar chart */}
-      <div className="rounded-2xl border border-line bg-surface p-6 mb-8">
-        <div className="flex items-center gap-4 mb-4 text-xs">
-          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-quantum inline-block" /> VC Funding</span>
-          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-collapse inline-block" /> Government Funding</span>
-        </div>
-        <div className="overflow-x-auto">
-          <div className="flex items-end gap-3 min-w-[700px] h-64">
-            {yearlyData.map((d) => {
-              const vcHeight = (d.vcFunding / maxValue) * 100;
-              const govHeight = (d.govFunding / maxValue) * 100;
-              const isSelected = selectedYear?.year === d.year;
-              return (
-                <button
-                  key={d.year}
-                  onClick={() => setSelectedYear(d)}
-                  className="flex-1 flex flex-col items-center gap-1 group"
-                >
-                  <div className="w-full flex flex-col-reverse h-52 justify-start">
-                    <div
-                      className={`w-full rounded-t-sm transition-all ${isSelected ? "bg-quantum" : "bg-quantum-100 group-hover:bg-quantum-50"}`}
-                      style={{ height: `${vcHeight}%` }}
-                    />
-                    <div
-                      className={`w-full transition-all ${isSelected ? "bg-collapse" : "bg-collapse-50 group-hover:bg-collapse-50"}`}
-                      style={{ height: `${govHeight}%` }}
-                    />
-                  </div>
-                  <span className={`font-mono text-[10px] ${isSelected ? "text-quantum font-bold" : "text-ink-soft"}`}>
-                    '{String(d.year).slice(2)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Selected year detail */}
-      {selectedYear && (
-        <div className="rounded-xl bg-quantum-50 border border-quantum-100 p-6 mb-10 max-w-2xl">
-          <h2 className="font-serif text-xl font-semibold text-ink mb-3">{selectedYear.year}</h2>
-          <div className="flex gap-6 mb-4">
-            <div>
-              <p className="font-mono text-xs text-quantum uppercase tracking-wide">VC Funding</p>
-              <p className="font-mono text-lg font-bold text-ink">${selectedYear.vcFunding}M</p>
-            </div>
-            <div>
-              <p className="font-mono text-xs text-collapse uppercase tracking-wide">Gov Funding</p>
-              <p className="font-mono text-lg font-bold text-ink">${selectedYear.govFunding}M</p>
-            </div>
-          </div>
-          <p className="font-mono text-[11px] uppercase tracking-wide text-ink-soft mb-2">Major events</p>
-          <ul className="text-sm text-ink-muted space-y-1">
-            {selectedYear.majorEvents.map((e) => (
-              <li key={e} className="flex gap-2"><span className="text-quantum shrink-0">→</span>{e}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="prose-quantum max-w-2xl">
-        <h2>What the trend shows</h2>
-        <p>
-          Government funding spiked sharply in 2018 (US National Quantum
-          Initiative, EU Quantum Flagship) and again in 2023 (UK, India,
-          and other national strategies), reflecting periodic waves of
-          policy commitment rather than steady year-over-year growth. VC
-          funding has grown more consistently but with notable
-          volatility — the 2022 peak coincided with several SPAC listings
-          (Rigetti, D-Wave), and 2026 marks a fresh wave of public
-          listings (Quantinuum, Pasqal, Xanadu).
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Why there are no yearly totals here</h2>
+        <p className="text-ink-muted leading-relaxed">
+          An earlier version of this page showed yearly estimates of global venture and government funding. Verified, consistent global
+          totals are not available from any free source, and different trackers disagree because they count different things. Rather than
+          publish numbers we cannot source, we show what can be traced to an announcement and point to the reports that attempt the totals.
         </p>
-        <h2>A note on data quality</h2>
-        <p>
-          Unlike our live{" "}
-          <Link href="/jobs" className="text-quantum hover:underline">
-            Jobs
-          </Link>{" "}
-          and{" "}
-          <Link href="/news" className="text-quantum hover:underline">
-            News
-          </Link>{" "}
-          pages, this tracker uses periodically updated estimates rather
-          than a live data feed — comprehensive, verified global quantum
-          investment data isn't available through any single free API. We
-          aggregate from public company announcements, government program
-          documents, and industry reports referenced throughout our{" "}
-          <Link href="/countries" className="text-quantum hover:underline">
-            Countries
-          </Link>{" "}
-          coverage.
-        </p>
-      </div>
+      </section>
 
-      <div className="mt-10 rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
+      <section className="mb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">National programmes compared</h2>
+        <div className="max-w-3xl mb-6"><ProgrammeChart /></div>
+        <div className="grid md:grid-cols-2 gap-4">
+          {programmes.map((p) => (
+            <div key={p.id} className="rounded-xl border border-line bg-surface p-5">
+              <p className="font-mono text-xs text-quantum mb-1">{p.country} · {p.announced}</p>
+              <h3 className="font-serif text-lg font-semibold text-ink mb-1">{p.name}</h3>
+              <p className="text-sm text-ink mb-1">
+                {p.localAmount}
+                {p.confidence === "check" && <span className="ml-2 text-[10px] font-mono text-collapse">verify</span>}
+              </p>
+              <p className="text-xs text-ink-soft mb-2">{p.period}</p>
+              <p className="text-sm text-ink-muted leading-relaxed mb-2">{p.note}</p>
+              <p className="text-[11px] text-ink-soft">Source: {p.source}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-ink-muted max-w-3xl mt-5 leading-relaxed">
+          China, Japan, South Korea, Australia and others also run large programmes. We have left them out of the chart because we could not
+          match each to an official figure with a clear period. For China in particular, widely repeated totals are estimates and not
+          official budgets.
+        </p>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">India and Singapore in focus</h2>
+        <p className="text-ink-muted leading-relaxed mb-3">
+          India’s National Quantum Mission is the main public programme behind new quantum research jobs, fellowships and start-up support in
+          the country. Its stated goals include building intermediate-scale quantum computers of 50 to 1,000 physical qubits, satellite and
+          fibre quantum communication, sensing and metrology, and new materials and devices, organised through thematic hubs at leading institutes.
+        </p>
+        <p className="text-ink-muted leading-relaxed mb-3">
+          Singapore’s strategy builds on more than a decade of research at the Centre for Quantum Technologies at the National University of Singapore.
+          For learners, the practical effect of these programmes is on hiring and scholarships.
+        </p>
+        <div className="flex flex-wrap gap-4 text-sm">
+          <Link href="/tracks/india" className="text-quantum hover:underline">→ India learning track</Link>
+          <Link href="/tracks/singapore" className="text-quantum hover:underline">→ Singapore learning track</Link>
+          <Link href="/jobs/india" className="text-quantum hover:underline">→ Quantum jobs in India</Link>
+          <Link href="/countries" className="text-quantum hover:underline">→ Country coverage</Link>
+        </div>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">Log of notable events</h2>
+        <ol className="border-l-2 border-quantum-100 space-y-4 pl-5">
+          {events.map((e) => (
+            <li key={e.date + e.who + e.what} className="relative">
+              <span className="absolute -left-[27px] top-1.5 h-2.5 w-2.5 rounded-full bg-quantum" />
+              <p className="font-mono text-xs text-quantum">
+                {e.date} · {e.who}
+                {e.confidence === "check" && <span className="ml-2 text-[10px] text-collapse">verify</span>}
+              </p>
+              <p className="text-sm text-ink-muted leading-relaxed">{e.what}</p>
+              <p className="text-[11px] text-ink-soft">Source: {e.source}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="text-sm text-ink-muted mt-4 leading-relaxed">
+          We have not listed 2025 and 2026 listings, mergers or announcements that we cannot confirm. If a company has listed or raised money
+          recently, check its investor-relations page and filings.
+        </p>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Pure-play listed companies (long-standing)</h2>
+        <div className="overflow-x-auto rounded-xl border border-line">
+          <table className="w-full text-sm">
+            <thead className="bg-surface text-left text-xs font-mono uppercase text-ink-muted">
+              <tr><th className="p-3">Company</th><th className="p-3">Ticker</th><th className="p-3">Listed</th><th className="p-3">Technology</th></tr>
+            </thead>
+            <tbody>
+              {publicCompanies.map((c) => (
+                <tr key={c.ticker} className="border-t border-line">
+                  <td className="p-3 text-ink">{c.name}</td>
+                  <td className="p-3 font-mono text-ink-muted">{c.exchange}: {c.ticker}</td>
+                  <td className="p-3 text-ink-muted">{c.listed}</td>
+                  <td className="p-3 text-ink-muted">{c.tech}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-ink-muted mt-3 leading-relaxed">
+          All three listed through mergers with special purpose acquisition companies in 2021 and 2022. Large technology companies with quantum
+          programmes include {bigTech.join(", ")}; their quantum spending is not reported separately. See our{" "}
+          <Link href="/companies" className="text-quantum hover:underline">company profiles</Link> and{" "}
+          <Link href="/hype-cycle/quantum-computing-stocks" className="text-quantum hover:underline">hype cycle entry on valuations</Link>.
+        </p>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">How to read funding numbers</h2>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {readingRules.map((r) => (
+            <div key={r.title} className="rounded-xl border border-line bg-surface p-4">
+              <p className="font-semibold text-ink text-sm mb-1">{r.title}</p>
+              <p className="text-xs text-ink-muted leading-relaxed">{r.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">What to check in a company’s filings</h2>
+        <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2">
+          {stockChecklist.map((s) => (<li key={s}>{s}</li>))}
+        </ul>
+        <p className="text-xs text-ink-soft mt-3">This is a reading guide, not a recommendation to buy or sell any security.</p>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Where to find primary data</h2>
+        <ul className="space-y-2 text-sm">
+          {dataSources.map((d) => (
+            <li key={d.name} className="text-ink-muted">
+              {d.url ? (
+                <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-quantum hover:underline font-medium">{d.name}</a>
+              ) : (
+                <span className="font-medium text-ink">{d.name}</span>
+              )}
+              : {d.what}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">Frequently asked questions</h2>
+        <div className="space-y-4">
+          {faq.map((f) => (
+            <div key={f.q}>
+              <h3 className="font-semibold text-ink mb-1">{f.q}</h3>
+              <p className="text-sm text-ink-muted leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Related</p>
         <div className="flex flex-col gap-2 text-sm">
-          <Link href="/countries" className="text-quantum hover:underline">→ Quantum Computing by Country</Link>
-          <Link href="/companies" className="text-quantum hover:underline">→ Companies Database</Link>
-          <Link href="/patents" className="text-quantum hover:underline">→ Patent Filings Tracker</Link>
+          <Link href="/hype-cycle" className="text-quantum hover:underline">→ Hype cycle tracker</Link>
+          <Link href="/race" className="text-quantum hover:underline">→ The quantum race</Link>
+          <Link href="/industry-readiness" className="text-quantum hover:underline">→ Industry readiness</Link>
+          <Link href="/data-sources" className="text-quantum hover:underline">→ Data sources and methods</Link>
         </div>
       </div>
     </div>
   );
-          }
-      
+}
