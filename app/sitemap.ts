@@ -8,6 +8,13 @@ import { researchPapers } from "@/lib/content/research";
 import { learningLevels } from "@/lib/content/learning";
 import { courses } from "@/lib/content/courses";
 import { people } from "@/lib/content/people";
+import { mythTopics } from "@/lib/content/myths";
+import { futureTopics } from "@/lib/content/future";
+import { calculators } from "@/lib/content/calculators";
+import { jobCountries } from "@/lib/content/jobCountries";
+import { roleDetails } from "@/lib/content/jobRoleDetails";
+import { tracks } from "@/lib/content/tracks";
+import { newsTopics, newsCountries } from "@/lib/content/newsTopics";
 
 const BASE_URL = "https://quantumatlas.in";
 
@@ -67,7 +74,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/salary", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/circuit-builder", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/guide/quantum-computing-complete-guide", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/about", priority: 0.4, changeFrequency: "yearly" as const },
+    { url: "/tracks", priority: 0.9, changeFrequency: "weekly" as const },
+    { url: "/calculators", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/news/how-to-read-quantum-news", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/editorial-policy", priority: 0.5, changeFrequency: "yearly" as const },
+    { url: "/data-sources", priority: 0.5, changeFrequency: "yearly" as const },
+    { url: "/about", priority: 0.5, changeFrequency: "yearly" as const },
     { url: "/contact", priority: 0.4, changeFrequency: "yearly" as const },
     { url: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" as const },
     { url: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" as const },
@@ -145,8 +157,72 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
+  const mythPages = mythTopics.map((m) => ({
+    url: `${BASE_URL}/myths/${m.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const futurePages = futureTopics.map((f) => ({
+    url: `${BASE_URL}/future/${f.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const calculatorPages = calculators.map((c) => ({
+    url: `${BASE_URL}/calculators/${c.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const jobCountryPages = jobCountries.map((c) => ({
+    url: `${BASE_URL}/jobs/${c.slug}`,
+    lastModified: now,
+    changeFrequency: "daily" as const,
+    priority: 0.8,
+  }));
+
+  const jobRolePages = roleDetails.map((r) => ({
+    url: `${BASE_URL}/jobs/roles/${r.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const trackPages = tracks.map((t) => ({
+    url: `${BASE_URL}/tracks/${t.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  const newsTopicPages = newsTopics.map((t) => ({
+    url: `${BASE_URL}/news/topic/${t.slug}`,
+    lastModified: now,
+    changeFrequency: "daily" as const,
+    priority: 0.7,
+  }));
+
+  const newsCountryPages = newsCountries.map((c) => ({
+    url: `${BASE_URL}/news/country/${c.slug}`,
+    lastModified: now,
+    changeFrequency: "daily" as const,
+    priority: 0.6,
+  }));
+
   return [
     ...staticPages,
+    ...mythPages,
+    ...futurePages,
+    ...calculatorPages,
+    ...jobCountryPages,
+    ...jobRolePages,
+    ...trackPages,
+    ...newsTopicPages,
+    ...newsCountryPages,
     ...dictionaryPages,
     ...algorithmPages,
     ...hardwarePages,
