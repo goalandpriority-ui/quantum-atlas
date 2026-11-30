@@ -1,129 +1,136 @@
 import Link from "next/link";
+import { dictionaryTerms } from "@/lib/content/dictionary";
+import { algorithms } from "@/lib/content/algorithms";
+import { processors } from "@/lib/content/hardware";
+import { companies } from "@/lib/content/companies";
+import { industries } from "@/lib/content/industries";
+import { researchPapers } from "@/lib/content/research";
+import { learningLevels } from "@/lib/content/learning";
+import { courses } from "@/lib/content/courses";
+import { people } from "@/lib/content/people";
+import { mythTopics } from "@/lib/content/myths";
+import { futureTopics } from "@/lib/content/future";
+import { calculators } from "@/lib/content/calculators";
+import { jobCountries } from "@/lib/content/jobCountries";
+import { tracks } from "@/lib/content/tracks";
+import { SITE_OWNER, CONTACT_EMAIL, POLICY_REVIEWED } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "About QuantumAtlas | The Open Encyclopedia of Quantum Computing",
+  title: "About QuantumAtlas: An Independent Guide to Quantum Computing",
   description:
-    "Why QuantumAtlas exists, how it's built, and what we're trying to do differently in covering quantum computing online.",
+    "Who runs QuantumAtlas, why it exists, what it covers, how it is funded and how we keep it accurate and independent.",
 };
 
 export default function AboutPage() {
+  const lessons = learningLevels.reduce((n, l) => n + l.articles.length, 0);
+  const stats = [
+    { n: dictionaryTerms.length, l: "dictionary terms", href: "/dictionary" },
+    { n: algorithms.length, l: "algorithm pages", href: "/algorithms" },
+    { n: processors.length, l: "processors profiled", href: "/hardware" },
+    { n: companies.length, l: "companies", href: "/companies" },
+    { n: industries.length, l: "industries", href: "/industries" },
+    { n: researchPapers.length, l: "research summaries", href: "/research" },
+    { n: lessons, l: "lessons", href: "/learn" },
+    { n: courses.length, l: "courses reviewed", href: "/courses" },
+    { n: mythTopics.length, l: "myths checked", href: "/myths" },
+    { n: futureTopics.length, l: "future topics", href: "/future" },
+    { n: calculators.length, l: "calculators", href: "/tools" },
+    { n: people.length, l: "pioneer profiles", href: "/people" },
+    { n: jobCountries.length, l: "job country pages", href: "/jobs" },
+    { n: tracks.length, l: "country learning tracks", href: "/tracks" },
+  ];
+
   return (
     <article className="max-w-content mx-auto px-6 py-14">
-      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">
-        About
+      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">About</p>
+      <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-5">About QuantumAtlas</h1>
+      <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-10">
+        QuantumAtlas is an independent guide to quantum computing for students, engineers, job seekers and curious readers. It is built to be accurate, readable and honest about both the promise and the limits of the field.
       </p>
-      <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-8">
-        About QuantumAtlas
-      </h1>
+
+      <div className="prose-quantum max-w-2xl">
+        <h2>Why this site exists</h2>
+        <p>
+          Information about quantum computing tends to fall into two groups: dense academic papers written for physicists, and marketing copy that overstates what current hardware can do. Learners and professionals who want a clear middle path are left to piece it together themselves.
+        </p>
+        <p>
+          QuantumAtlas tries to fill that gap. It explains the ideas from first principles, compares the technology with classical computing and AI, tracks the companies, hardware and research, and helps people find learning routes and jobs in the countries where most readers live.
+        </p>
+
+        <h2>Who runs it</h2>
+        <p>
+          QuantumAtlas is built and maintained by {SITE_OWNER}, an independent web developer. It is a one-person project, not a company or institution, and it has no hardware, research or commercial ties to the quantum companies it covers. You can reach the site at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+        <p>
+          Because the field is highly technical, the site relies on published sources rather than personal authority. Claims are meant to trace back to papers, standards or official announcements, and our rules are on the <Link href="/editorial-policy">editorial policy</Link> page.
+        </p>
+
+        <h2>What you will find here</h2>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 my-6 max-w-3xl">
+        {stats.map((s) => (
+          <Link key={s.l} href={s.href} className="rounded-xl border border-line bg-surface p-3 hover:border-quantum transition-colors">
+            <p className="font-serif text-2xl font-semibold text-quantum">{s.n}</p>
+            <p className="text-xs text-ink-muted">{s.l}</p>
+          </Link>
+        ))}
+      </div>
 
       <div className="prose-quantum max-w-2xl">
         <p>
-          QuantumAtlas exists because quantum computing is one of the most
-          consequential technologies being developed today, and yet most
-          information about it online falls into one of two unhelpful
-          extremes: dense academic papers written for physicists, or
-          breathless marketing copy that overstates what current hardware
-          can actually do. We built this site to occupy the space in
-          between — accurate, accessible, and honest about both the genuine
-          promise and the real limitations of the field.
+          There are also <Link href="/news">live quantum news</Link>, live <Link href="/jobs">job listings</Link> and{" "}
+          <Link href="/salary">salary data from real postings</Link> for nine countries, and in-depth comparisons such as{" "}
+          <Link href="/quantum-vs-classical">quantum vs classical</Link>, <Link href="/quantum-vs-ai">quantum vs AI</Link>,{" "}
+          <Link href="/quantum-vs-supercomputers">quantum vs supercomputers</Link> and <Link href="/quantum-vs-blockchain">quantum vs blockchain</Link>.
         </p>
 
-        <h2>What QuantumAtlas covers</h2>
+        <h2>How we approach accuracy</h2>
         <p>
-          The site is organized into several interconnected sections: a
-          50-term dictionary of core concepts, a database of 63 quantum
-          algorithms, in-depth profiles of 20 real quantum processors, 20
-          companies in the space, 10 industries exploring quantum
-          applications, a structured 8-level learning path from absolute
-          basics through advanced theory and hands-on coding, 30 commonly
-          believed myths we've fact-checked, and 20 plain-language summaries
-          of research developments. We've also built interactive tools —
-          calculators, a circuit builder, and quizzes — to make abstract
-          quantum mechanical concepts tangible.
+          We separate what has been proven (such as the speedups of Shor’s and Grover’s algorithms), what is strongly believed but unproven (such as the hardness assumptions behind cryptography), and what is speculative (such as timelines for large fault-tolerant machines). We also name the best classical alternative whenever a quantum advantage is discussed, because advantage is always relative.
+        </p>
+        <p>
+          Not every page carries the same certainty. The editorial policy explains our five levels of content, from textbook science to automated live data, and how each is checked. Dates on pages show when information was last reviewed. Our <Link href="/myths">myths section</Link> exists to correct common misunderstandings, including ones repeated by respectable sources.
         </p>
 
-        <h2>Our approach to accuracy</h2>
+        <h2>How the site is funded</h2>
         <p>
-          We try to be explicit about the difference between what's been
-          rigorously proven (like the speedups offered by Shor's and
-          Grover's algorithms), what's strongly believed but not absolutely
-          proven (like the practical hardness assumptions underlying much
-          of cryptography), and what remains genuinely speculative (like
-          specific timelines for large-scale fault-tolerant quantum
-          computers). Our{" "}
-          <Link href="/myths" className="text-quantum hover:underline">
-            Myths
-          </Link>{" "}
-          section exists specifically to correct the most common
-          misconceptions we see repeated across the internet, including
-          ones occasionally found in respectable-seeming sources.
+          QuantumAtlas shows advertising through Google AdSense. That revenue covers hosting and development time. Advertisers have no say in what we write. We do not take payment for coverage, rankings or favourable descriptions, and company mentions reflect relevance, not relationships. If this ever changes, we will say so on the page where it applies.
         </p>
 
-        <h2>Why we don't inflate the numbers</h2>
+        <h2>Live data and automation</h2>
         <p>
-          You'll notice that our coverage of "quantum advantage" claims,
-          research papers, and industry predictions tends to include
-          caveats and counterpoints rather than unqualified enthusiasm.
-          This is deliberate. Quantum computing has a documented history of
-          both genuine breakthroughs and claims that didn't hold up to
-          scrutiny — Google's 2019 "quantum supremacy" announcement, for
-          instance, was later partially challenged by improved classical
-          simulation techniques. We'd rather be a source people trust for
-          calibrated, accurate expectations than one optimized for
-          excitement.
+          News, jobs and salary pages update automatically from third-party sources. We show only headlines, short excerpts and links for news, and we state exactly where each dataset comes from on the <Link href="/data-sources">data sources page</Link>.
         </p>
 
-        <h2>How the site is maintained</h2>
+        <h2>Corrections and feedback</h2>
         <p>
-          QuantumAtlas is an independently run reference site. Content is
-          researched, written, and reviewed for accuracy on an ongoing
-          basis, and we periodically update sections — particularly our
-          News and Jobs pages, which pull live data — to keep pace with a
-          fast-moving field. If you notice an error or an outdated claim,
-          we genuinely want to hear about it; see our{" "}
-          <Link href="/contact" className="text-quantum hover:underline">
-            Contact page
-          </Link>{" "}
-          for how to reach us.
+          If you spot an error or an outdated claim, please tell us through the <Link href="/contact">contact page</Link>, ideally with the page address and a source. Valid corrections are made and the review date updated.
         </p>
 
         <h2>Who this site is for</h2>
-        <p>
-          QuantumAtlas is built for a wide range of readers: students
-          encountering quantum computing for the first time, software
-          engineers considering a career pivot into the field, journalists
-          and policy researchers needing accurate background, and curious
-          generalists who want to actually understand what all the
-          discussion is about. Our{" "}
-          <Link href="/learn" className="text-quantum hover:underline">
-            Learning Center
-          </Link>{" "}
-          is structured in levels from zero background to advanced theory,
-          so you can start wherever matches your current understanding.
-        </p>
+        <ul>
+          <li><strong>Students</strong> starting from zero, with a structured <Link href="/learn">Learning Center</Link>, <Link href="/learning-paths">learning paths</Link> and <Link href="/roadmap">roadmap</Link>.</li>
+          <li><strong>Software engineers</strong> considering a move into the field, with <Link href="/courses">course reviews</Link> and <Link href="/tracks">country tracks</Link> for India, Singapore and the United States.</li>
+          <li><strong>Job seekers</strong> looking at live openings and role guides.</li>
+          <li><strong>Journalists, analysts and policy readers</strong> who need accurate background and a way to judge claims, starting with <Link href="/news/how-to-read-quantum-news">how to read quantum news</Link>.</li>
+        </ul>
 
         <h2>What we are not</h2>
         <p>
-          We are not a quantum hardware company, we don't sell quantum
-          computing services, and we don't accept payment to favorably
-          cover any company, product, or technology discussed on this
-          site. Where we mention specific companies — IBM, Google, IonQ,
-          and others — it's because they're factually significant to the
-          topic at hand, not because of any commercial relationship.
+          We are not a quantum hardware company, a research lab, a recruiter or an investment adviser. We do not sell quantum services. Nothing on the site is professional, legal, financial or security advice. See the <Link href="/disclaimer">disclaimer</Link>.
         </p>
+
+        <p className="text-sm text-ink-soft">This page was last reviewed in {POLICY_REVIEWED}.</p>
       </div>
 
       <div className="mt-12 rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">
-          Get in touch
-        </p>
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">
-          Questions, corrections, or feedback
-        </h2>
+        <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Trust and transparency</p>
         <div className="flex flex-col gap-2 text-sm">
-          <Link href="/contact" className="text-quantum hover:underline">→ Contact Us</Link>
-          <Link href="/learn" className="text-quantum hover:underline">→ Start Learning</Link>
-          <Link href="/dictionary" className="text-quantum hover:underline">→ Browse the Dictionary</Link>
+          <Link href="/editorial-policy" className="text-quantum hover:underline">→ Editorial policy</Link>
+          <Link href="/data-sources" className="text-quantum hover:underline">→ Data sources and methods</Link>
+          <Link href="/contact" className="text-quantum hover:underline">→ Contact and corrections</Link>
+          <Link href="/privacy-policy" className="text-quantum hover:underline">→ Privacy policy</Link>
         </div>
       </div>
     </article>
