@@ -19,6 +19,9 @@ function Badge({ check }: { check: boolean }) {
 
 export default function TrackPage({ track }: { track: CountryTrack }) {
   const [stage, setStage] = useState(track.stages[0].key);
+  const [done, setDone] = useState<number[]>([]);
+  const toggle = (i: number) =>
+    setDone((d) => (d.includes(i) ? d.filter((x) => x !== i) : [...d, i]));
   const active = track.stages.find((s) => s.key === stage) ?? track.stages[0];
   const recommended = track.courseSlugs
     .map((s) => courses.find((c) => c.slug === s))
@@ -115,6 +118,24 @@ export default function TrackPage({ track }: { track: CountryTrack }) {
         </div>
       </section>
 
+      <div className="prose-quantum max-w-2xl mb-12">
+        {track.deepDives.map((d) => (
+          <section key={d.title}>
+            <h2>{d.title}</h2>
+            {d.paras.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+            {d.bullets && (
+              <ul>
+                {d.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+
       <section className="max-w-3xl mb-12">
         <h2 className="font-serif text-2xl font-semibold text-ink mb-2">Your 12-week starter plan</h2>
         <p className="text-ink-muted mb-4">
@@ -147,6 +168,39 @@ export default function TrackPage({ track }: { track: CountryTrack }) {
               </div>
             </details>
           ))}
+        </div>
+      </section>
+
+      <section className="max-w-3xl mb-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">Are you ready? Self-check</h2>
+        <p className="text-ink-muted mb-4">
+          Tick what you have done. Your progress is not saved, so screenshot it if you want to keep it.
+        </p>
+        <div className="rounded-xl border border-line bg-surface p-5">
+          <div className="h-2 rounded-full bg-paper border border-line mb-4 overflow-hidden">
+            <div
+              className="h-full bg-quantum transition-all"
+              style={{ width: `${Math.round((done.length / track.checklist.length) * 100)}%` }}
+            />
+          </div>
+          <p className="text-sm text-ink-muted mb-3" aria-live="polite">
+            {done.length} of {track.checklist.length} done
+          </p>
+          <ul className="space-y-2">
+            {track.checklist.map((c, i) => (
+              <li key={c}>
+                <label className="flex items-start gap-3 text-sm text-ink cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={done.includes(i)}
+                    onChange={() => toggle(i)}
+                    className="mt-0.5 h-4 w-4 accent-[#3454d1]"
+                  />
+                  <span>{c}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
