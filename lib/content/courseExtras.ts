@@ -443,6 +443,1043 @@ export const courseExtras: CourseExtra[] = [
     ],
     lastReviewed: REVIEW_DATE,
   },
+{
+  "slug": "ibm-basics-of-quantum-information",
+  "mathReq": 2,
+  "progReq": 1,
+  "quantumReq": 0,
+  "coding": "Light Python for examples",
+  "weeklyHours": 5,
+  "durationWeeks": 6,
+  "certificate": "Free badge",
+  "formats": [
+    "Interactive lessons",
+    "Exercises",
+    "Video lessons"
+  ],
+  "goals": [
+    "career",
+    "research",
+    "curiosity"
+  ],
+  "status": "confirmed",
+  "statusNote": "IBM Quantum Learning lists Basics of Quantum Information as a free beginner course that assumes linear algebra and complex numbers. The exact length and the badge rules change as IBM updates the catalog.",
+  "forWho": [
+    "Learners who know some linear algebra and want a rigorous but readable foundation.",
+    "Developers who want the maths behind Qiskit circuits, not only the code."
+  ],
+  "notFor": [
+    "People who have not met vectors and matrices yet. Do a linear algebra refresher first.",
+    "Learners who want a purely programming-focused tutorial."
+  ],
+  "pros": [
+    "Free and written by a long-time quantum information professor.",
+    "Same tool chain as the Qiskit lessons and the IBM certification path.",
+    "Strong bridge from beginner material to algorithms courses."
+  ],
+  "cons": [
+    "Mathematical from the first lesson, which can feel heavy.",
+    "Vendor platform: lesson addresses and course names can change."
+  ],
+  "verdict": "One of the best free routes to understand why quantum circuits work, not only how to run them. Take it right after a short linear algebra refresher and before the algorithms course.",
+  "outcomes": [
+    "Describe qubits and multi-qubit systems with vectors and matrices.",
+    "Read and write quantum circuit diagrams correctly.",
+    "Be ready for IBM's algorithms courses."
+  ],
+  "practice": [
+    {
+      "label": "Linear algebra for quantum computing",
+      "href": "/learn/linear-algebra-for-quantum-computing"
+    },
+    {
+      "label": "The math of a qubit",
+      "href": "/learn/the-math-of-a-qubit"
+    },
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "Quantum gates",
+      "href": "/learn/quantum-gates"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it really free?",
+      "a": "IBM lists it as a free course. Check the platform for account requirements and badge rules."
+    },
+    {
+      "q": "Should I take this or the Qiskit lessons first?",
+      "a": "If you are comfortable with linear algebra, start here. If not, start with a hands-on Qiskit lesson, then return."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "ibm-fundamentals-of-quantum-algorithms",
+  "mathReq": 2,
+  "progReq": 1,
+  "quantumReq": 1,
+  "coding": "Light Python and Qiskit",
+  "weeklyHours": 6,
+  "durationWeeks": 6,
+  "certificate": "Free badge",
+  "formats": [
+    "Interactive lessons",
+    "Exercises"
+  ],
+  "goals": [
+    "research",
+    "career"
+  ],
+  "status": "check",
+  "statusNote": "IBM lists this as a free intermediate course following Basics of Quantum Information. We could not confirm the exact current topic list or address, so open the IBM Quantum Learning catalog and look for the course by name.",
+  "forWho": [
+    "Learners who finished the basics course and want proper algorithm theory.",
+    "Students preparing for graduate quantum courses."
+  ],
+  "notFor": [
+    "Beginners who have not seen circuits and measurement yet."
+  ],
+  "pros": [
+    "Free and consistent with the basics course.",
+    "Covers the algorithms that explain why quantum computers might help."
+  ],
+  "cons": [
+    "Needs solid mathematics.",
+    "Content may be reorganised by IBM over time."
+  ],
+  "verdict": "The natural second course in IBM's sequence. Take it if you want to understand Shor-style ideas with proper reasoning rather than slogans.",
+  "outcomes": [
+    "Explain how major quantum algorithms are structured.",
+    "Judge claims of quantum speedup with more care."
+  ],
+  "practice": [
+    {
+      "label": "Shor's algorithm",
+      "href": "/learn/shors-algorithm"
+    },
+    {
+      "label": "Grover's algorithm",
+      "href": "/learn/grovers-algorithm"
+    },
+    {
+      "label": "Grover search calculator",
+      "href": "/calculators/grover-search-calculator"
+    },
+    {
+      "label": "Quantum algorithm design patterns",
+      "href": "/learn/quantum-algorithm-design-patterns"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need to finish the basics course first?",
+      "a": "The course builds on it, so yes unless you already know qubits, gates, and measurement well."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "ibm-quantum-computing-in-practice",
+  "mathReq": 1,
+  "progReq": 2,
+  "quantumReq": 1,
+  "coding": "Python and Qiskit required",
+  "weeklyHours": 6,
+  "durationWeeks": 6,
+  "certificate": "Free badge",
+  "formats": [
+    "Hands-on labs"
+  ],
+  "goals": [
+    "career"
+  ],
+  "status": "check",
+  "statusNote": "IBM Quantum Learning lists this as a free intermediate course that expects quantum information and circuits knowledge. We could not confirm its current exact outline, so check the catalog entry before planning around it.",
+  "forWho": [
+    "Developers who can write Python and want to run real jobs.",
+    "Learners preparing for the IBM Qiskit developer certification."
+  ],
+  "notFor": [
+    "People without any circuit experience yet."
+  ],
+  "pros": [
+    "Practical, with real hardware workflows.",
+    "Free."
+  ],
+  "cons": [
+    "Tied to IBM's platform.",
+    "Hardware access terms can change."
+  ],
+  "verdict": "A practical step after the theory courses. Do it if your goal is a developer role or the IBM certification.",
+  "outcomes": [
+    "Run and debug circuits on real hardware.",
+    "Explain why transpiling and noise change your results."
+  ],
+  "practice": [
+    {
+      "label": "Your first Qiskit circuit",
+      "href": "/learn/your-first-qiskit-circuit"
+    },
+    {
+      "label": "Shot count calculator",
+      "href": "/calculators/shot-count-calculator"
+    },
+    {
+      "label": "Choosing your first framework",
+      "href": "/learn/choosing-your-first-quantum-framework"
+    },
+    {
+      "label": "From simulator to real hardware",
+      "href": "/learn/from-simulator-to-real-hardware"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need hardware access?",
+      "a": "Many exercises run on simulators. Real hardware access depends on IBM's current free tier."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "ibm-variational-algorithm-design",
+  "mathReq": 2,
+  "progReq": 2,
+  "quantumReq": 2,
+  "coding": "Python and Qiskit required",
+  "weeklyHours": 6,
+  "durationWeeks": 6,
+  "certificate": "Free badge",
+  "formats": [
+    "Exercises",
+    "Hands-on labs"
+  ],
+  "goals": [
+    "research",
+    "career"
+  ],
+  "status": "check",
+  "statusNote": "IBM lists this as a free advanced course. We could not confirm the current exact outline or address, so look it up by name in the catalog.",
+  "forWho": [
+    "Developers and researchers moving into chemistry or optimisation applications."
+  ],
+  "notFor": [
+    "Beginners. Complete the basics and the practice course first."
+  ],
+  "pros": [
+    "Free and aimed at current NISQ-era methods."
+  ],
+  "cons": [
+    "Variational methods have known limits, so treat claims with care."
+  ],
+  "verdict": "Take it after you are comfortable with circuits and noise, and pair it with a critical reading of benchmark papers.",
+  "outcomes": [
+    "Design a simple variational circuit.",
+    "Explain why training can fail."
+  ],
+  "practice": [
+    {
+      "label": "All calculators",
+      "href": "/calculators"
+    },
+    {
+      "label": "Research papers explained",
+      "href": "/research"
+    },
+    {
+      "label": "Quantum error correction",
+      "href": "/learn/quantum-error-correction"
+    },
+    {
+      "label": "Grover search calculator",
+      "href": "/calculators/grover-search-calculator"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will this make me ready for chemistry research?",
+      "a": "It teaches the method. Chemistry research also needs domain knowledge, so combine it with a chemistry course."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "qiskit-global-summer-school",
+  "mathReq": 1,
+  "progReq": 1,
+  "quantumReq": 0,
+  "coding": "Python recommended",
+  "weeklyHours": 10,
+  "durationWeeks": 2,
+  "certificate": "Free badge",
+  "formats": [
+    "Recorded lectures",
+    "Labs",
+    "Live Q and A"
+  ],
+  "goals": [
+    "career",
+    "curiosity",
+    "research"
+  ],
+  "status": "confirmed",
+  "statusNote": "IBM's 2026 announcement says the programme was free, virtual and self-paced, with participation badges for watching 80 percent of the core lectures, and that registration for 2026 had closed. Recordings are on YouTube. A 2027 edition is not confirmed.",
+  "forWho": [
+    "Beginners who want a guided, time-boxed, free start.",
+    "Students and professionals who want a badge and a community."
+  ],
+  "notFor": [
+    "People who want certification for a specific date outside the event window."
+  ],
+  "pros": [
+    "Free with strong speakers and a community.",
+    "Beginner and advanced tracks.",
+    "Recordings stay available."
+  ],
+  "cons": [
+    "Badges and live sessions only run during the event window.",
+    "Pace is fast if you are new to maths."
+  ],
+  "verdict": "Great if you like a deadline and a cohort. If you missed it, the recordings plus the IBM courses give most of the value.",
+  "outcomes": [
+    "Build and run Qiskit circuits.",
+    "Know where to go next: algorithms, error correction, applications."
+  ],
+  "practice": [
+    {
+      "label": "Your first Qiskit circuit",
+      "href": "/learn/your-first-qiskit-circuit"
+    },
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "Quantum gates",
+      "href": "/learn/quantum-gates"
+    },
+    {
+      "label": "Shot count calculator",
+      "href": "/calculators/shot-count-calculator"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I still join the 2026 programme?",
+      "a": "Registration for 2026 closed. Use the recordings and watch for the next edition."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "nptel-iitm-quantum-algorithms-qiskit",
+  "mathReq": 2,
+  "progReq": 1,
+  "quantumReq": 0,
+  "coding": "Python helpful",
+  "weeklyHours": 6,
+  "durationWeeks": 4,
+  "certificate": "Paid exam",
+  "formats": [
+    "Video lectures",
+    "Assignments",
+    "Lab sessions"
+  ],
+  "goals": [
+    "career",
+    "research"
+  ],
+  "status": "confirmed",
+  "statusNote": "Course listings on NPTEL and Class Central show this four-week syllabus (Week 0 to Week 4) and the prerequisite of basic linear algebra. Dates, run schedule and the optional proctored certification exam fee are set per run by NPTEL, so check SWAYAM.",
+  "forWho": [
+    "Indian students and professionals who want a free, structured course from an IIT.",
+    "Learners who want an official NPTEL certificate option."
+  ],
+  "notFor": [
+    "People who need a long, deep treatment. Four weeks is an introduction."
+  ],
+  "pros": [
+    "Free videos from IIT Madras faculty with an IBM tool lab.",
+    "Mentions India's quantum mission for local context.",
+    "NPTEL certificates are widely recognised in India."
+  ],
+  "cons": [
+    "Short and runs on a schedule, so assignments close.",
+    "The certificate needs a paid proctored exam."
+  ],
+  "verdict": "Probably the best starting course for an Indian student: free, local, and practical. Follow it with the IBM courses for more depth.",
+  "outcomes": [
+    "Build and run circuits on IBM tools.",
+    "Implement Deutsch-Jozsa and Grover.",
+    "Understand NISQ algorithms at an overview level."
+  ],
+  "practice": [
+    {
+      "label": "Linear algebra for quantum computing",
+      "href": "/learn/linear-algebra-for-quantum-computing"
+    },
+    {
+      "label": "Your first Qiskit circuit",
+      "href": "/learn/your-first-qiskit-circuit"
+    },
+    {
+      "label": "Grover search calculator",
+      "href": "/calculators/grover-search-calculator"
+    },
+    {
+      "label": "India learning track",
+      "href": "/tracks/india"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is NPTEL free?",
+      "a": "Watching lectures and doing assignments is free. The certificate requires a paid proctored exam, with fees set by NPTEL."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "nptel-iitk-quantum-computing",
+  "mathReq": 2,
+  "progReq": 0,
+  "quantumReq": 0,
+  "coding": "Not stated",
+  "weeklyHours": 6,
+  "durationWeeks": 12,
+  "certificate": "Paid exam",
+  "formats": [
+    "Video lectures",
+    "Assignments"
+  ],
+  "goals": [
+    "research",
+    "curiosity"
+  ],
+  "status": "check",
+  "statusNote": "The NPTEL course page confirms the title and instructor but the duration and syllabus did not load for us. Verify the outline, dates and exam options on NPTEL before planning.",
+  "forWho": [
+    "Indian students who prefer a physics-flavoured treatment from an IIT."
+  ],
+  "notFor": [
+    "Learners who need a programming-first course."
+  ],
+  "pros": [
+    "Free lectures from an IIT.",
+    "Physics-oriented."
+  ],
+  "cons": [
+    "Outline could not be confirmed by us.",
+    "Fewer hands-on labs, as far as we could tell."
+  ],
+  "verdict": "Worth a look if you want a physics angle, but confirm the syllabus first. Use the IITM Qiskit course for hands-on practice.",
+  "outcomes": [
+    "A physics-based view of quantum computing."
+  ],
+  "practice": [
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "The math of a qubit",
+      "href": "/learn/the-math-of-a-qubit"
+    },
+    {
+      "label": "Quantum hardware",
+      "href": "/learn/quantum-hardware"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the syllabus on this page?",
+      "a": "No. Open the NPTEL page and download the syllabus PDF."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "quantum-country",
+  "mathReq": 1,
+  "progReq": 0,
+  "quantumReq": 0,
+  "coding": "None",
+  "weeklyHours": 3,
+  "durationWeeks": 8,
+  "certificate": "None",
+  "formats": [
+    "Essays",
+    "Spaced-repetition review"
+  ],
+  "goals": [
+    "curiosity",
+    "career"
+  ],
+  "status": "confirmed",
+  "statusNote": "The site describes the essays, the free access and the prerequisite of basic linear algebra and complex numbers. It states no total time requirement, so our 8 weeks at 3 hours is an estimate.",
+  "forWho": [
+    "Curious readers who want real understanding without coding.",
+    "Students who forget what they read and want spaced review."
+  ],
+  "notFor": [
+    "People who want programming exercises or a certificate."
+  ],
+  "pros": [
+    "Free and beautifully written.",
+    "Review cards fight forgetting.",
+    "Covers search and teleportation properly."
+  ],
+  "cons": [
+    "No coding and no certificate.",
+    "Needs a daily review habit."
+  ],
+  "verdict": "The best free reading path for intuition. Pair it with a coding course to turn understanding into skill.",
+  "outcomes": [
+    "Explain superposition, entanglement and measurement clearly.",
+    "Follow the idea behind Grover search and teleportation."
+  ],
+  "practice": [
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "Superposition",
+      "href": "/learn/superposition"
+    },
+    {
+      "label": "Quantum teleportation lesson",
+      "href": "/learn/quantum-teleportation-lesson"
+    },
+    {
+      "label": "Grover search calculator",
+      "href": "/calculators/grover-search-calculator"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it all free?",
+      "a": "The site says it is free and supported partly by reader donations."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "delft-quantum-internet-and-quantum-computers",
+  "mathReq": 0,
+  "progReq": 0,
+  "quantumReq": 0,
+  "coding": "Not required",
+  "weeklyHours": 4,
+  "durationWeeks": 6,
+  "certificate": "None",
+  "formats": [
+    "Video lectures",
+    "Quizzes"
+  ],
+  "goals": [
+    "curiosity",
+    "career",
+    "security"
+  ],
+  "status": "check",
+  "statusNote": "The TU Delft page describes the content and the no-background audience, but does not state cost, duration or current run dates. Class Central and community lists show Delft's edX courses as 6-week free courses that can be archived after a run, so confirm availability.",
+  "forWho": [
+    "Complete beginners, managers and policy readers.",
+    "Learners curious about quantum networks."
+  ],
+  "notFor": [
+    "People who want maths or coding practice."
+  ],
+  "pros": [
+    "Accessible and from a leading quantum research centre.",
+    "Covers networking as well as computing."
+  ],
+  "cons": [
+    "Light on maths and coding.",
+    "Run schedules and availability change."
+  ],
+  "verdict": "A friendly, non-technical start, especially if you care about quantum communication. Use a coding course afterwards.",
+  "outcomes": [
+    "Explain what a quantum internet is.",
+    "Describe key applications without hype."
+  ],
+  "practice": [
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "Quantum networking fundamentals",
+      "href": "/learn/quantum-networking-fundamentals"
+    },
+    {
+      "label": "Quantum cryptography lesson",
+      "href": "/learn/quantum-cryptography-lesson"
+    },
+    {
+      "label": "Quantum vs classical",
+      "href": "/quantum-vs-classical"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need maths?",
+      "a": "No technical background is required, according to the course page."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "delft-hardware-of-a-quantum-computer",
+  "mathReq": 2,
+  "progReq": 0,
+  "quantumReq": 1,
+  "coding": "Not required",
+  "weeklyHours": 6,
+  "durationWeeks": 6,
+  "certificate": "None",
+  "formats": [
+    "Video lectures",
+    "Quizzes"
+  ],
+  "goals": [
+    "research",
+    "career"
+  ],
+  "status": "check",
+  "statusNote": "Chicago Quantum's learning list shows it as a free six-week intermediate course that Delft archives after each run. We could not confirm current run dates.",
+  "forWho": [
+    "Engineering and physics students interested in devices."
+  ],
+  "notFor": [
+    "Beginners without any physics background."
+  ],
+  "pros": [
+    "Rare, university-level hardware coverage for free.",
+    "Good bridge to research."
+  ],
+  "cons": [
+    "Availability depends on run dates.",
+    "No coding."
+  ],
+  "verdict": "Take it if you want to know what is inside the fridge and why building qubits is hard.",
+  "outcomes": [
+    "Compare major qubit platforms.",
+    "Understand control and readout at a high level."
+  ],
+  "practice": [
+    {
+      "label": "Quantum hardware",
+      "href": "/learn/quantum-hardware"
+    },
+    {
+      "label": "Hardware database",
+      "href": "/hardware"
+    },
+    {
+      "label": "Compare processors",
+      "href": "/compare"
+    },
+    {
+      "label": "Quantum error correction",
+      "href": "/learn/quantum-error-correction"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it free?",
+      "a": "Chicago Quantum's list shows it as free. Confirm on the Delft page."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "aws-braket-learning-plan",
+  "mathReq": 1,
+  "progReq": 1,
+  "quantumReq": 0,
+  "coding": "Python needed",
+  "weeklyHours": 3,
+  "durationWeeks": 1,
+  "certificate": "Free badge",
+  "formats": [
+    "Short courses",
+    "Assessment"
+  ],
+  "goals": [
+    "career"
+  ],
+  "status": "confirmed",
+  "statusNote": "The AWS Quantum Technologies blog describes the learning plan, its duration and the badge rule. Skill Builder content may be reorganised, so look for the current Braket learning plan there.",
+  "forWho": [
+    "Developers who work in AWS and want a quick, verifiable credential.",
+    "Learners who want to compare Braket with Qiskit."
+  ],
+  "notFor": [
+    "Anyone who wants theory or a deep course. It is short."
+  ],
+  "pros": [
+    "Free, short and a shareable badge.",
+    "Teaches a second major cloud platform."
+  ],
+  "cons": [
+    "Only about 2.5 hours, so it is an introduction.",
+    "AWS-specific."
+  ],
+  "verdict": "Good as an add-on once you know Qiskit. The badge is a small credential, not a replacement for projects.",
+  "outcomes": [
+    "Run tasks on Amazon Braket.",
+    "Understand hybrid jobs."
+  ],
+  "practice": [
+    {
+      "label": "Choosing your first framework",
+      "href": "/learn/choosing-your-first-quantum-framework"
+    },
+    {
+      "label": "Your first Qiskit circuit",
+      "href": "/learn/your-first-qiskit-circuit"
+    },
+    {
+      "label": "Shot count calculator",
+      "href": "/calculators/shot-count-calculator"
+    },
+    {
+      "label": "Frameworks compared",
+      "href": "/frameworks"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there a cost?",
+      "a": "The blog describes it as free, including the badge. Standard AWS charges apply if you run paid hardware outside the learning material."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "pennylane-codebook",
+  "mathReq": 1,
+  "progReq": 1,
+  "quantumReq": 0,
+  "coding": "Python",
+  "weeklyHours": 5,
+  "durationWeeks": 6,
+  "certificate": "None",
+  "formats": [
+    "Coding exercises"
+  ],
+  "goals": [
+    "career",
+    "research"
+  ],
+  "status": "check",
+  "statusNote": "The Codebook page describes the lessons but did not state cost or time. Chicago Quantum lists PennyLane quantum machine learning content as free. Confirm current terms on pennylane.ai.",
+  "forWho": [
+    "Learners who like writing code to learn and want to explore quantum machine learning."
+  ],
+  "notFor": [
+    "People who want video lectures or a certificate."
+  ],
+  "pros": [
+    "Interactive and code-first.",
+    "Good route into quantum machine learning."
+  ],
+  "cons": [
+    "Less theory than a university course.",
+    "No certificate."
+  ],
+  "verdict": "A good second step if machine learning interests you. Start with a fundamentals course first.",
+  "outcomes": [
+    "Write circuits in PennyLane.",
+    "Understand variational circuits at a basic level."
+  ],
+  "practice": [
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "Quantum gates",
+      "href": "/learn/quantum-gates"
+    },
+    {
+      "label": "Research papers explained",
+      "href": "/research"
+    },
+    {
+      "label": "Choosing your first framework",
+      "href": "/learn/choosing-your-first-quantum-framework"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is PennyLane different from Qiskit?",
+      "a": "They are different frameworks with similar ideas. Learning one makes the other easier."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "qctrl-black-opal",
+  "mathReq": 1,
+  "progReq": 0,
+  "quantumReq": 0,
+  "coding": "Light",
+  "weeklyHours": 3,
+  "durationWeeks": 8,
+  "certificate": "Paid certificate",
+  "formats": [
+    "Interactive modules",
+    "Visualisations"
+  ],
+  "goals": [
+    "curiosity",
+    "career"
+  ],
+  "status": "confirmed",
+  "statusNote": "Q-CTRL's page states the free tier, the Pro subscription for the full course and the ten modules. Pricing is not listed on that page, so check it before subscribing.",
+  "forWho": [
+    "Visual learners who like interactive animations.",
+    "Beginners curious about noise and quantum control."
+  ],
+  "notFor": [
+    "Learners who want everything free."
+  ],
+  "pros": [
+    "Very visual and interactive.",
+    "Good coverage of noise and control, which many beginner courses skip."
+  ],
+  "cons": [
+    "Full course is paid.",
+    "Vendor platform."
+  ],
+  "verdict": "Try the free modules first. Only pay if the format helps you, and compare with free IBM courses before subscribing.",
+  "outcomes": [
+    "Visualise qubit states and gates.",
+    "Understand noise and why control matters."
+  ],
+  "practice": [
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "Superposition (visual)",
+      "href": "/learn/superposition-visual"
+    },
+    {
+      "label": "Entanglement (visual)",
+      "href": "/learn/entanglement-visual"
+    },
+    {
+      "label": "Quantum error correction",
+      "href": "/learn/quantum-error-correction"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it free?",
+      "a": "The free tier covers fundamentals. The full course requires a Pro subscription."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "uchicagox-intro-quantum-computing",
+  "mathReq": 1,
+  "progReq": 0,
+  "quantumReq": 0,
+  "coding": "Light",
+  "weeklyHours": 4,
+  "durationWeeks": 12,
+  "certificate": "Paid certificate",
+  "formats": [
+    "Self-paced video",
+    "Exercises"
+  ],
+  "goals": [
+    "curiosity",
+    "career"
+  ],
+  "status": "confirmed",
+  "statusNote": "The edX programme page lists the two courses, the three-month duration and the price of $358.20 discounted from $398 at the time we reviewed it. Chicago Quantum notes the certificates have fixed start and end dates. Prices change.",
+  "forWho": [
+    "Beginners who want a recognised university certificate and a gentle pace.",
+    "Professionals who need to talk about quantum with confidence."
+  ],
+  "notFor": [
+    "Learners who want free content or advanced maths."
+  ],
+  "pros": [
+    "Gentle and structured, from a respected university.",
+    "Low maths requirement."
+  ],
+  "cons": [
+    "Paid, while strong free alternatives exist.",
+    "Not very technical."
+  ],
+  "verdict": "Choose it if a university-branded certificate matters to you. If you are budget-limited, the free IBM and Quantum Country routes cover similar ground.",
+  "outcomes": [
+    "Explain quantum computing to colleagues.",
+    "Write simple quantum programs."
+  ],
+  "practice": [
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "Quantum gates",
+      "href": "/learn/quantum-gates"
+    },
+    {
+      "label": "Quantum vs classical",
+      "href": "/quantum-vs-classical"
+    },
+    {
+      "label": "Myths debunked",
+      "href": "/myths"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I audit for free?",
+      "a": "edX audit options change by course. Check the course page."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "sutd-introduction-to-quantum-computing",
+  "mathReq": 1,
+  "progReq": 0,
+  "quantumReq": 0,
+  "coding": "Not stated",
+  "weeklyHours": 16,
+  "durationWeeks": 1,
+  "certificate": "None",
+  "formats": [
+    "Short course"
+  ],
+  "goals": [
+    "career",
+    "curiosity"
+  ],
+  "status": "confirmed",
+  "statusNote": "The SUTD page states the two-day duration and prerequisites, and showed no available dates. It does not list fees, and we could not tell whether it is in person or online. Check SUTD Academy for dates, fees and funding eligibility.",
+  "forWho": [
+    "Singapore-based professionals who want a quick classroom introduction."
+  ],
+  "notFor": [
+    "Learners who want depth or flexible self-study."
+  ],
+  "pros": [
+    "Short and local.",
+    "Taught by a Singapore university."
+  ],
+  "cons": [
+    "Only two days.",
+    "Dates and fees must be checked."
+  ],
+  "verdict": "A fast orientation for working professionals in Singapore. Use free self-study courses to go deeper afterwards.",
+  "outcomes": [
+    "Understand the basics and applications.",
+    "Know what to study next."
+  ],
+  "practice": [
+    {
+      "label": "What is a qubit",
+      "href": "/learn/what-is-a-qubit"
+    },
+    {
+      "label": "Quantum vs classical",
+      "href": "/quantum-vs-classical"
+    },
+    {
+      "label": "Singapore learning track",
+      "href": "/tracks/singapore"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are there upcoming dates?",
+      "a": "The page showed no available dates when we reviewed it. Contact SUTD Academy."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
+{
+  "slug": "sit-quantum-foundations-algorithms",
+  "mathReq": 2,
+  "progReq": 1,
+  "quantumReq": 0,
+  "coding": "Python or similar",
+  "weeklyHours": 5,
+  "durationWeeks": 12,
+  "certificate": "Paid certificate",
+  "formats": [
+    "In-person",
+    "Zoom",
+    "Self-paced online"
+  ],
+  "goals": [
+    "career"
+  ],
+  "status": "confirmed",
+  "statusNote": "The SITLEARN page lists the 60 hours, dates, fee, funding bands and prerequisites. It also says there are no upcoming runs at the moment, so confirm the schedule with SIT. Funding rules and fees change.",
+  "forWho": [
+    "Singapore professionals moving into quantum roles who can use the funding.",
+    "Engineers and data scientists in finance, healthcare, energy or logistics."
+  ],
+  "notFor": [
+    "Budget-limited learners and non-citizens, who pay full fee.",
+    "Beginners without linear algebra."
+  ],
+  "pros": [
+    "Structured with in-person contact and a certificate.",
+    "Funding of 70 to 90 percent for eligible Singapore citizens and PRs."
+  ],
+  "cons": [
+    "Expensive without funding, and non-citizens are not eligible.",
+    "Requires an accompanying course enrolment."
+  ],
+  "verdict": "A serious option only if you live in Singapore and qualify for funding. Otherwise, the free IBM courses cover similar content.",
+  "outcomes": [
+    "Build and analyse small quantum algorithms.",
+    "Map quantum methods to industry problems."
+  ],
+  "practice": [
+    {
+      "label": "Linear algebra for quantum computing",
+      "href": "/learn/linear-algebra-for-quantum-computing"
+    },
+    {
+      "label": "Quantum gates",
+      "href": "/learn/quantum-gates"
+    },
+    {
+      "label": "Grover search calculator",
+      "href": "/calculators/grover-search-calculator"
+    },
+    {
+      "label": "Singapore learning track",
+      "href": "/tracks/singapore"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who gets funding?",
+      "a": "The page lists 70 percent for Singapore citizens under 40 and PRs, 90 percent for citizens over 40 under a SkillsFuture scheme, and none for other nationalities. Verify with SIT."
+    }
+  ],
+  "lastReviewed": REVIEW_DATE
+},
 ];
 
 export function getCourseExtra(slug: string): CourseExtra | undefined {
