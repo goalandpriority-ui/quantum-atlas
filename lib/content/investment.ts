@@ -139,17 +139,26 @@ export const events: FundingEvent[] = [
   { date: "Nov 2021", who: "Honeywell and Cambridge Quantum", what: "Honeywell Quantum Solutions and Cambridge Quantum combined to form Quantinuum.", kind: "merger", confidence: "high", source: "Company announcements" },
   { date: "Mar 2022", who: "Rigetti Computing", what: "Listed on Nasdaq (RGTI) after a merger with Supernova Partners Acquisition Company II.", kind: "listing", confidence: "high", source: "Rigetti and SEC filings" },
   { date: "Aug 2022", who: "D-Wave Quantum", what: "Listed on the NYSE (QBTS) after a merger with DPCM Capital.", kind: "listing", confidence: "high", source: "D-Wave and SEC filings" },
-  { date: "Apr 2023", who: "India", what: "Union Cabinet approved the National Quantum Mission with an outlay of ₹6,003.65 crore.", kind: "programme", confidence: "high", source: "Press Information Bureau, India" },
   { date: "Mar 2023", who: "United Kingdom", what: "Published a ten-year National Quantum Strategy with £2.5 billion of announced funding.", kind: "programme", confidence: "high", source: "UK Government" },
+  { date: "Apr 2023", who: "India", what: "Union Cabinet approved the National Quantum Mission with an outlay of ₹6,003.65 crore.", kind: "programme", confidence: "high", source: "Press Information Bureau, India" },
   { date: "Jan 2024", who: "Quantinuum", what: "Reported a funding round of about $300 million, led by JPMorgan Chase, at a valuation of about $5 billion before the new money.", kind: "funding", confidence: "check", source: "Company announcement; verify the figures" },
   { date: "Sep 2025", who: "Quantinuum", what: "Reported a further round of about $600 million at a valuation of about $10 billion before the new money.", kind: "funding", confidence: "check", source: "Company announcement; verify the figures" },
   { date: "Sep 2025", who: "PsiQuantum", what: "Reported a raise of about $1 billion at a valuation of about $7 billion. It had earlier raised $450 million in 2021 and received Australian federal and Queensland support in 2024.", kind: "funding", confidence: "check", source: "Company announcements; verify the figures" },
+  { date: "Mar 2026", who: "Xanadu", what: "Began trading on Nasdaq and the Toronto Stock Exchange (XNDU) on 27 March 2026 after a merger with a special purpose acquisition company.", kind: "listing", confidence: "check", source: "QuantumAtlas company profile (updated Sept 2026); confirm in company filings" },
+  { date: "Mar 2026", who: "Pasqal", what: "Announced a SPAC merger valuing the company at about $2 billion before the deal. Its September 2026 results release identifies it as listed on Nasdaq (PSQL).", kind: "listing", confidence: "check", source: "QuantumAtlas company profile (updated Sept 2026); confirm in company filings" },
+  { date: "Jun 2026", who: "Quantinuum", what: "Priced an upsized initial public offering at $60 a share on 3 June 2026 and began trading on Nasdaq (QNT) the next day.", kind: "listing", confidence: "check", source: "QuantumAtlas company profile (updated Sept 2026); confirm in company filings" },
+  { date: "Jul 2026", who: "IQM", what: "Began trading on Nasdaq (IQMX) on 2 July 2026 after a SPAC merger announced in February 2026 at about $1.8 billion before the deal, with a Helsinki listing the next day.", kind: "listing", confidence: "check", source: "QuantumAtlas company profile (updated Sept 2026); confirm in company filings" },
+  { date: "Jul 2026", who: "IonQ", what: "Completed its roughly $1.8 billion acquisition of the semiconductor foundry SkyWater Technology.", kind: "merger", confidence: "check", source: "QuantumAtlas company profile (updated Sept 2026); confirm in company filings" },
 ];
 
 export const publicCompanies = [
   { name: "IonQ", ticker: "IONQ", exchange: "NYSE", listed: "2021", tech: "Trapped ions", route: "Merger with a special purpose acquisition company" },
   { name: "Rigetti Computing", ticker: "RGTI", exchange: "Nasdaq", listed: "2022", tech: "Superconducting qubits", route: "Merger with a special purpose acquisition company" },
   { name: "D-Wave Quantum", ticker: "QBTS", exchange: "NYSE", listed: "2022", tech: "Quantum annealing and gate-model research", route: "Merger with a special purpose acquisition company" },
+  { name: "Xanadu", ticker: "XNDU", exchange: "Nasdaq and TSX", listed: "2026", tech: "Photonic qubits", route: "Merger with a special purpose acquisition company" },
+  { name: "Quantinuum", ticker: "QNT", exchange: "Nasdaq", listed: "2026", tech: "Trapped ions", route: "Initial public offering" },
+  { name: "IQM", ticker: "IQMX", exchange: "Nasdaq", listed: "2026", tech: "Superconducting qubits", route: "Merger with a special purpose acquisition company" },
+  { name: "Pasqal", ticker: "PSQL", exchange: "Nasdaq", listed: "2026", tech: "Neutral atoms", route: "Merger with a special purpose acquisition company" },
 ];
 
 export const bigTech = ["IBM", "Google (Alphabet)", "Microsoft", "Amazon", "Intel", "Honeywell (investor in Quantinuum)"];
