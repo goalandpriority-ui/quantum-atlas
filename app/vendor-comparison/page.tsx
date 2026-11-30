@@ -1,246 +1,210 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
+import { companies } from "@/lib/content/companies";
+import {
+  vendors,
+  modalityInfo,
+  accessRoutes,
+  criteria,
+  pilotSteps,
+  mistakes,
+  faq,
+  VENDORS_REVIEWED,
+  Modality,
+} from "@/lib/content/vendors";
+import VendorExplorer, { VendorRow } from "@/components/VendorExplorer";
+import VendorWizard from "@/components/VendorWizard";
 
-type Vendor = {
-  name: string;
-  slug: string;
-  qubitType: string;
-  bestFor: string[];
-  accessModel: string;
-  maturity: number; // 1-5
-  ecosystemSize: number; // 1-5
-  pricing: "Free tier" | "Paid only" | "Free + Paid";
-  strengths: string;
-  considerations: string;
+export const metadata = {
+  title: "Quantum Vendor Comparison: IBM, Google, IonQ, Quantinuum, D-Wave and More | QuantumAtlas",
+  description:
+    "Compare 20 quantum computing vendors side by side: technology, access, strengths, challenges, who each suits and what to verify. Includes a vendor finder, access routes and a fair pilot playbook.",
+  alternates: { canonical: "/vendor-comparison" },
 };
 
-const vendors: Vendor[] = [
-  {
-    name: "IBM",
-    slug: "ibm",
-    qubitType: "Superconducting",
-    bestFor: ["learning", "research", "broad-ecosystem"],
-    accessModel: "IBM Quantum cloud (Qiskit)",
-    maturity: 5,
-    ecosystemSize: 5,
-    pricing: "Free + Paid",
-    strengths: "Largest install base, best documentation and learning resources, most mature software stack (Qiskit).",
-    considerations: "Superconducting qubits have shorter coherence times than trapped-ion alternatives; queue times on free tier can be long.",
-  },
-  {
-    name: "IonQ",
-    slug: "ionq",
-    qubitType: "Trapped-ion",
-    bestFor: ["high-fidelity", "research"],
-    accessModel: "AWS Braket, Azure Quantum, IonQ direct",
-    maturity: 4,
-    ecosystemSize: 3,
-    pricing: "Paid only",
-    strengths: "High gate fidelity, all-to-all qubit connectivity, publicly traded with transparent roadmap.",
-    considerations: "No meaningful free tier; smaller qubit counts than superconducting competitors.",
-  },
-  {
-    name: "Quantinuum",
-    slug: "quantinuum",
-    qubitType: "Trapped-ion (QCCD)",
-    bestFor: ["high-fidelity", "enterprise"],
-    accessModel: "Direct enterprise access, Azure Quantum",
-    maturity: 4,
-    ecosystemSize: 3,
-    pricing: "Paid only",
-    strengths: "Industry-leading two-qubit gate fidelity, strong enterprise relationships, recently public (Nasdaq: QNT).",
-    considerations: "Primarily enterprise-focused pricing; less accessible for individual learners or small pilots.",
-  },
-  {
-    name: "Rigetti",
-    slug: "rigetti",
-    qubitType: "Superconducting",
-    bestFor: ["learning", "hybrid-cloud"],
-    accessModel: "AWS Braket, Rigetti QCS",
-    maturity: 3,
-    ecosystemSize: 3,
-    pricing: "Free + Paid",
-    strengths: "Fast gate speeds, strong hybrid classical-quantum cloud integration, sells standalone QPU hardware (Novera).",
-    considerations: "Smaller qubit counts and lower fidelity than IBM or trapped-ion leaders in recent benchmarks.",
-  },
-  {
-    name: "D-Wave",
-    slug: "d-wave",
-    qubitType: "Quantum annealing",
-    bestFor: ["optimization-only"],
-    accessModel: "Leap cloud platform",
-    maturity: 5,
-    ecosystemSize: 3,
-    pricing: "Free + Paid",
-    strengths: "Largest qubit counts available (4000+), mature optimization-focused software, longest commercial track record.",
-    considerations: "Cannot run general gate-based algorithms (no Shor's, no Grover's) — purpose-built for optimization only.",
-  },
-  {
-    name: "Xanadu",
-    slug: "xanadu",
-    qubitType: "Photonic",
-    bestFor: ["quantum-ml", "research"],
-    accessModel: "Xanadu Cloud, PennyLane (open-source)",
-    maturity: 3,
-    ecosystemSize: 3,
-    pricing: "Free + Paid",
-    strengths: "Room-temperature operation, PennyLane is purpose-built for quantum machine learning, first publicly traded photonic company.",
-    considerations: "Photonic architecture is less proven at scale than superconducting or trapped-ion approaches.",
-  },
-  {
-    name: "Pasqal",
-    slug: "pasqal",
-    qubitType: "Neutral atom",
-    bestFor: ["simulation", "research"],
-    accessModel: "Pasqal Cloud, EuroHPC partnerships",
-    maturity: 3,
-    ecosystemSize: 2,
-    pricing: "Paid only",
-    strengths: "Reconfigurable qubit connectivity, well-suited to quantum simulation problems with geometric structure.",
-    considerations: "Smaller software ecosystem than IBM or Google; primarily research-focused access model.",
-  },
-];
-
-const useCaseFilters = [
-  { key: "all", label: "All Vendors" },
-  { key: "learning", label: "Learning / Education" },
-  { key: "research", label: "Academic Research" },
-  { key: "high-fidelity", label: "High-Fidelity Circuits" },
-  { key: "optimization-only", label: "Optimization Problems" },
-  { key: "quantum-ml", label: "Quantum Machine Learning" },
-  { key: "enterprise", label: "Enterprise Pilot" },
-];
-
-function StarRating({ value }: { value: number }) {
-  return (
-    <div className="flex gap-0.5">
-      {Array.from({ length: 5 }, (_, i) => (
-        <span key={i} className={i < value ? "text-quantum" : "text-line"}>★</span>
-      ))}
-    </div>
-  );
-}
+const order: Modality[] = ["superconducting", "trapped-ion", "neutral-atom", "photonic", "annealing", "bosonic", "topological", "software"];
 
 export default function VendorComparisonPage() {
-  const [filter, setFilter] = useState("all");
+  const rows: VendorRow[] = vendors
+    .map((v) => {
+      const c = companies.find((x) => x.slug === v.slug);
+      if (!c) return null;
+      return {
+        slug: v.slug,
+        name: c.name.replace(" (Google Quantum AI)", ""),
+        hq: c.headquarters,
+        technology: c.technology,
+        funding: c.funding,
+        kind: v.kind,
+        modality: v.modality,
+        modalityLabel: modalityInfo[v.modality].label,
+        tags: v.tags,
+        access: v.access,
+        scores: v.scores,
+        chooseIf: v.chooseIf,
+        skipIf: v.skipIf,
+        verify: v.verify,
+        strengths: (c.strengths ?? []).slice(0, 3),
+        challenges: (c.challenges ?? []).slice(0, 3),
+      } as VendorRow;
+    })
+    .filter((r): r is VendorRow => r !== null);
 
-  const filtered = filter === "all" ? vendors : vendors.filter((v) => v.bestFor.includes(filter));
+  const wizardVendors = rows.map((r) => ({
+    slug: r.slug,
+    name: r.name,
+    tags: r.tags,
+    scores: r.scores,
+    kind: r.kind,
+    chooseIf: r.chooseIf,
+  }));
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
 
   return (
     <div className="max-w-content mx-auto px-6 py-14">
-      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">
-        Decision Tool
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Decision Tool</p>
+      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">Which Quantum Vendor Should You Pilot With?</h1>
+      <p className="text-ink-muted max-w-3xl leading-relaxed mb-3">
+        There is no single best quantum computer. The right vendor depends on what you want to do, what you can spend, and how much
+        evidence you need. This guide compares {rows.length} companies on technology, access, strengths and challenges, tells you who
+        each suits, and gives a short playbook for running a pilot you can trust.
       </p>
-      <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">
-        Which Quantum Vendor Should You Pilot With?
-      </h1>
-      <p className="text-ink-muted max-w-2xl mb-8">
-        Filter by your primary use case to see which quantum hardware
-        provider is the most reasonable starting point — an honest,
-        non-commercial comparison.
+      <p className="text-sm text-ink-muted max-w-3xl mb-10">
+        Reviewed {VENDORS_REVIEWED}. Company facts come from our{" "}
+        <Link href="/companies" className="text-quantum hover:underline">company profiles</Link>, which carry their own update dates.
+        Scores and “choose if” advice are editorial judgements, and access terms change often, so check each vendor’s site before you commit.
+        Not investment advice. See our <Link href="/editorial-policy" className="text-quantum hover:underline">editorial policy</Link>.
       </p>
 
-      {/* Filter pills */}
-      <div className="flex flex-wrap gap-2 mb-10">
-        {useCaseFilters.map((f) => (
-          <button
-            key={f.key}
-            onClick={() => setFilter(f.key)}
-            className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
-              filter === f.key
-                ? "bg-quantum text-white border-quantum"
-                : "bg-surface text-ink-muted border-line hover:border-quantum hover:text-quantum"
-            }`}
-          >
-            {f.label}
-          </button>
-        ))}
-      </div>
+      <section className="mb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Find your shortlist</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4">Three questions, and a shortlist of vendors to look at first.</p>
+        <VendorWizard vendors={wizardVendors} />
+      </section>
 
-      {/* Vendor cards */}
-      <div className="space-y-4">
-        {filtered.map((v) => (
-          <div key={v.slug} className="rounded-xl border border-line bg-surface p-6">
-            <div className="flex items-start justify-between gap-3 mb-4">
-              <div>
-                <Link href={`/companies/${v.slug}`} className="font-serif text-xl font-semibold text-ink hover:text-quantum transition-colors">
-                  {v.name}
-                </Link>
-                <p className="font-mono text-xs text-quantum mt-0.5">{v.qubitType}</p>
-              </div>
-              <span className={`font-mono text-[10px] uppercase tracking-wide rounded-full px-2.5 py-1 shrink-0 ${
-                v.pricing === "Free + Paid" ? "text-quantum bg-quantum-50" : "text-ink-muted bg-paper border border-line"
-              }`}>
-                {v.pricing}
-              </span>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4 mb-4">
-              <div>
-                <p className="text-xs text-ink-soft mb-1">Hardware maturity</p>
-                <StarRating value={v.maturity} />
-              </div>
-              <div>
-                <p className="text-xs text-ink-soft mb-1">Ecosystem / docs</p>
-                <StarRating value={v.ecosystemSize} />
-              </div>
-            </div>
-
-            <p className="text-sm text-ink-muted mb-3"><span className="font-medium text-ink">Access: </span>{v.accessModel}</p>
-
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wide text-quantum mb-1">Strengths</p>
-                <p className="text-sm text-ink-muted leading-relaxed">{v.strengths}</p>
-              </div>
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wide text-collapse mb-1">Considerations</p>
-                <p className="text-sm text-ink-muted leading-relaxed">{v.considerations}</p>
-              </div>
-            </div>
-
-            <Link href={`/companies/${v.slug}`} className="text-xs text-quantum hover:underline mt-3 inline-block">
-              View full company profile →
-            </Link>
-          </div>
-        ))}
-      </div>
-
-      {filtered.length === 0 && (
-        <p className="text-ink-muted text-center py-12">No vendors match this filter.</p>
-      )}
-
-      <div className="prose-quantum max-w-2xl mt-10">
-        <h2>How to use this comparison</h2>
-        <p>
-          There's no universally "best" vendor — the right choice depends
-          entirely on your goal. If you're learning or building internal
-          expertise, IBM's free tier and extensive documentation make it
-          the easiest entry point. If you need the highest possible gate
-          fidelity for a research-grade pilot, IonQ or Quantinuum's
-          trapped-ion systems are worth the cost. If your problem is
-          specifically optimization-shaped, D-Wave's quantum annealing
-          approach may outperform gate-based alternatives for that narrow
-          use case. See our{" "}
-          <Link href="/compare" className="text-quantum hover:underline">
-            Compare Processors tool
-          </Link>{" "}
-          for detailed technical specifications once you've narrowed your
-          options.
+      <section className="mb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Compare vendors</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-5">
+          Filter by what you want to do, then tick up to three vendors to see them side by side. The dots score maturity of the offering,
+          size of the surrounding ecosystem, ease of access for learners, and readiness for enterprise customers.
         </p>
-      </div>
+        <VendorExplorer rows={rows} />
+      </section>
 
-      <div className="mt-10 rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
+      <section className="mb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The technologies behind the vendors</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-5">
+          Vendors differ first by how they build a qubit. Each approach has trade-offs, and none has clearly won.
+          For a deeper look, see the <Link href="/hardware" className="text-quantum hover:underline">hardware database</Link>.
+        </p>
+        <div className="grid md:grid-cols-2 gap-4">
+          {order.map((m) => {
+            const i = modalityInfo[m];
+            const names = rows.filter((r) => r.modality === m).map((r) => r.name);
+            return (
+              <div key={m} className="rounded-xl border border-line bg-surface p-5">
+                <h3 className="font-serif text-lg font-semibold text-ink mb-1">{i.label}</h3>
+                <p className="text-sm text-ink-muted leading-relaxed mb-3">{i.how}</p>
+                <p className="font-mono text-[11px] uppercase text-quantum mb-1">Strengths</p>
+                <ul className="list-disc pl-4 text-xs text-ink-muted space-y-1 mb-3">{i.strengths.map((s) => (<li key={s}>{s}</li>))}</ul>
+                <p className="font-mono text-[11px] uppercase text-collapse mb-1">Limits</p>
+                <ul className="list-disc pl-4 text-xs text-ink-muted space-y-1 mb-3">{i.limits.map((s) => (<li key={s}>{s}</li>))}</ul>
+                <p className="text-xs text-ink-muted mb-1"><strong>Suits:</strong> {i.suits}</p>
+                {names.length > 0 && <p className="text-xs text-ink-soft">Here: {names.join(", ")}</p>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-3">How to get access</h2>
+        <div className="space-y-3">
+          {accessRoutes.map((a) => (
+            <div key={a.name} className="rounded-xl border border-line bg-surface p-4">
+              <p className="font-semibold text-ink text-sm mb-1">{a.name}</p>
+              <p className="text-sm text-ink-muted leading-relaxed">{a.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-ink-muted mt-4 leading-relaxed">
+          If you are learning, start with the <Link href="/frameworks" className="text-quantum hover:underline">frameworks guide</Link> and
+          the <Link href="/circuit-builder" className="text-quantum hover:underline">circuit builder</Link>, then try a free tier.
+          Students in India and Singapore can find free routes in our <Link href="/tracks" className="text-quantum hover:underline">country learning tracks</Link>.
+        </p>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">What to weigh when you choose</h2>
+        <div className="overflow-x-auto rounded-xl border border-line">
+          <table className="w-full text-sm">
+            <thead className="bg-surface text-left text-xs font-mono uppercase text-ink-muted">
+              <tr><th className="p-3">Criterion</th><th className="p-3">Weight</th><th className="p-3">What to ask</th></tr>
+            </thead>
+            <tbody>
+              {criteria.map((c) => (
+                <tr key={c.name} className="border-t border-line align-top">
+                  <td className="p-3 text-ink">{c.name}</td>
+                  <td className="p-3 text-ink-muted whitespace-nowrap">{c.weight}</td>
+                  <td className="p-3 text-ink-muted">{c.text}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">How to run a fair pilot</h2>
+        <ol className="space-y-3">
+          {pilotSteps.map((s, i) => (
+            <li key={s.title} className="flex gap-3 rounded-xl border border-line bg-surface p-4">
+              <span className="font-mono text-quantum text-sm shrink-0">{i + 1}</span>
+              <span className="text-sm text-ink-muted leading-relaxed"><strong className="text-ink">{s.title}.</strong> {s.text}</span>
+            </li>
+          ))}
+        </ol>
+        <h3 className="font-semibold text-ink mt-6 mb-2">Common mistakes</h3>
+        <ul className="list-disc pl-5 text-sm text-ink-muted space-y-1">
+          {mistakes.map((m) => (<li key={m}>{m}</li>))}
+        </ul>
+        <p className="text-sm text-ink-muted mt-4">
+          See also <Link href="/industry-readiness" className="text-quantum hover:underline">industry readiness</Link> and{" "}
+          <Link href="/news/how-to-read-quantum-news" className="text-quantum hover:underline">how to read quantum news</Link>.
+        </p>
+      </section>
+
+      <section className="mb-14 max-w-3xl">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-4">Frequently asked questions</h2>
+        <div className="space-y-4">
+          {faq.map((f) => (
+            <div key={f.q}>
+              <h3 className="font-semibold text-ink mb-1">{f.q}</h3>
+              <p className="text-sm text-ink-muted leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Related</p>
         <div className="flex flex-col gap-2 text-sm">
-          <Link href="/compare" className="text-quantum hover:underline">→ Compare Processors (technical specs)</Link>
-          <Link href="/companies" className="text-quantum hover:underline">→ Companies Database</Link>
-          <Link href="/courses" className="text-quantum hover:underline">→ Courses — learn each platform</Link>
+          <Link href="/companies" className="text-quantum hover:underline">→ All company profiles</Link>
+          <Link href="/hardware" className="text-quantum hover:underline">→ Hardware database</Link>
+          <Link href="/compare" className="text-quantum hover:underline">→ Compare quantum technologies</Link>
+          <Link href="/hype-cycle" className="text-quantum hover:underline">→ Hype cycle tracker</Link>
+          <Link href="/investment-tracker" className="text-quantum hover:underline">→ Investment tracker</Link>
         </div>
       </div>
     </div>
   );
-                                  }
-      
+}
