@@ -82,14 +82,55 @@ export default function PrivacyPolicyPage() {
           <Link href="/news" className="text-quantum hover:underline">
             News
           </Link>{" "}
-          page pulls live data from NewsAPI.org, and our{" "}
+          page collects headlines from public news and research feeds, and our{" "}
           <Link href="/jobs" className="text-quantum hover:underline">
             Jobs
           </Link>{" "}
-          page pulls live data from Adzuna. These requests happen from our
-          server, not directly from your browser, so these third parties do
-          not receive your personal information through your use of those
-          pages on our site.
+          and{" "}
+          <Link href="/salary" className="text-quantum hover:underline">
+            Salary
+          </Link>{" "}
+          pages use job data from Adzuna. These requests are made from our
+          server, not from your browser, so these third parties do not
+          receive your personal information through your use of those pages
+          on our site. The full list of sources is on our{" "}
+          <Link href="/data-sources" className="text-quantum hover:underline">
+            Data Sources
+          </Link>{" "}
+          page.
+        </p>
+
+        <h2>Links to other websites</h2>
+        <p>
+          News items, job listings and references link to websites run by
+          others. When you follow a link, you leave QuantumAtlas and that
+          site&apos;s own privacy policy and cookies apply. We do not control
+          those sites.
+        </p>
+
+        <h2>Consent for visitors in Europe and the UK</h2>
+        <p>
+          If you visit from the European Economic Area, the United Kingdom or
+          Switzerland, Google&apos;s consent tools may ask for your choice
+          about cookies and personalised advertising before ads are
+          personalised. You can change your choice at any time using the
+          options Google provides, and you can also manage cookies in your
+          browser settings.
+        </p>
+
+        <h2>How Google uses data from our site</h2>
+        <p>
+          Google explains how it uses data from sites that use its services at{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-quantum hover:underline"
+          >
+            policies.google.com/technologies/partner-sites
+          </a>
+          . Third-party vendors, including Google, use cookies to serve ads
+          based on a user&apos;s previous visits to this and other websites.
         </p>
 
         <h2>What we don't do</h2>
