@@ -63,7 +63,7 @@ const columns = [
       { href: "/grovers-builder", label: "Build Grover's Algorithm" },
       { href: "/entanglement-visualizer", label: "Entanglement Visualizer" },
       { href: "/quiz", label: "Quantum Readiness Quiz" },
-      { href: "/salary", label: "Salary Heatmap" },
+      { href: "/salary", label: "Salary Insights" },
       { href: "/glossary", label: "Acronym Glossary" },
       { href: "/pop-culture", label: "Quantum in Pop Culture" },
       { href: "/search", label: "Search" },
@@ -73,6 +73,8 @@ const columns = [
 
 const legalLinks = [
   { href: "/about", label: "About" },
+  { href: "/editorial-policy", label: "Editorial Policy" },
+  { href: "/data-sources", label: "Data Sources" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms-of-service", label: "Terms of Service" },

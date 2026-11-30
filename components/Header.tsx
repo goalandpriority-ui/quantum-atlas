@@ -112,7 +112,7 @@ const nav: NavItem[] = [
         { href: "/qubit-defender", label: "Qubit Defender 🎮" },
         { href: "/badges", label: "Badges & Achievements" },
         { href: "/quiz", label: "Readiness Quiz" },
-        { href: "/salary", label: "Salary Heatmap" },
+        { href: "/salary", label: "Salary Insights" },
       ],
     ],
   },
@@ -121,9 +121,9 @@ const nav: NavItem[] = [
     label: "Career",
     dropdown: [
       [
-        { href: "/courses", label: "Courses", desc: "10 courses reviewed" },
+        { href: "/courses", label: "Courses", desc: "26 courses reviewed" },
         { href: "/jobs", label: "Jobs", desc: "Live quantum roles" },
-        { href: "/salary", label: "Salary Heatmap" },
+        { href: "/salary", label: "Salary Insights" },
         { href: "/interview-questions", label: "Interview Questions" },
         { href: "/roadmap", label: "Learning Roadmap" },
         { href: "/certification", label: "Get Certified 🎓" },
