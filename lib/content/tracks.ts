@@ -2,6 +2,7 @@ export type TrackLink = { label: string; href: string };
 export type TrackStage = { key: string; label: string; intro: string; steps: string[] };
 export type TrackPhase = { weeks: string; focus: string; do: string[]; links: TrackLink[]; local: string };
 export type TrackProgram = { name: string; what: string; howToJoin: string; check: boolean };
+export type TrackDeepDive = { title: string; paras: string[]; bullets?: string[] };
 export type TrackFunding = { name: string; detail: string; check: boolean };
 
 export type CountryTrack = {
@@ -23,6 +24,8 @@ export type CountryTrack = {
   courseSlugs: string[];
   faq: { q: string; a: string }[];
   sources: { label: string; url: string }[];
+  deepDives: TrackDeepDive[];
+  checklist: string[];
   reviewed: string;
 };
 
@@ -231,7 +234,7 @@ export const tracks: CountryTrack[] = [
       "Ignoring GATE paper choice. If your target programme accepts only certain papers, the wrong choice costs a year.",
       "Applying to one programme only. Seats are few, so have both Indian and overseas options.",
     ],
-    courseSlugs: ["ibm-qiskit-textbook", "mit-quantum-information-science", "microsoft-quantum-katas", "edx-quantum-computing-fundamentals"],
+    courseSlugs: ["nptel-iitm-quantum-algorithms-qiskit", "ibm-basics-of-quantum-information", "quantum-country", "qiskit-global-summer-school", "mit-quantum-information-science", "microsoft-quantum-katas"],
     faq: [
       { q: "Can I get into quantum computing from India without a PhD?", a: "Yes for quantum software, cloud, security and applied roles, where strong classical engineering plus quantum fundamentals is accepted. Research roles at institutes generally need a PhD or a master's with research output." },
       { q: "Which exam do I need for the IISc M.Tech in Quantum Technology?", a: "The programme admits through a valid GATE score followed by an interview. The accepted GATE papers include AE, CS, EC, EE, PH and MA. Confirm the current cycle on the IISc IQTI page." },
@@ -246,7 +249,70 @@ export const tracks: CountryTrack[] = [
       { label: "Wikipedia: National Quantum Mission India", url: "https://en.wikipedia.org/wiki/National_Quantum_Mission_India" },
       { label: "Kashmir Life summary of Parliament information on NQM", url: "https://kashmirlife.net/indias-rs-6003-crore-national-quantum-mission-advances-with-thematic-hubs-and-research-initiatives-387038/" },
     ],
-    reviewed: "November 2026",
+    deepDives: [
+    {
+      "title": "The entrance exams, decoded",
+      "paras": [
+        "Four national exams decide most Indian routes into quantum research. They test fundamentals, not quantum computing itself, so your preparation is mostly physics, mathematics and problem solving. Each exam's official brochure sets the syllabus, dates, eligibility and fees, and these change, so treat this section as orientation and confirm everything on the official site.",
+        "A good plan is to work backwards from the programme you want. IISc's M.Tech in Quantum Technology admits through GATE and an interview, and it lists accepted papers such as AE, CS, EC, EE, PH and MA. That means an electronics or computer science student can aim for it without switching branches, but should pick the paper where they score best."
+      ],
+      "bullets": [
+        "GATE: the route into M.Tech programmes, including IISc's M.Tech in Quantum Technology. Choose your paper by checking which papers the target programme accepts.",
+        "IIT-JAM: entry to M.Sc. programmes at IITs and IISc in subjects such as physics and mathematics. Useful if you want a physics foundation before a PhD.",
+        "CSIR-UGC NET: qualifies candidates for junior research fellowships and lectureship in physical sciences, among other subjects.",
+        "JEST: a screening test used by many research institutes for physics PhD admissions. Check each institute's own cycle.",
+        "What to study for all of them: linear algebra, quantum mechanics basics (states, operators, measurement), probability, and clean problem solving under time limits."
+      ]
+    },
+    {
+      "title": "The NPTEL route: free, recognised and local",
+      "paras": [
+        "NPTEL, the national programme run by the IITs and IISc, hosts free video courses on SWAYAM. Two quantum computing courses are listed there: an IIT Madras course with IBM on quantum algorithms and Qiskit, and a quantum computing course from IIT Kanpur. The IIT Madras course is a four-week programme that includes a linear algebra brush-up, an IBM Quantum Composer and Qiskit lab, Deutsch-Jozsa, Grover and an introduction to error correction and NISQ algorithms.",
+        "Watching and doing assignments is free. NPTEL's certificate comes from a proctored exam that carries a fee, and a certificate from an IIT-run programme is widely understood by Indian employers and admission panels. Treat it as a useful signal, not a substitute for a public project record."
+      ],
+      "bullets": [
+        "Enrol at the start of a run so that assignment deadlines work for you.",
+        "Do the lab weeks on your own computer rather than only watching.",
+        "After the course, rebuild one lab exercise from scratch and publish it."
+      ]
+    },
+    {
+      "title": "How to write to a research group",
+      "paras": [
+        "Most Indian research groups do not advertise every opening. A short, specific email is often the best way to find summer projects or PhD interest. Faculty receive many generic messages, so the ones that stand out are brief and show that you read their work.",
+        "A good email has four parts: who you are in one line, a specific paper or result from the group and one question about it, what you can already do, and what you are asking for. Attach a one-page CV and link to your project record. Wait about two weeks before one polite reminder."
+      ],
+      "bullets": [
+        "Do not send the same message to twenty faculty. Choose five groups and customise each.",
+        "Mention concrete skills: for example, you built a Bell-state circuit and a noise experiment and wrote a short report.",
+        "Be flexible about the project. Groups often need help with simulation, data analysis or experiment setup."
+      ]
+    },
+    {
+      "title": "Choosing between computing, communication, sensing and materials",
+      "paras": [
+        "The four national hubs correspond to four career directions. Quantum computing at IISc suits students strong in mathematics and algorithms. Quantum communication at IIT Madras with C-DOT suits students with optics, networking or cryptography interest and connects to national secure-communication work. Quantum sensing and metrology at IIT Bombay suits experimental physicists and instrumentation engineers. Quantum materials and devices at IIT Delhi suits materials, fabrication and semiconductor students.",
+        "If you are unsure, remember that the foundation is shared. A year of solid linear algebra, quantum mechanics and a few circuits projects keeps all four directions open, and you can choose a thrust later, as the IISc M.Tech itself does after the first semester."
+      ],
+      "bullets": [
+        "Computing: algorithms, error correction, compilers, simulation.",
+        "Communication: QKD, quantum networks, post-quantum cryptography.",
+        "Sensing: atomic clocks, magnetometers, gravimeters, imaging.",
+        "Materials and devices: superconducting circuits, photonic chips, spin qubits."
+      ]
+    }
+  ],
+  checklist: [
+    "I can multiply 2x2 complex matrices and find eigenvalues",
+    "I can explain superposition and measurement in my own words",
+    "I built a Bell-state circuit and measured it 1,000 times",
+    "I know which GATE or JAM paper fits my target programme",
+    "I read two papers from a target group and wrote a paragraph on each",
+    "I have one public project with a README on GitHub",
+    "I shortlisted five groups, programmes or employers",
+    "I have a draft email to one research group"
+  ],
+  reviewed: "November 2026",
   },
 
   /* ─────────────────────────── SINGAPORE ─────────────────────────── */
@@ -445,7 +511,7 @@ export const tracks: CountryTrack[] = [
       "Ignoring applied roles. The national hub targets finance, drug discovery and logistics, so applied skills are valued.",
       "Assuming passes and visas stay the same. Check current rules before each decision.",
     ],
-    courseSlugs: ["ibm-qiskit-textbook", "mit-quantum-information-science", "microsoft-quantum-katas", "coursera-quantum-computing"],
+    courseSlugs: ["sit-quantum-foundations-algorithms", "sutd-introduction-to-quantum-computing", "ibm-basics-of-quantum-information", "qiskit-global-summer-school", "quantum-country", "mit-quantum-information-science"],
     faq: [
       { q: "What is Singapore's National Quantum Strategy?", a: "A programme announced on 30 May 2024 with about S$300 million over five years, covering a processor initiative, a sensor programme, a national computing hub, scholarships and CQT as a flagship centre." },
       { q: "Are there fully funded quantum scholarships in Singapore?", a: "Yes, the National Quantum Scholarships Scheme is described as fully funded master's and PhD scholarships with stipends, research allowances and industry attachments. Check nqo.sg for current eligibility and deadlines." },
@@ -459,7 +525,67 @@ export const tracks: CountryTrack[] = [
       { label: "NRF chairman speech at Quanta School launch", url: "https://www.nrf.gov.sg/files/NRF_Chairman_Speech_at_the_Quanta_School_Launch.pdf" },
       { label: "The Quantum Insider: Singapore invests S$300 million", url: "https://thequantuminsider.com/2024/05/30/singapore-invests-s300-million-in-national-quantum-strategy/" },
     ],
-    reviewed: "November 2026",
+    deepDives: [
+    {
+      "title": "Reading the national strategy as a learner",
+      "paras": [
+        "A strategy document is only useful if you can map it to your own plan. Singapore's strategy has four programmes, and each rewards a different background. The processor initiative needs people who can build and control atoms, ions, lasers and electronics. The sensor programme needs physicists and engineers in navigation, timing and instrumentation. The computing hub needs people who can translate real problems in finance, drug discovery and logistics into quantum or hybrid algorithms. The scholarships scheme is the main pipeline for graduate students.",
+        "The government states a goal of up to 100 master's and up to 100 PhD graduates over five years. Against about 200 researchers and 150 PhD candidates at announcement, that is a large relative expansion, which suggests that a prepared applicant has a real chance, but that the process will be selective."
+      ],
+      "bullets": [
+        "Hardware and control: choose physics, electrical engineering, photonics.",
+        "Sensing: choose physics, mechanical or electrical engineering, geoscience.",
+        "Applied computing: choose computer science, mathematics, quantitative finance, chemistry.",
+        "Policy and ecosystem: choose public policy, economics, technology management."
+      ]
+    },
+    {
+      "title": "Short courses and funding: what we verified",
+      "paras": [
+        "Singapore has several professional short courses. We checked two. SUTD Academy offers a two-day Introduction to Quantum Computing that lists basic mathematics and some computer science understanding as prerequisites. At the time of review the page showed no scheduled dates and did not list fees.",
+        "The Singapore Institute of Technology's SITLEARN lists Quantum Foundations and Algorithms, a 60-hour blended course. The run we saw was 14 September to 10 December 2026 with a Certificate of Attainment. The fee was S$7,194 before funding. Singapore citizens under 40 and PRs were listed as 70 percent funded (about S$2,158 to pay), citizens over 40 under a SkillsFuture scheme as 90 percent funded (about S$838), and non-Singapore citizens as not eligible. The page also said there were no upcoming runs, so confirm with SIT."
+      ],
+      "bullets": [
+        "If you are a citizen or PR, compare funded courses before paying full price.",
+        "If you are not eligible for funding, free courses from IBM, NPTEL-style university material and Quantum Country cover similar content.",
+        "Always ask for the current fee, dates and funding rules in writing."
+      ]
+    },
+    {
+      "title": "How to get noticed in a small ecosystem",
+      "paras": [
+        "When a field has a few hundred people, hiring and admission committees often know each other. That makes reputation and clarity matter more than volume. Applying to many places with the same generic statement is less effective than doing three things well.",
+        "First, build a short, public record of your work. Second, ask someone who has seen you work to write a specific reference. Third, learn to explain your interest in one sentence that links to a national programme, such as neutral-atom processors or optical clocks."
+      ],
+      "bullets": [
+        "Attend public talks and seminars from CQT, NUS and other institutions when open to the public.",
+        "Write a one-page summary of a recent paper and share it with the group you are interested in.",
+        "Practise a two-minute explanation of what you built and why."
+      ]
+    },
+    {
+      "title": "For schools and educators",
+      "paras": [
+        "Quanta School is a quantum science exhibition at Science Centre Singapore launched on 30 September 2025, with exhibits designed with CQT. It targets schools, students and families and is part of the global International Year of Quantum Science and Technology. Teachers can combine a visit with our single-qubit lessons and calculators for classroom follow-up."
+      ],
+      "bullets": [
+        "Pre-visit: introduce qubits and superposition with the single-qubit calculators.",
+        "Post-visit: let students explore entanglement and the CHSH test calculator.",
+        "Confirm opening hours and bookings with Science Centre Singapore."
+      ]
+    }
+  ],
+  checklist: [
+    "I can explain what a qubit is without jargon",
+    "I built a Bell-state circuit and ran 1,000 shots",
+    "I read the Singapore National Quantum Strategy summary",
+    "I know which programme (processors, sensors, computing hub, scholarships) fits me",
+    "I chose a research direction and wrote a one-page note",
+    "I identified one referee who has seen my work",
+    "I checked NQO and CQT pages for current calls",
+    "I checked fees, dates and funding for any short course I want"
+  ],
+  reviewed: "November 2026",
   },
 
   /* ──────────────────────────── UNITED STATES ──────────────────────────── */
@@ -664,7 +790,7 @@ export const tracks: CountryTrack[] = [
       "Assuming a quantum master's guarantees a job. Employers hire for skills and evidence, not degree names.",
       "Citing the reauthorization bill as law without checking its current status.",
     ],
-    courseSlugs: ["ibm-qiskit-textbook", "mit-quantum-information-science", "stanford-quantum-computer-science", "harvard-quantum-mechanics-applications"],
+    courseSlugs: ["ibm-basics-of-quantum-information", "uchicagox-intro-quantum-computing", "aws-braket-learning-plan", "quantum-country", "mit-quantum-information-science", "stanford-quantum-computer-science"],
     faq: [
       { q: "What is the National Quantum Initiative?", a: "A federal programme created by the National Quantum Initiative Act of 2018 to coordinate quantum research and development across agencies such as NSF, DOE, NIST and NASA. A reauthorization is moving through Congress, so check the current status." },
       { q: "Which US centers are funded by DOE?", a: "Five National QIS Research Centers: C2QA (Brookhaven), SQMS (Fermilab), Q-NEXT (Argonne), the Quantum Systems Accelerator (Lawrence Berkeley) and the Quantum Science Center (Oak Ridge). DOE announced $625 million to renew them in November 2025." },
@@ -678,7 +804,70 @@ export const tracks: CountryTrack[] = [
       { label: "House Science Committee: NQI Reauthorization Act markup", url: "https://republicans-science.house.gov/2026/4/full-committee-markup-of-the-national-quantum-intiative-reauthorization-act" },
       { label: "Congress.gov: S. 3597 (NQI Reauthorization Act of 2026)", url: "https://www.congress.gov/119/bills/s3597/BILLS-119s3597is.htm" },
     ],
-    reviewed: "November 2026",
+    deepDives: [
+    {
+      "title": "A typical PhD application timeline",
+      "paras": [
+        "US PhD applications follow a predictable annual cycle. Exact dates differ by university and department, so check each programme, but the pattern is similar. Starting a year early makes a large difference because research experience and recommendation letters take time to build.",
+        "Most programmes in physics, electrical engineering and computer science have deadlines between December and January for admission the following autumn, interviews or visit days in the winter and early spring, and a widely used decision date around mid April. Confirm the dates for each school."
+      ],
+      "bullets": [
+        "Spring and summer before applying: research experience through an REU, national laboratory internship or a university project.",
+        "Late summer: choose 8 to 12 faculty and read their recent papers. Draft your statement.",
+        "Autumn: ask recommenders early, take any required tests, and email faculty if the programme allows it.",
+        "Winter: submit applications and respond to interviews.",
+        "Spring: compare funding offers, visit, and decide."
+      ]
+    },
+    {
+      "title": "How the federal programmes map to your path",
+      "paras": [
+        "The programmes in the news correspond to concrete places you can go. DOE's five research centers (C2QA, SQMS, Q-NEXT, QSA and QSC) are led by national laboratories and partner with universities and companies, so they offer lab internships, postdoc positions and graduate collaborations. NSF's Quantum Leap Challenge Institutes are university-based and fund graduate students and postdocs. NIST runs standards work, and finalised its first post-quantum cryptography standards in August 2024, which is why security migration is a growing source of jobs.",
+        "If you are an undergraduate, the practical route is an internship or REU at one of these places. If you are a PhD applicant, read the institutes' member lists and target groups there. If you are a working engineer, post-quantum migration and cloud tooling are the most accessible entry points."
+      ],
+      "bullets": [
+        "Undergraduate: REU and laboratory internships.",
+        "PhD applicant: faculty in NSF institutes and DOE-centre partner universities.",
+        "Postdoc: DOE centres and company research teams.",
+        "Engineer: security migration, compilers, simulation and cloud platforms."
+      ]
+    },
+    {
+      "title": "Learning on a budget in the United States",
+      "paras": [
+        "You can reach a strong level without paying. IBM Quantum Learning's courses are free, Quantum Country is free, and Amazon's Braket learning plan and badge are free. If you want a university certificate and can pay, the UChicagoX professional certificate in quantum computing for everyone was listed at $358.20 discounted from $398 for roughly three months at 3 to 5 hours a week.",
+        "A sensible budget plan is to finish two free courses, build two projects, and only then decide whether a paid certificate adds anything for your goals. For graduate applications, research experience and letters matter more than certificates."
+      ],
+      "bullets": [
+        "Free: IBM Basics of Quantum Information, Qiskit Global Summer School recordings, Quantum Country.",
+        "Low cost: AWS Braket badge for developers on AWS.",
+        "Paid: UChicagoX certificate if a university name helps you."
+      ]
+    },
+    {
+      "title": "International students: planning around visas and citizenship rules",
+      "paras": [
+        "Many people in US quantum research are international, but some roles have restrictions. Positions at certain national laboratories and defence-related employers may require US citizenship or permanent residency, and some fellowships have citizenship rules. Read every posting's eligibility section, and ask your university's international office about work authorisation such as OPT before you accept an offer.",
+        "Because rules change, avoid relying on forums. Use official government pages and your institution's advisers."
+      ],
+      "bullets": [
+        "Check citizenship requirements before investing time in an application.",
+        "Prefer groups with a history of hosting international students.",
+        "Keep copies of offer letters and funding terms."
+      ]
+    }
+  ],
+  checklist: [
+    "I can multiply 2x2 complex matrices and find eigenvalues",
+    "I built a Bell-state circuit and ran it on a simulator",
+    "I completed one IBM or Quantum Country course",
+    "I identified 8 to 12 faculty whose papers I read",
+    "I have a draft statement or project write-up",
+    "I know the REU or internship deadlines",
+    "I checked the citizenship rules for fellowships and internships",
+    "I have a recommender who has seen my research"
+  ],
+  reviewed: "November 2026",
   },
 ];
 
