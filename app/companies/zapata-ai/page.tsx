@@ -1,19 +1,12 @@
-import { companies } from "@/lib/content/companies";
 import CompanyPage from "@/components/CompanyPage";
+import { getCompanyBySlug } from "@/lib/content/companies";
+import { companyMetadata } from "@/lib/pageMeta";
 import { notFound } from "next/navigation";
 
+export const metadata = companyMetadata("zapata-ai");
+
 export default function Page() {
-  const company = companies.find((c) => c.slug === "zapata-ai");
+  const company = getCompanyBySlug("zapata-ai");
   if (!company) return notFound();
   return <CompanyPage company={company} />;
 }
-
-export async function generateMetadata() {
-  const company = companies.find((c) => c.slug === "zapata-ai");
-  if (!company) return {};
-  return {
-    title: company.name,
-    description: company.summary,
-  };
-}
-
