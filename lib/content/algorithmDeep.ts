@@ -9,6 +9,16 @@ import { quantumFourierTransform } from "./deepAlgo/quantum-fourier-transform";
 import { deutschJozsa } from "./deepAlgo/deutsch-jozsa";
 import { bernsteinVazirani } from "./deepAlgo/bernstein-vazirani";
 import { simonsAlgorithm } from "./deepAlgo/simons-algorithm";
+import { quantumAmplitudeAmplification } from "./deepAlgo/quantum-amplitude-amplification";
+import { quantumAmplitudeEstimation } from "./deepAlgo/quantum-amplitude-estimation";
+import { quantumCounting } from "./deepAlgo/quantum-counting";
+import { bb84Protocol } from "./deepAlgo/bb84-protocol";
+import { e91Protocol } from "./deepAlgo/e91-protocol";
+import { bosonSampling } from "./deepAlgo/boson-sampling";
+import { quantumSupremacySampling } from "./deepAlgo/quantum-supremacy-sampling";
+import { quantumTeleportationProtocol } from "./deepAlgo/quantum-teleportation-protocol";
+import { adiabaticQuantumComputation } from "./deepAlgo/adiabatic-quantum-computation";
+import { quantumAnnealing } from "./deepAlgo/quantum-annealing";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -22,4 +32,14 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "deutsch-jozsa": deutschJozsa,
   "bernstein-vazirani": bernsteinVazirani,
   "simons-algorithm": simonsAlgorithm,
+  "quantum-amplitude-amplification": quantumAmplitudeAmplification,
+  "quantum-amplitude-estimation": quantumAmplitudeEstimation,
+  "quantum-counting": quantumCounting,
+  "bb84-protocol": bb84Protocol,
+  "e91-protocol": e91Protocol,
+  "boson-sampling": bosonSampling,
+  "quantum-supremacy-sampling": quantumSupremacySampling,
+  "quantum-teleportation-protocol": quantumTeleportationProtocol,
+  "adiabatic-quantum-computation": adiabaticQuantumComputation,
+  "quantum-annealing": quantumAnnealing,
 };
