@@ -11,6 +11,16 @@ import { people } from "@/lib/content/people";
 import { hypeItems } from "@/lib/content/hypeCycle";
 import { readiness } from "@/lib/content/industryReadiness";
 import { gates } from "@/lib/content/gates";
+import { guides as groverGuides } from "@/lib/content/groverGuides";
+import { guides as entangleGuides } from "@/lib/content/entangleGuides";
+import { guides as blochGuides } from "@/lib/content/blochGuides";
+import { guides as shorGuides } from "@/lib/content/shorGuides";
+import { guides as bb84Guides } from "@/lib/content/bb84Guides";
+import { guides as ecGuides } from "@/lib/content/errorCorrectionGuides";
+import { guides as teleportGuides } from "@/lib/content/teleportGuides";
+import { guides as converterGuides } from "@/lib/content/converterGuides";
+import { guides as noiseGuides } from "@/lib/content/noiseGuides";
+import { guides as variationalGuides } from "@/lib/content/variationalGuides";
 import { examples as circuitExamples } from "@/lib/content/circuitLibrary";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
@@ -77,6 +87,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/quiz", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/salary", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/circuit-builder", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/bloch-sphere", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/shors-algorithm-lab", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/bb84-quantum-key-lab", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/quantum-error-correction-lab", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/quantum-teleportation-lab", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/quantum-circuit-converter", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/quantum-noise-lab", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/vqe-qaoa-playground", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/circuit-builder/gates", priority: 0.6, changeFrequency: "monthly" as const },
     { url: "/circuit-builder/examples", priority: 0.6, changeFrequency: "monthly" as const },
     { url: "/guide/quantum-computing-complete-guide", priority: 0.8, changeFrequency: "monthly" as const },
@@ -175,6 +193,76 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.5,
   }));
+  const groverPages = groverGuides.map((g) => ({
+    url: `${BASE_URL}/grovers-builder/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const entanglePages = entangleGuides.map((g) => ({
+    url: `${BASE_URL}/entanglement-visualizer/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const blochPages = blochGuides.map((g) => ({
+    url: `${BASE_URL}/bloch-sphere/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const shorPages = shorGuides.map((g) => ({
+    url: `${BASE_URL}/shors-algorithm-lab/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const bb84Pages = bb84Guides.map((g) => ({
+    url: `${BASE_URL}/bb84-quantum-key-lab/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const ecPages = ecGuides.map((g) => ({
+    url: `${BASE_URL}/quantum-error-correction-lab/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const teleportPages = teleportGuides.map((g) => ({
+    url: `${BASE_URL}/quantum-teleportation-lab/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const converterPages = converterGuides.map((g) => ({
+    url: `${BASE_URL}/quantum-circuit-converter/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const noisePages = noiseGuides.map((g) => ({
+    url: `${BASE_URL}/quantum-noise-lab/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const variationalPages = variationalGuides.map((g) => ({
+    url: `${BASE_URL}/vqe-qaoa-playground/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const readinessPages = readiness.map((r) => ({
     url: `${BASE_URL}/industry-readiness/${r.slug}`,
     lastModified: now,
@@ -267,6 +355,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hypePages,
     ...readinessPages,
     ...gatePages,
+    ...groverPages,
+    ...entanglePages,
+    ...blochPages,
+    ...shorPages,
+    ...bb84Pages,
+    ...ecPages,
+    ...teleportPages,
+    ...converterPages,
+    ...noisePages,
+    ...variationalPages,
     ...circuitExamplePages,
   ];
 }
