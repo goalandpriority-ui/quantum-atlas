@@ -411,5 +411,4 @@ export function circuit(n: number, cols: Op[][], init?: number[]): Circuit {
   const i = init ? [...init] : [];
   while (i.length < n) i.push(0);
   return { n, init: i, cols };
-        }
-  
+}
