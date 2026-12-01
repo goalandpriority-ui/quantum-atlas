@@ -1,19 +1,12 @@
-import { companies } from "@/lib/content/companies";
 import CompanyPage from "@/components/CompanyPage";
+import { getCompanyBySlug } from "@/lib/content/companies";
+import { companyMetadata } from "@/lib/pageMeta";
 import { notFound } from "next/navigation";
 
+export const metadata = companyMetadata("strangeworks");
+
 export default function Page() {
-  const company = companies.find((c) => c.slug === "strangeworks");
+  const company = getCompanyBySlug("strangeworks");
   if (!company) return notFound();
   return <CompanyPage company={company} />;
 }
-
-export async function generateMetadata() {
-  const company = companies.find((c) => c.slug === "strangeworks");
-  if (!company) return {};
-  return {
-    title: company.name,
-    description: company.summary,
-  };
-}
-
