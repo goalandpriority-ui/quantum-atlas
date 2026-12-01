@@ -21,6 +21,7 @@ import { guides as teleportGuides } from "@/lib/content/teleportGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { guides as noiseGuides } from "@/lib/content/noiseGuides";
 import { guides as variationalGuides } from "@/lib/content/variationalGuides";
+import { entries as popEntries } from "@/lib/content/popCulture";
 import { examples as circuitExamples } from "@/lib/content/circuitLibrary";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
@@ -263,6 +264,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  const popPages = popEntries.map((e) => ({
+    url: `${BASE_URL}/pop-culture/${e.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const readinessPages = readiness.map((r) => ({
     url: `${BASE_URL}/industry-readiness/${r.slug}`,
     lastModified: now,
@@ -365,6 +373,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...converterPages,
     ...noisePages,
     ...variationalPages,
+    ...popPages,
     ...circuitExamplePages,
   ];
 }
