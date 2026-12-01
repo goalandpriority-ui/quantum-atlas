@@ -1,0 +1,847 @@
+export const FRAMEWORKS_REVIEWED = "December 2026";
+
+export type Criterion = "beginner" | "qml" | "ibmHw" | "googleHw" | "multiHw" | "gpuSim" | "compile" | "ft" | "control";
+export const CRITERIA: { id: Criterion; label: string; note: string }[] = [
+  { id: "beginner", label: "Beginner friendliness", note: "Documentation, tutorials and community size" },
+  { id: "qml", label: "Quantum machine learning", note: "Gradients and links to ML libraries" },
+  { id: "ibmHw", label: "IBM hardware", note: "Direct or well-supported route to IBM devices" },
+  { id: "googleHw", label: "Google hardware", note: "Route to Google Quantum AI devices" },
+  { id: "multiHw", label: "Many hardware providers", note: "One codebase, several providers" },
+  { id: "gpuSim", label: "GPU simulation", note: "Fast simulation of larger circuits" },
+  { id: "compile", label: "Circuit compilation", note: "Optimising and mapping circuits to devices" },
+  { id: "ft", label: "Fault-tolerant planning", note: "Resource estimation for error-corrected machines" },
+  { id: "control", label: "Low-level control", note: "Fine control of noise, topology and gates" },
+];
+
+export type Fw = {
+  slug: string;
+  name: string;
+  short: string;
+  maker: string;
+  language: string;
+  ownLanguage: boolean;
+  license: string;
+  difficulty: "Beginner-friendly" | "Moderate" | "Steep";
+  tagline: string;
+  overview: string[];
+  philosophy: string[];
+  concepts: { term: string; text: string }[];
+  strengths: string[];
+  weaknesses: string[];
+  ecosystem: string[];
+  hardware: string;
+  bestFor: string[];
+  notFor: string[];
+  pitfalls: string[];
+  path: string[];
+  install: string;
+  bell: string;
+  bellNote: string;
+  extraTitle: string;
+  extra: string;
+  extraNote: string;
+  cheat: { create: string; h: string; cx: string; measure: string; run: string };
+  scores: Record<Criterion, number>;
+  faq: { q: string; a: string }[];
+  sources: { label: string; href?: string }[];
+  learn: { label: string; href: string }[];
+};
+
+export const frameworks: Fw[] = [
+  {
+    slug: "qiskit",
+    name: "Qiskit",
+    short: "Qiskit",
+    maker: "IBM",
+    language: "Python (with a Rust core)",
+    ownLanguage: false,
+    license: "Open source (Apache 2.0 per its repository; check)",
+    difficulty: "Beginner-friendly",
+    tagline: "The most widely used framework, with the broadest learning material and the most direct route to IBM hardware.",
+    overview: [
+      "Qiskit is IBM’s open-source quantum software development kit. You build circuits with a QuantumCircuit object, compile (transpile) them for a target device, and run them on a simulator or on IBM hardware through the Qiskit Runtime service.",
+      "Its main strength is breadth. There are more tutorials, courses, Stack Exchange answers and third-party packages for Qiskit than for any other framework in this comparison, and IBM provides free access to some of its devices for learners.",
+    ],
+    philosophy: [
+      "A circuit is an explicit object you build gate by gate.",
+      "Hardware runs go through primitives: Sampler returns measurement counts, Estimator returns expectation values.",
+      "A transpiler adapts every circuit to a particular device’s gates and connectivity.",
+    ],
+    concepts: [
+      { term: "QuantumCircuit", text: "The central object. You add gates with methods such as h, cx and measure." },
+      { term: "Transpiler", text: "A set of passes that rewrite the circuit for a device’s native gates and qubit layout." },
+      { term: "Primitives (Sampler and Estimator)", text: "The standard way to run circuits on IBM hardware. The older V1 primitives were removed in Qiskit 2.0." },
+      { term: "Aer", text: "A separate package, qiskit-aer, with fast simulators and noise models." },
+    ],
+    strengths: [
+      "Largest community and ecosystem in this comparison",
+      "Extensive documentation, courses and a large body of examples",
+      "Direct route to IBM Quantum devices",
+      "A mature transpiler with many optimisation passes",
+      "Noise models and simulators through Aer",
+    ],
+    weaknesses: [
+      "Strongly oriented to IBM’s hardware and workflow",
+      "Major releases have removed features, so older tutorials often break",
+      "The split between the core SDK, Aer and Runtime packages confuses newcomers",
+      "Qiskit’s bit-order convention, with qubit 0 on the right, surprises people coming from other tools",
+    ],
+    ecosystem: [
+      "qiskit-aer: simulators and noise models",
+      "qiskit-ibm-runtime: running on IBM hardware",
+      "Application packages for chemistry, optimisation and machine learning, which have been reorganised over time; check the current docs",
+      "OpenQASM 2 and 3 import and export",
+    ],
+    hardware: "IBM Quantum devices through Qiskit Runtime are the native target. Other providers are reached through separate provider packages, for example a Braket provider. Check IBM’s documentation for the current device list and plans.",
+    bestFor: ["Learning quantum computing for the first time", "Running on IBM devices", "Circuit optimisation and transpilation work", "Following the largest set of existing tutorials"],
+    notFor: ["Work that must run on Google hardware", "Teams that want a single API across many hardware vendors"],
+    pitfalls: [
+      "Old code that imports execute, uses c_if, or relies on pulse-level control no longer runs on current releases. Qiskit 2.0 removed, among other things, BackendV1, qiskit.pulse, c_if and the V1 primitives.",
+      "Results are printed with qubit 0 as the rightmost bit. The Bit-order tab of this site’s Circuit Converter shows the difference.",
+      "Install qiskit-aer separately for local simulation.",
+      "A tutorial written for Qiskit 0.x may use a package layout that no longer exists, so check its version first.",
+    ],
+    path: [
+      "Install qiskit and qiskit-aer and build the Bell circuit below.",
+      "Learn the gate set and the bit-order convention.",
+      "Run a circuit with the local simulator, then transpile it for a device.",
+      "Try the Estimator primitive on a small observable.",
+    ],
+    install: "pip install qiskit qiskit-aer",
+    bell: `from qiskit import QuantumCircuit
+from qiskit_aer import AerSimulator
+
+qc = QuantumCircuit(2, 2)
+qc.h(0)                      # Hadamard on qubit 0
+qc.cx(0, 1)                  # CNOT: qubit 0 controls qubit 1
+qc.measure([0, 1], [0, 1])
+
+sim = AerSimulator()
+counts = sim.run(qc, shots=1000).result().get_counts()
+print(counts)                # about half '00' and half '11'`,
+    bellNote: "Written from the documented API, not executed in this site’s build environment. Check it against the version you install.",
+    extraTitle: "Expectation value with an Estimator",
+    extra: `from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorEstimator
+from qiskit.quantum_info import SparsePauliOp
+
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)                  # no measurements for an Estimator
+
+observable = SparsePauliOp("ZZ")
+job = StatevectorEstimator().run([(qc, observable)])
+print(job.result()[0].data.evs)   # 1.0 for the Bell state`,
+    extraNote: "The exact expectation of Z⊗Z on the Bell state is 1. On hardware you would use the Runtime Estimator instead of the local one.",
+    cheat: { create: "QuantumCircuit(2, 2)", h: "qc.h(0)", cx: "qc.cx(0, 1)", measure: "qc.measure([0, 1], [0, 1])", run: "AerSimulator().run(qc, shots=1000)" },
+    scores: { beginner: 3, qml: 1, ibmHw: 3, googleHw: 0, multiHw: 1, gpuSim: 1, compile: 3, ft: 1, control: 2 },
+    faq: [
+      { q: "Is Qiskit only for IBM hardware?", a: "No. It runs on local simulators and can reach other providers through extra packages, but IBM devices are its best-supported target." },
+      { q: "Why do old Qiskit tutorials fail?", a: "Qiskit has removed deprecated features across major releases, including in 1.0 and 2.0. Match the tutorial’s version or update the code." },
+      { q: "Is Qiskit free?", a: "The software is open source. IBM’s cloud access has free and paid plans that change, so check the current terms." },
+    ],
+    sources: [
+      { label: "Qiskit SDK 2.0 release notes", href: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0" },
+      { label: "IBM Quantum Platform documentation", href: "https://quantum.cloud.ibm.com/docs" },
+    ],
+    learn: [{ label: "Your first Qiskit circuit", href: "/learn/your-first-qiskit-circuit" }, { label: "Circuit Converter", href: "/quantum-circuit-converter" }, { label: "Circuit Builder", href: "/circuit-builder" }],
+  },
+  {
+    slug: "cirq",
+    name: "Cirq",
+    short: "Cirq",
+    maker: "Google Quantum AI",
+    language: "Python",
+    ownLanguage: false,
+    license: "Open source (Apache 2.0 per its repository; check)",
+    difficulty: "Moderate",
+    tagline: "A hardware-aware library that gives fine control over qubit placement, timing and noise.",
+    overview: [
+      "Cirq is Google Quantum AI’s open-source Python library. It was designed for noisy, intermediate-scale devices, so it puts physical details such as qubit layout, moments of simultaneous gates and noise channels in front of the programmer.",
+      "It is a favourite for research code that needs to say exactly where gates go and what noise acts on them, and it is the natural framework for Google’s own hardware experiments.",
+    ],
+    philosophy: [
+      "Qubits are objects with a position, such as LineQubit and GridQubit, not just numbers.",
+      "A circuit is a list of Moments, each holding gates that act at the same time.",
+      "Simulation and noise are first-class, with a clean way to attach noise models.",
+    ],
+    concepts: [
+      { term: "Qubit objects", text: "LineQubit, GridQubit and NamedQubit describe where a qubit lives." },
+      { term: "Moment", text: "A slice of the circuit where gates run in parallel." },
+      { term: "Measurement keys", text: "Each measurement has a key that labels its results." },
+      { term: "Simulators", text: "cirq.Simulator for pure states and cirq.DensityMatrixSimulator for noisy ones." },
+    ],
+    strengths: [
+      "Direct control of qubit layout and gate timing",
+      "Clear model for noise and density-matrix simulation",
+      "Clean, readable circuit objects",
+      "The framework used with Google’s hardware work",
+      "Companion simulators such as qsim for faster runs",
+    ],
+    weaknesses: [
+      "Smaller community and fewer beginner resources than Qiskit",
+      "More boilerplate for common tasks",
+      "Access to Google hardware is limited",
+      "Fewer high-level application packages",
+    ],
+    ecosystem: [
+      "cirq-google: Google devices and calibration data",
+      "qsim and qsimcirq: faster simulators",
+      "OpenFermion: a related library for chemistry problems",
+      "Import from and export to OpenQASM",
+    ],
+    hardware: "Google Quantum AI hardware is the native target, with limited access. Some other providers have Cirq integrations. Check Google’s documentation for what is currently available to outside users.",
+    bestFor: ["Research that needs explicit qubit placement and noise", "Learning how circuits map to device layouts", "Working with Google’s published experiments", "Code that reads like the circuit diagram"],
+    notFor: ["First-time learners who want the most tutorials", "Projects that must run on IBM hardware without extra glue"],
+    pitfalls: [
+      "A circuit run with simulator.run needs measurements, or there is nothing to return. Use simulate when you want the final state.",
+      "Qubits are objects. Using the wrong qubit type can fail when a circuit is validated for a device.",
+      "Different libraries print results in different bit orders. Cirq prints the first qubit on the left.",
+      "cirq-google and the core package are separate installs.",
+    ],
+    path: [
+      "Install cirq and build the Bell circuit below.",
+      "Print the circuit and read its moments.",
+      "Add a noise channel with the density-matrix simulator.",
+      "Place the circuit on GridQubits and explore device constraints.",
+    ],
+    install: "pip install cirq",
+    bell: `import cirq
+
+q0, q1 = cirq.LineQubit.range(2)
+circuit = cirq.Circuit(
+    cirq.H(q0),
+    cirq.CNOT(q0, q1),
+    cirq.measure(q0, q1, key="m"),
+)
+
+result = cirq.Simulator().run(circuit, repetitions=1000)
+print(result.histogram(key="m"))   # counts of 0 and 3 (the bit strings 00 and 11)`,
+    bellNote: "The histogram key is the measured bits read as an integer, so 00 appears as 0 and 11 as 3. Not executed in this site’s build environment; check it against your installed version.",
+    extraTitle: "A noisy simulation",
+    extra: `import cirq
+
+q0, q1 = cirq.LineQubit.range(2)
+circuit = cirq.Circuit(
+    cirq.H(q0),
+    cirq.CNOT(q0, q1),
+    cirq.measure(q0, q1, key="m"),
+)
+
+noisy = cirq.DensityMatrixSimulator(noise=cirq.depolarize(0.05))
+print(noisy.run(circuit, repetitions=1000).histogram(key="m"))
+# some 01 and 10 results (1 and 2) now appear`,
+    extraNote: "Depolarising noise is applied after each gate, so wrong results appear. The Noise and Decoherence Lab on this site explains the channel.",
+    cheat: { create: "q0, q1 = cirq.LineQubit.range(2)", h: "cirq.H(q0)", cx: "cirq.CNOT(q0, q1)", measure: "cirq.measure(q0, q1, key=\"m\")", run: "cirq.Simulator().run(c, repetitions=1000)" },
+    scores: { beginner: 1, qml: 1, ibmHw: 0, googleHw: 3, multiHw: 1, gpuSim: 1, compile: 2, ft: 1, control: 3 },
+    faq: [
+      { q: "Is Cirq harder than Qiskit?", a: "It asks you to think about qubits and moments explicitly, which some people find clearer and others find heavier. There are fewer beginner resources." },
+      { q: "Can I run Cirq on IBM hardware?", a: "Not directly. You would convert the circuit, for example through OpenQASM, and run it with another tool." },
+      { q: "What is qsim?", a: "A separate high-performance simulator that works with Cirq." },
+    ],
+    sources: [
+      { label: "Cirq documentation", href: "https://quantumai.google/cirq" },
+      { label: "Cirq repository", href: "https://github.com/quantumlib/Cirq" },
+    ],
+    learn: [{ label: "Noise and Decoherence Lab", href: "/quantum-noise-lab" }, { label: "Circuit Converter", href: "/quantum-circuit-converter" }, { label: "Reading a circuit diagram", href: "/learn/reading-a-quantum-circuit-diagram" }],
+  },
+  {
+    slug: "pennylane",
+    name: "PennyLane",
+    short: "PennyLane",
+    maker: "Xanadu",
+    language: "Python",
+    ownLanguage: false,
+    license: "Open source (Apache 2.0 per its repository; check)",
+    difficulty: "Moderate",
+    tagline: "A differentiable-programming framework for quantum machine learning and variational algorithms.",
+    overview: [
+      "PennyLane treats a quantum circuit as a function you can differentiate. You write a circuit inside a decorated Python function, called a QNode, and PennyLane can compute gradients of its output, which makes it the natural tool for training circuits.",
+      "It is hardware-agnostic by design. The same QNode can run on its own simulators or, through plugins, on devices from several providers, and it connects to PyTorch, TensorFlow and JAX.",
+    ],
+    philosophy: [
+      "A circuit plus its measurement is a QNode, a function that returns numbers.",
+      "Gradients are a core feature, using methods such as the parameter-shift rule.",
+      "The device is a parameter, so changing hardware means changing one line.",
+    ],
+    concepts: [
+      { term: "Device", text: "The simulator or hardware that executes the circuit, such as default.qubit." },
+      { term: "QNode", text: "A circuit and a device bound together as a callable function." },
+      { term: "Measurement functions", text: "expval, probs, sample and state decide what the QNode returns." },
+      { term: "Plugins", text: "Add other devices, for example Qiskit, Cirq and Braket backends." },
+    ],
+    strengths: [
+      "Automatic differentiation of quantum circuits",
+      "Integration with PyTorch, TensorFlow and JAX",
+      "One code base for many devices through plugins",
+      "A large library of ready-made templates for variational circuits",
+      "Strong tutorial and demo collection",
+    ],
+    weaknesses: [
+      "Less natural for plain circuit building and compilation",
+      "Hardware access depends on plugins and accounts",
+      "Smaller community than Qiskit for general questions",
+      "The QNode style needs getting used to",
+    ],
+    ecosystem: [
+      "Lightning: faster simulators, including GPU versions",
+      "Plugins for Qiskit, Cirq and Amazon Braket",
+      "Catalyst: just-in-time compilation for hybrid programs",
+      "A demos library with worked examples",
+    ],
+    hardware: "Hardware is reached through plugins, so the list depends on which plugins and accounts you set up. Check PennyLane’s plugin directory for what is current.",
+    bestFor: ["Quantum machine learning", "Variational algorithms such as VQE and QAOA", "Hardware-agnostic research code", "Teaching optimisation of quantum circuits"],
+    notFor: ["Low-level circuit compilation work", "Projects that only need one vendor’s toolchain"],
+    pitfalls: [
+      "Parameters that should be trained need to be created with requires_grad=True through PennyLane’s own NumPy.",
+      "The QNode must return measurement results. Printing inside it does not give you output.",
+      "Wire labels and wire order matter when you combine circuits.",
+      "Device names changed over versions. Copy them from current docs.",
+    ],
+    path: [
+      "Install pennylane and run the Bell QNode below.",
+      "Compute a gradient of a one-qubit circuit.",
+      "Train a small variational circuit with an optimiser.",
+      "Connect a PyTorch or JAX model.",
+    ],
+    install: "pip install pennylane",
+    bell: `import pennylane as qml
+
+dev = qml.device("default.qubit", wires=2)
+
+@qml.qnode(dev)
+def bell():
+    qml.Hadamard(wires=0)
+    qml.CNOT(wires=[0, 1])
+    return qml.probs(wires=[0, 1])
+
+print(bell())     # [0.5, 0. , 0. , 0.5]`,
+    bellNote: "PennyLane returns exact probabilities by default. Give the device a shots argument to sample instead. Not executed in this site’s build environment.",
+    extraTitle: "A gradient of a circuit",
+    extra: `import pennylane as qml
+from pennylane import numpy as np
+
+dev = qml.device("default.qubit", wires=1)
+
+@qml.qnode(dev)
+def circuit(theta):
+    qml.RX(theta, wires=0)
+    return qml.expval(qml.PauliZ(0))
+
+theta = np.array(0.3, requires_grad=True)
+print(circuit(theta))              # cos(0.3)  = 0.9553
+print(qml.grad(circuit)(theta))    # -sin(0.3) = -0.2955`,
+    extraNote: "The exact answers are cos θ and −sin θ, which you can check by hand. The VQE and QAOA Playground on this site uses the same parameter-shift idea.",
+    cheat: { create: "dev = qml.device(\"default.qubit\", wires=2)", h: "qml.Hadamard(wires=0)", cx: "qml.CNOT(wires=[0, 1])", measure: "return qml.probs(wires=[0, 1])", run: "call the @qml.qnode function" },
+    scores: { beginner: 2, qml: 3, ibmHw: 2, googleHw: 1, multiHw: 3, gpuSim: 2, compile: 1, ft: 1, control: 2 },
+    faq: [
+      { q: "Do I need PyTorch to use PennyLane?", a: "No. PennyLane has its own NumPy-based interface and optimisers. The ML integrations are optional." },
+      { q: "Can PennyLane run on real hardware?", a: "Yes, through plugins and the provider’s account. Availability depends on the provider." },
+      { q: "Is PennyLane only for machine learning?", a: "No, but differentiation is its main strength, so it is best for variational methods." },
+    ],
+    sources: [
+      { label: "PennyLane documentation", href: "https://docs.pennylane.ai" },
+      { label: "PennyLane repository", href: "https://github.com/PennyLaneAI/pennylane" },
+    ],
+    learn: [{ label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" }, { label: "Circuit Converter", href: "/quantum-circuit-converter" }, { label: "Algorithm: VQE", href: "/algorithms/vqe" }],
+  },
+  {
+    slug: "q-sharp",
+    name: "Q# and the Quantum Development Kit",
+    short: "Q#",
+    maker: "Microsoft",
+    language: "Q# (its own language) with Python and Jupyter integration",
+    ownLanguage: true,
+    license: "Open source (MIT per its repository; check)",
+    difficulty: "Moderate",
+    tagline: "A purpose-built quantum language with strong tooling for algorithm design and resource estimation.",
+    overview: [
+      "Q# is a programming language designed for quantum algorithms, and the Quantum Development Kit (QDK) is the tooling around it. You write operations in Q#, run them in a built-in simulator, and can estimate the resources they would need on a future error-corrected machine.",
+      "Microsoft’s current install guide uses a Python package and a VS Code extension. Older tutorials that use .NET commands and Microsoft.Quantum packages describe the previous toolchain.",
+    ],
+    philosophy: [
+      "Quantum programs are written in a language with types for qubits and results, not as Python objects.",
+      "Operations can be adjointed or controlled automatically.",
+      "Resource estimation is part of the toolkit.",
+    ],
+    concepts: [
+      { term: "Operation", text: "A Q# subroutine that acts on qubits. Marking it as Adj lets you use its adjoint." },
+      { term: "use statement", text: "Allocates qubits that are released at the end of the block." },
+      { term: "Result", text: "The type of a measurement outcome, Zero or One." },
+      { term: "Resource estimator", text: "Estimates qubits and runtime for a program on a hypothetical fault-tolerant machine." },
+    ],
+    strengths: [
+      "A language designed for quantum programs",
+      "Automatic adjoint and controlled versions of operations",
+      "Resource estimation for fault-tolerant planning",
+      "Good learning material, including the Quantum Katas exercises",
+      "VS Code tooling with debugging and visualisation",
+    ],
+    weaknesses: [
+      "A new language to learn, apart from Python",
+      "Smaller community than Qiskit",
+      "Hardware access goes through Azure Quantum, which needs an Azure account",
+      "Older tutorials describe a toolchain that has been replaced",
+    ],
+    ecosystem: [
+      "VS Code extension with debugger and circuit view",
+      "Python package for use in notebooks, with optional Azure and Qiskit extras",
+      "Azure Quantum for running on hardware",
+      "Quantum Katas for exercises",
+    ],
+    hardware: "Hardware is reached through Azure Quantum, which lists its providers in its documentation. Check Azure Quantum for the current providers, pricing and free credits.",
+    bestFor: ["Fault-tolerant algorithm design and resource estimates", "Learning with structured exercises", "Developers who like a typed language", "Azure-centred organisations"],
+    notFor: ["Quantum machine learning", "People who want only Python"],
+    pitfalls: [
+      "Searching for old install commands gives the retired .NET workflow. Use the current QDK install page.",
+      "Measurement results are Result values, not Booleans, so compare with One or Zero.",
+      "Qubits must be reset or released correctly at the end of a block.",
+      "Q# runs in its own simulator, whose limits differ from other frameworks’.",
+    ],
+    path: [
+      "Install the VS Code extension and create a .qs file.",
+      "Run the Bell operation below in the simulator.",
+      "Work through some Quantum Katas.",
+      "Try the resource estimator on a small algorithm.",
+    ],
+    install: "VS Code extension: quantum.qsharp-lang-vscode\nPython: pip install \"qdk[jupyter]\" (extras such as azure and qiskit exist)",
+    bell: `operation Main() : Result[] {
+    use qs = Qubit[2];
+    H(qs[0]);
+    CNOT(qs[0], qs[1]);
+    let results = MeasureEach(qs);
+    ResetAll(qs);
+    return results;
+}`,
+    bellNote: "Run it from the editor. Results are Zero and One pairs, and the two values always match. Check the current QDK docs for how to run many shots from Python.",
+    extraTitle: "An operation with an automatic adjoint",
+    extra: `operation ApplyThenUndo(q : Qubit) : Unit is Adj {
+    H(q);
+    T(q);
+}
+
+operation Main() : Result {
+    use q = Qubit();
+    ApplyThenUndo(q);
+    Adjoint ApplyThenUndo(q);   // undoes it
+    return MResetZ(q);          // always Zero
+}`,
+    extraNote: "Declaring the operation with “is Adj” lets the compiler build its inverse. The qubit returns to its start, so the result is always Zero.",
+    cheat: { create: "use qs = Qubit[2];", h: "H(qs[0]);", cx: "CNOT(qs[0], qs[1]);", measure: "MeasureEach(qs)", run: "run in VS Code or the qdk Python package" },
+    scores: { beginner: 2, qml: 0, ibmHw: 0, googleHw: 0, multiHw: 2, gpuSim: 0, compile: 1, ft: 3, control: 2 },
+    faq: [
+      { q: "Is Q# still maintained?", a: "Microsoft’s current documentation describes a QDK with Q#, Python and Qiskit support. Check the repository for recent activity." },
+      { q: "Can I use Q# from Python?", a: "Yes. The QDK provides a Python package. Check its documentation for the exact API of your version." },
+      { q: "Does Q# run on real hardware?", a: "Yes, through Azure Quantum with an Azure account." },
+    ],
+    sources: [
+      { label: "Microsoft Learn: Get started with the Quantum Development Kit", href: "https://learn.microsoft.com/en-ca/azure/quantum/install-overview-qdk" },
+      { label: "Microsoft Quantum Development Kit repository", href: "https://github.com/microsoft/qdk" },
+    ],
+    learn: [{ label: "Algorithm: Shor’s algorithm", href: "/algorithms/shors-algorithm" }, { label: "Path to fault tolerance", href: "/learn/path-to-fault-tolerance" }, { label: "Quantum Error Correction Lab", href: "/quantum-error-correction-lab" }],
+  },
+  {
+    slug: "amazon-braket",
+    name: "Amazon Braket SDK",
+    short: "Braket",
+    maker: "Amazon Web Services",
+    language: "Python",
+    ownLanguage: false,
+    license: "Open source SDK (Apache 2.0 per its repository; check)",
+    difficulty: "Moderate",
+    tagline: "A cloud service and SDK that gives access to several hardware providers from one AWS account.",
+    overview: [
+      "Amazon Braket is AWS’s managed quantum service, and the Braket SDK is its Python library. You build a circuit locally, then submit it as a task to a simulator or to a quantum device that AWS makes available from a provider.",
+      "It is less a place to learn quantum computing than a place to run experiments across vendors with the billing, security and storage of an AWS account.",
+    ],
+    philosophy: [
+      "A circuit is a program you submit as a task to a device identified by an ARN.",
+      "Results are stored in your own S3 bucket.",
+      "You pay per task and per shot for hardware, and per minute for managed simulators.",
+    ],
+    concepts: [
+      { term: "Device and ARN", text: "Each simulator or QPU has an Amazon Resource Name used to select it." },
+      { term: "Task", text: "A submitted circuit with a shot count. Its result is saved to S3." },
+      { term: "Local simulator", text: "Runs on your machine for free, which is the right place to test first." },
+      { term: "Hybrid Jobs", text: "A way to run a classical-plus-quantum workload in AWS." },
+    ],
+    strengths: [
+      "Several hardware providers behind one SDK",
+      "Managed simulators and local simulators",
+      "Integrates with AWS security, billing and storage",
+      "Supports both gate-based and analog devices",
+      "Plugins connect it to PennyLane and Qiskit",
+    ],
+    weaknesses: [
+      "Needs an AWS account, and hardware costs money",
+      "More of an access layer than a learning environment",
+      "Device availability varies by region and over time",
+      "Fewer beginner tutorials than Qiskit",
+    ],
+    ecosystem: [
+      "Braket SDK for circuits and tasks",
+      "PennyLane plugin for Braket devices",
+      "Qiskit provider for Braket",
+      "Hybrid Jobs for iterative algorithms",
+    ],
+    hardware: "AWS’s documentation at the time of review listed gate-based devices from AQT (IBEX-Q1), IonQ (Forte-1 and Forte-Enterprise-1), IQM (Garnet and Emerald) and Rigetti (Ankaa-3 and Cepheus-1-108Q), the analog device QuEra Aquila, and the managed simulators SV1 and DM1. Devices change, so check the current list.",
+    bestFor: ["Trying several hardware technologies from one place", "Teams already on AWS", "Enterprise pilots needing security and billing controls", "Analog and neutral-atom experiments"],
+    notFor: ["Learning the basics without spending money", "Work that is tied to a single vendor’s tools"],
+    pitfalls: [
+      "Hardware tasks cost money per task and per shot. Test on the local simulator first.",
+      "Devices are available only in certain regions and sometimes only in time windows.",
+      "Results are written to S3, so the bucket must exist and be accessible.",
+      "Circuits may need to use a device’s supported gates.",
+    ],
+    path: [
+      "Install amazon-braket-sdk and run the Bell circuit on the local simulator.",
+      "Create an AWS account and an S3 bucket.",
+      "Run on the managed simulator SV1.",
+      "Submit a small task to a QPU after reading the pricing.",
+    ],
+    install: "pip install amazon-braket-sdk",
+    bell: `from braket.circuits import Circuit
+from braket.devices import LocalSimulator
+
+circuit = Circuit().h(0).cnot(0, 1)
+device = LocalSimulator()
+result = device.run(circuit, shots=1000).result()
+print(result.measurement_counts)   # about half '00' and half '11'`,
+    bellNote: "Braket measures all qubits when you request shots. Not executed in this site’s build environment.",
+    extraTitle: "Choosing a managed device",
+    extra: `from braket.aws import AwsDevice
+
+# SV1, the managed state-vector simulator
+sv1 = AwsDevice("arn:aws:braket:::device/quantum-simulator/amazon/sv1")
+# task = sv1.run(circuit, shots=1000)   # costs money; needs an AWS account and S3 bucket
+print(sv1.name)`,
+    extraNote: "Device ARNs are case sensitive and listed in AWS’s documentation. The run line is commented out because it incurs charges.",
+    cheat: { create: "Circuit()", h: "c.h(0)", cx: "c.cnot(0, 1)", measure: "implicit when shots are set", run: "LocalSimulator().run(c, shots=1000)" },
+    scores: { beginner: 2, qml: 1, ibmHw: 0, googleHw: 0, multiHw: 3, gpuSim: 1, compile: 1, ft: 0, control: 1 },
+    faq: [
+      { q: "Is Braket free?", a: "The SDK and local simulators are free. Managed simulators and hardware tasks are charged, so read the current pricing page." },
+      { q: "Does Braket have IBM or Google devices?", a: "Not in the device list reviewed here. Use Qiskit or Cirq for those." },
+      { q: "Can I use PennyLane with Braket?", a: "Yes, through the Braket plugin for PennyLane." },
+    ],
+    sources: [
+      { label: "Amazon Braket supported regions and devices", href: "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html" },
+      { label: "Amazon Braket SDK repository", href: "https://github.com/amazon-braket/amazon-braket-sdk-python" },
+    ],
+    learn: [{ label: "Circuit Converter", href: "/quantum-circuit-converter" }, { label: "Quantum hardware", href: "/hardware" }, { label: "Companies", href: "/companies" }],
+  },
+  {
+    slug: "pytket",
+    name: "pytket (TKET)",
+    short: "pytket",
+    maker: "Quantinuum",
+    language: "Python (with a C++ compiler core)",
+    ownLanguage: false,
+    license: "Open source Python package (Apache 2.0 per its repository; check)",
+    difficulty: "Moderate",
+    tagline: "A compiler-first toolkit that optimises circuits and moves them between other frameworks and hardware.",
+    overview: [
+      "TKET is a quantum compiler from Quantinuum, and pytket is its Python interface. You can build circuits in pytket itself or import them from other frameworks, compile them with optimisation passes, and send them to a device through an extension package.",
+      "It is best seen as the glue and the optimiser. Many people use it together with Qiskit or Cirq rather than instead of them.",
+    ],
+    philosophy: [
+      "Compilation is the main event, with many composable passes.",
+      "Circuits move freely between tools through extension packages.",
+      "Backends are an abstraction, so the same circuit can target many devices.",
+    ],
+    concepts: [
+      { term: "Circuit", text: "A pytket circuit with chained methods such as H, CX and measure_all." },
+      { term: "Passes", text: "Compilation steps, for example peephole optimisation and routing." },
+      { term: "Backend", text: "An object that compiles for and runs on a simulator or device." },
+      { term: "Extensions", text: "Separate packages that connect pytket to Qiskit, Cirq, PennyLane, Braket and Quantinuum systems." },
+    ],
+    strengths: [
+      "Strong circuit optimisation and routing",
+      "Converts between other frameworks’ circuits",
+      "One backend interface for many devices",
+      "Documentation maintained by the vendor",
+      "Helpful when benchmarking compilers",
+    ],
+    weaknesses: [
+      "Smaller user community",
+      "Fewer beginner tutorials",
+      "Needs extension packages for most backends",
+      "Some features are tied to Quantinuum’s systems",
+    ],
+    ecosystem: [
+      "Extensions for Qiskit, Cirq, PennyLane and Braket",
+      "pytket-quantinuum for Quantinuum systems",
+      "Documentation for the TKET compiler",
+      "A user manual with worked examples",
+    ],
+    hardware: "Backends are provided by extension packages, so the available hardware is the union of what those extensions support. Quantinuum systems have a dedicated extension. Check each extension’s documentation.",
+    bestFor: ["Optimising and routing circuits", "Moving circuits between frameworks", "Comparing compilers", "Targeting Quantinuum systems"],
+    notFor: ["First-time learners", "Machine-learning workflows"],
+    pitfalls: [
+      "Install the extension for the backend you want. The core package does not include them.",
+      "Pytket uses its own qubit register objects, which can differ from other frameworks’ indexing.",
+      "Compilation must match the target device’s gate set, so use the backend’s own compile method.",
+      "Documentation moved to a new site, so older links may be out of date.",
+    ],
+    path: [
+      "Install pytket and build the Bell circuit.",
+      "Apply an optimisation pass and compare gate counts.",
+      "Install pytket-qiskit and run on a simulator.",
+      "Convert a circuit from another framework.",
+    ],
+    install: "pip install pytket\npip install pytket-qiskit   # for the Aer backend",
+    bell: `from pytket import Circuit
+from pytket.extensions.qiskit import AerBackend
+
+circ = Circuit(2).H(0).CX(0, 1).measure_all()
+
+backend = AerBackend()
+compiled = backend.get_compiled_circuit(circ)
+result = backend.run_circuit(compiled, n_shots=1000)
+print(result.get_counts())   # about half (0, 0) and half (1, 1)`,
+    bellNote: "Counts use tuples of bits as keys. Not executed in this site’s build environment; check the current pytket documentation.",
+    extraTitle: "Optimising a circuit",
+    extra: `from pytket import Circuit
+from pytket.passes import FullPeepholeOptimise
+
+circ = Circuit(2).H(0).H(0).CX(0, 1).CX(0, 1).H(1)
+print(circ.n_gates)               # 5 gates before
+FullPeepholeOptimise().apply(circ)
+print(circ.n_gates)               # fewer gates after`,
+    extraNote: "Two Hadamards in a row and two identical CNOTs in a row cancel, so a good optimiser removes four of the five gates. The exact count printed can depend on the pass and version.",
+    cheat: { create: "Circuit(2)", h: "c.H(0)", cx: "c.CX(0, 1)", measure: "c.measure_all()", run: "AerBackend().run_circuit(c, n_shots=1000)" },
+    scores: { beginner: 1, qml: 0, ibmHw: 2, googleHw: 1, multiHw: 3, gpuSim: 0, compile: 3, ft: 1, control: 2 },
+    faq: [
+      { q: "Is pytket a replacement for Qiskit?", a: "Usually not. It is often used alongside Qiskit or Cirq to compile and to move circuits between tools." },
+      { q: "Do I need a Quantinuum account?", a: "Only to run on Quantinuum systems. Simulators work without one." },
+      { q: "What is TKET?", a: "The compiler at the core of pytket. pytket is the Python interface." },
+    ],
+    sources: [
+      { label: "TKET user guide", href: "https://docs.quantinuum.com/tket/user-guide/" },
+      { label: "pytket repository", href: "https://github.com/CQCL/pytket" },
+    ],
+    learn: [{ label: "Circuit Converter", href: "/quantum-circuit-converter" }, { label: "Circuit Builder", href: "/circuit-builder" }, { label: "Reading a circuit diagram", href: "/learn/reading-a-quantum-circuit-diagram" }],
+  },
+  {
+    slug: "cuda-q",
+    name: "NVIDIA CUDA-Q",
+    short: "CUDA-Q",
+    maker: "NVIDIA",
+    language: "Python and C++",
+    ownLanguage: false,
+    license: "Open source core, with some proprietary GPU libraries it can use (check the repository)",
+    difficulty: "Moderate",
+    tagline: "A kernel-based platform for fast GPU simulation and hybrid quantum-classical programs.",
+    overview: [
+      "CUDA-Q is NVIDIA’s platform for programming quantum kernels in Python or C++ and running them on GPU-accelerated simulators or on quantum processors. A kernel is a function marked as quantum code, which the toolchain compiles.",
+      "Its selling point is simulation speed and tight coupling of quantum kernels with classical GPU code, which matters for larger simulations and for research on hybrid workflows.",
+    ],
+    philosophy: [
+      "Quantum programs are kernels, compiled functions, not circuit objects.",
+      "The target, simulator or hardware, is set separately from the program.",
+      "GPUs are first-class for both simulation and classical processing.",
+    ],
+    concepts: [
+      { term: "Kernel", text: "A function marked with @cudaq.kernel that holds quantum operations." },
+      { term: "Target", text: "Chooses where a kernel runs, such as a CPU simulator or a GPU simulator." },
+      { term: "sample and observe", text: "Functions that return measurement counts or expectation values." },
+      { term: "Qubit containers", text: "cudaq.qubit for one qubit and cudaq.qvector for a register." },
+    ],
+    strengths: [
+      "GPU-accelerated simulation for larger circuits",
+      "Python and C++ with the same model",
+      "Kernels compile, so loops and structure are efficient",
+      "Designed for hybrid quantum-classical workflows",
+      "Supports multiple simulation backends",
+    ],
+    weaknesses: [
+      "Best speed needs NVIDIA GPUs",
+      "Kernel code supports only a subset of Python",
+      "Smaller community than Qiskit",
+      "Hardware targets depend on the provider integrations available",
+    ],
+    ecosystem: [
+      "State-vector and other simulators on CPU and GPU",
+      "Integrations with some hardware providers",
+      "Libraries for algorithms and applications",
+      "C++ toolchain with nvq++",
+    ],
+    hardware: "CUDA-Q lets you pick a target for simulation or for supported hardware providers. The list of targets changes between releases, so check NVIDIA’s documentation.",
+    bestFor: ["Fast simulation of larger circuits", "Hybrid GPU workflows", "C++ and high-performance computing teams", "Benchmarking simulators"],
+    notFor: ["Learners without a need for GPU simulation", "Projects centred on one hardware vendor’s own SDK"],
+    pitfalls: [
+      "Kernel code is compiled and uses only supported Python features, so ordinary Python may not work inside it.",
+      "A GPU target needs a compatible NVIDIA GPU and drivers.",
+      "Docs for different releases differ, so check the release you use.",
+      "Measurement in kernels uses functions such as mz, not circuit-level measure calls.",
+    ],
+    path: [
+      "Install the cudaq package and run the Bell kernel.",
+      "Set a different simulator target.",
+      "Use observe to compute an expectation value.",
+      "Scale up a circuit on a GPU target.",
+    ],
+    install: "pip install cudaq",
+    bell: `import cudaq
+
+@cudaq.kernel
+def bell():
+    q = cudaq.qvector(2)
+    h(q[0])
+    x.ctrl(q[0], q[1])      # CNOT
+    mz(q)
+
+print(cudaq.sample(bell))   # about half '00' and half '11'`,
+    bellNote: "The documentation’s Python examples use cudaq.kernel, cudaq.qubit, mz and cudaq.sample. The register and controlled-X spelling here is from memory, so check the documentation of your release.",
+    extraTitle: "Choosing a GPU simulator",
+    extra: `import cudaq
+
+cudaq.set_target("nvidia")   # GPU state-vector simulator; needs an NVIDIA GPU
+
+@cudaq.kernel
+def ghz(n: int):
+    q = cudaq.qvector(n)
+    h(q[0])
+    for i in range(n - 1):
+        x.ctrl(q[i], q[i + 1])
+    mz(q)
+
+print(cudaq.sample(ghz, 20))`,
+    extraNote: "Target names change between releases, and the GPU target requires suitable hardware. Check the current target list before relying on this.",
+    cheat: { create: "q = cudaq.qvector(2)", h: "h(q[0])", cx: "x.ctrl(q[0], q[1])", measure: "mz(q)", run: "cudaq.sample(kernel)" },
+    scores: { beginner: 1, qml: 1, ibmHw: 0, googleHw: 0, multiHw: 1, gpuSim: 3, compile: 1, ft: 0, control: 2 },
+    faq: [
+      { q: "Do I need a GPU?", a: "No for CPU simulators, but GPU targets are where it is fastest." },
+      { q: "Is CUDA-Q a quantum computer?", a: "No. It is a software platform. It simulates quantum circuits and can send them to hardware." },
+      { q: "Can I write C++?", a: "Yes. C++ and Python are both supported." },
+    ],
+    sources: [
+      { label: "NVIDIA CUDA-Q documentation", href: "https://nvidia.github.io/cuda-quantum/latest/using/examples/introduction.html" },
+      { label: "CUDA-Q repository", href: "https://github.com/NVIDIA/cuda-quantum" },
+    ],
+    learn: [{ label: "Quantum simulation deep dive", href: "/learn/quantum-simulation-deep-dive" }, { label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" }, { label: "Memory cost of simulation", href: "/vqe-qaoa-playground/do-variational-algorithms-beat-classical-computers" }],
+  },
+];
+
+export function getFramework(slug: string) {
+  return frameworks.find((f) => f.slug === slug);
+}
+
+export type Pair = {
+  slug: string;
+  a: string;
+  b: string;
+  title: string;
+  summary: string;
+  intro: string[];
+  chooseA: string[];
+  chooseB: string[];
+  together: string;
+  verdict: string;
+};
+
+export const pairs: Pair[] = [
+  {
+    slug: "qiskit-vs-cirq",
+    a: "qiskit", b: "cirq",
+    title: "Qiskit vs Cirq: which should you learn?",
+    summary: "Two Python circuit libraries from IBM and Google. How they differ in style, hardware and community.",
+    intro: [
+      "Both libraries let you build circuits in Python and run them on a simulator, so for a simple circuit the code looks similar. The differences appear in what each one emphasises. Qiskit is built around a pipeline from circuit to transpiler to device. Cirq asks you to say which physical qubits you use and which gates happen in the same moment.",
+      "That makes Qiskit the easier first library and Cirq the one that makes hardware constraints explicit.",
+    ],
+    chooseA: ["You want the largest set of tutorials and answers", "You will run on IBM devices", "You care about transpiler optimisation", "You are new to quantum programming"],
+    chooseB: ["You want explicit control of qubit layout and timing", "You are studying noise in detail", "You work with Google’s published experiments", "You prefer a smaller, more minimal API"],
+    together: "They interoperate through OpenQASM. A circuit built in one can be exported as QASM and read by the other, within the limits of the gates both support. The Circuit Converter on this site shows that mapping for the Bell state and other circuits.",
+    verdict: "For most newcomers, start with Qiskit. Pick Cirq when its explicit qubit and moment model matches what you are researching.",
+  },
+  {
+    slug: "qiskit-vs-pennylane",
+    a: "qiskit", b: "pennylane",
+    title: "Qiskit vs PennyLane: circuits or differentiable programs?",
+    summary: "General quantum programming with Qiskit versus gradient-based quantum machine learning with PennyLane.",
+    intro: [
+      "Qiskit treats a circuit as an object you build, compile and run. PennyLane treats a circuit as a function you can differentiate, which suits training. Both are Python, both are open source, and they can use each other’s devices through plugins.",
+    ],
+    chooseA: ["You want to learn gates and circuits first", "You need transpilation and device runs", "You want IBM hardware access", "You want the biggest community"],
+    chooseB: ["You are doing quantum machine learning", "You are training variational circuits", "You want one code base across many devices", "You use PyTorch, TensorFlow or JAX"],
+    together: "PennyLane has a Qiskit plugin, so a PennyLane QNode can run on Qiskit devices. Many researchers write the model in PennyLane and let Qiskit or another provider execute it.",
+    verdict: "Learn circuits in Qiskit. Add PennyLane when your problem becomes optimisation of parameters.",
+  },
+  {
+    slug: "cirq-vs-pennylane",
+    a: "cirq", b: "pennylane",
+    title: "Cirq vs PennyLane",
+    summary: "A hardware-aware circuit library compared with a differentiable-programming framework.",
+    intro: [
+      "These two overlap less than their reputations suggest. Cirq is about describing a circuit exactly and simulating it with noise. PennyLane is about computing gradients and training. Because PennyLane has a Cirq plugin, you can combine them.",
+    ],
+    chooseA: ["You need explicit qubit placement and noise models", "You work on circuit structure and timing", "You use Google’s tools"],
+    chooseB: ["You are training circuits with gradients", "You want machine-learning integration", "You want to switch devices with one line"],
+    together: "PennyLane can use Cirq as a device through its plugin, which gives you Cirq’s simulators with PennyLane’s gradients.",
+    verdict: "Pick by task: Cirq for describing and simulating circuits in detail, PennyLane for training them.",
+  },
+  {
+    slug: "qiskit-vs-braket",
+    a: "qiskit", b: "amazon-braket",
+    title: "Qiskit vs Amazon Braket",
+    summary: "A full SDK tied to IBM versus a multi-vendor cloud service from AWS.",
+    intro: [
+      "Qiskit is a programming framework with its own transpiler and strong ties to IBM devices. Braket is a cloud service with an SDK that submits tasks to several vendors’ devices. They are not direct competitors, and it is common to use Qiskit to write circuits and Braket to run them.",
+    ],
+    chooseA: ["You are learning or doing research", "You want IBM hardware", "You want the largest tutorial base", "You want local transpilation control"],
+    chooseB: ["You need several hardware providers in one place", "You already use AWS", "You need enterprise billing and security", "You want analog or neutral-atom devices"],
+    together: "A Qiskit provider for Braket exists, so Qiskit circuits can be sent to Braket devices. Check its documentation for supported gates.",
+    verdict: "Use Qiskit to write and learn. Use Braket when you need access to devices that are not IBM’s and want to pay through AWS.",
+  },
+  {
+    slug: "qiskit-vs-pytket",
+    a: "qiskit", b: "pytket",
+    title: "Qiskit vs pytket: transpiler or compiler?",
+    summary: "Two compilers, one general SDK and one compiler-first toolkit, and how they work together.",
+    intro: [
+      "Qiskit is a complete SDK that includes a transpiler. pytket is a compiler toolkit that can import circuits from Qiskit and other frameworks. They are often used together, and both claim strong optimisation, so the practical question is whether a particular circuit compiles better with one or the other.",
+    ],
+    chooseA: ["You want one tool for building, compiling and running", "You are targeting IBM hardware", "You are a beginner"],
+    chooseB: ["You want to compare or add a second compiler", "You move circuits between frameworks", "You target Quantinuum systems"],
+    together: "pytket-qiskit converts circuits between the two, so you can build in Qiskit, optimise in pytket and run through either.",
+    verdict: "Start with Qiskit. Bring in pytket when compilation quality or portability becomes the bottleneck. Measure on your own circuits, because results depend on the circuit and the device.",
+  },
+  {
+    slug: "qiskit-vs-q-sharp",
+    a: "qiskit", b: "q-sharp",
+    title: "Qiskit vs Q#: Python library or quantum language?",
+    summary: "A Python SDK compared with Microsoft’s purpose-built quantum language and toolkit.",
+    intro: [
+      "Qiskit is a Python library, so quantum code lives inside ordinary Python. Q# is its own language with types for qubits and results, which is checked by a compiler. That gives Q# strong tooling for algorithm design and resource estimation, at the cost of learning a new language.",
+    ],
+    chooseA: ["You want to stay in Python", "You want IBM devices and the biggest community", "You want transpilation control"],
+    chooseB: ["You are designing fault-tolerant algorithms", "You want resource estimates", "You like typed languages and automatic adjoints", "You use Azure"],
+    together: "The current QDK install guide lists a Qiskit extra, so Qiskit circuits can be used with the Microsoft toolkit. Check the docs for the supported workflow.",
+    verdict: "Python users should start with Qiskit. If your goal is estimating the cost of large error-corrected algorithms, look at Q# and its resource estimator.",
+  },
+  {
+    slug: "qiskit-vs-cuda-q",
+    a: "qiskit", b: "cuda-q",
+    title: "Qiskit vs CUDA-Q: general SDK or GPU platform?",
+    summary: "When circuits get big, simulation speed matters. How the two approach it.",
+    intro: [
+      "Qiskit is a general SDK with a mature transpiler. CUDA-Q is a kernel-based platform built around fast GPU simulation and hybrid workflows. Memory is the limit for exact simulation: each added qubit doubles the number of amplitudes, so large simulations need serious hardware.",
+    ],
+    chooseA: ["You want a general-purpose, well-documented SDK", "You will use IBM devices", "You are learning"],
+    chooseB: ["You need fast simulation of larger circuits", "You have NVIDIA GPUs", "You work in C++ or high-performance computing", "You are building hybrid workflows"],
+    together: "They solve different problems and can sit side by side: design and transpile in one, and benchmark simulations in the other. Check current interoperability in each project’s documentation.",
+    verdict: "Learners and hardware users should start with Qiskit. Pick CUDA-Q when simulation speed on GPUs is the constraint.",
+  },
+];
+
+export function getPair(slug: string) {
+  return pairs.find((p) => p.slug === slug);
+}
+
+export const rosettaRows: { key: keyof Fw["cheat"]; label: string }[] = [
+  { key: "create", label: "Set up two qubits" },
+  { key: "h", label: "Hadamard on qubit 0" },
+  { key: "cx", label: "CNOT, qubit 0 controls qubit 1" },
+  { key: "measure", label: "Measure" },
+  { key: "run", label: "Run locally" },
+];
