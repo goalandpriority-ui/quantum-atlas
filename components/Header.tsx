@@ -108,6 +108,16 @@ const nav: NavItem[] = [
         { href: "/entanglement-visualizer", label: "Entanglement Visualizer" },
       ],
       [
+        { href: "/bloch-sphere", label: "Bloch Sphere Lab" },
+        { href: "/shors-algorithm-lab", label: "Shor’s Algorithm Lab" },
+        { href: "/bb84-quantum-key-lab", label: "BB84 Quantum Key Lab" },
+        { href: "/quantum-error-correction-lab", label: "Error Correction Lab" },
+        { href: "/quantum-teleportation-lab", label: "Teleportation Lab" },
+        { href: "/quantum-circuit-converter", label: "Circuit Converter" },
+        { href: "/quantum-noise-lab", label: "Noise and Decoherence Lab" },
+        { href: "/vqe-qaoa-playground", label: "VQE and QAOA Playground" },
+      ],
+      [
         { href: "/daily-challenge", label: "Daily Challenge 🧩" },
         { href: "/qubit-defender", label: "Qubit Defender 🎮" },
         { href: "/badges", label: "Badges & Achievements" },
@@ -188,8 +198,8 @@ function DarkModeToggle() {
 function DropdownMenu({ columns }: { columns: DropdownItem[][] }) {
   return (
     <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50 bg-surface border border-line rounded-2xl shadow-xl p-4 min-w-[220px]"
-      style={{ width: columns.length > 1 ? 440 : 220 }}>
-      <div className={`grid gap-4 ${columns.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+      style={{ width: columns.length > 2 ? 660 : columns.length > 1 ? 440 : 220 }}>
+      <div className={`grid gap-4 ${columns.length > 2 ? "grid-cols-3" : columns.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
         {columns.map((col, ci) => (
           <div key={ci} className="space-y-0.5">
             {col.map((item) => (
