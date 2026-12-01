@@ -9,6 +9,9 @@ import { learningLevels } from "@/lib/content/learning";
 import { courses } from "@/lib/content/courses";
 import { people } from "@/lib/content/people";
 import { hypeItems } from "@/lib/content/hypeCycle";
+import { readiness } from "@/lib/content/industryReadiness";
+import { gates } from "@/lib/content/gates";
+import { examples as circuitExamples } from "@/lib/content/circuitLibrary";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
 import { calculators } from "@/lib/content/calculators";
@@ -73,7 +76,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/faq", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/quiz", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/salary", priority: 0.7, changeFrequency: "monthly" as const },
-    { url: "/circuit-builder", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/circuit-builder", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/circuit-builder/gates", priority: 0.6, changeFrequency: "monthly" as const },
+    { url: "/circuit-builder/examples", priority: 0.6, changeFrequency: "monthly" as const },
     { url: "/guide/quantum-computing-complete-guide", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/tracks", priority: 0.9, changeFrequency: "weekly" as const },
     { url: "/calculators", priority: 0.8, changeFrequency: "monthly" as const },
@@ -156,6 +161,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.5,
+  }));
+
+  const gatePages = gates.map((g) => ({
+    url: `${BASE_URL}/circuit-builder/gates/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+  const circuitExamplePages = circuitExamples.map((e) => ({
+    url: `${BASE_URL}/circuit-builder/examples/${e.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+  const readinessPages = readiness.map((r) => ({
+    url: `${BASE_URL}/industry-readiness/${r.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
   }));
 
   const peoplePages = people.map((p) => ({
@@ -241,5 +265,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...coursePages,
     ...peoplePages,
     ...hypePages,
+    ...readinessPages,
+    ...gatePages,
+    ...circuitExamplePages,
   ];
 }
