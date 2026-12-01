@@ -1,18 +1,12 @@
-import { algorithms } from "@/lib/content/algorithms";
 import AlgorithmPage from "@/components/AlgorithmPage";
+import { getAlgorithmBySlug } from "@/lib/content/algorithms";
+import { algorithmMetadata } from "@/lib/pageMeta";
 import { notFound } from "next/navigation";
 
-export default function Page() {
-  const algo = algorithms.find((a) => a.slug === "quantum-kernel-estimation");
-  if (!algo) return notFound();
-  return <AlgorithmPage algorithm={algo} />;
-}
+export const metadata = algorithmMetadata("quantum-kernel-estimation");
 
-export async function generateMetadata() {
-  const algo = algorithms.find((a) => a.slug === "quantum-kernel-estimation");
-  if (!algo) return {};
-  return {
-    title: algo.name,
-    description: algo.summary,
-  };
+export default function Page() {
+  const algorithm = getAlgorithmBySlug("quantum-kernel-estimation");
+  if (!algorithm) return notFound();
+  return <AlgorithmPage algorithm={algorithm} />;
 }
