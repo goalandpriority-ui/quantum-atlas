@@ -19,6 +19,14 @@ import { quantumSupremacySampling } from "./deepAlgo/quantum-supremacy-sampling"
 import { quantumTeleportationProtocol } from "./deepAlgo/quantum-teleportation-protocol";
 import { adiabaticQuantumComputation } from "./deepAlgo/adiabatic-quantum-computation";
 import { quantumAnnealing } from "./deepAlgo/quantum-annealing";
+import { quantumErrorCorrectionCodes } from "./deepAlgo/quantum-error-correction-codes";
+import { quantumPca } from "./deepAlgo/quantum-pca";
+import { quantumSupportVectorMachine } from "./deepAlgo/quantum-support-vector-machine";
+import { quantumKernelEstimation } from "./deepAlgo/quantum-kernel-estimation";
+import { quantumSingularValueTransformation } from "./deepAlgo/quantum-singular-value-transformation";
+import { quantumSignalProcessing } from "./deepAlgo/quantum-signal-processing";
+import { quantumWalkSearch } from "./deepAlgo/quantum-walk-search";
+import { qramArchitecture } from "./deepAlgo/qram-architecture";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -42,4 +50,12 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "quantum-teleportation-protocol": quantumTeleportationProtocol,
   "adiabatic-quantum-computation": adiabaticQuantumComputation,
   "quantum-annealing": quantumAnnealing,
+  "quantum-error-correction-codes": quantumErrorCorrectionCodes,
+  "quantum-pca": quantumPca,
+  "quantum-support-vector-machine": quantumSupportVectorMachine,
+  "quantum-kernel-estimation": quantumKernelEstimation,
+  "quantum-singular-value-transformation": quantumSingularValueTransformation,
+  "quantum-signal-processing": quantumSignalProcessing,
+  "quantum-walk-search": quantumWalkSearch,
+  "qram-architecture": qramArchitecture,
 };
