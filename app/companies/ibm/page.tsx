@@ -1,13 +1,11 @@
 import CompanyPage from "@/components/CompanyPage";
 import { getCompanyBySlug } from "@/lib/content/companies";
+import { companyMetadata } from "@/lib/pageMeta";
 import { notFound } from "next/navigation";
 
-export const metadata = {
-  title: "IBM — Quantum Company Profile | QuantumAtlas",
-  description: "IBM's quantum computing program: founding, leadership, technology, products, and news.",
-};
+export const metadata = companyMetadata("ibm");
 
-export default function IBMPage() {
+export default function Page() {
   const company = getCompanyBySlug("ibm");
   if (!company) return notFound();
   return <CompanyPage company={company} />;
