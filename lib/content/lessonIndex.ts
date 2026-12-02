@@ -29,6 +29,14 @@ import { teleportLesson } from "./lessons/quantum-teleportation-lesson";
 import { cryptoLesson } from "./lessons/quantum-cryptography-lesson";
 import { patternsLesson } from "./lessons/quantum-algorithm-design-patterns";
 import { practiceLesson } from "./lessons/practice-problem-set";
+import { whatIsQmLesson } from "./lessons/what-is-quantum-mechanics";
+import { duplexLesson } from "./lessons/wave-particle-duality-double-slit";
+import { catLesson } from "./lessons/schrodingers-cat-and-measurement";
+import { uncertaintyLesson } from "./lessons/uncertainty-principle";
+import { tunnelLesson } from "./lessons/quantum-tunnelling";
+import { spinLesson } from "./lessons/spin-and-stern-gerlach";
+import { interpLesson } from "./lessons/quantum-interpretations";
+import { dailyLifeLesson } from "./lessons/quantum-physics-in-daily-life";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -61,6 +69,14 @@ export const lessons: Record<string, Lesson> = {
   "quantum-cryptography-lesson": cryptoLesson,
   "quantum-algorithm-design-patterns": patternsLesson,
   "practice-problem-set": practiceLesson,
+  "what-is-quantum-mechanics": whatIsQmLesson,
+  "wave-particle-duality-double-slit": duplexLesson,
+  "schrodingers-cat-and-measurement": catLesson,
+  "uncertainty-principle": uncertaintyLesson,
+  "quantum-tunnelling": tunnelLesson,
+  "spin-and-stern-gerlach": spinLesson,
+  "quantum-interpretations": interpLesson,
+  "quantum-physics-in-daily-life": dailyLifeLesson,
 };
 
 function clip(text: string, max = 155): string {

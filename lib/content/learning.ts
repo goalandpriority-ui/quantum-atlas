@@ -243,4 +243,59 @@ export const learningLevels: LearningLevel[] = [
       },
     ],
   },
+  {
+    level: 8,
+    title: "Quantum Physics Foundations",
+    description: "The physics behind the qubit — quanta, interference, measurement, uncertainty, tunnelling, spin and the main interpretations, with worked numbers.",
+    articles: [
+      {
+        slug: "what-is-quantum-mechanics",
+        title: "What Is Quantum Mechanics?",
+        summary: "Why classical physics failed, what quanta are, and the rules of quantum mechanics in plain terms.",
+        available: true,
+      },
+      {
+        slug: "wave-particle-duality-double-slit",
+        title: "Waves, Particles and the Double-Slit Experiment",
+        summary: "The experiment that shows how amplitudes add, from light fringes to single electrons and C60 molecules.",
+        available: true,
+      },
+      {
+        slug: "schrodingers-cat-and-measurement",
+        title: "Schrödinger’s Cat and the Measurement Problem",
+        summary: "What the cat really argues, superposition versus mixture, and how decoherence fits in.",
+        available: true,
+      },
+      {
+        slug: "uncertainty-principle",
+        title: "The Uncertainty Principle",
+        summary: "What Δx·Δp ≥ ħ/2 means, with numbers for electrons and baseballs and a qubit example.",
+        available: true,
+      },
+      {
+        slug: "quantum-tunnelling",
+        title: "Quantum Tunnelling",
+        summary: "How particles cross barriers they cannot climb, with exact numbers, the STM and Josephson qubits.",
+        available: true,
+      },
+      {
+        slug: "spin-and-stern-gerlach",
+        title: "Spin and the Stern–Gerlach Experiment",
+        summary: "Two outcomes per axis, sequential measurements, cos²(θ/2), and the link to MRI and qubits.",
+        available: true,
+      },
+      {
+        slug: "quantum-interpretations",
+        title: "Interpretations of Quantum Mechanics",
+        summary: "Copenhagen, many-worlds, pilot-wave, collapse models and QBism, plus what a physicist survey showed.",
+        available: true,
+      },
+      {
+        slug: "quantum-physics-in-daily-life",
+        title: "Quantum Physics in Daily Life",
+        summary: "Atomic clocks, LEDs, solar cells, lasers, transistors and MRI, each with a number you can check.",
+        available: true,
+      },
+    ],
+  },
 ];

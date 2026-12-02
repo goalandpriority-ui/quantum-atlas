@@ -66,7 +66,10 @@ export type LessonDiagramId =
   | "teleport-circuit"
   | "teleport-fidelity"
   | "qkd-rate"
-  | "amp-curve";
+  | "amp-curve"
+  | "fringe-buildup"
+  | "tunnel-barrier"
+  | "spin-chain";
 
 export type LessonBlock =
   | { t: "p"; text: string }
