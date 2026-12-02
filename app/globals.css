@@ -149,3 +149,21 @@ button:focus-visible {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* Centre the reading column on wider screens (article pages only).
+   On phones nothing changes, because the column already fills the screen. */
+@media (min-width: 768px) {
+  main article.max-w-content > h1,
+  main article.max-w-content > p {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main article.max-w-content .max-w-2xl,
+  main article.max-w-content .max-w-3xl,
+  main article.max-w-content .max-w-4xl {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
