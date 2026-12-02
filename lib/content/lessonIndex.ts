@@ -20,6 +20,11 @@ import { simulationLesson } from "./lessons/quantum-simulation-deep-dive";
 import { adiabaticLesson } from "./lessons/adiabatic-quantum-computing";
 import { networkingLesson } from "./lessons/quantum-networking-fundamentals";
 import { pathLesson } from "./lessons/path-to-fault-tolerance";
+import { firstQiskitLesson } from "./lessons/your-first-qiskit-circuit";
+import { readingCircuitsLesson } from "./lessons/reading-a-quantum-circuit-diagram";
+import { mistakesLesson } from "./lessons/common-beginner-mistakes";
+import { frameworkLesson } from "./lessons/choosing-your-first-quantum-framework";
+import { hardwareLesson } from "./lessons/from-simulator-to-real-hardware";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -43,6 +48,11 @@ export const lessons: Record<string, Lesson> = {
   "adiabatic-quantum-computing": adiabaticLesson,
   "quantum-networking-fundamentals": networkingLesson,
   "path-to-fault-tolerance": pathLesson,
+  "your-first-qiskit-circuit": firstQiskitLesson,
+  "reading-a-quantum-circuit-diagram": readingCircuitsLesson,
+  "common-beginner-mistakes": mistakesLesson,
+  "choosing-your-first-quantum-framework": frameworkLesson,
+  "from-simulator-to-real-hardware": hardwareLesson,
 };
 
 function clip(text: string, max = 155): string {

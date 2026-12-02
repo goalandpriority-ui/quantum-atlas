@@ -56,7 +56,13 @@ export type LessonDiagramId =
   | "repeater-chain"
   | "link-loss"
   | "ft-ladder"
-  | "qldpc-compare";
+  | "qldpc-compare"
+  | "bit-order"
+  | "circuit-anatomy"
+  | "transpile-flow"
+  | "hw-workflow"
+  | "gate-symbols"
+  | "framework-stack";
 
 export type LessonBlock =
   | { t: "p"; text: string }
