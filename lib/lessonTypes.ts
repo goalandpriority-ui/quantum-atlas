@@ -1,0 +1,62 @@
+import type { DeepRef } from "./deepTypes";
+
+export type LessonDiagramId =
+  | "complex-plane"
+  | "phase-circle"
+  | "basis-plane"
+  | "reflection-h"
+  | "unitary-vs-not"
+  | "measure-projection"
+  | "bloch-axes"
+  | "bloch-cardinal"
+  | "state-growth"
+  | "kronecker-layout"
+  | "basis-tree"
+  | "bell-vs-product"
+  | "bloch-shrink"
+  | "ghz-w"
+  | "qc-timeline"
+  | "amplitude-interference"
+  | "qc-stack"
+  | "error-threshold"
+  | "energy-levels"
+  | "t1-decay"
+  | "no-cloning"
+  | "bit-qubit-space"
+  | "holevo"
+  | "superdense";
+
+export type LessonBlock =
+  | { t: "p"; text: string }
+  | { t: "h3"; text: string }
+  | { t: "ul"; items: string[] }
+  | { t: "ol"; items: string[] }
+  | { t: "math"; lines: string[]; caption?: string }
+  | { t: "example"; title: string; steps: string[] }
+  | { t: "callout"; title: string; text: string }
+  | { t: "diagram"; id: LessonDiagramId; caption: string }
+  | { t: "table"; head: string[]; rows: string[][]; caption?: string }
+  | { t: "check"; items: { q: string; a: string }[] };
+
+export type LessonSection = {
+  id: string;
+  heading: string;
+  blocks: LessonBlock[];
+};
+
+export type Lesson = {
+  slug: string;
+  level: number;
+  levelTitle: string;
+  title: string;
+  seoTitle: string;
+  description: string;
+  intro: string[];
+  youWillLearn: string[];
+  prerequisites: { slug: string; title: string }[];
+  next: { slug: string; title: string }[];
+  sections: LessonSection[];
+  refs: DeepRef[];
+  checkedOn: string;
+  refsNote?: string;
+};
