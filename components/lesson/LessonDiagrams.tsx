@@ -1857,6 +1857,136 @@ function FrameworkStack() {
   );
 }
 
+function TeleportCircuit() {
+  const ys = [50, 100, 150];
+  return (
+    <Svg w={600} h={250} label="Teleportation circuit: a Bell pair is made on qubits 1 and 2, qubit 0 and qubit 1 are Bell measured, and two classical bits control X and Z corrections on qubit 2">
+      {ys.map((y, i) => (
+        <g key={i}>
+          <T x={10} y={y + 4} size={12} cls="fill-ink">q{i}</T>
+          <line x1={34} y1={y} x2={575} y2={y} className="stroke-ink" strokeWidth={1.5} />
+        </g>
+      ))}
+      <T x={34} y={28} size={10} cls="fill-ink-muted">state to send</T>
+      <rect x={70} y={82} width={30} height={30} rx={4} className="fill-quantum" fillOpacity={0.2} stroke="none" />
+      <rect x={70} y={82} width={30} height={30} rx={4} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={85} y={102} size={13} anchor="middle" cls="fill-ink">H</T>
+      <circle cx={140} cy={100} r={5} className="fill-ink" />
+      <line x1={140} y1={100} x2={140} y2={150} className="stroke-ink" strokeWidth={2} />
+      <circle cx={140} cy={150} r={13} fill="none" className="stroke-ink" strokeWidth={2} />
+      <line x1={127} y1={150} x2={153} y2={150} className="stroke-ink" strokeWidth={2} />
+      <circle cx={200} cy={50} r={5} className="fill-ink" />
+      <line x1={200} y1={50} x2={200} y2={100} className="stroke-ink" strokeWidth={2} />
+      <circle cx={200} cy={100} r={13} fill="none" className="stroke-ink" strokeWidth={2} />
+      <line x1={187} y1={100} x2={213} y2={100} className="stroke-ink" strokeWidth={2} />
+      <rect x={240} y={32} width={30} height={30} rx={4} className="fill-quantum" fillOpacity={0.2} stroke="none" />
+      <rect x={240} y={32} width={30} height={30} rx={4} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={255} y={52} size={13} anchor="middle" cls="fill-ink">H</T>
+      {[0, 1].map((i) => (
+        <g key={i}>
+          <rect x={310 + i * 0} y={ys[i] - 15 + 0} width={30} height={30} rx={4} fill="none" className="stroke-collapse" strokeWidth={2} />
+          <path d={`M ${315} ${ys[i] + 7} A 10 10 0 0 1 ${335} ${ys[i] + 7}`} fill="none" className="stroke-collapse" strokeWidth={1.5} />
+        </g>
+      ))}
+      <line x1={325} y1={65} x2={325} y2={200} className="stroke-collapse" strokeWidth={1} strokeDasharray="3 3" />
+      <line x1={325} y1={115} x2={405} y2={115} className="stroke-collapse" strokeWidth={0} />
+      <line x1={420} y1={200} x2={420} y2={165} className="stroke-collapse" strokeWidth={1.5} strokeDasharray="3 3" />
+      <line x1={500} y1={200} x2={500} y2={165} className="stroke-collapse" strokeWidth={1.5} strokeDasharray="3 3" />
+      <line x1={325} y1={200} x2={500} y2={200} className="stroke-collapse" strokeWidth={1.5} strokeDasharray="3 3" />
+      <rect x={405} y={135} width={30} height={30} rx={4} className="fill-collapse" fillOpacity={0.2} stroke="none" />
+      <rect x={405} y={135} width={30} height={30} rx={4} fill="none" className="stroke-collapse" strokeWidth={2} />
+      <T x={420} y={155} size={13} anchor="middle" cls="fill-ink">X</T>
+      <rect x={485} y={135} width={30} height={30} rx={4} className="fill-collapse" fillOpacity={0.2} stroke="none" />
+      <rect x={485} y={135} width={30} height={30} rx={4} fill="none" className="stroke-collapse" strokeWidth={2} />
+      <T x={500} y={155} size={13} anchor="middle" cls="fill-ink">Z</T>
+      <T x={90} y={188} size={10} cls="fill-ink-muted">1. Bell pair</T>
+      <T x={150} y={226} size={10} cls="fill-ink-muted">2. entangle</T>
+      <T x={275} y={226} size={10} cls="fill-ink-muted">3. measure</T>
+      <T x={385} y={226} size={10} cls="fill-ink-muted">4. corrections</T>
+    </Svg>
+  );
+}
+
+function TeleportFidelity() {
+  const x0 = 70, y0 = 190, W = 440, Hh = 150;
+  const X = (F: number) => x0 + ((F - 0.25) / 0.75) * W;
+  const Y = (f: number) => y0 - ((f - 0.4) / 0.6) * Hh;
+  return (
+    <Svg w={560} h={250} label="Average teleportation fidelity against the fidelity of the shared pair: a straight line from 0.5 at pair fidelity 0.25 to 1 at pair fidelity 1, crossing the classical limit of two thirds at pair fidelity one half">
+      <T x={20} y={20} size={12} cls="fill-ink">average fidelity of the teleported state</T>
+      <line x1={x0} y1={y0} x2={x0 + W} y2={y0} className="stroke-ink-soft" strokeWidth={1} />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - Hh - 10} className="stroke-ink-soft" strokeWidth={1} />
+      <line x1={X(0.25)} y1={Y(0.5)} x2={X(1)} y2={Y(1)} className="stroke-quantum" strokeWidth={2.5} />
+      <line x1={x0} y1={Y(2 / 3)} x2={x0 + W} y2={Y(2 / 3)} className="stroke-collapse" strokeWidth={1.5} strokeDasharray="5 4" />
+      <T x={x0 + W} y={Y(2 / 3) - 6} size={11} anchor="end" cls="fill-collapse">best measure-and-send: 2/3</T>
+      <circle cx={X(0.5)} cy={Y(2 / 3)} r={5} className="fill-ink" />
+      <T x={X(0.5) + 8} y={Y(2 / 3) + 18} size={11} cls="fill-ink">pair fidelity 1/2</T>
+      <circle cx={X(1)} cy={Y(1)} r={5} className="fill-quantum" />
+      <T x={X(1) - 8} y={Y(1) + 18} size={11} anchor="end" cls="fill-ink">perfect pair</T>
+      {[0.25, 0.5, 0.75, 1].map((F) => (
+        <T key={F} x={X(F)} y={y0 + 16} size={11} anchor="middle" cls="fill-ink-muted">{F}</T>
+      ))}
+      <T x={x0 + W / 2} y={y0 + 34} size={11} anchor="middle" cls="fill-ink-muted">fidelity of the shared pair</T>
+    </Svg>
+  );
+}
+
+function QkdRate() {
+  const x0 = 70, y0 = 190, W = 440, Hh = 150, qm = 0.12;
+  const h = (q: number) => (q <= 0 || q >= 1 ? 0 : -q * Math.log2(q) - (1 - q) * Math.log2(1 - q));
+  const X = (q: number) => x0 + (q / qm) * W;
+  const Y = (r: number) => y0 - r * Hh;
+  const pts: string[] = [];
+  for (let i = 0; i <= 60; i++) {
+    const q = (i / 60) * qm;
+    pts.push(`${X(q)},${Y(Math.max(0, 1 - 2 * h(q)))}`);
+  }
+  return (
+    <Svg w={560} h={250} label="Asymptotic BB84 secret fraction one minus two times the binary entropy of the error rate, falling from 1 at zero error to about zero at 11 percent">
+      <T x={20} y={20} size={12} cls="fill-ink">secret fraction of the sifted key, 1 − 2h(Q)</T>
+      <line x1={x0} y1={y0} x2={x0 + W} y2={y0} className="stroke-ink-soft" strokeWidth={1} />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - Hh - 10} className="stroke-ink-soft" strokeWidth={1} />
+      <polyline points={pts.join(" ")} fill="none" className="stroke-quantum" strokeWidth={2.5} />
+      {[0.02, 0.05, 0.11].map((q) => (
+        <g key={q}>
+          <circle cx={X(q)} cy={Y(Math.max(0, 1 - 2 * h(q)))} r={4} className="fill-collapse" />
+          <T x={X(q) + 6} y={Y(Math.max(0, 1 - 2 * h(q))) - 8} size={11} cls="fill-ink">{`${q * 100}%: ${Math.max(0, 1 - 2 * h(q)).toFixed(2)}`}</T>
+        </g>
+      ))}
+      {[0, 0.04, 0.08, 0.12].map((q) => (
+        <T key={q} x={X(q)} y={y0 + 16} size={11} anchor="middle" cls="fill-ink-muted">{`${q * 100}%`}</T>
+      ))}
+      <T x={x0 + W / 2} y={y0 + 34} size={11} anchor="middle" cls="fill-ink-muted">error rate Q in the sifted key</T>
+    </Svg>
+  );
+}
+
+function AmpCurve() {
+  const x0 = 60, y0 = 190, W = 440, Hh = 150;
+  const th = Math.asin(Math.sqrt(0.1));
+  const K = 11;
+  const X = (k: number) => x0 + (k / K) * W;
+  const Y = (p: number) => y0 - p * Hh;
+  const pts = Array.from({ length: K + 1 }, (_, k) => ({ k, p: Math.sin((2 * k + 1) * th) ** 2 }));
+  return (
+    <Svg w={560} h={250} label="Success probability of amplitude amplification against the number of rounds for an initial success probability of 0.1: it rises to 0.999 at two rounds, then falls and rises again">
+      <T x={20} y={20} size={12} cls="fill-ink">chance of success, starting from a = 0.1</T>
+      <line x1={x0} y1={y0} x2={x0 + W} y2={y0} className="stroke-ink-soft" strokeWidth={1} />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - Hh - 10} className="stroke-ink-soft" strokeWidth={1} />
+      <polyline points={pts.map((q) => `${X(q.k)},${Y(q.p)}`).join(" ")} fill="none" className="stroke-quantum" strokeWidth={2} />
+      {pts.map((q) => (
+        <circle key={q.k} cx={X(q.k)} cy={Y(q.p)} r={4} className={q.k === 2 ? "fill-collapse" : "fill-quantum"} />
+      ))}
+      <T x={X(2) + 8} y={Y(0.999) + 4} size={11} cls="fill-ink">2 rounds: 0.999</T>
+      <T x={X(0.7)} y={Y(0.3)} size={11} cls="fill-ink-muted">k = 4 overshoots</T>
+      {pts.map((q) => (
+        <T key={q.k} x={X(q.k)} y={y0 + 16} size={11} anchor="middle" cls="fill-ink-muted">{q.k}</T>
+      ))}
+      <T x={x0 + W / 2} y={y0 + 34} size={11} anchor="middle" cls="fill-ink-muted">rounds of amplification k</T>
+    </Svg>
+  );
+}
+
 function QldpcCompare() {
   const x0 = 165, W = 320;
   const mx = 3444;
@@ -1941,6 +2071,10 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "hw-workflow": HwWorkflow,
   "gate-symbols": GateSymbols,
   "framework-stack": FrameworkStack,
+  "teleport-circuit": TeleportCircuit,
+  "teleport-fidelity": TeleportFidelity,
+  "qkd-rate": QkdRate,
+  "amp-curve": AmpCurve,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
