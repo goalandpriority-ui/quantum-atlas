@@ -50,7 +50,13 @@ export type LessonDiagramId =
   | "fidelity-budget"
   | "complexity-map"
   | "bloch-channels"
-  | "trotter-error";
+  | "trotter-error"
+  | "adiabatic-levels"
+  | "adiabatic-success"
+  | "repeater-chain"
+  | "link-loss"
+  | "ft-ladder"
+  | "qldpc-compare";
 
 export type LessonBlock =
   | { t: "p"; text: string }

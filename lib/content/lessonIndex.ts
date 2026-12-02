@@ -17,6 +17,9 @@ import { hardwareLesson } from "./lessons/quantum-hardware";
 import { complexityLesson } from "./lessons/quantum-complexity-theory";
 import { densityLesson } from "./lessons/density-matrices-mixed-states";
 import { simulationLesson } from "./lessons/quantum-simulation-deep-dive";
+import { adiabaticLesson } from "./lessons/adiabatic-quantum-computing";
+import { networkingLesson } from "./lessons/quantum-networking-fundamentals";
+import { pathLesson } from "./lessons/path-to-fault-tolerance";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -37,6 +40,9 @@ export const lessons: Record<string, Lesson> = {
   "quantum-complexity-theory": complexityLesson,
   "density-matrices-mixed-states": densityLesson,
   "quantum-simulation-deep-dive": simulationLesson,
+  "adiabatic-quantum-computing": adiabaticLesson,
+  "quantum-networking-fundamentals": networkingLesson,
+  "path-to-fault-tolerance": pathLesson,
 };
 
 function clip(text: string, max = 155): string {
