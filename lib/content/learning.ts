@@ -333,6 +333,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "How to read IonQ, D-Wave and Rigetti results: profit versus loss, runway, backlog. Education only, no advice.",
         available: true,
       },
+      {
+        slug: "quantum-books-and-resources",
+        title: "Best Books and Free Resources for Learning Quantum Computing",
+        summary: "Checked books, lecture notes and courses, with who each is for and a reading order.",
+        available: true,
+      },
     ],
   },
 ];
