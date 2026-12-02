@@ -1223,6 +1223,219 @@ function GroverCircuit() {
   );
 }
 
+function RepCode() {
+  const dy = [35, 80, 125];
+  const ay = [175, 220];
+  const cn = (x: number, from: number, to: number, key: string) => (
+    <g key={key}>
+      <line x1={x} y1={from} x2={x} y2={to} className="stroke-ink" strokeWidth={2} />
+      <circle cx={x} cy={from} r={5} className="fill-ink" />
+      <circle cx={x} cy={to} r={9} fill="none" className="stroke-ink" strokeWidth={2} />
+      <line x1={x - 9} y1={to} x2={x + 9} y2={to} className="stroke-ink" strokeWidth={2} />
+      <line x1={x} y1={to - 9} x2={x} y2={to + 9} className="stroke-ink" strokeWidth={2} />
+    </g>
+  );
+  return (
+    <Svg w={600} h={260} label="Three-qubit repetition code: two ancilla qubits measure the parities of neighbouring data qubits, and the pair of outcomes locates a single bit flip">
+      {dy.map((y, i) => (
+        <g key={y}>
+          <line x1={50} y1={y} x2={300} y2={y} className="stroke-ink" strokeWidth={1.5} />
+          <T x={8} y={y + 4} size={12} cls="fill-quantum">{`data ${i + 1}`}</T>
+        </g>
+      ))}
+      {ay.map((y, i) => (
+        <g key={y}>
+          <line x1={50} y1={y} x2={300} y2={y} className="stroke-ink" strokeWidth={1.5} />
+          <T x={8} y={y + 4} size={12} cls="fill-collapse">{`anc ${i + 1}`}</T>
+          <rect x={262} y={y - 13} width={28} height={26} rx={3} fill="none" className="stroke-ink" />
+          <path d={`M 268 ${y + 5} A 8 8 0 0 1 284 ${y + 5}`} fill="none" className="stroke-ink" />
+          <line x1={276} y1={y + 5} x2={282} y2={y - 6} className="stroke-ink" />
+        </g>
+      ))}
+      {cn(100, dy[0], ay[0], "a")}
+      {cn(150, dy[1], ay[0], "b")}
+      {cn(200, dy[1], ay[1], "c")}
+      {cn(235, dy[2], ay[1], "d")}
+      <T x={340} y={30} size={12} cls="fill-ink">Syndrome (anc 1, anc 2)</T>
+      {[
+        ["0 0", "no error"],
+        ["1 0", "flip on data 1"],
+        ["1 1", "flip on data 2"],
+        ["0 1", "flip on data 3"],
+      ].map(([s, m], i) => (
+        <g key={s}>
+          <T x={345} y={62 + i * 30} size={13} cls="fill-collapse">{s}</T>
+          <T x={400} y={62 + i * 30} size={12} cls="fill-ink">{m}</T>
+        </g>
+      ))}
+      <T x={20} y={254} size={11} cls="fill-ink-muted">Ancillas learn parities, never the data values themselves.</T>
+    </Svg>
+  );
+}
+
+function SurfacePatch() {
+  const x0 = 150, y0 = 70, s = 70;
+  const P = (i: number, j: number) => [x0 + i * s, y0 + j * s] as const;
+  const bulk: [number, number, "Z" | "X"][] = [
+    [0, 0, "Z"], [1, 0, "X"], [0, 1, "X"], [1, 1, "Z"],
+  ];
+  const col = (t: string) => (t === "Z" ? "fill-quantum" : "fill-collapse");
+  const half: { x: number; y: number; w: number; h: number; t: "Z" | "X" }[] = [
+    { x: x0, y: y0 - 34, w: s, h: 34, t: "X" },
+    { x: x0 + s, y: y0 + 2 * s, w: s, h: 34, t: "X" },
+    { x: x0 - 34, y: y0 + s, w: 34, h: s, t: "Z" },
+    { x: x0 + 2 * s, y: y0, w: 34, h: s, t: "Z" },
+  ];
+  return (
+    <Svg w={600} h={300} label="Distance-3 rotated surface code: nine data qubits, four bulk and four boundary stabilizer checks of two types, 17 qubits in total">
+      {bulk.map(([i, j, t]) => {
+        const [x, y] = P(i, j);
+        return <rect key={`${i}${j}`} x={x} y={y} width={s} height={s} className={col(t)} fillOpacity={0.22} stroke="none" />;
+      })}
+      {half.map((h, k) => (
+        <rect key={k} x={h.x} y={h.y} width={h.w} height={h.h} rx={12} className={col(h.t)} fillOpacity={0.22} stroke="none" />
+      ))}
+      {[0, 1, 2].map((i) => [0, 1, 2].map((j) => {
+        const [x, y] = P(i, j);
+        return <circle key={`d${i}${j}`} cx={x} cy={y} r={9} className="fill-ink" />;
+      }))}
+      {bulk.map(([i, j, t]) => {
+        const [x, y] = P(i, j);
+        return <circle key={`m${i}${j}`} cx={x + s / 2} cy={y + s / 2} r={6} fill="none" className={t === "Z" ? "stroke-quantum" : "stroke-collapse"} strokeWidth={2.5} />;
+      })}
+      {half.map((h, k) => (
+        <circle key={`h${k}`} cx={h.x + h.w / 2} cy={h.y + h.h / 2} r={6} fill="none" className={h.t === "Z" ? "stroke-quantum" : "stroke-collapse"} strokeWidth={2.5} />
+      ))}
+      <circle cx={400} cy={90} r={9} className="fill-ink" />
+      <T x={418} y={94} size={12} cls="fill-ink">data qubit (9)</T>
+      <rect x={392} y={118} width={16} height={16} className="fill-quantum" fillOpacity={0.3} />
+      <T x={418} y={131} size={12} cls="fill-ink">Z check (4)</T>
+      <rect x={392} y={146} width={16} height={16} className="fill-collapse" fillOpacity={0.3} />
+      <T x={418} y={159} size={12} cls="fill-ink">X check (4)</T>
+      <T x={392} y={196} size={12} cls="fill-ink-muted">Each check circle is a</T>
+      <T x={392} y={212} size={12} cls="fill-ink-muted">measure qubit: 9 + 8 = 17.</T>
+      <T x={20} y={292} size={11} cls="fill-ink-muted">General distance d: d² data qubits and d² − 1 checks, so 2d² − 1 qubits.</T>
+    </Svg>
+  );
+}
+
+function LambdaScaling() {
+  const x0 = 60, y0 = 215, W = 440, H = 165;
+  const dMin = 3, dMax = 27;
+  const xs = (d: number) => x0 + ((d - dMin) / (dMax - dMin)) * W;
+  const lo = -12, hi = -2;
+  const ys = (e: number) => y0 - ((Math.log10(e) - lo) / (hi - lo)) * H;
+  const e7 = 1.43e-3;
+  const line = (L: number) => {
+    const pts: string[] = [];
+    for (let d = 3; d <= 27; d += 2) {
+      const e = e7 * Math.pow(L, -(d - 7) / 2);
+      if (e < 1e-12 || e > 1e-2) continue;
+      pts.push(`${xs(d)},${ys(e)}`);
+    }
+    return pts.join(" ");
+  };
+  return (
+    <Svg w={560} h={280} label="Logical error per cycle against code distance for three values of the suppression factor, anchored at the measured distance-7 point">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - H - 8} className="stroke-ink-soft" />
+      {[-3, -6, -9, -12].map((e) => (
+        <g key={e}>
+          <line x1={x0 - 4} y1={ys(Math.pow(10, e))} x2={x0 + W} y2={ys(Math.pow(10, e))} className="stroke-line" strokeDasharray="2 5" />
+          <T x={x0 - 8} y={ys(Math.pow(10, e)) + 4} size={10} anchor="end" cls="fill-ink-muted">{`1e${e}`}</T>
+        </g>
+      ))}
+      {[3, 7, 11, 15, 19, 23, 27].map((d) => (
+        <T key={d} x={xs(d)} y={y0 + 16} size={10} anchor="middle" cls="fill-ink-muted">{String(d)}</T>
+      ))}
+      <polyline points={line(2.14)} fill="none" className="stroke-collapse" strokeWidth={3} />
+      <polyline points={line(4)} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <polyline points={line(10)} fill="none" className="stroke-ink-soft" strokeWidth={2} />
+      <circle cx={xs(7)} cy={ys(e7)} r={6} className="fill-collapse" />
+      <T x={xs(7) + 10} y={ys(e7) - 8} size={10} cls="fill-collapse">measured d = 7</T>
+      <T x={xs(21)} y={ys(e7 * Math.pow(2.14, -7)) - 12} size={10} anchor="middle" cls="fill-collapse">Λ = 2.14</T>
+      <T x={xs(19) + 8} y={ys(e7 * Math.pow(4, -6)) + 4} size={10} cls="fill-quantum">Λ = 4</T>
+      <T x={xs(13) + 8} y={ys(e7 * Math.pow(10, -3)) + 4} size={10} cls="fill-ink-muted">Λ = 10</T>
+      <T x={x0 + W / 2} y={y0 + 32} size={11} anchor="middle" cls="fill-ink">code distance d</T>
+      <T x={14} y={20} size={11} cls="fill-ink">logical error per cycle</T>
+      <T x={20} y={272} size={10} cls="fill-ink-muted">Only Λ = 2.14 is measured; the other lines are hypothetical.</T>
+    </Svg>
+  );
+}
+
+function ThermalOccupation() {
+  const x0 = 60, y0 = 210, W = 440, H = 160;
+  const tMin = Math.log10(0.005), tMax = Math.log10(1);
+  const xs = (T: number) => x0 + ((Math.log10(T) - tMin) / (tMax - tMin)) * W;
+  const lo = -12, hi = 0;
+  const ys = (r: number) => y0 - ((Math.log10(r) - lo) / (hi - lo)) * H;
+  const f = (T: number) => Math.exp(-0.24 / T);
+  const pts: string[] = [];
+  for (let i = 0; i <= 60; i++) {
+    const T = Math.pow(10, tMin + (i / 60) * (tMax - tMin));
+    if (f(T) < 1e-12) continue;
+    pts.push(`${xs(T)},${ys(f(T))}`);
+  }
+  return (
+    <Svg w={560} h={265} label="Thermal excited-state population of a 5 gigahertz qubit against temperature, falling by many orders of magnitude between 100 millikelvin and 10 millikelvin">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - H - 8} className="stroke-ink-soft" />
+      {[0, -3, -6, -9, -12].map((e) => (
+        <g key={e}>
+          <line x1={x0 - 4} y1={ys(Math.pow(10, e))} x2={x0 + W} y2={ys(Math.pow(10, e))} className="stroke-line" strokeDasharray="2 5" />
+          <T x={x0 - 8} y={ys(Math.pow(10, e)) + 4} size={10} anchor="end" cls="fill-ink-muted">{e === 0 ? "1" : `1e${e}`}</T>
+        </g>
+      ))}
+      {[0.01, 0.1, 1].map((tk) => (
+        <T key={tk} x={xs(tk)} y={y0 + 16} size={10} anchor="middle" cls="fill-ink-muted">{tk === 1 ? "1 K" : `${tk * 1000} mK`}</T>
+      ))}
+      <polyline points={pts.join(" ")} fill="none" className="stroke-collapse" strokeWidth={3} />
+      <circle cx={xs(0.01)} cy={ys(f(0.01))} r={5} className="fill-quantum" />
+      <T x={xs(0.01) + 10} y={ys(f(0.01)) - 6} size={10} cls="fill-quantum">10 mK: about 4e-11</T>
+      <circle cx={xs(0.1)} cy={ys(f(0.1))} r={5} className="fill-quantum" />
+      <T x={xs(0.1) + 10} y={ys(f(0.1)) + 14} size={10} cls="fill-quantum">100 mK: about 0.09</T>
+      <T x={x0 + W / 2} y={y0 + 32} size={11} anchor="middle" cls="fill-ink">temperature</T>
+      <T x={14} y={20} size={11} cls="fill-ink">excited / ground population</T>
+      <T x={20} y={257} size={10} cls="fill-ink-muted">Boltzmann factor exp(−hf/kT) for f = 5 GHz, where hf/k ≈ 0.24 K.</T>
+    </Svg>
+  );
+}
+
+function FidelityBudget() {
+  const x0 = 55, y0 = 205, W = 430, H = 160, N = 2000;
+  const xs = (n: number) => x0 + (n / N) * W;
+  const ys = (v: number) => y0 - v * H;
+  const curve = (F: number) => {
+    const pts: string[] = [];
+    for (let n = 0; n <= N; n += 20) pts.push(`${xs(n)},${ys(Math.pow(F, n))}`);
+    return pts.join(" ");
+  };
+  return (
+    <Svg w={560} h={275} label="Probability that a circuit runs with no error against the number of gates, for gate fidelities of 99 percent, 99.9 percent and 99.99 percent">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - H - 8} className="stroke-ink-soft" />
+      {[0, 0.5, 1].map((v) => (
+        <g key={v}>
+          <line x1={x0 - 4} y1={ys(v)} x2={x0 + W} y2={ys(v)} className="stroke-line" strokeDasharray="2 5" />
+          <T x={x0 - 8} y={ys(v) + 4} size={10} anchor="end" cls="fill-ink-muted">{String(v)}</T>
+        </g>
+      ))}
+      {[0, 500, 1000, 1500, 2000].map((n) => (
+        <T key={n} x={xs(n)} y={y0 + 16} size={10} anchor="middle" cls="fill-ink-muted">{String(n)}</T>
+      ))}
+      <polyline points={curve(0.99)} fill="none" className="stroke-ink-soft" strokeWidth={2} />
+      <polyline points={curve(0.999)} fill="none" className="stroke-quantum" strokeWidth={2.5} />
+      <polyline points={curve(0.9999)} fill="none" className="stroke-collapse" strokeWidth={2.5} />
+      <T x={xs(200)} y={ys(0.32)} size={10} cls="fill-ink-muted">99%</T>
+      <T x={xs(850)} y={ys(0.58)} size={10} cls="fill-quantum">99.9%</T>
+      <T x={xs(1300)} y={ys(0.9) - 4} size={10} cls="fill-collapse">99.99%</T>
+      <T x={x0 + W / 2} y={y0 + 30} size={11} anchor="middle" cls="fill-ink">number of gates</T>
+      <T x={14} y={20} size={11} cls="fill-ink">chance of no error</T>
+      <T x={20} y={266} size={10} cls="fill-ink-muted">Fidelity^n, assuming independent errors. Halfway points: n ≈ 69, 693 and 6,931.</T>
+    </Svg>
+  );
+}
+
 const registry: Record<LessonDiagramId, () => ReactElement> = {
   "complex-plane": ComplexPlane,
   "phase-circle": PhaseCircle,
@@ -1266,6 +1479,11 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "grover-geometry": GroverGeometry,
   "grover-curve": GroverCurve,
   "grover-circuit": GroverCircuit,
+  "rep-code": RepCode,
+  "surface-patch": SurfacePatch,
+  "lambda-scaling": LambdaScaling,
+  "thermal-occupation": ThermalOccupation,
+  "fidelity-budget": FidelityBudget,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
