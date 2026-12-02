@@ -14,7 +14,26 @@ export type LessonDiagramId =
   | "basis-tree"
   | "bell-vs-product"
   | "bloch-shrink"
-  | "ghz-w";
+  | "ghz-w"
+  | "qc-timeline"
+  | "amplitude-interference"
+  | "qc-stack"
+  | "error-threshold"
+  | "energy-levels"
+  | "t1-decay"
+  | "no-cloning"
+  | "bit-qubit-space"
+  | "holevo"
+  | "superdense"
+  | "mz-interferometer"
+  | "pure-vs-mixed"
+  | "grover-4"
+  | "bell-circuit"
+  | "chsh-setup"
+  | "chsh-bound"
+  | "correlation-curve"
+  | "cnot-truth"
+  | "universality-ladder";
 
 export type LessonBlock =
   | { t: "p"; text: string }

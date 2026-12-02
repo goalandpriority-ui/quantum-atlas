@@ -3,12 +3,24 @@ import type { Lesson } from "./lessonTypes";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
+import { whatIsQcLesson } from "./lessons/what-is-quantum-computing";
+import { whatIsQubitLesson } from "./lessons/what-is-a-qubit";
+import { bitVsQubitLesson } from "./lessons/bit-vs-qubit";
+import { superpositionLesson } from "./lessons/superposition";
+import { entanglementLesson } from "./lessons/entanglement";
+import { gatesLesson } from "./lessons/quantum-gates";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "what-is-quantum-computing": whatIsQcLesson,
+  "what-is-a-qubit": whatIsQubitLesson,
+  "bit-vs-qubit": bitVsQubitLesson,
+  "superposition": superpositionLesson,
+  "entanglement": entanglementLesson,
+  "quantum-gates": gatesLesson,
 };
 
 function clip(text: string, max = 155): string {
