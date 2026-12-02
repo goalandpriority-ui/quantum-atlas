@@ -47,7 +47,10 @@ export type LessonDiagramId =
   | "surface-patch"
   | "lambda-scaling"
   | "thermal-occupation"
-  | "fidelity-budget";
+  | "fidelity-budget"
+  | "complexity-map"
+  | "bloch-channels"
+  | "trotter-error";
 
 export type LessonBlock =
   | { t: "p"; text: string }

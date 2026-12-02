@@ -14,6 +14,9 @@ import { shorLesson } from "./lessons/shors-algorithm";
 import { groverLesson } from "./lessons/grovers-algorithm";
 import { qecLesson } from "./lessons/quantum-error-correction";
 import { hardwareLesson } from "./lessons/quantum-hardware";
+import { complexityLesson } from "./lessons/quantum-complexity-theory";
+import { densityLesson } from "./lessons/density-matrices-mixed-states";
+import { simulationLesson } from "./lessons/quantum-simulation-deep-dive";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -31,6 +34,9 @@ export const lessons: Record<string, Lesson> = {
   "grovers-algorithm": groverLesson,
   "quantum-error-correction": qecLesson,
   "quantum-hardware": hardwareLesson,
+  "quantum-complexity-theory": complexityLesson,
+  "density-matrices-mixed-states": densityLesson,
+  "quantum-simulation-deep-dive": simulationLesson,
 };
 
 function clip(text: string, max = 155): string {
