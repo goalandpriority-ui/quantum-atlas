@@ -1,10 +1,12 @@
 import AlgorithmPage from "@/components/AlgorithmPage";
 import { getAlgorithmBySlug } from "@/lib/content/algorithms";
+import { algorithmMetadata } from "@/lib/pageMeta";
 import { notFound } from "next/navigation";
+
+export const metadata = algorithmMetadata("quantum-optimal-transport");
 
 export default function Page() {
   const algorithm = getAlgorithmBySlug("quantum-optimal-transport");
   if (!algorithm) return notFound();
   return <AlgorithmPage algorithm={algorithm} />;
 }
-
