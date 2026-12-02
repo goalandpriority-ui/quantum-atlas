@@ -1525,6 +1525,176 @@ function TrotterError() {
   );
 }
 
+function AdiabaticLevels() {
+  const x0 = 60, y0 = 120, W = 400, H = 85;
+  const E = (s: number) => Math.sqrt((1 - s) ** 2 + s * s);
+  const xs = (s: number) => x0 + s * W;
+  const ys = (e: number) => y0 - (e / 1.05) * H;
+  const up: string[] = [], dn: string[] = [];
+  for (let i = 0; i <= 50; i++) {
+    const s = i / 50;
+    up.push(`${xs(s)},${ys(E(s))}`);
+    dn.push(`${xs(s)},${ys(-E(s))}`);
+  }
+  return (
+    <Svg w={560} h={275} label="The two energy levels of a one-qubit adiabatic Hamiltonian against the schedule parameter, with the smallest gap in the middle">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-line" strokeDasharray="3 4" />
+      <line x1={x0} y1={y0 - H - 10} x2={x0} y2={y0 + H + 10} className="stroke-ink-soft" />
+      <polyline points={up.join(" ")} fill="none" className="stroke-quantum" strokeWidth={2.5} />
+      <polyline points={dn.join(" ")} fill="none" className="stroke-collapse" strokeWidth={3} />
+      <line x1={xs(0.5)} y1={ys(E(0.5))} x2={xs(0.5)} y2={ys(-E(0.5))} className="stroke-ink" strokeWidth={1.5} strokeDasharray="4 3" />
+      <T x={xs(0.5) + 8} y={y0 + 4} size={11} cls="fill-ink">minimum gap 1.414 at s = 0.5</T>
+      <T x={x0 - 8} y={ys(E(0)) + 4} size={10} anchor="end" cls="fill-ink-muted">+1</T>
+      <T x={x0 - 8} y={ys(-E(0)) + 4} size={10} anchor="end" cls="fill-ink-muted">−1</T>
+      <T x={x0 - 40} y={y0 + H + 26} size={11} cls="fill-ink">s = 0: start H = −X, ground state |+⟩</T>
+      <T x={x0 - 40} y={y0 + H + 44} size={11} cls="fill-ink">s = 1: end H = −Z, ground state |0⟩</T>
+      <T x={xs(0.5) + 20} y={ys(-E(0.5)) + 34} size={11} cls="fill-collapse">ground state: the path to follow</T>
+      <T x={20} y={20} size={11} cls="fill-ink">energy of H(s) = −(1 − s)X − sZ</T>
+      <T x={20} y={266} size={10} cls="fill-ink-muted">The run must be slow compared with the inverse of the gap.</T>
+    </Svg>
+  );
+}
+
+function AdiabaticSuccess() {
+  const x0 = 60, y0 = 190, W = 420, H = 150;
+  const pts: [number, number][] = [[0, 0.5], [1, 0.578], [2, 0.752], [3, 0.909], [5, 1.0], [8, 0.9997], [10, 0.9973], [20, 0.9999]];
+  const xs = (t: number) => x0 + (t / 20) * W;
+  const ys = (v: number) => y0 - ((v - 0.4) / 0.62) * H;
+  return (
+    <Svg w={560} h={250} label="Probability of ending in the ground state of the final Hamiltonian against total run time, rising from one half to nearly one as the run gets slower">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - H - 12} className="stroke-ink-soft" />
+      {[0.5, 0.75, 1].map((v) => (
+        <g key={v}>
+          <line x1={x0 - 4} y1={ys(v)} x2={x0 + W} y2={ys(v)} className="stroke-line" strokeDasharray="2 5" />
+          <T x={x0 - 8} y={ys(v) + 4} size={10} anchor="end" cls="fill-ink-muted">{String(v)}</T>
+        </g>
+      ))}
+      {[0, 5, 10, 15, 20].map((t) => (
+        <T key={t} x={xs(t)} y={y0 + 16} size={10} anchor="middle" cls="fill-ink-muted">{String(t)}</T>
+      ))}
+      <polyline points={pts.map(([t, v]) => `${xs(t)},${ys(v)}`).join(" ")} fill="none" className="stroke-collapse" strokeWidth={2.5} />
+      {pts.map(([t, v]) => <circle key={t} cx={xs(t)} cy={ys(v)} r={4} className="fill-collapse" />)}
+      <T x={xs(1) + 8} y={ys(0.578) + 16} size={10} cls="fill-ink">T = 1: 0.58</T>
+      <T x={xs(5) + 10} y={ys(1) + 16} size={10} cls="fill-ink">T = 5: ≈ 1.00</T>
+      <T x={x0 + W / 2} y={y0 + 32} size={11} anchor="middle" cls="fill-ink">total run time T (units of 1/energy)</T>
+      <T x={14} y={20} size={11} cls="fill-ink">probability of the answer</T>
+      <T x={20} y={243} size={10} cls="fill-ink-muted">Simulated for the Hamiltonian in the previous figure. Small wiggles after T = 5 are real.</T>
+    </Svg>
+  );
+}
+
+function RepeaterChain() {
+  const xs = [60, 150, 240, 330, 420, 510];
+  return (
+    <Svg w={580} h={256} label="A repeater chain: nodes share neighbouring entangled pairs, then Bell measurements at the middle nodes stitch them into one long-distance pair between the ends">
+      <T x={20} y={20} size={12} cls="fill-ink">Step 1: entangle neighbours</T>
+      {xs.map((x) => <circle key={x} cx={x} cy={50} r={9} className="fill-quantum" fillOpacity={0.3} />)}
+      {xs.map((x) => <circle key={`o${x}`} cx={x} cy={50} r={9} fill="none" className="stroke-quantum" strokeWidth={2} />)}
+      {xs.slice(0, -1).map((x, i) => (
+        <path key={i} d={`M ${x + 9} 50 Q ${(x + xs[i + 1]) / 2} 30 ${xs[i + 1] - 9} 50`} fill="none" className="stroke-collapse" strokeWidth={2} />
+      ))}
+      <T x={20} y={100} size={12} cls="fill-ink">Step 2: Bell measurement at the middle nodes</T>
+      {xs.map((x, i) => (
+        <g key={`m${x}`}>
+          <circle cx={x} cy={130} r={9} className={i === 0 || i === xs.length - 1 ? "fill-quantum" : "fill-ink-soft"} fillOpacity={0.3} />
+          <circle cx={x} cy={130} r={9} fill="none" className={i === 0 || i === xs.length - 1 ? "stroke-quantum" : "stroke-ink-soft"} strokeWidth={2} />
+        </g>
+      ))}
+      {xs.slice(1, -1).map((x) => <rect key={`b${x}`} x={x - 14} y={146} width={28} height={16} rx={3} fill="none" className="stroke-ink" />)}
+      {xs.slice(1, -1).map((x) => <T key={`t${x}`} x={x} y={158} size={10} anchor="middle" cls="fill-ink">BM</T>)}
+      <T x={20} y={190} size={12} cls="fill-ink">Step 3: the ends share one pair</T>
+      <circle cx={xs[0]} cy={220} r={9} className="fill-quantum" fillOpacity={0.3} />
+      <circle cx={xs[0]} cy={220} r={9} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <circle cx={xs[5]} cy={220} r={9} className="fill-quantum" fillOpacity={0.3} />
+      <circle cx={xs[5]} cy={220} r={9} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <path d={`M ${xs[0] + 9} 220 Q ${(xs[0] + xs[5]) / 2} 195 ${xs[5] - 9} 220`} fill="none" className="stroke-collapse" strokeWidth={2.5} />
+      <T x={xs[5]} y={246} size={10} anchor="end" cls="fill-ink-muted">BM = Bell measurement</T>
+    </Svg>
+  );
+}
+
+function LinkLoss() {
+  const x0 = 60, y0 = 200, W = 430, H = 160;
+  const xs = (d: number) => x0 + (d / 1200) * W;
+  const ys = (lg: number) => y0 - (-lg / 20) * H;
+  const pts = [0, 1200].map((d) => `${xs(d)},${ys(-0.016 * d)}`).join(" ");
+  const marks: [number, string][] = [[100, "100 km: 0.025"], [500, "500 km: 1e-8"], [1200, "1,200 km: 6e-20"]];
+  return (
+    <Svg w={560} h={270} label="Fraction of photons surviving telecom fibre against distance on a logarithmic scale, falling to about one in ten to the nineteen at twelve hundred kilometres">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - H - 8} className="stroke-ink-soft" />
+      {[0, -5, -10, -15, -20].map((e) => (
+        <g key={e}>
+          <line x1={x0 - 4} y1={ys(e)} x2={x0 + W} y2={ys(e)} className="stroke-line" strokeDasharray="2 5" />
+          <T x={x0 - 8} y={ys(e) + 4} size={10} anchor="end" cls="fill-ink-muted">{e === 0 ? "1" : `1e${e}`}</T>
+        </g>
+      ))}
+      {[0, 300, 600, 900, 1200].map((d) => (
+        <T key={d} x={xs(d)} y={y0 + 16} size={10} anchor="middle" cls="fill-ink-muted">{String(d)}</T>
+      ))}
+      <polyline points={pts} fill="none" className="stroke-collapse" strokeWidth={3} />
+      {marks.map(([d, l]) => <circle key={d} cx={xs(d)} cy={ys(-0.016 * d)} r={5} className="fill-quantum" />)}
+      <T x={xs(100) + 10} y={ys(-1.6) - 8} size={10} cls="fill-quantum">100 km: 0.025</T>
+      <T x={xs(500) + 10} y={ys(-8) - 8} size={10} cls="fill-quantum">500 km: 1e-8</T>
+      <T x={xs(1200) - 10} y={ys(-19.2) - 10} size={10} anchor="end" cls="fill-quantum">1,200 km: 6e-20</T>
+      <T x={x0 + W / 2} y={y0 + 32} size={11} anchor="middle" cls="fill-ink">fibre length (km)</T>
+      <T x={14} y={20} size={11} cls="fill-ink">fraction of photons arriving</T>
+      <T x={20} y={262} size={10} cls="fill-ink-muted">Using 0.16 dB/km, the figure for the best commercial fibre quoted in the satellite paper.</T>
+    </Svg>
+  );
+}
+
+function FtLadder() {
+  const steps: [string, string, string][] = [
+    ["1", "Good physical qubits", "Two-qubit fidelity near 99.8% reported (ions)"],
+    ["2", "Logical memory below threshold", "Shown: Google d = 3, 5, 7"],
+    ["3", "Logical gates and many logical qubits", "Partly: up to 48, with error detection"],
+    ["4", "Logical error low enough for long runs", "Not yet: ~1e-3 now vs ~1e-12 needed"],
+    ["5", "A useful algorithm, end to end", "Not yet"],
+  ];
+  const status = ["done", "done", "part", "todo", "todo"];
+  return (
+    <Svg w={600} h={290} label="Five-step ladder to fault tolerance with the status of each step: physical qubits and logical memory shown, logical gates partly shown, low logical error and a useful algorithm not yet">
+      {steps.map(([n, t, d], i) => {
+        const y = 14 + i * 54;
+        const cls = status[i] === "done" ? "quantum" : status[i] === "part" ? "collapse" : "ink";
+        return (
+          <g key={n}>
+            <rect x={20 + i * 14} y={y} width={540 - i * 14} height={44} rx={6} className={status[i] === "done" ? "fill-quantum" : status[i] === "part" ? "fill-collapse" : "fill-ink-soft"} fillOpacity={0.14} stroke="none" />
+            <rect x={20 + i * 14} y={y} width={540 - i * 14} height={44} rx={6} fill="none" className={status[i] === "done" ? "stroke-quantum" : status[i] === "part" ? "stroke-collapse" : "stroke-ink-soft"} strokeWidth={2} strokeDasharray={status[i] === "todo" ? "5 4" : undefined} />
+            <T x={34 + i * 14} y={y + 19} size={12} cls="fill-ink">{`${n}. ${t}`}</T>
+            <T x={34 + i * 14} y={y + 36} size={10} cls="fill-ink-muted">{d}</T>
+            <T x={548} y={y + 19} size={10} anchor="end" cls={cls === "quantum" ? "fill-quantum" : cls === "collapse" ? "fill-collapse" : "fill-ink-muted"}>{status[i] === "done" ? "shown" : status[i] === "part" ? "partial" : "open"}</T>
+          </g>
+        );
+      })}
+      <T x={20} y={286} size={10} cls="fill-ink-muted">Status as read from the sources opened in this course; it will change.</T>
+    </Svg>
+  );
+}
+
+function QldpcCompare() {
+  const x0 = 165, W = 320;
+  const mx = 3444;
+  const bar = (y: number, v: number, label: string, cls: string, txt: string) => (
+    <g key={label}>
+      <T x={20} y={y + 20} size={12} cls="fill-ink">{label}</T>
+      <rect x={x0} y={y} width={(v / mx) * W} height={32} rx={4} className={cls} fillOpacity={0.3} stroke="none" />
+      <rect x={x0} y={y} width={(v / mx) * W} height={32} rx={4} fill="none" className={cls === "fill-collapse" ? "stroke-collapse" : "stroke-quantum"} strokeWidth={2} />
+      <T x={x0 + (v / mx) * W + 8} y={y + 20} size={12} cls="fill-ink">{txt}</T>
+    </g>
+  );
+  return (
+    <Svg w={600} h={170} label="Physical qubits for twelve logical qubits at distance twelve: 288 for IBM's gross code against about 3,444 for twelve separate surface code patches">
+      {bar(16, 3444, "12 surface patches", "fill-collapse", "about 3,444")}
+      {bar(64, 288, "IBM gross code", "fill-quantum", "288")}
+      <T x={20} y={126} size={11} cls="fill-ink-muted">Both at nominal distance 12. Surface patch = 2d² − 1 = 287 qubits; × 12 = 3,444.</T>
+      <T x={20} y={144} size={11} cls="fill-ink-muted">Distance alone does not capture speed, connectivity or logical gates.</T>
+    </Svg>
+  );
+}
+
 const registry: Record<LessonDiagramId, () => ReactElement> = {
   "complex-plane": ComplexPlane,
   "phase-circle": PhaseCircle,
@@ -1576,6 +1746,12 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "complexity-map": ComplexityMap,
   "bloch-channels": BlochChannels,
   "trotter-error": TrotterError,
+  "adiabatic-levels": AdiabaticLevels,
+  "adiabatic-success": AdiabaticSuccess,
+  "repeater-chain": RepeaterChain,
+  "link-loss": LinkLoss,
+  "ft-ladder": FtLadder,
+  "qldpc-compare": QldpcCompare,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
