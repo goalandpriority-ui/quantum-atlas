@@ -20,7 +20,7 @@ const nav: NavItem[] = [
     label: "Learning Center",
     dropdown: [
       [
-        { href: "/learn", label: "All Articles", desc: "46 articles across 10 levels" },
+        { href: "/learn", label: "All Articles", desc: "Every lesson, by level" },
         { href: "/learning-paths", label: "Learning Paths", desc: "Curated by goal" },
         { href: "/tracks", label: "Country Tracks 🌏", desc: "India, Singapore, United States" },
         { href: "/roadmap", label: "Roadmap", desc: "Beginner → Researcher" },
@@ -41,8 +41,8 @@ const nav: NavItem[] = [
     label: "Dictionary",
     dropdown: [
       [
-        { href: "/dictionary", label: "Full Dictionary", desc: "100 terms explained" },
-        { href: "/algorithms", label: "Algorithms", desc: "63 quantum algorithms" },
+        { href: "/dictionary", label: "Full Dictionary", desc: "Terms explained plainly" },
+        { href: "/algorithms", label: "Algorithms", desc: "Quantum algorithms explained" },
         { href: "/glossary", label: "Acronym Glossary", desc: "NISQ, QEC, VQE…" },
       ],
     ],
@@ -52,8 +52,8 @@ const nav: NavItem[] = [
     label: "Hardware",
     dropdown: [
       [
-        { href: "/hardware", label: "Hardware Database", desc: "20 processors profiled" },
-        { href: "/companies", label: "Companies", desc: "20 companies covered" },
+        { href: "/hardware", label: "Hardware Database", desc: "Processors profiled" },
+        { href: "/companies", label: "Companies", desc: "Companies profiled" },
         { href: "/compare", label: "Compare Processors" },
         { href: "/vendor-comparison", label: "Vendor Comparison" },
         { href: "/people", label: "Quantum Pioneers" },
@@ -65,9 +65,9 @@ const nav: NavItem[] = [
     label: "Research",
     dropdown: [
       [
-        { href: "/research", label: "Research Papers", desc: "100 papers with full references" },
+        { href: "/research", label: "Research Papers", desc: "Papers with full references" },
         { href: "/news", label: "News", desc: "Live quantum news" },
-        { href: "/timeline", label: "Timeline", desc: "150 events, 1900 to 2026" },
+        { href: "/timeline", label: "Timeline", desc: "Key events, 1900 to 2026" },
         { href: "/hype-cycle", label: "Hype Cycle Tracker" },
         { href: "/investment-tracker", label: "Investment Tracker" },
         { href: "/patents", label: "Patent Filings" },
@@ -79,7 +79,7 @@ const nav: NavItem[] = [
     label: "Insights",
     dropdown: [
       [
-        { href: "/industries", label: "By Industry", desc: "24 sectors covered" },
+        { href: "/industries", label: "By Industry", desc: "Sectors covered" },
         { href: "/countries", label: "By Country", desc: "Global quantum landscape" },
         { href: "/quantum-vs-classical", label: "Quantum vs Classical" },
         { href: "/quantum-vs-ai", label: "Quantum vs AI" },
@@ -88,8 +88,8 @@ const nav: NavItem[] = [
       ],
       [
         { href: "/future", label: "Future Predictions" },
-        { href: "/myths", label: "Myths Debunked", desc: "50 myths fact-checked" },
-        { href: "/faq", label: "FAQ", desc: "62 questions answered" },
+        { href: "/myths", label: "Myths Debunked", desc: "Myths fact-checked" },
+        { href: "/faq", label: "FAQ", desc: "Common questions answered" },
         { href: "/pop-culture", label: "Quantum in Pop Culture" },
         { href: "/industry-readiness", label: "Industry Readiness" },
       ],
@@ -100,7 +100,7 @@ const nav: NavItem[] = [
     label: "Tools",
     dropdown: [
       [
-        { href: "/tools", label: "Quick Tools", desc: "10 interactive tools" },
+        { href: "/tools", label: "Quick Tools", desc: "Interactive tools" },
         { href: "/calculators", label: "Calculators", desc: "In-depth interactive calculators" },
         { href: "/circuit-builder", label: "Circuit Builder" },
         { href: "/grovers-builder", label: "Build Grover's" },
@@ -131,7 +131,7 @@ const nav: NavItem[] = [
     label: "Career",
     dropdown: [
       [
-        { href: "/courses", label: "Courses", desc: "26 courses reviewed" },
+        { href: "/courses", label: "Courses", desc: "Courses reviewed" },
         { href: "/jobs", label: "Jobs", desc: "Live quantum roles" },
         { href: "/salary", label: "Salary Insights" },
         { href: "/interview-questions", label: "Interview Questions" },
