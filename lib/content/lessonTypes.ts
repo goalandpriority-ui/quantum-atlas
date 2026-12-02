@@ -33,7 +33,16 @@ export type LessonDiagramId =
   | "chsh-bound"
   | "correlation-curve"
   | "cnot-truth"
-  | "universality-ladder";
+  | "universality-ladder"
+  | "qft-circuit"
+  | "qpe-circuit"
+  | "algo-landscape"
+  | "shor-flow"
+  | "period-peaks"
+  | "modexp-cycle"
+  | "grover-geometry"
+  | "grover-curve"
+  | "grover-circuit";
 
 export type LessonBlock =
   | { t: "p"; text: string }

@@ -9,6 +9,9 @@ import { bitVsQubitLesson } from "./lessons/bit-vs-qubit";
 import { superpositionLesson } from "./lessons/superposition";
 import { entanglementLesson } from "./lessons/entanglement";
 import { gatesLesson } from "./lessons/quantum-gates";
+import { algorithmsLesson } from "./lessons/quantum-algorithms";
+import { shorLesson } from "./lessons/shors-algorithm";
+import { groverLesson } from "./lessons/grovers-algorithm";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -21,6 +24,9 @@ export const lessons: Record<string, Lesson> = {
   "superposition": superpositionLesson,
   "entanglement": entanglementLesson,
   "quantum-gates": gatesLesson,
+  "quantum-algorithms": algorithmsLesson,
+  "shors-algorithm": shorLesson,
+  "grovers-algorithm": groverLesson,
 };
 
 function clip(text: string, max = 155): string {
