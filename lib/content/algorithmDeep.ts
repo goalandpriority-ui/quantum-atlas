@@ -36,6 +36,15 @@ import { quantumNaturalGradient } from "./deepAlgo/quantum-natural-gradient";
 import { quantumImaginaryTimeEvolution } from "./deepAlgo/quantum-imaginary-time-evolution";
 import { quantumSecretSharing } from "./deepAlgo/quantum-secret-sharing";
 import { quantumMetropolisSampling } from "./deepAlgo/quantum-metropolis-sampling";
+import { deviceIndependentQkd } from "./deepAlgo/device-independent-qkd";
+import { quantumGibbsSampling } from "./deepAlgo/quantum-gibbs-sampling";
+import { quantumGradientDescent } from "./deepAlgo/quantum-gradient-descent";
+import { quantumSemidefiniteProgramming } from "./deepAlgo/quantum-semidefinite-programming";
+import { quantumGenerativeAdversarialNetwork } from "./deepAlgo/quantum-generative-adversarial-network";
+import { quantumBoltzmannMachine } from "./deepAlgo/quantum-boltzmann-machine";
+import { variationalQuantumLinearSolver } from "./deepAlgo/variational-quantum-linear-solver";
+import { trotterSuzukiDecomposition } from "./deepAlgo/trotter-suzuki-decomposition";
+import { quantumMeanEstimation } from "./deepAlgo/quantum-mean-estimation";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -76,4 +85,13 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "quantum-imaginary-time-evolution": quantumImaginaryTimeEvolution,
   "quantum-secret-sharing": quantumSecretSharing,
   "quantum-metropolis-sampling": quantumMetropolisSampling,
+  "device-independent-qkd": deviceIndependentQkd,
+  "quantum-gibbs-sampling": quantumGibbsSampling,
+  "quantum-gradient-descent": quantumGradientDescent,
+  "quantum-semidefinite-programming": quantumSemidefiniteProgramming,
+  "quantum-generative-adversarial-network": quantumGenerativeAdversarialNetwork,
+  "quantum-boltzmann-machine": quantumBoltzmannMachine,
+  "variational-quantum-linear-solver": variationalQuantumLinearSolver,
+  "trotter-suzuki-decomposition": trotterSuzukiDecomposition,
+  "quantum-mean-estimation": quantumMeanEstimation,
 };
