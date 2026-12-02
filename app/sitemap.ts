@@ -29,6 +29,7 @@ import { calculators } from "@/lib/content/calculators";
 import { jobCountries } from "@/lib/content/jobCountries";
 import { roleDetails } from "@/lib/content/jobRoleDetails";
 import { tracks } from "@/lib/content/tracks";
+import { learningPaths } from "@/lib/content/learningPaths";
 import { newsTopics, newsCountries } from "@/lib/content/newsTopics";
 
 const BASE_URL = "https://quantumatlas.in";
@@ -327,6 +328,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const learningPathPages = learningPaths.map((p) => ({
+    url: `${BASE_URL}/learning-paths/${p.id}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   const newsTopicPages = newsTopics.map((t) => ({
     url: `${BASE_URL}/news/topic/${t.slug}`,
     lastModified: now,
@@ -349,6 +357,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...jobCountryPages,
     ...jobRolePages,
     ...trackPages,
+    ...learningPathPages,
     ...newsTopicPages,
     ...newsCountryPages,
     ...dictionaryPages,
