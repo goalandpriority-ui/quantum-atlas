@@ -31,7 +31,7 @@ export default function HomePage() {
             </h1>
             <p className="text-ink-muted text-lg leading-relaxed max-w-xl mb-8">
               QuantumAtlas brings together news, research, a growing dictionary,
-              company and hardware databases, 63 quantum algorithms, and an
+              company and hardware databases, quantum algorithms, and an
               interactive learning path — from your first qubit to advanced
               algorithms.
             </p>
@@ -68,7 +68,7 @@ export default function HomePage() {
           Everything On This Site
         </p>
         <h2 className="font-serif text-2xl md:text-3xl font-semibold text-ink mb-8">
-          16 Sections, One Encyclopedia
+          One Encyclopedia, Every Section
         </h2>
 
         {/* Row 1: Core Learning */}
@@ -142,29 +142,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Quick nav strip - key stats */}
-      <section className="max-w-content mx-auto px-6 py-10 border-b border-line">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-          {[
-            { href: "/algorithms", label: "Algorithms", count: "63" },
-            { href: "/hardware", label: "Hardware", count: "20" },
-            { href: "/companies", label: "Companies", count: "20" },
-            { href: "/industries", label: "Industries", count: "24" },
-            { href: "/research", label: "Research", count: "20" },
-            { href: "/myths", label: "Myths", count: "30" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-xl border border-line bg-surface p-4 text-center hover:border-quantum transition-colors"
-            >
-              <p className="font-mono text-xl font-bold text-quantum mb-0.5">{item.count}</p>
-              <p className="text-xs text-ink-muted font-medium">{item.label}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* Live News */}
       <section className="max-w-content mx-auto px-6 py-16">
         <SectionHeader eyebrow="Updated Regularly" title="Quantum News" href="/news" />
@@ -207,7 +184,7 @@ export default function HomePage() {
       {/* Algorithms Database */}
       <section className="max-w-content mx-auto px-6 py-16 border-t border-line">
         <SectionHeader
-          eyebrow="20 Algorithms"
+          eyebrow="Algorithms"
           title="Quantum Algorithms Database"
           href="/algorithms"
           hrefLabel="Browse all algorithms →"
