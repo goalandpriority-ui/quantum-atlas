@@ -1674,6 +1674,189 @@ function FtLadder() {
   );
 }
 
+function BitOrder() {
+  const xs = [330, 390, 450], lab = ["q2", "q1", "q0"], val = ["0", "1", "0"];
+  return (
+    <Svg w={560} h={200} label="Qiskit bit ordering: in a printed bitstring the rightmost character is qubit 0 and the leftmost is the highest numbered qubit">
+      <T x={20} y={22} size={12} cls="fill-ink">circuit: X on qubit 1</T>
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <T x={20} y={64 + i * 34} size={12} cls="fill-ink-muted">q{i}</T>
+          <line x1={50} y1={60 + i * 34} x2={250} y2={60 + i * 34} className="stroke-line" strokeWidth={1.5} />
+        </g>
+      ))}
+      <rect x={135} y={79} width={30} height={30} rx={4} className="fill-quantum" fillOpacity={0.2} stroke="none" />
+      <rect x={135} y={79} width={30} height={30} rx={4} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={150} y={99} size={13} anchor="middle" cls="fill-ink">X</T>
+      <T x={330} y={22} size={12} cls="fill-ink">printed key</T>
+      {val.map((v, i) => (
+        <g key={i}>
+          <rect x={xs[i] - 18} y={36} width={36} height={40} rx={4} fill="none" className={v === "1" ? "stroke-collapse" : "stroke-line"} strokeWidth={2} />
+          <T x={xs[i]} y={63} size={18} anchor="middle" cls={v === "1" ? "fill-collapse" : "fill-ink"}>{v}</T>
+          <T x={xs[i]} y={92} size={11} anchor="middle" cls="fill-ink-muted">{lab[i]}</T>
+        </g>
+      ))}
+      <T x={330} y={118} size={11} cls="fill-ink-muted">leftmost = highest qubit</T>
+      <T x={330} y={134} size={11} cls="fill-ink-muted">rightmost = qubit 0</T>
+      <T x={20} y={170} size={11} cls="fill-ink-muted">Key '010'. Integer value = q0·1 + q1·2 + q2·4 = 2.</T>
+    </Svg>
+  );
+}
+
+function CircuitAnatomy() {
+  const ys = [60, 120];
+  return (
+    <Svg w={600} h={250} label="Anatomy of a circuit diagram: horizontal wires are qubits, boxes are gates, a dot and plus symbol is a controlled NOT, and the meter symbol is a measurement into a classical bit">
+      {ys.map((y, i) => (
+        <g key={i}>
+          <T x={14} y={y + 4} size={12} cls="fill-ink">q{i}</T>
+          <line x1={44} y1={y} x2={560} y2={y} className="stroke-ink" strokeWidth={1.5} />
+        </g>
+      ))}
+      <T x={14} y={200} size={12} cls="fill-ink">c</T>
+      <line x1={44} y1={197} x2={560} y2={197} className="stroke-ink-soft" strokeWidth={1} />
+      <line x1={44} y1={203} x2={560} y2={203} className="stroke-ink-soft" strokeWidth={1} />
+      <rect x={90} y={42} width={36} height={36} rx={4} className="fill-quantum" fillOpacity={0.2} stroke="none" />
+      <rect x={90} y={42} width={36} height={36} rx={4} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={108} y={66} size={14} anchor="middle" cls="fill-ink">H</T>
+      <circle cx={220} cy={60} r={6} className="fill-ink" />
+      <line x1={220} y1={60} x2={220} y2={136} className="stroke-ink" strokeWidth={2} />
+      <circle cx={220} cy={120} r={16} fill="none" className="stroke-ink" strokeWidth={2} />
+      <line x1={204} y1={120} x2={236} y2={120} className="stroke-ink" strokeWidth={2} />
+      {[0, 1].map((i) => (
+        <g key={i}>
+          <rect x={340 + i * 90} y={ys[i] - 18} width={36} height={36} rx={4} fill="none" className="stroke-collapse" strokeWidth={2} />
+          <path d={`M ${346 + i * 90} ${ys[i] + 8} A 12 12 0 0 1 ${370 + i * 90} ${ys[i] + 8}`} fill="none" className="stroke-collapse" strokeWidth={1.5} />
+          <line x1={358 + i * 90} y1={ys[i] + 8} x2={366 + i * 90} y2={ys[i] - 8} className="stroke-collapse" strokeWidth={1.5} />
+          <line x1={358 + i * 90} y1={ys[i] + 18} x2={358 + i * 90} y2={i === 0 ? 197 : 197} className="stroke-collapse" strokeWidth={1} strokeDasharray="3 3" />
+        </g>
+      ))}
+      <T x={108} y={24} size={11} anchor="middle" cls="fill-ink-muted">gate</T>
+      <T x={220} y={24} size={11} anchor="middle" cls="fill-ink-muted">control • target</T>
+      <T x={394} y={24} size={11} anchor="middle" cls="fill-ink-muted">measure</T>
+      <Arrow x1={170} y1={228} x2={290} y2={228} cls="stroke-quantum" w={1.5} />
+      <T x={300} y={232} size={11} cls="fill-ink-muted">time runs left to right</T>
+    </Svg>
+  );
+}
+
+function TranspileFlow() {
+  const bx = [10, 145, 280, 415], lab = ["Layout", "Routing", "Translation", "Optimization"];
+  const sub = ["choose physical qubits", "insert SWAPs", "to native gates", "cancel and merge"];
+  return (
+    <Svg w={560} h={230} label="The transpiler stages: layout chooses physical qubits, routing inserts swaps, translation rewrites gates in the device's native set, and optimization cancels redundant gates">
+      <T x={10} y={20} size={12} cls="fill-ink">your circuit</T>
+      <Arrow x1={60} y1={28} x2={60} y2={54} cls="stroke-quantum" />
+      {bx.map((x, i) => (
+        <g key={i}>
+          <Box x={x} y={58} w={125} h={46} label={lab[i]} size={12} />
+          <T x={x + 62} y={124} size={10} anchor="middle" cls="fill-ink-muted">{sub[i]}</T>
+          {i < 3 && <Arrow x1={x + 126} y1={81} x2={bx[i + 1] - 2} y2={81} cls="stroke-quantum" w={1.5} />}
+        </g>
+      ))}
+      <Arrow x1={477} y1={104} x2={477} y2={156} cls="stroke-quantum" />
+      <T x={550} y={176} size={12} anchor="end" cls="fill-ink">a circuit the device accepts</T>
+      <T x={10} y={206} size={11} cls="fill-ink-muted">Stages as listed on IBM's optimization page.</T>
+    </Svg>
+  );
+}
+
+function HwWorkflow() {
+  const bx = [8, 118, 228, 338, 448], lab = ["Build", "Transpile", "Submit", "Queue", "Results"];
+  const cls = ["quantum", "quantum", "quantum", "collapse", "quantum"] as const;
+  return (
+    <Svg w={560} h={200} label="From simulator to hardware: build the circuit, transpile it for the device, submit a job, wait in the queue, then read counts or expectation values">
+      {bx.map((x, i) => (
+        <g key={i}>
+          <Box x={x} y={50} w={100} h={46} label={lab[i]} cls={cls[i]} size={12} />
+          <T x={x + 50} y={36} size={10} anchor="middle" cls="fill-ink-muted">{i + 1}</T>
+          {i < 4 && <Arrow x1={x + 101} y1={73} x2={bx[i + 1] - 2} y2={73} cls="stroke-quantum" w={1.5} />}
+        </g>
+      ))}
+      <T x={8} y={130} size={11} cls="fill-ink-muted">Only the queue is out of your hands.</T>
+      <T x={8} y={150} size={11} cls="fill-ink-muted">The same circuit on a noiseless simulator skips steps 2 to 4.</T>
+    </Svg>
+  );
+}
+
+function GateSymbols() {
+  // each cell: x offset, label
+  const cells = ["H", "X", "CNOT", "CZ", "SWAP", "Toffoli"];
+  const w = 90;
+  const wire = (x: number, y: number) => <line x1={x + 6} y1={y} x2={x + w - 6} y2={y} className="stroke-line" strokeWidth={1.5} />;
+  return (
+    <Svg w={560} h={210} label="Common gate symbols: boxed single qubit gates H and X, a controlled NOT drawn as a dot and a circled plus, a controlled Z drawn as two dots, a swap drawn as two crosses, and a Toffoli drawn as two dots and a circled plus">
+      {cells.map((c, i) => {
+        const x = 10 + i * w;
+        const ys = [50, 100, 150];
+        return (
+          <g key={c}>
+            {(i < 2 ? [100] : i < 5 ? [70, 130] : ys).map((y) => <g key={y}>{wire(x, y)}</g>)}
+            <T x={x + w / 2} y={196} size={11} anchor="middle" cls="fill-ink">{c}</T>
+          </g>
+        );
+      })}
+      {[0, 1].map((i) => (
+        <g key={i}>
+          <rect x={10 + i * w + 27} y={85} width={30} height={30} rx={4} className="fill-quantum" fillOpacity={0.2} stroke="none" />
+          <rect x={10 + i * w + 27} y={85} width={30} height={30} rx={4} fill="none" className="stroke-quantum" strokeWidth={2} />
+          <T x={10 + i * w + 42} y={105} size={13} anchor="middle" cls="fill-ink">{i === 0 ? "H" : "X"}</T>
+        </g>
+      ))}
+      <g>
+        <circle cx={10 + 2 * w + 45} cy={70} r={5} className="fill-ink" />
+        <line x1={10 + 2 * w + 45} y1={70} x2={10 + 2 * w + 45} y2={146} className="stroke-ink" strokeWidth={2} />
+        <circle cx={10 + 2 * w + 45} cy={130} r={14} fill="none" className="stroke-ink" strokeWidth={2} />
+        <line x1={10 + 2 * w + 31} y1={130} x2={10 + 2 * w + 59} y2={130} className="stroke-ink" strokeWidth={2} />
+      </g>
+      <g>
+        <circle cx={10 + 3 * w + 45} cy={70} r={5} className="fill-ink" />
+        <circle cx={10 + 3 * w + 45} cy={130} r={5} className="fill-ink" />
+        <line x1={10 + 3 * w + 45} y1={70} x2={10 + 3 * w + 45} y2={130} className="stroke-ink" strokeWidth={2} />
+      </g>
+      <g>
+        {[70, 130].map((y) => (
+          <g key={y}>
+            <line x1={10 + 4 * w + 37} y1={y - 8} x2={10 + 4 * w + 53} y2={y + 8} className="stroke-ink" strokeWidth={2} />
+            <line x1={10 + 4 * w + 37} y1={y + 8} x2={10 + 4 * w + 53} y2={y - 8} className="stroke-ink" strokeWidth={2} />
+          </g>
+        ))}
+        <line x1={10 + 4 * w + 45} y1={70} x2={10 + 4 * w + 45} y2={130} className="stroke-ink" strokeWidth={2} />
+      </g>
+      <g>
+        <circle cx={10 + 5 * w + 45} cy={50} r={5} className="fill-ink" />
+        <circle cx={10 + 5 * w + 45} cy={100} r={5} className="fill-ink" />
+        <line x1={10 + 5 * w + 45} y1={50} x2={10 + 5 * w + 45} y2={166} className="stroke-ink" strokeWidth={2} />
+        <circle cx={10 + 5 * w + 45} cy={150} r={14} fill="none" className="stroke-ink" strokeWidth={2} />
+        <line x1={10 + 5 * w + 31} y1={150} x2={10 + 5 * w + 59} y2={150} className="stroke-ink" strokeWidth={2} />
+      </g>
+      <T x={10} y={18} size={11} cls="fill-ink-muted">Dots are controls. A circled plus is the NOT target. CZ and SWAP are symmetric.</T>
+    </Svg>
+  );
+}
+
+function FrameworkStack() {
+  const rows = [
+    { y: 20, label: "Your idea", sub: "algorithm, experiment or model" },
+    { y: 76, label: "Framework", sub: "Qiskit · Cirq · PennyLane · Braket SDK · QDK (Q#)" },
+    { y: 132, label: "Compiler", sub: "layout, routing, native gates, optimisation" },
+    { y: 188, label: "Backend", sub: "exact simulator · noisy simulator · cloud QPU" },
+  ];
+  return (
+    <Svg w={560} h={260} label="The software stack: your idea is written in a framework, compiled for a target, and run on a simulator or a quantum processor, and the layers are mostly independent">
+      {rows.map((r, i) => (
+        <g key={r.label}>
+          <Box x={20} y={r.y} w={520} h={44} label="" cls={i === 1 ? "collapse" : "quantum"} size={12} />
+          <T x={36} y={r.y + 19} size={13} cls="fill-ink">{r.label}</T>
+          <T x={36} y={r.y + 36} size={10} cls="fill-ink-muted">{r.sub}</T>
+          {i < 3 && <Arrow x1={280} y1={r.y + 45} x2={280} y2={rows[i + 1].y - 1} cls="stroke-quantum" w={1.5} />}
+        </g>
+      ))}
+      <T x={20} y={252} size={10} cls="fill-ink-muted">Switching framework changes the syntax of the second layer, not the physics.</T>
+    </Svg>
+  );
+}
+
 function QldpcCompare() {
   const x0 = 165, W = 320;
   const mx = 3444;
@@ -1752,6 +1935,12 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "link-loss": LinkLoss,
   "ft-ladder": FtLadder,
   "qldpc-compare": QldpcCompare,
+  "bit-order": BitOrder,
+  "circuit-anatomy": CircuitAnatomy,
+  "transpile-flow": TranspileFlow,
+  "hw-workflow": HwWorkflow,
+  "gate-symbols": GateSymbols,
+  "framework-stack": FrameworkStack,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
