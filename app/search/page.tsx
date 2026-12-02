@@ -3,7 +3,7 @@ import SearchClient from "./SearchClient";
 
 export const metadata = {
   title: "Search | QuantumAtlas",
-  description: "Search across 200+ entries — dictionary terms, algorithms, hardware, companies, research papers, learning articles, and courses.",
+  description: "Search the whole site — dictionary terms, algorithms, hardware, companies, research papers, learning articles, and courses.",
 };
 
 export default function SearchPage() {
