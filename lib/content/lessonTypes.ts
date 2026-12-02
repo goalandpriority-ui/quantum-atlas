@@ -12,9 +12,7 @@ export type LessonDiagramId =
   | "state-growth"
   | "kronecker-layout"
   | "basis-tree"
-  | "bell-vs-product"
-  | "bloch-shrink"
-  | "ghz-w";
+  | "bell-vs-product";
 
 export type LessonBlock =
   | { t: "p"; text: string }
