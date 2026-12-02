@@ -3,306 +3,138 @@ import { Industry, industries } from "@/lib/content/industries";
 import { algorithms } from "@/lib/content/algorithms";
 import { processors } from "@/lib/content/hardware";
 import { companies } from "@/lib/content/companies";
-import { researchPapers } from "@/lib/content/research";
+import { industryDeep } from "@/lib/content/industryDeep";
+import { SITE_URL } from "@/lib/siteInfo";
+import { Block, Bullets, Faq, FaqJsonLd, References, Related, Updated } from "@/components/LongForm";
 
-const maturityLabels: Record<string, string> = {
+const maturityLabel: Record<Industry["maturity"], string> = {
   exploratory: "Exploratory",
-  "early-pilots": "Early Pilots",
-  "active-deployment": "Active Deployment",
+  "early-pilots": "Early pilots",
+  "active-deployment": "Active deployment",
 };
 
 export default function IndustryPage({ industry }: { industry: Industry }) {
-  const relAlgos = (industry.relatedAlgorithms ?? [])
-    .map((s) => algorithms.find((a) => a.slug === s))
-    .filter((a): a is NonNullable<typeof a> => Boolean(a));
-  const relHardware = (industry.relatedHardware ?? [])
-    .map((s) => processors.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const relCompanies = (industry.relatedCompanies ?? [])
-    .map((s) => companies.find((c) => c.slug === s))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
-  const relIndustries = (industry.relatedIndustries ?? [])
-    .map((s) => industries.find((i) => i.slug === s))
-    .filter((i): i is NonNullable<typeof i> => Boolean(i));
-  const relResearch = (industry.relatedResearch ?? [])
-    .map((s) => researchPapers.find((r) => r.slug === s))
-    .filter((r): r is NonNullable<typeof r> => Boolean(r));
-
-  const algoName = (slug: string) => algorithms.find((a) => a.slug === slug)?.name ?? slug;
-
-  const faqJsonLd =
-    industry.faq && industry.faq.length > 0
-      ? JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: industry.faq.map((item) => ({
-            "@type": "Question",
-            name: item.q,
-            acceptedAnswer: { "@type": "Answer", text: item.a },
-          })),
-        }).replace(/</g, "\\u003c")
-      : null;
+  const deep = industryDeep[industry.slug];
+  const links = (slugs: string[] | undefined, base: string, pool: { slug: string; name: string }[]) =>
+    (slugs ?? [])
+      .map((s) => pool.find((p) => p.slug === s))
+      .filter((p): p is { slug: string; name: string } => Boolean(p))
+      .map((p) => ({ href: `${base}/${p.slug}`, label: p.name }));
 
   return (
     <article className="max-w-content mx-auto px-6 py-14">
-      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">
-        Industry · {maturityLabels[industry.maturity]}
-      </p>
-      <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-4 max-w-3xl">
-        {industry.name}
-      </h1>
-      <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-10">{industry.summary}</p>
+      <FaqJsonLd items={industry.faq} url={`${SITE_URL}/industries/${industry.slug}`} headline={industry.name} />
+      <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Industry · {maturityLabel[industry.maturity]}</p>
+      <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-4 max-w-3xl">{industry.name}</h1>
+      <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-4">{industry.tagline}. {industry.summary}</p>
+      <Updated date={industry.lastUpdated} />
 
       {industry.atAGlance && industry.atAGlance.length > 0 && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mb-12">
+        <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mb-10">
           {industry.atAGlance.map((g) => (
             <div key={g.label} className="rounded-xl border border-line bg-surface p-4">
               <p className="font-mono text-[11px] uppercase tracking-wide text-quantum mb-1">{g.label}</p>
-              <p className="text-sm text-ink font-medium leading-snug">{g.value}</p>
+              <p className="text-sm text-ink leading-snug">{g.value}</p>
             </div>
           ))}
         </div>
       )}
 
       <div className="prose-quantum max-w-2xl">
-        {industry.overview && industry.overview.length > 0 && (
-          <>
-            <h2>Overview</h2>
-            {industry.overview.map((p, i) => (
-              <p key={`ov-${i}`}>{p}</p>
-            ))}
-          </>
-        )}
-
-        {industry.whyQuantum && industry.whyQuantum.length > 0 && (
-          <>
-            <h2>Why this industry is a candidate for quantum computing</h2>
-            {industry.whyQuantum.map((p, i) => (
-              <p key={`wq-${i}`}>{p}</p>
-            ))}
-          </>
-        )}
+        <Block title="Overview" items={industry.overview} />
+        <Block title="Why quantum computing" items={industry.whyQuantum} />
 
         {industry.keyNumbers && industry.keyNumbers.length > 0 && (
-          <>
-            <h2>Key facts and numbers</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>Item</th>
-                  <th>Detail</th>
-                </tr>
-              </thead>
-              <tbody>
-                {industry.keyNumbers.map((k) => (
-                  <tr key={k.label}>
-                    <td>{k.label}</td>
-                    <td>{k.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </>
+          <section>
+            <h2>Key numbers</h2>
+            <ul>
+              {industry.keyNumbers.map((k) => (
+                <li key={k.label}>
+                  <strong>{k.label}:</strong> {k.value}
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {industry.useCases && industry.useCases.length > 0 && (
-          <>
-            <h2>Where quantum computing could help</h2>
+          <section>
+            <h2>Use cases</h2>
             {industry.useCases.map((u) => (
-              <div key={u.title}>
+              <div key={u.title} className="mb-6">
                 <h3>{u.title}</h3>
-                <p>
-                  <strong>The problem:</strong> {u.problem}
-                </p>
-                <p>
-                  <strong>The quantum approach:</strong> {u.approach}
-                </p>
-                <p>
-                  <strong>Where things stand:</strong> {u.reality}
-                </p>
-                {u.algorithms && u.algorithms.length > 0 && (
-                  <p>
-                    <strong>Related algorithms:</strong>{" "}
-                    {u.algorithms.map((s, i) => (
-                      <span key={s}>
-                        {i > 0 ? ", " : ""}
-                        <Link href={`/algorithms/${s}`} className="text-quantum hover:underline">
-                          {algoName(s)}
-                        </Link>
-                      </span>
-                    ))}
-                  </p>
-                )}
+                <p><strong>The problem.</strong> {u.problem}</p>
+                <p><strong>The quantum approach.</strong> {u.approach}</p>
+                <p><strong>Reality check.</strong> {u.reality}</p>
               </div>
             ))}
-          </>
+          </section>
         )}
 
-        {industry.whoIsWorking && industry.whoIsWorking.length > 0 && (
-          <>
-            <h2>Who is working on it</h2>
-            <ul>
-              {industry.whoIsWorking.map((w) => (
-                <li key={w}>{w}</li>
-              ))}
-            </ul>
-          </>
-        )}
+        <Block title="Who is working on it" items={industry.whoIsWorking} />
 
         {industry.timeline && industry.timeline.length > 0 && (
-          <>
-            <h2>Realistic timeline</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>Horizon</th>
-                  <th>What to expect</th>
-                </tr>
-              </thead>
-              <tbody>
-                {industry.timeline.map((t) => (
-                  <tr key={t.horizon}>
-                    <td>{t.horizon}</td>
-                    <td>{t.outlook}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </>
-        )}
-
-        {industry.deepDive && industry.deepDive.length > 0 && (
-          <>
-            <h2>How to judge quantum claims in this sector</h2>
-            {industry.deepDive.map((p, i) => (
-              <p key={`dd-${i}`}>{p}</p>
-            ))}
-          </>
-        )}
-
-        {industry.obstacles && industry.obstacles.length > 0 && (
-          <>
-            <h2>What stands in the way</h2>
+          <section>
+            <h2>Outlook by time horizon</h2>
             <ul>
-              {industry.obstacles.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        {industry.gettingStarted && industry.gettingStarted.length > 0 && (
-          <>
-            <h2>What organizations in this sector should do now</h2>
-            <ul>
-              {industry.gettingStarted.map((g) => (
-                <li key={g}>{g}</li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        {industry.mythsVsReality && industry.mythsVsReality.length > 0 && (
-          <>
-            <h2>Myths versus reality</h2>
-            <ul>
-              {industry.mythsVsReality.map((m) => (
-                <li key={m}>{m}</li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        {industry.bottomLine && industry.bottomLine.length > 0 && (
-          <>
-            <h2>The bottom line</h2>
-            {industry.bottomLine.map((p, i) => (
-              <p key={`bl-${i}`}>{p}</p>
-            ))}
-          </>
-        )}
-
-        {industry.faq && industry.faq.length > 0 && (
-          <>
-            <h2>Frequently asked questions</h2>
-            {industry.faq.map((item) => (
-              <div key={item.q}>
-                <h3>{item.q}</h3>
-                <p>{item.a}</p>
-              </div>
-            ))}
-          </>
-        )}
-
-        {(relAlgos.length > 0 ||
-          relHardware.length > 0 ||
-          relCompanies.length > 0 ||
-          relResearch.length > 0 ||
-          relIndustries.length > 0) && (
-          <>
-            <h2>Keep exploring</h2>
-            <ul>
-              {relAlgos.map((a) => (
-                <li key={a.slug}>
-                  Algorithm:{" "}
-                  <Link href={`/algorithms/${a.slug}`} className="text-quantum hover:underline">
-                    {a.name}
-                  </Link>
-                </li>
-              ))}
-              {relHardware.map((p) => (
-                <li key={p.slug}>
-                  Hardware:{" "}
-                  <Link href={`/hardware/${p.slug}`} className="text-quantum hover:underline">
-                    {p.name}
-                  </Link>
-                </li>
-              ))}
-              {relCompanies.map((c) => (
-                <li key={c.slug}>
-                  Company:{" "}
-                  <Link href={`/companies/${c.slug}`} className="text-quantum hover:underline">
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-              {relResearch.map((r) => (
-                <li key={r.slug}>
-                  Research:{" "}
-                  <Link href={`/research/${r.slug}`} className="text-quantum hover:underline">
-                    {r.title}
-                  </Link>
-                </li>
-              ))}
-              {relIndustries.map((i) => (
-                <li key={i.slug}>
-                  Industry:{" "}
-                  <Link href={`/industries/${i.slug}`} className="text-quantum hover:underline">
-                    {i.name}
-                  </Link>
+              {industry.timeline.map((t) => (
+                <li key={t.horizon}>
+                  <strong>{t.horizon}:</strong> {t.outlook}
                 </li>
               ))}
             </ul>
-          </>
+          </section>
         )}
 
-        <blockquote>
-          This page is written for educational purposes and summarizes public announcements, published
-          research, and published resource estimates{industry.lastUpdated ? ` (last reviewed ${industry.lastUpdated})` : ""}.
-          Vendor and customer claims have not all been independently verified, timelines are estimates, and
-          nothing here is investment or business advice.
-        </blockquote>
+        <Block title="Deep dive" items={industry.deepDive} />
+        {deep &&
+          deep.sections.map((sec) => (
+            <section key={sec.heading}>
+              <h2>{sec.heading}</h2>
+              {sec.body.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              {sec.bullets && sec.bullets.length > 0 ? (
+                <ul>
+                  {sec.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ))}
+        <Bullets title="Obstacles" items={industry.obstacles} />
+        <Block title="Getting started" items={industry.gettingStarted} />
+        <Bullets title="Myths versus reality" items={industry.mythsVsReality} />
+        <Block title="Bottom line" items={industry.bottomLine} />
+        <Faq items={industry.faq} />
+
+        <Related title="Related algorithms" links={links(industry.relatedAlgorithms, "/algorithms", algorithms)} />
+        <Related title="Related hardware" links={links(industry.relatedHardware, "/hardware", processors)} />
+        <Related title="Related companies" links={links(industry.relatedCompanies, "/companies", companies)} />
+        <Related title="Related industries" links={links(industry.relatedIndustries, "/industries", industries)} />
+        {deep && deep.refs.length > 0 ? (
+          <section>
+            <h2>References and further reading</h2>
+            <p className="text-sm text-ink-soft">Sources opened and checked on {deep.checkedOn}. Figures from vendors, press releases and preprints are reported as those sources state them. Policy and market figures change, so check the original.</p>
+            <ol>
+              {deep.refs.map((r) => (
+                <li key={r.url}>
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-quantum hover:underline">{r.title}</a>{" "}
+                  <span className="text-ink-soft">({r.publisher})</span>
+                  {r.note ? <span className="text-ink-soft"> {r.note}</span> : null}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : (
+          <References refKey={`industries/${industry.slug}`} />
+        )}
 
         <p>
-          <Link href="/industries" className="text-quantum hover:underline">
-            ← Back to all industries
-          </Link>
+          <Link href="/industries" className="text-quantum hover:underline">← Back to Industries</Link>
         </p>
       </div>
-
-      {faqJsonLd ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
-      ) : null}
     </article>
   );
 }
