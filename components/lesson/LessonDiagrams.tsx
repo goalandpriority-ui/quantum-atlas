@@ -2008,6 +2008,101 @@ function QldpcCompare() {
   );
 }
 
+
+function FringeBuildup() {
+  const rng = (seed: number) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const x0 = 60, W = 440, P = W / 4;
+  const sample = (n: number, seed: number) => {
+    const r = rng(seed);
+    const out: number[] = [];
+    while (out.length < n) {
+      const u = r() * W;
+      if (r() * 2 < 1 + Math.cos((2 * Math.PI * (u - W / 2)) / P)) out.push(u);
+    }
+    return out;
+  };
+  const rows: { n: number; y: number }[] = [
+    { n: 10, y: 62 },
+    { n: 200, y: 122 },
+    { n: 6000, y: 182 },
+  ];
+  return (
+    <Svg w={560} h={230} label="Build-up of a two-slit interference pattern from single detections: with 10 detections the dots look random, with 200 a pattern starts to show, and with 6,000 clear bright and dark fringes appear">
+      <T x={20} y={20} size={12} cls="fill-ink">detections on the screen, one particle at a time</T>
+      {rows.map(({ n, y }, ri) => {
+        const pts = sample(n, 11 + ri);
+        const bins = new Array(88).fill(0);
+        if (n > 1000) pts.forEach((u) => (bins[Math.min(87, Math.floor((u / W) * 88))] += 1));
+        const mx = Math.max(...bins, 1);
+        return (
+          <g key={n}>
+            <T x={20} y={y + 4} size={11} cls="fill-ink-muted">{`N = ${n.toLocaleString("en-US")}`}</T>
+            <line x1={x0} y1={y + 18} x2={x0 + W} y2={y + 18} className="stroke-line" strokeWidth={1} />
+            {n > 1000
+              ? bins.map((b, i) => (
+                  <rect key={i} x={x0 + (i * W) / 88} y={y + 18 - (b / mx) * 36} width={W / 88 - 0.5} height={(b / mx) * 36} className="fill-quantum" opacity={0.85} />
+                ))
+              : pts.map((u, i) => <circle key={i} cx={x0 + u} cy={y + 18 - 4 - ((i * 37) % 24)} r={n > 100 ? 1.6 : 2.6} className="fill-quantum" />)}
+          </g>
+        );
+      })}
+    </Svg>
+  );
+}
+
+function TunnelBarrier() {
+  const xl = 40, xb1 = 230, xb2 = 330, xr = 520, yE = 110, yB = 60, yBase = 190;
+  const wave = (xa: number, xb: number, amp: number, k: number) => {
+    const p: string[] = [];
+    for (let x = xa; x <= xb; x += 2) p.push(`${x},${yE + amp * Math.sin((x - xa) * k)}`);
+    return p.join(" ");
+  };
+  const dec: string[] = [];
+  for (let x = xb1; x <= xb2; x += 2) dec.push(`${x},${yE - 28 * Math.exp(-((x - xb1) / (xb2 - xb1)) * 3.2)}`);
+  return (
+    <Svg w={560} h={230} label="A particle wave meets a potential barrier. The wave is large on the left, decays exponentially inside the barrier, and continues with a smaller amplitude on the right">
+      <T x={20} y={20} size={12} cls="fill-ink">tunnelling through a barrier of height V and width L</T>
+      <rect x={xb1} y={yB} width={xb2 - xb1} height={yBase - yB} className="fill-line" opacity={0.55} />
+      <line x1={xl} y1={yE} x2={xr} y2={yE} className="stroke-collapse" strokeDasharray="5 4" strokeWidth={1.2} />
+      <T x={xr - 4} y={yE - 40} size={11} anchor="end" cls="fill-collapse">energy E of the particle</T>
+      <polyline points={wave(xl, xb1, 28, 0.2)} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <polyline points={dec.join(" ")} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <polyline points={wave(xb2, xr, 9, 0.2)} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={(xb1 + xb2) / 2} y={yB - 8} size={11} anchor="middle" cls="fill-ink">barrier: V &gt; E</T>
+      <T x={xl} y={yBase + 22} size={11} cls="fill-ink-muted">incoming wave (large)</T>
+      <T x={(xb1 + xb2) / 2} y={yBase + 22} size={11} anchor="middle" cls="fill-ink-muted">decays inside</T>
+      <T x={xr} y={yBase + 22} size={11} anchor="end" cls="fill-ink-muted">transmitted (small)</T>
+    </Svg>
+  );
+}
+
+function SpinChain() {
+  const data: [string, number][] = [["1", 0.5], ["2", 0.7286], ["5", 0.8835], ["10", 0.9401], ["100", 0.9939]];
+  const x0 = 70, y0 = 190, H = 140, bw = 52, gap = 28;
+  return (
+    <Svg w={560} h={250} label="Probability that a spin prepared up along z is still found up along z after a 90 degree turn made in N equal steps with a measurement at each step: 0.50 for N equals 1, rising to 0.99 for N equals 100">
+      <T x={20} y={20} size={12} cls="fill-ink">spin turned by 90° in N equal steps, measured at each step</T>
+      <line x1={x0 - 10} y1={y0} x2={x0 + data.length * (bw + gap)} y2={y0} className="stroke-ink-soft" strokeWidth={1} />
+      {data.map(([n, v], i) => {
+        const x = x0 + i * (bw + gap);
+        return (
+          <g key={n}>
+            <rect x={x} y={y0 - v * H} width={bw} height={v * H} className="fill-quantum" opacity={0.85} />
+            <T x={x + bw / 2} y={y0 - v * H - 6} size={11} anchor="middle" cls="fill-ink">{v.toFixed(2)}</T>
+            <T x={x + bw / 2} y={y0 + 16} size={11} anchor="middle" cls="fill-ink-muted">{`N = ${n}`}</T>
+          </g>
+        );
+      })}
+      <T x={x0 + (data.length * (bw + gap)) / 2 - 14} y={y0 + 36} size={11} anchor="middle" cls="fill-ink-muted">chance the spin ends up along the target axis</T>
+    </Svg>
+  );
+}
+
 const registry: Record<LessonDiagramId, () => ReactElement> = {
   "complex-plane": ComplexPlane,
   "phase-circle": PhaseCircle,
@@ -2075,6 +2170,9 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "teleport-fidelity": TeleportFidelity,
   "qkd-rate": QkdRate,
   "amp-curve": AmpCurve,
+  "fringe-buildup": FringeBuildup,
+  "tunnel-barrier": TunnelBarrier,
+  "spin-chain": SpinChain,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
