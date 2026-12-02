@@ -427,6 +427,269 @@ function GhzW() {
   );
 }
 
+function QcTimeline() {
+  const ev = [
+    ["1982", "Feynman", "simulate physics"],
+    ["1985", "Deutsch", "universal QC"],
+    ["1994", "Shor", "factoring"],
+    ["1996", "Grover", "search"],
+    ["2019", "Sycamore", "sampling"],
+    ["2024", "Willow", "below threshold"],
+    ["2025", "Echoes", "verifiable"],
+  ];
+  return (
+    <Svg w={600} h={230} label="Timeline of quantum computing milestones from 1982 to 2025">
+      <line x1={25} y1={115} x2={575} y2={115} className="stroke-ink-soft" strokeWidth={2} />
+      {ev.map((e, i) => {
+        const x = 55 + i * 82;
+        const up = i % 2 === 0;
+        return (
+          <g key={e[0]}>
+            <circle cx={x} cy={115} r={6} className={i < 4 ? "fill-quantum" : "fill-collapse"} />
+            <line x1={x} y1={up ? 109 : 121} x2={x} y2={up ? 80 : 150} className="stroke-line" />
+            <T x={x} y={up ? 66 : 168} size={13} anchor="middle" cls="fill-ink">{e[0]}</T>
+            <T x={x} y={up ? 50 : 184} size={12} anchor="middle" cls="fill-ink">{e[1]}</T>
+            <T x={x} y={up ? 34 : 200} size={10} anchor="middle" cls="fill-ink-muted">{e[2]}</T>
+          </g>
+        );
+      })}
+      <T x={25} y={222} size={11} cls="fill-ink-muted">Blue: theory. Orange: experiments. Dates of first public result.</T>
+    </Svg>
+  );
+}
+
+function AmplitudeInterference() {
+  return (
+    <Svg w={560} h={260} label="Two amplitudes adding in phase to a large amplitude, and adding out of phase to zero">
+      <T x={140} y={22} size={13} anchor="middle" cls="fill-ink">In phase: constructive</T>
+      <T x={420} y={22} size={13} anchor="middle" cls="fill-ink">Out of phase: destructive</T>
+      <line x1={280} y1={34} x2={280} y2={240} className="stroke-line" strokeDasharray="4 4" />
+      <Arrow x1={40} y1={70} x2={120} y2={70} cls="stroke-quantum" w={3} />
+      <T x={40} y={60} size={12} cls="fill-quantum">path A: +1</T>
+      <Arrow x1={120} y1={110} x2={200} y2={110} cls="stroke-quantum" w={3} />
+      <T x={120} y={100} size={12} cls="fill-quantum">path B: +1</T>
+      <Arrow x1={40} y1={160} x2={200} y2={160} cls="stroke-collapse" w={4} />
+      <T x={40} y={150} size={12} cls="fill-collapse">sum: 2</T>
+      <T x={40} y={190} size={12} cls="fill-ink">probability ∝ 2² = 4</T>
+      <T x={40} y={210} size={11} cls="fill-ink-muted">(twice what two separate</T>
+      <T x={40} y={226} size={11} cls="fill-ink-muted"> probabilities of 1 would give)</T>
+      <Arrow x1={320} y1={70} x2={400} y2={70} cls="stroke-quantum" w={3} />
+      <T x={320} y={60} size={12} cls="fill-quantum">path A: +1</T>
+      <Arrow x1={400} y1={110} x2={320} y2={110} cls="stroke-quantum" w={3} />
+      <T x={330} y={128} size={12} cls="fill-quantum">path B: −1</T>
+      <circle cx={320} cy={160} r={5} className="fill-collapse" />
+      <T x={332} y={164} size={12} cls="fill-collapse">sum: 0</T>
+      <T x={320} y={190} size={12} cls="fill-ink">probability ∝ 0² = 0</T>
+      <T x={320} y={210} size={11} cls="fill-ink-muted">The outcome never happens,</T>
+      <T x={320} y={226} size={11} cls="fill-ink-muted">though each path alone allows it.</T>
+    </Svg>
+  );
+}
+
+function QcStack() {
+  const layers = [
+    ["Application", "chemistry, materials, cryptanalysis"],
+    ["Algorithm", "Shor, Grover, quantum simulation"],
+    ["Logical qubits + error correction", "codes, syndrome decoding"],
+    ["Control + compilation", "pulses, classical real-time electronics"],
+    ["Physical qubits", "chip or atoms, cryogenics or vacuum"],
+  ];
+  return (
+    <Svg w={560} h={290} label="Layers of a quantum computer from physical qubits up to applications">
+      {layers.map((l, i) => {
+        const y = 14 + i * 52;
+        const hot = i >= 2;
+        return (
+          <g key={l[0]}>
+            <rect x={20} y={y} width={350} height={42} rx={6} className={hot ? "fill-collapse" : "fill-quantum"} fillOpacity={0.14} stroke="none" />
+            <rect x={20} y={y} width={350} height={42} rx={6} fill="none" className={hot ? "stroke-collapse" : "stroke-quantum"} />
+            <T x={32} y={y + 18} size={13} cls="fill-ink">{l[0]}</T>
+            <T x={32} y={y + 34} size={11} cls="fill-ink-muted">{l[1]}</T>
+          </g>
+        );
+      })}
+      <path d="M 384 120 L 392 120 L 392 270 L 384 270" fill="none" className="stroke-collapse" strokeWidth={2} />
+      <T x={400} y={186} size={12} cls="fill-collapse">Today’s</T>
+      <T x={400} y={202} size={12} cls="fill-collapse">bottleneck</T>
+      <T x={400} y={224} size={10} cls="fill-ink-muted">error rates and</T>
+      <T x={400} y={238} size={10} cls="fill-ink-muted">qubit counts</T>
+    </Svg>
+  );
+}
+
+function ErrorThreshold() {
+  const x0 = 60, y0 = 230, W = 380, H = 170;
+  const pts = (f: (t: number) => number) =>
+    Array.from({ length: 21 }, (_, i) => {
+      const t = i / 20;
+      return `${(x0 + t * W).toFixed(1)},${(y0 - f(t) * H).toFixed(1)}`;
+    }).join(" ");
+  return (
+    <Svg w={500} h={290} label="Logical error against code size: falling below threshold, rising above it">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={y0} x2={x0} y2={40} className="stroke-ink-soft" />
+      <T x={x0 + W / 2} y={262} size={12} anchor="middle" cls="fill-ink-muted">code size (more physical qubits) →</T>
+      <T x={14} y={46} size={12} cls="fill-ink-muted">logical error</T>
+      <polyline points={pts((t) => 0.55 * Math.exp(-2.6 * t) + 0.02)} fill="none" className="stroke-quantum" strokeWidth={3} />
+      <polyline points={pts((t) => 0.55 + 0.4 * t)} fill="none" className="stroke-collapse" strokeWidth={3} />
+      <T x={x0 + 150} y={160} size={12} cls="fill-quantum">physical error below threshold</T>
+      <T x={x0 + 150} y={176} size={11} cls="fill-quantum">bigger code, fewer errors</T>
+      <T x={x0 + 12} y={58} size={12} cls="fill-collapse">physical error above threshold</T>
+      <T x={x0 + 12} y={74} size={11} cls="fill-collapse">bigger code, more errors</T>
+      <T x={20} y={282} size={11} cls="fill-ink-muted">Schematic curves, not measured data.</T>
+    </Svg>
+  );
+}
+
+function EnergyLevels() {
+  const lv = [
+    { y: 230, l: "E0", note: "|0⟩" },
+    { y: 170, l: "E1", note: "|1⟩" },
+    { y: 120, l: "E2", note: "unused" },
+    { y: 78, l: "E3", note: "unused" },
+  ];
+  return (
+    <Svg w={500} h={270} label="Energy ladder with the lowest two levels chosen as the qubit and higher levels unused">
+      {lv.map((v, i) => (
+        <g key={v.l}>
+          <line x1={90} y1={v.y} x2={260} y2={v.y} className={i < 2 ? "stroke-quantum" : "stroke-ink-soft"} strokeWidth={i < 2 ? 3 : 2} />
+          <T x={60} y={v.y + 4} size={12} cls="fill-ink-muted" anchor="end">{v.l}</T>
+          <T x={270} y={v.y + 4} size={12} cls={i < 2 ? "fill-quantum" : "fill-ink-muted"}>{v.note}</T>
+        </g>
+      ))}
+      <Arrow x1={175} y1={226} x2={175} y2={174} cls="stroke-collapse" w={2} />
+      <T x={185} y={204} size={12} cls="fill-collapse">f₀₁ = (E1 − E0)/h</T>
+      <path d="M 340 238 L 348 238 L 348 160 L 340 160" fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={356} y={196} size={12} cls="fill-quantum">the qubit</T>
+      <T x={90} y={256} size={11} cls="fill-ink-muted">Spacing shrinks upward, so a pulse at f₀₁ misses E1 → E2.</T>
+    </Svg>
+  );
+}
+
+function T1Decay() {
+  const curve = (x0: number, f: (t: number) => number, W: number, y0: number, H: number) =>
+    Array.from({ length: 81 }, (_, i) => {
+      const t = (i / 80) * 4;
+      return `${(x0 + (t / 4) * W).toFixed(1)},${(y0 - f(t) * H).toFixed(1)}`;
+    }).join(" ");
+  return (
+    <Svg w={560} h={260} label="Exponential T1 decay curve and an oscillating dephasing signal with a decaying envelope">
+      <T x={130} y={20} size={13} anchor="middle" cls="fill-ink">T1: excited population</T>
+      <T x={430} y={20} size={13} anchor="middle" cls="fill-ink">T2: Ramsey signal</T>
+      <line x1={30} y1={200} x2={240} y2={200} className="stroke-ink-soft" />
+      <line x1={30} y1={200} x2={30} y2={40} className="stroke-ink-soft" />
+      <polyline points={curve(30, (t) => Math.exp(-t), 200, 200, 150)} fill="none" className="stroke-collapse" strokeWidth={3} />
+      <line x1={80} y1={200} x2={80} y2={200 - 150 * Math.exp(-1)} className="stroke-line" strokeDasharray="3 3" />
+      <circle cx={80} cy={200 - 150 * Math.exp(-1)} r={4} className="fill-quantum" />
+      <T x={86} y={200 - 150 * Math.exp(-1) - 8} size={11} cls="fill-quantum">37% at t = T1</T>
+      <T x={80} y={218} size={11} anchor="middle" cls="fill-ink-muted">T1</T>
+      <T x={135} y={240} size={11} anchor="middle" cls="fill-ink-muted">time →</T>
+      <line x1={310} y1={120} x2={540} y2={120} className="stroke-ink-soft" />
+      <polyline
+        points={Array.from({ length: 161 }, (_, i) => {
+          const t = (i / 160) * 4;
+          const v = Math.exp(-t / 1.5) * Math.cos(2 * Math.PI * 3 * (t / 4) * 1.6);
+          return `${(310 + (t / 4) * 230).toFixed(1)},${(120 - v * 70).toFixed(1)}`;
+        }).join(" ")}
+        fill="none"
+        className="stroke-quantum"
+        strokeWidth={2}
+      />
+      <polyline points={curve(310, (t) => Math.exp(-t / 1.5), 230, 120, 70)} fill="none" className="stroke-collapse" strokeDasharray="4 3" />
+      <T x={430} y={218} size={11} anchor="middle" cls="fill-ink-muted">envelope decays with T2 (≤ 2·T1)</T>
+      <T x={430} y={240} size={11} anchor="middle" cls="fill-ink-muted">time →</T>
+    </Svg>
+  );
+}
+
+function NoCloning() {
+  return (
+    <Svg w={560} h={270} label="A hypothetical quantum copier that fails for non-orthogonal states">
+      <T x={20} y={64} size={14} cls="fill-ink">|ψ⟩</T>
+      <T x={20} y={114} size={14} cls="fill-ink">|0⟩</T>
+      <Arrow x1={52} y1={60} x2={170} y2={60} cls="stroke-ink" w={2} />
+      <Arrow x1={52} y1={110} x2={170} y2={110} cls="stroke-ink" w={2} />
+      <rect x={170} y={36} width={110} height={100} rx={8} fill="none" className="stroke-collapse" strokeWidth={2} strokeDasharray="6 4" />
+      <T x={225} y={82} size={13} anchor="middle" cls="fill-collapse">copier U</T>
+      <T x={225} y={100} size={11} anchor="middle" cls="fill-collapse">(impossible)</T>
+      <Arrow x1={280} y1={60} x2={400} y2={60} cls="stroke-ink" w={2} />
+      <Arrow x1={280} y1={110} x2={400} y2={110} cls="stroke-ink" w={2} />
+      <T x={410} y={64} size={14} cls="fill-ink">|ψ⟩</T>
+      <T x={410} y={114} size={14} cls="fill-ink">|ψ⟩</T>
+      <T x={20} y={172} size={13} cls="fill-quantum">Works: |0⟩ and |1⟩ (orthogonal), like a classical bit.</T>
+      <T x={20} y={196} size={13} cls="fill-collapse">Fails: |0⟩ and |+⟩ together, since ⟨0|+⟩ = 1/√2.</T>
+      <T x={20} y={228} size={12} cls="fill-ink-muted">Reason: unitaries keep inner products. Copying would need</T>
+      <T x={20} y={246} size={12} cls="fill-ink-muted">⟨ψ|φ⟩ = ⟨ψ|φ⟩², which only holds for 0 or 1.</T>
+    </Svg>
+  );
+}
+
+function BitQubitSpace() {
+  const cx = 360, cy = 148, R = 80;
+  const [px, py] = proj(0.45, 0.5, 0.65, cx, cy, R);
+  return (
+    <Svg w={520} h={275} label="A bit has two possible states while a qubit has a whole sphere of states">
+      <T x={110} y={24} size={13} anchor="middle" cls="fill-ink">Bit: 2 states</T>
+      <circle cx={60} cy={130} r={16} fill="none" className="stroke-ink" strokeWidth={2} />
+      <T x={60} y={135} size={14} anchor="middle" cls="fill-ink">0</T>
+      <circle cx={160} cy={130} r={16} className="fill-collapse" />
+      <T x={160} y={135} size={14} anchor="middle" cls="fill-ink">1</T>
+      <T x={110} y={190} size={11} anchor="middle" cls="fill-ink-muted">nothing in between</T>
+      <line x1={238} y1={30} x2={238} y2={240} className="stroke-line" strokeDasharray="4 4" />
+      <T x={360} y={24} size={13} anchor="middle" cls="fill-ink">Qubit: a sphere of states</T>
+      {sphereBase(cx, cy, R)}
+      <Arrow x1={cx} y1={cy} x2={px} y2={py} cls="stroke-collapse" w={3} />
+      <circle cx={px} cy={py} r={4} className="fill-collapse" />
+      <T x={cx - 8} y={cy - R - 8} size={12} anchor="end" cls="fill-ink">|0⟩</T>
+      <T x={cx - 8} y={cy + R + 16} size={12} anchor="end" cls="fill-ink">|1⟩</T>
+      <T x={360} y={266} size={11} anchor="middle" cls="fill-ink-muted">measurement still returns only 0 or 1</T>
+    </Svg>
+  );
+}
+
+function Holevo() {
+  return (
+    <Svg w={520} h={290} label="A funnel showing 2 to the n amplitudes described but only n bits read out">
+      <polygon points="40,40 480,40 330,190 190,190" className="fill-quantum" fillOpacity={0.14} />
+      <polygon points="40,40 480,40 330,190 190,190" fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={260} y={72} size={14} anchor="middle" cls="fill-ink">n qubits</T>
+      <T x={260} y={94} size={12} anchor="middle" cls="fill-ink-muted">described by 2ⁿ complex amplitudes</T>
+      <T x={260} y={126} size={11} anchor="middle" cls="fill-ink-muted">e.g. n = 50: about 10¹⁵ amplitudes</T>
+      <T x={260} y={176} size={12} anchor="middle" cls="fill-quantum">measurement</T>
+      <Arrow x1={260} y1={192} x2={260} y2={232} cls="stroke-collapse" w={3} />
+      <rect x={180} y={236} width={160} height={36} rx={6} fill="none" className="stroke-collapse" strokeWidth={2} />
+      <T x={260} y={259} size={14} anchor="middle" cls="fill-collapse">n classical bits</T>
+      <T x={352} y={259} size={11} cls="fill-ink-muted">at most (Holevo)</T>
+    </Svg>
+  );
+}
+
+function Superdense() {
+  return (
+    <Svg w={600} h={290} label="Superdense coding: Alice and Bob share a Bell pair, Alice sends one qubit, Bob recovers two bits">
+      <rect x={235} y={20} width={130} height={44} rx={8} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={300} y={40} size={12} anchor="middle" cls="fill-quantum">Bell pair source</T>
+      <T x={300} y={56} size={11} anchor="middle" cls="fill-ink-muted">(|00⟩ + |11⟩)/√2</T>
+      <Arrow x1={260} y1={66} x2={110} y2={110} cls="stroke-quantum" w={2} />
+      <Arrow x1={340} y1={66} x2={490} y2={110} cls="stroke-quantum" w={2} />
+      <rect x={30} y={112} width={150} height={92} rx={8} fill="none" className="stroke-ink" strokeWidth={2} />
+      <T x={105} y={134} size={13} anchor="middle" cls="fill-ink">Alice</T>
+      <T x={105} y={154} size={11} anchor="middle" cls="fill-ink-muted">bits 00 → I</T>
+      <T x={105} y={170} size={11} anchor="middle" cls="fill-ink-muted">01 → X, 10 → Z</T>
+      <T x={105} y={186} size={11} anchor="middle" cls="fill-ink-muted">11 → ZX</T>
+      <rect x={420} y={112} width={150} height={92} rx={8} fill="none" className="stroke-ink" strokeWidth={2} />
+      <T x={495} y={134} size={13} anchor="middle" cls="fill-ink">Bob</T>
+      <T x={495} y={154} size={11} anchor="middle" cls="fill-ink-muted">CNOT, then H,</T>
+      <T x={495} y={170} size={11} anchor="middle" cls="fill-ink-muted">then measure both</T>
+      <T x={495} y={186} size={11} anchor="middle" cls="fill-collapse">reads 2 bits</T>
+      <Arrow x1={180} y1={158} x2={420} y2={158} cls="stroke-collapse" w={3} />
+      <T x={300} y={148} size={12} anchor="middle" cls="fill-collapse">1 qubit sent</T>
+      <T x={300} y={248} size={12} anchor="middle" cls="fill-ink-muted">1 qubit sent + 1 pre-shared half = 2 qubits used for 2 bits.</T>
+      <T x={300} y={268} size={12} anchor="middle" cls="fill-ink-muted">This is consistent with the Holevo bound.</T>
+    </Svg>
+  );
+}
+
 const registry: Record<LessonDiagramId, () => ReactElement> = {
   "complex-plane": ComplexPlane,
   "phase-circle": PhaseCircle,
@@ -442,6 +705,16 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "bell-vs-product": BellVsProduct,
   "bloch-shrink": BlochShrink,
   "ghz-w": GhzW,
+  "qc-timeline": QcTimeline,
+  "amplitude-interference": AmplitudeInterference,
+  "qc-stack": QcStack,
+  "error-threshold": ErrorThreshold,
+  "energy-levels": EnergyLevels,
+  "t1-decay": T1Decay,
+  "no-cloning": NoCloning,
+  "bit-qubit-space": BitQubitSpace,
+  "holevo": Holevo,
+  "superdense": Superdense,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
