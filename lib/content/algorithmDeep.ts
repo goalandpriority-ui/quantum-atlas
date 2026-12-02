@@ -54,6 +54,14 @@ import { quantumWalkGraphIsomorphism } from "./deepAlgo/quantum-walk-graph-isomo
 import { quantumRandomAccessCoding } from "./deepAlgo/quantum-random-access-coding";
 import { quantumRejectionSampling } from "./deepAlgo/quantum-rejection-sampling";
 import { kitaevSixStateProtocol } from "./deepAlgo/kitaev-six-state-protocol";
+import { iterativePhaseEstimation } from "./deepAlgo/iterative-phase-estimation";
+import { quantumApproximateCounting } from "./deepAlgo/quantum-approximate-counting";
+import { quantumApproximateTsp } from "./deepAlgo/quantum-approximate-tsp";
+import { quantumBeliefPropagation } from "./deepAlgo/quantum-belief-propagation";
+import { quantumDigitalSignatures } from "./deepAlgo/quantum-digital-signatures";
+import { quantumOptimalTransport } from "./deepAlgo/quantum-optimal-transport";
+import { quantumPagerank } from "./deepAlgo/quantum-pagerank";
+import { quantumZenoEffectAlgorithms } from "./deepAlgo/quantum-zeno-effect-algorithms";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -112,4 +120,12 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "quantum-random-access-coding": quantumRandomAccessCoding,
   "quantum-rejection-sampling": quantumRejectionSampling,
   "kitaev-six-state-protocol": kitaevSixStateProtocol,
+  "iterative-phase-estimation": iterativePhaseEstimation,
+  "quantum-approximate-counting": quantumApproximateCounting,
+  "quantum-approximate-tsp": quantumApproximateTsp,
+  "quantum-belief-propagation": quantumBeliefPropagation,
+  "quantum-digital-signatures": quantumDigitalSignatures,
+  "quantum-optimal-transport": quantumOptimalTransport,
+  "quantum-pagerank": quantumPagerank,
+  "quantum-zeno-effect-algorithms": quantumZenoEffectAlgorithms,
 };
