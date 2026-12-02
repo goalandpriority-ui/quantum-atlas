@@ -298,4 +298,35 @@ export const learningLevels: LearningLevel[] = [
       },
     ],
   },
+  {
+    level: 9,
+    title: "Plain-English Explainers",
+    description: "Start here if you are new: the big ideas of quantum computing explained plainly, with real numbers and honest limits.",
+    articles: [
+      {
+        slug: "quantum-computing-explained-simply",
+        title: "Quantum Computing Explained Simply",
+        summary: "Bits, qubits, cancelling waves, a four-box game and a sunglasses experiment, in plain English.",
+        available: true,
+      },
+      {
+        slug: "how-a-quantum-computer-works",
+        title: "How a Quantum Computer Works",
+        summary: "Amplitudes, gates, interference, entanglement and measurement, with worked numbers.",
+        available: true,
+      },
+      {
+        slug: "why-we-need-quantum-computers",
+        title: "Why We Need Quantum Computers",
+        summary: "Which problems may benefit, which will not, and exponential versus quadratic speed-ups.",
+        available: true,
+      },
+      {
+        slug: "cost-of-a-quantum-computer",
+        title: "How Much Does a Quantum Computer Cost?",
+        summary: "Sourced system prices, IBM cloud pricing, and where the money goes.",
+        available: true,
+      },
+    ],
+  },
 ];

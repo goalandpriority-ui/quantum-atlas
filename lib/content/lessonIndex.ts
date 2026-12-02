@@ -37,6 +37,10 @@ import { tunnelLesson } from "./lessons/quantum-tunnelling";
 import { spinLesson } from "./lessons/spin-and-stern-gerlach";
 import { interpLesson } from "./lessons/quantum-interpretations";
 import { dailyLifeLesson } from "./lessons/quantum-physics-in-daily-life";
+import { simplyLesson } from "./lessons/quantum-computing-explained-simply";
+import { costQcLesson } from "./lessons/cost-of-a-quantum-computer";
+import { whyNeedQcLesson } from "./lessons/why-we-need-quantum-computers";
+import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -77,6 +81,10 @@ export const lessons: Record<string, Lesson> = {
   "spin-and-stern-gerlach": spinLesson,
   "quantum-interpretations": interpLesson,
   "quantum-physics-in-daily-life": dailyLifeLesson,
+  "quantum-computing-explained-simply": simplyLesson,
+  "cost-of-a-quantum-computer": costQcLesson,
+  "why-we-need-quantum-computers": whyNeedQcLesson,
+  "how-a-quantum-computer-works": howQcWorksLesson,
 };
 
 function clip(text: string, max = 155): string {
