@@ -1,19 +1,12 @@
-import { processors } from "@/lib/content/hardware";
 import HardwarePage from "@/components/HardwarePage";
+import { getProcessorBySlug } from "@/lib/content/hardware";
+import { hardwareMetadata } from "@/lib/pageMeta";
 import { notFound } from "next/navigation";
 
+export const metadata = hardwareMetadata("riken-h60");
+
 export default function Page() {
-  const proc = processors.find((p) => p.slug === "riken-h60");
-  if (!proc) return notFound();
-  return <HardwarePage processor={proc} />;
+  const processor = getProcessorBySlug("riken-h60");
+  if (!processor) return notFound();
+  return <HardwarePage processor={processor} />;
 }
-
-export async function generateMetadata() {
-  const proc = processors.find((p) => p.slug === "riken-h60");
-  if (!proc) return {};
-  return {
-    title: proc.name,
-    description: proc.summary,
-  };
-}
-
