@@ -27,6 +27,15 @@ import { quantumSingularValueTransformation } from "./deepAlgo/quantum-singular-
 import { quantumSignalProcessing } from "./deepAlgo/quantum-signal-processing";
 import { quantumWalkSearch } from "./deepAlgo/quantum-walk-search";
 import { qramArchitecture } from "./deepAlgo/qram-architecture";
+import { swapTest } from "./deepAlgo/swap-test";
+import { quantumCollisionFinding } from "./deepAlgo/quantum-collision-finding";
+import { quantumMinimumFinding } from "./deepAlgo/quantum-minimum-finding";
+import { quantumMonteCarloIntegration } from "./deepAlgo/quantum-monte-carlo-integration";
+import { quantumErrorMitigation } from "./deepAlgo/quantum-error-mitigation";
+import { quantumNaturalGradient } from "./deepAlgo/quantum-natural-gradient";
+import { quantumImaginaryTimeEvolution } from "./deepAlgo/quantum-imaginary-time-evolution";
+import { quantumSecretSharing } from "./deepAlgo/quantum-secret-sharing";
+import { quantumMetropolisSampling } from "./deepAlgo/quantum-metropolis-sampling";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -58,4 +67,13 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "quantum-signal-processing": quantumSignalProcessing,
   "quantum-walk-search": quantumWalkSearch,
   "qram-architecture": qramArchitecture,
+  "swap-test": swapTest,
+  "quantum-collision-finding": quantumCollisionFinding,
+  "quantum-minimum-finding": quantumMinimumFinding,
+  "quantum-monte-carlo-integration": quantumMonteCarloIntegration,
+  "quantum-error-mitigation": quantumErrorMitigation,
+  "quantum-natural-gradient": quantumNaturalGradient,
+  "quantum-imaginary-time-evolution": quantumImaginaryTimeEvolution,
+  "quantum-secret-sharing": quantumSecretSharing,
+  "quantum-metropolis-sampling": quantumMetropolisSampling,
 };
