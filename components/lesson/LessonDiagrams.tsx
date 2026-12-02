@@ -690,6 +690,242 @@ function Superdense() {
   );
 }
 
+function MzInterferometer() {
+  return (
+    <Svg w={460} h={270} label="Mach-Zehnder interferometer: beam splitter, two arms with a phase shift in one, second beam splitter, two detectors">
+      <rect x={88} y={178} width={24} height={24} className="stroke-quantum" fill="none" strokeWidth={2} />
+      <line x1={88} y1={202} x2={112} y2={178} className="stroke-quantum" />
+      <T x={100} y={222} size={11} anchor="middle" cls="fill-ink-muted">BS1</T>
+      <rect x={288} y={58} width={24} height={24} className="stroke-quantum" fill="none" strokeWidth={2} />
+      <line x1={288} y1={82} x2={312} y2={58} className="stroke-quantum" />
+      <T x={332} y={50} size={11} cls="fill-ink-muted">BS2</T>
+      <line x1={90} y1={72} x2={110} y2={68} className="stroke-ink" strokeWidth={4} />
+      <T x={70} y={64} size={11} anchor="middle" cls="fill-ink-muted">M</T>
+      <line x1={290} y1={192} x2={310} y2={188} className="stroke-ink" strokeWidth={4} />
+      <T x={330} y={200} size={11} cls="fill-ink-muted">M</T>
+      <Arrow x1={20} y1={190} x2={86} y2={190} cls="stroke-collapse" w={3} />
+      <T x={20} y={176} size={12} cls="fill-collapse">photon</T>
+      <line x1={112} y1={190} x2={288} y2={190} className="stroke-collapse" strokeWidth={2} />
+      <line x1={300} y1={190} x2={300} y2={84} className="stroke-collapse" strokeWidth={2} />
+      <line x1={100} y1={176} x2={100} y2={70} className="stroke-quantum" strokeWidth={2} />
+      <line x1={100} y1={70} x2={286} y2={70} className="stroke-quantum" strokeWidth={2} />
+      <rect x={170} y={176} width={60} height={28} rx={4} className="fill-collapse" fillOpacity={0.15} stroke="none" />
+      <rect x={170} y={176} width={60} height={28} rx={4} fill="none" className="stroke-collapse" />
+      <T x={200} y={195} size={13} anchor="middle" cls="fill-collapse">phase φ</T>
+      <Arrow x1={314} y1={70} x2={400} y2={70} cls="stroke-ink" w={2} />
+      <T x={406} y={74} size={13} cls="fill-ink">D0</T>
+      <Arrow x1={300} y1={56} x2={300} y2={18} cls="stroke-ink" w={2} />
+      <T x={308} y={24} size={13} cls="fill-ink">D1</T>
+      <T x={12} y={256} size={11} cls="fill-ink-muted">P(D0) = cos²(φ/2), P(D1) = sin²(φ/2). Equivalent to H, phase, H.</T>
+    </Svg>
+  );
+}
+
+function PureVsMixed() {
+  const panel = (x0: number, y0: number, title: string, vals: [number, number], labs: [string, string]) => (
+    <g>
+      <T x={x0 + 70} y={y0 - 20} size={11} anchor="middle" cls="fill-ink-muted">{title}</T>
+      <line x1={x0} y1={y0 + 60} x2={x0 + 140} y2={y0 + 60} className="stroke-ink-soft" />
+      {vals.map((v, i) => (
+        <g key={i}>
+          <rect x={x0 + 20 + i * 60} y={y0 + 60 - v * 56} width={40} height={Math.max(v * 56, 0.5)} className={i === 0 ? "fill-quantum" : "fill-collapse"} fillOpacity={0.8} />
+          <T x={x0 + 40 + i * 60} y={y0 + 76} size={11} anchor="middle" cls="fill-ink">{labs[i]}</T>
+          <T x={x0 + 40 + i * 60} y={y0 + 60 - v * 56 - 4} size={10} anchor="middle" cls="fill-ink-muted">{v}</T>
+        </g>
+      ))}
+    </g>
+  );
+  return (
+    <Svg w={520} h={295} label="Bar charts comparing the plus state with a fifty-fifty mixture in the Z and X measurement bases">
+      <T x={190} y={20} size={13} anchor="middle" cls="fill-ink">Superposition |+⟩</T>
+      <T x={400} y={20} size={13} anchor="middle" cls="fill-ink">50/50 mixture of |0⟩ and |1⟩</T>
+      <T x={14} y={118} size={11} cls="fill-ink-muted">Z basis</T>
+      <T x={14} y={238} size={11} cls="fill-ink-muted">X basis</T>
+      {panel(120, 76, "outcomes 0 / 1", [0.5, 0.5], ["0", "1"])}
+      {panel(330, 76, "outcomes 0 / 1", [0.5, 0.5], ["0", "1"])}
+      {panel(120, 196, "outcomes + / −", [1, 0], ["+", "−"])}
+      {panel(330, 196, "outcomes + / −", [0.5, 0.5], ["+", "−"])}
+    </Svg>
+  );
+}
+
+function Grover4() {
+  const bars = (x0: number, vals: number[], title: string) => (
+    <g>
+      <T x={x0 + 70} y={22} size={12} anchor="middle" cls="fill-ink">{title}</T>
+      <line x1={x0} y1={120} x2={x0 + 140} y2={120} className="stroke-ink-soft" />
+      {vals.map((v, i) => (
+        <g key={i}>
+          <rect x={x0 + 8 + i * 32} y={v >= 0 ? 120 - v * 80 : 120} width={22} height={Math.max(Math.abs(v) * 80, 0.5)} className={i === 3 ? "fill-collapse" : "fill-quantum"} fillOpacity={0.8} />
+          <T x={x0 + 19 + i * 32} y={176} size={10} anchor="middle" cls="fill-ink-muted">{["00", "01", "10", "11"][i]}</T>
+        </g>
+      ))}
+    </g>
+  );
+  return (
+    <Svg w={540} h={240} label="Grover search on four items: amplitudes after Hadamards, after the oracle, and after inversion about the mean">
+      {bars(15, [0.5, 0.5, 0.5, 0.5], "1. equal amplitudes")}
+      {bars(195, [0.5, 0.5, 0.5, -0.5], "2. oracle flips 11")}
+      {bars(375, [0, 0, 0, 1], "3. invert about mean")}
+      <T x={15} y={206} size={11} cls="fill-ink-muted">Bar height is amplitude (signed). After step 3 the probability of 11 is 1.</T>
+      <T x={15} y={224} size={11} cls="fill-ink-muted">Mean after step 2 is ¼; each amplitude a becomes 2·¼ − a.</T>
+    </Svg>
+  );
+}
+
+function BellCircuit() {
+  return (
+    <Svg w={460} h={215} label="Quantum circuit: Hadamard on qubit 1 then CNOT with qubit 1 as control, producing a Bell state">
+      <T x={14} y={69} size={14} cls="fill-ink">|0⟩</T>
+      <T x={14} y={139} size={14} cls="fill-ink">|0⟩</T>
+      <line x1={50} y1={65} x2={100} y2={65} className="stroke-ink" strokeWidth={1.5} />
+      <line x1={136} y1={65} x2={400} y2={65} className="stroke-ink" strokeWidth={1.5} />
+      <line x1={50} y1={135} x2={400} y2={135} className="stroke-ink" strokeWidth={1.5} />
+      <rect x={100} y={47} width={36} height={36} className="fill-quantum" fillOpacity={0.15} stroke="none" />
+      <rect x={100} y={47} width={36} height={36} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={118} y={71} size={15} anchor="middle" cls="fill-ink">H</T>
+      <circle cx={230} cy={65} r={6} className="fill-ink" />
+      <line x1={230} y1={65} x2={230} y2={153} className="stroke-ink" strokeWidth={2} />
+      <circle cx={230} cy={135} r={16} fill="none" className="stroke-ink" strokeWidth={2} />
+      <line x1={214} y1={135} x2={246} y2={135} className="stroke-ink" strokeWidth={2} />
+      <T x={118} y={110} size={10} anchor="middle" cls="fill-ink-muted">(|0⟩+|1⟩)|0⟩/√2</T>
+      <T x={330} y={110} size={13} anchor="middle" cls="fill-collapse">(|00⟩+|11⟩)/√2</T>
+      <T x={330} y={126} size={11} anchor="middle" cls="fill-collapse">Bell state Φ⁺</T>
+      <T x={14} y={186} size={11} cls="fill-ink-muted">Time runs left to right.</T>
+      <T x={14} y={202} size={11} cls="fill-ink-muted">H makes a superposition; CNOT ties qubit 2 to it.</T>
+    </Svg>
+  );
+}
+
+function ChshSetup() {
+  return (
+    <Svg w={540} h={245} label="CHSH experiment: a source sends one particle to Alice and one to Bob, each chooses one of two settings and records plus or minus one">
+      <circle cx={270} cy={110} r={34} fill="none" className="stroke-quantum" strokeWidth={2} />
+      <T x={270} y={106} size={12} anchor="middle" cls="fill-quantum">source</T>
+      <T x={270} y={122} size={10} anchor="middle" cls="fill-ink-muted">entangled pair</T>
+      <Arrow x1={236} y1={110} x2={150} y2={110} cls="stroke-quantum" w={2} />
+      <Arrow x1={304} y1={110} x2={390} y2={110} cls="stroke-quantum" w={2} />
+      <rect x={20} y={70} width={130} height={80} rx={8} fill="none" className="stroke-ink" strokeWidth={2} />
+      <T x={85} y={92} size={13} anchor="middle" cls="fill-ink">Alice</T>
+      <T x={85} y={112} size={11} anchor="middle" cls="fill-ink-muted">picks a or a′</T>
+      <T x={85} y={132} size={11} anchor="middle" cls="fill-collapse">result A = ±1</T>
+      <rect x={390} y={70} width={130} height={80} rx={8} fill="none" className="stroke-ink" strokeWidth={2} />
+      <T x={455} y={92} size={13} anchor="middle" cls="fill-ink">Bob</T>
+      <T x={455} y={112} size={11} anchor="middle" cls="fill-ink-muted">picks b or b′</T>
+      <T x={455} y={132} size={11} anchor="middle" cls="fill-collapse">result B = ±1</T>
+      <T x={270} y={196} size={12} anchor="middle" cls="fill-ink">S = E(a,b) + E(a,b′) + E(a′,b) − E(a′,b′)</T>
+      <T x={270} y={216} size={11} anchor="middle" cls="fill-ink-muted">Settings are chosen at random,</T>
+      <T x={270} y={232} size={11} anchor="middle" cls="fill-ink-muted">far apart, too fast for any signal between them.</T>
+    </Svg>
+  );
+}
+
+function ChshBound() {
+  const x0 = 200, sc = 80;
+  const rows = [
+    { l: "Local hidden variables", v: 2, c: "fill-ink-soft" },
+    { l: "Quantum mechanics", v: 2.828, c: "fill-collapse" },
+    { l: "No-signalling maximum", v: 4, c: "fill-quantum" },
+  ];
+  return (
+    <Svg w={580} h={225} label="Bar chart of the largest value of the CHSH quantity: 2 for local models, 2 root 2 for quantum, 4 for any no-signalling theory">
+      <line x1={x0} y1={30} x2={x0} y2={170} className="stroke-ink-soft" />
+      {rows.map((r, i) => (
+        <g key={r.l}>
+          <rect x={x0} y={40 + i * 44} width={r.v * sc} height={28} className={r.c} fillOpacity={0.8} />
+          <T x={x0 - 8} y={59 + i * 44} size={11} anchor="end" cls="fill-ink">{r.l}</T>
+          <T x={x0 + r.v * sc + 8} y={59 + i * 44} size={12} cls="fill-ink">{r.v === 2.828 ? "2√2 ≈ 2.83" : r.v}</T>
+        </g>
+      ))}
+      <T x={20} y={192} size={11} cls="fill-ink-muted">Largest possible S in each kind of theory.</T>
+      <T x={20} y={210} size={11} cls="fill-ink-muted">The Delft experiment measured 2.42 ± 0.20.</T>
+    </Svg>
+  );
+}
+
+function CorrelationCurve() {
+  const x0 = 60, y0 = 130, W = 380, H = 90;
+  const px = (d: number) => x0 + (d / Math.PI) * W;
+  const py = (e: number) => y0 - e * H;
+  const q = Array.from({ length: 61 }, (_, i) => {
+    const d = (i / 60) * Math.PI;
+    return `${px(d).toFixed(1)},${py(Math.cos(d)).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <Svg w={500} h={300} label="Correlation against angle: quantum cosine curve versus the straight-line local model">
+      <line x1={x0} y1={y0} x2={x0 + W + 6} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={py(1) - 8} x2={x0} y2={py(-1) + 8} className="stroke-ink-soft" />
+      <polyline points={q} fill="none" className="stroke-collapse" strokeWidth={3} />
+      <line x1={px(0)} y1={py(1)} x2={px(Math.PI)} y2={py(-1)} className="stroke-quantum" strokeWidth={3} strokeDasharray="6 4" />
+      <line x1={px(Math.PI / 4)} y1={py(0.5)} x2={px(Math.PI / 4)} y2={py(0.7071)} className="stroke-ink" strokeWidth={2} />
+      <circle cx={px(Math.PI / 4)} cy={py(0.7071)} r={4} className="fill-collapse" />
+      <circle cx={px(Math.PI / 4)} cy={py(0.5)} r={4} className="fill-quantum" />
+      <T x={px(Math.PI / 4) + 10} y={py(0.7071) - 6} size={11} cls="fill-collapse">quantum 0.707</T>
+      <T x={px(Math.PI / 4) + 10} y={py(0.5) + 34} size={11} cls="fill-quantum">local model 0.5</T>
+      <T x={x0 - 8} y={py(1) + 4} size={11} anchor="end" cls="fill-ink-muted">+1</T>
+      <T x={x0 - 8} y={py(-1) + 4} size={11} anchor="end" cls="fill-ink-muted">−1</T>
+      {[0, 0.5, 1].map((f) => (
+        <T key={f} x={px(f * Math.PI)} y={y0 + 16} size={10} anchor="middle" cls="fill-ink-muted">{["0°", "90°", "180°"][f * 2]}</T>
+      ))}
+      <T x={x0 + W / 2} y={y0 + 118} size={11} anchor="middle" cls="fill-ink-muted">angle between the two measurement directions</T>
+      <T x={x0 + 6} y={y0 + 140} size={11} cls="fill-collapse">solid: quantum, cos δ</T>
+      <T x={x0 + 6} y={y0 + 158} size={11} cls="fill-quantum">dashed: best local model, 1 − 2δ/π</T>
+    </Svg>
+  );
+}
+
+function CnotTruth() {
+  const rows = [["00", "00"], ["01", "01"], ["10", "11"], ["11", "10"]];
+  return (
+    <Svg w={500} h={220} label="CNOT circuit symbol and truth table">
+      <T x={14} y={69} size={13} cls="fill-ink">control</T>
+      <T x={14} y={139} size={13} cls="fill-ink">target</T>
+      <line x1={80} y1={65} x2={200} y2={65} className="stroke-ink" strokeWidth={1.5} />
+      <line x1={80} y1={135} x2={200} y2={135} className="stroke-ink" strokeWidth={1.5} />
+      <circle cx={140} cy={65} r={6} className="fill-ink" />
+      <line x1={140} y1={65} x2={140} y2={151} className="stroke-ink" strokeWidth={2} />
+      <circle cx={140} cy={135} r={16} fill="none" className="stroke-ink" strokeWidth={2} />
+      <line x1={124} y1={135} x2={156} y2={135} className="stroke-ink" strokeWidth={2} />
+      <T x={290} y={30} size={12} cls="fill-ink-muted">input</T>
+      <T x={390} y={30} size={12} cls="fill-ink-muted">output</T>
+      {rows.map((r, i) => (
+        <g key={r[0]}>
+          <T x={290} y={60 + i * 30} size={14} cls="fill-ink">{r[0]}</T>
+          <T x={350} y={60 + i * 30} size={14} cls="fill-ink-muted">→</T>
+          <T x={390} y={60 + i * 30} size={14} cls={r[0] !== r[1] ? "fill-collapse" : "fill-ink"}>{r[1]}</T>
+        </g>
+      ))}
+      <T x={14} y={200} size={11} cls="fill-ink-muted">Target flips only when control = 1. First bit is the control.</T>
+    </Svg>
+  );
+}
+
+function UniversalityLadder() {
+  const L = [
+    ["Any unitary on n qubits", "what an algorithm needs"],
+    ["Single-qubit rotations + CNOT", "exact universality (Barenco et al., 1995)"],
+    ["Finite set {H, S, T, CNOT}", "approximate; Solovay–Kitaev: length polylog(1/ε)"],
+    ["Native hardware gates", "calibrated pulses; compiler translates"],
+  ];
+  return (
+    <Svg w={520} h={260} label="Ladder from native hardware gates up to arbitrary unitaries">
+      {L.map((l, i) => {
+        const y = 14 + i * 60;
+        return (
+          <g key={l[0]}>
+            <rect x={30} y={y} width={360} height={44} rx={6} className={i === 0 ? "fill-collapse" : "fill-quantum"} fillOpacity={0.14} stroke="none" />
+            <rect x={30} y={y} width={360} height={44} rx={6} fill="none" className={i === 0 ? "stroke-collapse" : "stroke-quantum"} />
+            <T x={42} y={y + 19} size={13} cls="fill-ink">{l[0]}</T>
+            <T x={42} y={y + 35} size={10} cls="fill-ink-muted">{l[1]}</T>
+            {i < 3 && <Arrow x1={410} y1={y + 78} x2={410} y2={y + 28} cls="stroke-ink-soft" w={2} />}
+          </g>
+        );
+      })}
+      <T x={424} y={130} size={11} cls="fill-ink-muted">builds</T>
+    </Svg>
+  );
+}
+
 const registry: Record<LessonDiagramId, () => ReactElement> = {
   "complex-plane": ComplexPlane,
   "phase-circle": PhaseCircle,
@@ -715,6 +951,15 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "bit-qubit-space": BitQubitSpace,
   "holevo": Holevo,
   "superdense": Superdense,
+  "mz-interferometer": MzInterferometer,
+  "pure-vs-mixed": PureVsMixed,
+  "grover-4": Grover4,
+  "bell-circuit": BellCircuit,
+  "chsh-setup": ChshSetup,
+  "chsh-bound": ChshBound,
+  "correlation-curve": CorrelationCurve,
+  "cnot-truth": CnotTruth,
+  "universality-ladder": UniversalityLadder,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
