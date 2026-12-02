@@ -926,6 +926,303 @@ function UniversalityLadder() {
   );
 }
 
+function Box({ x, y, w, h, label, cls = "quantum", size = 13 }: { x: number; y: number; w: number; h: number; label: string; cls?: "quantum" | "collapse"; size?: number }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={5} className={cls === "quantum" ? "fill-quantum" : "fill-collapse"} fillOpacity={0.15} stroke="none" />
+      <rect x={x} y={y} width={w} height={h} rx={5} fill="none" className={cls === "quantum" ? "stroke-quantum" : "stroke-collapse"} strokeWidth={2} />
+      <T x={x + w / 2} y={y + h / 2 + size / 3} size={size} anchor="middle" cls="fill-ink">{label}</T>
+    </g>
+  );
+}
+
+function QftCircuit() {
+  const ys = [50, 105, 160];
+  const ctl = (x: number, c: number, t: number, lab: string) => (
+    <g>
+      <line x1={x} y1={ys[c]} x2={x} y2={ys[t]} className="stroke-ink" strokeWidth={2} />
+      <circle cx={x} cy={ys[c]} r={5} className="fill-ink" />
+      <Box x={x - 17} y={ys[t] - 15} w={34} h={30} label={lab} size={12} />
+    </g>
+  );
+  return (
+    <Svg w={520} h={215} label="Three qubit quantum Fourier transform circuit with Hadamards, controlled phase gates and final swap">
+      {ys.map((y, i) => (
+        <g key={y}>
+          <line x1={30} y1={y} x2={490} y2={y} className="stroke-ink" strokeWidth={1.5} />
+          <T x={8} y={y + 4} size={12} cls="fill-ink-muted">q{i + 1}</T>
+        </g>
+      ))}
+      <Box x={48} y={35} w={30} h={30} label="H" />
+      {ctl(115, 1, 0, "R₂")}
+      {ctl(175, 2, 0, "R₃")}
+      <Box x={215} y={90} w={30} h={30} label="H" />
+      {ctl(285, 2, 1, "R₂")}
+      <Box x={325} y={145} w={30} h={30} label="H" />
+      <line x1={420} y1={ys[0]} x2={420} y2={ys[2]} className="stroke-ink" strokeWidth={2} />
+      {[0, 2].map((i) => (
+        <g key={i}>
+          <line x1={411} y1={ys[i] - 9} x2={429} y2={ys[i] + 9} className="stroke-ink" strokeWidth={2} />
+          <line x1={411} y1={ys[i] + 9} x2={429} y2={ys[i] - 9} className="stroke-ink" strokeWidth={2} />
+        </g>
+      ))}
+      <T x={20} y={203} size={11} cls="fill-ink-muted">Rₖ is a phase rotation by 2π/2ᵏ. Gate count grows as about n²/2.</T>
+    </Svg>
+  );
+}
+
+function QpeCircuit() {
+  const ys = [40, 85, 130];
+  const ty = 190;
+  const U = ["U⁴", "U²", "U¹"];
+  return (
+    <Svg w={600} h={245} label="Phase estimation circuit: counting qubits, controlled powers of U on a target register, inverse QFT, measurement">
+      {ys.map((y, i) => (
+        <g key={y}>
+          <line x1={40} y1={y} x2={500} y2={y} className="stroke-ink" strokeWidth={1.5} />
+          <T x={8} y={y + 4} size={12} cls="fill-ink">|0⟩</T>
+          <Box x={55} y={y - 15} w={30} h={30} label="H" />
+        </g>
+      ))}
+      <line x1={40} y1={ty} x2={500} y2={ty} className="stroke-ink" strokeWidth={1.5} />
+      <T x={8} y={ty + 4} size={12} cls="fill-collapse">|u⟩</T>
+      {U.map((u, i) => {
+        const x = 130 + i * 65;
+        return (
+          <g key={u}>
+            <line x1={x} y1={ys[i]} x2={x} y2={ty - 15} className="stroke-ink" strokeWidth={2} />
+            <circle cx={x} cy={ys[i]} r={5} className="fill-ink" />
+            <Box x={x - 20} y={ty - 15} w={40} h={30} label={u} cls="collapse" size={12} />
+          </g>
+        );
+      })}
+      <Box x={340} y={20} w={70} h={130} label="QFT⁻¹" size={14} />
+      {ys.map((y) => (
+        <g key={y}>
+          <rect x={440} y={y - 13} width={28} height={26} rx={3} fill="none" className="stroke-ink" />
+          <path d={`M 446 ${y + 5} A 8 8 0 0 1 462 ${y + 5}`} fill="none" className="stroke-ink" />
+          <line x1={454} y1={y + 5} x2={460} y2={y - 6} className="stroke-ink" />
+        </g>
+      ))}
+      <T x={508} y={ys[1] + 4} size={11} cls="fill-quantum">bits of φ</T>
+      <T x={20} y={236} size={11} cls="fill-ink-muted">U|u⟩ = e^(2πiφ)|u⟩. Kickback writes φ into the counting phases.</T>
+    </Svg>
+  );
+}
+
+function AlgoLandscape() {
+  const cols = [
+    { x: 200, l: "no proven gain" },
+    { x: 330, l: "quadratic" },
+    { x: 450, l: "super-polynomial" },
+  ];
+  const rows: { l: string; c: number; solid: boolean; note: string }[] = [
+    { l: "Shor (factoring)", c: 2, solid: true, note: "believed classical hardness" },
+    { l: "Quantum simulation", c: 2, solid: false, note: "strong classical heuristics" },
+    { l: "HHL linear systems", c: 2, solid: false, note: "four caveats apply" },
+    { l: "Grover, amp. amplification", c: 1, solid: true, note: "optimal for black box" },
+    { l: "Min finding, 3-SAT", c: 1, solid: true, note: "built on amplification" },
+    { l: "Variational (VQE etc.)", c: 0, solid: false, note: "heuristic" },
+  ];
+  return (
+    <Svg w={640} h={290} label="Chart placing quantum algorithm families by size of speed-up: none proven, quadratic, super-polynomial">
+      {cols.map((c) => (
+        <g key={c.l}>
+          <T x={c.x} y={22} size={11} anchor="middle" cls="fill-ink">{c.l}</T>
+          <line x1={c.x} y1={32} x2={c.x} y2={250} className="stroke-line" strokeDasharray="3 4" />
+        </g>
+      ))}
+      {rows.map((r, i) => {
+        const y = 58 + i * 36;
+        const cx = cols[r.c].x;
+        return (
+          <g key={r.l}>
+            <T x={8} y={y + 4} size={11} cls="fill-ink">{r.l}</T>
+            <circle cx={cx} cy={y} r={7} className={r.solid ? "fill-collapse" : ""} fill={r.solid ? undefined : "none"} stroke="none" />
+            {!r.solid && <circle cx={cx} cy={y} r={7} fill="none" className="stroke-collapse" strokeWidth={2} />}
+            <T x={cx + 14} y={y + 4} size={9} cls="fill-ink-muted">{r.note}</T>
+          </g>
+        );
+      })}
+      <T x={8} y={275} size={10} cls="fill-ink-muted">Filled: proven or standard result. Hollow: conditional on assumptions or unproven.</T>
+    </Svg>
+  );
+}
+
+function ShorFlow() {
+  const steps = [
+    ["Input N", "classical", "quantum"],
+    ["Easy cases? even N, prime power", "classical", "quantum"],
+    ["Pick random a, check gcd(a, N) = 1", "classical", "quantum"],
+    ["Period finding: superpose, a^x mod N, QFT, measure", "quantum", "collapse"],
+    ["Continued fractions give candidate r", "classical", "quantum"],
+    ["r even and a^(r/2) ≠ −1 mod N ?", "classical", "quantum"],
+    ["gcd(a^(r/2) ± 1, N) gives the factors", "classical", "quantum"],
+  ];
+  return (
+    <Svg w={560} h={400} label="Flowchart of Shor's algorithm: classical set-up, quantum period finding, classical post-processing">
+      {steps.map((s, i) => {
+        const y = 12 + i * 54;
+        const q = s[1] === "quantum";
+        return (
+          <g key={i}>
+            <Box x={40} y={y} w={380} h={38} label={s[0]} cls={q ? "collapse" : "quantum"} size={12} />
+            {i < steps.length - 1 && <Arrow x1={230} y1={y + 38} x2={230} y2={y + 54} cls="stroke-ink-soft" w={2} />}
+          </g>
+        );
+      })}
+      <path d="M 420 295 L 470 295 L 470 70 L 420 70" fill="none" className="stroke-ink-soft" strokeWidth={2} strokeDasharray="5 4" />
+      <Arrow x1={440} y1={70} x2={421} y2={70} cls="stroke-ink-soft" w={2} />
+      <T x={478} y={180} size={11} cls="fill-ink-muted">if no:</T>
+      <T x={478} y={196} size={11} cls="fill-ink-muted">new a</T>
+      <T x={430} y={190 + 130} size={10} cls="fill-collapse"> </T>
+      <T x={40} y={392} size={11} cls="fill-collapse">Orange box: the only quantum step.</T>
+    </Svg>
+  );
+}
+
+function PeriodPeaks() {
+  const x0 = 40, W = 480, base = 200, H = 150;
+  const peaks = [
+    [0, 0.167], [85, 0.114], [171, 0.114], [256, 0.167], [341, 0.114], [427, 0.114],
+  ];
+  return (
+    <Svg w={560} h={270} label="Measurement probability for N equals 21, a equals 2, Q equals 512 showing six peaks near multiples of 512 over 6">
+      <line x1={x0} y1={base} x2={x0 + W} y2={base} className="stroke-ink-soft" />
+      <line x1={x0} y1={base} x2={x0} y2={40} className="stroke-ink-soft" />
+      {peaks.map(([y, pr]) => {
+        const x = x0 + (y / 512) * W;
+        return (
+          <g key={y}>
+            <rect x={x - 3} y={base - (pr / 0.18) * H} width={6} height={(pr / 0.18) * H} className="fill-collapse" />
+            <T x={x} y={base + 16} size={10} anchor="middle" cls="fill-ink-muted">{y}</T>
+            <T x={x} y={base - (pr / 0.18) * H - 6} size={10} anchor="middle" cls="fill-ink">{pr}</T>
+          </g>
+        );
+      })}
+      <T x={x0 + W / 2} y={base + 38} size={11} anchor="middle" cls="fill-ink-muted">measured value y (Q = 512), peaks near k·Q/6 = k·85.3</T>
+      <T x={14} y={34} size={11} cls="fill-ink-muted">probability</T>
+      <T x={x0} y={252} size={11} cls="fill-ink-muted">Six peaks hold about 79% of the probability; the rest sits next to them.</T>
+    </Svg>
+  );
+}
+
+function ModexpCycle() {
+  const ring = (cx: number, cy: number, R: number, vals: number[], title: string, cls: string) => (
+    <g>
+      <T x={cx} y={cy - R - 28} size={12} anchor="middle" cls="fill-ink">{title}</T>
+      <circle cx={cx} cy={cy} r={R} fill="none" className="stroke-line" strokeDasharray="3 4" />
+      {vals.map((v, i) => {
+        const a = -Math.PI / 2 + (i / vals.length) * 2 * Math.PI;
+        const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+        const a2 = -Math.PI / 2 + ((i + 1) / vals.length) * 2 * Math.PI;
+        const mx = cx + R * Math.cos((a + a2) / 2 + 0), my = cy + R * Math.sin((a + a2) / 2 + 0);
+        return (
+          <g key={i}>
+            <circle cx={x} cy={y} r={15} className={cls} fillOpacity={0.2} stroke="none" />
+            <circle cx={x} cy={y} r={15} fill="none" className={i === 0 ? "stroke-collapse" : "stroke-quantum"} strokeWidth={2} />
+            <T x={x} y={y + 4} size={12} anchor="middle" cls="fill-ink">{v}</T>
+            <circle cx={mx} cy={my} r={2.5} className="fill-ink-muted" />
+          </g>
+        );
+      })}
+      <T x={cx} y={cy + 4} size={11} anchor="middle" cls="fill-ink-muted">period</T>
+      <T x={cx} y={cy + 18} size={13} anchor="middle" cls="fill-collapse">{vals.length}</T>
+    </g>
+  );
+  return (
+    <Svg w={560} h={290} label="Two cycles: powers of 7 modulo 15 repeat every 4 steps and powers of 2 modulo 21 repeat every 6 steps">
+      {ring(130, 150, 80, [1, 7, 4, 13], "7^x mod 15", "fill-quantum")}
+      {ring(380, 150, 80, [1, 2, 4, 8, 16, 11], "2^x mod 21", "fill-quantum")}
+      <T x={20} y={280} size={11} cls="fill-ink-muted">One full turn (x up by r) returns to 1. Clockwise from the top.</T>
+    </Svg>
+  );
+}
+
+function GroverGeometry() {
+  const ox = 90, oy = 230, R = 170, th = (25 * Math.PI) / 180;
+  const pt = (a: number, r = R) => [ox + r * Math.cos(a), oy - r * Math.sin(a)] as const;
+  const [sx, sy] = pt(th);
+  const [rx, ry] = pt(-th, 110);
+  const [nx, ny] = pt(3 * th);
+  const [wx, wy] = pt(Math.PI / 2);
+  const [hx] = pt(0);
+  return (
+    <Svg w={500} h={305} label="Plane spanned by the solution state and the non-solution state, showing a rotation by two theta per Grover iteration">
+      <line x1={ox - 20} y1={oy} x2={hx + 10} y2={oy} className="stroke-ink-soft" />
+      <line x1={ox} y1={oy + 40} x2={ox} y2={wy - 6} className="stroke-ink-soft" />
+      <T x={hx + 4} y={oy + 16} size={12} anchor="end" cls="fill-ink-muted">|w⊥⟩ (non-solutions)</T>
+      <T x={ox} y={wy - 12} size={12} anchor="middle" cls="fill-ink-muted">|w⟩ (solution)</T>
+      <Arrow x1={ox} y1={oy} x2={sx} y2={sy} cls="stroke-quantum" w={3} />
+      <T x={sx + 6} y={sy + 14} size={12} cls="fill-quantum">|s⟩ start</T>
+      <Arrow x1={ox} y1={oy} x2={rx} y2={ry} cls="stroke-ink-soft" w={2} />
+      <T x={rx + 8} y={ry - 2} size={11} cls="fill-ink-muted">after oracle</T>
+      <Arrow x1={ox} y1={oy} x2={nx} y2={ny} cls="stroke-collapse" w={3} />
+      <T x={nx + 6} y={ny - 4} size={12} cls="fill-collapse">after 1 iteration</T>
+      <path d={`M ${ox + 60} ${oy} A 60 60 0 0 0 ${ox + 60 * Math.cos(th)} ${oy - 60 * Math.sin(th)}`} fill="none" className="stroke-ink" />
+      <T x={ox + 68} y={oy - 8} size={12} cls="fill-ink">θ</T>
+      <path d={`M ${ox + 95 * Math.cos(th)} ${oy - 95 * Math.sin(th)} A 95 95 0 0 0 ${ox + 95 * Math.cos(3 * th)} ${oy - 95 * Math.sin(3 * th)}`} fill="none" className="stroke-collapse" strokeWidth={2} />
+      <T x={ox + 100} y={oy - 62} size={12} cls="fill-collapse">2θ</T>
+      <T x={14} y={298} size={11} cls="fill-ink-muted">θ drawn large; in practice sin θ = 1/√N is tiny.</T>
+    </Svg>
+  );
+}
+
+function GroverCurve() {
+  const x0 = 50, y0 = 200, W = 400, H = 150;
+  const th = Math.asin(1 / 8);
+  const J = 15;
+  const pts = Array.from({ length: J }, (_, j) => [x0 + (j / (J - 1)) * W, y0 - Math.sin((2 * j + 1) * th) ** 2 * H] as const);
+  return (
+    <Svg w={500} h={265} label="Success probability against Grover iterations for N equals 64, rising to a peak at 6 then falling">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - H - 12} className="stroke-ink-soft" />
+      <polyline points={pts.map((q) => q.join(",")).join(" ")} fill="none" className="stroke-collapse" strokeWidth={3} />
+      {pts.map((q, i) => (
+        <circle key={i} cx={q[0]} cy={q[1]} r={i === 6 ? 6 : 3.5} className={i === 6 ? "fill-quantum" : "fill-collapse"} />
+      ))}
+      <T x={pts[6][0] + 10} y={pts[6][1] - 4} size={12} cls="fill-quantum">j = 6: 0.997</T>
+      {[0, 3, 6, 9, 12].map((j) => (
+        <T key={j} x={x0 + (j / (J - 1)) * W} y={y0 + 16} size={10} anchor="middle" cls="fill-ink-muted">{j}</T>
+      ))}
+      <T x={x0 + W / 2} y={y0 + 34} size={11} anchor="middle" cls="fill-ink-muted">number of Grover iterations j</T>
+      <T x={x0 - 8} y={y0 - H + 4} size={10} anchor="end" cls="fill-ink-muted">1</T>
+      <T x={x0 - 8} y={y0 + 4} size={10} anchor="end" cls="fill-ink-muted">0</T>
+      <T x={x0} y={256} size={11} cls="fill-ink-muted">N = 64, one solution. Too many iterations rotate past the answer.</T>
+    </Svg>
+  );
+}
+
+function GroverCircuit() {
+  const ys = [45, 95, 145];
+  return (
+    <Svg w={560} h={260} label="Grover circuit: Hadamards, then repeated oracle and diffusion, then measurement">
+      {ys.map((y, i) => (
+        <g key={y}>
+          <line x1={34} y1={y} x2={520} y2={y} className="stroke-ink" strokeWidth={1.5} />
+          <T x={6} y={y + 4} size={12} cls="fill-ink">|0⟩</T>
+          <Box x={56} y={y - 15} w={34} h={30} label="H" size={12} />
+        </g>
+      ))}
+      <T x={73} y={176} size={11} anchor="middle" cls="fill-ink-muted">H^⊗n</T>
+      <line x1={34} y1={205} x2={520} y2={205} className="stroke-ink" strokeWidth={1.5} />
+      <T x={6} y={209} size={12} cls="fill-ink">|−⟩</T>
+      <rect x={118} y={14} width={310} height={218} rx={8} fill="none" className="stroke-ink-soft" strokeDasharray="5 4" />
+      <T x={273} y={248} size={11} anchor="middle" cls="fill-ink-muted">repeat about (π/4)√N times</T>
+      <Box x={135} y={26} w={90} h={192} label="U_f oracle" cls="collapse" size={13} />
+      <Box x={260} y={26} w={150} h={150} label="Diffusion" size={13} />
+      <T x={335} y={118} size={10} anchor="middle" cls="fill-ink-muted">H^⊗n · (2|0⟩⟨0| − I) · H^⊗n</T>
+      {ys.map((y) => (
+        <g key={y}>
+          <rect x={470} y={y - 13} width={28} height={26} rx={3} fill="none" className="stroke-ink" />
+          <path d={`M 476 ${y + 5} A 8 8 0 0 1 492 ${y + 5}`} fill="none" className="stroke-ink" />
+          <line x1={484} y1={y + 5} x2={490} y2={y - 6} className="stroke-ink" />
+        </g>
+      ))}
+    </Svg>
+  );
+}
+
 const registry: Record<LessonDiagramId, () => ReactElement> = {
   "complex-plane": ComplexPlane,
   "phase-circle": PhaseCircle,
@@ -960,6 +1257,15 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "correlation-curve": CorrelationCurve,
   "cnot-truth": CnotTruth,
   "universality-ladder": UniversalityLadder,
+  "qft-circuit": QftCircuit,
+  "qpe-circuit": QpeCircuit,
+  "algo-landscape": AlgoLandscape,
+  "shor-flow": ShorFlow,
+  "period-peaks": PeriodPeaks,
+  "modexp-cycle": ModexpCycle,
+  "grover-geometry": GroverGeometry,
+  "grover-curve": GroverCurve,
+  "grover-circuit": GroverCircuit,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
