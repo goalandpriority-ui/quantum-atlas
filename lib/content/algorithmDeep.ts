@@ -45,6 +45,15 @@ import { quantumBoltzmannMachine } from "./deepAlgo/quantum-boltzmann-machine";
 import { variationalQuantumLinearSolver } from "./deepAlgo/variational-quantum-linear-solver";
 import { trotterSuzukiDecomposition } from "./deepAlgo/trotter-suzuki-decomposition";
 import { quantumMeanEstimation } from "./deepAlgo/quantum-mean-estimation";
+import { linearCombinationOfUnitaries } from "./deepAlgo/linear-combination-of-unitaries";
+import { quantumAnomalyDetection } from "./deepAlgo/quantum-anomaly-detection";
+import { quantumKMeans } from "./deepAlgo/quantum-k-means";
+import { quantumMaxCut } from "./deepAlgo/quantum-max-cut";
+import { quantumCounterfeitCoin } from "./deepAlgo/quantum-counterfeit-coin";
+import { quantumWalkGraphIsomorphism } from "./deepAlgo/quantum-walk-graph-isomorphism";
+import { quantumRandomAccessCoding } from "./deepAlgo/quantum-random-access-coding";
+import { quantumRejectionSampling } from "./deepAlgo/quantum-rejection-sampling";
+import { kitaevSixStateProtocol } from "./deepAlgo/kitaev-six-state-protocol";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -94,4 +103,13 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "variational-quantum-linear-solver": variationalQuantumLinearSolver,
   "trotter-suzuki-decomposition": trotterSuzukiDecomposition,
   "quantum-mean-estimation": quantumMeanEstimation,
+  "linear-combination-of-unitaries": linearCombinationOfUnitaries,
+  "quantum-anomaly-detection": quantumAnomalyDetection,
+  "quantum-k-means": quantumKMeans,
+  "quantum-max-cut": quantumMaxCut,
+  "quantum-counterfeit-coin": quantumCounterfeitCoin,
+  "quantum-walk-graph-isomorphism": quantumWalkGraphIsomorphism,
+  "quantum-random-access-coding": quantumRandomAccessCoding,
+  "quantum-rejection-sampling": quantumRejectionSampling,
+  "kitaev-six-state-protocol": kitaevSixStateProtocol,
 };
