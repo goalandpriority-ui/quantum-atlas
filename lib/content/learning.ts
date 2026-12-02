@@ -327,6 +327,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Sourced system prices, IBM cloud pricing, and where the money goes.",
         available: true,
       },
+      {
+        slug: "quantum-computing-stocks-explained",
+        title: "Quantum Computing Stocks Explained",
+        summary: "How to read IonQ, D-Wave and Rigetti results: profit versus loss, runway, backlog. Education only, no advice.",
+        available: true,
+      },
     ],
   },
 ];

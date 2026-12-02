@@ -38,6 +38,7 @@ import { spinLesson } from "./lessons/spin-and-stern-gerlach";
 import { interpLesson } from "./lessons/quantum-interpretations";
 import { dailyLifeLesson } from "./lessons/quantum-physics-in-daily-life";
 import { simplyLesson } from "./lessons/quantum-computing-explained-simply";
+import { stocksLesson } from "./lessons/quantum-computing-stocks-explained";
 import { costQcLesson } from "./lessons/cost-of-a-quantum-computer";
 import { whyNeedQcLesson } from "./lessons/why-we-need-quantum-computers";
 import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
@@ -82,6 +83,7 @@ export const lessons: Record<string, Lesson> = {
   "quantum-interpretations": interpLesson,
   "quantum-physics-in-daily-life": dailyLifeLesson,
   "quantum-computing-explained-simply": simplyLesson,
+  "quantum-computing-stocks-explained": stocksLesson,
   "cost-of-a-quantum-computer": costQcLesson,
   "why-we-need-quantum-computers": whyNeedQcLesson,
   "how-a-quantum-computer-works": howQcWorksLesson,
