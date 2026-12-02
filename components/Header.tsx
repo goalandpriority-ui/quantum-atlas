@@ -20,7 +20,7 @@ const nav: NavItem[] = [
     label: "Learning Center",
     dropdown: [
       [
-        { href: "/learn", label: "All Articles", desc: "37 articles across 9 levels" },
+        { href: "/learn", label: "All Articles", desc: "41 articles across 10 levels" },
         { href: "/learning-paths", label: "Learning Paths", desc: "Curated by goal" },
         { href: "/tracks", label: "Country Tracks 🌏", desc: "India, Singapore, United States" },
         { href: "/roadmap", label: "Roadmap", desc: "Beginner → Researcher" },
