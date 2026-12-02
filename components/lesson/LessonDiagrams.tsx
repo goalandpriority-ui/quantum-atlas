@@ -1436,6 +1436,95 @@ function FidelityBudget() {
   );
 }
 
+function ComplexityMap() {
+  const rect = (x: number, y: number, w: number, h: number, label: string, cls: string, lx?: number) => (
+    <g key={label}>
+      <rect x={x} y={y} width={w} height={h} rx={10} fill="none" className={cls} strokeWidth={2} />
+      <T x={lx ?? x + 12} y={y + 18} size={12} cls="fill-ink">{label}</T>
+    </g>
+  );
+  return (
+    <Svg w={600} h={345} label="Nested complexity classes: P inside BPP inside BQP inside PP inside P to the sharp P inside PSPACE, with NP drawn overlapping BQP because their relationship is unknown">
+      {rect(10, 10, 580, 310, "PSPACE", "stroke-ink-soft")}
+      {rect(30, 36, 540, 270, "P^#P", "stroke-ink-soft")}
+      {rect(50, 62, 500, 230, "PP", "stroke-ink-soft")}
+      {rect(70, 88, 300, 190, "BQP", "stroke-quantum")}
+      {rect(90, 114, 220, 150, "BPP", "stroke-quantum")}
+      {rect(110, 140, 120, 110, "P", "stroke-quantum")}
+      <g>
+        <rect x={290} y={110} width={235} height={120} rx={10} fill="none" className="stroke-collapse" strokeWidth={2} strokeDasharray="6 4" />
+        <T x={400} y={132} size={12} cls="fill-collapse">NP</T>
+        <T x={380} y={162} size={11} cls="fill-ink-muted">NP inside BQP?</T>
+        <T x={380} y={178} size={11} cls="fill-ink-muted">Believed no, not proven.</T>
+        <T x={380} y={194} size={11} cls="fill-ink-muted">Factoring is in BQP.</T>
+      </g>
+      <T x={120} y={218} size={11} cls="fill-ink-muted">problems solved</T>
+      <T x={120} y={232} size={11} cls="fill-ink-muted">exactly and fast</T>
+      <T x={20} y={338} size={10} cls="fill-ink-muted">Proven: P ⊆ BPP ⊆ BQP ⊆ PP ⊆ P^#P ⊆ PSPACE. Whether any inclusion is strict is open.</T>
+    </Svg>
+  );
+}
+
+function BlochChannels() {
+  const R = 62;
+  const panel = (cx: number, cy: number, rx: number, rz: number, dz: number, title: string, sub: string) => (
+    <g key={title}>
+      <T x={cx} y={cy - R - 22} size={12} anchor="middle" cls="fill-ink">{title}</T>
+      <circle cx={cx} cy={cy} r={R} fill="none" className="stroke-line" strokeDasharray="3 4" />
+      <line x1={cx - R - 8} y1={cy} x2={cx + R + 8} y2={cy} className="stroke-ink-soft" />
+      <line x1={cx} y1={cy - R - 8} x2={cx} y2={cy + R + 8} className="stroke-ink-soft" />
+      <ellipse cx={cx} cy={cy - dz} rx={rx} ry={rz} className="fill-collapse" fillOpacity={0.2} />
+      <ellipse cx={cx} cy={cy - dz} rx={rx} ry={rz} fill="none" className="stroke-collapse" strokeWidth={2.5} />
+      <T x={cx + R + 6} y={cy + 4} size={10} cls="fill-ink-muted">x</T>
+      <T x={cx + 4} y={cy - R - 10} size={10} cls="fill-ink-muted">z</T>
+      <T x={cx} y={cy + R + 26} size={11} anchor="middle" cls="fill-ink-muted">{sub}</T>
+    </g>
+  );
+  return (
+    <Svg w={600} h={250} label="The x-z section of the Bloch ball under three noise channels: dephasing squeezes it sideways, amplitude damping squeezes it and shifts it towards the ground state, depolarising shrinks it evenly">
+      {panel(100, 120, 25, R, 0, "Dephasing", "x squeezed, z kept")}
+      {panel(300, 120, 38, 23, 0.63 * R - 0 + 0, "Amplitude damping", "t = T₁: drifts to |0⟩")}
+      {panel(500, 120, 0.7 * R, 0.7 * R, 0, "Depolarising", "shrinks by 0.7")}
+      <T x={14} y={240} size={10} cls="fill-ink-muted">Dashed circle: all pure states. Shaded: states reachable from the full ball after the channel.</T>
+    </Svg>
+  );
+}
+
+function TrotterError() {
+  const x0 = 60, y0 = 210, W = 440, H = 165;
+  const n = [1, 2, 4, 8, 16, 32, 64];
+  const e1 = [1.1302, 0.4027, 0.1820, 0.0887, 0.0441, 0.0220, 0.0110];
+  const e2 = [0.6625, 0.1227, 0.0279, 0.00683, 0.00170, 0.000424, 0.000106];
+  const xs = (v: number) => x0 + (Math.log2(v) / 6) * W;
+  const lo = -4, hi = 0.3;
+  const ys = (e: number) => y0 - ((Math.log10(e) - lo) / (hi - lo)) * H;
+  const pl = (a: number[]) => a.map((e, i) => `${xs(n[i])},${ys(e)}`).join(" ");
+  return (
+    <Svg w={560} h={280} label="Error of first-order and second-order Trotter formulas against the number of steps on a two-qubit example, falling as one over n and one over n squared">
+      <line x1={x0} y1={y0} x2={x0 + W + 10} y2={y0} className="stroke-ink-soft" />
+      <line x1={x0} y1={y0} x2={x0} y2={y0 - H - 8} className="stroke-ink-soft" />
+      {[-4, -3, -2, -1, 0].map((e) => (
+        <g key={e}>
+          <line x1={x0 - 4} y1={ys(Math.pow(10, e))} x2={x0 + W} y2={ys(Math.pow(10, e))} className="stroke-line" strokeDasharray="2 5" />
+          <T x={x0 - 8} y={ys(Math.pow(10, e)) + 4} size={10} anchor="end" cls="fill-ink-muted">{e === 0 ? "1" : `1e${e}`}</T>
+        </g>
+      ))}
+      {n.map((v) => (
+        <T key={v} x={xs(v)} y={y0 + 16} size={10} anchor="middle" cls="fill-ink-muted">{String(v)}</T>
+      ))}
+      <polyline points={pl(e1)} fill="none" className="stroke-quantum" strokeWidth={2.5} />
+      <polyline points={pl(e2)} fill="none" className="stroke-collapse" strokeWidth={2.5} />
+      {e1.map((e, i) => <circle key={`a${i}`} cx={xs(n[i])} cy={ys(e)} r={3.5} className="fill-quantum" />)}
+      {e2.map((e, i) => <circle key={`b${i}`} cx={xs(n[i])} cy={ys(e)} r={3.5} className="fill-collapse" />)}
+      <T x={xs(8) + 8} y={ys(0.0887) - 8} size={11} cls="fill-quantum">first order: error ∝ 1/n</T>
+      <T x={xs(16) + 8} y={ys(0.0017) - 8} size={11} cls="fill-collapse">second order: ∝ 1/n²</T>
+      <T x={x0 + W / 2} y={y0 + 32} size={11} anchor="middle" cls="fill-ink">number of Trotter steps n</T>
+      <T x={14} y={20} size={11} cls="fill-ink">operator-norm error</T>
+      <T x={20} y={272} size={10} cls="fill-ink-muted">H = Z⊗I + I⊗Z + X⊗X, evolution time t = 1, computed numerically.</T>
+    </Svg>
+  );
+}
+
 const registry: Record<LessonDiagramId, () => ReactElement> = {
   "complex-plane": ComplexPlane,
   "phase-circle": PhaseCircle,
@@ -1484,6 +1573,9 @@ const registry: Record<LessonDiagramId, () => ReactElement> = {
   "lambda-scaling": LambdaScaling,
   "thermal-occupation": ThermalOccupation,
   "fidelity-budget": FidelityBudget,
+  "complexity-map": ComplexityMap,
+  "bloch-channels": BlochChannels,
+  "trotter-error": TrotterError,
 };
 
 export function LessonDiagram({ id, caption }: { id: LessonDiagramId; caption: string }) {
