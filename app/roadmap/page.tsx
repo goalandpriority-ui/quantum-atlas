@@ -247,7 +247,7 @@ export default function RoadmapPage() {
         <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Start now</p>
         <div className="flex flex-col gap-2 text-sm">
           <Link href="/learning-paths" className="text-quantum hover:underline">→ Curated Learning Paths by goal</Link>
-          <Link href="/learn" className="text-quantum hover:underline">→ Learning Center (all 29 articles)</Link>
+          <Link href="/learn" className="text-quantum hover:underline">→ Learning Center (all articles)</Link>
           <Link href="/interview-questions" className="text-quantum hover:underline">→ Interview Questions</Link>
           <Link href="/daily-challenge" className="text-quantum hover:underline">→ Daily Challenge — test yourself every day</Link>
         </div>
