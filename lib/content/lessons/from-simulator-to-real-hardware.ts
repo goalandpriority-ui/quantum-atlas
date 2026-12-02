@@ -1,7 +1,7 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
 
-export const hardwareLesson: Lesson = {
+export const simToHardwareLesson: Lesson = {
   slug: "from-simulator-to-real-hardware",
   level: 6,
   levelTitle: "Practitioner’s Corner",
