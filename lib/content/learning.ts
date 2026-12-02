@@ -187,6 +187,24 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "qiskit-grovers-algorithm",
+        title: "Grover’s Algorithm in Qiskit",
+        summary: "Build the oracle and diffuser, see the success chance rise and fall, and pick the right iteration count.",
+        available: true,
+      },
+      {
+        slug: "qiskit-deutsch-jozsa-bernstein-vazirani",
+        title: "Deutsch–Jozsa and Bernstein–Vazirani in Qiskit",
+        summary: "Phase kickback and the two classic one-query algorithms, with exact results.",
+        available: true,
+      },
+      {
+        slug: "qiskit-quantum-fourier-transform",
+        title: "The Quantum Fourier Transform in Qiskit",
+        summary: "Build the QFT from basic gates, check it against the Fourier matrix, and see period finding.",
+        available: true,
+      },
+      {
         slug: "reading-a-quantum-circuit-diagram",
         title: "Reading a Quantum Circuit Diagram",
         summary: "How to interpret the symbols, wires, and boxes in a quantum circuit diagram like a pro.",

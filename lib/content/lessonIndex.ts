@@ -40,6 +40,9 @@ import { dailyLifeLesson } from "./lessons/quantum-physics-in-daily-life";
 import { simplyLesson } from "./lessons/quantum-computing-explained-simply";
 import { stocksLesson } from "./lessons/quantum-computing-stocks-explained";
 import { booksLesson } from "./lessons/quantum-books-and-resources";
+import { qiskitGroverLesson } from "./lessons/qiskit-grovers-algorithm";
+import { qiskitDjBvLesson } from "./lessons/qiskit-deutsch-jozsa-bernstein-vazirani";
+import { qiskitQftLesson } from "./lessons/qiskit-quantum-fourier-transform";
 import { costQcLesson } from "./lessons/cost-of-a-quantum-computer";
 import { whyNeedQcLesson } from "./lessons/why-we-need-quantum-computers";
 import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
@@ -86,6 +89,9 @@ export const lessons: Record<string, Lesson> = {
   "quantum-computing-explained-simply": simplyLesson,
   "quantum-computing-stocks-explained": stocksLesson,
   "quantum-books-and-resources": booksLesson,
+  "qiskit-grovers-algorithm": qiskitGroverLesson,
+  "qiskit-deutsch-jozsa-bernstein-vazirani": qiskitDjBvLesson,
+  "qiskit-quantum-fourier-transform": qiskitQftLesson,
   "cost-of-a-quantum-computer": costQcLesson,
   "why-we-need-quantum-computers": whyNeedQcLesson,
   "how-a-quantum-computer-works": howQcWorksLesson,
