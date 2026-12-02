@@ -24,7 +24,11 @@ import { firstQiskitLesson } from "./lessons/your-first-qiskit-circuit";
 import { readingCircuitsLesson } from "./lessons/reading-a-quantum-circuit-diagram";
 import { mistakesLesson } from "./lessons/common-beginner-mistakes";
 import { frameworkLesson } from "./lessons/choosing-your-first-quantum-framework";
-import { hardwareLesson } from "./lessons/from-simulator-to-real-hardware";
+import { simToHardwareLesson } from "./lessons/from-simulator-to-real-hardware";
+import { teleportLesson } from "./lessons/quantum-teleportation-lesson";
+import { cryptoLesson } from "./lessons/quantum-cryptography-lesson";
+import { patternsLesson } from "./lessons/quantum-algorithm-design-patterns";
+import { practiceLesson } from "./lessons/practice-problem-set";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -52,7 +56,11 @@ export const lessons: Record<string, Lesson> = {
   "reading-a-quantum-circuit-diagram": readingCircuitsLesson,
   "common-beginner-mistakes": mistakesLesson,
   "choosing-your-first-quantum-framework": frameworkLesson,
-  "from-simulator-to-real-hardware": hardwareLesson,
+  "from-simulator-to-real-hardware": simToHardwareLesson,
+  "quantum-teleportation-lesson": teleportLesson,
+  "quantum-cryptography-lesson": cryptoLesson,
+  "quantum-algorithm-design-patterns": patternsLesson,
+  "practice-problem-set": practiceLesson,
 };
 
 function clip(text: string, max = 155): string {

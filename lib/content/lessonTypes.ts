@@ -62,7 +62,11 @@ export type LessonDiagramId =
   | "transpile-flow"
   | "hw-workflow"
   | "gate-symbols"
-  | "framework-stack";
+  | "framework-stack"
+  | "teleport-circuit"
+  | "teleport-fidelity"
+  | "qkd-rate"
+  | "amp-curve";
 
 export type LessonBlock =
   | { t: "p"; text: string }
