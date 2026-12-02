@@ -42,7 +42,12 @@ export type LessonDiagramId =
   | "modexp-cycle"
   | "grover-geometry"
   | "grover-curve"
-  | "grover-circuit";
+  | "grover-circuit"
+  | "rep-code"
+  | "surface-patch"
+  | "lambda-scaling"
+  | "thermal-occupation"
+  | "fidelity-budget";
 
 export type LessonBlock =
   | { t: "p"; text: string }
