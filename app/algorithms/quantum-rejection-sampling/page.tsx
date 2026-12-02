@@ -1,19 +1,12 @@
-import { algorithms } from "@/lib/content/algorithms";
 import AlgorithmPage from "@/components/AlgorithmPage";
+import { getAlgorithmBySlug } from "@/lib/content/algorithms";
+import { algorithmMetadata } from "@/lib/pageMeta";
 import { notFound } from "next/navigation";
 
+export const metadata = algorithmMetadata("quantum-rejection-sampling");
+
 export default function Page() {
-  const algo = algorithms.find((a) => a.slug === "quantum-rejection-sampling");
-  if (!algo) return notFound();
-  return <AlgorithmPage algorithm={algo} />;
+  const algorithm = getAlgorithmBySlug("quantum-rejection-sampling");
+  if (!algorithm) return notFound();
+  return <AlgorithmPage algorithm={algorithm} />;
 }
-
-export async function generateMetadata() {
-  const algo = algorithms.find((a) => a.slug === "quantum-rejection-sampling");
-  if (!algo) return {};
-  return {
-    title: algo.name,
-    description: algo.summary,
-  };
-}
-
