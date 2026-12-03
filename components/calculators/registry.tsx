@@ -27,6 +27,11 @@ import {
   PasswordQuantumCalculator,
   QkdRateCalculator,
 } from "./CalcSetD";
+import {
+  QaoaDepthCalculator,
+  PhaseEstimationCalculator,
+  ReadoutCorrectionCalculator,
+} from "./CalcSetE";
 
 // Not a client module on purpose: server pages index this map and render the client components it holds.
 export const calculatorTools: Record<string, ComponentType> = {
@@ -50,4 +55,7 @@ export const calculatorTools: Record<string, ComponentType> = {
   "symmetric-key-quantum-security-calculator": SymmetricSecurityCalculator,
   "password-quantum-guessing-calculator": PasswordQuantumCalculator,
   "qkd-key-rate-distance-calculator": QkdRateCalculator,
+  "qaoa-depth-quality-calculator": QaoaDepthCalculator,
+  "phase-estimation-precision-calculator": PhaseEstimationCalculator,
+  "readout-error-correction-calculator": ReadoutCorrectionCalculator,
 };
