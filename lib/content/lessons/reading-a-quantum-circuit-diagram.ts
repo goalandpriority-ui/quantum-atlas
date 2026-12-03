@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const readingCircuitsLesson: Lesson = {
   slug: "reading-a-quantum-circuit-diagram",
@@ -332,6 +333,33 @@ export const readingCircuitsLesson: Lesson = {
         ),
         p("For circuits on up to three or four qubits, a truth table for the computational-basis inputs often settles the question, as with the Toffoli. For circuits with Hadamards, tracking amplitudes is needed. For anything bigger, use a simulator to confirm."),
         callout("Do not trust a vertical line to touch only its endpoints", "A vertical line between two qubits that crosses another wire does not act on the wire in between. In the diagram of a CNOT between q0 and q2, the line passes over q1 without touching it. A filled dot or a gate symbol is where the action happens."),
+      ],
+    },
+    {
+      id: "read-then-run",
+      heading: "Read it first, then run it",
+      blocks: [
+        p("The skill this lesson teaches is predicting what a circuit does by reading it. The best practice is to read first, write your prediction down, and only then run. Below are five circuits from this site's collection. For each, read the diagram from left to right, track the state in your head or on paper, and then compare with the widget. The strings use Qiskit's convention, with qubit 0 as the rightmost bit."),
+        h3("Circuit 1: two gates, one correlated pair"),
+        C.bell,
+        h3("Circuit 2: a chain of CNOT gates"),
+        C.ghz,
+        h3("Circuit 3: a controlled-Z between two Hadamards"),
+        C.czAsCx,
+        h3("Circuit 4: a Toffoli with both controls set"),
+        C.toffoli,
+        h3("Circuit 5: the kickback circuit"),
+        C.kickback,
+        p("If you got all five right, you can read circuits. If you missed one, work out why: usually the culprit is the order of gates, the role of a control, or the bit order of the answer. Then change one gate in your head, predict the new answer, and check it by editing the circuit on this site's circuit builder."),
+        h3("A reading routine you can reuse"),
+        ol(
+          "Write the starting state of every qubit, usually all zeros.",
+          "Go column by column. For each column, note which qubits are touched and what each gate does to a basis state.",
+          "For superposition gates, keep a list of the basis states with non-zero amplitude, and apply controlled gates to each term separately.",
+          "At the end, square the amplitudes to get probabilities and write the bitstrings in the same order the tool uses.",
+          "Check the total probability is 1.",
+        ),
+        p("The routine is slow for large circuits and fast for the small ones that appear in examples, which is exactly where you need it."),
       ],
     },
     {

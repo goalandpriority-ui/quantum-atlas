@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const patternsLesson: Lesson = {
   slug: "quantum-algorithm-design-patterns",
@@ -309,6 +310,90 @@ export const patternsLesson: Lesson = {
           "A pattern selector. The gains column is my summary of the standard picture, and the “believed” entries are not proven."
         ),
         p("Reading an algorithm usually means answering four questions. What is in superposition? What does the oracle or unitary encode? Where does the interference happen? And what is measured at the end? Try this on Grover (amplification), Shor (period finding with phase estimation) and VQE (a variational loop), and the structure becomes visible."),
+      ],
+    },
+    {
+      id: "trotter-experiment",
+      heading: "An experiment: how fast does Trotter error shrink?",
+      blocks: [
+        p("The simulation pattern replaces the evolution under a sum of non-commuting terms with a product of evolutions under each term. The accuracy depends on how many small steps you take and on the order of the product formula. Rather than quote the textbook scaling, I measured it. I wrote a NumPy experiment on a two-qubit Hamiltonian made of three non-commuting terms: H = 0.7 X⊗X + 0.5 Z⊗I + 0.3 I⊗Z, evolved for total time t = 1. The reference is the exact matrix exponential. For each number of steps r, I built the first-order (Lie–Trotter) product and the second-order symmetric (Strang) product and measured the operator-norm distance to the exact evolution."),
+        table(
+          ["Steps r", "First-order error", "Second-order error"],
+          [
+            ["1", "0.4936", "0.1475"],
+            ["2", "0.2344", "0.0349"],
+            ["4", "0.1156", "0.00860"],
+            ["8", "0.0576", "0.00214"],
+            ["16", "0.0288", "0.000535"],
+            ["32", "0.0144", "0.000134"],
+            ["64", "0.00719", "0.0000334"],
+          ],
+          "Operator-norm error of product formulas for H = 0.7 X⊗X + 0.5 Z⊗I + 0.3 I⊗Z at t = 1. My own NumPy experiment."),
+        p("The pattern in the columns is the whole story. Doubling the number of steps halves the first-order error, because the error falls like 1/r. It quarters the second-order error, because that falls like 1/r². In the table, going from 8 to 16 steps takes the first-order error from 0.0576 to 0.0288 (a factor of 2.0) and the second-order error from 0.00214 to 0.000535 (a factor of 4.0)."),
+        h3("What it costs to reach a target accuracy"),
+        p("Suppose you want an error of 0.001. Fitting the table gives first-order error ≈ 0.4936/r and second-order error ≈ 0.1475/r². Solving for r:"),
+        math([
+          "first order:  r ≈ 0.4936 / 0.001 ≈ 494 steps, each with 3 exponentials: about 1,480 exponentials",
+          "second order: r ≈ √(0.1475 / 0.001) ≈ 12.1, so 13 steps, about 4 exponentials per step after merging neighbours: about 52 exponentials",
+        ], "My own estimate from the fitted scalings. The merge assumes that the half-steps at the ends of neighbouring steps combine into one, a standard compiler trick."),
+        p("That is a saving of roughly thirty times in the number of exponentials for the same accuracy, on this tiny example. The saving grows as the target error shrinks, because the exponents differ. Higher-order formulas exist and have still better scaling, at the price of more complicated step structure, which is why the choice of formula is a real design decision and not a detail."),
+        callout("Why this matters for hardware", "Every exponential becomes several gates, and the circuit depth sets how much noise you accumulate. A better product formula is as valuable as a better qubit, because it lets you reach a given accuracy with a shallower circuit. This is the same trade-off that appears in the Grover noise study elsewhere on this site: do the least work that gets the answer."),
+      ],
+    },
+    {
+      id: "shot-budget",
+      heading: "The shot budget behind the variational pattern",
+      blocks: [
+        p("The variational pattern does not read out a state. It estimates a number, such as an energy, by averaging many measurements. The accuracy of an average of N independent shots is about σ/√N, where σ is the standard deviation of a single shot. To reach accuracy ε you therefore need about (σ/ε)² shots, and that is expensive when ε is small."),
+        table(
+          ["Target accuracy ε", "Shots needed if σ = 1", "Shots needed if σ = 0.1"],
+          [
+            ["0.1", "100", "1"],
+            ["0.01", "10,000", "100"],
+            ["0.0016", "390,625", "3,906"],
+            ["0.001", "1,000,000", "10,000"],
+          ],
+          "Shots needed to reach accuracy ε: N ≈ (σ/ε)². My own arithmetic; σ is the standard deviation of a single-shot result for the measured quantity, in the same units as ε."),
+        p("The value 0.0016 appears because chemistry often quotes chemical accuracy as about 1.6 milliHartree, roughly one kilocalorie per mole. That figure is from my general knowledge of the field and I did not open a source for it here. A molecular Hamiltonian is a sum of many Pauli terms, and each group of terms needs its own measurements, so the totals multiply by the number of groups. A hundred groups at 390,625 shots each is 39 million shots for a single energy evaluation, and an optimiser needs hundreds of evaluations."),
+        p("This arithmetic explains two things that surprise newcomers. First, why variational algorithms run for hours or days on cloud hardware even for small molecules. Second, why researchers work on reducing the variance σ, by grouping commuting terms, by choosing better measurement bases, or by classical shadows, which are covered in our dictionary."),
+        callout("The quadratic cost of precision", "Ten times more accuracy costs a hundred times more shots. That is the same square-root law as for any polling or sampling, and it is why a quantum method that reads out its answer by sampling carries a built-in cost that phase estimation, which reads digits directly, does not."),
+      ],
+    },
+    {
+      id: "pattern-summary",
+      heading: "A one-page summary of the patterns",
+      blocks: [
+        p("Putting the patterns side by side makes their trade-offs clear. The last column is my own qualitative judgement from the lessons on this site."),
+        table(
+          ["Pattern", "Main resource", "Typical gain", "Needs error correction?"],
+          [
+            ["Oracle with phase kickback", "One or a few oracle calls", "Query savings in promise problems", "No, for small instances"],
+            ["Interference (Hadamard sandwich)", "Shallow circuits", "Turns phases into bits", "No"],
+            ["Amplitude amplification", "About √(N/M) oracle iterations", "Quadratic", "Practically yes at large N"],
+            ["Phase estimation and QFT", "2^t controlled-U applications for t bits", "Superpolynomial in some uses", "Yes"],
+            ["Variational loop", "Millions of shots, shallow circuits", "Unproven", "No, but noise limits accuracy"],
+            ["Product-formula simulation", "Steps × terms exponentials", "Exponential memory savings, in principle", "Yes for useful sizes"],
+          ],
+          "Six algorithm design patterns and what each costs."),
+        p("The table shows a divide that organises the whole field. Patterns in the upper rows run on today's noisy devices, but their gains are limited or unproven. Patterns in the lower half promise much larger gains but need the error-corrected machines that are still being built. The roadmaps of hardware companies are, in effect, plans to move from the first group to the second."),
+        h3("Anti-patterns to avoid"),
+        ul(
+          "Choosing a pattern because it sounds quantum, without checking the classical alternative.",
+          "Counting qubits and ignoring depth. A circuit that fits in 20 qubits but needs a million gates is out of reach.",
+          "Ignoring the cost of the oracle. In most real problems building the oracle is the hard part.",
+          "Quoting a speed-up without the comparison class: deterministic classical, randomised classical or best-known classical.",
+          "Loading data as if it were free. Preparing a state from classical data can cost as much as the saved computation.",
+        ),
+        p("These are the same questions a reviewer would ask of any claimed quantum advantage, and asking them of your own design is the quickest way to find its weak point before the hardware does."),
+      ],
+    },
+    {
+      id: "pick-pattern-example",
+      heading: "Worked example: choosing a pattern for a real question",
+      blocks: [
+        p("Suppose a colleague asks whether a quantum computer could help find which of one million configurations of a production schedule has the lowest cost. Run the questions from this lesson in order. First, is there structure? A schedule cost has no promise like 'balanced or constant', so the Deutsch–Jozsa pattern does not apply. Second, is there a checkable property? Yes: given a schedule you can compute its cost, so an oracle that marks 'cost below a threshold' can be built. That points to amplitude amplification."),
+        p("Third, what is the gain? For N = 1,048,576 configurations and one good answer, about 804 iterations against roughly 524,288 classical checks (see the Grover lesson table). Fourth, what is the catch? Each iteration must evaluate the whole cost function reversibly, and the machine must be error-corrected to run 804 iterations of a deep oracle. Fifth, the classical alternative: a good classical heuristic or an integer-programming solver often finds a near-optimal schedule without checking all configurations at all, so the real comparison is not against brute force."),
+        p("The honest conclusion is: the pattern fits, the quadratic gain is real in principle, but today it does not beat strong classical solvers, and it needs hardware that does not yet exist at that scale. Writing that paragraph is the practical skill this lesson is meant to build. It is also the most useful thing a quantum-literate engineer can say in a meeting full of enthusiasm."),
       ],
     },
     {

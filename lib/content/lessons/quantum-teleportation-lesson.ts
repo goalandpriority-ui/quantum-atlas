@@ -292,6 +292,46 @@ export const teleportLesson: Lesson = {
       ],
     },
     {
+      id: "noise-on-circuit",
+      heading: "How noise degrades the teleported state",
+      blocks: [
+        p("The protocol is perfect on paper. On a real device each of its gates adds error, and the state that arrives at Bob's qubit is no longer exactly the one Alice sent. I measured how much by running a NumPy density-matrix simulation of the deferred-measurement circuit used in the widget on this page: a rotation to prepare the state, a Hadamard and a CNOT to make the Bell pair, a CNOT and a Hadamard for Alice's operations, and then a CNOT and a controlled-Z that apply Bob's corrections. After every gate the simulation applies depolarising noise with probability p on the qubits the gate touches. The code is mine, in NumPy, a generic noise model and not a model of a particular device."),
+        p("The state being sent is RY(π/3)|0⟩, which has probability 0.25 of reading 1. The table reports the fidelity of Bob's qubit with the intended state, and the probability that Bob's qubit reads 1."),
+        table(
+          ["Gate error p", "Fidelity of Bob's qubit with the intended state", "P(Bob reads 1), ideal 0.25"],
+          [
+            ["0", "1.0000", "0.2500"],
+            ["0.001", "0.9962", "0.2514"],
+            ["0.005", "0.9813", "0.2569"],
+            ["0.01", "0.9632", "0.2637"],
+            ["0.02", "0.9288", "0.2768"],
+            ["0.05", "0.8386", "0.3126"],
+            ["0.10", "0.7245", "0.3620"],
+          ],
+          "Teleportation of RY(π/3)|0⟩ with depolarising noise p after each of 7 gates. My own density-matrix simulation. P(1) drifts towards 0.5 as the noise rises."),
+        p("The fidelity falls roughly linearly for small p, losing about 3.8 percentage points per percentage point of gate error at the low end. At one percent per gate, which is a typical order of magnitude for two-qubit gates on current hardware, fidelity is 0.963. At ten percent it is 0.72."),
+        p("There is a tempting comparison with the classical limit. If Alice and Bob could use only classical communication, the best average fidelity for sending an unknown qubit state is 2/3. A fidelity above 2/3 therefore shows a genuine quantum effect. The caveat is that 2/3 is an average over all possible input states, and the table above is for one particular state, so the comparison is only indicative. Experiments on real devices average over several input states for that reason."),
+        callout("Where the error comes from", "Of the seven gates, three act on two qubits: two CNOTs and a controlled-Z in the corrections. These dominate the error budget on most hardware, so the number of two-qubit gates is the number to minimise when you compile a teleportation circuit."),
+        h3("Fidelity and the probability of reading 1"),
+        p("Notice that the probability of reading 1 moves from 0.25 to 0.36 as p increases to 0.10. Depolarising noise pushes the qubit towards the maximally mixed state, which has P(1) = 0.5. So a drift of the measured P(1) towards one half is a quick diagnostic that noise is eating your state. If you teleport a state with P(1) = 0.25 and your device reports 0.35 over thousands of shots, the corrections are not the problem; the gates are."),
+      ],
+    },
+    {
+      id: "test-teleport",
+      heading: "How to test a teleportation circuit properly",
+      blocks: [
+        p("A single successful run proves little, because a wrong circuit can return the right answer by luck. A convincing test uses several input states and compares statistics. Here is a checklist that follows from the arithmetic above."),
+        ol(
+          "Pick at least three different input states with known probabilities, for example |0⟩ (P(1) = 0), |1⟩ (P(1) = 1) and RY(π/3)|0⟩ (P(1) = 0.25). A circuit that always returns 0 passes the first and fails the others.",
+          "Run enough shots that the statistical error is small. For P(1) = 0.25 and 1,024 shots, the standard deviation is √(0.25 × 0.75 / 1,024) ≈ 0.0135, so a result between about 0.22 and 0.28 is normal.",
+          "Test a phase-sensitive state too. Measuring in the standard basis cannot see a relative phase, so add a Hadamard on Bob's qubit before measuring (that measures X) and check the result matches the same rotation applied directly.",
+          "Compare with the ideal simulation and with a noisy one. If the device result sits below the ideal but near the noisy simulation, the circuit is right and the hardware is noisy. If it sits far from both, suspect a bug in the corrections.",
+          "Remove the corrections on purpose. With no CNOT and CZ corrections, Bob's qubit is maximally mixed and P(1) comes out near 0.5 for any input. Seeing that failure confirms the corrections are doing real work.",
+        ),
+        p("The last test is the most instructive. Without the corrections, the teleported qubit carries no information about the input, because the measurement results that Alice would send are what tell Bob which fix to apply. That is the physical content of the statement that teleportation needs classical communication."),
+      ],
+    },
+    {
       id: "myths",
       heading: "Common misconceptions",
       blocks: [

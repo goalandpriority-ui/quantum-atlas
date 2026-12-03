@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const qpeLesson: Lesson = {
   slug: "quantum-phase-estimation",
@@ -274,6 +275,44 @@ export const qpeLesson: Lesson = {
         p("For N = 15 every phase is a multiple of 1/4, which fits neatly into 16 bins. For N = 21 with a = 2, the order is 6 and the phases are multiples of 1/6. These do not fit into a power of two, so with t = 5 the peaks overlap and I measured no useful chance of recovering r. With t = 8 the circuit works, though only 28.5% of runs give the exact order directly. The standard advice is to use about 2·log₂N counting qubits for Shor, so that the peaks of neighbouring fractions s/r can always be told apart. I state that as the textbook rule and have not opened a source for it here."),
         p("For N = 21 and a = 2, the order is 6 because 2⁶ = 64 = 3·21 + 1. Taking r = 6 gives a³ = 8, with gcd(8 − 1, 21) = 7 and gcd(8 + 1, 21) = 3. So 21 = 3 × 7."),
         callout("The key point", "Shor’s algorithm is not a separate idea from phase estimation. It is QPE, plus the observation that the eigenphases of modular multiplication encode the order, plus a classical continued-fraction step. If you understand this lesson, you understand the quantum engine inside Shor."),
+      ],
+    },
+    {
+      id: "run-first",
+      heading: "Run phase estimation in your browser",
+      blocks: [
+        p("Phase estimation is easier to believe once you have watched it work. The circuits below use three counting qubits and one target qubit prepared in |1⟩, which is an eigenstate of the phase gate. The counting qubits control powers of the gate, and an inverse quantum Fourier transform reads out the phase. The result strings follow Qiskit's bit order, with qubit 0 as the rightmost bit."),
+        h3("An exact case: the T gate"),
+        C.qpeExact,
+        p("The T gate multiplies |1⟩ by e^(iπ/4), which is e^(2πiφ) with φ = 1/8. In binary, 1/8 is 0.001, which needs exactly three bits. The counting register reads 001, with probability one, and the answer is exact."),
+        h3("An inexact case: a phase of 1/3"),
+        C.qpeInexact,
+        p("A phase of one third has the binary expansion 0.010101…, which never terminates. With three bits the nearest values are 3/8 = 0.375 and 2/8 = 0.25. The circuit returns 011 (that is 3/8) about 69 percent of the time, 010 (2/8) about 17 percent of the time, and other values with small probabilities. This is the standard behaviour when the phase does not fit exactly."),
+      ],
+    },
+    {
+      id: "more-bits",
+      heading: "How the answer sharpens with more counting qubits",
+      blocks: [
+        p("To see the effect of adding counting qubits, I computed the exact output distribution of phase estimation for φ = 1/3 using the closed-form amplitude, with NumPy. For each number of counting qubits t, the table gives the most likely estimate, the probability of that estimate, and the probability that the result is within one step of it."),
+        table(
+          ["Counting qubits t", "Most likely estimate", "Probability of that estimate", "Probability within one step (±1/2^t)"],
+          [
+            ["3", "3/8 = 0.3750", "0.6878", "0.9097"],
+            ["4", "5/16 = 0.3125", "0.6849", "0.9006"],
+            ["5", "11/32 = 0.3438", "0.6842", "0.8984"],
+            ["6", "21/64 = 0.3281", "0.6840", "0.8978"],
+            ["8", "85/256 = 0.3320", "0.6839", "0.8977"],
+          ],
+          "Phase estimation for φ = 1/3 with different numbers of counting qubits. My own NumPy calculation from the exact amplitudes. The true value is 0.3333…"),
+        p("Two things stand out. First, the estimate gets closer to 1/3 as t grows: the error is 0.0417 at t = 3, 0.0208 at t = 4, 0.0104 at t = 5, 0.0052 at t = 6 and 0.0013 at t = 8, halving with each extra qubit as the theory says. Second, the probability of the single best estimate does not rise towards one. It settles near 0.684, which is the signature of an inexact phase: the nearest grid value is never perfectly aligned with the truth, and the measurement lands on it about 68 percent of the time, with most of the rest on its two neighbours."),
+        math([
+          "error at t = 3:  |3/8 − 1/3| = 0.0417",
+          "error at t = 4:  |5/16 − 1/3| = 0.0208",
+          "error at t = 8:  |85/256 − 1/3| = 0.0013",
+        ], "My own arithmetic. Each extra counting qubit halves the grid spacing."),
+        p("The practical consequence is that you choose the number of counting qubits for the precision you want, and you add a few extra to push the failure probability down. The textbook rule is that to get the phase to n bits of accuracy with a high success probability you need n plus a small number of extra qubits, and the cost in controlled-U applications doubles with every added qubit. That doubling is the main expense of the algorithm, which is why the iterative variants in this lesson matter."),
+        callout("Two different knobs", "More counting qubits improve the precision of the estimate. They do not make an inexact phase come out exact. To raise the chance of landing on the nearest grid value you repeat the experiment and take the most common result, or you use extra qubits and round."),
       ],
     },
     {

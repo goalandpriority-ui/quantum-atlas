@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const groverLesson: Lesson = {
   slug: "grovers-algorithm",
@@ -260,6 +261,32 @@ export const groverLesson: Lesson = {
           "This crude model treats every error as fatal, which overstates the damage, but it shows the scale of the requirement: the error per iteration must be well below 1/√N. A fault-tolerant machine is therefore needed for large searches, and this is where the cost of error correction enters the speed-up."
         ),
         p("The summary is that Grover’s quadratic advantage is real and provably optimal. Whether it becomes a practical advantage depends on the ratio of quantum to classical operation costs, and for many problems that ratio is large enough to erase the gain until quantum hardware becomes much faster and cheaper per operation."),
+      ],
+    },
+    {
+      id: "run-it",
+      heading: "Run the search in your browser",
+      blocks: [
+        p("Here are the searches from this lesson, ready to run. The marked item is 101 on three qubits and 11 on two. Predict the probability of the marked item before pressing Run, then compare with the formula sin²((2k + 1)θ) from the proof section. Results follow Qiskit's bit order."),
+        h3("Two qubits, four items: exact after one iteration"),
+        C.grover2q,
+        h3("Three qubits, eight items: one iteration, two, three"),
+        C.grover1,
+        C.grover2,
+        C.grover3,
+        p("The three-qubit probabilities are 0.78125, 0.9453 and 0.3301, and they match the formula. The third circuit overshoots, which is not a bug. It is what happens if you keep rotating past the target. The number of iterations to use is the floor of (π/4)√N minus a half, rounded, and for eight items that is two."),
+        table(
+          ["N", "Optimal k", "Success probability at k", "Classical average checks (N/2)"],
+          [
+            ["4", "1", "1.0000", "2"],
+            ["8", "2", "0.9453", "4"],
+            ["16", "3", "0.9613", "8"],
+            ["64", "6", "0.9966", "32"],
+            ["1,024", "25", "0.9995", "512"],
+            ["1,048,576", "804", "1.0000", "524,288"],
+          ],
+          "Optimal iteration count and success probability for one marked item, from sin²((2k + 1)θ). My own calculation. The classical column is the average number of checks for a random search without repeats."),
+        p("The last row is the quadratic speed-up in one line: about 804 quantum iterations against roughly half a million classical checks. But remember from the cost section that an iteration is not a check, and on error-corrected hardware it may be thousands of times slower."),
       ],
     },
     {

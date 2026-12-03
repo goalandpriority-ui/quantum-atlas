@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const firstQiskitLesson: Lesson = {
   slug: "your-first-qiskit-circuit",
@@ -408,6 +409,30 @@ export const firstQiskitLesson: Lesson = {
           "Removed features and their replacements, from the Qiskit 1.0 and 2.0 documentation pages I opened."
         ),
         p("The practical habit: put the Qiskit version in your notes (print qiskit.__version__), read the date on any tutorial, and when an import fails, search the migration notes, not only the error message."),
+      ],
+    },
+    {
+      id: "check-in-browser",
+      heading: "Check your circuits against the browser simulator",
+      blocks: [
+        p("A good habit is to verify every Qiskit circuit you write against an independent simulator. This site has one that runs in your browser, so you can compare your expected results with a second tool and catch mistakes such as reversed bit order. The widgets below match the circuits you build in this lesson. As always, predict, then run. Results follow Qiskit's bit order, with qubit 0 as the rightmost bit."),
+        h3("One Hadamard"),
+        C.coin,
+        h3("Two Hadamards in a row"),
+        C.hh,
+        h3("The Bell pair"),
+        C.bell,
+        p("If your Qiskit circuit for any of these gives counts that disagree with the widget, look first at the order of gates, then at the register size, then at whether you measured all qubits. The most common cause of a disagreement is a measurement that was left out, which makes Qiskit return nothing to count."),
+        callout("Why a second simulator helps", "A bug that looks like a quantum mystery is often a plain programming mistake. Comparing against a tool you did not write is the quickest way to separate the two."),
+        h3("A short checklist for the first circuit"),
+        ul(
+          "The circuit has the right number of qubits and classical bits.",
+          "Every gate acts on the intended qubit index.",
+          "Measurements are added at the end, not in the middle, unless you mean it.",
+          "You read the counts in Qiskit's order, with qubit 0 on the right.",
+          "The number of shots is large enough that the fractions are stable: about 1,000 gives roughly a 1.6 percentage point standard deviation on a 50/50 outcome.",
+        ),
+        p("When all five boxes are ticked and the browser agrees with your output, you have a trustworthy first circuit, and everything else in this course is a variation on the same pattern."),
       ],
     },
     {
