@@ -31,6 +31,23 @@ const qftCols = (n: number): Op[][] => {
   return cols;
 };
 
+// Inverse QFT on qubits 0..n-1 (reverse of qftCols with negated angles).
+const iqftCols = (n: number): Op[][] => {
+  const fwd = qftCols(n);
+  return fwd
+    .slice()
+    .reverse()
+    .map((col) => col.map((op) => (op.id === "CP" ? { ...op, angle: -(op.angle as number) } : op)));
+};
+
+// Phase estimation of a phase gate with eigenphase 2*pi*phi on |1>, using t counting qubits (0..t-1) and the target on qubit t.
+const qpeCols = (t: number, theta: number): Op[][] => {
+  const cols: Op[][] = [[g.X(t)], Array.from({ length: t }, (_, j) => g.H(j))];
+  for (let j = 0; j < t; j++) cols.push([g.CP(j, t, theta * 2 ** j)]);
+  cols.push(...iqftCols(t));
+  return cols;
+};
+
 export const C: Record<string, LessonBlock> = {
   coin: circuit({
     title: "One Hadamard: a fair quantum coin",
@@ -212,5 +229,21 @@ export const C: Record<string, LessonBlock> = {
     cols: [[g.H(0), g.H(1)], [g.CZ(0, 1)], [g.H(0), g.H(1)], [g.X(0), g.X(1)], [g.CZ(0, 1)], [g.X(0), g.X(1)], [g.H(0), g.H(1)]],
     predict: "Four items, marked item 11. A random guess succeeds 25% of the time. After one Grover iteration, how likely is 11?",
     explain: "11 appears every time (100%). For N = 4 one iteration rotates the state exactly onto the marked item, because θ = arcsin(1/2) = 30° and one iteration turns by 2θ = 60°, from 30° to 90°. This is the one case where Grover's algorithm is exact.",
+  }),
+  qpeExact: circuit({
+    title: "Phase estimation of the T gate (exact case)",
+    n: 4,
+    cols: qpeCols(3, Math.PI / 4),
+    measure: [0, 1, 2],
+    predict: "The T gate multiplies |1⟩ by e^(iπ/4) = e^(2πi·φ) with φ = 1/8. With 3 counting qubits we can write φ exactly as 001 in binary (1/8). What do the counting qubits read?",
+    explain: "They read 001 every time: the binary fraction 0.001 = 1/8, so the phase is recovered exactly. When φ is an exact multiple of 1/2³ the inverse QFT sends all the probability to one outcome. The target qubit (an eigenstate) is left untouched.",
+  }),
+  qpeInexact: circuit({
+    title: "Phase estimation when the phase does not fit (φ = 1/3)",
+    n: 4,
+    cols: qpeCols(3, (2 * Math.PI) / 3),
+    measure: [0, 1, 2],
+    predict: "Now φ = 1/3, which has no exact 3-bit binary form (0.0101…). The best 3-bit guesses are 3/8 = 0.375 and 2/8 = 0.25. What do you expect?",
+    explain: "The result 011 (3/8 = 0.375, the closest value) appears about 69% of the time, and 010 (2/8) about 17%, with small leftovers elsewhere. Phase estimation is probabilistic when φ is not a multiple of 1/2^t; adding counting qubits sharpens the answer but never makes the neighbours vanish entirely.",
   }),
 };
