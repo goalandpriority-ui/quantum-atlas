@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const teleportLesson: Lesson = {
   slug: "quantum-teleportation-lesson",
@@ -273,6 +274,7 @@ export const teleportLesson: Lesson = {
         ], "A teleportation circuit with classical control. From memory, not run. The structure matches the circuit diagram above."),
         p("To test it, compare Bob’s final state with the input. For Ry(1.0) the input has P(1) = sin²(0.5) = 0.2298 and ⟨Z⟩ = cos(1.0) = 0.5403. After teleportation, measuring qubit 2 in the Z basis should give 1 with the same probability, up to shot noise, and the Estimator should give the same ⟨Z⟩. I computed those two numbers. If your result differs for every shot count, check the order of the corrections and the bit order of the registers."),
         callout("An important test", "Measuring qubit 2 in the Z basis only checks the populations. To check the phase too, repeat with a basis change before measuring, or compare ⟨X⟩ and ⟨Y⟩ as well. A teleportation that gets the populations right but the phase wrong would pass the first test and fail the others, as in the Z-gate mistake from the beginner lesson."),
+        C.teleport,
       ],
     },
     {
@@ -286,6 +288,7 @@ export const teleportLesson: Lesson = {
           "Quantum cryptography and communication proofs. Teleportation is a building block in security proofs and in protocols such as entanglement swapping."
         ),
         p("Notice that none of these is about transporting people or objects. All are about moving or acting on quantum information with the help of entanglement."),
+        C.superdense,
       ],
     },
     {

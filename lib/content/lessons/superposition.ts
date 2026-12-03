@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const superpositionLesson: Lesson = {
   slug: "superposition",
@@ -58,6 +59,7 @@ export const superpositionLesson: Lesson = {
           "Bloch angles: cos(θ/2) = 1/√3, so θ/2 ≈ 54.74° and θ ≈ 109.47°. The azimuth is φ = π/3 = 60°.",
           "Two states with the same probabilities but a different φ (say φ = 0) are physically different and would behave differently in an interference experiment."
         ),
+        C.coin,
       ],
     },
     {
@@ -102,6 +104,7 @@ export const superpositionLesson: Lesson = {
           "To see that, block one arm. Now there is no interference, and each detector fires with probability ¼ (the photon survives with ½, and then splits ½–½). The detector statistics with both arms open differ from the statistics with either arm alone, and that difference is the evidence for superposition."
         ),
         p("The second detection pattern is the heart of the matter. If the photon had really taken one definite path and we did not know which, blocking an arm would only remove the photon in half the runs. It would not change the odds at the detectors for the runs that survive. In the experiment it does. The photon behaves as if both paths contributed, and the contributions add as amplitudes."),
+        C.hh,
       ],
     },
     {
@@ -121,6 +124,8 @@ export const superpositionLesson: Lesson = {
         ),
         p("The same arrangement explains why a qubit that sits idle in a superposition slowly ‘rotates’ about the z axis of the Bloch sphere. A qubit of frequency f picks up phase 2πf·t, and in a frame that rotates at the control frequency, only the small difference between the two frequencies is left. That difference is the detuning, and measuring it is a basic calibration."),
         callout("Why global phase is different", "If you multiply the whole state by e^(iγ), both amplitudes rotate together and the relative phase is unchanged, so no experiment can see γ. Only relative phase carries information. In a controlled gate, however, a ‘global’ phase on the target becomes a relative phase on the control, which is the phase-kickback effect described in the gates lesson."),
+        C.hzh,
+        C.hth,
       ],
     },
     {
@@ -177,6 +182,7 @@ export const superpositionLesson: Lesson = {
         callout("What the uniform state is not", "It is not a list of all inputs that has been evaluated. If you apply a function to it, you get a state that carries information about every input, but a measurement returns just one input’s result, picked at random. Gaining an advantage requires further interference, as in the next section."),
         h3("Why n Hadamards are cheap but the state is huge"),
         p("The state has 2ⁿ amplitudes, but is built by n independent single-qubit gates. This is possible because the state is a product state: it has the structure |+⟩ ⊗ |+⟩ ⊗ … ⊗ |+⟩, with no entanglement. Describing a product state takes only 2n numbers, so it is easy to simulate classically. A product of single-qubit superpositions on its own has no computing power. The advantage arrives when gates entangle the qubits and make the amplitudes depend on each other, which is the subject of the next lesson."),
+        C.uniform3,
       ],
     },
     {
@@ -209,6 +215,9 @@ export const superpositionLesson: Lesson = {
           "N = 1,048,576 (2²⁰): (π/4) × 1,024 ≈ 804 rounds, versus about 524,000 on average.",
           "The speed-up is √N, a quadratic gain. It is useful but nowhere near the exponential gains sometimes claimed in the press."
         ),
+        C.grover1,
+        C.grover2,
+        C.grover3,
       ],
     },
     {
@@ -237,6 +246,8 @@ export const superpositionLesson: Lesson = {
           "A single call to the oracle revealed a property that depends on both f(0) and f(1). Superposition evaluated both inputs in one query, and interference made the global property readable."
         ),
         callout("Be careful about what was gained", "Deutsch’s problem is a toy. The gain is one query instead of two, and it counts oracle calls, not total cost. It is valuable as the smallest complete example of a quantum algorithm. Larger relatives, Deutsch–Jozsa, Bernstein–Vazirani (seen in the previous level) and Simon’s problem, show bigger query separations, and Simon’s algorithm directly inspired Shor’s."),
+        C.djConstant,
+        C.djBalanced,
       ],
     },
     {

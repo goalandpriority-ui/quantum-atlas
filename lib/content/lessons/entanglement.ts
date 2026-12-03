@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const entanglementLesson: Lesson = {
   slug: "entanglement",
@@ -81,6 +82,8 @@ export const entanglementLesson: Lesson = {
           "This is exactly the encoding step of superdense coding."
         ),
         p("Notice that the entangling step is the CNOT, a two-qubit gate. Single-qubit gates alone can never turn a product state into an entangled one, because they act on each qubit separately. Every entangled state in a circuit is created by at least one two-qubit gate, which is why two-qubit gate quality is the central figure of merit for hardware."),
+        C.bell,
+        C.ghz,
       ],
     },
     {

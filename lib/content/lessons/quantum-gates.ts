@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const gatesLesson: Lesson = {
   slug: "quantum-gates",
@@ -87,6 +88,8 @@ export const gatesLesson: Lesson = {
           "Because H swaps the X and Z axes, it converts a Z-basis measurement into an X-basis one and the other way round.",
           "Applying H twice is a 360° rotation about the same axis, which is the identity: H² = I."
         ),
+        C.xflip,
+        C.ry,
       ],
     },
     {
@@ -114,6 +117,7 @@ export const gatesLesson: Lesson = {
           "Practical use: if hardware can only do Z rotations cheaply, as superconducting devices often can by shifting the phase of later pulses, then X rotations cost two extra Hadamards."
         ),
         p("These identities are also how compilers shorten circuits. A run of single-qubit gates on one qubit can always be merged into one matrix, then converted into at most three rotations. A circuit with long chains of single-qubit gates is therefore cheaper than it looks on paper, while the two-qubit gates between them cannot be merged away."),
+        C.czAsCx,
       ],
     },
     {
@@ -217,6 +221,7 @@ export const gatesLesson: Lesson = {
           "The two-qubit cost matters because CNOT error rates are higher than single-qubit error rates, and the T-count matters under error correction, as explained next."
         ),
         p("The same gate with a different counting convention gives different totals, for example by merging single-qubit gates. When someone quotes a gate count, ask which gates were counted and in what gate set."),
+        C.toffoli,
       ],
     },
     {
@@ -258,6 +263,7 @@ export const gatesLesson: Lesson = {
           "So the phase of the operation has been moved from the ‘gate’ to the ‘control’, where Hadamards and measurement can read it."
         ),
         p("The idea scales. Controlled gates with eigenphases e^(iφ), controlled-U², controlled-U⁴, and so on, each kick back a different multiple of φ onto a different control qubit. The control register then holds the binary digits of φ, which an inverse Fourier transform reads out. That is phase estimation, and it is the core subroutine of Shor’s algorithm and of many chemistry algorithms."),
+        C.kickback,
       ],
     },
     {

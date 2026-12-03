@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const whatIsQubitLesson: Lesson = {
   slug: "what-is-a-qubit",
@@ -180,6 +181,8 @@ export const whatIsQubitLesson: Lesson = {
           "Apply S (a 90° turn about z): the pointer moves from +x to +y, giving |+i⟩ = (|0⟩ + i|1⟩)/√2. The probabilities are still 50/50.",
           "Apply H again. A Hadamard swaps the x and z axes and flips y, so the pointer goes from +y to −y. By algebra: H|+i⟩ = ((1 + i)/2)|0⟩ + ((1 − i)/2)|1⟩, which is the state |−i⟩ up to a global phase. Each outcome still has probability |1 ± i|²/4 = ½.",
           "So after this circuit a measurement in the standard basis is still a fair coin, yet the state is not |+⟩ any more: it sits on the −y axis. Probabilities in one basis do not describe the state, and you have to follow phases to follow the qubit."),
+        C.xflip,
+        C.hth,
       ],
     },
     {

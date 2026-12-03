@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const qecLesson: Lesson = {
   slug: "quantum-error-correction",
@@ -87,6 +88,8 @@ export const qecLesson: Lesson = {
         h3("How well does it work?"),
         p("The code fails when two or more qubits flip, because then the syndrome points to the wrong qubit and the correction adds an error instead of removing one. The probability is the same as for the classical code: 3p² − 2p³ for p the flip probability per qubit. For p = 0.01 that is about 3 × 10⁻⁴, an improvement by a factor of 34. This is the first example of the pattern that runs through the whole subject: the logical error rate scales as a higher power of the physical error rate, so it wins when the physical rate is small."),
         callout("What this code cannot do", "It protects only against bit flips (X errors). A phase flip (Z error) on any qubit changes α|000⟩ + β|111⟩ into α|000⟩ − β|111⟩ and leaves both parities unchanged, so it goes unnoticed. A full quantum code must handle both kinds of error at once."),
+        C.bitflipOne,
+        C.bitflipTwo,
       ],
     },
     {
