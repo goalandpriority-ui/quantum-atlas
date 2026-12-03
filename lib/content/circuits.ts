@@ -246,4 +246,17 @@ export const C: Record<string, LessonBlock> = {
     predict: "Now φ = 1/3, which has no exact 3-bit binary form (0.0101…). The best 3-bit guesses are 3/8 = 0.375 and 2/8 = 0.25. What do you expect?",
     explain: "The result 011 (3/8 = 0.375, the closest value) appears about 69% of the time, and 010 (2/8) about 17%, with small leftovers elsewhere. Phase estimation is probabilistic when φ is not a multiple of 1/2^t; adding counting qubits sharpens the answer but never makes the neighbours vanish entirely.",
   }),
+  qaoaEdge: circuit({
+    title: "One QAOA layer on a single edge (γ = π/2, β = π/8)",
+    n: 2,
+    cols: [
+      [g.H(0), g.H(1)],
+      [g.CX(0, 1)],
+      [g.RZ(1, -Math.PI / 2)],
+      [g.CX(0, 1)],
+      [g.RX(0, Math.PI / 4), g.RX(1, Math.PI / 4)],
+    ],
+    predict: "Two vertices joined by one edge. The best cuts are 01 and 10 (the two ends in different groups). After H on both, a cost layer built from CX, RZ(−γ) and CX with γ = π/2, and a mixer RX(2β) = RX(π/4) on each qubit, which strings do you expect, and how likely is each?",
+    explain: "Only 01 and 10 appear, about 50% each, and 00 and 11 never appear. The cost layer put a phase on the strings that cut the edge, and the mixer turned that phase into probability. Every shot is a best cut, so the average cut value is 1.0. This is the one-edge result from the lesson. Change β to π/4 in your head and the benefit disappears.",
+  }),
 };
