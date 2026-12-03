@@ -19,6 +19,18 @@ const grover3 = (k: number): Op[][] => {
   return cols;
 };
 
+
+// Quantum Fourier transform on n qubits (Qiskit bit order), including the final swaps.
+const qftCols = (n: number): Op[][] => {
+  const cols: Op[][] = [];
+  for (let j = n - 1; j >= 0; j--) {
+    cols.push([g.H(j)]);
+    for (let k = j - 1; k >= 0; k--) cols.push([g.CP(k, j, Math.PI / 2 ** (j - k))]);
+  }
+  for (let a = 0; a < Math.floor(n / 2); a++) cols.push([g.SWAP(a, n - 1 - a)]);
+  return cols;
+};
+
 export const C: Record<string, LessonBlock> = {
   coin: circuit({
     title: "One Hadamard: a fair quantum coin",
@@ -179,5 +191,26 @@ export const C: Record<string, LessonBlock> = {
     measure: [0],
     predict: "Now two qubits (1 and 2) are flipped. The code only promises to fix one error. What happens to qubit 0?",
     explain: "Qubit 0 reads 0 every time: the logical bit flipped. Two errors look like one error on the third qubit, so the majority vote picks the wrong value. This is why error correction helps only when the physical error rate is low enough that double errors are rarer than single ones.",
+  }),
+  qftPeriod2: circuit({
+    title: "QFT on a state with period 2",
+    n: 3,
+    cols: [[g.H(1), g.H(2)], ...qftCols(3)],
+    predict: "The input is an equal superposition of the values 0, 2, 4 and 6 out of 8, a pattern that repeats every 2. The QFT turns a period r into peaks spaced N/r = 4 apart. Which outputs do you expect?",
+    explain: "Only 000 (value 0) and 100 (value 4) appear, each about 50%. A period of 2 in the input becomes spikes at multiples of N/2 = 4 in the output, and every other value cancels. This is how Shor's algorithm turns a hidden period into a number you can read.",
+  }),
+  qftPeriod4: circuit({
+    title: "QFT on a state with period 4",
+    n: 3,
+    cols: [[g.H(2)], ...qftCols(3)],
+    predict: "Now the input is an equal superposition of 0 and 4, which repeats every 4. Peaks should be spaced N/4 = 2 apart. Which outputs?",
+    explain: "Four outputs appear, 000, 010, 100 and 110 (values 0, 2, 4 and 6), about 25% each. A longer period in the input gives closer spikes in the output: from the spacing N/r you recover r = 4.",
+  }),
+  grover2q: circuit({
+    title: "Grover on two qubits: one iteration is exact",
+    n: 2,
+    cols: [[g.H(0), g.H(1)], [g.CZ(0, 1)], [g.H(0), g.H(1)], [g.X(0), g.X(1)], [g.CZ(0, 1)], [g.X(0), g.X(1)], [g.H(0), g.H(1)]],
+    predict: "Four items, marked item 11. A random guess succeeds 25% of the time. After one Grover iteration, how likely is 11?",
+    explain: "11 appears every time (100%). For N = 4 one iteration rotates the state exactly onto the marked item, because θ = arcsin(1/2) = 30° and one iteration turns by 2θ = 60°, from 30° to 90°. This is the one case where Grover's algorithm is exact.",
   }),
 };
