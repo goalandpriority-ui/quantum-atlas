@@ -4,7 +4,7 @@ import { Card } from "@/components/Section";
 export const metadata = {
   title: "Quantum Dictionary | QuantumAtlas",
   description:
-    "100 quantum computing terms explained with plain-language definitions, technical definitions, analogies, key facts, and FAQs.",
+    "Quantum computing terms explained with plain-language definitions, technical definitions, analogies, key facts, and FAQs.",
 };
 
 export default function DictionaryIndexPage() {
