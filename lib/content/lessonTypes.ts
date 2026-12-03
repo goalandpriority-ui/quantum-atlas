@@ -1,4 +1,5 @@
 import type { DeepRef } from "./deepTypes";
+import type { Op } from "../quantum/sim";
 
 export type LessonDiagramId =
   | "complex-plane"
@@ -71,6 +72,20 @@ export type LessonDiagramId =
   | "tunnel-barrier"
   | "spin-chain";
 
+// An interactive circuit the reader can run in the browser (see LessonCircuit).
+// Qubit numbering: q0 is the first wire. Results are shown Qiskit-style, with q0 as the RIGHTMOST digit.
+export type CircuitBlock = {
+  t: "circuit";
+  title: string;
+  n: number;
+  init?: number[];
+  cols: Op[][];
+  measure?: number[]; // qubits to read out (default: all)
+  shots?: number; // default 1024
+  predict: string; // shown before running
+  explain: string; // shown after running (brief)
+};
+
 export type LessonBlock =
   | { t: "p"; text: string }
   | { t: "h3"; text: string }
@@ -81,7 +96,8 @@ export type LessonBlock =
   | { t: "callout"; title: string; text: string }
   | { t: "diagram"; id: LessonDiagramId; caption: string }
   | { t: "table"; head: string[]; rows: string[][]; caption?: string }
-  | { t: "check"; items: { q: string; a: string }[] };
+  | { t: "check"; items: { q: string; a: string }[] }
+  | CircuitBlock;
 
 export type LessonSection = {
   id: string;
