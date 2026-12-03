@@ -153,6 +153,24 @@ export const crypto: LearningPathData = {
       title: "Defences: key distribution and the migration plan",
       goal: "Compare QKD with post-quantum cryptography, then assess your own exposure and sketch a plan.",
       steps: [
+        lesson("post-quantum-cryptography-nist-standards", {
+          why: "The practical side of the threat. It lists what Shor’s algorithm breaks, what survives, and the NIST standards ML-KEM, ML-DSA and SLH-DSA, with real key and signature sizes and a migration outline.",
+          focus: [
+            "What Shor breaks and what it does not.",
+            "The three NIST standards and what each is for.",
+            "Sizes, and what they mean for bandwidth and storage.",
+          ],
+          check: "Which of your systems would need ML-KEM, and which would need a signature scheme?",
+        }),
+        lesson("will-quantum-computers-break-bitcoin", {
+          why: "A concrete case study of the threat. It separates mining from signatures, explains exposed keys and the block-time race, and notes the BIP-360 proposal.",
+          focus: [
+            "Mining and signatures are different risks.",
+            "Which keys are exposed and when.",
+            "The qubit estimates and the block-time race.",
+          ],
+          check: "Why is the signature risk larger than the mining risk?",
+        }),
         lesson("quantum-cryptography-lesson", {
           why: "It explains key distribution properly: BB84, how an eavesdropper is detected, how much key survives for a given error rate, and where QKD stops being practical.",
           focus: [

@@ -213,6 +213,15 @@ export const qse: LearningPathData = {
           ],
           check: "Which pattern is Grover’s search, and which two patterns together make Shor’s algorithm?",
         }),
+        lesson("cirq-and-pennylane-introduction", {
+          why: "Takes a Qiskit user to the two other major frameworks, with the bit-order trap and parameter-shift gradients worked by hand.",
+          focus: [
+            "How the frameworks differ.",
+            "The bit-order trap.",
+            "When to use each.",
+          ],
+          check: "When would you choose PennyLane over Qiskit?",
+        }),
         lesson("from-simulator-to-real-hardware", {
           why: "A circuit that is perfect on a simulator meets transpilation, noise and queues on a device. This lesson prepares you for your first hardware run.",
           focus: [
@@ -229,6 +238,15 @@ export const qse: LearningPathData = {
             "How quickly the result degrades as the circuit gets deeper.",
           ],
           check: "If you double the circuit depth at fixed gate fidelity, what happens to the chance of an error-free run?",
+        }),
+        lesson("practice-set-algorithms", {
+          why: "Sixteen solved problems on Grover, the QFT, phase estimation, Shor, VQE and QAOA. It shows whether the algorithm lessons have stuck.",
+          focus: [
+            "Grover iteration counts.",
+            "Phase estimation outputs.",
+            "Variational methods.",
+          ],
+          check: "Which algorithm problems took longest, and which lesson should you reread?",
         }),
         lesson("practice-problem-set", {
           why: "Thirty-six problems with solutions let you find out which earlier stage you have only half learned.",

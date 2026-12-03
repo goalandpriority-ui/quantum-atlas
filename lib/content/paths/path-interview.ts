@@ -248,6 +248,15 @@ export const interview: LearningPathData = {
           ],
           check: "How many shots to estimate a probability near 0.5 to within ±0.01 at one standard deviation?",
         }),
+        lesson("quantum-computing-careers-and-salary", {
+          why: "Roles, degree requirements, demand data and salary estimates with their limits, plus the national mission in India.",
+          focus: [
+            "The main roles.",
+            "What degree each usually needs.",
+            "How reliable the salary figures are.",
+          ],
+          check: "Which role best matches your background, and what is the first gap to close?",
+        }),
         page("/interview-questions/careers-and-behavioural", "Careers, industry and behavioural: questions", "reference", "Question bank", 25, {
           why: "The non-technical questions: why quantum, how to discuss hype, and what to ask the interviewer.",
           focus: [
@@ -263,6 +272,33 @@ export const interview: LearningPathData = {
       title: "Rehearse",
       goal: "Convert knowledge into delivery. Practise under time pressure and repeat the problem set to measure improvement.",
       steps: [
+        lesson("practice-set-foundations-math-qubits-gates", {
+          why: "Fourteen solved problems on states, gates and Bell states. Use it to test the basics before moving to harder sets.",
+          focus: [
+            "States and measurement probabilities.",
+            "Gate products.",
+            "Bell states.",
+          ],
+          check: "Which problem in the set did you get wrong first time, and why?",
+        }),
+        lesson("practice-set-algorithms", {
+          why: "Sixteen solved problems on Grover, the QFT, phase estimation, Shor, VQE and QAOA. It shows whether the algorithm lessons have stuck.",
+          focus: [
+            "Grover iteration counts.",
+            "Phase estimation outputs.",
+            "Variational methods.",
+          ],
+          check: "Which algorithm problems took longest, and which lesson should you reread?",
+        }),
+        lesson("practice-set-hardware-physics-qiskit", {
+          why: "Thirteen solved problems on Qiskit output, shot noise, error correction and purity. It links the software and hardware lessons.",
+          focus: [
+            "Reading Qiskit counts and bit order.",
+            "Shot noise.",
+            "Error correction and purity.",
+          ],
+          check: "Why does the number of shots limit the precision of an estimated probability?",
+        }),
         lesson("practice-problem-set", {
           why: "Repeat the diagnostic from the start of the path. The change in your score shows what the revision achieved.",
           focus: [

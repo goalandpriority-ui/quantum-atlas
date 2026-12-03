@@ -50,6 +50,15 @@ export const business: LearningPathData = {
           ],
           check: "A salesperson says their machine ‘tries every solution at once’. What is wrong with that sentence, and what would you ask next?",
         }),
+        lesson("will-quantum-computers-replace-classical-computers", {
+          why: "Answers the question people most often ask. The lesson treats quantum hardware as an accelerator for particular tasks and works through break-even arithmetic and the data-loading limit.",
+          focus: [
+            "Why quantum is an accelerator and not a replacement.",
+            "The break-even arithmetic.",
+            "The data-loading limit and the hybrid future.",
+          ],
+          check: "Why does a quadratic speed-up not always beat a fast classical computer on a real problem?",
+        }),
         page("/quantum-vs-classical", "Quantum vs Classical Computing", "reference", "Comparison", 15, {
           why: "A direct comparison, useful for answering ‘would our workloads run on this?’ with something better than ‘it depends’.",
           focus: [
@@ -99,6 +108,24 @@ export const business: LearningPathData = {
           ],
           check: "Which rung of the status ladder has the field reached, according to the lesson, and what is the next one?",
         }),
+        lesson("is-quantum-computing-real-or-hype", {
+          why: "A scorecard that separates five meanings of ‘real’ and ends with a checklist for headlines. Useful whenever a claim needs to be judged rather than repeated.",
+          focus: [
+            "The five meanings of ‘real’.",
+            "What recent milestones do and do not show.",
+            "The headline checklist.",
+          ],
+          check: "Take a recent headline about a quantum breakthrough. Which of the five meanings of ‘real’ does it support?",
+        }),
+        lesson("cost-of-a-quantum-computer", {
+          why: "Puts sourced prices and cloud pricing next to each other, so budget conversations start from numbers.",
+          focus: [
+            "Published system prices and what they include.",
+            "How cloud access is priced.",
+            "Where the money goes.",
+          ],
+          check: "What is the difference between buying a system and renting time on one, in cost and in what you get?",
+        }),
         page("/hype-cycle", "Quantum Computing Hype Cycle Tracker", "reference", "Analysis", 15, {
           why: "Places technologies and claims on a hype curve, which helps you decide what to monitor and what to act on.",
           focus: [
@@ -130,6 +157,15 @@ export const business: LearningPathData = {
       title: "Connect it to your industry",
       goal: "Decide what is near-term, long-term or speculative for your own sector and choose a proportionate response.",
       steps: [
+        lesson("india-national-quantum-mission-explained", {
+          why: "The national context for readers in India or working with it: the budget, the four hubs and the official targets for qubits, key distribution and sensing.",
+          focus: [
+            "The budget and the four hubs.",
+            "The official qubit, QKD and sensing targets.",
+            "What the mission means for careers and companies.",
+          ],
+          check: "Name two targets of the mission and the hub or area each one belongs to.",
+        }),
         page("/industry-readiness", "Is My Industry Quantum-Ready?", "tool", "Interactive tool", 10, {
           why: "A structured readiness view for 24 industries. Use it as a starting point for discussion with your team, not as a verdict.",
           focus: [

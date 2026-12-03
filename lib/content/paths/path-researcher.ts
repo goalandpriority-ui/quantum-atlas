@@ -154,6 +154,15 @@ export const researcher: LearningPathData = {
           ],
           check: "Why does Shor’s algorithm not give a quantum solution to NP-complete problems?",
         }),
+        lesson("quantum-phase-estimation", {
+          why: "The subroutine behind Shor’s algorithm and many chemistry methods. Understanding it makes later algorithms easier to place.",
+          focus: [
+            "How a phase becomes a binary fraction.",
+            "Why a phase that does not fit the register spreads over outputs.",
+            "How many counting qubits a target precision needs.",
+          ],
+          check: "For a phase of 1/3 with three counting qubits, which outcomes are most likely?",
+        }),
         lesson("quantum-simulation-deep-dive", {
           why: "Simulation is the application for which quantum advantage is most widely expected. The lesson derives Trotter error scaling numerically.",
           focus: [
@@ -162,6 +171,33 @@ export const researcher: LearningPathData = {
             "What chemical accuracy demands.",
           ],
           check: "How does the Trotter error of a second-order formula scale with the step size, and what does that cost in gates?",
+        }),
+        lesson("variational-quantum-eigensolver", {
+          why: "The leading hybrid method for noisy machines. It connects quantum chemistry to practical circuits and shows how noise affects descent.",
+          focus: [
+            "The ansatz and the classical optimiser.",
+            "Measurement cost.",
+            "Noisy descent.",
+          ],
+          check: "Why is VQE considered more suited to noisy machines than phase estimation?",
+        }),
+        lesson("qaoa-quantum-approximate-optimization", {
+          why: "The standard variational method for optimisation, worked through Max-Cut with my own simulation results on small graphs.",
+          focus: [
+            "Cost and mixer layers.",
+            "How quality improves with depth.",
+            "Why small graphs do not show an advantage.",
+          ],
+          check: "What do the two angles in each QAOA layer control?",
+        }),
+        lesson("quantum-chemistry-introduction", {
+          why: "Explains why molecules are hard to simulate classically, using a Hubbard model that can be solved exactly, so each claim can be checked.",
+          focus: [
+            "Why the problem grows quickly.",
+            "The worked Hubbard model.",
+            "How it connects to VQE and phase estimation.",
+          ],
+          check: "Why does the cost of exact simulation grow so fast with the number of electrons?",
         }),
         lesson("adiabatic-quantum-computing", {
           why: "A different model of computation, shown to be equivalent to the circuit model, with a running time set by an energy gap.",

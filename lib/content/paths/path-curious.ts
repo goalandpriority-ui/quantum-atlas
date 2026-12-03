@@ -40,6 +40,15 @@ export const curious: LearningPathData = {
       title: "The big picture",
       goal: "Get a clear, honest definition of quantum computing and of the qubit, and see how a qubit differs from an ordinary bit.",
       steps: [
+        lesson("quantum-computing-explained-simply", {
+          why: "A plain-English starting point before the more formal lessons. It uses a four-box game and a sunglasses experiment instead of equations, so the ideas have a picture to attach to.",
+          focus: [
+            "The difference between a bit and a qubit in plain words.",
+            "How waves can cancel, and why that matters for computing.",
+            "The two experiments the lesson uses as pictures.",
+          ],
+          check: "In your own words, why is a quantum computer not just a faster classical one?",
+        }),
         lesson("what-is-quantum-computing", {
           why: "It gives a precise one-paragraph definition and clears the most common misunderstandings before they stick.",
           focus: [
@@ -130,6 +139,15 @@ export const curious: LearningPathData = {
           ],
           check: "What do you need to know about a ‘beat the supercomputer’ claim before deciding how important it is?",
         }),
+        lesson("is-quantum-computing-real-or-hype", {
+          why: "A scorecard that separates five meanings of ‘real’ and ends with a checklist for headlines. Useful whenever a claim needs to be judged rather than repeated.",
+          focus: [
+            "The five meanings of ‘real’.",
+            "What recent milestones do and do not show.",
+            "The headline checklist.",
+          ],
+          check: "Take a recent headline about a quantum breakthrough. Which of the five meanings of ‘real’ does it support?",
+        }),
         page("/myths", "Quantum Computing Myths, Debunked", "reference", "Reference", 20, {
           why: "Each myth you learn to recognise is a misleading headline you can read through.",
           focus: [
@@ -189,6 +207,15 @@ export const curious: LearningPathData = {
             "Which action fixes which kind of error.",
           ],
           check: "Why does a quantum computer need to be protected from errors more than a normal one?",
+        }),
+        lesson("quantum-books-and-resources", {
+          why: "Gives a checked list of books, lecture notes and courses, with a reading order, so the next step after the path is not a guess.",
+          focus: [
+            "Who each resource is for.",
+            "The suggested reading order.",
+            "Which resources are free.",
+          ],
+          check: "Pick the first two resources you will use, and say why they fit your background.",
         }),
         page("/roadmap", "Quantum Computing Roadmap", "reference", "Roadmap", 15, {
           why: "A suggested route for what to learn next, depending on what you liked best.",

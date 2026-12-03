@@ -60,6 +60,15 @@ export const hardware: LearningPathData = {
           ],
           check: "Using a two-qubit fidelity of 99.5%, estimate how many two-qubit gates a circuit can contain before the success chance falls below one half.",
         }),
+        lesson("superconducting-vs-trapped-ion-vs-photonic-vs-neutral-atom", {
+          why: "Compares the four platforms on fidelity, speed, connectivity and scaling, with computed error accumulation.",
+          focus: [
+            "Fidelity and speed.",
+            "Connectivity.",
+            "How errors accumulate over a circuit.",
+          ],
+          check: "Why does a slower platform with higher fidelity sometimes win on a given circuit?",
+        }),
         page("/hardware", "Quantum processors", "reference", "Hardware library", 20, {
           why: "The site’s library of processors. Browse it to see the real range of qubit counts, technologies and published numbers.",
           focus: [
