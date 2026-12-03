@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Lesson, LessonBlock } from "@/lib/content/lessonTypes";
 import { LessonDiagram } from "@/components/lesson/LessonDiagrams";
 import { termsForLesson } from "@/lib/content/glossaryLinks";
+import LessonCircuit from "@/components/LessonCircuit";
 
 function wordCount(l: Lesson): number {
   const parts: string[] = [...l.intro, ...l.youWillLearn];
@@ -15,6 +16,7 @@ function wordCount(l: Lesson): number {
       else if (b.t === "callout") parts.push(b.title, b.text);
       else if (b.t === "table") parts.push(...b.head, ...b.rows.flat());
       else if (b.t === "check") parts.push(...b.items.flatMap((i) => [i.q, i.a]));
+      else if (b.t === "circuit") parts.push(b.title, b.predict, b.explain);
     }
   }
   return parts.join(" ").split(/\s+/).filter(Boolean).length;
@@ -94,6 +96,8 @@ function Block({ b }: { b: LessonBlock }) {
           {b.caption ? <p className="text-sm text-ink-muted">{b.caption}</p> : null}
         </div>
       );
+    case "circuit":
+      return <LessonCircuit b={b} />;
     case "check":
       return (
         <div className="my-6 space-y-2">
