@@ -1,3 +1,4 @@
+import { extraCalculators } from "./calculatorsExtra";
 export type CalculatorCategory = "foundations" | "error-correction" | "algorithms" | "hardware" | "security";
 
 export type CalculatorInfo = {
@@ -24,7 +25,7 @@ export const calculatorCategoryLabels: Record<CalculatorCategory, string> = {
   security: "Security and Networks",
 };
 
-export const calculators: CalculatorInfo[] = [
+export const baseCalculators: CalculatorInfo[] = [
   { slug: "chsh-bell-test-calculator", title: "CHSH Bell Test Calculator", category: "foundations", level: "Intermediate", tagline: "Pick four measurement angles, set how noisy your entangled source is, and see whether your correlations break the classical limit.", summary: "Compute the CHSH value S for an entangled pair, compare it with the classical bound of 2 and the quantum bound of 2.83, find the game win probability, and estimate how many trials a convincing Bell test needs.", sections: [
       { heading: "What this calculator does", paragraphs: [
           "The CHSH inequality, named after Clauser, Horne, Shimony, and Holt, is the most widely used test of whether two distant measurements are correlated in a way that no classical theory can explain. Alice and Bob each choose between two measurement settings, record one-bit outcomes, and combine four measured correlations into a single number S. If the world obeys local hidden variables, then S can never exceed 2 in magnitude. Quantum mechanics predicts that an entangled pair can reach 2√2, about 2.83, which is called the Tsirelson bound.",
@@ -1139,6 +1140,8 @@ export const calculators: CalculatorInfo[] = [
       { label: "Forecast: Quantum Key Distribution: Where It Fits Beside Post-Quantum Cryptography", href: "/future/qkd-future" },
     ], words: 1208 },
 ];
+
+export const calculators: CalculatorInfo[] = [...baseCalculators, ...extraCalculators];
 
 export function getCalculator(slug: string) {
   return calculators.find((c) => c.slug === slug);
