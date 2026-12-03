@@ -112,6 +112,30 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "simons-algorithm-explained",
+        title: "Simon's Algorithm",
+        summary: "The first proven exponential query speed-up, worked through a three-qubit example.",
+        available: true,
+      },
+      {
+        slug: "quantum-walks-explained",
+        title: "Quantum Walks",
+        summary: "How a quantum walker spreads linearly while a classical one spreads as the square root.",
+        available: true,
+      },
+      {
+        slug: "quantum-amplitude-estimation-explained",
+        title: "Quantum Amplitude Estimation",
+        summary: "Estimating a probability with quadratically fewer runs, with computed accuracy tables.",
+        available: true,
+      },
+      {
+        slug: "hhl-algorithm-explained",
+        title: "The HHL Algorithm",
+        summary: "Quantum linear systems: a worked 2x2 example and the four caveats.",
+        available: true,
+      },
+      {
         slug: "quantum-phase-estimation",
         title: "Quantum Phase Estimation",
         summary: "The subroutine that reads a hidden phase out of a circuit, and powers Shor's algorithm.",

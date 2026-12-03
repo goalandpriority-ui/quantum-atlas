@@ -1,3 +1,7 @@
+import { hhlLesson } from "./lessons/hhl-algorithm-explained";
+import { qaeLesson } from "./lessons/quantum-amplitude-estimation-explained";
+import { walksLesson } from "./lessons/quantum-walks-explained";
+import { simonLesson } from "./lessons/simons-algorithm-explained";
 import { practiceFoundationsLesson } from "./lessons/practice-set-foundations-math-qubits-gates";
 import { practiceAlgorithmsLesson } from "./lessons/practice-set-algorithms";
 import { practiceHardwareLesson } from "./lessons/practice-set-hardware-physics-qiskit";
@@ -58,6 +62,10 @@ import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
   "quantum-phase-estimation": qpeLesson,
+  "simons-algorithm-explained": simonLesson,
+  "hhl-algorithm-explained": hhlLesson,
+  "quantum-amplitude-estimation-explained": qaeLesson,
+  "quantum-walks-explained": walksLesson,
   "practice-set-foundations-math-qubits-gates": practiceFoundationsLesson,
   "practice-set-algorithms": practiceAlgorithmsLesson,
   "practice-set-hardware-physics-qiskit": practiceHardwareLesson,
