@@ -111,6 +111,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "A quadratic speedup for searching unsorted data.",
         available: true,
       },
+      {
+        slug: "quantum-phase-estimation",
+        title: "Quantum Phase Estimation",
+        summary: "The subroutine that reads a hidden phase out of a circuit, and powers Shor's algorithm.",
+        available: true,
+      },
     ],
   },
   {
@@ -137,6 +143,30 @@ export const learningLevels: LearningLevel[] = [
     title: "Advanced Topics",
     description: "Deeper theory and the path toward fault-tolerant quantum computing.",
     articles: [
+      {
+        slug: "variational-quantum-eigensolver",
+        title: "The Variational Quantum Eigensolver (VQE)",
+        summary: "A hybrid quantum-classical method for finding lowest energies on noisy machines.",
+        available: true,
+      },
+      {
+        slug: "qaoa-quantum-approximate-optimization",
+        title: "QAOA: Quantum Approximate Optimization",
+        summary: "Cost and mixer layers for optimisation problems, worked through Max-Cut.",
+        available: true,
+      },
+      {
+        slug: "quantum-chemistry-introduction",
+        title: "Quantum Chemistry: An Introduction",
+        summary: "Why molecules are hard to simulate, worked through a solvable Hubbard model.",
+        available: true,
+      },
+      {
+        slug: "quantum-machine-learning-introduction",
+        title: "Quantum Machine Learning: An Introduction",
+        summary: "Quantum circuits as models, kernels, and the data-loading problem, honestly assessed.",
+        available: true,
+      },
       {
         slug: "quantum-complexity-theory",
         title: "Quantum Complexity Theory",

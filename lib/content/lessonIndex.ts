@@ -1,3 +1,8 @@
+import { qmlLesson } from "./lessons/quantum-machine-learning-introduction";
+import { chemistryLesson } from "./lessons/quantum-chemistry-introduction";
+import { qaoaLesson } from "./lessons/qaoa-quantum-approximate-optimization";
+import { vqeLesson } from "./lessons/variational-quantum-eigensolver";
+import { qpeLesson } from "./lessons/quantum-phase-estimation";
 import type { Metadata } from "next";
 import type { Lesson } from "./lessonTypes";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
@@ -49,6 +54,11 @@ import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
+  "quantum-phase-estimation": qpeLesson,
+  "variational-quantum-eigensolver": vqeLesson,
+  "quantum-machine-learning-introduction": qmlLesson,
+  "quantum-chemistry-introduction": chemistryLesson,
+  "qaoa-quantum-approximate-optimization": qaoaLesson,
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
