@@ -1,3 +1,6 @@
+import { cirqPennylaneLesson } from "./lessons/cirq-and-pennylane-introduction";
+import { simulatorProblemsLesson } from "./lessons/quantum-circuit-simulator-problems";
+import { hardwareCompareLesson } from "./lessons/superconducting-vs-trapped-ion-vs-photonic-vs-neutral-atom";
 import { careerRoadmapLesson } from "./lessons/how-to-start-a-quantum-computing-career";
 import { careersSalaryLesson } from "./lessons/quantum-computing-careers-and-salary";
 import { bitcoinQuantumLesson } from "./lessons/will-quantum-computers-break-bitcoin";
@@ -65,6 +68,9 @@ import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
+  "cirq-and-pennylane-introduction": cirqPennylaneLesson,
+  "quantum-circuit-simulator-problems": simulatorProblemsLesson,
+  "superconducting-vs-trapped-ion-vs-photonic-vs-neutral-atom": hardwareCompareLesson,
   "how-to-start-a-quantum-computing-career": careerRoadmapLesson,
   "quantum-computing-careers-and-salary": careersSalaryLesson,
   "will-quantum-computers-break-bitcoin": bitcoinQuantumLesson,

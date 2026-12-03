@@ -160,6 +160,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "A tour of the major approaches to building qubits.",
         available: true,
       },
+      {
+        slug: "superconducting-vs-trapped-ion-vs-photonic-vs-neutral-atom",
+        title: "Superconducting vs Trapped Ion vs Photonic vs Neutral Atom",
+        summary: "Fidelity, speed, connectivity and scaling compared, with computed error accumulation.",
+        available: true,
+      },
     ],
   },
   {
@@ -285,13 +291,19 @@ export const learningLevels: LearningLevel[] = [
       {
         slug: "quantum-computing-careers-and-salary",
         title: "Quantum Computing Careers and Salary",
-        summary: "Roles, degree requirements, demand data, salary estimates with limits, and India"s NQM.",
+        summary: "Roles, degree requirements, demand data, salary estimates with limits, and India's NQM.",
         available: true,
       },
       {
         slug: "how-to-start-a-quantum-computing-career",
         title: "How to Start a Career in Quantum Computing",
         summary: "A 12-month roadmap: tracks, maths, IBM courses, Qiskit certification, projects and hour budgets.",
+        available: true,
+      },
+      {
+        slug: "cirq-and-pennylane-introduction",
+        title: "Cirq and PennyLane for Qiskit Users",
+        summary: "Frameworks compared, parameter-shift gradients worked by hand, bit-order trap and when to use each.",
         available: true,
       },
     ],
@@ -353,6 +365,12 @@ export const learningLevels: LearningLevel[] = [
         slug: "will-quantum-computers-break-bitcoin",
         title: "Will Quantum Computers Break Bitcoin?",
         summary: "Mining vs signatures, exposed keys, qubit estimates, the block-time race and BIP-360.",
+        available: true,
+      },
+      {
+        slug: "quantum-circuit-simulator-problems",
+        title: "Quantum Circuit Simulator Problems",
+        summary: "24 worked exercises on bit order, phases, algorithms, shots and simulation cost, with computed answers.",
         available: true,
       },
     ],
