@@ -1,3 +1,4 @@
+import { moreTerms } from "./dictionaryMore";
 export type DictionaryFaq = { q: string; a: string };
 
 export type DictionaryTerm = {
@@ -23,7 +24,7 @@ export type DictionaryTerm = {
   relatedIndustries?: string[];
 };
 
-export const dictionaryTerms: DictionaryTerm[] = [
+const baseTerms: DictionaryTerm[] = [
   {
     slug: "qubit",
     term: "Qubit",
@@ -5624,6 +5625,8 @@ export const dictionaryTerms: DictionaryTerm[] = [
     ],
   },
 ];
+
+export const dictionaryTerms: DictionaryTerm[] = [...baseTerms, ...moreTerms];
 
 export function getTermBySlug(slug: string) {
   return dictionaryTerms.find((t) => t.slug === slug);
