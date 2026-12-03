@@ -173,7 +173,7 @@ export default function HomePage() {
         <div className="grid md:grid-cols-4 gap-5">
           {learningLevels.map((level) => (
             <Card key={level.level} href="/learn">
-              <p className="font-mono text-xs text-quantum mb-2">Level {level.level}</p>
+              <p className="font-mono text-xs text-quantum mb-2">{level.level === 9 ? "Start here" : `Level ${level.level}`}</p>
               <h3 className="font-serif text-lg font-semibold text-ink mb-2">{level.title}</h3>
               <p className="text-sm text-ink-muted leading-relaxed">{level.description}</p>
             </Card>
