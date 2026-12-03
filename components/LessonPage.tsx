@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Lesson, LessonBlock } from "@/lib/content/lessonTypes";
 import { LessonDiagram } from "@/components/lesson/LessonDiagrams";
-import ProgressButton from "@/components/ProgressButton";
+import { termsForLesson } from "@/lib/content/glossaryLinks";
 
 function wordCount(l: Lesson): number {
   const parts: string[] = [...l.intro, ...l.youWillLearn];
@@ -113,6 +113,7 @@ function Block({ b }: { b: LessonBlock }) {
 
 export default function LessonPage({ lesson }: { lesson: Lesson }) {
   const words = wordCount(lesson);
+  const glossaryTerms = termsForLesson(lesson.slug);
   const minutes = Math.max(1, Math.round(words / 220));
   return (
     <article className="max-w-content mx-auto px-6 py-14">
@@ -192,7 +193,22 @@ export default function LessonPage({ lesson }: { lesson: Lesson }) {
         </section>
       </div>
 
-      <ProgressButton slug={lesson.slug} />
+      {glossaryTerms.length > 0 ? (
+        <div className="mt-12 max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-3">Key terms in the dictionary</p>
+          <div className="flex flex-wrap gap-2 text-sm">
+            {glossaryTerms.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/dictionary/${t.slug}`}
+                className="rounded-full border border-quantum-100 bg-quantum-50 px-3 py-1 text-quantum hover:underline"
+              >
+                {t.term}
+              </Link>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {lesson.next.length > 0 ? (
         <div className="mt-12 rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">

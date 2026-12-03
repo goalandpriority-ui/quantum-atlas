@@ -4,6 +4,7 @@ import { DictionaryTerm } from "@/lib/content/dictionary";
 import { algorithms } from "@/lib/content/algorithms";
 import { processors } from "@/lib/content/hardware";
 import { industries } from "@/lib/content/industries";
+import { lessonsForTerm } from "@/lib/content/glossaryLinks";
 
 export default function TermPage({
   term,
@@ -12,6 +13,7 @@ export default function TermPage({
   term: DictionaryTerm;
   diagram?: ReactNode;
 }) {
+  const lessonLinks = lessonsForTerm(term.slug);
   const relAlgos = (term.relatedAlgorithms ?? [])
     .map((x) => algorithms.find((a) => a.slug === x))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -153,6 +155,21 @@ export default function TermPage({
             </li>
           ))}
         </ul>
+
+        {lessonLinks.length > 0 && (
+          <>
+            <h2>Learn it in a lesson</h2>
+            <ul>
+              {lessonLinks.map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/learn/${l.slug}`} className="text-quantum hover:underline">
+                    {l.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         {(relAlgos.length > 0 || relHw.length > 0 || relInd.length > 0) && (
           <>
