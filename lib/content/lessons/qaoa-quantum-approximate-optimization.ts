@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const qaoaLesson: Lesson = {
   slug: "qaoa-quantum-approximate-optimization",
@@ -165,6 +166,118 @@ export const qaoaLesson: Lesson = {
         p("These angles are not unique, since the cost and mixer layers are periodic in the angles and there are symmetries. Different optimiser runs can report different but equivalent values."),
         h3("A flat landscape and a grid search"),
         p("For the 4-cycle at p = 1 I also scanned a grid of (γ, β) values. The average cut was 2.0, the same as random guessing, over most of the grid. The best grid points reached 2.75 and the lowest were 1.25. The true optimum of 3.0 lies between grid points. The lesson is that a coarse scan can miss the good region, and that bad angles can do worse than random."),
+      ],
+    },
+    {
+      id: "ring-experiment",
+      heading: "Experiment: a ring of vertices, p = 1, 2 and 3",
+      blocks: [
+        p("A ring is the simplest graph where QAOA has something to do. For an even number of vertices the best cut takes every edge (alternate the groups around the ring), so the best value equals the number of edges. I ran an exact statevector simulation for rings of 4, 6, 8 and 10 vertices at p = 1, 2 and 3. For each p I optimised the angles with the Nelder–Mead method from 6 random starts and kept the best result. All numbers are from my own NumPy simulation."),
+        table(
+          ["Ring size n", "p", "Average cut", "Ratio to best", "Probability of an optimal string"],
+          [
+            ["6", "1", "4.5000", "0.7500", "0.2852"],
+            ["6", "2", "5.0000", "0.8333", "0.5364"],
+            ["6", "3", "6.0000", "1.0000", "1.0000"],
+            ["8", "1", "6.0000", "0.7500", "0.1486"],
+            ["8", "2", "6.6667", "0.8333", "0.3608"],
+            ["8", "3", "7.0000", "0.8750", "0.5381"],
+            ["10", "1", "7.5000", "0.7500", "0.0775"],
+            ["10", "2", "8.3333", "0.8333", "0.2344"],
+            ["10", "3", "8.7500", "0.8750", "0.4027"],
+          ],
+          "QAOA on rings. Ratio = average cut divided by the best cut. My own simulation, best of 6 starts."),
+        p("A clear pattern appears. For rings of 8 and 10 vertices the ratio is 0.75 at p = 1, 0.8333 at p = 2 and 0.875 at p = 3. These equal 3/4, 5/6 and 7/8, which fit the formula (2p + 1)/(2p + 2). I recall a result of this form being known for the ring from the original QAOA literature, but I did not open a source to confirm it, so I call it a pattern in my numbers. It says that each extra layer closes about half of the remaining gap, and that the ratio approaches 1 only slowly as p grows. The 6-vertex ring is small enough that three layers reach the exact optimum."),
+        p("The last column is the more striking one. For the 10-vertex ring only 2 of the 1,024 bit strings are optimal, so a random guess finds one with probability 0.00195. QAOA at p = 1 raises that to 0.0775, which is about 40 times higher, and at p = 3 to 0.4027, about 200 times higher. The circuit concentrates probability on good strings, even when its average cut is still below the optimum."),
+        callout("What the ring teaches", "Depth buys quality. Each increase in p gives better answers, at the price of more gates. The next sections count that price."),
+      ],
+    },
+    {
+      id: "graphs-experiment",
+      heading: "Experiment: a cube and the Petersen graph",
+      blocks: [
+        p("Rings are special. To test a less regular case I used two classic three-regular graphs: the cube, with 8 vertices and 12 edges, and the Petersen graph, with 10 vertices and 15 edges. The cube is bipartite, so its best cut is 12 (every edge). The Petersen graph contains odd cycles, and its best cut is 12 of 15 edges, which I confirmed by brute force over all 1,024 assignments. The same optimisation procedure was used."),
+        table(
+          ["Graph", "p", "Average cut", "Ratio to best", "Probability of an optimal string", "Shots for 99% confidence"],
+          [
+            ["Cube (best 12)", "1", "8.3094", "0.6925", "0.1863", "23"],
+            ["Cube", "2", "9.6953", "0.8079", "0.5207", "7"],
+            ["Cube", "3", "10.7132", "0.8928", "0.7459", "4"],
+            ["Petersen (best 12)", "1", "10.3868", "0.8656", "0.1682", "26"],
+            ["Petersen", "2", "11.1053", "0.9254", "0.4490", "8"],
+            ["Petersen", "3", "11.6489", "0.9707", "0.7626", "4"],
+          ],
+          "QAOA on two three-regular graphs, my own simulation. The shots column is the number of shots needed to see an optimal string at least once with 99% probability, computed from ln(0.01)/ln(1 − P), rounded up."),
+        p("The ratios rise steadily with p. On the Petersen graph, three layers reach an average cut of 11.65 out of 12 and find an optimal string with probability 0.76 in a single shot. The random-guess average for the Petersen graph is 7.5, so QAOA at p = 1 already lifts the average cut from 62.5% of the best to 86.6%."),
+        h3("The honest comparison: brute force and random sampling"),
+        p("There is a catch, and it matters. These graphs are tiny. A computer can try all 1,024 assignments of the Petersen graph in a fraction of a millisecond. Even a plain random sampler, with 10 optimal strings among 1,024, finds one with 99% probability after about 469 random draws, and the cube (2 optimal strings among 256) needs about 587. QAOA needs about 4 to 26 shots for the same confidence, but each shot costs a full circuit run. For problems this small, the classical method wins on time. The experiment shows the mechanism of QAOA, not an advantage."),
+        p("The question of real interest is whether QAOA gives an edge on graphs of hundreds or thousands of vertices, where brute force is impossible and strong classical heuristics, such as the Goemans–Williamson approximation algorithm (known to guarantee roughly 0.878 of the optimum, a figure I recall from the literature and did not open a source for here), compete. At that scale no simulation of mine can say, and the evidence from hardware so far is limited."),
+      ],
+    },
+    {
+      id: "gate-cost",
+      heading: "What the circuit costs on a real device",
+      blocks: [
+        p("Each cost layer applies one two-qubit RZZ rotation per edge, and each RZZ is typically compiled into two CNOT gates plus a single-qubit rotation. A mixer layer applies one single-qubit rotation per vertex. For the Petersen graph, with 15 edges, that gives the following counts."),
+        table(
+          ["p", "RZZ gates (15 per layer)", "CNOT gates (2 per RZZ)", "Chance of no two-qubit error at 0.5% per CNOT"],
+          [
+            ["1", "15", "30", "0.860"],
+            ["2", "30", "60", "0.740"],
+            ["3", "45", "90", "0.637"],
+          ],
+          "Two-qubit gate counts for QAOA on the Petersen graph, before any routing overhead. The last column is 0.995 raised to the number of CNOTs, my own arithmetic with an illustrative error rate."),
+        p("At p = 3 the circuit has 90 CNOT gates, and about 36% of runs would contain at least one two-qubit error even before readout errors and connectivity. Real devices rarely have every pair of qubits connected, and the Petersen graph is far from a line, so swap gates would add more. The deeper circuit that gives the better ideal answer is also the one most damaged by noise. On a noisy device the best p is therefore often small. This tension is the central practical difficulty of QAOA, and I observed its idealised side in the tables above."),
+        h3("A rough budget"),
+        ul(
+          "If the target needs ratio 0.97, the experiments suggest p = 3 on the Petersen graph.",
+          "With 90 CNOTs at 0.5% error, only 64% of the shots are error-free, so the observed probability of an optimal string is lower than the ideal 0.76. A rough guess is that it falls by a similar factor, though I did not simulate noise for this graph.",
+          "Hardware with better two-qubit gates (0.1% error) would give 0.999⁹⁰ = 0.914, a large improvement.",
+        ),
+        p("This is the same trade-off as in the Grover noise study: the answer improves with depth in theory and worsens with depth in practice, and the sweet spot depends on the error rate."),
+      ],
+    },
+    {
+      id: "angles",
+      heading: "Finding the angles is itself a hard problem",
+      blocks: [
+        p("All of my results depended on an optimiser that found good angles. For p = 1 with two angles, a grid search is enough, and the energy landscape is smooth. For p = 3 there are six angles, and the landscape has many local maxima. I used 6 random starts per case, and the best start did not always agree with the others, so some of my numbers could be improved with more starts. This is a general feature, which I describe from general knowledge and not from a source opened here: the optimisation can be the bottleneck."),
+        p("Each evaluation of the cost on a real device needs many shots, because the average cut is estimated from samples. If one average needs 1,000 shots and the optimiser needs 500 evaluations, that is half a million shots for one set of angles. The shot arithmetic from the VQE lesson applies directly: precision costs shots, and the optimisation multiplies that cost."),
+        h3("Warm starts"),
+        p("A common practical trick is to reuse good angles from a smaller or similar problem as the starting point for a bigger one. Studies have reported that good angles for regular graphs of the same degree transfer between sizes. I mention this as something reported in the literature that I did not verify in this session. It matters because it can cut the number of optimiser evaluations a great deal."),
+        callout("Reading a QAOA paper", "Ask: how many random starts, how many shots per evaluation, and was the final number the best of many runs? A single lucky run can look better than the typical case."),
+      ],
+    },
+    {
+      id: "run-qaoa",
+      heading: "Run the one-edge QAOA in your browser",
+      blocks: [
+        p("The widget below is the one-edge example from earlier, built from the gates in the circuit section: Hadamards, a cost layer made of CX, RZ(−γ) and CX, and a mixer RX(2β) on each qubit. Predict which strings appear and how often, then run it. The strings follow Qiskit's bit order, with qubit 0 on the right."),
+        C.qaoaEdge,
+        p("Now compare with the table of the one-edge case: at γ = π/2 and β = π/8 every shot is a best cut. If you could change β to π/4, the mixer would rotate too far and the strings would return to equal probability. Changing the numbers is a good exercise: try to predict the result with your own formula before you test it in code on your computer."),
+      ],
+    },
+    {
+      id: "other-problems",
+      heading: "Beyond Max-Cut: other problems QAOA is applied to",
+      blocks: [
+        p("Max-Cut is the standard example because its cost operator is simple. The same recipe applies to any problem that can be written as minimising or maximising a sum of products of binary variables, often called a QUBO problem (quadratic unconstrained binary optimisation). I describe the following from general knowledge of the field, and I did not open sources for the specific applications."),
+        ul(
+          "Scheduling and assignment: decide which job goes to which machine, with a penalty when two jobs conflict.",
+          "Portfolio selection: choose a subset of assets that balances return and risk, with binary variables for 'hold' or 'not hold'.",
+          "Graph partitioning and clustering: split a network into balanced groups with few connections between them.",
+          "Constraint satisfaction: encode a rule as a penalty term, so that violations raise the cost.",
+        ),
+        p("In each case the work is in the encoding. Constraints that must hold exactly become penalty terms with weights that have to be tuned, and a poor weight makes the landscape harder. A problem with n binary variables needs n qubits, so the sizes that fit on current hardware are small compared with industrial instances."),
+        h3("What to ask about any claimed QAOA result"),
+        ol(
+          "How large is the instance, in variables and edges, and is it small enough to solve exactly by brute force?",
+          "What depth p was used, and what was the two-qubit gate count after compilation?",
+          "What classical solver was the comparison, and what time and quality did it get?",
+          "Is the reported number the best of many runs or the typical value?",
+          "Does the improvement come from the quantum part, or from the classical optimiser and post-processing?",
+        ),
+        p("The last question deserves attention. Several published demonstrations apply a classical clean-up step after sampling, such as flipping single vertices when that improves the cut. If the clean-up does most of the work, the quantum circuit may not be what is helping. A fair test removes the quantum part and checks that the result gets worse."),
       ],
     },
     {
