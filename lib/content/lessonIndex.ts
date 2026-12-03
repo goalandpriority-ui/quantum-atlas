@@ -1,3 +1,4 @@
+import { realOrHypeLesson } from "./lessons/is-quantum-computing-real-or-hype";
 import { replaceClassicalLesson } from "./lessons/will-quantum-computers-replace-classical-computers";
 import { noPhysicsLesson } from "./lessons/can-you-learn-quantum-computing-without-physics";
 import { indiaNqmLesson } from "./lessons/india-national-quantum-mission-explained";
@@ -71,6 +72,7 @@ import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
+  "is-quantum-computing-real-or-hype": realOrHypeLesson,
   "will-quantum-computers-replace-classical-computers": replaceClassicalLesson,
   "can-you-learn-quantum-computing-without-physics": noPhysicsLesson,
   "india-national-quantum-mission-explained": indiaNqmLesson,

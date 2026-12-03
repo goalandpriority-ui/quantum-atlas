@@ -489,6 +489,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Why quantum is an accelerator, with break-even arithmetic, data-loading limits and the hybrid future.",
         available: true,
       },
+      {
+        slug: "is-quantum-computing-real-or-hype",
+        title: "Is Quantum Computing Real or Hype?",
+        summary: "A sourced scorecard: five meanings of real, Google Quantum Echoes, IBM Starling, error correction and a headline checklist.",
+        available: true,
+      },
     ],
   },
 ];
