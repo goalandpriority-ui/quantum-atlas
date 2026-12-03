@@ -289,6 +289,24 @@ export const learningLevels: LearningLevel[] = [
         summary: "Work through a set of problems spanning everything covered in this Learning Center, with full worked solutions.",
         available: true,
       },
+      {
+        slug: "practice-set-foundations-math-qubits-gates",
+        title: "Practice Set 1: Qubits, Gates and Entanglement",
+        summary: "Fourteen solved problems on states, gates and Bell states.",
+        available: true,
+      },
+      {
+        slug: "practice-set-algorithms",
+        title: "Practice Set 2: Quantum Algorithms",
+        summary: "Sixteen solved problems on Grover, QFT, phase estimation, Shor, VQE and QAOA.",
+        available: true,
+      },
+      {
+        slug: "practice-set-hardware-physics-qiskit",
+        title: "Practice Set 3: Qiskit, Noise and Physics",
+        summary: "Thirteen solved problems on Qiskit output, shot noise, error correction and purity.",
+        available: true,
+      },
     ],
   },
   {

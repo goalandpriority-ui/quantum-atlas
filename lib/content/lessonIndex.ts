@@ -1,3 +1,6 @@
+import { practiceFoundationsLesson } from "./lessons/practice-set-foundations-math-qubits-gates";
+import { practiceAlgorithmsLesson } from "./lessons/practice-set-algorithms";
+import { practiceHardwareLesson } from "./lessons/practice-set-hardware-physics-qiskit";
 import { qmlLesson } from "./lessons/quantum-machine-learning-introduction";
 import { chemistryLesson } from "./lessons/quantum-chemistry-introduction";
 import { qaoaLesson } from "./lessons/qaoa-quantum-approximate-optimization";
@@ -55,6 +58,9 @@ import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
   "quantum-phase-estimation": qpeLesson,
+  "practice-set-foundations-math-qubits-gates": practiceFoundationsLesson,
+  "practice-set-algorithms": practiceAlgorithmsLesson,
+  "practice-set-hardware-physics-qiskit": practiceHardwareLesson,
   "variational-quantum-eigensolver": vqeLesson,
   "quantum-machine-learning-introduction": qmlLesson,
   "quantum-chemistry-introduction": chemistryLesson,
