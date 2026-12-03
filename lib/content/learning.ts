@@ -14,6 +14,73 @@ export type LearningLevel = {
 
 export const learningLevels: LearningLevel[] = [
   {
+    level: 9,
+    title: "Plain-English Explainers",
+    description: "Start here if you are new: the big ideas of quantum computing explained plainly, with real numbers and honest limits.",
+    articles: [
+      {
+        slug: "quantum-computing-explained-simply",
+        title: "Quantum Computing Explained Simply",
+        summary: "Bits, qubits, cancelling waves, a four-box game and a sunglasses experiment, in plain English.",
+        available: true,
+      },
+      {
+        slug: "how-a-quantum-computer-works",
+        title: "How a Quantum Computer Works",
+        summary: "Amplitudes, gates, interference, entanglement and measurement, with worked numbers.",
+        available: true,
+      },
+      {
+        slug: "why-we-need-quantum-computers",
+        title: "Why We Need Quantum Computers",
+        summary: "Which problems may benefit, which will not, and exponential versus quadratic speed-ups.",
+        available: true,
+      },
+      {
+        slug: "cost-of-a-quantum-computer",
+        title: "How Much Does a Quantum Computer Cost?",
+        summary: "Sourced system prices, IBM cloud pricing, and where the money goes.",
+        available: true,
+      },
+      {
+        slug: "quantum-computing-stocks-explained",
+        title: "Quantum Computing Stocks Explained",
+        summary: "How to read IonQ, D-Wave and Rigetti results: profit versus loss, runway, backlog. Education only, no advice.",
+        available: true,
+      },
+      {
+        slug: "quantum-books-and-resources",
+        title: "Best Books and Free Resources for Learning Quantum Computing",
+        summary: "Checked books, lecture notes and courses, with who each is for and a reading order.",
+        available: true,
+      },
+      {
+        slug: "india-national-quantum-mission-explained",
+        title: "India's National Quantum Mission Explained",
+        summary: "Budget, four hubs, official qubit, QKD and sensing targets, QpiAI, Amaravati, 1,000 km network and careers.",
+        available: true,
+      },
+      {
+        slug: "can-you-learn-quantum-computing-without-physics",
+        title: "Can You Learn Quantum Computing Without Physics?",
+        summary: "The exact maths you need, worked by hand, with runnable NumPy and interactive circuits, plus a 12-week plan.",
+        available: true,
+      },
+      {
+        slug: "will-quantum-computers-replace-classical-computers",
+        title: "Will Quantum Computers Replace Classical Computers?",
+        summary: "Why quantum is an accelerator, with break-even arithmetic, data-loading limits and the hybrid future.",
+        available: true,
+      },
+      {
+        slug: "is-quantum-computing-real-or-hype",
+        title: "Is Quantum Computing Real or Hype?",
+        summary: "A sourced scorecard: five meanings of real, Google Quantum Echoes, IBM Starling, error correction and a headline checklist.",
+        available: true,
+      },
+    ],
+  },
+  {
     level: 0,
     title: "Math Foundations",
     description: "The minimum math toolkit to truly understand what follows. Optional, but recommended if you want the full picture.",
@@ -426,73 +493,6 @@ export const learningLevels: LearningLevel[] = [
         slug: "quantum-physics-in-daily-life",
         title: "Quantum Physics in Daily Life",
         summary: "Atomic clocks, LEDs, solar cells, lasers, transistors and MRI, each with a number you can check.",
-        available: true,
-      },
-    ],
-  },
-  {
-    level: 9,
-    title: "Plain-English Explainers",
-    description: "Start here if you are new: the big ideas of quantum computing explained plainly, with real numbers and honest limits.",
-    articles: [
-      {
-        slug: "quantum-computing-explained-simply",
-        title: "Quantum Computing Explained Simply",
-        summary: "Bits, qubits, cancelling waves, a four-box game and a sunglasses experiment, in plain English.",
-        available: true,
-      },
-      {
-        slug: "how-a-quantum-computer-works",
-        title: "How a Quantum Computer Works",
-        summary: "Amplitudes, gates, interference, entanglement and measurement, with worked numbers.",
-        available: true,
-      },
-      {
-        slug: "why-we-need-quantum-computers",
-        title: "Why We Need Quantum Computers",
-        summary: "Which problems may benefit, which will not, and exponential versus quadratic speed-ups.",
-        available: true,
-      },
-      {
-        slug: "cost-of-a-quantum-computer",
-        title: "How Much Does a Quantum Computer Cost?",
-        summary: "Sourced system prices, IBM cloud pricing, and where the money goes.",
-        available: true,
-      },
-      {
-        slug: "quantum-computing-stocks-explained",
-        title: "Quantum Computing Stocks Explained",
-        summary: "How to read IonQ, D-Wave and Rigetti results: profit versus loss, runway, backlog. Education only, no advice.",
-        available: true,
-      },
-      {
-        slug: "quantum-books-and-resources",
-        title: "Best Books and Free Resources for Learning Quantum Computing",
-        summary: "Checked books, lecture notes and courses, with who each is for and a reading order.",
-        available: true,
-      },
-      {
-        slug: "india-national-quantum-mission-explained",
-        title: "India's National Quantum Mission Explained",
-        summary: "Budget, four hubs, official qubit, QKD and sensing targets, QpiAI, Amaravati, 1,000 km network and careers.",
-        available: true,
-      },
-      {
-        slug: "can-you-learn-quantum-computing-without-physics",
-        title: "Can You Learn Quantum Computing Without Physics?",
-        summary: "The exact maths you need, worked by hand, with runnable NumPy and interactive circuits, plus a 12-week plan.",
-        available: true,
-      },
-      {
-        slug: "will-quantum-computers-replace-classical-computers",
-        title: "Will Quantum Computers Replace Classical Computers?",
-        summary: "Why quantum is an accelerator, with break-even arithmetic, data-loading limits and the hybrid future.",
-        available: true,
-      },
-      {
-        slug: "is-quantum-computing-real-or-hype",
-        title: "Is Quantum Computing Real or Hype?",
-        summary: "A sourced scorecard: five meanings of real, Google Quantum Echoes, IBM Starling, error correction and a headline checklist.",
         available: true,
       },
     ],
