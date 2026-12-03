@@ -477,6 +477,18 @@ export const learningLevels: LearningLevel[] = [
         summary: "Budget, four hubs, official qubit, QKD and sensing targets, QpiAI, Amaravati, 1,000 km network and careers.",
         available: true,
       },
+      {
+        slug: "can-you-learn-quantum-computing-without-physics",
+        title: "Can You Learn Quantum Computing Without Physics?",
+        summary: "The exact maths you need, worked by hand, with runnable NumPy and interactive circuits, plus a 12-week plan.",
+        available: true,
+      },
+      {
+        slug: "will-quantum-computers-replace-classical-computers",
+        title: "Will Quantum Computers Replace Classical Computers?",
+        summary: "Why quantum is an accelerator, with break-even arithmetic, data-loading limits and the hybrid future.",
+        available: true,
+      },
     ],
   },
 ];
