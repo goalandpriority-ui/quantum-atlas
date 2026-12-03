@@ -210,4 +210,133 @@ export const extraCalculators: CalculatorInfo[] = [
     ],
     words: 1210,
   },
+  {
+    slug: "trotter-error-step-calculator",
+    title: "Trotter Error and Step Count Calculator",
+    category: "algorithms",
+    level: "Intermediate",
+    tagline: "Choose a number of Trotter steps and see how the error of first-order and second-order product formulas shrinks, and how many steps and gates a target accuracy costs.",
+    summary: "Explore how the accuracy of Trotter product formulas depends on the number of steps, the order of the formula and the evolution time, using measured errors from a two-qubit example.",
+    sections: [
+      { heading: "What this calculator does", paragraphs: [
+        "Simulating how a quantum system evolves in time is the oldest motivation for quantum computers. If the Hamiltonian H is a sum of pieces A + B + C that do not commute, you cannot implement e^(−iHt) by exponentiating each piece once, because the order matters. The Trotter method splits the time t into r small steps, and in each step applies the pieces one after another. The result approximates the true evolution, and the error shrinks as r grows.",
+        "This calculator shows the error of two formulas: the first-order (Lie–Trotter) formula and the second-order symmetric (Strang) formula. You choose the evolution time and the number of steps r, and you choose a target error. The tool reports the error at your step count, the number of steps each formula needs to reach the target, and the number of exponentials each needs. The exponential count is a rough proxy for circuit size, because each exponential becomes several gates.",
+        "The numbers come from my own NumPy experiment, not from a formula in a textbook. I took a two-qubit Hamiltonian H = 0.7 X⊗X + 0.5 Z⊗I + 0.3 I⊗Z, built the exact evolution with a matrix exponential, built both product formulas, and measured the operator-norm distance between them. Because the three terms do not commute, the product formulas are only approximate. I ran this at four evolution times and used the large-r behaviour to get a constant for each order.",
+      ] },
+      { heading: "How to use it", paragraphs: [
+        "Leave the evolution time at t = 1 and the target error at 0.001. The first-order formula needs about 461 steps (1,383 exponentials, at three per step). The second-order formula needs 12 steps. If we count four exponentials per step after neighbouring half-steps are merged, that is 48 exponentials, so the second-order formula is about 29 times cheaper for the same accuracy.",
+        "Now tighten the target to 0.00001. The first-order formula needs about 46,030 steps, and the second-order formula needs about 118. The gap in cost grows to about 290 times. This is the quantitative reason practical simulation algorithms use higher-order formulas: the saving widens as accuracy demands rise.",
+        "Then switch the time to t = 4. The first-order constant grows from 0.46 to 1.89, but the second-order constant jumps from 0.14 to 3.78. For long evolutions, the second-order formula starts from a worse place, and you need many steps before its 1/r² behaviour takes over. The calculator shows both numbers so you can see where the crossover lies for each time.",
+      ] },
+      { heading: "How accurate is the estimate", paragraphs: [
+        "The slider results use constants measured at large step counts, where the error follows c/r for the first order and c/r² for the second. At small r the real error is somewhat different. For example at t = 1 and r = 1, the measured first-order error is 0.4936, while the large-r constant gives 0.4603. The measured table at the bottom of the tool shows the actual values for t = 1 from r = 1 to 64. The earlier lesson on this site quotes the r = 1 numbers (0.4936 and 0.1475) as rough constants, so its step counts (494 and 13) differ slightly from the 461 and 12 you get here. Both are estimates from one small example.",
+        "Please keep in mind what the example shows and what it does not. The constants belong to this specific Hamiltonian. Other Hamiltonians have other constants, and the error bounds in the research literature for large systems are different in form, because they depend on the norms of nested commutators and the system size. I did not open those bounds for this page. Treat this tool as a way to see the scaling in a worked case.",
+      ] },
+      { heading: "Why gate counts matter", paragraphs: [
+        "Every exponential compiles into entangling gates, and the circuit depth sets how much noise accumulates. A better product formula can matter as much as a better qubit, because it reaches the same accuracy with a shallower circuit. The exponential counts in this tool are a coarse measure. Real compilation depends on the hardware's native gates and on how terms can be grouped, and I did not model that.",
+      ] },
+    ],
+    formulas: [
+      { name: "First-order (Lie–Trotter) step", expression: "U₁(t/r) = e^(−iA t/r) · e^(−iB t/r) · e^(−iC t/r)", note: "Repeated r times. Error falls roughly like 1/r." },
+      { name: "Second-order (Strang) step", expression: "U₂(t/r) = e^(−iA t/2r) e^(−iB t/2r) e^(−iC t/r) e^(−iB t/2r) e^(−iA t/2r)", note: "A symmetric product. Error falls roughly like 1/r²." },
+      { name: "Fitted errors", expression: "ε₁ ≈ c₁ ÷ r,  ε₂ ≈ c₂ ÷ r²", note: "Constants c₁ and c₂ come from my own experiment and depend on the Hamiltonian and on t." },
+      { name: "Steps for a target", expression: "r₁ = ⌈ c₁ ÷ ε ⌉,  r₂ = ⌈ √(c₂ ÷ ε) ⌉", note: "Steps needed for target error ε." },
+    ],
+    examples: [
+      { title: "Target error 0.001 at t = 1", steps: [
+        "c₁ = 0.4603, so r₁ = ⌈460.3⌉ = 461 steps, with 3 exponentials per step: 1,383.",
+        "c₂ = 0.1369, so r₂ = ⌈√136.9⌉ = 12 steps, with 4 exponentials per step after merging: 48.",
+      ], result: "The second-order formula uses about 29 times fewer exponentials." },
+      { title: "Doubling the steps", steps: [
+        "From the measured table: r = 8 gives 0.0576 (first order) and 0.00214 (second order).",
+        "At r = 16 the errors are 0.0288 and 0.000535.",
+      ], result: "First order halves (factor 2.0). Second order quarters (factor 4.0)." },
+      { title: "A long evolution", steps: [
+        "At t = 4 the constants are c₁ = 1.889 and c₂ = 3.782.",
+        "For target 0.001: r₁ = 1,889 and r₂ = 62.",
+      ], result: "Longer evolutions cost far more steps, even with the better formula." },
+    ],
+    faq: [
+      { q: "Why does the error depend on the order of the terms?", a: "Because the pieces of the Hamiltonian do not commute, so e^(A+B) differs from e^A e^B. The difference involves the commutator of A and B, and splitting time into smaller steps shrinks it." },
+      { q: "Is second order always better?", a: "Not for very few steps or long times, where its constant can be larger. For tight targets it wins by a wide margin." },
+      { q: "Do these constants apply to any Hamiltonian?", a: "No. They belong to the two-qubit example here. The scaling with r is general for these formulas, but the constants change." },
+      { q: "Does this include hardware noise?", a: "No. It measures only the mathematical error of the approximation. Noise adds to it, and more steps mean more gates and more noise." },
+    ],
+    references: [
+      "Lloyd, S. (1996). Universal quantum simulators. Science, 273, 1073-1078. (Cited from memory; I did not open it for this page.)",
+      "Experiment data: my own NumPy calculation of operator-norm errors for H = 0.7 X⊗X + 0.5 Z⊗I + 0.3 I⊗Z at t = 0.5, 1, 2 and 4.",
+    ],
+    links: [
+      { label: "Lesson: Quantum Simulation Deep Dive", href: "/learn/quantum-simulation-deep-dive" },
+      { label: "Lesson: Quantum Algorithm Design Patterns", href: "/learn/quantum-algorithm-design-patterns" },
+      { label: "Algorithm: Trotter-Suzuki Decomposition", href: "/algorithms/trotter-suzuki-decomposition" },
+      { label: "Paper: Universal Quantum Simulators", href: "/research/lloyd-universal-quantum-simulators-1996" },
+      { label: "Calculator: Circuit Success Probability", href: "/calculators/circuit-success-probability-calculator" },
+    ],
+    words: 1190,
+  },
+  {
+    slug: "photon-energy-bandgap-calculator",
+    title: "Photon Energy and Bandgap Calculator",
+    category: "hardware",
+    level: "Beginner",
+    tagline: "Convert between wavelength, frequency and photon energy, then check whether a photon can lift an electron across the bandgap of a common semiconductor.",
+    summary: "Convert wavelength, frequency and photon energy, see where the light falls in the spectrum, count photons per second for a given power, and test it against bandgaps of silicon, GaAs, GaN and others.",
+    sections: [
+      { heading: "What this calculator does", paragraphs: [
+        "Light comes in packets called photons, and each photon carries an energy that depends only on its frequency: E = hf. Since frequency and wavelength are linked by c = fλ, the energy is also E = hc/λ. Everything from the colour of an LED to the cut-off of a solar cell follows from this one relation. The calculator lets you start from whichever of the three quantities you know, wavelength in nanometres, photon energy in electronvolts or frequency in terahertz, and it fills in the others.",
+        "It also tells you where the light falls in the spectrum, using conventional boundaries that are approximate (visible light is usually taken as roughly 380 to 750 nm). If you enter a power in milliwatts, it counts how many photons arrive each second, which is the power divided by the energy of one photon. A final panel compares the photon energy with the bandgap of a material and says whether a single photon can lift an electron across the gap.",
+        "The constants are the exact values fixed by the SI definitions: h = 6.62607015 × 10⁻³⁴ J·s, c = 299,792,458 m/s and e = 1.602176634 × 10⁻¹⁹ C. These give hc = 1239.84 eV·nm, so the wavelength in nanometres equals 1239.84 divided by the energy in electronvolts.",
+      ] },
+      { heading: "How to use it", paragraphs: [
+        "Pick the green laser pointer preset, 532 nm at 1 mW. Each photon carries 2.331 eV, or 3.73 × 10⁻¹⁹ joules. One milliwatt then means about 2.68 × 10¹⁵ photons per second. Even a harmless pointer emits millions of billions of photons every second, which is why light looks continuous in daily life.",
+        "Now choose the silicon edge preset, 1.12 eV. The matching wavelength is about 1107 nm, in the near infrared. Any light with a shorter wavelength can lift an electron across the gap of silicon, and light with a longer wavelength passes through a perfect silicon crystal without being absorbed. That is why silicon cells respond to visible light and also to part of the infrared, and why silicon is nearly transparent to the 1550 nm light used in fibre-optic telecommunications.",
+        "Try the red LED at 630 nm: 1.968 eV. An LED emits photons with about the energy of its gap, so a red LED needs a gap near 2 eV, while a blue LED at 450 nm needs close to 2.75 eV. This is why the materials for blue LEDs, such as gallium nitride with a gap near 3.4 eV in the bulk, were harder to develop than red ones. I give that gap as a rounded textbook value that I did not look up here.",
+      ] },
+      { heading: "Why the numbers matter beyond optics", paragraphs: [
+        "Photon energy sets what light can do. Chemical bonds have energies of a few electronvolts, so a visible or ultraviolet photon can drive a chemical change, while a microwave photon, at about 10⁻⁵ eV, is far too weak and can only make molecules rotate. The same relation matters for quantum technology. Photonic qubits are carried by single photons at telecom wavelengths because optical fibre loses the least light near 1550 nm, and superconducting and trapped-ion devices use photons at microwave and optical frequencies to control and read out qubits. Typical photon rates and energies tell you how much signal a detector will see.",
+      ] },
+      { heading: "Limits of the bandgap check", paragraphs: [
+        "The bandgap panel is a simple picture. Real materials have gaps that change with temperature and with the source you read, so the values here are rounded figures near room temperature, and I did not open a source for them. Some semiconductors, such as silicon, have an indirect gap, where absorption near the edge also needs a lattice vibration and is weak, so a photon at exactly the gap energy is absorbed poorly. Excitons, impurities and two-photon processes also allow absorption below the gap in real devices. Treat the verdict as a first-pass estimate.",
+      ] },
+    ],
+    formulas: [
+      { name: "Photon energy", expression: "E = h f = h c ÷ λ", note: "With h and c exact, hc = 1239.84 eV·nm." },
+      { name: "Wavelength from energy", expression: "λ (nm) = 1239.84 ÷ E (eV)", note: "Convenient form for semiconductors and LEDs." },
+      { name: "Frequency", expression: "f = c ÷ λ", note: "For λ = 532 nm, f is about 563.5 THz." },
+      { name: "Photon rate", expression: "N = P ÷ E", note: "Photons per second for optical power P and photon energy E in joules." },
+    ],
+    examples: [
+      { title: "A green laser pointer", steps: [
+        "λ = 532 nm, so E = 1239.84 ÷ 532 = 2.331 eV.",
+        "In joules: 2.331 × 1.602 × 10⁻¹⁹ = 3.734 × 10⁻¹⁹ J.",
+        "At 1 mW: N = 10⁻³ ÷ 3.734 × 10⁻¹⁹ = 2.68 × 10¹⁵ photons per second.",
+      ], result: "About 2.7 quadrillion photons every second." },
+      { title: "The silicon edge", steps: [
+        "Gap 1.12 eV, so λ = 1239.84 ÷ 1.12 = 1107 nm.",
+        "A 532 nm photon carries 2.331 eV, which is 1.211 eV above the gap.",
+      ], result: "Green light is absorbed. The excess 1.2 eV mostly becomes heat." },
+      { title: "Telecom light in silicon", steps: [
+        "λ = 1550 nm, so E = 0.80 eV.",
+        "That is 0.32 eV below the silicon gap.",
+      ], result: "A perfect silicon crystal is transparent to it, which is why silicon waveguides can carry telecom light." },
+    ],
+    faq: [
+      { q: "Why do blue photons carry more energy than red ones?", a: "Energy is proportional to frequency, and blue light has a higher frequency (shorter wavelength) than red light." },
+      { q: "What is an electronvolt?", a: "The energy an electron gains crossing a potential difference of one volt, which is 1.602176634 × 10⁻¹⁹ joules." },
+      { q: "Does a photon with more than the gap energy always get absorbed?", a: "Usually it can be, but the chance depends on the material, including whether the gap is direct or indirect. The tool checks energy only." },
+      { q: "Can two photons together cross a gap bigger than either?", a: "Yes, in nonlinear two-photon absorption at high intensity, but this calculator treats single photons only." },
+    ],
+    references: [
+      "Values of h, c and e: exact quantities fixed by the 2019 SI definitions. (Stated from memory.)",
+      "Bandgap values for the listed materials are rounded textbook figures near room temperature, given from memory and not opened for this page.",
+      "Worked examples: my own arithmetic, checked in code.",
+    ],
+    links: [
+      { label: "Lesson: Quantum Physics in Daily Life", href: "/learn/quantum-physics-in-daily-life" },
+      { label: "Calculator: Photon Loss Budget", href: "/calculators/photon-loss-budget-calculator" },
+      { label: "Calculator: Shot Count", href: "/calculators/shot-count-calculator" },
+    ],
+    words: 1060,
+  },
 ];
