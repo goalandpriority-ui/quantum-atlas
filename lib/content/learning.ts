@@ -282,6 +282,18 @@ export const learningLevels: LearningLevel[] = [
         summary: "What changes when you move your code from a local simulator to an actual quantum processor.",
         available: true,
       },
+      {
+        slug: "quantum-computing-careers-and-salary",
+        title: "Quantum Computing Careers and Salary",
+        summary: "Roles, degree requirements, demand data, salary estimates with limits, and India"s NQM.",
+        available: true,
+      },
+      {
+        slug: "how-to-start-a-quantum-computing-career",
+        title: "How to Start a Career in Quantum Computing",
+        summary: "A 12-month roadmap: tracks, maths, IBM courses, Qiskit certification, projects and hour budgets.",
+        available: true,
+      },
     ],
   },
   {
@@ -329,6 +341,18 @@ export const learningLevels: LearningLevel[] = [
         slug: "practice-set-hardware-physics-qiskit",
         title: "Practice Set 3: Qiskit, Noise and Physics",
         summary: "Thirteen solved problems on Qiskit output, shot noise, error correction and purity.",
+        available: true,
+      },
+      {
+        slug: "post-quantum-cryptography-nist-standards",
+        title: "Post-Quantum Cryptography (NIST Standards)",
+        summary: "What Shor breaks, what survives, ML-KEM, ML-DSA, SLH-DSA, real sizes and migration.",
+        available: true,
+      },
+      {
+        slug: "will-quantum-computers-break-bitcoin",
+        title: "Will Quantum Computers Break Bitcoin?",
+        summary: "Mining vs signatures, exposed keys, qubit estimates, the block-time race and BIP-360.",
         available: true,
       },
     ],

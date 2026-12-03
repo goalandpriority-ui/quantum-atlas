@@ -1,3 +1,7 @@
+import { careerRoadmapLesson } from "./lessons/how-to-start-a-quantum-computing-career";
+import { careersSalaryLesson } from "./lessons/quantum-computing-careers-and-salary";
+import { bitcoinQuantumLesson } from "./lessons/will-quantum-computers-break-bitcoin";
+import { pqcLesson } from "./lessons/post-quantum-cryptography-nist-standards";
 import { hhlLesson } from "./lessons/hhl-algorithm-explained";
 import { qaeLesson } from "./lessons/quantum-amplitude-estimation-explained";
 import { walksLesson } from "./lessons/quantum-walks-explained";
@@ -61,6 +65,10 @@ import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
+  "how-to-start-a-quantum-computing-career": careerRoadmapLesson,
+  "quantum-computing-careers-and-salary": careersSalaryLesson,
+  "will-quantum-computers-break-bitcoin": bitcoinQuantumLesson,
+  "post-quantum-cryptography-nist-standards": pqcLesson,
   "quantum-phase-estimation": qpeLesson,
   "simons-algorithm-explained": simonLesson,
   "hhl-algorithm-explained": hhlLesson,
