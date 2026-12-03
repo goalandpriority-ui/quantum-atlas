@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Lesson, LessonBlock } from "@/lib/content/lessonTypes";
 import { LessonDiagram } from "@/components/lesson/LessonDiagrams";
+import ProgressButton from "@/components/ProgressButton";
 
 function wordCount(l: Lesson): number {
   const parts: string[] = [...l.intro, ...l.youWillLearn];
@@ -190,6 +191,8 @@ export default function LessonPage({ lesson }: { lesson: Lesson }) {
           </ol>
         </section>
       </div>
+
+      <ProgressButton slug={lesson.slug} />
 
       {lesson.next.length > 0 ? (
         <div className="mt-12 rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">
