@@ -5,7 +5,7 @@ const columns = [
   {
     title: "Learn",
     links: [
-      { href: "/certification", label: "Get Certified 🎓" },
+      { href: "/certification", label: "Get Certified" },
       { href: "/learn", label: "Learning Center" },
       { href: "/learning-paths", label: "Learning Paths" },
       { href: "/roadmap", label: "Quantum Roadmap" },
@@ -67,9 +67,9 @@ const columns = [
   {
     title: "Play",
     links: [
-      { href: "/daily-challenge", label: "Daily Challenge 🧩" },
-      { href: "/quantum-escape", label: "Quantum Escape 🔐" },
-      { href: "/qubit-defender", label: "Qubit Defender 🎮" },
+      { href: "/daily-challenge", label: "Daily Challenge" },
+      { href: "/quantum-escape", label: "Quantum Escape" },
+      { href: "/qubit-defender", label: "Qubit Defender" },
       { href: "/quiz", label: "Quantum Readiness Quiz" },
       { href: "/badges", label: "Badges & Achievements" },
       { href: "/pop-culture", label: "Quantum in Pop Culture" },

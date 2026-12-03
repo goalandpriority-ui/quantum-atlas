@@ -22,10 +22,10 @@ const nav: NavItem[] = [
       [
         { href: "/learn", label: "All Articles", desc: "Every lesson, by level" },
         { href: "/learning-paths", label: "Learning Paths", desc: "Curated by goal" },
-        { href: "/tracks", label: "Country Tracks 🌏", desc: "India, Singapore, United States" },
+        { href: "/tracks", label: "Country Tracks", desc: "India, Singapore, United States" },
         { href: "/roadmap", label: "Roadmap", desc: "Beginner → Researcher" },
         { href: "/learn/quiz-hub", label: "Quiz Hub", desc: "Test your knowledge" },
-        { href: "/certification", label: "Get Certified 🎓", desc: "Earn a certificate" },
+        { href: "/certification", label: "Get Certified", desc: "Earn a certificate" },
       ],
       [
         { href: "/learn/superposition-visual", label: "Superposition (Visual)" },
@@ -118,8 +118,8 @@ const nav: NavItem[] = [
         { href: "/vqe-qaoa-playground", label: "VQE and QAOA Playground" },
       ],
       [
-        { href: "/daily-challenge", label: "Daily Challenge 🧩" },
-        { href: "/qubit-defender", label: "Qubit Defender 🎮" },
+        { href: "/daily-challenge", label: "Daily Challenge" },
+        { href: "/qubit-defender", label: "Qubit Defender" },
         { href: "/badges", label: "Badges & Achievements" },
         { href: "/quiz", label: "Readiness Quiz" },
         { href: "/salary", label: "Salary Insights" },
@@ -136,7 +136,7 @@ const nav: NavItem[] = [
         { href: "/salary", label: "Salary Insights" },
         { href: "/interview-questions", label: "Interview Questions" },
         { href: "/roadmap", label: "Learning Roadmap" },
-        { href: "/certification", label: "Get Certified 🎓" },
+        { href: "/certification", label: "Get Certified" },
       ],
     ],
   },
@@ -289,7 +289,7 @@ function RandomArticleButton({ compact = false }: { compact?: boolean }) {
   return (
     <button onClick={goRandom}
       className="hidden sm:inline-flex items-center rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-muted hover:border-quantum hover:text-quantum transition-colors shrink-0">
-      Surprise Me 🎲
+      Surprise Me
     </button>
   );
 }
@@ -327,7 +327,7 @@ export default function Header() {
           <DarkModeToggle />
           <Link href="/search"
             className="hidden sm:inline-flex items-center rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-muted hover:border-quantum hover:text-quantum transition-colors shrink-0">
-            Search |ψ⟩
+            Search
           </Link>
           <Link href="/search" aria-label="Search"
             className="sm:hidden w-9 h-9 shrink-0 flex items-center justify-center rounded-full border border-line bg-surface text-ink-muted hover:border-quantum hover:text-quantum transition-colors">
