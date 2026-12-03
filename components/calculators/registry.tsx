@@ -32,6 +32,10 @@ import {
   PhaseEstimationCalculator,
   ReadoutCorrectionCalculator,
 } from "./CalcSetE";
+import {
+  TrotterErrorCalculator,
+  PhotonEnergyCalculator,
+} from "./CalcSetF";
 
 // Not a client module on purpose: server pages index this map and render the client components it holds.
 export const calculatorTools: Record<string, ComponentType> = {
@@ -58,4 +62,6 @@ export const calculatorTools: Record<string, ComponentType> = {
   "qaoa-depth-quality-calculator": QaoaDepthCalculator,
   "phase-estimation-precision-calculator": PhaseEstimationCalculator,
   "readout-error-correction-calculator": ReadoutCorrectionCalculator,
+  "trotter-error-step-calculator": TrotterErrorCalculator,
+  "photon-energy-bandgap-calculator": PhotonEnergyCalculator,
 };
