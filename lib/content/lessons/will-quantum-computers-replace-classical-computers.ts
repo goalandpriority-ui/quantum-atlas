@@ -1,0 +1,296 @@
+import type { Lesson } from "../lessonTypes";
+import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
+
+export const replaceClassicalLesson: Lesson = {
+  slug: "will-quantum-computers-replace-classical-computers",
+  level: 9,
+  levelTitle: "Plain-English Explainers",
+  title: "Will Quantum Computers Replace Classical Computers? What Each Does Better, With the Arithmetic",
+  seoTitle: "Will Quantum Computers Replace Classical Computers? Speed-ups, Break-even Maths, Data Loading and the Hybrid Future",
+  description:
+    "A clear, numerate answer to a very common question: no, quantum computers will not replace laptops and phones. This lesson shows what quantum machines are expected to do better, works out when a quadratic speed-up actually pays off, explains why data loading and error correction limit the gains, and describes the hybrid future.",
+  intro: [
+    "Few questions about quantum computing are asked as often as this one: will quantum computers replace the computers we use today? Headlines about machines that finish in minutes what would take a classical supercomputer longer than the age of the universe make it sound as if the answer might be yes. The reality is much less dramatic and much more interesting. Quantum computers are expected to be specialised accelerators for a narrow set of problems, in the same way that graphics processors accelerate graphics and machine learning without replacing the processor that runs your operating system.",
+    "In this lesson we answer the question properly. We separate what quantum machines are good at from what they are not, and we do the arithmetic that tells you when a quantum speed-up actually pays off in wall-clock time. That arithmetic is often skipped in popular articles, and it changes the picture: a quadratic speed-up, which sounds large, can be useless for small problems once you account for how slow a fault-tolerant quantum operation is compared with a classical one. We also look at the less glamorous obstacles, such as loading data into a quantum state and the classical control hardware that every quantum computer needs.",
+    "This is an educational lesson and not a prediction of dates. Where a figure comes from a paper or page I opened I say so; where I did the arithmetic myself I say that too. I make no claims about when any particular capability will arrive.",
+  ],
+  youWillLearn: [
+    "Why the question is better asked as: which tasks does a quantum computer accelerate?",
+    "The three families of expected advantage: simulating quantum systems, certain mathematical problems, and search-like problems",
+    "How to compute when a quadratic speed-up beats a classical computer, with worked numbers",
+    "Why loading classical data and reading out results limit the advantage",
+    "Why every quantum computer needs a classical computer next to it",
+    "What a hybrid quantum-classical workflow looks like",
+  ],
+  prerequisites: [
+    { slug: "what-is-quantum-computing", title: "What Is Quantum Computing?" },
+    { slug: "why-we-need-quantum-computers", title: "Why We Need Quantum Computers" },
+  ],
+  next: [
+    { slug: "quantum-algorithms", title: "Quantum Algorithms" },
+    { slug: "quantum-complexity-theory", title: "Quantum Complexity Theory" },
+    { slug: "path-to-fault-tolerance", title: "The Path to Fault Tolerance" },
+  ],
+  checkedOn: "December 2026",
+  refsNote: "Two papers are cited from abstracts I opened earlier in this project (Gidney 2025 and Google Quantum AI 2024). Everything else is reasoning and arithmetic of my own, labelled as such. I did not open a source for the data-loading discussion and describe it from general knowledge.",
+  sections: [
+    {
+      id: "short-answer",
+      heading: "The short answer",
+      blocks: [
+        p("No. Quantum computers will not replace classical computers, and no serious researcher expects them to. A quantum computer is a different kind of tool with a very different set of strengths. It is not a faster version of the machine on your desk. For almost every task you do with a computer, from sending a message to editing a photo to running a spreadsheet, a quantum computer would be slower, more expensive and harder to use than the machine you already have."),
+        p("The better framing is accelerator. Over several decades computers have gained specialised units for particular jobs: floating-point units, graphics processors, signal processors and neural-network accelerators. None of these replaced the general-purpose processor. They sit beside it and take over the part of a task that suits them. A quantum processor is expected to join that list for a short list of problems."),
+        callout("Think co-processor, not successor", "A graphics card did not make the CPU obsolete; it made certain work much faster. The most likely future for quantum is the same: a quantum processing unit next to classical processors, called by a classical program when a quantum subroutine can help."),
+        h3("Why the replacement idea persists"),
+        p("The idea comes from a loose reading of how quantum computers work. A register of n qubits can hold a superposition of 2ⁿ values, and popular explanations say the computer tries all the answers at once. That sentence is misleading. A measurement returns only one outcome, and the art of quantum algorithms is arranging interference so that the useful outcome is the likely one. For most problems, nobody knows how to do that, and for some problems we have proofs that no quantum algorithm can beat classical ones by much. So the machine is not generally faster, it is faster only where a special structure can be exploited."),
+      ],
+    },
+    {
+      id: "strengths",
+      heading: "What quantum computers are expected to be good at",
+      blocks: [
+        p("Researchers group the expected advantages into a few families. The table lists them with the kind of speed-up involved and my own plain assessment of the status. The assessments are my own judgement from the lessons on this site, not an official ranking."),
+        table(
+          ["Family", "Example task", "Type of expected speed-up", "Status (my own summary)"],
+          [
+            ["Simulating quantum systems", "Energies and reactions of molecules, models of materials", "Potentially exponential for some problems", "Small demonstrations; useful scale needs error correction"],
+            ["Number-theoretic problems", "Factoring large integers, discrete logarithms (Shor's algorithm)", "Superpolynomial", "Algorithm known; the machine needed is far larger than today's"],
+            ["Unstructured search", "Finding a marked item among N (Grover's algorithm)", "Quadratic: about √N steps instead of N", "Proven optimal for the general problem; gains modest"],
+            ["Linear-algebra and sampling tasks", "Some solvers and sampling problems", "Varies; often depends on assumptions about data access", "Active research; caveats are important"],
+            ["Optimisation and machine learning", "Scheduling, portfolio problems, classification", "Often unclear or heuristic", "Mostly open; no broad proven advantage"],
+          ],
+          "Families of expected quantum advantage. Only the first three rows have clear, well-studied arguments."),
+        p("Look at what the table leaves out. There is nothing about word processing, web browsing, video, databases or games. These tasks are dominated by moving data around, which classical machines do very well. There is also little on general optimisation or machine learning, where claims in the press often outrun the evidence. Our lessons on quantum machine learning and on the quantum-versus-AI comparison go into why."),
+        h3("Simulating nature is the natural fit"),
+        p("The first family deserves emphasis. A molecule is a quantum system. The number of amplitudes needed to describe it on a classical computer grows exponentially with the number of electrons, so classical methods rely on approximations. A quantum computer represents the system with qubits and so avoids that exponential memory cost. This was the original motivation for the field, proposed by physicists who wanted to simulate physics. If any application deserves the word revolutionary, it is the design of materials, catalysts and drugs whose behaviour is currently hard to compute, though the useful scale is still a long way off."),
+        h3("Cryptography is the best-known example"),
+        p("Shor's algorithm threatens the public-key cryptography that protects most web traffic. A 2025 paper by Craig Gidney, whose abstract I opened earlier in this project, estimates that a 2048-bit RSA integer could be factored with fewer than a million noisy qubits in under a week. That is far larger than today's machines, and the paper does not claim such a machine exists. The point for this lesson is that breaking RSA is a specific task with a specific algorithm; it does not mean a quantum computer is generally faster than a classical one at everything. Our post-quantum cryptography lesson covers the response."),
+      ],
+    },
+    {
+      id: "breakeven",
+      heading: "When does a quadratic speed-up actually win?",
+      blocks: [
+        p("Grover's algorithm finds a marked item among N in about √N steps, where a classical computer needs about N. Square root sounds impressive. For N = 2⁶⁴, which is about 1.8 × 10¹⁹, the classical count is 2⁶⁴ and the quantum count is 2³², about 4.3 billion. That looks like a huge win. But the number of steps is not the same as the time taken, because a quantum step and a classical step do not take the same time. Let us do the arithmetic honestly."),
+        h3("Model"),
+        p("Suppose a classical computer checks one candidate every 1 nanosecond, which is one billion per second. Suppose a quantum computer does one Grover iteration every t_q seconds. We compare the total times:"),
+        math([
+          "classical time = N × 1 ns",
+          "quantum time  = √N × t_q",
+          "quantum wins when √N × t_q < N × 1 ns, that is when √N > t_q / 1 ns",
+          "break-even size: N* = (t_q / 1 ns)²",
+        ], "A simple model of break-even. It assumes a single classical core and ignores that classical search can be parallelised, which makes the quantum case look better than it is."),
+        table(
+          ["Time per Grover iteration", "Ratio to classical step", "Break-even N*", "What it means"],
+          [
+            ["1 microsecond", "1,000", "10⁶", "Quantum wins only above a million items"],
+            ["1 millisecond", "1,000,000", "10¹²", "Quantum wins only above a trillion items"],
+          ],
+          "Break-even sizes from N* = (t_q/1 ns)². My own calculation."),
+        p("The second row is the realistic one for a fault-tolerant machine. An error-corrected logical operation involves many physical operations plus decoding and may take much longer than a physical gate. Google's 2024 paper on error correction below threshold, whose abstract I opened, reports a cycle time of 1.1 microseconds for the error-correction rounds on its superconducting processor. A logical gate costs many such cycles. So a figure of a millisecond per Grover iteration is not unreasonable, but I do not claim it as a prediction: it is a way to see how sensitive the answer is."),
+        h3("A worked example at 2⁶⁴"),
+        math([
+          "classical: 2⁶⁴ × 1 ns = 1.8 × 10¹⁰ s ≈ 584 years on one core",
+          "quantum at 1 µs per iteration: 2³² × 1 µs = 4,295 s ≈ 72 minutes",
+          "quantum at 1 ms per iteration: 2³² × 1 ms = 4.3 × 10⁶ s ≈ 50 days",
+        ], "My own calculation for a search over 2⁶⁴ items."),
+        p("So at this size the quantum machine wins in both cases, by a lot, if you compare against a single classical core. But the classical computer can use many cores. A thousand cores divide the classical time by 1,000, bringing 584 years down to about 7 months. A million cores would bring it to about 5.1 hours. The quantum computation, by contrast, is hard to parallelise: running k quantum machines in parallel speeds a Grover search only by about √k, not by k, because the iterations are sequential in nature. This is a known property of Grover's algorithm and I mention it from general knowledge, not from a source I opened. The consequence is that the quadratic advantage shrinks as the classical side is parallelised."),
+        C.grover2,
+        p("The widget shows Grover on only eight items, so it demonstrates the mechanism and not the scaling. With N = 8 the break-even calculation above would favour a classical computer by a very wide margin."),
+        h3("The lesson from the arithmetic"),
+        ul(
+          "A quadratic speed-up is not automatically a practical one. It pays off only on very large search spaces.",
+          "The overhead of error correction counts. A slow logical operation moves the break-even point up fast: a thousand-fold slowdown moves it up a million-fold.",
+          "Parallel classical hardware is a strong competitor and must be included in a fair comparison.",
+          "An exponential or superpolynomial speed-up, like Shor's, is far more forgiving, because the classical cost explodes whatever the constants are.",
+        ),
+        p("Our site's calculators include a quadratic speed-up break-even tool that lets you vary these numbers."),
+      ],
+    },
+    {
+      id: "scaling-table",
+      heading: "The break-even table in full",
+      blocks: [
+        p("One worked example at 2⁶⁴ can mislead because it sits in the region where the quantum computer wins comfortably. To see the whole picture, here is the comparison across many sizes, still using the model above: a single classical core at 1 nanosecond per check against Grover at 1 microsecond or 1 millisecond per iteration."),
+        table(
+          ["N (items)", "Classical, 1 core", "Quantum, 1 µs per iteration", "Quantum, 1 ms per iteration"],
+          [
+            ["10⁶", "1 ms", "1 ms", "1 s"],
+            ["10⁹", "1 s", "32 ms", "32 s"],
+            ["10¹²", "16.7 min", "1 s", "16.7 min"],
+            ["10¹⁵", "11.6 days", "32 s", "8.8 h"],
+            ["10¹⁸", "31.7 years", "16.7 min", "11.6 days"],
+          ],
+          "Search time by size under the simple model. My own calculation. The classical column ignores parallelism, which would divide it by the number of cores."),
+        p("Read the table by columns. The 1 microsecond column wins from a million items upward, and by 10¹⁸ items it turns thirty-two years into seventeen minutes. The 1 millisecond column ties with the classical core at 10¹² and wins only above that. Row by row, the quantum advantage grows as the square root of N: each factor of 10⁶ in problem size multiplies the classical time by 10⁶ but the quantum time by only 10³."),
+        p("Now add parallelism to the classical side. A cluster of 10,000 cores divides the classical column by 10,000. The 10¹⁸ classical time falls from 31.7 years to about 28 hours, which is still slower than 17 minutes but much closer to the 11.6 days of the millisecond case, where the classical cluster would actually win. The conclusion is that the answer depends on quantities that nobody can yet state with confidence: the speed of a logical quantum operation, and the size and cost of the classical cluster you compare against. That is why careful papers on quantum advantage state their assumptions explicitly."),
+        callout("A better question than who is faster", "Ask for a given problem size and budget: which machine finishes first, and which costs less? A quantum machine that finishes a day sooner but costs a thousand times more per hour may not be the right choice."),
+      ],
+    },
+    {
+      id: "accelerators",
+      heading: "A short history of accelerators",
+      blocks: [
+        p("The pattern of specialised hardware joining general-purpose computers is old, and it is useful to see quantum computing as the latest instance. Early processors did floating-point arithmetic in software, which was slow, so a separate floating-point unit appeared, first as an optional chip and later inside the processor. Graphics processors began as chips for drawing pictures and turned out to be excellent at the large parallel arithmetic needed in scientific computing and neural networks. More recently, accelerators designed for machine learning have appeared. In each case the general-purpose processor stayed, and the new unit took over the part it was suited for."),
+        p("Three features recur in these stories, and each has a quantum counterpart."),
+        ol(
+          "A workload with a particular structure. Graphics had massive parallel pixel arithmetic; quantum has interference-friendly structure in some problems.",
+          "A software layer that lets ordinary programmers use the accelerator. Graphics had shader languages and later general programming interfaces; quantum has frameworks such as Qiskit and Cirq, which this site teaches.",
+          "A period in which the accelerator was expensive, specialist and unreliable before it became routine. Quantum computers are in that period now.",
+        ),
+        p("The analogy has limits. A graphics processor is made of ordinary transistors on ordinary silicon and works at room temperature, so it could ride the existing chip industry. Quantum processors need new physics, new materials and, for most designs, extreme cooling or ultra-high vacuum. The cost curve may be steeper. But the structural lesson stands: the right question is not whether the old thing disappears but where the new thing is placed."),
+        h3("Why the replacement story sells"),
+        p("A replacement narrative is more exciting than an accelerator narrative, which is part of why it spreads. Predictions that something will replace everything are easy to write and hard to disprove. A careful reader should be suspicious of any statement that begins quantum computers will replace and should ask which task is meant, at which scale, and compared with which classical method."),
+      ],
+    },
+    {
+      id: "claims",
+      heading: "How to read a quantum advantage claim",
+      blocks: [
+        p("News about quantum advantage follows a recurring format: a company announces that its device performed a calculation in minutes that would take a classical supercomputer a very long time. Some of these claims are important scientific results. But they should be read with a checklist. Here is a set of questions I recommend, which are my own and not an official standard."),
+        ol(
+          "What was the task? Was it a useful problem or a contrived one designed to be hard for classical computers?",
+          "What classical algorithm was it compared with? Was the best known classical method used, and were the classical resources realistic?",
+          "How was the classical time estimated? Was it measured, or extrapolated?",
+          "Was the answer checked? For some sampling tasks the result cannot be verified directly by a classical computer.",
+          "What was the error rate of the quantum run, and does the claim hold up under that noise?",
+          "Has anyone published a better classical method since? Several earlier advantage claims have been followed by improved classical simulations that narrowed the gap, which is a normal part of the process (this is from general knowledge; I did not open a source for it in this lesson).",
+          "Does the claim say something about a practical application, or only about the device?",
+        ),
+        p("None of these questions says that quantum advantage is fake. They say that advantage is a moving, contested boundary between two improving technologies, and that the honest status of any single claim is often provisional."),
+        h3("Why the boundary moves"),
+        p("Classical algorithms improve too, and sometimes a clever new classical method erases a claimed advantage. Quantum hardware improves in error rates and qubit counts. The result is a contest in which each side forces the other to get better. For the learner this is good news: both fields are advancing, and the useful skill is understanding the structure of problems well enough to say which side a given task is likely to fall on."),
+        example("Applying the checklist", "Claim: a quantum processor sampled from a distribution in minutes that would take a supercomputer years.", "Question 1: sampling from a random circuit's output is a task chosen because it is hard to simulate, and it has no known practical use.", "Question 2 and 6: classical researchers may have found better simulation methods since, which would shorten the supercomputer's years.", "Reading: the claim is real evidence that the device does something hard to simulate, but it does not mean the device solves useful problems faster."),
+      ],
+    },
+    {
+      id: "data",
+      heading: "Data in, answers out: the hidden bottleneck",
+      blocks: [
+        p("Suppose you want a quantum computer to analyse a large table of classical numbers, say a million customer records. The data lives in ordinary memory. To use it in a quantum algorithm you must somehow get it into the quantum state, and that step can eat the entire speed-up. This is often called the input problem or data-loading problem."),
+        p("The usual accounting goes like this. Preparing an arbitrary state of n qubits that encodes N = 2ⁿ numbers generally requires a number of operations that grows in proportion to N. If the algorithm then does only √N or log N work, the loading time dominates, and the total is no better than reading the data classically. Some proposals use a hardware structure called quantum random access memory, QRAM, to load data in superposition cheaply, but building a large QRAM is itself an open engineering problem, and I did not open a source on it for this lesson, so treat my description as general background."),
+        example("Why loading can erase a speed-up", "Say a classical algorithm needs to read N = 2³⁰ numbers (about 10⁹) and does so at 10⁹ numbers per second.", "Reading takes 2³⁰ / 10⁹ ≈ 1.07 seconds.", "A quantum algorithm that needs only √N ≈ 32,768 queries is wonderful on paper, but if each query requires loading from classical memory, the loading is at least as costly as the read.", "The quantum advantage then depends on how the data is made available, not on the algorithm alone."),
+        p("This is why some of the most credible quantum applications are those where the data is generated by the problem rather than loaded: the structure of a molecule, the rule of a function, a physical model. In Shor's algorithm the input is a single number and the 'data' is computed on the fly by modular arithmetic. In chemistry the input is a short Hamiltonian description. Those problems have small inputs and enormous hidden structure, which is exactly the shape that suits a quantum computer. Problems with huge classical inputs, like analysing a giant dataset, suit it poorly."),
+        h3("Output is limited too"),
+        p("At the other end, a measurement returns n classical bits, so a quantum algorithm can output only a small amount of information per run. If the answer you want is a large vector, you cannot read it out directly; you would need to run many times and estimate. Quantum algorithms therefore tend to answer questions such as is this number divisible, what is the ground-state energy, or what is the period, and not to produce big tables."),
+        callout("Rule of thumb", "Quantum computers favour small inputs, small outputs and a lot of structure in between. Classical computers are far better at moving and transforming large amounts of data."),
+      ],
+    },
+    {
+      id: "overhead",
+      heading: "Error correction and the cost of a reliable qubit",
+      blocks: [
+        p("Today's qubits are noisy. They make an error about once in every hundred to ten thousand operations, depending on the device and the operation. Classical bits make an error about once in 10¹⁷ or fewer operations in a well-built system, an estimate from general knowledge. To run algorithms that need billions of operations you need error correction, which spends many physical qubits to build one reliable logical qubit."),
+        p("Google's 2024 paper on error correction below the surface-code threshold, whose abstract I opened, reports a logical memory built from a distance-7 code on a 105-qubit processor, using 101 qubits, with a logical error of 0.143 percent per cycle and an error suppression factor of 2.14 as the code distance was increased. That is a landmark result: it shows that adding qubits can reduce errors, which is the key to scaling. It is also a reminder of the overhead. One logical qubit memory used about a hundred physical qubits."),
+        math([
+          "101 physical qubits for 1 logical qubit memory (distance 7)",
+          "so roughly 100 physical qubits per logical qubit at that distance",
+          "a 1,000-logical-qubit algorithm would then need about 100,000 physical qubits",
+        ], "My own extrapolation from the reported figure; it ignores the extra qubits needed for operations and factories of special states, so it is a lower bound."),
+        p("Gidney's RSA estimate from earlier, fewer than a million noisy qubits, is a different number for the same reason: the logical machine is far smaller than the physical one. Every such number carries a time as well, because error-corrected operations are slow compared with raw gates, as the break-even section showed."),
+        h3("What this means for replacement"),
+        p("A computer that needs thousands of physical qubits, cryogenic refrigeration or laser tables, vacuum systems and a rack of control electronics for every useful logical qubit is not going to sit in a phone. It will be installed in data centres and accessed over the network, much as large supercomputers and cloud GPU clusters are today. The economics of that arrangement favour using the quantum machine for the rare tasks where it wins and everything else on cheap classical hardware. Our lesson on the cost of a quantum computer gives published prices."),
+      ],
+    },
+    {
+      id: "classical-inside",
+      heading: "The classical computer inside every quantum computer",
+      blocks: [
+        p("Here is a fact that surprises many beginners: a quantum computer is full of classical computers. Consider what has to happen on every cycle of a quantum error-correction code on a real device."),
+        ol(
+          "Classical electronics generate precisely shaped microwave or laser pulses to perform the gates.",
+          "Classical electronics read out the measurement results from the qubits.",
+          "A classical decoder processes the stream of syndrome measurements and works out which errors occurred.",
+          "A classical controller decides which corrections or next operations to apply, sometimes within a fraction of a microsecond.",
+          "A classical compiler translated the program into pulses long before the run.",
+          "Classical software handles scheduling, calibration, storage of results and the user interface.",
+        ),
+        p("Step 3 is a hard real-time computation in its own right. Google's reported 1.1 microsecond cycle means the decoder must keep up with a continuous stream of data at that rate, or the backlog grows and the logical qubit is lost. Building fast decoders is an active area of engineering and is itself an argument that the future is hybrid: the quantum computer cannot run without a fast classical partner."),
+        h3("Hybrid algorithms"),
+        p("Many near-term algorithms are explicitly hybrid. In the variational quantum eigensolver, a quantum circuit with adjustable parameters prepares a state and measures an energy. A classical optimiser reads the energy, adjusts the parameters and calls the circuit again, repeating until the energy stops improving. The quantum processor does only the part a classical machine cannot do cheaply, evaluating a quantum state's energy; the classical machine does the looping and the optimisation. Our lessons on VQE and QAOA describe this in detail."),
+        p("A real workflow may chain even more steps: a classical machine prepares a problem, a quantum processor runs a subroutine, a GPU post-processes, and a classical database stores the result. In that picture the question of replacement does not arise, because every component is needed."),
+      ],
+    },
+    {
+      id: "use-today",
+      heading: "What you will and will not use a quantum computer for",
+      blocks: [
+        table(
+          ["Task", "Best tool", "Why"],
+          [
+            ["Web browsing, messaging, video", "Classical", "Dominated by data movement and display; no known quantum advantage"],
+            ["Spreadsheets and databases", "Classical", "Large classical inputs; loading cost erases gains"],
+            ["Training and running everyday AI models", "Classical (GPUs and accelerators)", "No established quantum advantage for mainstream machine learning"],
+            ["Games and graphics", "Classical", "Massive parallel arithmetic that GPUs already do well"],
+            ["Simulating a molecule exactly", "Quantum, once large enough", "The system is quantum; the exponential cost is avoided"],
+            ["Factoring large integers", "Quantum (Shor), once large enough", "Superpolynomial advantage"],
+            ["Very large unstructured search", "Quantum (Grover) only if break-even is cleared", "Quadratic advantage, sensitive to overheads"],
+            ["Everything around those tasks", "Classical", "Control, data handling, post-processing"],
+          ],
+          "Which machine fits which task. The quantum rows say once large enough because current machines cannot yet do these at useful scale."),
+        h3("Three futures, and how to think about them"),
+        ul(
+          "Cloud accelerators: quantum processors sit in data centres and are rented by the second for specific subroutines. This is how access works today through cloud platforms, and it is the most likely shape of early useful machines.",
+          "National and industrial facilities: a few large fault-tolerant machines used for chemistry, materials, cryptanalysis and research, like today's biggest supercomputers.",
+          "Personal quantum computers: not expected by anyone I could find in the sources on this site. The cooling and control requirements make a desktop device implausible for the main hardware approaches, although some approaches may eventually become more compact. I make no prediction about timing.",
+        ),
+        p("Those three can coexist. None involves replacing the laptop."),
+      ],
+    },
+    {
+      id: "misconceptions",
+      heading: "Common misconceptions",
+      blocks: [
+        ul(
+          "“A quantum computer tries every answer at once.” A measurement returns one outcome. Algorithms work by making the right answer interfere constructively.",
+          "“Quantum computers are faster at everything.” They are expected to be faster at a narrow set of structured problems and slower or no better elsewhere.",
+          "“A quadratic speed-up is huge.” It depends on overheads, as the break-even arithmetic shows. At a millisecond per iteration, search spaces below a trillion items are better searched classically.",
+          "“Quantum supremacy means the machine is useful.” Demonstrations that quantum devices outperform classical ones on contrived sampling tasks show a capability, not a practical application.",
+          "“More qubits is all that matters.” Error rates, connectivity and the cost of error correction matter as much as the count.",
+          "“Quantum computers will make classical cryptography obsolete overnight.” They threaten public-key schemes based on factoring and discrete logarithms, and the response, post-quantum cryptography, runs on classical hardware.",
+        ),
+      ],
+    },
+    {
+      id: "for-you",
+      heading: "What this means for you as a learner or a business",
+      blocks: [
+        p("If the answer to replacement is no, what should a student, a developer or a company do with this knowledge? Three practical conclusions follow from everything above."),
+        h3("For a student or developer"),
+        ul(
+          "Keep your classical skills. Every quantum workflow is mostly classical code. A programmer who understands data structures, numerical computing and systems will have more to offer than one who knows only quantum gates.",
+          "Learn the structure of problems. The valuable skill is recognising whether a task has the kind of structure a quantum algorithm can exploit: a hidden period, a quantum system to simulate, a search with a cheap oracle.",
+          "Learn the arithmetic. The break-even table above is the kind of reasoning that separates a useful opinion from a slogan. Practise doing it for any claim you read.",
+        ),
+        h3("For a business"),
+        p("A company does not need to buy a quantum computer, and for most firms the right action today is limited: understand the risk to cryptography and plan the move to post-quantum algorithms, identify any chemistry, materials or optimisation problems that are genuinely hard for classical methods, and run small experiments through cloud access to learn the tools. Our lesson on post-quantum cryptography and the NIST standards covers the first item, which is the one with a clear deadline-driven argument."),
+        h3("For an investor or a reader of headlines"),
+        p("A headline about quantum advantage tells you something about a device, not about the market for replacing computers. Our stocks lesson discusses how to think about the companies. Nothing here is investment advice."),
+        h3("Where to go next"),
+        p("To see the structure behind the speed-ups, read the lessons on Grover's algorithm and Shor's algorithm, which show a quadratic and a superpolynomial advantage side by side. To understand why the overhead matters, read the path to fault tolerance and the error-correction lessons, where the numbers behind logical qubits are worked in detail. To see the hybrid style in practice, read the variational eigensolver lesson. Each of them includes interactive circuits or worked arithmetic, so you can test the ideas rather than take them on trust."),
+        h3("A one-paragraph summary"),
+        p("Quantum computers will not replace classical computers. They will add a new kind of processor to the computing toolbox, useful for simulating quantum systems, for certain number-theoretic problems and, with caveats, for very large searches. They need classical computers to control them, to load their data and to interpret their answers. The speed-ups are real but conditional, and the arithmetic of break-even and overhead is what tells you when a speed-up matters."),
+      ],
+    },
+    {
+      id: "check-yourself",
+      heading: "Check your understanding",
+      blocks: [
+        check(
+          ["Why is the accelerator analogy better than the replacement analogy?", "Quantum processors are expected to speed up a narrow set of problems and need classical computers for control, data handling and post-processing, just as GPUs sit beside CPUs."],
+          ["Compute the break-even size if one Grover iteration takes 10 microseconds and a classical check takes 1 nanosecond.", "Ratio = 10,000, so N* = 10,000² = 10⁸ items."],
+          ["How long would a classical single core need to search 2⁶⁴ items at 1 ns each, and how long would 2³² Grover iterations take at 1 µs each?", "About 1.8 × 10¹⁰ s, roughly 584 years, versus 4,295 s, roughly 72 minutes."],
+          ["Why can loading classical data erase a quantum speed-up?", "Preparing a general state that encodes N numbers usually takes about N operations, which matches the cost of classical reading, so the total is no better."],
+          ["Name three jobs a classical computer does inside a quantum computer.", "Generate control pulses, read out measurements, and decode error syndromes in real time (also compiling and scheduling)."],
+          ["Using the Google figure of 101 physical qubits per logical memory, roughly how many physical qubits would 1,000 such logical qubits need?", "About 101,000, around 100,000, as a lower bound."],
+          ["Which kind of problem suits a quantum computer: a huge database lookup or the energy of a small molecule?", "The small molecule: small input, lots of hidden structure, a quantum system to start with."],
+        ),
+      ],
+    },
+  ],
+  refs: [
+    { title: "How to factor 2048 bit RSA integers with less than a million noisy qubits", url: "https://arxiv.org/abs/2505.15917", publisher: "arXiv (C. Gidney, 2025)", note: "Abstract opened earlier in this project. Fewer than a million noisy qubits, under a week." },
+    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "arXiv (Google Quantum AI, 2024)", note: "Abstract opened earlier in this project. 101-qubit distance-7 code on a 105-qubit processor, 0.143% logical error per cycle, error suppression 2.14, 1.1 microsecond cycle." },
+  ],
+};
