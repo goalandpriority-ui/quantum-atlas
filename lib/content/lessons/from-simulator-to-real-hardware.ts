@@ -255,6 +255,33 @@ export const simToHardwareLesson: Lesson = {
       ],
     },
     {
+      id: "readout-worked",
+      heading: "Worked example: correcting readout error with a confusion matrix",
+      blocks: [
+        p("One of the simplest and most common mitigation steps is to correct for measurement error. The idea is to measure how the device misreads each basis state, write that as a table, and invert it. A single qubit shows the whole method. This is my own worked example with illustrative numbers, not measurements from a device."),
+        h3("Step 1: measure the confusion matrix"),
+        p("Prepare |0⟩ many times and record how often the device reports 0 and 1. Do the same for |1⟩. Suppose the device reports 0 for |0⟩ in 98% of runs and 1 in 2%, and reports 1 for |1⟩ in 96% of runs and 0 in 4%. As a matrix, with columns for the true state:"),
+        math([
+          "          true 0   true 1",
+          "read 0  [  0.98     0.04  ]",
+          "read 1  [  0.02     0.96  ]",
+        ], "An illustrative single-qubit confusion matrix M. Each column adds to 1."),
+        h3("Step 2: understand what it does to a true distribution"),
+        p("If the true probabilities are (0.5, 0.5), the reported ones are M times that vector: 0.98 × 0.5 + 0.04 × 0.5 = 0.51 for reading 0 and 0.49 for reading 1. The readout error has pulled a perfect coin to 51/49, which is the kind of bias that can hide real structure."),
+        h3("Step 3: correct a measured result"),
+        p("Suppose you run a circuit and observe (0.62, 0.38). The corrected estimate is M⁻¹ times the observed vector. Solving the two equations gives (0.6170, 0.3830). The correction moved the answer by about 0.003, which is small, but the shift matters when you compare against a precise prediction."),
+        table(
+          ["Observed P(0)", "Corrected P(0)", "Change"],
+          [
+            ["0.51", "0.5000", "−0.0100"],
+            ["0.62", "0.6170", "−0.0030"],
+          ],
+          "Corrected probabilities for the illustrative confusion matrix. My own calculation."),
+        p("Three cautions apply. First, the confusion matrix is measured at one moment and drifts. Second, for n qubits the full matrix has 2ⁿ × 2ⁿ entries, so practical methods assume simpler structure, such as independent errors on each qubit. Third, inverting the matrix can produce small negative probabilities when the data are noisy, and these must be handled with care. I describe these cautions from general knowledge of the technique. They explain why mitigation is described as a helpful correction and not a cure."),
+        callout("A check you can do", "Run a circuit whose answer you know, such as a single X gate, before and after the correction. If the corrected result is closer to the known answer, the correction is working for your device and your day."),
+      ],
+    },
+    {
       id: "mitigation",
       heading: "Error suppression and mitigation",
       blocks: [
@@ -320,6 +347,21 @@ export const simToHardwareLesson: Lesson = {
       ],
     },
     {
+      id: "when-to-stop",
+      heading: "When is it worth moving from the simulator to hardware?",
+      blocks: [
+        p("A common beginner mistake is to run everything on real hardware, and another is to never leave the simulator. A simple decision rule helps. Move to hardware when the answer to at least one of these questions is yes."),
+        ul(
+          "Do you want to see noise for yourself? A Bell pair on hardware shows small counts of 01 and 10 that the ideal simulator never gives, and seeing them once is educational.",
+          "Do you want to test a mitigation method? You need real errors to test whether a correction works.",
+          "Is the circuit too big to simulate? Beyond about 30 qubits the naive simulation needs gigabytes of memory, and the hardware is the only option for a general state.",
+          "Do you need a result that other people will accept as a hardware demonstration? Then the run itself is the evidence.",
+        ),
+        p("Stay on the simulator when you are debugging logic, learning a concept, checking bit order or exploring parameters, because the ideal result is exact and free, and a noisy result would hide a mistake in your own circuit. A good routine is to run the ideal simulator first, then a noisy simulator with the device's reported error rates, and only then the device. The three results tell you where the difference comes from."),
+        callout("A budget habit", "Before submitting a hardware job, write down the answer you expect and the spread you will accept. A job that returns something far outside that range is information. A job whose result you cannot interpret because you made no prediction is a wasted run."),
+      ],
+    },
+    {
       id: "mistakes",
       heading: "Common mistakes",
       blocks: [
@@ -335,6 +377,19 @@ export const simToHardwareLesson: Lesson = {
             ["Forgetting that results drift", "Record date, device and job identifier"],
           ],
           "Mistakes when moving to hardware."
+        ),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: readout correction",
+      blocks: [
+        p("All numbers use the illustrative confusion matrix in this lesson."),
+        check(
+          ["R1. With the matrix above, what does a true 100% '1' state read as?", "Reading 0 with probability 0.04 and reading 1 with probability 0.96."],
+          ["R2. A circuit reads (0.70, 0.30). What are the corrected probabilities?", "Inverting M and multiplying by (0.70, 0.30) gives (0.7021, 0.2979), computed numerically. The correction moved P(0) up by about 0.002."],
+          ["R3. Why does readout correction not fix gate errors?", "It undoes only the misreading at the end. Errors that occurred earlier in the circuit change the true state, and no output-side correction can restore it."],
+          ["R4. For 5 qubits, how many entries would a full confusion matrix have?", "2⁵ × 2⁵ = 1,024 entries, which is why practical methods assume simpler structure."],
         ),
       ],
     },

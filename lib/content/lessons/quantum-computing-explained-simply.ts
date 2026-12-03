@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const simplyLesson: Lesson = {
   slug: "quantum-computing-explained-simply",
@@ -119,6 +120,41 @@ export const simplyLesson: Lesson = {
           "Calculated from the rule that a filter turned by a 45° angle passes half of the light that reaches it. With ideal filters, the three-filter stack passes one-eighth of the original light, and real filters pass somewhat less."),
         p("Why does a third filter let light through? The middle filter does not just block light. It changes the direction the light wiggles, so the last filter now sees something it can partly accept. The measuring changes the thing measured. This is the same lesson as the quantum coin: in the quantum world, looking, filtering and measuring are not passive."),
         callout("Same maths, different system", "The three-filter result 1/8 is the same arithmetic that appears in the Level 8 spin lesson, where spin-½ particles sent through three magnetic filters do exactly the same thing."),
+      ],
+    },
+    {
+      id: "try-it",
+      heading: "Try it yourself: three tiny quantum experiments",
+      blocks: [
+        p("Reading about a quantum coin is one thing. Flipping one is better. The three widgets below run real circuits on a simulator in your browser, with no installation. For each, guess the outcome first, then press Run, then read the explanation. Do not skip the guess: predicting and checking is what turns an explanation into understanding."),
+        h3("Experiment 1: the quantum coin"),
+        p("One qubit starts as a definite 0. A Hadamard gate makes it a 50/50 coin. Measure it many times."),
+        C.coin,
+        h3("Experiment 2: flip twice and the coin disappears"),
+        p("Apply the same coin-flipping gate twice. If it were an ordinary random coin, you would still get a random result. A quantum coin behaves differently."),
+        C.hh,
+        h3("Experiment 3: two coins that always agree"),
+        p("Two qubits, a flip and a link between them. Each coin on its own looks random, but together they always match."),
+        C.bell,
+        p("The second experiment is the heart of the matter. The first gate gave a 50/50 coin and the second took it back to 0 with certainty. A fair random coin cannot do that, because random choices never un-mix. This is interference: the two possibilities cancel or reinforce like waves. It is the single feature that quantum algorithms use, and it is the answer to the question 'is a qubit just a coin that is both heads and tails?' No: a coin that is only random would not undo itself."),
+        callout("What to remember", "A qubit is not 'both 0 and 1 at once' in a loose sense. It carries amplitudes that can add or cancel before you look, and looking turns them into probabilities. The experiments above are the shortest proof you can run yourself."),
+      ],
+    },
+    {
+      id: "five-questions",
+      heading: "Five questions a curious friend will ask",
+      blocks: [
+        h3("'So is it faster than my laptop?'"),
+        p("Not for everything. For most daily tasks, such as email, video and games, a laptop is better and far cheaper. A quantum computer might be much faster for a few special problems, such as breaking certain codes or simulating certain molecules, and it is still a young technology."),
+        h3("'Why does it need to be so cold?'"),
+        p("Several types of quantum computer, such as the superconducting kind, use circuits whose quantum behaviour is easily destroyed by heat. Cooling to extremely low temperatures keeps the circuits quiet. Not every design needs this: some use trapped atoms or light, with different needs."),
+        h3("'Can I use one today?'"),
+        p("Yes, through the cloud. Several companies let you run small circuits on real machines, and simulators let you run them on your own computer. The widgets on this page use a simulator in your browser."),
+        h3("'Will it break the internet?'"),
+        p("A large, error-corrected quantum computer could break some of today's public-key encryption. Such a machine does not exist yet, and new encryption methods designed to resist it are being standardised and deployed. The cryptography lesson on this site goes into the details."),
+        h3("'Do I need to know physics?'"),
+        p("No. To understand the ideas in this lesson, you need only the habit of tracking possibilities. To work with circuits, you will want some linear algebra, and the course on this site builds it step by step."),
+        p("If your friend asks a sixth question that you cannot answer, that is a good sign. The best way to learn is to follow the question to a lesson, a widget or a book, and write down what you found."),
       ],
     },
     {
@@ -333,6 +369,19 @@ export const simplyLesson: Lesson = {
         p("Mathematics (especially vectors and matrices), physics, and programming. The Math Foundations level on this site starts at the beginning."),
         h3("Why do people say it is weird?"),
         p("Because small things like atoms and light do not follow the rules of balls and waves that we are used to. They have their own rules, and quantum computing is the engineering of those rules."),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: do you get it?",
+      blocks: [
+        p("Short questions on the ideas in this lesson, with the experiment results where they apply."),
+        check(
+          ["S1. In Experiment 2 the qubit goes through two Hadamards. What result do you expect, and why is it surprising?", "It returns to 0 every time. A fair random coin would stay random, but the two possibilities cancel through interference."],
+          ["S2. In Experiment 3, what do you see if you measure only one of the two qubits?", "A fair 50/50 coin. The pair is linked, not each qubit on its own, and the link appears only when you compare both."],
+          ["S3. How many shots should you run to see a 50/50 coin within about ±3% most of the time?", "The standard error is √(0.25/N). For 3% (about two standard errors), 0.015 = √(0.25/N) gives N ≈ 1,111, so around 1,000 shots."],
+          ["S4. Why can a quantum computer not just try every answer at once and pick the right one?", "Measurement returns only one outcome, so the circuit must make the right answer more likely through interference before you measure."],
+        ),
       ],
     },
     {

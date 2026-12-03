@@ -231,6 +231,56 @@ export const stocksLesson: Lesson = {
       ],
     },
     {
+      id: "arithmetic",
+      heading: "Four calculations to practise, with made-up numbers",
+      blocks: [
+        p("Reading a company release is easier after you have done the arithmetic on a simple example. The company below is invented, and so are all its numbers. Nothing here describes a real firm or suggests that any share is a good or bad purchase. The aim is only to practise the calculations that the walkthrough above used on real releases."),
+        h3("Calculation 1: market value and the price-to-sales ratio"),
+        p("Suppose 'Example Quantum Inc.' has 200 million shares, a share price of $10 and annual revenue of $50 million. Its market value (market capitalisation) is 200 million × $10 = $2.0 billion. The price-to-sales ratio is $2,000 million ÷ $50 million = 40. That means investors are paying $40 for every $1 of yearly sales. For comparison, a mature profitable company might have a ratio of 1 to 5. A high ratio is not an error. It says that the price already assumes large future growth, and if the growth is slower, the price may fall."),
+        h3("Calculation 2: runway"),
+        p("The company has $400 million in cash and lost $100 million over the last year at the operating level. If the loss stays the same, the cash lasts 400 ÷ 100 = 4 years. If the loss doubles because the company is building a new factory, the runway is 2 years. If it also raises $300 million by selling shares, the cash becomes $700 million and the runway at the doubled loss is 3.5 years. Runway depends on three things: the cash, the loss and the new money, and a change in any of them changes the answer."),
+        h3("Calculation 3: dilution across two rounds"),
+        p("The company starts with 200 million shares. In round one it sells 40 million new shares, and in round two it sells another 50 million. After both rounds it has 290 million shares. A holder of 2 million shares began with 1.0% (2 ÷ 200). After round one the stake is 2 ÷ 240 = 0.833%, and after round two it is 2 ÷ 290 = 0.690%. The total dilution is 1 − 200 ÷ 290 = 31.0% of the original slice. Note that the two rounds cut the slice by 16.7% (1 − 200 ÷ 240) and 17.2% (1 − 240 ÷ 290), and these compound to 31.0%, not to the 33.9% you would get by adding the two percentages."),
+        h3("Calculation 4: why a fall is harder to recover from than it looks"),
+        p("A share that falls 50% needs to rise 100% to get back to where it started, because the base is smaller after the fall. The general rule is that a fall of d percent needs a rise of 1 ÷ (1 − d/100) − 1 to recover."),
+        table(
+          ["Fall", "Rise needed to recover"],
+          [
+            ["10%", "11.1%"],
+            ["20%", "25.0%"],
+            ["30%", "42.9%"],
+            ["50%", "100.0%"],
+            ["70%", "233.3%"],
+            ["90%", "900.0%"],
+          ],
+          "The recovery arithmetic for a price fall. My own calculation, applying 1 ÷ (1 − fall) − 1."),
+        p("Shares of young technology companies have fallen by 50% or more more than once in their histories, so these figures are not hypothetical for the sector. I did not collect price histories for this lesson, so I make no claim about any specific company or its past falls. The point of the table is the asymmetry. Large falls need much larger rises, which is one reason position size and risk limits matter more than forecasts."),
+        callout("Not advice", "These exercises teach arithmetic. They do not tell you what to buy, hold or sell. If you consider investing, speak to a qualified adviser about your situation, and never invest money you cannot afford to lose."),
+      ],
+    },
+    {
+      id: "claims-to-numbers",
+      heading: "Turning technical claims into numbers",
+      blocks: [
+        p("The checklist asked you to translate technical claims into consequences. Here is the method with an example in the style of the hardware lessons. Suppose a release says a processor has 'two-qubit gate fidelity of 99.9%'. What does that mean for a circuit?"),
+        ol(
+          "Convert fidelity to error: 99.9% fidelity is an error of 0.1% per two-qubit gate, or 0.001.",
+          "Pick a circuit size. A circuit with 100 two-qubit gates has a chance of no gate error of 0.999¹⁰⁰ = 0.905, about 90%.",
+          "A circuit with 1,000 gates has 0.999¹⁰⁰⁰ = 0.368, about 37%.",
+          "A circuit with 10,000 gates has 0.999¹⁰⁰⁰⁰ = 0.000045, effectively zero.",
+          "Compare with what the algorithm needs. Algorithms that matter commercially are usually estimated to need very large gate counts, so even 99.9% is far from enough without error correction.",
+        ),
+        p("This is the same arithmetic as in the error-budget example of the hardware practice set. It shows why a company's progress from 99% to 99.9% matters (the 100-gate success rate rises from 37% to 90%), and also why a single headline fidelity number does not mean the machine can run useful algorithms. A reader who can do this conversion can read a technical claim critically without needing a physics degree."),
+        h3("Three more translations"),
+        ul(
+          "'We doubled our qubit count.' Ask what happened to the error rate and connectivity. More qubits with worse gates can reduce the size of the circuits you can run.",
+          "'We achieved quantum advantage.' Ask: on what task, compared with which classical method, and was the result checked? The real-or-hype lesson lists these questions.",
+          "'Our roadmap reaches a million qubits by year X.' A roadmap is a plan, not a result. Compare earlier roadmap dates with what was delivered, if the company has a history to check.",
+        ),
+        p("None of these questions needs a stock price. They are the same questions a scientist would ask, and they are the best protection against being swayed by a confident announcement."),
+      ],
+    },
+    {
       id: "risks",
       heading: "The main risks, stated plainly",
       blocks: [

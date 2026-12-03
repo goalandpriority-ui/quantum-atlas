@@ -302,6 +302,52 @@ export const vqeLesson: Lesson = {
       ],
     },
     {
+      id: "noisy-descent",
+      heading: "Experiment: gradient descent with noisy gradients",
+      blocks: [
+        p("The earlier gradient-descent table used exact numbers. On a real device each energy is an estimate from a finite number of shots, so each gradient is noisy. To see what that does, I repeated the one-qubit problem H = Z + 0.5X with the ansatz Ry(θ)|0⟩. Each energy was estimated by simulated sampling: N shots to measure Z and N shots to measure X, at both shifted angles of the parameter-shift rule. I started at θ = 0.5, ran 40 steps with step size 0.5, and repeated the whole run 30 times for each N. The exact minimum is −1.118034. This is my own NumPy simulation."),
+        table(
+          ["Shots per measurement N", "Mean final energy", "Spread (std of 30 runs)", "Best run", "Worst run"],
+          [
+            ["10", "−1.1093", "0.0106", "−1.1180", "−1.0776"],
+            ["100", "−1.1174", "0.0007", "−1.1180", "−1.1151"],
+            ["1,000", "−1.1180", "0.0001", "−1.1180", "−1.1177"],
+            ["10,000", "−1.1180", "0.0000", "−1.1180", "−1.1180"],
+          ],
+          "Final energy of noisy gradient descent on the one-qubit VQE problem, 30 runs per row. My own simulation. The starting angle 0.5 sits close to the top of the energy curve, where the gradient is small."),
+        p("Two things stand out. First, even with only 10 shots per measurement, the optimiser ends within 0.01 of the minimum on average, because the problem is tiny and smooth. Second, the spread falls sharply with N: from 0.0106 to 0.0007 when N grows tenfold, which is faster than the square-root law because the landscape is flat at the minimum, so errors in θ cost energy only quadratically. A small error in the angle gives a much smaller error in the energy."),
+        callout("The starting point matters", "The angle 0.5 is close to the maximum of E(θ), where the exact gradient is only −0.04. With noisy gradients, the first few steps can go either way. Runs with few shots sometimes wandered for several steps before descending. Starting away from a flat region, as the first table did at θ = 0, makes the early steps reliable."),
+        p("Noise in the energy matters more for the final answer than noise in the path, because a result is judged by its last energy. The practical advice is to use few shots early, when the direction is clear, and more shots near the end, when small differences matter. I describe this as a common tactic and did not test an adaptive schedule here."),
+      ],
+    },
+    {
+      id: "cost-of-vqe",
+      heading: "What a VQE run costs in circuit executions",
+      blocks: [
+        p("Put the pieces together and count circuit runs for a small problem. Suppose the Hamiltonian splits into g measurement groups, each estimated with N shots, and the optimiser takes S steps with the parameter-shift rule on k parameters. Each step needs two evaluations per parameter, and each evaluation needs g groups of N shots."),
+        math([
+          "total circuit runs  =  S × 2k × g × N",
+        ], "The cost of a VQE optimisation using the parameter-shift rule. This is my own bookkeeping, not a formula from a source."),
+        table(
+          ["Case", "S steps", "k parameters", "g groups", "N shots", "Total runs"],
+          [
+            ["One-qubit toy above", "40", "1", "2", "100", "16,000"],
+            ["Small molecule (illustrative)", "200", "8", "10", "1,000", "32,000,000"],
+            ["Larger molecule (illustrative)", "500", "40", "100", "10,000", "40,000,000,000"],
+          ],
+          "Total circuit executions for three illustrative VQE runs. The first row matches my simulation (2 groups: Z and X; 100 shots). The other two rows use made-up sizes to show the scaling."),
+        p("The toy needs 16,000 circuit runs, which takes a fraction of a second on a simulator. The illustrative larger case needs 40 billion. At 10,000 runs per second that is 4 million seconds, about 46 days, before counting queue times. This is the arithmetic behind the statement that variational algorithms are limited by measurement cost. It also shows why methods that reduce the number of groups g, or the number of parameters k, matter."),
+        h3("Ways to reduce the cost"),
+        ul(
+          "Group commuting Pauli terms so they are measured together, which reduces g.",
+          "Use an ansatz with fewer parameters, which reduces k, at the risk of missing the ground state.",
+          "Use adaptive shots, with fewer early and more late.",
+          "Start from a good classical guess so S is small.",
+        ),
+        p("Each of these trades some accuracy or generality for cost. The VQE lesson's earlier sections on the ansatz choice and barren plateaus describe the other side of the trade."),
+      ],
+    },
+    {
       id: "faq",
       heading: "Frequently asked questions",
       blocks: [
@@ -325,6 +371,19 @@ export const vqeLesson: Lesson = {
           ["How many extra circuit evaluations does one parameter-shift gradient need for a circuit with 20 parameters?", "Two per parameter, so 40."],
           ["In the toy problem, why do we need three measurement groups?", "ZI, IZ and ZZ share the Z basis, but XX needs an X-basis rotation and YY needs a Y-basis rotation."],
           ["What did the barren-plateau table show for the global cost as n grows?", "The gradient variance fell by about half for each added qubit."],
+        ),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: VQE numbers",
+      blocks: [
+        p("These problems use the numbers from this lesson. Try each before opening the answer. All values were computed in Python."),
+        check(
+          ["V1. The energy is E(θ) = cos θ + 0.5 sin θ. What is the exact minimum value, and at what θ does it occur (between 0 and 2π)?", "The minimum is −√(1 + 0.25) = −1.118034. It occurs where the derivative −sin θ + 0.5 cos θ is zero and the energy is negative, which is θ = π + arctan(0.5) = 3.6052. This matches the value used in the practice sets."],
+          ["V2. A run uses S = 100 steps, k = 4 parameters, g = 6 measurement groups and N = 500 shots with the parameter-shift rule. How many circuit runs is that?", "Total = S × 2k × g × N = 100 × 8 × 6 × 500 = 2,400,000 circuit runs. At 5,000 runs per second that is 480 seconds, 8 minutes, ignoring queue time and classical processing."],
+          ["V3. Why does the noisy-descent experiment end closer to the true minimum than the shot noise alone would suggest?", "Near the minimum the energy is flat, so a small error in θ changes the energy only by a term proportional to the error squared. A noisy angle therefore costs much less energy than a noisy gradient suggests. This is a property of smooth minima and does not hold for sharp landscapes."],
+          ["V4. Why can a VQE energy that goes down still be misleading?", "By the variational principle the estimate cannot go below the true ground-state energy in exact arithmetic, but with shot noise an individual estimate can. A lower number may be a lucky fluctuation, so compare averages over repeated evaluations before accepting it."],
         ),
       ],
     },

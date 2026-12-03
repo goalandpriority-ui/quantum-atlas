@@ -312,6 +312,50 @@ export const costQcLesson: Lesson = {
       ],
     },
     {
+      id: "cloud-arithmetic",
+      heading: "Cloud pricing arithmetic: when does each plan win?",
+      blocks: [
+        p("The sources above give three cloud price points: IBM's free Open plan (10 minutes per 28-day window), Pay-As-You-Go at $1.60 per second of processor time, and the Flex plan starting at $28,800 for 400 minutes. All three are starting prices from the documentation I opened, and they may change. With them you can do some useful arithmetic. The calculations below are my own."),
+        table(
+          ["Plan", "Price per second", "Price per minute", "Notes"],
+          [
+            ["Pay-As-You-Go", "$1.60", "$96.00", "Billed per second used"],
+            ["Flex (starting price)", "$1.20", "$72.00", "$28,800 ÷ 400 minutes = $72 per minute"],
+            ["Open plan", "free", "free", "10 minutes per 28-day window"],
+          ],
+          "Effective prices from the starting prices quoted in the sources. My own division."),
+        p("Flex costs 25% less per minute than pay-as-you-go ($72 against $96), but you pay the full $28,800 up front for 400 minutes. Break-even is at 28,800 ÷ 96 = 300 minutes: if you expect to use fewer than 300 minutes, pay-as-you-go is cheaper, and above 300 minutes Flex is cheaper (assuming you really use them). At the full 400 minutes, pay-as-you-go would cost 400 × $96 = $38,400, so Flex saves $9,600."),
+        h3("How much does the free plan give?"),
+        p("Ten minutes per 28-day window is about 13 windows a year (365 ÷ 28 = 13.0), so roughly 130 minutes of free processor time a year. At the pay-as-you-go rate, that has a list value of about 130 × $96 = $12,480. That puts the free plan in perspective for a student: it provides a significant amount of real-hardware time, as long as jobs are short."),
+        h3("How many circuit runs is that?"),
+        p("Processor time depends on the circuit and shots, so I cannot give a general figure without an assumption. If one job of 1,000 shots took 5 seconds of processor time (an illustrative guess, not a measured value), then 10 free minutes (600 seconds) would give 120 such jobs. At the pay-as-you-go rate each such job would cost 5 × $1.60 = $8. Check the actual time reported for your own jobs to calibrate."),
+        callout("A caution about the numbers", "These prices come from documentation on the dates I opened it. Providers change plans. Always read the current page before budgeting."),
+      ],
+    },
+    {
+      id: "ownership-arithmetic",
+      heading: "Buying a machine: a five-year cost sketch",
+      blocks: [
+        p("The ownership figures in the sources include a mid-range tier of $3 million to $15 million for the system, plus running costs of $400,000 to $800,000 a year (per the PostQuantum article I used). The total cost over five years then ranges from the low end, $3 million + 5 × $0.4 million = $5.0 million, to the high end, $15 million + 5 × $0.8 million = $19.0 million. These ranges are my addition of the quoted figures, and they leave out staff, building work and upgrades."),
+        table(
+          ["Case", "Purchase", "Running cost per year", "Five-year total"],
+          [
+            ["Low end of the mid-range tier", "$3.0M", "$0.4M", "$5.0M"],
+            ["High end of the mid-range tier", "$15.0M", "$0.8M", "$19.0M"],
+          ],
+          "Five-year cost from the quoted ranges. My own addition. The sources give the ranges; the totals are mine."),
+        p("To compare with the cloud, convert the total into cost per available minute. A year has 525,600 minutes. If a machine ran 24 hours a day for five years it would offer 2.63 million minutes, and the low-end total of $5.0 million would be about $1.90 per minute and the high-end total of $19.0 million about $7.22 per minute. These figures look tiny next to $96 a minute for cloud processor time. They are not comparable: real utilisation is much lower than 100%, maintenance and calibration take time, and the machines in the cloud price are not necessarily of the same kind. If utilisation were 10%, the cost per used minute would be ten times larger: $19 to $72."),
+        p("The comparison shows why the decision between buying and renting depends on utilisation. A group that will keep a machine busy most of the time, and has the staff to run it, can find ownership cheaper. A group with occasional needs pays far less per useful minute by renting. A university or national centre may also buy for reasons other than cost per minute, such as training, control of the data or building local capability, which the nations section discusses."),
+        h3("A rule for your own sums"),
+        ol(
+          "Write the total cost over the whole period, not the headline price.",
+          "Divide by the minutes you will actually use, not the minutes available.",
+          "Add the cost of the people needed to run and use the machine.",
+          "Compare with the cheapest option that meets your need, usually a simulator or the free plan.",
+        ),
+      ],
+    },
+    {
       id: "buy-rent",
       heading: "Buy or rent? A calculation, with caveats",
       blocks: [
@@ -338,6 +382,31 @@ export const costQcLesson: Lesson = {
           "Competition between hardware types. The table of averages shows a spread of nearly three orders of magnitude between the cheapest and dearest types, mostly reflecting different goals, not a race to the bottom."
         ),
         p("In short: the cost of access is falling as a practical matter for learners, since a free plan exists, while the cost of the machines a data centre would want to own remains in the millions of dollars."),
+      ],
+    },
+    {
+      id: "price-checklist",
+      heading: "A worksheet for pricing your own quantum plan",
+      blocks: [
+        p("Use this worksheet to turn the numbers in the lesson into a plan for your own situation. Fill in the blanks with your needs, then compare."),
+        table(
+          ["Question", "Example answer", "Your answer"],
+          [
+            ["What do I want to do?", "Learn circuits and run a few real jobs", ""],
+            ["How many processor minutes per year do I need?", "About 20", ""],
+            ["Free plan covers (about 130 min a year)?", "Yes, with margin", ""],
+            ["If not, pay-as-you-go cost at $96 per minute", "20 × $96 = $1,920", ""],
+            ["Would Flex be cheaper (break-even 300 minutes)?", "No, below break-even", ""],
+            ["Do I need to own hardware?", "No", ""],
+          ],
+          "A worksheet using the plan prices from this lesson. The example column is an illustration."),
+        p("For a learner the answer is nearly always the free plan and a simulator. The cost question becomes serious only for groups with steady, large needs, where the break-even arithmetic and the ownership sketch in this lesson apply. If your needs fall between those cases, ask the provider for a current quote, because prices in documentation are starting prices that change."),
+        h3("Three hidden costs"),
+        ul(
+          "Time to learn the tools, which is often larger than the machine time you pay for.",
+          "Queue time, which can turn a ten-minute job into a day's wait on busy devices.",
+          "Staff, which dominates ownership costs and is easy to forget.",
+        ),
       ],
     },
     {

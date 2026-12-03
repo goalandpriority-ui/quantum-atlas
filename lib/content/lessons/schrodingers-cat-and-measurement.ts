@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const catLesson: Lesson = {
   slug: "schrodingers-cat-and-measurement",
@@ -283,6 +284,39 @@ export const catLesson: Lesson = {
       ],
     },
     {
+      id: "cat-coherence",
+      heading: "How fast does a bigger cat lose its coherence?",
+      blocks: [
+        p("The decoherence section explained that the environment destroys superpositions. A simple model makes the size dependence concrete. Suppose each particle in a superposition of two collective states is disturbed independently, and each one alone would lose coherence as e^(−γt). Then the coherence of a cat made of n particles falls as e^(−nγt): n times faster. This is a model, not a law for every system, and I use it only to show the scaling."),
+        table(
+          ["Particles n", "Coherence remaining at γt = 0.1"],
+          [
+            ["1", "0.9048"],
+            ["2", "0.8187"],
+            ["5", "0.6065"],
+            ["10", "0.3679"],
+            ["20", "0.1353"],
+            ["50", "0.0067"],
+          ],
+          "Coherence e^(−nγt) at γt = 0.1 for an n-particle cat in a simple independent-noise model. My own arithmetic."),
+        p("At the same moment, a single particle keeps 90% of its coherence while a 50-particle cat keeps less than 1%. A real cat has about 10²⁷ atoms, so under the same assumption its coherence vanishes in a time shorter than any measurement could resolve. This is the quantitative reason that we do not see cats in superposition, and it is why experiments that create larger and larger cat states, such as the GHZ circuits in this lesson, need extreme isolation."),
+        h3("Compare it with the GHZ noise table"),
+        p("The GHZ noise section of this lesson measured the same trend in a circuit: larger GHZ states lose fidelity faster for a given error rate per qubit. The model above is the analytic version of that numerical result, and the two agree on the direction and on the idea that the damage grows with size. They are not the same calculation, so I do not claim their numbers match."),
+        callout("A common misunderstanding", "Decoherence does not mean the cat 'chooses' alive or dead. It means the superposition spreads into the environment, so that no experiment on the cat alone can detect the interference between the two outcomes. Whether anything more must happen is the subject of the interpretations lesson."),
+      ],
+    },
+    {
+      id: "cat-circuit",
+      heading: "A cat made of two qubits",
+      blocks: [
+        p("The smallest cat state is the Bell pair (|00⟩ + |11⟩)/√2: two qubits that are either both 0 or both 1, in superposition. The widget below builds it. Predict the counts before you run it. Read the result as a statement about measurement: each shot shows 00 or 11, never 01 or 10, and which one appears is random."),
+        C.bell,
+        p("Now extend the idea: the GHZ circuit makes the three-qubit version. Each extra qubit makes the 'cat' larger and more fragile to noise, just as the table above says."),
+        C.ghz,
+        p("These circuits show the measurement side of the cat story with real numbers. They do not show the superposition directly, because a Z-basis measurement only sees 00 or 11. To show the superposition you would measure in a different basis and look for interference, which the lesson on measurement bases discusses. The point to take away is that the weirdness is about what you can and cannot learn by measuring, and in this sense a two-qubit cat is already the whole puzzle in miniature."),
+      ],
+    },
+    {
       id: "faq",
       heading: "Questions people ask",
       blocks: [
@@ -327,6 +361,19 @@ export const catLesson: Lesson = {
             ["“Quantum computers put a cat in a box”", "They keep small, carefully isolated systems coherent, and large entanglement is hard because of the effect in the toy model."],
           ],
           "Misconceptions about the cat."
+        ),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: cats and coherence",
+      blocks: [
+        p("All numbers come from the simple model e^(−nγt) used above."),
+        check(
+          ["K1. At γt = 0.1, what coherence remains for a 20-particle cat?", "e^(−2) = 0.1353."],
+          ["K2. For the same noise, how many particles bring the coherence below 1% at γt = 0.1?", "We need n × 0.1 > ln(100) = 4.605, so n ≥ 47."],
+          ["K3. A Bell pair is measured 1,000 times and gives 00 in 512 shots. Is that consistent with a 50/50 state?", "The standard deviation is √(1000 × 0.25) = 15.8, so 512 is 0.76 standard deviations above 500, which is normal."],
+          ["K4. Why does measuring in the Z basis not show that a Bell pair is in superposition?", "A Z measurement gives 00 or 11 whether the state is a superposition or a classical mixture. Interference between the two branches shows up only in other bases."],
         ),
       ],
     },

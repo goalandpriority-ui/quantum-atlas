@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const howQcWorksLesson: Lesson = {
   slug: "how-a-quantum-computer-works",
@@ -216,6 +217,26 @@ export const howQcWorksLesson: Lesson = {
       ],
     },
     {
+      id: "run-all",
+      heading: "Run the whole story in your browser",
+      blocks: [
+        p("This lesson has told you what qubits, gates and measurement do. Here are five circuits that put it together, from the simplest to the most interesting. Each widget runs a real simulator in your browser. Predict first, then run, and read the explanation. Results show the bit strings in Qiskit's order, with qubit 0 on the right."),
+        h3("1. Superposition and measurement"),
+        C.coin,
+        h3("2. Interference: two flips cancel"),
+        C.hh,
+        h3("3. Entanglement: a Bell pair"),
+        C.bell,
+        h3("4. A search: Grover on four items"),
+        C.grover2q,
+        h3("5. A promise problem: Deutsch–Jozsa with a balanced function"),
+        C.djBalanced,
+        p("These five circuits are small versions of the five ideas that carry the rest of the subject: measurement gives probabilities, interference makes some outcomes vanish, entanglement links qubits, search uses interference to find an answer, and promise problems show where a single query can beat many. Nearly every algorithm lesson on this site is a larger combination of these building blocks."),
+        h3("What the counts tell you"),
+        p("Each run shows counts out of a number of shots. If a probability is 0.5 and you run 1,000 shots, the typical spread is about ±16 around 500. So 480 or 520 are normal, while 400 would be a surprise. This is the same shot noise that limits real hardware, and it is why a single run of a circuit is never the answer: the answer is the pattern across many runs."),
+      ],
+    },
+    {
       id: "hardware",
       heading: "What the machine has to do",
       blocks: [
@@ -277,6 +298,23 @@ export const howQcWorksLesson: Lesson = {
       ],
     },
     {
+      id: "from-bit-to-machine",
+      heading: "Putting the whole picture in order",
+      blocks: [
+        p("The lesson moved from bits to qubits, gates, interference, entanglement, algorithms, hardware and errors. Here is the chain in one place, with the key number for each link, so that you can retell it from memory."),
+        ol(
+          "A bit is 0 or 1. A qubit has two amplitudes, and its measurement probabilities are their squared magnitudes.",
+          "n qubits have 2ⁿ amplitudes: 1,024 for 10 qubits and over a billion for 30.",
+          "Gates change amplitudes. A Hadamard on |0⟩ gives probabilities 0.5 and 0.5, and a second Hadamard returns to 0, the signature of interference.",
+          "Entanglement links qubits: the Bell pair gives 00 or 11 and never 01 or 10.",
+          "An algorithm arranges interference so that wrong answers cancel. Grover on four items succeeds with probability 1 after one iteration.",
+          "Measurement returns one outcome per shot, so an answer is read from a distribution over many shots, with precision improving as the square root of the shots.",
+          "Hardware is noisy. A circuit of 1,000 gates at 0.1% error each runs error-free only 37% of the time, and error correction is the remedy.",
+        ),
+        p("If you can retell the seven steps and name the number in each, you have the skeleton of the subject. Every other lesson on this site hangs more detail on one of these steps."),
+      ],
+    },
+    {
       id: "summary",
       heading: "Summary",
       blocks: [
@@ -307,6 +345,20 @@ export const howQcWorksLesson: Lesson = {
         p("You can simulate small circuits on any laptop, up to roughly thirty qubits with the naive method in the table. Access to real devices is available through cloud services; the cost page explains the pricing I found."),
         h3("Is a quantum computer a threat to my passwords today?"),
         p("The factoring estimate refers to a very large machine that does not exist yet. The cryptography lesson covers what is at stake and the standards that respond to it."),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: how it works",
+      blocks: [
+        p("Questions that use the widgets above. All values were computed."),
+        check(
+          ["H1. After one H on a qubit starting in |0⟩, what is P(1)? After two H gates?", "0.5 after one, and 0 after two. The second H undoes the first."],
+          ["H2. In the Bell widget, what counts do you expect from 1,000 shots?", "About 500 of '00' and 500 of '11', with a spread of about ±16, and none of '01' or '10' on an ideal simulator."],
+          ["H3. Grover on four items: how many oracle calls, and what is the success probability?", "One oracle call, success probability 1.0 on an ideal simulator."],
+          ["H4. Why is a single run of a circuit never the answer?", "Each shot gives one random string. The answer is the distribution over many shots, and its precision improves with the square root of the number of shots."],
+          ["H5. How many numbers describe a 10-qubit state, and a 30-qubit state?", "2¹⁰ = 1,024 and 2³⁰ = 1,073,741,824 amplitudes."],
+        ),
       ],
     },
     {

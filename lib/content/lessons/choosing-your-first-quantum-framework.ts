@@ -166,6 +166,58 @@ export const frameworkLesson: Lesson = {
       ],
     },
     {
+      id: "bell-three-ways",
+      heading: "The same Bell pair in three frameworks",
+      blocks: [
+        p("The best way to compare frameworks is to write the same small circuit in each. Below is a Bell pair measured 1,000 times, in Qiskit, Cirq and PennyLane. I wrote these from my knowledge of the three libraries' documented interfaces. None of them is installed in my environment, so I did not run them, and interface details can change between versions. Check each against the version you install."),
+        math([
+          "# Qiskit  (not run)",
+          "from qiskit import QuantumCircuit",
+          "from qiskit_aer import AerSimulator",
+          "qc = QuantumCircuit(2, 2)",
+          "qc.h(0)",
+          "qc.cx(0, 1)",
+          "qc.measure([0, 1], [0, 1])",
+          "result = AerSimulator().run(qc, shots=1000).result()",
+          "print(result.get_counts())",
+        ], "A Bell pair in Qiskit. Not run in this session."),
+        math([
+          "# Cirq  (not run)",
+          "import cirq",
+          "q0, q1 = cirq.LineQubit.range(2)",
+          "circuit = cirq.Circuit(",
+          "    cirq.H(q0),",
+          "    cirq.CNOT(q0, q1),",
+          "    cirq.measure(q0, q1, key='m'),",
+          ")",
+          "result = cirq.Simulator().run(circuit, repetitions=1000)",
+          "print(result.histogram(key='m'))",
+        ], "A Bell pair in Cirq. Not run in this session."),
+        math([
+          "# PennyLane  (not run)",
+          "import pennylane as qml",
+          "dev = qml.device('default.qubit', wires=2, shots=1000)",
+          "@qml.qnode(dev)",
+          "def bell():",
+          "    qml.Hadamard(wires=0)",
+          "    qml.CNOT(wires=[0, 1])",
+          "    return qml.counts()",
+          "print(bell())",
+        ], "A Bell pair in PennyLane. Not run in this session."),
+        p("The three programs have the same structure: make two qubits, apply H to the first, apply CNOT, measure, run many times, print counts. What differs is the style. Qiskit builds a circuit object and sends it to a backend. Cirq builds a circuit from a list of operations on named qubits. PennyLane wraps a Python function as a quantum node that can also be differentiated, which is why it is popular for variational and machine-learning work."),
+        table(
+          ["Aspect", "Qiskit", "Cirq", "PennyLane"],
+          [
+            ["Style", "Circuit object, then run", "Circuit from operations", "Decorated function"],
+            ["Qubit naming", "Integers", "Qubit objects", "Wire labels"],
+            ["Printed bit order", "Qubit 0 on the right", "Order of the measured list", "Wire order"],
+            ["Strength (my summary)", "Hardware access and tutorials", "Fine control of gate layouts", "Gradients for optimisation"],
+          ],
+          "A comparison from my reading of the documentation style. The strengths row is my summary and not a ranking."),
+        callout("Check the bit order", "A Bell pair gives 00 and 11 in any ordering, so it hides the bit-order difference. To see the difference, flip only qubit 0 and print the result. In Qiskit the string is '01'; in a library that prints qubit 0 on the left it is '10'. The widgets on this site use the Qiskit order."),
+      ],
+    },
+    {
       id: "translate",
       heading: "Translating results between conventions",
       blocks: [
@@ -336,6 +388,20 @@ export const frameworkLesson: Lesson = {
       ],
     },
     {
+      id: "learn-by-translating",
+      heading: "A learning exercise: translate between frameworks",
+      blocks: [
+        p("Once you have one framework working, the fastest way to deepen your understanding is to translate a circuit into another. Translation forces you to see the circuit as an idea, separate from one library's syntax. I suggest three steps, using the Bell pair above as the starting point."),
+        ol(
+          "Write the circuit in words: 'put qubit 0 in superposition, copy its value to qubit 1 with a CNOT, measure both.'",
+          "Write it in your first framework and run it, checking for counts near 500 and 500 of 00 and 11.",
+          "Rewrite it in a second framework from its documentation, without copying a tutorial, and compare the results, including the bit order.",
+        ),
+        p("Then change one thing in both versions, for example add an X gate on qubit 0 before the Hadamard, and predict the new counts before you run them. If both frameworks agree with your prediction, you have learned the circuit and not just the libraries. If they disagree, the difference is almost always notation, such as bit order or the meaning of an angle, and finding it is a lesson in itself."),
+        p("Keep the exercise small. A Bell pair, a GHZ state and a one-qubit rotation are enough. The goal is not to master every library but to be able to read any quantum code you meet, which is the real skill behind the choice of a first framework."),
+      ],
+    },
+    {
       id: "mistakes",
       heading: "Common mistakes when choosing",
       blocks: [
@@ -350,6 +416,19 @@ export const frameworkLesson: Lesson = {
             ["Committing to a paid cloud service before using the free tiers", "Start with local simulators and free allowances."],
           ],
           "Mistakes in choosing a framework."
+        ),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: choosing a framework",
+      blocks: [
+        p("Check yourself on the comparison above."),
+        check(
+          ["F1. What is the first thing to check when a Bell-pair result looks reversed between two libraries?", "The bit order. Qiskit prints qubit 0 on the right, and some libraries print it on the left."],
+          ["F2. Which of the three frameworks in the Bell example is built around differentiable functions?", "PennyLane, whose quantum nodes can be differentiated for optimisation, per its documented design."],
+          ["F3. Why did I label the code blocks 'not run'?", "Because none of the three libraries is installed in my environment, so I could not execute them, and interface details can change between versions."],
+          ["F4. How would you decide between frameworks for a first project?", "Pick the one with the best tutorials for your goal and the hardware you plan to use, build the Bell pair in it, and switch only if you hit a clear limitation."],
         ),
       ],
     },

@@ -240,6 +240,45 @@ export const dailyLifeLesson: Lesson = {
       ],
     },
     {
+      id: "photon-numbers",
+      heading: "Do the numbers: how much energy is in a photon?",
+      blocks: [
+        p("Several topics in this lesson (lasers, LEDs, solar cells) depend on one formula: a photon of wavelength λ carries energy E = hc/λ. In convenient units hc ≈ 1239.84 eV·nm, a standard value that I used in my own arithmetic. The table converts some familiar wavelengths into photon energies, which can then be compared with the energy gaps that decide how a material behaves."),
+        table(
+          ["Light", "Wavelength (nm)", "Photon energy (eV)"],
+          [
+            ["Violet laser diode", "405", "3.06"],
+            ["Blue LED", "450", "2.76"],
+            ["Green laser pointer", "532", "2.33"],
+            ["Helium–neon laser", "633", "1.96"],
+            ["Red", "650", "1.91"],
+            ["Nd:YAG laser", "1064", "1.17"],
+            ["Telecom fibre light", "1550", "0.80"],
+          ],
+          "Photon energy E = 1239.84 / λ (eV, with λ in nm). My own arithmetic."),
+        p("Now use the table. A silicon solar cell has an energy gap of about 1.12 eV (a standard figure I use from general knowledge; I did not open a source for it here). A photon can free an electron only if its energy exceeds the gap. The cutoff wavelength is 1239.84 / 1.12 = 1107 nm. Light with a longer wavelength passes through or is absorbed as heat without making current, and light with a shorter wavelength makes current but wastes the energy above the gap. So a solar cell is a quantum device with a built-in threshold, which the 'solar-detail' section explains in words and the numbers here make concrete."),
+        p("The same arithmetic explains why a blue LED is harder to make than a red one. A blue photon at 450 nm carries 2.76 eV, so the material must have a gap of about that size. A red photon at 650 nm needs only 1.91 eV. Materials with larger gaps are harder to grow with low defects, which is one reason the blue LED was a late achievement. I say this from general knowledge and did not open a source here."),
+        h3("Telecom light and the choice of 1550 nm"),
+        p("Fibre-optic systems use light near 1550 nm, whose photons carry 0.80 eV. The choice is not because of the photon energy itself, but because glass fibre loses the least light near that wavelength, which is also why the photon-loss figure of about 0.16 dB per km appears in the quantum networking lessons. Single photons for quantum communication are therefore often chosen near this wavelength."),
+      ],
+    },
+    {
+      id: "why-numbers-matter",
+      heading: "Why these devices are quantum, in one sentence each",
+      blocks: [
+        p("A device is 'quantum' in the useful sense if its behaviour cannot be explained without quantum rules. The numbers in this lesson make that concrete, and a short summary of each device keeps the thread clear."),
+        ul(
+          "A laser works because photons stimulate more photons of the same energy, and the energy levels of the material fix the colour. Without discrete levels there would be no single colour.",
+          "An LED emits photons whose energy is roughly the material's gap. The table shows the red-to-blue range from 1.9 to 2.8 eV.",
+          "A solar cell absorbs only photons above the gap. For silicon the cutoff is near 1107 nm, so infrared beyond it is lost.",
+          "An atomic clock counts the oscillations of light tied to an energy difference in atoms, which is the same for every atom of that kind. That sameness is a quantum fact.",
+          "An MRI scanner uses the spin of hydrogen nuclei, which are quantum two-level systems in a magnetic field.",
+          "An electron microscope uses the wave nature of electrons, whose wavelength can be far shorter than that of light, which is why it sees finer detail.",
+        ),
+        p("Notice that every item rests on discreteness (levels and gaps), on wave behaviour or on spin. Those are the three quantum features that the qubit lessons build on. Seeing them at work in a pocket device is a good answer to the question 'is quantum mechanics only for laboratories?'"),
+      ],
+    },
+    {
       id: "summary",
       heading: "Summary of the numbers",
       blocks: [
@@ -374,6 +413,20 @@ export const dailyLifeLesson: Lesson = {
           "For a 5 mW green pointer at 532 nm (2.33 eV = 3.73 × 10⁻¹⁹ J): 5 × 10⁻³ / 3.73 × 10⁻¹⁹ = 1.3 × 10¹⁶ photons per second.",
           "For a very dim signal of 1 pW at 633 nm: 10⁻¹² / 3.14 × 10⁻¹⁹ = 3.2 × 10⁶ photons per second, still millions each second.",
           "In each case the graininess of light is invisible to the eye, as the photon-counting section of the first lesson explained, but single-photon detectors can count the individual quanta, and that is the starting point for quantum communication."
+        ),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: photons and gaps",
+      blocks: [
+        p("Use E = 1239.84 / λ (eV, λ in nm). All answers were computed."),
+        check(
+          ["P1. What is the photon energy of green light at 532 nm?", "1239.84 / 532 = 2.33 eV."],
+          ["P2. A material has a gap of 3.4 eV. What is the longest wavelength of light that can lift an electron across it?", "λ = 1239.84 / 3.4 = 364.7 nm, in the ultraviolet. Longer wavelengths, such as visible light, do not carry enough energy for a single photon to cross the gap."],
+          ["P3. A silicon cell has a gap of about 1.12 eV. Does a 1550 nm photon free an electron?", "The photon carries 0.80 eV, which is less than 1.12 eV, so no. The cutoff for silicon is about 1107 nm."],
+          ["P4. Why do red LEDs use materials with smaller gaps than blue LEDs?", "A red photon (about 1.9 eV) has less energy than a blue photon (about 2.8 eV), and an LED's emitted photon energy is set roughly by the material gap."],
+          ["P5. A 1 mW green laser at 532 nm emits how many photons per second?", "Power divided by photon energy: 1 × 10⁻³ W ÷ (2.33 eV × 1.602 × 10⁻¹⁹ J/eV) = 1 × 10⁻³ ÷ 3.73 × 10⁻¹⁹ = 2.7 × 10¹⁵ photons per second."],
         ),
       ],
     },

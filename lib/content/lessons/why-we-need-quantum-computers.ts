@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const whyNeedQcLesson: Lesson = {
   slug: "why-we-need-quantum-computers",
@@ -158,6 +159,32 @@ export const whyNeedQcLesson: Lesson = {
       ],
     },
     {
+      id: "grover-in-practice",
+      heading: "Run a search yourself: the speed-up in small",
+      blocks: [
+        p("Claims about quantum speed-ups are easier to judge after running the smallest example. The widget below runs Grover's search on four items, where one iteration finds the marked item with certainty. Predict the result first. Then compare with the classical alternative: checking items one at a time, a classical computer needs on average 2 or 2.5 checks for four items, and a quantum search needs one iteration, which is one oracle call. That is a saving of about a factor of two, which is exactly the point. At four items the saving is tiny, and it only becomes large for very large searches."),
+        C.grover2q,
+        p("For N items, the quantum search needs about (π/4)√N iterations and the classical search needs about N/2 checks on average. For N = 1,000,000 that is about 785 iterations against 500,000 checks, a ratio of roughly 640. The ratio grows like √N, so a hundredfold larger search gives a tenfold bigger advantage. Because each quantum iteration is much slower than a classical check on real hardware, the break-even point is at a large N, as the cost section of the Grover lesson explains."),
+      ],
+    },
+    {
+      id: "claim-test",
+      heading: "A five-question test for any 'we need quantum computers' claim",
+      blocks: [
+        p("This lesson's honest message is that quantum computers are needed for a short list of problems, and not for most of computing. A short test, using the numbers from this lesson and the Grover and Shor lessons, helps sort a claim into 'plausible', 'unproven' or 'wrong'."),
+        ol(
+          "Is there a known quantum algorithm for this problem? If not, a claim of speed-up is a hope, not a result.",
+          "What kind of speed-up is it? Quadratic gains (Grover) need very large problems to matter. Superpolynomial gains (Shor) are rare and tied to special structure.",
+          "Does the data have to be loaded? If the input is a large classical dataset, loading cost may erase the gain, as the QML lesson shows.",
+          "What does the best classical method do? Many 'impossible' problems have strong classical heuristics, and some claimed speed-ups have been matched classically.",
+          "How big a machine is needed, and does it exist? A speed-up that needs millions of error-corrected qubits is a statement about the future, not about today's hardware.",
+        ),
+        p("Apply the test to three common claims. 'Quantum computers will break all encryption': partly true for RSA and elliptic curves (Shor), false for AES with long keys (Grover only halves the key length in bits). 'Quantum computers will make all searches instant': false, the gain is quadratic and only for unstructured search. 'Quantum computers will simulate molecules': plausible and an active research area, but not yet shown to beat the best classical methods on useful problems. Each answer comes from checking the claim against the test."),
+        h3("A worked example of the arithmetic"),
+        p("Suppose a company claims that a quantum search will cut a 10-hour classical job to seconds. Check it. A classical job of 10 hours at one billion checks per second does 3.6 × 10¹³ checks. Grover would need about (π/4)√(3.6 × 10¹³) ≈ 4.7 million iterations. If each iteration takes a microsecond, that is under 5 seconds; if each takes a millisecond on an error-corrected machine, it is about 79 minutes; if each takes one second, it is 54 days. So the claim hinges on the iteration time, which the claim never mentions. This is my own arithmetic, and it shows how a number can look impressive or poor depending on one omitted assumption."),
+      ],
+    },
+    {
       id: "shor-small",
       heading: "Factoring in miniature: how the trick works on a small number",
       blocks: [
@@ -302,6 +329,19 @@ export const whyNeedQcLesson: Lesson = {
         p("Sometimes. A 637-fold reduction in steps for a million items is large on paper, but each quantum step may cost far more than a classical one, so the practical benefit depends on the hardware."),
         h3("Why not just build faster classical computers?"),
         p("We do, and they keep improving. But the table of 2ⁿ costs shows that for some problems, speeding up the machine by a thousand times only adds about ten to the size you can handle (since 2¹⁰ = 1,024)."),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: judging speed-up claims",
+      blocks: [
+        p("Use the five-question test and the numbers above. All answers were computed."),
+        check(
+          ["W1. For N = 1,000,000 items, compare the average classical checks with Grover iterations.", "Classical average N/2 = 500,000. Grover (π/4)√N = 785.4, so about 785 iterations. The ratio is about 637."],
+          ["W2. A job needs 3.6 × 10¹³ checks. If each Grover iteration takes one millisecond, how long does the search take?", "(π/4)√(3.6 × 10¹³) = 4.71 × 10⁶ iterations, at 1 ms each 4,712 seconds, about 78.5 minutes."],
+          ["W3. Why is quadratic speed-up less impressive than exponential speed-up?", "Because its advantage grows only like √N, and a quantum iteration is much slower than a classical check. It matters only for very large searches, unlike an exponential speed-up whose advantage grows without bound."],
+          ["W4. Name one problem where the quantum advantage is superpolynomial in theory, and one where it is only quadratic.", "Factoring (Shor) is superpolynomial in theory; unstructured search (Grover) is quadratic."],
+        ),
       ],
     },
     {

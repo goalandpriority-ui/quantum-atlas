@@ -275,6 +275,43 @@ export const interpLesson: Lesson = {
       ],
     },
     {
+      id: "chsh-numbers",
+      heading: "The Bell test with numbers: where 2.828 comes from",
+      blocks: [
+        p("Interpretations differ on what a quantum state is, but every interpretation must reproduce the same measured correlations. The CHSH form of the Bell test makes those correlations a single number, S. Alice picks one of two measurement angles, a₀ or a₁, and Bob picks b₀ or b₁. For the Bell state (|00⟩ + |11⟩)/√2, measuring along angles a and b in the x–z plane gives the correlation E(a, b) = cos(a − b). Then S = E(a₀,b₀) + E(a₀,b₁) + E(a₁,b₀) − E(a₁,b₁). Any theory in which the results are fixed in advance by hidden values obeys |S| ≤ 2."),
+        p("Choose the standard angles a₀ = 0, a₁ = π/2, b₀ = π/4, b₁ = −π/4. Then E(a₀,b₀) = cos(π/4) = 0.7071, E(a₀,b₁) = cos(π/4) = 0.7071, E(a₁,b₀) = cos(π/4) = 0.7071 and E(a₁,b₁) = cos(3π/4) = −0.7071. So S = 0.7071 + 0.7071 + 0.7071 + 0.7071 = 2.8284 = 2√2. I computed this numerically and it matches."),
+        table(
+          ["Theory", "Largest |S|"],
+          [
+            ["Pre-assigned values (local hidden variables)", "2"],
+            ["Quantum mechanics", "2.8284 (2√2)"],
+            ["Experiments, reported as violating the bound", "above 2, in several loophole-closing tests"],
+          ],
+          "CHSH bounds. The last row is a general statement about the experimental literature, which I did not open a source for here."),
+        p("Every interpretation in this lesson agrees on the value 2.828. They differ in what they say it means: that outcomes are created at measurement (Copenhagen-style views), that all outcomes occur in branches (Everett), or that there are non-local guiding influences (Bohm). Because they predict the same S, no Bell test can decide among them. This is one reason the choice is often called a matter of interpretation and not of experiment."),
+        h3("What the numbers rule out"),
+        p("What the test does rule out is a specific, popular picture: that each particle carries pre-written answers for every possible question, and that nothing travels between the particles. Giving up that picture, either by dropping locality or by dropping the assumption that measurement choices are independent of the system, is the price every interpretation pays in its own way."),
+      ],
+    },
+    {
+      id: "choose-interpretation",
+      heading: "How to choose among interpretations without a verdict",
+      blocks: [
+        p("Because the interpretations agree on every number, choosing among them is not a matter of experiment today. People choose on other grounds, and it helps to say which. I list common criteria as I understand the discussion, without taking a side."),
+        table(
+          ["Criterion", "Question it asks", "Where the views differ"],
+          [
+            ["Simplicity", "How many postulates and objects does the view need?", "Everett needs only the Schrödinger equation but many branches; Bohm needs particles plus a guiding wave"],
+            ["Locality", "Does it avoid influences faster than light?", "Bohm gives up locality; Everett keeps it in a sense"],
+            ["Determinism", "Does the same cause always give the same effect?", "Bohm and Everett are deterministic; Copenhagen-style views are not"],
+            ["Measurement", "Is measurement special or ordinary physics?", "Collapse views treat it as special; Everett treats it as ordinary"],
+            ["Testability", "Does it predict anything the others do not?", "Some collapse models predict small deviations, which experiments are probing"],
+          ],
+          "Criteria people use to compare interpretations. A summary of the discussion, not a ranking."),
+        p("For practical quantum computing the choice does not matter. The circuits, probabilities and error rates are the same under every view, which is why this site treats the interpretations as background and teaches the mathematics that all of them share. If you want to go further, work through the Bell numbers above, and then read a book that presents several views side by side, and notice which of the criteria in the table you find most persuasive."),
+      ],
+    },
+    {
       id: "faq",
       heading: "Questions people ask",
       blocks: [
@@ -332,6 +369,19 @@ export const interpLesson: Lesson = {
             ["“Everyone secretly agrees”", "The survey shows disagreement even among experts attending a foundations meeting."],
           ],
           "Misconceptions about interpretations."
+        ),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: the Bell test",
+      blocks: [
+        p("Use the CHSH numbers from this lesson. All values were computed."),
+        check(
+          ["B1. What is the CHSH value if all four correlations equal 0.7071 in magnitude and the sign pattern is +, +, +, −1 times the last?", "S = 0.7071 + 0.7071 + 0.7071 − (−0.7071) = 2.8284."],
+          ["B2. A source gives correlations E = 0.5 for the first three settings and −0.5 for the fourth. What is S, and does it break the classical bound?", "S = 0.5 + 0.5 + 0.5 − (−0.5) = 2.0, which equals the classical bound and does not violate it."],
+          ["B3. With a mixed Werner state of weight w, the best quantum S is 2.828 w. At what w does it drop to 2?", "w = 1/√2 = 0.7071."],
+          ["B4. Does a violation of the CHSH bound tell you which interpretation of quantum mechanics is right?", "No. All the interpretations in this lesson predict the same S, so the test rules out only local pre-assigned values, not any of the interpretations."],
         ),
       ],
     },

@@ -296,6 +296,70 @@ export const cryptoLesson: Lesson = {
       ],
     },
     {
+      id: "eve-numbers",
+      heading: "How many test bits catch an eavesdropper?",
+      blocks: [
+        p("In BB84, Eve who measures each qubit in a random basis and resends it causes a 25% error rate in the bits where Alice and Bob used the same basis. For each test bit, the chance that Eve goes unnoticed is therefore 3/4. After n independent test bits, the chance that she has not been detected is (3/4)ⁿ, and the chance that she has been detected is 1 − (3/4)ⁿ. These are my own arithmetic from that model."),
+        table(
+          ["Test bits n", "Chance Eve is caught"],
+          [
+            ["1", "0.2500"],
+            ["5", "0.7627"],
+            ["10", "0.9437"],
+            ["20", "0.9968"],
+            ["50", "0.9999994"],
+            ["100", "1 − 3.2 × 10⁻¹³"],
+          ],
+          "Detection probability for a full intercept-and-resend attack, from 1 − (3/4)ⁿ. My own calculation."),
+        p("To push the chance of missing her below one in a million you need n such that (3/4)ⁿ < 10⁻⁶, which gives n > ln(10⁻⁶)/ln(0.75) = 48.02, so 49 test bits. That is a small number, which is why the test overhead in BB84 is modest. Real systems also have natural noise from the channel and detectors, so they cannot tell Eve's errors from ordinary errors with a single threshold. They set a threshold above the natural error rate and discard the key if it is exceeded. The model above is the idealised, noise-free case."),
+        callout("What the number does not say", "Catching Eve with certainty tells you about this attack, in this model. It is not a proof that a real device is secure. Real implementations have flaws, such as imperfect single-photon sources and detector side channels, which are discussed in the real-world section of the lesson."),
+      ],
+    },
+    {
+      id: "otp-worked",
+      heading: "The one-time pad, worked with real bits",
+      blocks: [
+        p("The one-time pad is the cipher that QKD is designed to feed. It is simple enough to do by hand. Take the 8-bit message 01001000 (the letter H in ASCII) and the key 10110101. Encryption is XOR, bit by bit:"),
+        math([
+          "message  :  0 1 0 0 1 0 0 0",
+          "key      :  1 0 1 1 0 1 0 1",
+          "cipher   :  1 1 1 1 1 1 0 1",
+        ], "One-time pad encryption by XOR. A bit is 1 in the cipher exactly when the message bit and the key bit differ."),
+        p("To decrypt, XOR the cipher with the same key. 11111101 XOR 10110101 = 01001000, the original message. The security comes from three conditions: the key is random, as long as the message and never reused. If you reuse a key for two messages, XORing the two ciphers cancels the key and leaves the XOR of the two messages, which leaks information. That is why a key distribution method must deliver fresh key material for every message."),
+        h3("How much key a message needs"),
+        p("The key must be as long as the message. A 1-megabyte file needs 8 million key bits. If a QKD link produces a sifted and corrected key at, say, 1,000 secret bits per second (an illustrative figure, not a measured one), the file needs 8,000 seconds, about 2.2 hours, of key. For ordinary encrypted traffic, systems usually use QKD key to seed a shorter-key cipher such as AES instead of a one-time pad, which trades some of the information-theoretic security for practicality. I describe this as the common design and did not open a source on a specific deployment."),
+        p("Because of the length requirement, the secret key rate is a key figure of merit for any QKD system. The rate section of the lesson shows how loss reduces it, and the next table puts numbers on the key budget."),
+        table(
+          ["Message", "Size", "Key bits needed", "Time at 1,000 secret bits/s"],
+          [
+            ["A text message", "200 bytes", "1,600", "1.6 s"],
+            ["A photo", "2 MB", "16,000,000", "4.4 h"],
+            ["An hour of audio", "30 MB", "240,000,000", "2.8 days"],
+          ],
+          "Key needed for a one-time pad at an illustrative secret key rate. My own arithmetic; the rate is a round number chosen for illustration."),
+      ],
+    },
+    {
+      id: "grover-keys",
+      heading: "What quantum computers do to symmetric keys",
+      blocks: [
+        p("QKD is one response to the quantum threat. The other response is to understand what quantum computers can and cannot do to existing ciphers. For symmetric ciphers such as AES, the relevant algorithm is Grover's search, which finds a key among 2^k candidates in about (π/4)·2^(k/2) steps. This is the same quadratic speed-up as in the Grover lesson, so doubling the key length restores the margin. The table is my own arithmetic from that formula, with an illustrative speed of one microsecond per Grover iteration."),
+        table(
+          ["Key bits k", "Grover iterations", "Years at 1 µs per iteration"],
+          [
+            ["56", "2.1 × 10⁸", "6.7 × 10⁻⁶ (about 3.5 minutes)"],
+            ["64", "3.4 × 10⁹", "1.1 × 10⁻⁴ (about 56 minutes)"],
+            ["80", "8.6 × 10¹¹", "0.027 (about 10 days)"],
+            ["128", "1.4 × 10¹⁹", "4.6 × 10⁵"],
+            ["192", "6.2 × 10²⁸", "2.0 × 10¹⁵"],
+            ["256", "2.7 × 10³⁸", "8.5 × 10²⁴"],
+          ],
+          "Idealised Grover key search at one microsecond per iteration, my own arithmetic. Real error-corrected iterations would be far slower, and Grover does not parallelise as well as classical brute force."),
+        p("For 128-bit keys, the idealised cost is about 460,000 years even at a microsecond per iteration, and real error-corrected machines would be many times slower. For 256-bit keys it is hopeless. This is why the usual advice is that symmetric cryptography needs larger keys, not replacement. The picture for public-key schemes such as RSA is entirely different because Shor's algorithm breaks them in polynomial time, which is why the post-quantum section of the lesson matters."),
+        callout("Two different threats", "Shor's algorithm attacks public-key schemes and forces new algorithms. Grover's algorithm attacks symmetric keys and is answered by longer keys. Keeping the two separate avoids most of the confusion in news stories."),
+      ],
+    },
+    {
       id: "mistakes",
       heading: "Common misconceptions",
       blocks: [
@@ -311,6 +375,19 @@ export const cryptoLesson: Lesson = {
             ["The 25% error rate is the threshold", "25% is the error from full intercept-and-resend. Security is lost at about 11% for BB84 in the standard analysis."],
           ],
           "Misconceptions about quantum cryptography."
+        ),
+      ],
+    },
+    {
+      id: "extra-check",
+      heading: "Extra practice: key bits and detection",
+      blocks: [
+        p("Check your understanding of the numbers in this lesson. All answers were computed in Python."),
+        check(
+          ["C1. How many test bits are needed to catch a full intercept-and-resend attack with probability at least 99.9%?", "We need (3/4)ⁿ ≤ 0.001, so n ≥ ln(0.001)/ln(0.75) = 24.01, which means 25 test bits."],
+          ["C2. Alice and Bob test 10 bits and find no errors. How likely is it that a full intercept-and-resend attack went unnoticed?", "(3/4)¹⁰ = 0.0563, about 5.6%. Ten clean test bits are good evidence but not decisive, which is why real protocols use many more."],
+          ["C3. A one-time-pad message has 4,000 bits. How many key bits are needed, and what happens if the key is used for a second message?", "4,000 key bits, one per message bit. Reusing the key lets an attacker XOR the two ciphertexts, which cancels the key and leaves the XOR of the two messages, leaking information about both."],
+          ["C4. A Grover search against a 64-bit key needs about how many iterations?", "(π/4) × 2³² = 3.37 × 10⁹ iterations. At one microsecond each that is about 56 minutes in the idealised model, which is why 64-bit keys are not safe against a large quantum machine."],
         ),
       ],
     },
