@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { learningLevels } from "@/lib/content/learning";
+import ProgressSummary from "@/components/ProgressSummary";
+import DoneBadge from "@/components/DoneBadge";
 
 export const metadata = {
   title: "Quantum Learning Center | QuantumAtlas",
@@ -7,6 +9,7 @@ export const metadata = {
 };
 
 export default function LearnIndexPage() {
+  const allSlugs = learningLevels.flatMap((l) => l.articles.filter((a) => a.available).map((a) => a.slug));
   return (
     <div className="max-w-content mx-auto px-6 py-14">
       <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">
@@ -19,6 +22,8 @@ export default function LearnIndexPage() {
         A structured path through quantum computing — from your first qubit
         to advanced algorithms and hardware. Each level builds on the last.
       </p>
+
+      <ProgressSummary slugs={allSlugs} />
 
       <div className="space-y-10">
         {learningLevels.map((level) => (
@@ -34,8 +39,9 @@ export default function LearnIndexPage() {
                   <Link
                     key={article.slug}
                     href={`/learn/${article.slug}`}
-                    className="block rounded-xl border border-line bg-surface p-5 hover:border-quantum hover:shadow-[0_4px_20px_-8px_rgba(52,84,209,0.35)] transition-all"
+                    className="relative block rounded-xl border border-line bg-surface p-5 hover:border-quantum hover:shadow-[0_4px_20px_-8px_rgba(52,84,209,0.35)] transition-all"
                   >
+                    <DoneBadge slug={article.slug} />
                     <h3 className="font-serif text-lg font-semibold text-ink mb-2">
                       {article.title}
                     </h3>
