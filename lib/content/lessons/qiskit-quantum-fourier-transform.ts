@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const qiskitQftLesson: Lesson = {
   slug: "qiskit-quantum-fourier-transform",
@@ -207,6 +208,144 @@ export const qiskitQftLesson: Lesson = {
           ],
           "From my simulation with a fixed random seed. Fidelity is |⟨full|approx⟩|² for the same input. Random states are a rough test; an algorithm may be more or less sensitive than this average suggests."),
         p("The pattern is clear: dropping the smallest angles costs little. Keeping gaps up to 4 retains 22 of 28 phase gates and an average fidelity near 0.99. Keeping only nearest neighbours loses almost everything. This is the idea behind approximate QFTs used to save gates on real machines, and the trade-off is yours to choose by testing."),
+      ],
+    },
+    {
+      id: "run-first",
+      heading: "See the QFT find a period in your browser",
+      blocks: [
+        p("The most useful thing the quantum Fourier transform does is turn a hidden period into a peak you can measure. Before we write more code, watch it happen. Each widget prepares a state with a repeating pattern, applies a three-qubit QFT built from Hadamard gates, controlled phase rotations and a final swap, and measures. The strings use Qiskit's convention: qubit 0 is the rightmost bit, so 100 means the value 4."),
+        h3("A pattern that repeats every 2"),
+        C.qftPeriod2,
+        h3("A pattern that repeats every 4"),
+        C.qftPeriod4,
+        p("The two results fit a simple rule. If the input is spread evenly over values spaced r apart, the output has spikes spaced N/r apart, where N = 2ⁿ is the number of values. For N = 8 and r = 2 the spikes are at multiples of 4. For r = 4 they are at multiples of 2. Longer period in, finer spacing out. A measurement returns one of the spikes, and from its position you read off N/r and so r. That is the whole idea behind the use of the QFT in Shor's algorithm."),
+        callout("A caution about what you see", "Each shot gives only one of the spikes, never the full pattern. In the period-2 case you see either 000 or 100 in any single run. Information about the period is in which values are possible, not in any one outcome, so the algorithms repeat the run and combine the results."),
+      ],
+    },
+    {
+      id: "two-qubit-hand",
+      heading: "The two-qubit QFT as an explicit matrix",
+      blocks: [
+        p("The best way to trust the circuit is to see the matrix it implements. For two qubits N = 4 and the QFT is the matrix whose entry in row k and column j is ω^(jk)/√N with ω = e^(2πi/4) = i. Writing out the powers of i gives:"),
+        math([
+          "F₄ = (1/2) ×",
+          "  [ 1   1   1   1 ]",
+          "  [ 1   i  −1  −i ]",
+          "  [ 1  −1   1  −1 ]",
+          "  [ 1  −i  −1   i ]",
+        ], "The 4 × 4 quantum Fourier transform. Row k, column j holds i^(jk) divided by 2. My own calculation, checked with NumPy."),
+        example("Apply F₄ to the basis state |01⟩ (the value 1)", "The state |1⟩ as a vector is [0, 1, 0, 0], so the result is the second column of the matrix.", "That column is (1/2)·[1, i, −1, −i].", "Every output value has probability |1/2|² = 1/4. A basis state gives a flat distribution, as expected, since a perfectly sharp value has no definite frequency.", "The information is not in the probabilities but in the phases: i, −1, −i step around a quarter-turn each, which is the signature of frequency 1."),
+        example("Apply F₄ to the equal superposition of 0 and 2", "The input is (|0⟩ + |2⟩)/√2 = [1, 0, 1, 0]/√2, which has period 2.", "Add columns 0 and 2: (1/2)[1, 1, 1, 1] + (1/2)[1, −1, 1, −1] = [1, 0, 1, 0].", "Divide by √2: [1/√2, 0, 1/√2, 0].", "Outputs 0 and 2 each have probability 1/2, and 1 and 3 never appear. Spacing N/r = 4/2 = 2, as the rule predicts."),
+        p("In both examples the transform is just matrix arithmetic. The circuit's job is to implement this matrix with few gates, which for two qubits needs two Hadamard gates, one controlled phase gate with angle π/2 and one swap."),
+        h3("The phases are the content"),
+        p("In the first example every probability is 1/4, so a measurement would learn nothing. That is a reminder that a single QFT followed by a measurement is useful only on states that already have a periodic structure. Inside Shor's algorithm and phase estimation, the earlier steps prepare exactly that structure, and the QFT is the final step that converts it into something readable."),
+      ],
+    },
+    {
+      id: "no-divide",
+      heading: "When the period does not divide the size",
+      blocks: [
+        p("The clean spikes above appeared because the period divided N exactly. Real problems are rarely so kind. If N = 16 and the period is 3, the spacing N/r = 5.33 is not an integer, and the spikes are blurred across neighbouring values. I computed the QFT of an equal superposition of the values 1, 4, 7, 10 and 13 on four qubits, a pattern with period 3, using NumPy."),
+        table(
+          ["Output value", "Probability", "Output value", "Probability"],
+          [
+            ["0", "0.3125", "8", "0.0125"],
+            ["1", "0.0015", "9", "0.0174"],
+            ["2", "0.0021", "10", "0.0729"],
+            ["3", "0.0040", "11", "0.2271"],
+            ["4", "0.0125", "12", "0.0125"],
+            ["5", "0.2271", "13", "0.0040"],
+            ["6", "0.0729", "14", "0.0021"],
+            ["7", "0.0174", "15", "0.0015"],
+          ],
+          "QFT of a period-3 pattern on 16 values (N = 16). My own NumPy calculation. The probabilities sum to 1."),
+        p("There are three main peaks: one at 0, and two near 16/3 = 5.33 and 2 × 16/3 = 10.67, at the values 5 and 11, with a smaller shoulder at 6 and 10. Together the three peaks carry 0.3125 + 0.2271 + 0.2271 = 0.7667 of the probability, and the rest is spread thinly. A measurement at 5 or 11 gives a number from which the fraction 5/16 or 11/16 is close to 1/3 and 2/3, and a continued-fraction step recovers the denominator 3."),
+        math([
+          "5 / 16 = 0.3125 ≈ 1/3",
+          "11 / 16 = 0.6875 ≈ 2/3",
+          "peak mass: 0.3125 + 0.2271 + 0.2271 = 0.7667",
+        ], "My own check: the measured value divided by N approximates a multiple of 1/r."),
+        p("This is why Shor's algorithm uses more qubits than strictly needed for N: extra precision makes the peaks sharper and makes the continued-fraction step reliable. It is also why the algorithm is probabilistic and needs a few repetitions."),
+      ],
+    },
+    {
+      id: "cost",
+      heading: "What the QFT costs, and why the number matters",
+      blocks: [
+        p("On n qubits the standard QFT uses n Hadamard gates and n(n − 1)/2 controlled phase gates, so n(n + 1)/2 gates before the final swaps, which add another ⌊n/2⌋ swap gates. The classical fast Fourier transform on 2ⁿ numbers takes about n·2ⁿ operations. Compare the two."),
+        table(
+          ["n (qubits)", "Values N = 2ⁿ", "QFT gates, n(n + 1)/2", "Classical FFT, about n·2ⁿ operations"],
+          [
+            ["3", "8", "6", "24"],
+            ["10", "1,024", "55", "10,240"],
+            ["20", "1,048,576", "210", "20,971,520"],
+            ["30", "1.07 × 10⁹", "465", "3.2 × 10¹⁰"],
+            ["50", "1.1 × 10¹⁵", "1,275", "5.6 × 10¹⁶"],
+          ],
+          "Gate counts for the QFT against operation counts for a classical FFT. My own arithmetic."),
+        p("The gap looks dramatic, and it is, but it needs two caveats. First, the QFT acts on a quantum state, and you cannot read out all 2ⁿ amplitudes, so it does not replace the FFT when you want the full spectrum of a given list of numbers. Second, loading that list into a quantum state is itself costly, as we discuss in our lesson on whether quantum computers replace classical ones. The QFT shines when the state is created by an algorithm and the readout is a single useful number, as in period finding."),
+        h3("The tiny rotations"),
+        p("The controlled phase gates have angles π/2, π/4, π/8 and so on, halving each time as the distance between the qubits grows. For a 2048-qubit register, which is the size of one counting register in some Shor estimates, the last angles are π/2²⁰⁴⁷, a number far smaller than any hardware can set. Real implementations therefore drop the smallest rotations. The next section measures how much accuracy this costs."),
+      ],
+    },
+    {
+      id: "approx-experiment",
+      heading: "An experiment: how much can you drop?",
+      blocks: [
+        p("To quantify the approximate QFT I wrote a NumPy simulation of the eight-qubit transform. It builds the circuit with an optional cut-off: controlled phase gates between qubits further apart than m positions are omitted. For each cut-off it compares the output with the exact QFT on 200 random states and reports the average and the worst overlap. The overlap |⟨exact|approx⟩|² is 1 for a perfect match. This is my own code and my own numbers, not from a paper."),
+        table(
+          ["Cut-off m (maximum qubit distance kept)", "Gate count (n = 8)", "Average overlap", "Worst overlap in 200 trials"],
+          [
+            ["1", "15", "0.2152", "0.1383"],
+            ["2", "21", "0.7278", "0.6772"],
+            ["3", "26", "0.9428", "0.9249"],
+            ["4", "30", "0.9902", "0.9873"],
+            ["5", "33", "0.9987", "0.9983"],
+            ["7 (exact)", "36", "1.0000", "1.0000"],
+          ],
+          "Approximate QFT on 8 qubits against the exact transform, averaged over 200 random states. My own NumPy experiment."),
+        p("Dropping the rotations at distance 5 or more removes only 3 of 36 gates and leaves an average overlap of 0.9987. Keeping only distance 1 has 15 gates and fails badly, with an average overlap of 0.22. The accuracy improves quickly as m grows, which is the reason approximate QFTs are used: you can cut a surprising fraction of the gates with a small loss."),
+        callout("Random states are a harsh test", "I tested with random states because they exercise every part of the transform. For a structured input such as the periodic states used in Shor's algorithm the errors can be smaller. I did not test that, so the table is a conservative guide, not a guarantee."),
+        p("The scaling is the useful lesson. A cut-off m of about log₂ n, or a small multiple, is often sufficient for a target accuracy, which brings the gate count from order n² down to order n·log n. For a 2048-qubit register that is the difference between two million controlled phase gates and a few tens of thousands. I did not open a source quantifying the cut-off needed in a specific Shor estimate, so treat the sentence about log n as the standard form of the argument and not a measured figure."),
+      ],
+    },
+    {
+      id: "context",
+      heading: "The QFT in context: inverse transforms and bit order",
+      blocks: [
+        p("Two practical points trip people up when they move from this lesson to real algorithms."),
+        h3("The inverse QFT is what phase estimation uses"),
+        p("In quantum phase estimation, the counting register accumulates a phase pattern through controlled powers of an operator, and the inverse QFT converts it into the binary digits of the phase. The inverse transform is the same circuit run backwards, with each controlled phase angle negated. In the period-finding view above, you apply the forward transform to a state with a period and read a spike. In the phase-estimation view, you apply the inverse transform to a state with a phase ramp and read the binary value. Both are the same mathematics seen from the two sides, and which one an algorithm needs depends on whether it starts from a periodic pattern or from a phase ramp."),
+        h3("Bit order again"),
+        p("The textbook QFT circuit produces its output qubits in reverse order, which is why the swaps at the end are there. Qiskit's own library QFT includes the swaps by default, but you can switch them off, and some algorithms skip them and fix the bit order afterwards. If your output looks like the right answer with the bits reversed, a missing or doubled swap layer is the cause. The widgets above include the swaps and use the same bit order as Qiskit's printed strings."),
+        h3("Summary"),
+        ul(
+          "The QFT maps a periodic input to spikes spaced N/r apart, which is how a period is read out.",
+          "The gate count is n(n + 1)/2 before swaps, far fewer than the classical FFT operations, but the output cannot be read out in full.",
+          "If the period does not divide N, the spikes blur, and extra qubits plus a continued-fraction step recover the period.",
+          "Dropping the smallest rotations costs little accuracy and cuts the gate count, as the experiment above shows for eight qubits.",
+        ),
+      ],
+    },
+    {
+      id: "unit-tests",
+      heading: "Four tests for your own QFT circuit",
+      blocks: [
+        p("If you write a QFT circuit yourself, whether in Qiskit, Cirq or by hand, you need a way to know it is right. These four tests catch almost every common bug. They use only statements derived above, and I checked the numerical ones with NumPy, including a comparison with NumPy's own inverse FFT."),
+        table(
+          ["Test", "What to do", "Expected result"],
+          [
+            ["1. Zero state", "Apply the QFT to |0…0⟩ and measure", "A flat distribution: every value has probability 1/N"],
+            ["2. Period", "Prepare an equal superposition of values 0, 2, 4, 6 on three qubits, apply the QFT, measure", "Only 0 and 4 appear, each near 50%"],
+            ["3. Matrix", "Compare the circuit's unitary with the matrix whose entries are ω^(jk)/√N, with ω = e^(2πi/N)", "Equal up to numerical rounding, including the bit order"],
+            ["4. Inverse", "Apply the QFT and then its inverse to a random state", "The original state returns, with overlap 1"],
+          ],
+          "Four tests for a QFT circuit. Tests 2 and 3 are the ones that catch bit-order mistakes."),
+        p("Test 3 has a useful shortcut. The QFT matrix defined with a positive exponent equals √N times NumPy's inverse FFT, because NumPy's inverse transform uses a positive exponent and divides by N. I confirmed this numerically for N = 8 on a random complex vector. If your circuit's unitary matches this matrix, it is correct. If it matches the matrix with its rows in bit-reversed order, you are missing the final swaps. If it matches the complex conjugate, you used the wrong sign for the phase angles, which is in effect the inverse transform."),
+        callout("Why test 2 is the most informative", "A flat distribution in test 1 is easy to get by accident, since many wrong circuits also give a flat output. Test 2 has a definite answer that depends on the correct angles and the correct bit order, so it is the first to fail when something is wrong. The widget at the top of this lesson is exactly this test."),
+        h3("A note on global phase"),
+        p("When you compare unitaries, remember that two circuits can differ by a global phase and still implement the same operation. For the QFT built from the standard gates the match is exact, but if you build it from a library with different conventions, compare the unitaries up to a global phase: check that the absolute value of the normalised trace of one times the conjugate transpose of the other equals 1."),
       ],
     },
     {

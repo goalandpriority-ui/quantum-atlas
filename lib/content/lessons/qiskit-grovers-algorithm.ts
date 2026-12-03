@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const qiskitGroverLesson: Lesson = {
   slug: "qiskit-grovers-algorithm",
@@ -271,6 +272,85 @@ export const qiskitGroverLesson: Lesson = {
           "Exact probabilities from my simulation. Best choice: k = 3 for four qubits (formula (π/4)√16 = 3.14) and k = 4 for five qubits ((π/4)√32 = 4.44, rounded down here because k = 4 gives 0.9992 while k = 5 gives 0.8596)."),
         p("For five qubits the formula’s value of 4.44 rounds to 4, and the table confirms that 4 is the best whole number: 0.9992, nearly certain. Going to 5 or 6 iterations visibly loses ground. The rule is a good guide, and for small N it is worth checking the exact sine formula before you decide."),
         callout("Cost grows with the multi-controlled gate", "A controlled-Z on many qubits is not a single native gate on real devices. It is broken into many one- and two-qubit gates, and the number grows with the number of controls. This is one reason that Grover circuits on real hardware are much deeper than the diagrams suggest."),
+      ],
+    },
+    {
+      id: "run-first",
+      heading: "Run Grover's algorithm in your browser",
+      blocks: [
+        p("Here are three small searches you can run right now on this site's simulator. The marked item is the bitstring 101 for three qubits and 11 for two. As always, predict the result before pressing Run. The strings follow Qiskit's bit order, with qubit 0 as the rightmost bit."),
+        h3("Four items, one iteration"),
+        C.grover2q,
+        h3("Eight items: one, two and three iterations"),
+        C.grover1,
+        C.grover2,
+        C.grover3,
+        p("Compare the three eight-item runs. One iteration finds 101 about 78 percent of the time, two iterations about 94.5 percent, and three iterations only about 33 percent. More work made the answer worse. This surprises people the first time, and it is the most important practical fact about Grover's algorithm: you must stop at the right iteration."),
+      ],
+    },
+    {
+      id: "success-table",
+      heading: "The success probability, exactly",
+      blocks: [
+        p("With one marked item among N, define the angle θ by sin θ = 1/√N. After k iterations the probability of measuring the marked item is sin²((2k + 1)θ). The state moves around a circle by 2θ per iteration, and the probability is the squared height of the state on the marked axis, so it climbs to a peak and then falls again. The table lists the values I computed from this formula."),
+        table(
+          ["Items N", "θ (radians)", "k = 0", "k = 1", "k = 2", "k = 3", "k = 4", "k = 5"],
+          [
+            ["4", "0.5236", "0.2500", "1.0000", "0.2500", "0.2500", "", ""],
+            ["8", "0.3614", "0.1250", "0.7813", "0.9453", "0.3301", "0.0122", ""],
+            ["16", "0.2527", "0.0625", "0.4727", "0.9084", "0.9613", "0.5817", "0.1255"],
+            ["64", "0.1253", "0.0156", "0.1348", "0.3439", "0.5914", "0.8164", "0.9635"],
+          ],
+          "Success probability sin²((2k + 1)θ) for one marked item. My own calculation from the formula; empty cells are beyond the useful range."),
+        p("For N = 4 one iteration gives probability exactly 1, because θ = 30 degrees and the state lands on the marked axis at 90 degrees. For N = 8 the best choice is k = 2, with probability 0.9453, and for N = 16 the best is k = 3 at 0.9613. For N = 64 the best is k = 6, probability 0.9966."),
+        math([
+          "optimal k ≈ (π / 4)·√N − 1/2, rounded down",
+          "N = 8:   (π/4)·2.83 = 2.22  →  k = 2",
+          "N = 64:  (π/4)·8    = 6.28  →  k = 6",
+          "N = 1,048,576:  (π/4)·1024 = 804.25  →  k = 804, success 1.0000",
+        ], "The number of iterations grows as the square root of N. My own arithmetic; for N = 2²⁰ the probability rounds to 1.0000 at four decimals."),
+        p("A million items need about 804 iterations, where a classical search needs about half a million checks on average. This is the quadratic speed-up in numbers. Notice also how the gain grows: at N = 64 the quantum side takes 6 iterations against 32 classical checks on average, a saving of about five times, and at N = 2²⁰ the saving is more than six hundred times, consistent with √N growth."),
+      ],
+    },
+    {
+      id: "noise-study",
+      heading: "What noise does: stop earlier",
+      blocks: [
+        p("The ideal table assumes perfect gates. On real hardware each gate adds a small chance of error, and each Grover iteration is long, because the three-qubit oracle and diffuser both contain a Toffoli-type gate. To see how this plays out, I wrote a NumPy density-matrix simulation of the three-qubit search. The Toffoli is decomposed into six CNOT gates plus single-qubit gates in the standard way, and I checked numerically that the decomposition equals the Toffoli. After every gate the simulation applies depolarising noise with probability p on the qubits that the gate touched. This is a simple generic model, not a model of a specific device, and the code is mine, not Qiskit."),
+        table(
+          ["Iterations k", "Total gates", "CNOT gates", "p = 0", "p = 0.001", "p = 0.005", "p = 0.01", "p = 0.02"],
+          [
+            ["1", "51", "12", "0.7812", "0.7499", "0.6387", "0.5271", "0.3711"],
+            ["2", "99", "24", "0.9453", "0.8741", "0.6467", "0.4582", "0.2629"],
+            ["3", "147", "36", "0.3301", "0.3088", "0.2447", "0.1961", "0.1511"],
+          ],
+          "Probability of reading the marked item 101 on three qubits with depolarising noise p after every gate. My own density-matrix simulation. Gate counts include the Toffoli decompositions."),
+        p("Read across the rows. With perfect gates, two iterations are best. At p = 0.001 two iterations still win, 0.874 against 0.750. At p = 0.005 they are about equal, 0.647 against 0.639. At p = 0.01 one iteration is better, 0.527 against 0.458, and at p = 0.02 it is better again, 0.371 against 0.263. The optimal number of iterations under noise is smaller than the ideal number, and it shrinks as the noise grows. The second iteration doubles the gate count, so it adds more error than the extra amplitude is worth."),
+        callout("The practical rule", "On a noisy device the best Grover depth is not the textbook one. Try fewer iterations and measure. A search with a million items needs about 800 iterations ideally, and each contains an oracle and a diffuser, so noisy hardware cannot run it at all without error correction. This is one reason Grover's algorithm is regarded as a fault-tolerant-era algorithm."),
+        p("The gate counts also show how expensive the Toffoli is. One iteration for eight items uses 12 CNOT gates, all from the two Toffoli gates in the oracle and diffuser. A circuit built from a native three-qubit gate, on hardware that has one, would be shorter, but most superconducting devices need the decomposition. Our lesson on transpilation shows how a compiler chooses it."),
+      ],
+    },
+    {
+      id: "unknown-m",
+      heading: "When you do not know how many items are marked",
+      blocks: [
+        p("The formula above assumes exactly one marked item. With M marked items among N, the angle becomes sin θ = √(M/N), and the best number of iterations is about (π/4)·√(N/M). If M is not known in advance you cannot choose k correctly, and running too many iterations can lower the success probability just as in the example above."),
+        p("There are two standard ways around this, which I describe from general knowledge and not from a source I opened for this lesson. The first is to estimate M with quantum counting, which uses phase estimation on the Grover iterate and costs about √N queries. The second is to run Grover with randomly chosen iteration counts that grow gradually, checking each result with the oracle, which finds a marked item in order √(N/M) queries without knowing M. Either way the total cost stays on the order of √(N/M)."),
+        example("Two marked items among 8", "Now sin θ = √(2/8) = 1/2, so θ = 30 degrees (0.5236 radians).", "After one iteration the probability of landing on a marked item is sin²(3 × 30°) = sin²(90°) = 1.", "The best choice is therefore one iteration, not two.", "Running two iterations gives sin²(150°) = 0.25, a clear drop. The same circuit with the wrong k fails."),
+        p("This example is the same arithmetic as the four-item case, because two marked items among eight is the same ratio as one among four. The lesson is that the correct iteration count depends on the fraction of marked items, and that is exactly the quantity that is often unknown."),
+      ],
+    },
+    {
+      id: "summary",
+      heading: "Summary",
+      blocks: [
+        ul(
+          "The success probability after k iterations is sin²((2k + 1)θ) with sin θ = √(M/N), so it rises and then falls.",
+          "The best number of iterations is about (π/4)·√(N/M). For N = 8 and one marked item it is 2, and a third iteration drops the probability to 0.33.",
+          "Under gate noise the best number of iterations is smaller than the ideal one, as the simulation above shows for three qubits.",
+          "A quadratic speed-up needs very large N to matter in time, which is why it is expected on error-corrected machines.",
+          "Always compare your Qiskit result with the exact simulation or with the widget on this page before blaming the device.",
+        ),
       ],
     },
     {

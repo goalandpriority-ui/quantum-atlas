@@ -1,5 +1,6 @@
 import type { Lesson } from "../lessonTypes";
 import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { C } from "../circuits";
 
 export const qiskitDjBvLesson: Lesson = {
   slug: "qiskit-deutsch-jozsa-bernstein-vazirani",
@@ -204,6 +205,169 @@ export const qiskitDjBvLesson: Lesson = {
           "On a noisy device, the guarantee of a perfect result goes away. The more qubits and gates, the more errors."
         ),
         p("So why teach them? Because they are the smallest clear examples of three ideas used by every later algorithm: phase kickback, interference through Hadamard layers, and the idea that a quantum computer can extract a global property of a function from a single call. Shor’s algorithm and the Quantum Fourier Transform lesson that follows this one use the same ingredients."),
+      ],
+    },
+    {
+      id: "run-first",
+      heading: "Run the circuits in your browser first",
+      blocks: [
+        p("Before you write any Qiskit, it helps to see these circuits behave. The widgets below run on this site's own simulator, with no installation, and they use the same gates as the Qiskit code in this lesson. Each one asks you to predict the result before you press Run. Remember that the displayed bitstrings follow the Qiskit convention, with qubit 0 as the rightmost bit."),
+        h3("Bernstein–Vazirani with the secret 101"),
+        C.bv,
+        h3("Deutsch–Jozsa: a constant function"),
+        C.djConstant,
+        h3("Deutsch–Jozsa: a balanced function"),
+        C.djBalanced,
+        p("Compare the last two. The only difference between the circuits is the oracle: nothing in the constant case and two CNOT gates in the balanced one. The readout differs in every single shot, 00 against 11, which is what makes one run enough to decide."),
+        callout("Why measure only the inputs", "The ancilla qubit holds the oracle's output and is left in the minus state. It carries no useful information at the end, so we leave it unmeasured. In the widget this is set by choosing which qubits to read out."),
+      ],
+    },
+    {
+      id: "by-hand",
+      heading: "Two calculations by hand",
+      blocks: [
+        p("A good test of understanding is to follow the amplitudes yourself. We do one small case of each algorithm with two input qubits. The ancilla is in the minus state throughout, so the oracle acts as a sign flip on the inputs and we can ignore the ancilla and track only the two input qubits."),
+        h3("Bernstein–Vazirani with s = 11"),
+        example("Tracking the amplitudes", "Start with the inputs in |00⟩ and apply H to both: the state is (1/2)(|00⟩ + |01⟩ + |10⟩ + |11⟩).", "The function is f(x) = x₀ ⊕ x₁, because s = 11 selects both bits. The oracle multiplies each term by (−1)^f(x).", "f(00) = 0, f(01) = 1, f(10) = 1, f(11) = 0, so the signs are +, −, −, +.", "The state is now (1/2)(|00⟩ − |01⟩ − |10⟩ + |11⟩).", "Apply H to both qubits again. The amplitude of |11⟩ after the last layer is (1/4)·Σₓ (−1)^(x·11)·(−1)^f(x) where x·11 = x₀ ⊕ x₁ is the same bit as f(x).", "So every term is (−1)^(f)·(−1)^(f) = +1, and the sum of the four terms is 4. The amplitude is (1/4)·4 = 1.", "All the probability sits on |11⟩, so the measurement returns 11 with certainty. The hidden string is 11."),
+        p("The reason is visible in the exponent: the second layer of Hadamards multiplies each term by (−1)^(x·y) for the output y, and when y equals the secret s the two signs cancel everywhere, so all terms add. For any other y the signs disagree on half the terms and they sum to zero."),
+        h3("Deutsch–Jozsa with a constant function"),
+        example("Tracking the amplitudes", "After the first layer of H gates the inputs are (1/2)(|00⟩ + |01⟩ + |10⟩ + |11⟩).", "For a constant function f = 0, the oracle multiplies every term by +1, so nothing changes. For f = 1 it multiplies every term by −1, which is a global phase.", "The second layer of H maps (1/2)Σₓ|x⟩ back to |00⟩ exactly.", "The amplitude of |00⟩ is therefore 1 (or −1 for f = 1), and the probability of reading 00 is 1."),
+        h3("Deutsch–Jozsa with a balanced function"),
+        example("Tracking the amplitudes", "Take f(x) = x₀ ⊕ x₁, which is balanced: f is 1 on exactly two of the four inputs.", "The state after the oracle is (1/2)(|00⟩ − |01⟩ − |10⟩ + |11⟩), the same state as in the Bernstein–Vazirani calculation above.", "The amplitude of |00⟩ after the final H layer is (1/4)(1 − 1 − 1 + 1) = 0.", "So reading 00 is impossible, which is the signature of a balanced function."),
+        p("Notice that the balanced example is the same circuit as Bernstein–Vazirani with s = 11. That is not a coincidence. The function x₀ ⊕ x₁ is both balanced and linear, so both algorithms apply, and each reads out the answer that it is built to find: DJ says not constant, BV reports the string 11."),
+      ],
+    },
+    {
+      id: "query-counts",
+      heading: "Counting queries: quantum, deterministic and randomised",
+      blocks: [
+        p("The speed-up claims in textbooks are about the number of oracle queries. Let us tabulate them carefully, because the comparison depends on which classical algorithm you have in mind."),
+        table(
+          ["Input bits n", "BV classical queries", "BV quantum queries", "DJ deterministic classical, worst case", "DJ quantum queries"],
+          [
+            ["2", "2", "1", "3", "1"],
+            ["3", "3", "1", "5", "1"],
+            ["5", "5", "1", "17", "1"],
+            ["10", "10", "1", "513", "1"],
+            ["20", "20", "1", "524,289", "1"],
+          ],
+          "Query counts from the formulas n for BV and 2^(n−1) + 1 for deterministic DJ. My own arithmetic."),
+        p("For Bernstein–Vazirani the classical cost is n, so the quantum saving is a factor of n, which is real but modest. For Deutsch–Jozsa the deterministic classical cost explodes, but that comparison is unfair to classical computing, because a randomised algorithm can do far better."),
+        h3("A randomised classical algorithm for DJ"),
+        p("Suppose the function is promised to be constant or balanced. Query k random inputs. If any two answers differ, the function is certainly balanced. If all k answers agree, guess constant. A constant function always passes, and a balanced function fools the test only if all k answers happen to agree. Sampling with replacement, the probability of that is 2·(1/2)^k, because the answers must all be 0 or all be 1."),
+        table(
+          ["Queries k", "Probability of a wrong answer on a balanced function"],
+          [
+            ["1", "1 (a single query tells you nothing)"],
+            ["2", "0.5"],
+            ["3", "0.25"],
+            ["5", "0.0625"],
+            ["10", "0.00195"],
+            ["20", "0.0000019"],
+          ],
+          "Error probability of the randomised test, 2·(1/2)^k. My own calculation."),
+        p("Ten queries already push the error below two parts in a thousand, independent of n. So the practical separation between DJ and a randomised classical algorithm is at most a few queries, and no exponential. The quantum algorithm gives certainty with one query, which is elegant, but the proven exponential gap is between quantum and deterministic classical only."),
+        callout("What to take away", "Deutsch–Jozsa is a teaching result about what a single query can do, and an honest statement of its speed-up always names the comparison class: deterministic classical, randomised classical or both."),
+      ],
+    },
+    {
+      id: "noise-study",
+      heading: "What noise does to these circuits",
+      blocks: [
+        p("The textbook results are for perfect gates. Real devices make errors, and these circuits are a good first test because the correct answer is known. I wrote a small NumPy density-matrix simulation for this lesson. After every gate it applies depolarising noise with probability p: a random non-identity Pauli error on the qubits the gate touched. For two-qubit gates the error is chosen from the fifteen non-identity two-qubit Paulis. This is a simple model and not a model of any particular device. It is my own code, run in NumPy, and not Qiskit."),
+        table(
+          ["Gate error p", "BV, s = 101 (4 qubits, 10 gates): P(correct)", "DJ balanced, 2 inputs (3 qubits, 10 gates): P(read 11)"],
+          [
+            ["0", "1.0000", "1.0000"],
+            ["0.001", "0.9934", "0.9947"],
+            ["0.01", "0.9357", "0.9482"],
+            ["0.02", "0.8757", "0.8994"],
+            ["0.05", "0.7200", "0.7696"],
+            ["0.10", "0.5263", "0.6011"],
+          ],
+          "My own density-matrix simulation with depolarising noise after every gate. Not Qiskit, and not a model of a specific device."),
+        p("Read the table as a rule of thumb. With ten gates and a one percent error per gate, the chance of a correct answer is about 94 percent, close to the crude estimate (1 − p)^10 = 0.904 that treats every error as fatal. The actual number is a bit higher because some errors do not change the outcome, for instance a Z error on a qubit just before it is measured in the standard basis. As p grows, the success probability falls towards the 1/8 chance of a random three-bit guess for the BV case, though at p = 0.1 it is still 0.53."),
+        math([
+          "(1 − 0.01)^10 = 0.9044",
+          "(1 − 0.001)^10 = 0.9900",
+          "(1 − 0.05)^10 = 0.5987",
+        ], "Crude independent-error estimates for ten gates. They are lower bounds on success in this model, which the simulated values exceed."),
+        p("The practical lessons are two. First, use these circuits as a smoke test on a real device: if BV on three or four qubits does not return the secret most of the time, something is wrong with the transpilation or the device. Second, increase n and you will see the success probability fall, because the circuit has more gates and more chances for error. The CNOT gates are usually the largest error source, so a secret with many ones is harder than one with a few."),
+      ],
+    },
+    {
+      id: "scaling",
+      heading: "Gate counts and what grows with n",
+      blocks: [
+        p("For Bernstein–Vazirani with n input bits, the circuit uses one X gate, 2n + 1 Hadamard gates in total counting the ancilla's, and one CNOT for each 1 in the secret, so between 0 and n CNOTs. Measurement adds n readouts."),
+        table(
+          ["n", "Hadamards", "X gates", "CNOTs (worst case s = all ones)", "Total gates, worst case"],
+          [
+            ["3", "7", "1", "3", "11"],
+            ["5", "11", "1", "5", "17"],
+            ["10", "21", "1", "10", "32"],
+            ["20", "41", "1", "20", "62"],
+          ],
+          "BV gate counts: 2n + 1 Hadamards, one X, and up to n CNOTs. My own count."),
+        p("The count is linear in n, so the circuit is cheap. The catch is that real hardware connects each qubit to a few neighbours, and a CNOT from every input to one shared ancilla needs many extra swap gates on a chip with limited connectivity. A transpiler inserts them. On a line of qubits with the ancilla at one end, the farthest input needs about n − 1 swaps to reach the ancilla, so the real gate count grows quadratically in n. This is a good example of why the abstract circuit count is not the cost on hardware, and why our lesson on circuit diagrams and transpilation matters."),
+        h3("Depth"),
+        p("The circuit depth, meaning the number of sequential layers, is small in the ideal case: one layer for X, one for the Hadamards, then the oracle CNOTs, which all share the ancilla and so must be sequential, adding up to n layers, then one more Hadamard layer. So the depth grows linearly with the number of ones in the secret. The ancilla is the bottleneck. A variant that avoids the shared ancilla by preparing it differently does not remove the serial nature of the CNOTs onto a single target."),
+      ],
+    },
+    {
+      id: "debugging",
+      heading: "Debugging these circuits",
+      blocks: [
+        p("Because the right answer is known in advance, these circuits are excellent debugging exercises. These are the problems I would check, in order."),
+        ol(
+          "The answer is reversed. Qiskit prints qubit 0 as the rightmost bit. If you create the oracle with a loop over the string left to right, the secret appears reversed. The code above loops over reversed(s) to prevent this.",
+          "The answer is all zeros when it should not be. The oracle CNOTs may not be applied, perhaps because the condition on the bit string character is wrong, or because the barrier or transpiler dropped them.",
+          "The ancilla is not in the minus state. If the X before the Hadamard on the ancilla is missing, the ancilla is in the plus state, the oracle writes the function value into the ancilla's bit and not into a phase, and the input register ends in a mixture of results.",
+          "The result is random. Check that the second layer of Hadamards is applied to the input qubits and that the measurement is on the inputs, not the ancilla.",
+          "Counts do not sum to the shots. Some tools return probabilities, others counts, and some return keys for classical registers with spaces when there are several registers.",
+        ),
+        p("Use the browser widgets on this page to cross-check. If the widget gives the secret and your Qiskit code does not, the bug is in the translation, usually bit order."),
+      ],
+    },
+    {
+      id: "cirq-version",
+      heading: "The same algorithm in Cirq",
+      blocks: [
+        p("Bernstein–Vazirani is small enough to write in another framework, which is a good way to check that you understand the algorithm and not just one library's syntax. Here is a version in Cirq, Google's framework. It is not run here, because Cirq is not installed in the environment I used to prepare this lesson, so treat it as a sketch to check against the Cirq documentation."),
+        math([
+          "import cirq",
+          "",
+          "def bernstein_vazirani(s):",
+          "    n = len(s)",
+          "    q = cirq.LineQubit.range(n + 1)          # q[n] is the ancilla",
+          "    c = cirq.Circuit()",
+          "    c.append(cirq.X(q[n]))",
+          "    c.append(cirq.H.on_each(*q))",
+          "    for i, bit in enumerate(s):               # here s[0] is qubit 0",
+          "        if bit == '1':",
+          "            c.append(cirq.CNOT(q[i], q[n]))",
+          "    c.append(cirq.H.on_each(*q[:n]))",
+          "    c.append(cirq.measure(*q[:n], key='out'))",
+          "    return c",
+          "",
+          "result = cirq.Simulator().run(bernstein_vazirani('101'), repetitions=1024)",
+          "print(result.histogram(key='out'))",
+        ], "Bernstein–Vazirani in Cirq. Not run. Check method names against your installed Cirq version."),
+        p("Two differences are worth noticing. First, Cirq numbers the qubits in the order you list them and, when it packs the measurement results into an integer, treats the first listed qubit as the most significant bit, which is the opposite of Qiskit's printed bitstrings. The loop above therefore indexes the secret from the left, whereas the Qiskit code used reversed(s). The secret 101 is a palindrome, so it hides this difference, and a good test is to use 110 and check which way round the result appears. Second, Cirq separates building the circuit from running it in a simulator object, much as Qiskit does with its sampler primitives."),
+        p("The algorithm itself did not change: one X, a layer of Hadamards, CNOTs from the qubits where the secret has a one, a second layer of Hadamards and a read-out. That portability is the point. Once you know the circuit, the framework is a matter of syntax, and the interactive widgets on this page are a framework-free reference to compare against."),
+      ],
+    },
+    {
+      id: "summary",
+      heading: "Summary: what these two algorithms teach",
+      blocks: [
+        p("Deutsch–Jozsa and Bernstein–Vazirani are small problems with a large lesson. Both use the same four-step recipe: prepare a uniform superposition, write a function into signs with phase kickback, undo the superposition with a second layer of Hadamards, and read the answer. Interference does the work, because amplitudes with the wrong sign cancel and amplitudes with the right sign add."),
+        ul(
+          "Bernstein–Vazirani finds an n-bit secret with one query instead of n, a modest but real saving, with certainty.",
+          "Deutsch–Jozsa decides constant versus balanced with one query, and the exponential gap holds only against deterministic classical algorithms.",
+          "Both circuits are shallow, so they make good smoke tests for a framework or a device, and noise lowers their success rate in a predictable way.",
+          "The same pattern, with a harder hidden structure, powers Simon's algorithm and Shor's algorithm, which is why it is worth learning properly before moving on.",
+        ),
       ],
     },
     {
