@@ -1,3 +1,4 @@
+import { indiaNqmLesson } from "./lessons/india-national-quantum-mission-explained";
 import { cirqPennylaneLesson } from "./lessons/cirq-and-pennylane-introduction";
 import { simulatorProblemsLesson } from "./lessons/quantum-circuit-simulator-problems";
 import { hardwareCompareLesson } from "./lessons/superconducting-vs-trapped-ion-vs-photonic-vs-neutral-atom";
@@ -68,6 +69,7 @@ import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
+  "india-national-quantum-mission-explained": indiaNqmLesson,
   "cirq-and-pennylane-introduction": cirqPennylaneLesson,
   "quantum-circuit-simulator-problems": simulatorProblemsLesson,
   "superconducting-vs-trapped-ion-vs-photonic-vs-neutral-atom": hardwareCompareLesson,

@@ -471,6 +471,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Checked books, lecture notes and courses, with who each is for and a reading order.",
         available: true,
       },
+      {
+        slug: "india-national-quantum-mission-explained",
+        title: "India's National Quantum Mission Explained",
+        summary: "Budget, four hubs, official qubit, QKD and sensing targets, QpiAI, Amaravati, 1,000 km network and careers.",
+        available: true,
+      },
     ],
   },
 ];
