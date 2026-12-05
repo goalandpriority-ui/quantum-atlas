@@ -64,6 +64,7 @@ const columns = [
       { href: "/quantum-noise-lab", label: "Noise and Decoherence Lab" },
       { href: "/vqe-qaoa-playground", label: "VQE and QAOA Playground" },
       { href: "/oracle-algorithms-lab", label: "Oracle Algorithms Lab" },
+      { href: "/qft-phase-estimation-lab", label: "QFT and Phase Estimation Lab" },
       { href: "/race", label: "Quantum vs Classical Race" },
     ],
   },
