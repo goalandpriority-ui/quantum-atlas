@@ -145,7 +145,7 @@ export default async function SalaryPage() {
             <tbody>
               {results.map((r, i) => (
                 <tr key={r.slug} className={i % 2 === 0 ? "bg-surface" : "bg-paper"}>
-                  <td className="p-3 border border-line font-semibold text-ink"><span aria-hidden="true">{r.flag}</span> {r.name}</td>
+                  <td className="p-3 border border-line font-semibold text-ink">{r.name}</td>
                   <td className="p-3 border border-line text-ink">{r.median ? `${formatMoney(r.median, r.currency)} per year` : <span className="text-ink-soft">Not enough data</span>}</td>
                   <td className="p-3 border border-line text-ink-muted">{r.low && r.high ? `${formatMoney(r.low, r.currency)} to ${formatMoney(r.high, r.currency)}` : "n/a"}</td>
                   <td className="p-3 border border-line text-ink-muted">{r.n} of {r.fetched} retrieved</td>
@@ -168,7 +168,7 @@ export default async function SalaryPage() {
           <div className="grid md:grid-cols-2 gap-4">
             {results.filter((r) => r.byCat.length > 0).map((r) => (
               <div key={r.slug} className="rounded-xl border border-line bg-surface p-4">
-                <h3 className="font-serif text-lg font-semibold text-ink mb-2"><span aria-hidden="true">{r.flag}</span> {r.name}</h3>
+                <h3 className="font-serif text-lg font-semibold text-ink mb-2">{r.name}</h3>
                 <ul className="space-y-1.5 text-sm">
                   {r.byCat.map((c) => (
                     <li key={c.cat} className="flex justify-between gap-3">
@@ -248,4 +248,4 @@ export default async function SalaryPage() {
       </div>
     </div>
   );
-            }
+}
