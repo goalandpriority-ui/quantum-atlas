@@ -26,7 +26,6 @@ export default function TracksIndex() {
             href={`/tracks/${t.slug}`}
             className="block rounded-xl border border-line bg-surface p-5 hover:border-quantum transition-colors"
           >
-            <p className="text-3xl mb-2" aria-hidden="true">{t.flag}</p>
             <h2 className="font-serif text-xl font-semibold text-ink mb-2">{t.name}</h2>
             <p className="text-sm text-ink-muted leading-relaxed">{t.tagline}</p>
           </Link>
