@@ -22,6 +22,7 @@ import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { guides as noiseGuides } from "@/lib/content/noiseGuides";
 import { guides as variationalGuides } from "@/lib/content/variationalGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
+import { guides as qftGuides } from "@/lib/content/qftGuides";
 import { entries as popEntries } from "@/lib/content/popCulture";
 import { examples as circuitExamples } from "@/lib/content/circuitLibrary";
 import { mythTopics } from "@/lib/content/myths";
@@ -103,6 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/quantum-noise-lab", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/vqe-qaoa-playground", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/oracle-algorithms-lab", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/qft-phase-estimation-lab", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/circuit-builder/gates", priority: 0.6, changeFrequency: "monthly" as const },
     { url: "/circuit-builder/examples", priority: 0.6, changeFrequency: "monthly" as const },
     { url: "/guide/quantum-computing-complete-guide", priority: 0.8, changeFrequency: "monthly" as const },
@@ -264,6 +266,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  const qftPages = qftGuides.map((g) => ({
+    url: `${BASE_URL}/qft-phase-estimation-lab/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const oraclePages = oracleGuides.map((g) => ({
     url: `${BASE_URL}/oracle-algorithms-lab/${g.slug}`,
     lastModified: now,
@@ -412,6 +421,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...noisePages,
     ...variationalPages,
     ...oraclePages,
+    ...qftPages,
     ...popPages,
     ...circuitExamplePages,
   ];
