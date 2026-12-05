@@ -82,6 +82,7 @@ const nav: NavItem[] = [
         { href: "/industries", label: "By Industry", desc: "Sectors covered" },
         { href: "/countries", label: "By Country", desc: "Global quantum landscape" },
         { href: "/programmes", label: "National Programmes", desc: "USA, China, India, Singapore" },
+        { href: "/institutions", label: "Universities and Labs", desc: "Where quantum research happens" },
         { href: "/quantum-vs-classical", label: "Quantum vs Classical" },
         { href: "/quantum-vs-ai", label: "Quantum vs AI" },
         { href: "/quantum-vs-supercomputers", label: "Quantum vs Supercomputers" },

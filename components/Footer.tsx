@@ -37,6 +37,7 @@ const columns = [
       { href: "/industries", label: "By Industry" },
       { href: "/countries", label: "By Country" },
       { href: "/programmes", label: "National Programmes" },
+      { href: "/institutions", label: "Universities and Labs" },
       { href: "/quantum-vs-classical", label: "Quantum vs Classical" },
       { href: "/quantum-vs-ai", label: "Quantum vs AI" },
       { href: "/quantum-vs-supercomputers", label: "Quantum vs Supercomputers" },
