@@ -31,6 +31,7 @@ import { roleDetails } from "@/lib/content/jobRoleDetails";
 import { tracks } from "@/lib/content/tracks";
 import { learningPaths } from "@/lib/content/learningPaths";
 import { newsTopics, newsCountries } from "@/lib/content/newsTopics";
+import { programmes } from "@/lib/content/programmes";
 
 const BASE_URL = "https://quantumatlas.in";
 
@@ -56,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/courses", priority: 0.8, changeFrequency: "weekly" as const },
     { url: "/jobs", priority: 0.9, changeFrequency: "hourly" as const },
     { url: "/tools", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/programmes", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/compare", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/search", priority: 0.5, changeFrequency: "monthly" as const },
     { url: "/glossary", priority: 0.7, changeFrequency: "monthly" as const },
@@ -307,6 +309,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  const programmePages = programmes.map((p) => ({
+    url: `${BASE_URL}/programmes/${p.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   const jobCountryPages = jobCountries.map((c) => ({
     url: `${BASE_URL}/jobs/${c.slug}`,
     lastModified: now,
@@ -354,6 +363,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...mythPages,
     ...futurePages,
     ...calculatorPages,
+    ...programmePages,
     ...jobCountryPages,
     ...jobRolePages,
     ...trackPages,
