@@ -37,7 +37,6 @@ export default function JobsHub() {
             href={`/jobs/${c.slug}`}
             className="block rounded-xl border border-line bg-surface p-5 hover:border-quantum transition-colors"
           >
-            <p className="text-2xl mb-1" aria-hidden="true">{c.flag}</p>
             <h3 className="font-serif text-lg font-semibold text-ink mb-1">{c.name}</h3>
             <p className="text-sm text-ink-muted leading-relaxed">{c.tagline}</p>
             <p className="text-xs text-quantum mt-3">Live openings and market guide →</p>
