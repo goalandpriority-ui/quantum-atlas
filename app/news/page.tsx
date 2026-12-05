@@ -153,7 +153,7 @@ export default async function NewsPage() {
         <div className="flex flex-wrap gap-2">
           {newsCountries.map((c) => (
             <Link key={c.slug} href={`/news/country/${c.slug}`} className="text-sm text-quantum border border-line rounded-full px-3 py-1.5 hover:border-quantum">
-              {c.flag} {c.name}
+              {c.name}
             </Link>
           ))}
         </div>
