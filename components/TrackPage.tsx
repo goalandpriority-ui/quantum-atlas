@@ -44,7 +44,7 @@ export default function TrackPage({ track }: { track: CountryTrack }) {
         Country Learning Track
       </p>
       <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-3">
-        <span aria-hidden="true">{track.flag}</span> Quantum Computing Track: {track.name}
+        Quantum Computing Track: {track.name}
       </h1>
       <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-4">{track.tagline}</p>
       <p className="text-sm text-ink-soft max-w-2xl mb-10">
@@ -305,7 +305,7 @@ export default function TrackPage({ track }: { track: CountryTrack }) {
           {others.map((o) => (
             <li key={o.slug}>
               <Link href={`/tracks/${o.slug}`}>
-                {o.flag} {o.name}
+                {o.name}
               </Link>
             </li>
           ))}

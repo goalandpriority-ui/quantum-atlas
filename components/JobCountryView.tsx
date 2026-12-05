@@ -28,7 +28,7 @@ export default function JobCountryView({ country, live }: { country: JobCountry;
     <article className="max-w-content mx-auto px-6 py-14">
       <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Quantum Jobs by Country</p>
       <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-3">
-        <span aria-hidden="true">{country.flag}</span> Quantum Computing Jobs in {country.name}
+        Quantum Computing Jobs in {country.name}
       </h1>
       <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-4">{country.tagline}</p>
       <p className="text-sm text-ink-soft max-w-2xl mb-10">
@@ -230,7 +230,7 @@ export default function JobCountryView({ country, live }: { country: JobCountry;
           {others.map((o) => (
             <li key={o.slug}>
               <Link href={`/jobs/${o.slug}`}>
-                {o.flag} {o.name}
+                {o.name}
               </Link>
             </li>
           ))}
