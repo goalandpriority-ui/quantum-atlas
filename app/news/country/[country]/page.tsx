@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: { country: string } }) 
     <article className="max-w-content mx-auto px-6 py-14">
       <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">News by country</p>
       <h1 className="font-serif text-4xl font-semibold text-ink mb-3">
-        <span aria-hidden="true">{c.flag}</span> Quantum Computing News: {c.name}
+        Quantum Computing News: {c.name}
       </h1>
       <p className="text-lg text-ink-muted max-w-2xl mb-3">
         Recent headlines mentioning quantum computing in connection with {c.name}, refreshed about every 30 minutes.
@@ -59,7 +59,7 @@ export default async function Page({ params }: { params: { country: string } }) 
         <h2>Other countries</h2>
         <ul>
           {others.map((o) => (
-            <li key={o.slug}><Link href={`/news/country/${o.slug}`}>{o.flag} {o.name}</Link></li>
+            <li key={o.slug}><Link href={`/news/country/${o.slug}`}>{o.name}</Link></li>
           ))}
         </ul>
         <blockquote>Headlines belong to their publishers. Inclusion is not endorsement.</blockquote>
