@@ -111,7 +111,7 @@ export default function Page({ params }: { params: { slug: string } }) {
         <div className="flex flex-wrap gap-2">
           {jobCountries.map((c) => (
             <Link key={c.slug} href={`/jobs/${c.slug}`} className="text-sm text-quantum border border-line rounded-full px-3 py-1 hover:border-quantum">
-              {c.flag} {c.name}
+              {c.name}
             </Link>
           ))}
         </div>
