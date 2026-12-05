@@ -118,6 +118,7 @@ const nav: NavItem[] = [
         { href: "/quantum-circuit-converter", label: "Circuit Converter" },
         { href: "/quantum-noise-lab", label: "Noise and Decoherence Lab" },
         { href: "/vqe-qaoa-playground", label: "VQE and QAOA Playground" },
+        { href: "/oracle-algorithms-lab", label: "Oracle Algorithms Lab" },
       ],
       [
         { href: "/daily-challenge", label: "Daily Challenge" },

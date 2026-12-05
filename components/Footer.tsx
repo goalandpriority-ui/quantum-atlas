@@ -63,6 +63,7 @@ const columns = [
       { href: "/quantum-error-correction-lab", label: "Error Correction Lab" },
       { href: "/quantum-noise-lab", label: "Noise and Decoherence Lab" },
       { href: "/vqe-qaoa-playground", label: "VQE and QAOA Playground" },
+      { href: "/oracle-algorithms-lab", label: "Oracle Algorithms Lab" },
       { href: "/race", label: "Quantum vs Classical Race" },
     ],
   },
