@@ -134,23 +134,25 @@ export function canonical(t0: Tab): string[] {
 // Entropy of a set A of qubits, in bits: rank of the stabilizer matrix restricted to A, minus |A|.
 export function entropy(t: Tab, A: number[]): number {
   const n = t.n;
-  const rows: bigint[] = [];
+  const bits = 2 * A.length;
+  const rows: Uint8Array[] = [];
   for (let i = n; i < 2 * n; i++) {
-    let v = 0n;
+    const v = new Uint8Array(bits);
     A.forEach((q, c) => {
-      if (t.x[i * n + q]) v |= 1n << BigInt(2 * c);
-      if (t.z[i * n + q]) v |= 1n << BigInt(2 * c + 1);
+      if (t.x[i * n + q]) v[2 * c] = 1;
+      if (t.z[i * n + q]) v[2 * c + 1] = 1;
     });
     rows.push(v);
   }
   let rank = 0;
-  const bits = 2 * A.length;
   for (let b = 0; b < bits; b++) {
-    const bit = 1n << BigInt(b);
-    const piv = rows.findIndex((v, i) => i >= rank && (v & bit) !== 0n);
+    let piv = -1;
+    for (let i = rank; i < rows.length; i++) if (rows[i][b]) { piv = i; break; }
     if (piv < 0) continue;
-    [rows[rank], rows[piv]] = [rows[piv], rows[rank]];
-    for (let i = 0; i < rows.length; i++) if (i !== rank && (rows[i] & bit) !== 0n) rows[i] ^= rows[rank];
+    const tmp = rows[rank]; rows[rank] = rows[piv]; rows[piv] = tmp;
+    for (let i = 0; i < rows.length; i++) {
+      if (i !== rank && rows[i][b]) for (let j = 0; j < bits; j++) rows[i][j] ^= rows[rank][j];
+    }
     rank++;
   }
   return rank - A.length;
