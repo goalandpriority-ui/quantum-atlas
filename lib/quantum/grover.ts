@@ -1,144 +1,141 @@
-// Exact Grover search math, independent of any UI.
-// The state always stays in the span of "uniform over marked" and "uniform over unmarked",
-// so every quantity below is computed exactly in O(1) per iteration, even for huge N.
-import { Circuit, Op, circuit, H, X, CX, CZ, CCX, mulberry32 } from "./sim";
+// Grover attack lab engine: exact state-vector Grover search, a small block cipher for a key-search demo,
+// and cost arithmetic for parallel Grover. Everything is classical simulation.
 
-export const MAX_N = 12; // qubits in the interactive lab (4096 items)
-
-export type Stage = "start" | "hadamard" | "oracle" | "diffusion";
-
-export type Snap = {
-  k: number; // completed iterations
-  stage: Stage;
-  aM: number; // amplitude of each marked item
-  aU: number; // amplitude of each unmarked item
-  mean: number;
-  p: number; // probability of reading a marked item
-};
-
-export const theta = (N: number, M: number) => Math.asin(Math.sqrt(M / N));
-
-export function pSuccess(N: number, M: number, k: number): number {
-  return Math.sin((2 * k + 1) * theta(N, M)) ** 2;
-}
-
-export function optimalK(N: number, M: number): number {
-  if (M >= N) return 0;
-  const t = theta(N, M);
-  return Math.max(0, Math.round(Math.PI / (4 * t) - 0.5));
-}
-
-// Step-by-step history: start, after H, then (oracle, diffusion) for each iteration.
-export function history(N: number, M: number, k: number): Snap[] {
-  const out: Snap[] = [];
-  const snap = (kk: number, stage: Stage, aM: number, aU: number) => {
-    const mean = (M * aM + (N - M) * aU) / N;
-    out.push({ k: kk, stage, aM, aU, mean, p: M * aM * aM });
+export function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  out.push({ k: 0, stage: "start", aM: 0, aU: 0, mean: 0, p: 0 }); // |0...0> is not in the symmetric subspace; placeholder
-  const a = 1 / Math.sqrt(N);
-  let aM = a, aU = a;
-  snap(0, "hadamard", aM, aU);
-  for (let j = 1; j <= k; j++) {
-    aM = -aM;
-    snap(j, "oracle", aM, aU);
-    const mean = (M * aM + (N - M) * aU) / N;
-    aM = 2 * mean - aM;
-    aU = 2 * mean - aU;
-    snap(j, "diffusion", aM, aU);
+}
+
+/** Rotation angle: sin(theta) = sqrt(M / N). */
+export const groverTheta = (N: number, M: number) => Math.asin(Math.sqrt(M / N));
+/** Probability of measuring a marked item after k iterations, sin^2((2k+1) theta). */
+export const groverProb = (N: number, M: number, k: number) => { const s = Math.sin((2 * k + 1) * groverTheta(N, M)); return s * s; };
+/** Number of iterations that maximises the success probability: round(pi / (4 theta) - 1/2). */
+export const groverBestK = (N: number, M: number) => Math.max(0, Math.round(Math.PI / (4 * groverTheta(N, M)) - 0.5));
+
+/** Exact state-vector simulation of Grover search over N = 2^n items. Returns the probability of the marked set after k iterations. */
+export function groverSim(n: number, marked: number[], k: number): number {
+  const N = 1 << n;
+  const a = new Float64Array(N);
+  const init = 1 / Math.sqrt(N);
+  for (let i = 0; i < N; i++) a[i] = init;
+  const isM = new Uint8Array(N);
+  for (const m of marked) isM[m] = 1;
+  for (let it = 0; it < k; it++) {
+    for (let i = 0; i < N; i++) if (isM[i]) a[i] = -a[i];
+    let mean = 0;
+    for (let i = 0; i < N; i++) mean += a[i];
+    mean /= N;
+    for (let i = 0; i < N; i++) a[i] = 2 * mean - a[i];
+  }
+  let p = 0;
+  for (let i = 0; i < N; i++) if (isM[i]) p += a[i] * a[i];
+  return p;
+}
+
+/** Probability trace for k = 0..kmax from one simulation pass. */
+export function groverTrace(n: number, marked: number[], kmax: number): number[] {
+  const N = 1 << n;
+  const a = new Float64Array(N);
+  const init = 1 / Math.sqrt(N);
+  for (let i = 0; i < N; i++) a[i] = init;
+  const isM = new Uint8Array(N);
+  for (const m of marked) isM[m] = 1;
+  const out: number[] = [];
+  for (let it = 0; it <= kmax; it++) {
+    let p = 0;
+    for (let i = 0; i < N; i++) if (isM[i]) p += a[i] * a[i];
+    out.push(p);
+    for (let i = 0; i < N; i++) if (isM[i]) a[i] = -a[i];
+    let mean = 0;
+    for (let i = 0; i < N; i++) mean += a[i];
+    mean /= N;
+    for (let i = 0; i < N; i++) a[i] = 2 * mean - a[i];
   }
   return out;
 }
 
-// Per-item amplitudes for display (small N only).
-export function amplitudesFor(N: number, marked: number[], s: Snap): number[] {
-  const set = new Set(marked);
-  return Array.from({ length: N }, (_, i) => (set.has(i) ? s.aM : s.aU));
-}
+/* ---------- a small block cipher: 8-bit block, K-bit key (8 to 14), 4 rounds ---------- */
+const SBOX = [0xc, 0x5, 0x6, 0xb, 0x9, 0x0, 0xa, 0xd, 0x3, 0xe, 0xf, 0x8, 0x4, 0x7, 0x1, 0x2];
+const PERM = [0, 2, 4, 6, 1, 3, 5, 7]; // bit i moves to position PERM[i]
 
-export const classicalExpected = (N: number, M: number) => (N + 1) / (M + 1);
-export const classicalGuaranteed = (N: number, M: number) => Math.max(1, N - M);
+function rotK(key: number, r: number, K: number) { const m = (1 << K) - 1; r %= K; return ((key << r) | (key >>> (K - r))) & m; }
 
-// Simple, clearly-labelled noise model: each iteration keeps the state intact with probability (1 - e);
-// otherwise the final read-out is no better than guessing.
-export function noisyP(N: number, M: number, k: number, e: number): number {
-  const f = Math.pow(1 - e, k);
-  return f * pSuccess(N, M, k) + (1 - f) * (M / N);
-}
-
-export function sample(N: number, marked: number[], p: number, shots: number, seed: number) {
-  const rnd = mulberry32(seed);
-  const set = new Set(marked);
-  const counts = new Map<number, number>();
-  let hits = 0;
-  for (let s = 0; s < shots; s++) {
-    let idx: number;
-    if (rnd() < p) { idx = marked[Math.floor(rnd() * marked.length)]; hits++; }
-    else {
-      do { idx = Math.floor(rnd() * N); } while (set.has(idx) && marked.length < N);
-    }
-    counts.set(idx, (counts.get(idx) ?? 0) + 1);
+export function toyEncrypt(pt: number, key: number, K: number): number {
+  let x = pt & 0xff;
+  for (let r = 0; r < 4; r++) {
+    x ^= rotK(key, 3 * r, K) & 0xff;
+    x = (SBOX[x >> 4] << 4) | SBOX[x & 15];
+    let y = 0;
+    for (let i = 0; i < 8; i++) if ((x >> i) & 1) y |= 1 << PERM[i];
+    x = y;
   }
-  return { counts, hits };
+  return x ^ (rotK(key, 12, K) & 0xff);
 }
 
-export const bits = (i: number, n: number) => i.toString(2).padStart(n, "0");
-
-// ---------- code export ----------
-
-export function toQiskitGrover(n: number, marked: number[], k: number): string {
-  const L: string[] = [];
-  L.push("from qiskit import QuantumCircuit", "", `n = ${n}`, `marked = [${marked.map((m) => `"${bits(m, n)}"`).join(", ")}]  # q0 is the LEFT character here`, `iterations = ${k}`, "qc = QuantumCircuit(n, n)", "qc.h(range(n))", "",
-    "def mcz(qc):", "    # multi-controlled Z on all qubits", n === 1 ? "    qc.z(0)" : n === 2 ? "    qc.cz(0, 1)" : "    qc.h(n - 1)\n    qc.mcx(list(range(n - 1)), n - 1)\n    qc.h(n - 1)", "",
-    "for _ in range(iterations):",
-    "    # oracle: flip the sign of every marked item",
-    "    for m in marked:",
-    "        zeros = [i for i, b in enumerate(m) if b == \"0\"]",
-    "        if zeros: qc.x(zeros)",
-    "        mcz(qc)",
-    "        if zeros: qc.x(zeros)",
-    "    # diffusion: reflect about the average",
-    "    qc.h(range(n))",
-    "    qc.x(range(n))",
-    "    mcz(qc)",
-    "    qc.x(range(n))",
-    "    qc.h(range(n))", "",
-    "qc.measure(range(n), range(n))",
-    "# Qiskit prints qubit 0 on the RIGHT of a result string, so reverse the strings to compare with this page.");
-  return L.join("\n");
-}
-
-// ---------- gate-level circuit for the Circuit Builder (n <= 3) ----------
-
-function mcz(n: number): Op[][] {
-  if (n === 1) return [[{ id: "Z", qubits: [0] }]];
-  if (n === 2) return [[CZ(0, 1)]];
-  return [[H(2)], [CCX(0, 1, 2)], [H(2)]];
-}
-
-export function groverCircuit(n: number, marked: number[], k: number): Circuit | null {
-  if (n < 2 || n > 3) return null;
-  const cols: Op[][] = [];
-  cols.push(Array.from({ length: n }, (_, q) => H(q)));
-  for (let it = 0; it < k; it++) {
-    for (const m of marked) {
-      const zeros: Op[] = [];
-      for (let q = 0; q < n; q++) if (!((m >> (n - 1 - q)) & 1)) zeros.push(X(q));
-      if (zeros.length) cols.push(zeros);
-      cols.push(...mcz(n));
-      if (zeros.length) cols.push(zeros.map((o) => ({ ...o })));
-    }
-    cols.push(Array.from({ length: n }, (_, q) => H(q)));
-    cols.push(Array.from({ length: n }, (_, q) => X(q)));
-    cols.push(...mcz(n));
-    cols.push(Array.from({ length: n }, (_, q) => X(q)));
-    cols.push(Array.from({ length: n }, (_, q) => H(q)));
+export type Pair = { p: number; c: number };
+export function makePairs(K: number, secret: number, m: number, seed: number): Pair[] {
+  const r = mulberry32(seed);
+  const out: Pair[] = [];
+  const used: Record<number, boolean> = {};
+  while (out.length < m) {
+    const p = Math.floor(r() * 256);
+    if (used[p]) continue;
+    used[p] = true;
+    out.push({ p, c: toyEncrypt(p, secret, K) });
   }
-  return circuit(n, cols);
+  return out;
 }
 
-// ---------- scale table ----------
-
-export function iterationsFor(N: number, M = 1): number {
-  return optimalK(N, M);
+/** All keys consistent with every known pair, found by brute force. */
+export function survivors(K: number, pairs: Pair[]): number[] {
+  const out: number[] = [];
+  for (let k = 0; k < (1 << K); k++) {
+    let ok = true;
+    for (const pr of pairs) if (toyEncrypt(pr.p, k, K) !== pr.c) { ok = false; break; }
+    if (ok) out.push(k);
+  }
+  return out;
 }
+
+/** Expected number of surviving keys for m pairs: 1 + (2^K - 1) / 256^m (random-function approximation). */
+export const expectedSurvivors = (K: number, m: number) => 1 + ((1 << K) - 1) / Math.pow(256, m);
+
+/* ---------- cost arithmetic ---------- */
+/** Grover iterations to find one of M marked among 2^bits items, serial, as a number. */
+export const serialIterations = (bits: number, M = 1) => (Math.PI / 4) * Math.sqrt(Math.pow(2, bits) / M);
+
+/** Parallel Grover: split the key space into 2^s parts, one machine each. Returns iterations per machine and total oracle calls. */
+export function parallelGrover(bits: number, s: number) {
+  const perMachine = (Math.PI / 4) * Math.pow(2, (bits - s) / 2);
+  return { perMachine, machines: Math.pow(2, s), total: perMachine * Math.pow(2, s) };
+}
+/** Classical parallel brute force: 2^s machines each try 2^(bits - s) keys, average half of them. */
+export function parallelClassical(bits: number, s: number) {
+  const perMachine = Math.pow(2, bits - s) / 2;
+  return { perMachine, machines: Math.pow(2, s), total: perMachine * Math.pow(2, s) };
+}
+/** Smallest s (log2 of the number of machines) so that the Grover depth per machine fits a depth limit of 2^dBits oracle-depth units, given oracle depth 2^oBits. */
+export function machinesForDepth(bits: number, oBits: number, dBits: number): number {
+  for (let s = 0; s <= bits; s++) {
+    const depth = parallelGrover(bits, s).perMachine * Math.pow(2, oBits);
+    if (depth <= Math.pow(2, dBits)) return s;
+  }
+  return bits;
+}
+
+export const log2 = (x: number) => Math.log(x) / Math.LN2;
+
+export type KeyRow = { name: string; bits: number; kind: string };
+export const KEYS: KeyRow[] = [
+  { name: "AES-128 key search", bits: 128, kind: "key" },
+  { name: "AES-192 key search", bits: 192, kind: "key" },
+  { name: "AES-256 key search", bits: 256, kind: "key" },
+  { name: "SHA-256 preimage search", bits: 256, kind: "preimage" },
+];
