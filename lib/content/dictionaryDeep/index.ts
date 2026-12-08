@@ -35,6 +35,16 @@ import { thresholdTheorem } from "./thresholdTheorem";
 import { syndromeMeasurement } from "./syndromeMeasurement";
 import { faultTolerance } from "./faultTolerance";
 import { decoder } from "./decoder";
+import { phaseKickback } from "./phaseKickback";
+import { quantumOracle } from "./quantumOracle";
+import { amplitudeAmplification } from "./amplitudeAmplification";
+import { relativePhase } from "./relativePhase";
+import { globalPhase } from "./globalPhase";
+import { diracNotation } from "./diracNotation";
+import { ghzState } from "./ghzState";
+import { wState } from "./wState";
+import { bqp } from "./bqp";
+import { quantumSpeedup } from "./quantumSpeedup";
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -51,4 +61,5 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "density-matrix": densityMatrix, "born-rule": bornRule,
   "hilbert-space": hilbertSpace, "tensor-product": tensorProduct, "unitary-operator": unitaryOperator, "eigenstate": eigenstate, "hamiltonian": hamiltonian, "quantum-circuit": quantumCircuit, "universal-gate-set": universalGateSet, "clifford-group": cliffordGroup, "quantum-teleportation": quantumTeleportation, "bell-inequality": bellInequality,
   "quantum-error-correction": quantumErrorCorrection, "bit-flip-code": bitFlipCode, "stabilizer-code": stabilizerCode, "surface-code": surfaceCode, "logical-qubit": logicalQubit, "code-distance": codeDistance, "threshold-theorem": thresholdTheorem, "syndrome-measurement": syndromeMeasurement, "fault-tolerance": faultTolerance, "decoder": decoder,
+  "phase-kickback": phaseKickback, "quantum-oracle": quantumOracle, "amplitude-amplification": amplitudeAmplification, "relative-phase": relativePhase, "global-phase": globalPhase, "dirac-notation": diracNotation, "ghz-state": ghzState, "w-state": wState, "bqp": bqp, "quantum-speedup": quantumSpeedup,
 };
