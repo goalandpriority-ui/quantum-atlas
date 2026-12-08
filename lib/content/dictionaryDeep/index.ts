@@ -15,6 +15,16 @@ import { pauliGates } from "./pauliGates"; import { tGate } from "./tGate"; impo
 import { toffoliGate } from "./toffoliGate"; import { swapGate } from "./swapGate"; import { bellState } from "./bellState";
 import { noCloningTheorem } from "./noCloningTheorem"; import { quantumInterference } from "./quantumInterference";
 import { densityMatrix } from "./densityMatrix"; import { bornRule } from "./bornRule";
+import { hilbertSpace } from "./hilbertSpace";
+import { tensorProduct } from "./tensorProduct";
+import { unitaryOperator } from "./unitaryOperator";
+import { eigenstate } from "./eigenstate";
+import { hamiltonian } from "./hamiltonian";
+import { quantumCircuit } from "./quantumCircuit";
+import { universalGateSet } from "./universalGateSet";
+import { cliffordGroup } from "./cliffordGroup";
+import { quantumTeleportation } from "./quantumTeleportation";
+import { bellInequality } from "./bellInequality";
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -29,4 +39,5 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "pauli-gates": pauliGates, "t-gate": tGate, "rotation-gate": rotationGate, "toffoli-gate": toffoliGate, "swap-gate": swapGate,
   "bell-state": bellState, "no-cloning-theorem": noCloningTheorem, "quantum-interference": quantumInterference,
   "density-matrix": densityMatrix, "born-rule": bornRule,
+  "hilbert-space": hilbertSpace, "tensor-product": tensorProduct, "unitary-operator": unitaryOperator, "eigenstate": eigenstate, "hamiltonian": hamiltonian, "quantum-circuit": quantumCircuit, "universal-gate-set": universalGateSet, "clifford-group": cliffordGroup, "quantum-teleportation": quantumTeleportation, "bell-inequality": bellInequality,
 };
