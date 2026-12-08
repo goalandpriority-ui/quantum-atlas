@@ -1,4 +1,4 @@
-import { runStats, baseStats, order, estimate, DEFAULT_RES, fmtBig, fmtTime, log2 } from "../lib/quantum/shor";
+import { runStats, baseStats, order, estimate, DEFAULT_RES, fmtBig, fmtTime, log2 } from "@/lib/quantum/shorresource";
 
 const wrap = "rounded-xl border border-line overflow-x-auto";
 const th = "text-left font-normal text-ink-soft py-1 px-2";

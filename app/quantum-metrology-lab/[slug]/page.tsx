@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { guides, references, STAB_REVIEWED } from "@/lib/content/stabilizerGuides";
-import { StateMapTable, CountTable, EntropyTable, CostTable } from "@/components/StabilizerTables";
+import { guides, references, METRO_REVIEWED } from "@/lib/content/metrologyGuides";
+import { FisherTable, NoiseTable, RunsTable, SqueezeTable } from "@/components/MetrologyTables";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const dynamicParams = false;
@@ -17,16 +17,16 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title: `${g.title} | ${SITE_NAME}`,
     description: g.summary,
-    alternates: { canonical: `/stabilizer-formalism-lab/${g.slug}` },
+    alternates: { canonical: `/quantum-metrology-lab/${g.slug}` },
   };
 }
 
 function Table({ kind }: { kind: string }) {
   switch (kind) {
-    case "statemap": return <StateMapTable />;
-    case "count": return <CountTable />;
-    case "entropy": return <EntropyTable />;
-    case "cost": return <CostTable />;
+    case "fisher": return <FisherTable />;
+    case "noise": return <NoiseTable />;
+    case "runs": return <RunsTable />;
+    case "squeeze": return <SqueezeTable />;
     default: return null;
   }
 }
@@ -46,7 +46,7 @@ export default function Page({ params }: { params: { slug: string } }) {
         "@type": "Article",
         headline: g.title,
         description: g.summary,
-        mainEntityOfPage: `${SITE_URL}/stabilizer-formalism-lab/${g.slug}`,
+        mainEntityOfPage: `${SITE_URL}/quantum-metrology-lab/${g.slug}`,
         author: { "@type": "Organization", name: SITE_NAME },
         publisher: { "@type": "Organization", name: SITE_NAME },
       },
@@ -57,10 +57,10 @@ export default function Page({ params }: { params: { slug: string } }) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav className="text-xs text-ink-soft mb-4"><Link href="/stabilizer-formalism-lab" className="hover:underline">Stabilizer Formalism Lab</Link> / Guides</nav>
+      <nav className="text-xs text-ink-soft mb-4"><Link href="/quantum-metrology-lab" className="hover:underline">Quantum Metrology Lab</Link> / Guides</nav>
       <h1 className="font-serif text-3xl font-semibold text-ink mb-2">{g.title}</h1>
       <p className="text-ink-muted mb-1 leading-relaxed">{g.summary}</p>
-      <p className="text-xs text-ink-soft mb-8">{g.minutes} min read · reviewed {STAB_REVIEWED}</p>
+      <p className="text-xs text-ink-soft mb-8">{g.minutes} min read · reviewed {METRO_REVIEWED}</p>
 
       {g.sections.map((s) => (
         <section key={s.h} className="mb-8">
@@ -92,7 +92,7 @@ export default function Page({ params }: { params: { slug: string } }) {
       {related.length > 0 && (
         <section className="mb-8">
           <h2 className="font-serif text-lg font-semibold text-ink mb-2">Read next</h2>
-          <ul className="space-y-1 text-sm">{related.map((r) => <li key={r.slug}><Link href={`/stabilizer-formalism-lab/${r.slug}`} className="text-quantum hover:underline">{r.title}</Link></li>)}</ul>
+          <ul className="space-y-1 text-sm">{related.map((r) => <li key={r.slug}><Link href={`/quantum-metrology-lab/${r.slug}`} className="text-quantum hover:underline">{r.title}</Link></li>)}</ul>
         </section>
       )}
 
@@ -105,8 +105,8 @@ export default function Page({ params }: { params: { slug: string } }) {
       </section>
 
       <div className="flex justify-between text-sm border-t border-line pt-4">
-        <Link href={`/stabilizer-formalism-lab/${prev.slug}`} className="text-quantum hover:underline">← {prev.title.split(":")[0]}</Link>
-        <Link href={`/stabilizer-formalism-lab/${next.slug}`} className="text-quantum hover:underline">{next.title.split(":")[0]} →</Link>
+        <Link href={`/quantum-metrology-lab/${prev.slug}`} className="text-quantum hover:underline">← {prev.title.split(":")[0]}</Link>
+        <Link href={`/quantum-metrology-lab/${next.slug}`} className="text-quantum hover:underline">{next.title.split(":")[0]} →</Link>
       </div>
     </div>
   );

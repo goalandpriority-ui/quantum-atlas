@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { groverProb, groverBestK, groverTrace, groverSim, makePairs, survivors, expectedSurvivors, parallelGrover, parallelClassical, machinesForDepth, serialIterations, log2, mulberry32 } from "../lib/quantum/grover";
+import { groverProb, groverBestK, groverTrace, groverSim, makePairs, survivors, expectedSurvivors, parallelGrover, parallelClassical, machinesForDepth, serialIterations, log2, mulberry32 } from "@/lib/quantum/groverattack";
 
 type Tab = "search" | "cipher" | "parallel" | "keys";
 const TABS: { id: Tab; label: string }[] = [

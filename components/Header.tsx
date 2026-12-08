@@ -10,6 +10,7 @@ import { processors } from "@/lib/content/hardware";
 import { companies } from "@/lib/content/companies";
 import { industries } from "@/lib/content/industries";
 import { researchPapers } from "@/lib/content/research";
+import { labGroups, allLabs } from "@/lib/content/labsRegistry";
 
 type DropdownItem = { href: string; label: string; desc?: string };
 type NavItem = { href: string; label: string; dropdown?: DropdownItem[][] };
@@ -110,17 +111,8 @@ const nav: NavItem[] = [
         { href: "/entanglement-visualizer", label: "Entanglement Visualizer" },
       ],
       [
-        { href: "/bloch-sphere", label: "Bloch Sphere Lab" },
-        { href: "/shors-algorithm-lab", label: "Shor’s Algorithm Lab" },
-        { href: "/bb84-quantum-key-lab", label: "BB84 Quantum Key Lab" },
-        { href: "/quantum-error-correction-lab", label: "Error Correction Lab" },
-        { href: "/quantum-teleportation-lab", label: "Teleportation Lab" },
-        { href: "/quantum-circuit-converter", label: "Circuit Converter" },
-        { href: "/quantum-noise-lab", label: "Noise and Decoherence Lab" },
-        { href: "/vqe-qaoa-playground", label: "VQE and QAOA Playground" },
-        { href: "/oracle-algorithms-lab", label: "Oracle Algorithms Lab" },
-        { href: "/qft-phase-estimation-lab", label: "QFT and Phase Estimation Lab" },
-        { href: "/quantum-walk-lab", label: "Quantum Walk Lab" },
+        { href: "/labs", label: `All ${allLabs.length} Labs`, desc: "Every interactive lab, by topic" },
+        ...labGroups.map((g) => ({ href: `/labs#${g.id}`, label: g.title })),
       ],
       [
         { href: "/daily-challenge", label: "Daily Challenge" },

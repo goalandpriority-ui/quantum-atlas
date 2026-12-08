@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { guides, references, SHOR_REVIEWED } from "@/lib/content/shorGuides";
+import { guides, references, SHOR_REVIEWED } from "@/lib/content/shorResourceGuides";
 import { PeriodTable, BasesTable, ScalingTable, SweepTable } from "@/components/ShorResourceTables";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 

@@ -184,4 +184,20 @@ export default function Page() {
           <li><Link href="/dictionary/quantum-annealing" className="text-quantum hover:underline">Dictionary: quantum annealing</Link></li>
           <li><Link href="/research/kadowaki-nishimori-quantum-annealing-1998" className="text-quantum hover:underline">Research: Kadowaki and Nishimori, 1998</Link></li>
           <li><Link href="/research/johnson-quantum-annealing-manufactured-spins-2011" className="text-quantum hover:underline">Research: quantum annealing with manufactured spins</Link></li>
-          <li><Link href="/hype-cycle/quantum-annealing" classN
+          <li><Link href="/hype-cycle/quantum-annealing" className="text-quantum hover:underline">Hype cycle: quantum annealing</Link></li>
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Frequently asked questions</h2>
+        <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
+        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
+        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+      </section>
+    </div>
+  );
+}

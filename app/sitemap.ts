@@ -37,6 +37,112 @@ import { newsTopics, newsCountries } from "@/lib/content/newsTopics";
 import { programmes } from "@/lib/content/programmes";
 import { institutions } from "@/lib/content/institutions";
 
+import { allLabs } from "@/lib/content/labsRegistry";
+import { guides as lab_amplitudeGuides } from "@/lib/content/amplitudeGuides";
+import { guides as lab_annealingGuides } from "@/lib/content/annealingGuides";
+import { guides as lab_bb84Guides } from "@/lib/content/bb84Guides";
+import { guides as lab_bellGuides } from "@/lib/content/bellGuides";
+import { guides as lab_blochGuides } from "@/lib/content/blochGuides";
+import { guides as lab_bosonGuides } from "@/lib/content/bosonGuides";
+import { guides as lab_channelsGuides } from "@/lib/content/channelsGuides";
+import { guides as lab_chemGuides } from "@/lib/content/chemGuides";
+import { guides as lab_compilerGuides } from "@/lib/content/compilerGuides";
+import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
+import { guides as lab_decoherenceGuides } from "@/lib/content/decoherenceGuides";
+import { guides as lab_densityGuides } from "@/lib/content/densityGuides";
+import { guides as lab_e91Guides } from "@/lib/content/e91Guides";
+import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
+import { guides as lab_entanglementGuides } from "@/lib/content/entanglementGuides";
+import { guides as lab_errorCorrectionGuides } from "@/lib/content/errorCorrectionGuides";
+import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
+import { guides as lab_groverAttackGuides } from "@/lib/content/groverAttackGuides";
+import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
+import { guides as lab_hhlGuides } from "@/lib/content/hhlGuides";
+import { guides as lab_isingGuides } from "@/lib/content/isingGuides";
+import { guides as lab_latticeGuides } from "@/lib/content/latticeGuides";
+import { guides as lab_maxcutGuides } from "@/lib/content/maxcutGuides";
+import { guides as lab_metrologyGuides } from "@/lib/content/metrologyGuides";
+import { guides as lab_migrationGuides } from "@/lib/content/migrationGuides";
+import { guides as lab_neutralAtomGuides } from "@/lib/content/neutralAtomGuides";
+import { guides as lab_noiseGuides } from "@/lib/content/noiseGuides";
+import { guides as lab_oracleGuides } from "@/lib/content/oracleGuides";
+import { guides as lab_photonicGuides } from "@/lib/content/photonicGuides";
+import { guides as lab_portfolioGuides } from "@/lib/content/portfolioGuides";
+import { guides as lab_pqGuides } from "@/lib/content/pqGuides";
+import { guides as lab_pulseGuides } from "@/lib/content/pulseGuides";
+import { guides as lab_qftGuides } from "@/lib/content/qftGuides";
+import { guides as lab_qkernelGuides } from "@/lib/content/qkernelGuides";
+import { guides as lab_qrngGuides } from "@/lib/content/qrngGuides";
+import { guides as lab_qvGuides } from "@/lib/content/qvGuides";
+import { guides as lab_rbGuides } from "@/lib/content/rbGuides";
+import { guides as lab_rcsGuides } from "@/lib/content/rcsGuides";
+import { guides as lab_shorGuides } from "@/lib/content/shorGuides";
+import { guides as lab_shorResourceGuides } from "@/lib/content/shorResourceGuides";
+import { guides as lab_spinGuides } from "@/lib/content/spinGuides";
+import { guides as lab_stabilizerGuides } from "@/lib/content/stabilizerGuides";
+import { guides as lab_surfaceGuides } from "@/lib/content/surfaceGuides";
+import { guides as lab_teleportGuides } from "@/lib/content/teleportGuides";
+import { guides as lab_tomoGuides } from "@/lib/content/tomoGuides";
+import { guides as lab_transmonGuides } from "@/lib/content/transmonGuides";
+import { guides as lab_trappedIonGuides } from "@/lib/content/trappedIonGuides";
+import { guides as lab_trotterGuides } from "@/lib/content/trotterGuides";
+import { guides as lab_variationalGuides } from "@/lib/content/variationalGuides";
+import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
+
+// Guide pages for every lab in the registry. A new lab with guides needs one line here.
+const labGuideSlugs: Record<string, { slug: string }[]> = {
+  "/amplitude-estimation-lab": lab_amplitudeGuides,
+  "/bb84-quantum-key-lab": lab_bb84Guides,
+  "/bell-inequality-lab": lab_bellGuides,
+  "/bloch-sphere": lab_blochGuides,
+  "/boson-sampling-lab": lab_bosonGuides,
+  "/compiler-lab": lab_compilerGuides,
+  "/decoherence-t1-t2-lab": lab_decoherenceGuides,
+  "/density-matrix-lab": lab_densityGuides,
+  "/e91-qkd-lab": lab_e91Guides,
+  "/entanglement-measures-lab": lab_entanglementGuides,
+  "/entanglement-visualizer": lab_entangleGuides,
+  "/grover-attack-lab": lab_groverAttackGuides,
+  "/grovers-builder": lab_groverGuides,
+  "/hamiltonian-simulation-lab": lab_trotterGuides,
+  "/hhl-linear-systems-lab": lab_hhlGuides,
+  "/ising-qubo-lab": lab_isingGuides,
+  "/lattice-problems-lab": lab_latticeGuides,
+  "/max-cut-lab": lab_maxcutGuides,
+  "/migration-timeline-lab": lab_migrationGuides,
+  "/neutral-atom-lab": lab_neutralAtomGuides,
+  "/oracle-algorithms-lab": lab_oracleGuides,
+  "/photonic-lab": lab_photonicGuides,
+  "/portfolio-optimization-lab": lab_portfolioGuides,
+  "/post-quantum-crypto-lab": lab_pqGuides,
+  "/pulse-calibration-lab": lab_pulseGuides,
+  "/qft-phase-estimation-lab": lab_qftGuides,
+  "/quantum-annealing-lab": lab_annealingGuides,
+  "/quantum-channels-lab": lab_channelsGuides,
+  "/quantum-chemistry-lab": lab_chemGuides,
+  "/quantum-circuit-converter": lab_converterGuides,
+  "/quantum-error-correction-lab": lab_errorCorrectionGuides,
+  "/quantum-game-theory-lab": lab_gameGuides,
+  "/quantum-kernel-lab": lab_qkernelGuides,
+  "/quantum-metrology-lab": lab_metrologyGuides,
+  "/quantum-noise-lab": lab_noiseGuides,
+  "/quantum-random-number-lab": lab_qrngGuides,
+  "/quantum-teleportation-lab": lab_teleportGuides,
+  "/quantum-volume-lab": lab_qvGuides,
+  "/quantum-walk-lab": lab_walkGuides,
+  "/random-circuit-sampling-lab": lab_rcsGuides,
+  "/randomized-benchmarking-lab": lab_rbGuides,
+  "/shor-resource-lab": lab_shorResourceGuides,
+  "/shors-algorithm-lab": lab_shorGuides,
+  "/spin-qubit-lab": lab_spinGuides,
+  "/stabilizer-formalism-lab": lab_stabilizerGuides,
+  "/surface-code-lab": lab_surfaceGuides,
+  "/tomography-lab": lab_tomoGuides,
+  "/transmon-lab": lab_transmonGuides,
+  "/trapped-ion-lab": lab_trappedIonGuides,
+  "/vqe-qaoa-playground": lab_variationalGuides,
+};
+
 const BASE_URL = "https://quantumatlas.in";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -394,7 +500,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [
+  const labPages = [{ url: "/labs", priority: 0.9 }, ...allLabs.map((l) => ({ url: l.route, priority: 0.8 }))].map((l) => ({
+    url: `${BASE_URL}${l.url}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: l.priority,
+  }));
+
+  const labGuidePages = allLabs.flatMap((l) =>
+    (labGuideSlugs[l.route] ?? []).map((g) => ({
+      url: `${BASE_URL}${l.route}/${g.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }))
+  );
+
+  const all = [
     ...staticPages,
     ...mythPages,
     ...futurePages,
@@ -434,5 +556,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...walkPages,
     ...popPages,
     ...circuitExamplePages,
+    ...labPages,
+    ...labGuidePages,
   ];
+
+  // Keep the first entry for each URL, so labs listed both above and in the registry appear once.
+  const seen = new Set<string>();
+  return all.filter((e) => (seen.has(e.url) ? false : (seen.add(e.url), true)));
 }

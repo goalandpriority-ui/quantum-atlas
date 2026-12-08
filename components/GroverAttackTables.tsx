@@ -1,4 +1,4 @@
-import { groverBestK, groverProb, groverSim, makePairs, survivors, expectedSurvivors, parallelGrover, parallelClassical, serialIterations, KEYS, log2 } from "../lib/quantum/grover";
+import { groverBestK, groverProb, groverSim, makePairs, survivors, expectedSurvivors, parallelGrover, parallelClassical, serialIterations, KEYS, log2 } from "@/lib/quantum/groverattack";
 
 const wrap = "rounded-xl border border-line overflow-x-auto";
 const th = "text-left font-normal text-ink-soft py-1 px-2";

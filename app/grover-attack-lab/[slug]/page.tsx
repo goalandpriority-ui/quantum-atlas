@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { guides, references, GROVER_REVIEWED } from "@/lib/content/groverGuides";
+import { guides, references, GROVER_REVIEWED } from "@/lib/content/groverAttackGuides";
 import { SearchTable, CipherTable, ParallelTable, KeysTable } from "@/components/GroverAttackTables";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
