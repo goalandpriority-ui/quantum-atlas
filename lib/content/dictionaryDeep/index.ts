@@ -45,6 +45,16 @@ import { ghzState } from "./ghzState";
 import { wState } from "./wState";
 import { bqp } from "./bqp";
 import { quantumSpeedup } from "./quantumSpeedup";
+import { superconductingQubit } from "./superconductingQubit";
+import { transmon } from "./transmon";
+import { trappedIonQubit } from "./trappedIonQubit";
+import { neutralAtomQubit } from "./neutralAtomQubit";
+import { photonicQubit } from "./photonicQubit";
+import { spinQubit } from "./spinQubit";
+import { nitrogenVacancyCenter } from "./nitrogenVacancyCenter";
+import { dilutionRefrigerator } from "./dilutionRefrigerator";
+import { gateFidelity } from "./gateFidelity";
+import { readoutError } from "./readoutError";
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -62,4 +72,5 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "hilbert-space": hilbertSpace, "tensor-product": tensorProduct, "unitary-operator": unitaryOperator, "eigenstate": eigenstate, "hamiltonian": hamiltonian, "quantum-circuit": quantumCircuit, "universal-gate-set": universalGateSet, "clifford-group": cliffordGroup, "quantum-teleportation": quantumTeleportation, "bell-inequality": bellInequality,
   "quantum-error-correction": quantumErrorCorrection, "bit-flip-code": bitFlipCode, "stabilizer-code": stabilizerCode, "surface-code": surfaceCode, "logical-qubit": logicalQubit, "code-distance": codeDistance, "threshold-theorem": thresholdTheorem, "syndrome-measurement": syndromeMeasurement, "fault-tolerance": faultTolerance, "decoder": decoder,
   "phase-kickback": phaseKickback, "quantum-oracle": quantumOracle, "amplitude-amplification": amplitudeAmplification, "relative-phase": relativePhase, "global-phase": globalPhase, "dirac-notation": diracNotation, "ghz-state": ghzState, "w-state": wState, "bqp": bqp, "quantum-speedup": quantumSpeedup,
+  "superconducting-qubit": superconductingQubit, "transmon": transmon, "trapped-ion-qubit": trappedIonQubit, "neutral-atom-qubit": neutralAtomQubit, "photonic-qubit": photonicQubit, "spin-qubit": spinQubit, "nitrogen-vacancy-center": nitrogenVacancyCenter, "dilution-refrigerator": dilutionRefrigerator, "gate-fidelity": gateFidelity, "readout-error": readoutError,
 };
