@@ -85,6 +85,16 @@ import { hybridQuantumClassical } from "./hybridQuantumClassical";
 import { classicalShadow } from "./classicalShadow";
 import { transpilation } from "./transpilation";
 import { pulseLevelControl } from "./pulseLevelControl";
+import { rydbergState } from "./rydbergState";
+import { opticalTweezers } from "./opticalTweezers";
+import { qccdArchitecture } from "./qccdArchitecture";
+import { catQubit } from "./catQubit";
+import { gkpQubit } from "./gkpQubit";
+import { topologicalQubit } from "./topologicalQubit";
+import { cryoCmos } from "./cryoCmos";
+import { ancillaQubit } from "./ancillaQubit";
+import { magicStateDistillation } from "./magicStateDistillation";
+import { qldpcCode } from "./qldpcCode";
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -106,4 +116,5 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "quantum-key-distribution": quantumKeyDistribution, "post-quantum-cryptography": postQuantumCryptography, "harvest-now-decrypt-later": harvestNowDecryptLater, "lattice-based-cryptography": latticeBasedCryptography, "quantum-repeater": quantumRepeater, "entanglement-swapping": entanglementSwapping, "quantum-internet": quantumInternet, "trusted-node": trustedNode, "quantum-random-number-generator": quantumRandomNumberGenerator, "quantum-sensing": quantumSensing,
   "coherence-time": coherenceTime, "crosstalk": crosstalk, "leakage-error": leakageError, "randomized-benchmarking": randomizedBenchmarking, "cross-entropy-benchmarking": crossEntropyBenchmarking, "quantum-volume": quantumVolume, "algorithmic-qubits": algorithmicQubits, "logical-error-rate": logicalErrorRate, "qubit-connectivity": qubitConnectivity, "circuit-depth": circuitDepth,
   "nisq": nisq, "quantum-supremacy": quantumSupremacy, "quantum-advantage": quantumAdvantage, "variational-quantum-algorithm": variationalQuantumAlgorithm, "ansatz": ansatz, "barren-plateau": barrenPlateau, "hybrid-quantum-classical": hybridQuantumClassical, "classical-shadow": classicalShadow, "transpilation": transpilation, "pulse-level-control": pulseLevelControl,
+  "rydberg-state": rydbergState, "optical-tweezers": opticalTweezers, "qccd-architecture": qccdArchitecture, "cat-qubit": catQubit, "gkp-qubit": gkpQubit, "topological-qubit": topologicalQubit, "cryo-cmos": cryoCmos, "ancilla-qubit": ancillaQubit, "magic-state-distillation": magicStateDistillation, "qldpc-code": qldpcCode,
 };
