@@ -55,6 +55,16 @@ import { nitrogenVacancyCenter } from "./nitrogenVacancyCenter";
 import { dilutionRefrigerator } from "./dilutionRefrigerator";
 import { gateFidelity } from "./gateFidelity";
 import { readoutError } from "./readoutError";
+import { quantumKeyDistribution } from "./quantumKeyDistribution";
+import { postQuantumCryptography } from "./postQuantumCryptography";
+import { harvestNowDecryptLater } from "./harvestNowDecryptLater";
+import { latticeBasedCryptography } from "./latticeBasedCryptography";
+import { quantumRepeater } from "./quantumRepeater";
+import { entanglementSwapping } from "./entanglementSwapping";
+import { quantumInternet } from "./quantumInternet";
+import { trustedNode } from "./trustedNode";
+import { quantumRandomNumberGenerator } from "./quantumRandomNumberGenerator";
+import { quantumSensing } from "./quantumSensing";
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -73,4 +83,5 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "quantum-error-correction": quantumErrorCorrection, "bit-flip-code": bitFlipCode, "stabilizer-code": stabilizerCode, "surface-code": surfaceCode, "logical-qubit": logicalQubit, "code-distance": codeDistance, "threshold-theorem": thresholdTheorem, "syndrome-measurement": syndromeMeasurement, "fault-tolerance": faultTolerance, "decoder": decoder,
   "phase-kickback": phaseKickback, "quantum-oracle": quantumOracle, "amplitude-amplification": amplitudeAmplification, "relative-phase": relativePhase, "global-phase": globalPhase, "dirac-notation": diracNotation, "ghz-state": ghzState, "w-state": wState, "bqp": bqp, "quantum-speedup": quantumSpeedup,
   "superconducting-qubit": superconductingQubit, "transmon": transmon, "trapped-ion-qubit": trappedIonQubit, "neutral-atom-qubit": neutralAtomQubit, "photonic-qubit": photonicQubit, "spin-qubit": spinQubit, "nitrogen-vacancy-center": nitrogenVacancyCenter, "dilution-refrigerator": dilutionRefrigerator, "gate-fidelity": gateFidelity, "readout-error": readoutError,
+  "quantum-key-distribution": quantumKeyDistribution, "post-quantum-cryptography": postQuantumCryptography, "harvest-now-decrypt-later": harvestNowDecryptLater, "lattice-based-cryptography": latticeBasedCryptography, "quantum-repeater": quantumRepeater, "entanglement-swapping": entanglementSwapping, "quantum-internet": quantumInternet, "trusted-node": trustedNode, "quantum-random-number-generator": quantumRandomNumberGenerator, "quantum-sensing": quantumSensing,
 };
