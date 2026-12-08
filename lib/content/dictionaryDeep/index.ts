@@ -11,6 +11,10 @@ import { cnotGate } from "./cnotGate";
 import { decoherence } from "./decoherence";
 import { t1T2Times } from "./t1T2Times";
 
+import { pauliGates } from "./pauliGates"; import { tGate } from "./tGate"; import { rotationGate } from "./rotationGate";
+import { toffoliGate } from "./toffoliGate"; import { swapGate } from "./swapGate"; import { bellState } from "./bellState";
+import { noCloningTheorem } from "./noCloningTheorem"; import { quantumInterference } from "./quantumInterference";
+import { densityMatrix } from "./densityMatrix"; import { bornRule } from "./bornRule";
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -22,4 +26,7 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "cnot-gate": cnotGate,
   decoherence,
   "t1-t2-times": t1T2Times,
+  "pauli-gates": pauliGates, "t-gate": tGate, "rotation-gate": rotationGate, "toffoli-gate": toffoliGate, "swap-gate": swapGate,
+  "bell-state": bellState, "no-cloning-theorem": noCloningTheorem, "quantum-interference": quantumInterference,
+  "density-matrix": densityMatrix, "born-rule": bornRule,
 };

@@ -327,7 +327,7 @@ export default function QuantumVsBlockchainPage() {
         </ol>
         <p>
           A broader look at these coordination problems appears in our{" "}
-          <Link href="/research/post-quantum-migration-case-study">post-quantum migration case study</Link> and the{" "}
+          <Link href="/migration-timeline-lab">migration timeline lab</Link> and the{" "}
           <Link href="/industries/cybersecurity">cybersecurity industry page</Link>.
         </p>
 

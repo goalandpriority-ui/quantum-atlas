@@ -188,8 +188,8 @@ export const crypto: LearningPathData = {
           ],
           check: "Which two items on the page would matter most to your organisation in the next five years?",
         }),
-        page("/research/post-quantum-migration-case-study", "Post-Quantum Migration Case Study", "page", "Case study", 15, {
-          why: "A concrete look at what migration involves: inventory, prioritisation, testing, and rollout.",
+        page("/migration-timeline-lab", "Migration Timeline Lab", "tool", "Interactive tool", 15, {
+          why: "Work out how much time a migration needs with Mosca’s inequality: data shelf life, migration time and the time until a capable quantum computer.",
           focus: [
             "The inventory step, because you cannot migrate what you cannot find.",
             "Hybrid approaches that run old and new algorithms together.",

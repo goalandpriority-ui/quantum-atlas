@@ -341,7 +341,7 @@ export default function QuantumVsAIPage() {
           practical, real-world task. There are theoretical separations on constructed problems, intriguing small experiments,
           and many unanswered questions. The most promising direction may be learning from quantum data, such as the outputs of
           quantum sensors or quantum simulations, where a quantum learner has a natural advantage because the input is already
-          quantum. Read our summary of <Link href="/research/quantum-machine-learning-kernel-methods">quantum kernel methods</Link> for a worked example.
+          quantum. Read our summary of <Link href="/research/havlicek-quantum-enhanced-feature-spaces-2019">the Havlíček et al. quantum kernel paper</Link>, or try one in the <Link href="/quantum-kernel-lab">Quantum Kernel Lab</Link>.
         </p>
 
         <h2 id="ai-for-quantum">The direction that works today: AI helping quantum</h2>
