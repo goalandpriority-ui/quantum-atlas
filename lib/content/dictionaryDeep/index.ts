@@ -95,6 +95,16 @@ import { cryoCmos } from "./cryoCmos";
 import { ancillaQubit } from "./ancillaQubit";
 import { magicStateDistillation } from "./magicStateDistillation";
 import { qldpcCode } from "./qldpcCode";
+import { schrodingerEquation } from "./schrodingerEquation";
+import { uncertaintyPrinciple } from "./uncertaintyPrinciple";
+import { quantumTunneling } from "./quantumTunneling";
+import { quantumAnnealing } from "./quantumAnnealing";
+import { quantumSimulator } from "./quantumSimulator";
+import { quantumChemistrySimulation } from "./quantumChemistrySimulation";
+import { quantumMachineLearning } from "./quantumMachineLearning";
+import { quantumWalk } from "./quantumWalk";
+import { quantumCloudComputing } from "./quantumCloudComputing";
+import { quantumSdk } from "./quantumSdk";
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -117,4 +127,5 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "coherence-time": coherenceTime, "crosstalk": crosstalk, "leakage-error": leakageError, "randomized-benchmarking": randomizedBenchmarking, "cross-entropy-benchmarking": crossEntropyBenchmarking, "quantum-volume": quantumVolume, "algorithmic-qubits": algorithmicQubits, "logical-error-rate": logicalErrorRate, "qubit-connectivity": qubitConnectivity, "circuit-depth": circuitDepth,
   "nisq": nisq, "quantum-supremacy": quantumSupremacy, "quantum-advantage": quantumAdvantage, "variational-quantum-algorithm": variationalQuantumAlgorithm, "ansatz": ansatz, "barren-plateau": barrenPlateau, "hybrid-quantum-classical": hybridQuantumClassical, "classical-shadow": classicalShadow, "transpilation": transpilation, "pulse-level-control": pulseLevelControl,
   "rydberg-state": rydbergState, "optical-tweezers": opticalTweezers, "qccd-architecture": qccdArchitecture, "cat-qubit": catQubit, "gkp-qubit": gkpQubit, "topological-qubit": topologicalQubit, "cryo-cmos": cryoCmos, "ancilla-qubit": ancillaQubit, "magic-state-distillation": magicStateDistillation, "qldpc-code": qldpcCode,
+  "schrodinger-equation": schrodingerEquation, "uncertainty-principle": uncertaintyPrinciple, "quantum-tunneling": quantumTunneling, "quantum-annealing": quantumAnnealing, "quantum-simulator": quantumSimulator, "quantum-chemistry-simulation": quantumChemistrySimulation, "quantum-machine-learning": quantumMachineLearning, "quantum-walk": quantumWalk, "quantum-cloud-computing": quantumCloudComputing, "quantum-sdk": quantumSdk,
 };
