@@ -1,7 +1,25 @@
 // Full encyclopedia entries, one file per term. Add the import and one line below.
 import type { DictionaryTerm } from "../dictionary";
 import { qubit } from "./qubit";
+import { superposition } from "./superposition";
+import { entanglement } from "./entanglement";
+import { blochSphere } from "./blochSphere";
+import { measurementCollapse } from "./measurementCollapse";
+import { quantumGate } from "./quantumGate";
+import { hadamardGate } from "./hadamardGate";
+import { cnotGate } from "./cnotGate";
+import { decoherence } from "./decoherence";
+import { t1T2Times } from "./t1T2Times";
 
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
+  superposition,
+  entanglement,
+  "bloch-sphere": blochSphere,
+  "measurement-collapse": measurementCollapse,
+  "quantum-gate": quantumGate,
+  "hadamard-gate": hadamardGate,
+  "cnot-gate": cnotGate,
+  decoherence,
+  "t1-t2-times": t1T2Times,
 };
