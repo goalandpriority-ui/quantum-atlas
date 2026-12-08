@@ -1,4 +1,5 @@
 import { moreTerms } from "./dictionaryMore";
+import { deepTerms } from "./dictionaryDeep";
 export type DictionaryFaq = { q: string; a: string };
 
 export type DictionaryTerm = {
@@ -22,7 +23,23 @@ export type DictionaryTerm = {
   relatedAlgorithms?: string[];
   relatedHardware?: string[];
   relatedIndustries?: string[];
+  // Full encyclopedia entry (see CLAUDE.md content rules). Rendered when present.
+  article?: DictionarySection[];
+  workedExamples?: DictionaryExample[];
+  practice?: DictionaryFaq[];
+  tryIt?: { label: string; href: string }[];
+  sources?: { label: string; note: string; href?: string }[];
 };
+
+export type DictionarySection = {
+  h: string;
+  p?: string[];
+  list?: string[];
+  formula?: string[];
+  table?: { head: string[]; rows: string[][]; caption?: string };
+};
+
+export type DictionaryExample = { title: string; setup: string; steps: string[]; result: string };
 
 const baseTerms: DictionaryTerm[] = [
   {
@@ -5626,7 +5643,10 @@ const baseTerms: DictionaryTerm[] = [
   },
 ];
 
-export const dictionaryTerms: DictionaryTerm[] = [...baseTerms, ...moreTerms];
+// Full entries in lib/content/dictionaryDeep override the short base entries field by field.
+export const dictionaryTerms: DictionaryTerm[] = [...baseTerms, ...moreTerms].map((t) =>
+  deepTerms[t.slug] ? { ...t, ...deepTerms[t.slug] } : t
+);
 
 export function getTermBySlug(slug: string) {
   return dictionaryTerms.find((t) => t.slug === slug);

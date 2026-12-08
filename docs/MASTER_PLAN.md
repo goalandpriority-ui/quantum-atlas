@@ -1,0 +1,254 @@
+# QuantumAtlas Master Plan: from learning site to quantum encyclopedia
+
+Source: "QuantumAtlas Master Plan" PDF (4 Dec 2026). Rules for writing are in `/CLAUDE.md`.
+
+**Decision (8 Dec 2026):** finish this whole plan first, then re-apply for AdSense
+(rejected earlier for thin content and copied content). Work one step at a time.
+
+## Progress tracker
+
+Update this table in the same commit as the work. "Today" counts were from the PDF
+(4 Dec 2026) unless a later date is shown.
+
+| # | Step | Status |
+|---|------|--------|
+| 0 | Wire all labs into nav, sitemap, search; fix broken lab pages | ✅ Done (PR #1, 8 Dec) |
+| 1 | Content audit: word count of every page, list thin (<1,000) and copy-risk pages | ✅ Done (8 Dec), see Audit below |
+| 1b | Delete 20 dead `/research/*` folders that render 404, fix the 5 links to them | ⏳ Next |
+| 2 | Fix thin pages: expand, merge or remove, in batches of 8–10 | ⬜ |
+| 3 | Upload the 5 built calculators (QAOA depth, phase estimation precision, readout correction, Trotter error, photon energy and bandgap) | ✅ Already live (`calculatorsExtra.ts`), found 8 Dec |
+| 3b | **Dictionary full entries** (decided 8 Dec: build full detailed pages section by section, no Search Console step). Format: `lib/content/dictionaryDeep/<slug>.ts`. Batch 1 done (PR): qubit, superposition, entanglement, bloch-sphere, measurement-collapse, quantum-gate, hadamard-gate, cnot-gate, decoherence, t1-t2-times (1,879–3,332 words each) | ⏳ In progress, 10/130 |
+| 4 | Phase 1: tune the 10 top-impression queries; dictionary batches of 40; tools batches 1–2 | ⬜ |
+| 5 | Phase 2: lessons Levels 0–2 (51); tools batch 3; first two data pages | ⬜ |
+| 6 | Phase 3: lessons Levels 3–5 (39); tools 4–8; calculators to 50; hardware to 100; people and companies to 100; algorithms and papers | ⬜ |
+| 7 | Phase 4: lessons Levels 6–9 (41); remaining data pages; books page; review of old pages | ⬜ |
+| 8 | New sections (priority 1 first) | ⬜ |
+| 9 | Final review, then AdSense re-apply | ⬜ |
+
+After each batch: deploy, check the build, resubmit the sitemap, check Search Console.
+
+## Audit, 8 Dec 2026
+
+Main-content words per page from a production build (`scripts/audit-word-counts.py`,
+full list in `docs/audit/2026-12-08-word-counts.csv`). 1,324 HTML pages:
+**571 under 1,000 words**, 421 at 1,000–1,499, 241 at 1,500–4,999, 91 at 5,000+.
+
+| Section | Pages | Median words | Under 1,000 | Note |
+|---|---|---|---|---|
+| Dictionary | 130 | 750 | 128 | Biggest thin block, target 1,500–2,500 |
+| Lab guide pages (51 labs) | ~400 | ~600–1,300 | ~300 | Guides are short; expand or merge per lab |
+| Research | 121 | 1,190 | 20 | The 20 are dead routes rendering 404 |
+| People | 22 | 441 | 21 | Target 1,500–2,500 |
+| Circuit builder gate pages | 33 | 283 | 32 | Merge into gate pages or expand |
+| Courses, hype cycle, industry readiness, pop culture, news, jobs, frameworks | ~150 | — | ~145 | Thin and templated |
+| Myths, future | 102 | ~1,350 | 0 | Above 1,000 but below target |
+| Algorithms, companies, hardware, industries, calculators | ~160 | 1,500–1,950 | 1 | OK for now, deepen later |
+| Learn | 74 | 5,524 | 4 | Good; the 4 are visual/quiz hubs |
+
+Repeated text (`scripts/audit-duplicate-text.py`, 10-word phrases shared with other
+pages): 148 pages share over 30%. Worst: interview-questions subpages (~70%, they repeat
+the index), industry-readiness (~70%, template text), courses (27 pages), frameworks
+compare, news. Index pages repeating child summaries are normal.
+
+## Targets by section
+
+| Section | Today (PDF) | Target | Standard for every page |
+|---|---|---|---|
+| Learning Centre lessons | 69 | 200 (20 per level, 10 levels) | ~5,000 words: worked numbers, a widget, checked sources, practice questions |
+| Dictionary terms | ~130 | 400 | Two-line definition, formula or diagram, one worked example, links to lessons and papers |
+| Algorithms | ~64 | ~130 (arXiv:2407.05178 typology as checklist) | Problem, best classical method, speed-up and assumptions, circuit sketch, what it does NOT give, papers |
+| Research paper summaries | ~101 | 300, landmark first | What it showed, what it did not, numbers, link. Only papers that can be opened |
+| People | ~22 | 100 | Role, main contribution, key papers, sources. Official biographies only |
+| Companies | ~21 | 100 (best 100, not all 2,300) | Modality, products, public facts, dated sources, no investment advice |
+| Hardware / processors | ~21 | 100 | Qubit count, fidelities, topology, date, source; no number without a source |
+| Interactive labs and tools | 51 labs (8 Dec) | 50 | Runs in browser, same numbers as lessons, labelled as simulation, tested on a phone |
+| Calculators | 26 live + 5 built | 50 | Formula shown, worked example, limits stated |
+| Data pages | 0 | 6 | Table, as-of date, source per row |
+| Jobs and courses | — | Deepen, do not multiply | Honest comparisons; affiliate links only after approval, with disclosure |
+| News | — | Curate weekly | Short context pieces linking to lessons, not a news race |
+
+Cleanup during growth: fix 404 and duplicate-canonical lists in Search Console, one
+canonical URL per page, remove or merge pages under ~1,000 words.
+
+## Learning Centre: 131 new lessons (existing lessons stay)
+
+Levels today: L0 3, L1 3, L2 3, L3 8, L4 3, L5 10, L6 11, L7 10, L8 8, L9 10. Check the
+order against existing lessons before writing.
+
+**Level 0, Math Foundations (17):** complex numbers and the unit circle; Euler's formula
+and phase; probability and random variables; vectors and inner products; matrices as
+operators; eigenvalues and eigenvectors; Dirac notation; unitary and Hermitian matrices;
+change of basis; Kronecker products by hand; trigonometry for rotations; binary numbers
+and Boolean logic; reversible computation; Big-O and complexity basics; modular
+arithmetic; Fourier series, an introduction; NumPy for quantum computing.
+
+**Level 1, Foundations (17):** a short history, from Feynman to today; classical gates and
+circuits, a recap; the Bloch sphere; measurement basics; the computational basis; the
+no-cloning theorem; quantum versus probabilistic classical computing; the circuit model
+overview; kinds of quantum speed-up; the NISQ era; quantum advantage versus supremacy;
+what quantum computers are bad at; qubit types at a glance; applications map; reading a
+quantum computing paper abstract; units, scales and numbers (qubits, fidelity, shots); a
+tour of the dictionary and glossary.
+
+**Level 2, Core Principles (17):** Pauli gates; the Hadamard gate; phase gates S and T;
+rotation gates; CNOT and controlled gates; Toffoli and Fredkin gates; SWAP and iSWAP;
+universal gate sets; the Clifford group; measurement in other bases; Bell states and the
+CHSH test; GHZ and W states; interference in circuits; phase kickback; gate
+decomposition; the Solovay-Kitaev idea; circuit identities and simplification.
+
+**Level 3, Algorithms (12):** Deutsch-Jozsa; Bernstein-Vazirani; the quantum Fourier
+transform; quantum counting; amplitude amplification; the hidden subgroup problem;
+discrete logarithms; quantum Monte Carlo speed-ups; linear combination of unitaries;
+qubitization and Hamiltonian simulation; quantum singular value transformation;
+fixed-point search variants.
+
+**Level 4, Hardware and Error Correction (17):** superconducting qubits; the transmon;
+trapped ions; neutral atoms; photonic qubits; spin qubits in silicon; topological qubits,
+claims and status; NV centres and other defects; cryogenics and dilution refrigerators;
+control electronics; T1, T2 and decoherence; gate fidelity and benchmarking; readout and
+its errors; the stabilizer formalism; the repetition code and Steane code; the surface
+code; magic states and decoders.
+
+**Level 5, Advanced Topics (10):** quantum channels and Kraus operators; entropy and
+entanglement measures; tensor networks; measurement-based quantum computing; annealing
+versus gate models; error mitigation methods; resource estimation; QRAM and data loading;
+variational circuit expressivity; qLDPC codes.
+
+**Level 6, Practitioner's Corner (9):** the Qiskit transpiler; Sampler and Estimator
+primitives; noise models in simulation; reading backend calibration data; error
+mitigation in practice; testing quantum code; other SDKs and cloud services; project: a
+Bell test on real hardware; project: Grover end to end.
+
+**Level 7, Capstone Topics (10):** project: factor 15 and 21 with Shor; project: phase
+estimation from scratch; project: VQE for H2; project: Max-Cut with QAOA; project: a
+state-vector simulator in NumPy; project: a small surface code simulation; project: a
+BB84 simulation with noise; how to read a research paper; judging quantum advantage
+claims; a fault-tolerant resource estimate, worked.
+
+**Level 8, Quantum Physics Foundations (12):** the Schrödinger equation; the wavefunction
+and the Born rule; particle in a box; the harmonic oscillator; the hydrogen atom; angular
+momentum; identical particles and spin-statistics; perturbation theory; Bell's theorem;
+decoherence; blackbody radiation and the photoelectric effect; atomic spectra.
+
+**Level 9, Plain-English Explainers (10):** why quantum computers must be so cold; the
+quantum internet, explained simply; quantum sensing, explained simply; post-quantum
+cryptography, explained simply; quantum computing in finance; quantum computing in
+medicine and chemistry; the US, China and India in the race; quantum startups, explained;
+quantum computers versus GPUs; common quantum myths, one by one.
+
+Check: 17+17+17+12+17+10+9+10+12+10 = 131.
+
+## Interactive tools (PDF batches)
+
+The site already has 51 labs (8 Dec 2026), above the 50 target. Before building any
+tool below, check whether an existing lab already covers it; build only real gaps.
+
+1. State-vector stepper; surface code decoder game; Shor step-by-step (N = 15, 21, 35);
+   density matrix and noise channel explorer — serves levels 1, 3, 4, 5
+2. Gate zoo explorer (matrix, Bloch effect, inverse, code); measurement basis lab; complex
+   number and phase visualizer; matrix and tensor product calculator — levels 0, 2
+3. QFT visualizer; Deutsch-Jozsa and Bernstein-Vazirani lab; amplitude amplification
+   visual; quantum walk simulator — level 3
+4. Stabilizer and Pauli frame tracker; randomized benchmarking fitter; hardware comparison
+   builder; resource estimator for RSA and ECC — levels 4, 7
+5. Hamiltonian simulation sandbox; Max-Cut and QAOA graph playground; double-slit and
+   Stern-Gerlach simulators; tunnelling and particle in a box — levels 5, 8
+6. CHSH game; superdense coding lab; E91 key distribution; entanglement swapping lab;
+   teleportation chain and repeater
+7. Mach-Zehnder interferometer; Rabi oscillation simulator; Ramsey and T2 experiment;
+   quantum Zeno demo; wavepacket in a potential; spin chain dynamics
+8. Zero-noise extrapolation lab; qubit routing and SWAP game; circuit cost counter (depth,
+   T-count); Clifford+T decomposition viewer; variational classifier playground; quantum
+   kernel visualizer; tiny quantum annealer (Ising); quantum random number generator demo
+
+Tool rules: numbers match a hand calculation or a verified simulation; framework code is
+labelled "not run"; the page says what the tool does not show; tested on a phone.
+
+## Calculators: 24 more to reach 50
+
+5 built, awaiting upload: QAOA depth, phase estimation precision, readout correction,
+Trotter error, photon energy and bandgap. 19 to design (check against the existing list
+first): gate fidelity to maximum circuit depth; CHSH value from correlations; Bloch
+coordinates and amplitudes converter; fidelity between two states; entanglement entropy of
+a two-qubit state; surface code distance to physical qubits and logical error rate; magic
+state factory overhead; optimal Grover iteration count; RSA key size to estimated qubits
+(assumptions shown); QFT gate count; amplitude estimation sample cost; Pauli term counter
+for a Hamiltonian; VQE measurement shot estimate; quantum volume to qubits and depth;
+cryogenic cooling power budget; BB84 key rate against distance; SWAP overhead for limited
+connectivity; randomized benchmarking decay to error per Clifford; Hilbert-space dimension
+and memory for n qubits (check against the existing classical simulation memory
+calculator first).
+
+## Hardware: 100 entries
+
+Superconducting 30; trapped ion 15; neutral atom 15; photonic 10; spin qubits 8;
+annealers 5; topological and other 5; historic devices 12. Every number (qubit count,
+fidelity, coherence, date) needs an opened source; disputed or claimed figures are
+labelled.
+
+## Data pages (start with two)
+
+| Page | Contents | Update rhythm |
+|---|---|---|
+| State of the art: processors | Qubits, two-qubit fidelity, coherence, modality, year, source | Monthly |
+| Error-correction milestones | Code, distance, logical error rate, device, paper | When a paper appears |
+| Factoring and RSA resource estimates | Qubits and runtime by paper, with assumptions | Quarterly |
+| National programmes | Country, budget, targets, official source (India included) | Quarterly |
+| Cloud access and pricing | Provider, systems, published prices | Monthly |
+| Standards and policy | NIST PQC standards and migration dates | When official sources change |
+
+## New sections (about 383 pages)
+
+One data file + one dynamic route + one index page per section. Joins sitemap/menus at
+10+ live pages. Directories carry a "last checked" date.
+
+| # | Section | Pages | Priority |
+|---|---|---|---|
+| 1 | Universities and research labs (by country) | 60 | 1 (partly exists: `/institutions`) |
+| 2 | Government programmes and funding (USA, China, India, Singapore; then UK, EU, Japan, Canada, Australia, Korea) | 25 | 1 (partly exists: `/programmes`) |
+| 3 | Benchmarks and metrics hub (QV, algorithmic qubits, EPLG, XEB, RB) | 15 | 1 |
+| 4 | Standards and post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, ISO, ETSI, crypto-agility) | 20 | 1 |
+| 5 | Quantum networking and communication | 20 | 2 |
+| 6 | Quantum sensing and metrology | 18 | 2 |
+| 7 | Error correction and mitigation hub | 25 | 2 |
+| 8 | Software and cloud platforms | 25 | 2 |
+| 9 | Open-source projects directory | 40 | 3 |
+| 10 | Conferences and events | 20 | 3 |
+| 11 | Books, courses and video reading list | 40 | 3 |
+| 12 | Famous experiments | 20 | 3 |
+| 13 | Quantum machine learning hub | 15 | 3 |
+| 14 | Policy, ethics and society | 15 | 3 |
+| 15 | Case studies | 25 | 3 |
+
+Yearly review task for sections 1, 9 and 10 (directories go stale).
+
+Cross-links: benchmarks hub ↔ hardware entries and QV calculator; error correction hub ↔
+error correction lab, surface code calculator and lessons; standards ↔ crypto path and RSA
+calculator; universities ↔ people and countries; networking ↔ BB84 lab, teleportation lab
+and repeater research.
+
+## Country focus
+
+USA, China, India, Singapore get full hubs (programme, funding, universities, labs,
+companies, people, timeline, jobs, salary). Then UK, Canada, Australia, Germany.
+- USA: top priority for traffic quality and ad income (NQI Act, DOE centres, DARPA, NIST).
+- India: home audience and differentiator (National Quantum Mission, institutions,
+  startups, careers).
+- China: strictly factual and sourced.
+- Singapore: build for its real programme; GA4 Singapore traffic looked like bots — judge
+  by Search Console, not total users.
+
+## Risks
+
+| Risk | What to do |
+|---|---|
+| Rapid growth looks mass-produced | Batches of 8–10 pages, a few days apart |
+| Errors in many entries | Source each fact; spot-check every batch |
+| Thin pages dilute good ones | Merge or remove pages under ~1,000 words |
+| Bot traffic distorts analytics | Judge by Search Console clicks and organic sessions |
+| Too many paths and index pages | Update learning paths and sitemap with each batch |
+| One-person capacity | Tools and data pages first, bulk lists second |
+
+Success measures: Search Console impressions and clicks (4 Dec baseline: 2.01K
+impressions, 13 clicks, average position 14.3 in 24 hours), page-1 queries, links from
+other sites.
