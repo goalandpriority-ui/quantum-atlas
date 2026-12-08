@@ -16,7 +16,8 @@ Update this table in the same commit as the work. "Today" counts were from the P
 | 1 | Content audit: word count of every page, list thin (<1,000) and copy-risk pages | ✅ Done (8 Dec), see Audit below |
 | 1b | Delete 20 dead `/research/*` folders that render 404, fix the 5 links to them | ⏳ Next |
 | 2 | Fix thin pages: expand, merge or remove, in batches of 8–10 | ⬜ |
-| 3 | Upload the 5 built calculators (QAOA depth, phase estimation precision, readout correction, Trotter error, photon energy and bandgap) | ⬜ |
+| 3 | Upload the 5 built calculators (QAOA depth, phase estimation precision, readout correction, Trotter error, photon energy and bandgap) | ✅ Already live (`calculatorsExtra.ts`), found 8 Dec |
+| 3b | **Dictionary full entries** (decided 8 Dec: build full detailed pages section by section, no Search Console step). Format: `lib/content/dictionaryDeep/<slug>.ts`. Done: qubit (sample, 3,332 words) | ⏳ In progress, 1/130 |
 | 4 | Phase 1: tune the 10 top-impression queries; dictionary batches of 40; tools batches 1–2 | ⬜ |
 | 5 | Phase 2: lessons Levels 0–2 (51); tools batch 3; first two data pages | ⬜ |
 | 6 | Phase 3: lessons Levels 3–5 (39); tools 4–8; calculators to 50; hardware to 100; people and companies to 100; algorithms and papers | ⬜ |

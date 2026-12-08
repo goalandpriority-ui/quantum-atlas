@@ -47,6 +47,9 @@ export default function TermPage({
       <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-10">
         {term.shortDefinition}
       </p>
+      {term.lastUpdated && (
+        <p className="font-mono text-xs text-ink-soft -mt-6 mb-10">Last reviewed {term.lastUpdated}</p>
+      )}
 
       <div className="prose-quantum max-w-2xl">
         <h2>Definition</h2>
@@ -65,6 +68,44 @@ export default function TermPage({
         <p className="font-mono text-sm bg-surface border border-line rounded-lg p-4">
           {term.technicalDefinition}
         </p>
+
+        {term.article?.map((sec) => (
+          <section key={sec.h}>
+            <h2>{sec.h}</h2>
+            {sec.p?.map((para, i) => <p key={i}>{para}</p>)}
+            {sec.formula && sec.formula.length > 0 && (
+              <div className="font-mono text-sm bg-surface border border-line rounded-lg p-4 my-4 space-y-1 overflow-x-auto">
+                {sec.formula.map((f) => <div key={f}>{f}</div>)}
+              </div>
+            )}
+            {sec.list && <ul>{sec.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+            {sec.table && (
+              <div className="overflow-x-auto -mx-2 px-2">
+              <table className="min-w-[560px]">
+                {sec.table.caption && <caption className="text-xs text-ink-soft text-left mb-2">{sec.table.caption}</caption>}
+                <thead><tr>{sec.table.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+                <tbody>{sec.table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+              </table>
+              </div>
+            )}
+          </section>
+        ))}
+
+        {term.workedExamples && term.workedExamples.length > 0 && (
+          <>
+            <h2>Worked examples</h2>
+            {term.workedExamples.map((ex, i) => (
+              <div key={ex.title} className="rounded-xl border border-line bg-surface p-5 my-5 not-prose">
+                <h3 className="font-serif text-lg font-semibold text-ink mb-2">Example {i + 1}: {ex.title}</h3>
+                <p className="text-sm text-ink-muted leading-relaxed mb-3">{ex.setup}</p>
+                <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-1.5 leading-relaxed mb-3">
+                  {ex.steps.map((st) => <li key={st} className="font-mono text-[13px]">{st}</li>)}
+                </ol>
+                <p className="text-sm text-ink leading-relaxed"><strong>Result:</strong> {ex.result}</p>
+              </div>
+            ))}
+          </>
+        )}
 
         {diagram && (
           <div className="rounded-xl border border-line bg-surface p-6 my-8">
@@ -128,6 +169,30 @@ export default function TermPage({
             <ul>
               {term.misconceptions.map((m) => (
                 <li key={m}>{m}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {term.practice && term.practice.length > 0 && (
+          <>
+            <h2>Practice questions</h2>
+            <p>Work each one out before opening the answer.</p>
+            {term.practice.map((item, i) => (
+              <details key={item.q} className="rounded-xl border border-line bg-surface p-4 my-3 not-prose">
+                <summary className="cursor-pointer text-sm text-ink">{i + 1}. {item.q}</summary>
+                <p className="text-sm text-ink-muted mt-2 leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </>
+        )}
+
+        {term.tryIt && term.tryIt.length > 0 && (
+          <>
+            <h2>Try it yourself</h2>
+            <ul>
+              {term.tryIt.map((t) => (
+                <li key={t.href}><Link href={t.href} className="text-quantum hover:underline">{t.label}</Link></li>
               ))}
             </ul>
           </>
@@ -197,6 +262,19 @@ export default function TermPage({
                   <Link href={`/industries/${i.slug}`} className="text-quantum hover:underline">
                     {i.name}
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {term.sources && term.sources.length > 0 && (
+          <>
+            <h2>Sources and further reading</h2>
+            <ul>
+              {term.sources.map((r) => (
+                <li key={r.label}>
+                  {r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}
                 </li>
               ))}
             </ul>
