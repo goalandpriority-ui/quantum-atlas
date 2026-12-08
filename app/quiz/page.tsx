@@ -146,7 +146,7 @@ function getResult(score: number, answers: Record<string, number>): Result {
       links: [
         { href: "/dictionary/harvest-now-decrypt-later", label: "Harvest Now, Decrypt Later" },
         { href: "/algorithms/shors-algorithm", label: "Why Shor's Algorithm matters" },
-        { href: "/research/post-quantum-migration-case-study", label: "Real migration case study" },
+        { href: "/migration-timeline-lab", label: "Plan a migration timeline (Mosca’s inequality)" },
       ],
     };
   }

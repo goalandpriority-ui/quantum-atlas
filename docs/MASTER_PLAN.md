@@ -14,7 +14,7 @@ Update this table in the same commit as the work. "Today" counts were from the P
 |---|------|--------|
 | 0 | Wire all labs into nav, sitemap, search; fix broken lab pages | ✅ Done (PR #1, 8 Dec) |
 | 1 | Content audit: word count of every page, list thin (<1,000) and copy-risk pages | ✅ Done (8 Dec), see Audit below |
-| 1b | Delete 20 dead `/research/*` folders that render 404, fix the 5 links to them | ⏳ Next |
+| 1b | Delete 20 dead `/research/*` folders that render 404, fix the 5 links to them | ✅ Done 8 Dec: 20 folders removed; links repointed to /migration-timeline-lab (3), Havlíček kernel paper + /quantum-kernel-lab (1), Fowler surface codes paper (1) |
 | 2 | Fix thin pages: expand, merge or remove, in batches of 8–10 | ⬜ |
 | 3 | Upload the 5 built calculators (QAOA depth, phase estimation precision, readout correction, Trotter error, photon energy and bandgap) | ✅ Already live (`calculatorsExtra.ts`), found 8 Dec |
 | 3b | **Dictionary full entries** (decided 8 Dec: build full detailed pages section by section, no Search Console step). Format: `lib/content/dictionaryDeep/<slug>.ts`. Batch 1 done (PR): qubit, superposition, entanglement, bloch-sphere, measurement-collapse, quantum-gate, hadamard-gate, cnot-gate, decoherence, t1-t2-times (1,879–3,332 words each). Batch 2 done: pauli-gates, t-gate, rotation-gate, toffoli-gate, swap-gate, bell-state, no-cloning-theorem, quantum-interference, density-matrix, born-rule (1,691–2,087 words each) | ⏳ In progress, 20/130 |
