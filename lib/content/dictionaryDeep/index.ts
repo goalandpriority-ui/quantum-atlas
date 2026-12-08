@@ -25,6 +25,16 @@ import { universalGateSet } from "./universalGateSet";
 import { cliffordGroup } from "./cliffordGroup";
 import { quantumTeleportation } from "./quantumTeleportation";
 import { bellInequality } from "./bellInequality";
+import { quantumErrorCorrection } from "./quantumErrorCorrection";
+import { bitFlipCode } from "./bitFlipCode";
+import { stabilizerCode } from "./stabilizerCode";
+import { surfaceCode } from "./surfaceCode";
+import { logicalQubit } from "./logicalQubit";
+import { codeDistance } from "./codeDistance";
+import { thresholdTheorem } from "./thresholdTheorem";
+import { syndromeMeasurement } from "./syndromeMeasurement";
+import { faultTolerance } from "./faultTolerance";
+import { decoder } from "./decoder";
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -40,4 +50,5 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "bell-state": bellState, "no-cloning-theorem": noCloningTheorem, "quantum-interference": quantumInterference,
   "density-matrix": densityMatrix, "born-rule": bornRule,
   "hilbert-space": hilbertSpace, "tensor-product": tensorProduct, "unitary-operator": unitaryOperator, "eigenstate": eigenstate, "hamiltonian": hamiltonian, "quantum-circuit": quantumCircuit, "universal-gate-set": universalGateSet, "clifford-group": cliffordGroup, "quantum-teleportation": quantumTeleportation, "bell-inequality": bellInequality,
+  "quantum-error-correction": quantumErrorCorrection, "bit-flip-code": bitFlipCode, "stabilizer-code": stabilizerCode, "surface-code": surfaceCode, "logical-qubit": logicalQubit, "code-distance": codeDistance, "threshold-theorem": thresholdTheorem, "syndrome-measurement": syndromeMeasurement, "fault-tolerance": faultTolerance, "decoder": decoder,
 };
