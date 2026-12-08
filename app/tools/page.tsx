@@ -9,6 +9,7 @@ import {
   StepByStepBellBuilder,
   AlgorithmPickerQuiz,
 } from "@/components/ExtraTools";
+import { labGroups, allLabs } from "@/lib/content/labsRegistry";
 
 function QubitConverter() {
   const [qubits, setQubits] = useState(5);
@@ -529,23 +530,23 @@ export default function ToolsPage() {
 
       <section className="mb-12">
         <h2 className="font-serif text-2xl font-semibold text-ink mb-2">Interactive labs</h2>
-        <p className="text-ink-muted max-w-2xl mb-4">Longer, hands-on labs, each with its own guides. Everything is simulated exactly in your browser.</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <Link href="/circuit-builder" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Circuit Builder</p><p className="text-xs text-ink-muted mt-1">Build and run circuits</p></Link>
-          <Link href="/grovers-builder" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Grover’s Algorithm Lab</p><p className="text-xs text-ink-muted mt-1">Build and run Grover search</p></Link>
-          <Link href="/entanglement-visualizer" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Entanglement Visualizer</p><p className="text-xs text-ink-muted mt-1">See correlations</p></Link>
-          <Link href="/bloch-sphere" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Bloch Sphere Lab</p><p className="text-xs text-ink-muted mt-1">Rotate a single qubit</p></Link>
-          <Link href="/shors-algorithm-lab" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Shor’s Algorithm Lab</p><p className="text-xs text-ink-muted mt-1">Factoring step by step</p></Link>
-          <Link href="/bb84-quantum-key-lab" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">BB84 Quantum Key Lab</p><p className="text-xs text-ink-muted mt-1">Key exchange and eavesdropping</p></Link>
-          <Link href="/quantum-error-correction-lab" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Error Correction Lab</p><p className="text-xs text-ink-muted mt-1">Codes and logical errors</p></Link>
-          <Link href="/quantum-teleportation-lab" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Teleportation Lab</p><p className="text-xs text-ink-muted mt-1">Teleportation and superdense coding</p></Link>
-          <Link href="/quantum-circuit-converter" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Circuit Converter</p><p className="text-xs text-ink-muted mt-1">Qiskit, Cirq, PennyLane, QASM</p></Link>
-          <Link href="/quantum-noise-lab" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Noise and Decoherence Lab</p><p className="text-xs text-ink-muted mt-1">T1, T2 and gate budgets</p></Link>
-          <Link href="/vqe-qaoa-playground" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">VQE and QAOA Playground</p><p className="text-xs text-ink-muted mt-1">Train a circuit</p></Link>
-          <Link href="/oracle-algorithms-lab" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Oracle Algorithms Lab</p><p className="text-xs text-ink-muted mt-1">Deutsch–Jozsa, Bernstein–Vazirani, Simon</p></Link>
-          <Link href="/qft-phase-estimation-lab" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">QFT and Phase Estimation Lab</p><p className="text-xs text-ink-muted mt-1">Fourier transform, phase estimation, period finding</p></Link>
-          <Link href="/quantum-walk-lab" className="rounded-xl border border-line bg-surface p-4 hover:border-quantum"><p className="text-sm font-semibold text-ink">Quantum Walk Lab</p><p className="text-xs text-ink-muted mt-1">Hadamard walk, cycles, continuous-time walks</p></Link>
-        </div>
+        <p className="text-ink-muted max-w-2xl mb-4">
+          {allLabs.length} longer, hands-on labs, each with its own guides. Everything is simulated exactly in your browser.{" "}
+          <Link href="/labs" className="text-quantum hover:underline">See all labs by topic →</Link>
+        </p>
+        {labGroups.map((g) => (
+          <div key={g.id} className="mb-6">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-quantum mb-3">{g.title}</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {g.labs.map((l) => (
+                <Link key={l.route} href={l.route} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
+                  <p className="text-sm font-semibold text-ink">{l.name}</p>
+                  <p className="text-xs text-ink-muted mt-1">{l.blurb}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       <div className="rounded-2xl bg-quantum-50 border border-quantum-100 p-8 max-w-2xl">

@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { baseStats, periodDist, runStats, peakPositions, coprimeBases, order, factorFromPeriod, estimate, DEFAULT_RES, fmtBig, fmtTime, log2, powmod } from "../lib/quantum/shor";
-import type { ResParams } from "../lib/quantum/shor";
+import { baseStats, periodDist, runStats, peakPositions, coprimeBases, order, factorFromPeriod, estimate, DEFAULT_RES, fmtBig, fmtTime, log2, powmod } from "@/lib/quantum/shorresource";
+import type { ResParams } from "@/lib/quantum/shorresource";
 
 type Tab = "period" | "bases" | "scaling" | "sweep";
 const TABS: { id: Tab; label: string }[] = [

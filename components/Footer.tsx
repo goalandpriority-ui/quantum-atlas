@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BlochMark from "./BlochMark";
+import { labGroups, allLabs } from "@/lib/content/labsRegistry";
 
 const columns = [
   {
@@ -52,20 +53,10 @@ const columns = [
   {
     title: "Interactive Labs",
     links: [
+      { href: "/labs", label: `All ${allLabs.length} Labs` },
+      ...labGroups.map((g) => ({ href: `/labs#${g.id}`, label: g.title })),
       { href: "/circuit-builder", label: "Circuit Builder" },
-      { href: "/quantum-circuit-converter", label: "Circuit Converter" },
-      { href: "/bloch-sphere", label: "Bloch Sphere Lab" },
-      { href: "/entanglement-visualizer", label: "Entanglement Visualizer" },
-      { href: "/grovers-builder", label: "Build Grover's Algorithm" },
-      { href: "/shors-algorithm-lab", label: "Shor’s Algorithm Lab" },
-      { href: "/bb84-quantum-key-lab", label: "BB84 Quantum Key Lab" },
-      { href: "/quantum-teleportation-lab", label: "Teleportation Lab" },
-      { href: "/quantum-error-correction-lab", label: "Error Correction Lab" },
-      { href: "/quantum-noise-lab", label: "Noise and Decoherence Lab" },
-      { href: "/vqe-qaoa-playground", label: "VQE and QAOA Playground" },
-      { href: "/oracle-algorithms-lab", label: "Oracle Algorithms Lab" },
-      { href: "/qft-phase-estimation-lab", label: "QFT and Phase Estimation Lab" },
-      { href: "/quantum-walk-lab", label: "Quantum Walk Lab" },
+      { href: "/calculators", label: "Calculators" },
       { href: "/race", label: "Quantum vs Classical Race" },
     ],
   },

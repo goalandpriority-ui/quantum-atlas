@@ -11,6 +11,7 @@ import { industries } from "@/lib/content/industries";
 import { researchPapers } from "@/lib/content/research";
 import { learningLevels } from "@/lib/content/learning";
 import { courses } from "@/lib/content/courses";
+import { allLabs } from "@/lib/content/labsRegistry";
 
 type SearchResult = {
   slug: string;
@@ -30,6 +31,7 @@ const categoryColors: Record<string, string> = {
   Research: "text-collapse bg-collapse-50",
   Learn: "text-quantum bg-quantum-50",
   Course: "text-ink bg-paper border border-line",
+  Lab: "text-collapse bg-collapse-50",
 };
 
 function buildIndex(): SearchResult[] {
@@ -42,6 +44,7 @@ function buildIndex(): SearchResult[] {
   researchPapers.forEach((r) => results.push({ slug: r.slug, title: r.title, summary: r.plainSummary.slice(0, 140) + "...", href: `/research/${r.slug}`, category: "Research", categoryColor: categoryColors["Research"] }));
   learningLevels.forEach((level) => level.articles.forEach((article) => results.push({ slug: article.slug, title: article.title, summary: article.summary, href: `/learn/${article.slug}`, category: "Learn", categoryColor: categoryColors["Learn"] })));
   courses.forEach((c) => results.push({ slug: c.slug, title: c.title, summary: c.description.slice(0, 140) + "...", href: `/courses/${c.slug}`, category: "Course", categoryColor: categoryColors["Course"] }));
+  allLabs.forEach((l) => results.push({ slug: l.route.slice(1), title: l.name, summary: l.blurb, href: l.route, category: "Lab", categoryColor: categoryColors["Lab"] }));
   return results;
 }
 

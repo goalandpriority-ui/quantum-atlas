@@ -1,8 +1,8 @@
 import Link from "next/link";
 import GroverAttackLab from "@/components/GroverAttackLab";
 import { SearchTable, CipherTable, ParallelTable, KeysTable } from "@/components/GroverAttackTables";
-import { guides, references, GROVER_REVIEWED } from "@/lib/content/groverGuides";
-import { groverBestK, groverProb, serialIterations, parallelGrover, machinesForDepth, expectedSurvivors, log2 } from "@/lib/quantum/grover";
+import { guides, references, GROVER_REVIEWED } from "@/lib/content/groverAttackGuides";
+import { groverBestK, groverProb, serialIterations, parallelGrover, machinesForDepth, expectedSurvivors, log2 } from "@/lib/quantum/groverattack";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {

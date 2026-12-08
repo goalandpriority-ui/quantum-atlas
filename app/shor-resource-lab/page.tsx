@@ -1,8 +1,8 @@
 import Link from "next/link";
 import ShorResourceLab from "@/components/ShorResourceLab";
 import { PeriodTable, BasesTable, ScalingTable, SweepTable } from "@/components/ShorResourceTables";
-import { guides, references, SHOR_REVIEWED } from "@/lib/content/shorGuides";
-import { order, baseStats, runStats, estimate, DEFAULT_RES, fmtBig, fmtTime, factorFromPeriod } from "@/lib/quantum/shor";
+import { guides, references, SHOR_REVIEWED } from "@/lib/content/shorResourceGuides";
+import { order, baseStats, runStats, estimate, DEFAULT_RES, fmtBig, fmtTime, factorFromPeriod } from "@/lib/quantum/shorresource";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
