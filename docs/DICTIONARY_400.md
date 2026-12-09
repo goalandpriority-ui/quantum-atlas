@@ -17,7 +17,7 @@ Code: each new term is one file in `lib/content/dictionaryNew/`, listed in `lib/
 | Batch | Terms | Status |
 |---|---|---|
 | 14 | complex-number, inner-product, outer-product, orthonormal-basis, computational-basis, hermitian-operator, projector, commutator, spectral-theorem, matrix-exponential (Math Foundations) | ✅ Done 9 Dec (PR #14) |
-| 15 | pure-state, mixed-state, purity, von-neumann-entropy, schmidt-decomposition, purification, trace-distance, kraus-operators, quantum-channel, cptp-map (Math Foundations) | ⬜ |
+| 15 | pure-state, mixed-state, purity, von-neumann-entropy, schmidt-decomposition, purification, trace-distance, kraus-operators, quantum-channel, cptp-map (Math Foundations) | ✅ Done 9 Dec (PR #15) |
 | 16 | povm, bloch-vector, pauli-group, pauli-transfer-matrix, choi-matrix, stinespring-dilation, wave-function, weak-measurement, quantum-non-demolition-measurement, quantum-zeno-effect (Math Foundations / Core Principles) | ⬜ |
 | 17 | spin, pauli-exclusion-principle, fermion, boson, quantum-contextuality, kochen-specker-theorem, epr-paradox, local-hidden-variables, quantum-nonlocality, quantum-steering (Core Principles) | ⬜ |
 | 18 | entanglement-witness, concurrence, entanglement-entropy, monogamy-of-entanglement, quantum-discord, no-deleting-theorem, no-signalling-theorem, quantum-coherence, dephasing, amplitude-damping (Core Principles) | ⬜ |

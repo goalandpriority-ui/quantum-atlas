@@ -14,7 +14,21 @@ import { commutator } from "./commutator";
 import { spectralTheorem } from "./spectralTheorem";
 import { matrixExponential } from "./matrixExponential";
 
+// Batch 15: states, entropy and channels
+import { pureState } from "./pureState";
+import { mixedState } from "./mixedState";
+import { purity } from "./purity";
+import { vonNeumannEntropy } from "./vonNeumannEntropy";
+import { schmidtDecomposition } from "./schmidtDecomposition";
+import { purification } from "./purification";
+import { traceDistance } from "./traceDistance";
+import { krausOperators } from "./krausOperators";
+import { quantumChannel } from "./quantumChannel";
+import { cptpMap } from "./cptpMap";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
+  pureState, mixedState, purity, vonNeumannEntropy, schmidtDecomposition,
+  purification, traceDistance, krausOperators, quantumChannel, cptpMap,
 ];
