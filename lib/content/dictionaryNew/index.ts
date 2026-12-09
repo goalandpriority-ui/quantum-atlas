@@ -50,6 +50,18 @@ import { localHiddenVariables } from "./localHiddenVariables";
 import { quantumNonlocality } from "./quantumNonlocality";
 import { quantumSteering } from "./quantumSteering";
 
+// Batch 18: entanglement measures, no-go theorems and noise
+import { entanglementWitness } from "./entanglementWitness";
+import { concurrence } from "./concurrence";
+import { entanglementEntropy } from "./entanglementEntropy";
+import { monogamyOfEntanglement } from "./monogamyOfEntanglement";
+import { quantumDiscord } from "./quantumDiscord";
+import { noDeletingTheorem } from "./noDeletingTheorem";
+import { noSignallingTheorem } from "./noSignallingTheorem";
+import { quantumCoherence } from "./quantumCoherence";
+import { dephasing } from "./dephasing";
+import { amplitudeDamping } from "./amplitudeDamping";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -59,4 +71,6 @@ export const addedTerms: DictionaryTerm[] = [
   stinespringDilation, waveFunction, weakMeasurement, quantumNonDemolitionMeasurement, quantumZenoEffect,
   spin, pauliExclusionPrinciple, fermion, boson, quantumContextuality,
   kochenSpeckerTheorem, eprParadox, localHiddenVariables, quantumNonlocality, quantumSteering,
+  entanglementWitness, concurrence, entanglementEntropy, monogamyOfEntanglement, quantumDiscord,
+  noDeletingTheorem, noSignallingTheorem, quantumCoherence, dephasing, amplitudeDamping,
 ];
