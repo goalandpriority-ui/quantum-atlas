@@ -4,8 +4,14 @@ Goal from `docs/MASTER_PLAN.md` (Targets table): 400 dictionary terms. On 9 Dec 
 all with full entries, so 271 new terms are needed. This file is the working list.
 
 Rules for every new term are in `/CLAUDE.md`: 1,500–2,500 words, worked examples with checked numbers,
-sources opened or labelled "cited from memory", no copied text, and no repeat of an existing lesson, lab guide
-or /algorithms page. Batches of about 10, a few days apart.
+no copied text, and no repeat of an existing lesson, lab guide or /algorithms page. Batches of about 10,
+a few days apart.
+
+Sources (owner decision, 9 Dec 2026, from batch 25 on): every cited paper or page is opened before it is cited
+(arXiv is reachable through the `quantum-atlas` cloud environment) and linked with "opened <date>". No new
+"cited from memory" labels: a claim whose source cannot be opened is left out. Batches 1–24 still carry
+about 993 "cited from memory" labels in 271 files; the owner will have them verified or removed after the
+dictionary reaches 400.
 
 How the list was made: 319 candidates were drafted, checked against the 129 existing terms and the 63
 /algorithms pages (no clashes), and 48 were dropped because an existing page already covers them
@@ -27,7 +33,7 @@ Code: each new term is one file in `lib/content/dictionaryNew/`, listed in `lib/
 | 22 | classical-feedforward, qubit-reset, controlled-unitary, multi-controlled-gate, reversible-computing, uncomputation, gate-teleportation, magic-state, stabilizer-state, gottesman-knill-theorem (Gates & Circuits) | ✅ Done 9 Dec (PR #22) |
 | 23 | pauli-frame, dynamical-decoupling, composite-pulse, drag-pulse, virtual-z-gate, native-gate-set, circuit-cutting, qubit-routing, optimal-control, phase-flip-code (Gates & Circuits / Error Correction) | ✅ Done 9 Dec (PR #23) |
 | 24 | shor-code, steane-code, five-qubit-code, css-code, color-code, toric-code, repetition-code, bacon-shor-code, bosonic-code, concatenated-code (Error Correction) | ✅ Done 9 Dec (PR #24) |
-| 25 | logical-operator, stabilizer-generator, minimum-weight-perfect-matching, union-find-decoder, erasure-error, erasure-conversion, biased-noise, transversal-gate, eastin-knill-theorem, flag-qubit (Error Correction) | ⬜ |
+| 25 | logical-operator, stabilizer-generator, minimum-weight-perfect-matching, union-find-decoder, erasure-error, erasure-conversion, biased-noise, transversal-gate, eastin-knill-theorem, flag-qubit (Error Correction) | ✅ Done 9 Dec (PR #25) |
 | 26 | measurement-error, correlated-errors, error-budget, pseudo-threshold, quantum-memory-break-even, magic-state-cultivation, circuit-level-noise, knill-laflamme-conditions, quantum-hamming-bound, subsystem-code (Error Correction) | ⬜ |
 | 27 | floquet-code, real-time-decoding, leakage-reduction-unit, fluxonium, flux-qubit, charge-qubit, josephson-junction, squid, tunable-coupler, readout-resonator (Error Correction / Hardware & Errors) | ⬜ |
 | 28 | dispersive-readout, purcell-filter, josephson-parametric-amplifier, quasiparticle-poisoning, two-level-system-defects, anharmonicity, frequency-collision, flux-noise, charge-noise, paul-trap (Hardware & Errors) | ⬜ |
