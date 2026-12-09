@@ -169,6 +169,17 @@ import { josephsonJunction } from "./josephsonJunction";
 import { squid } from "./squid";
 import { tunableCoupler } from "./tunableCoupler";
 import { readoutResonator } from "./readoutResonator";
+// Batch 28: superconducting readout, noise sources and ion traps
+import { dispersiveReadout } from "./dispersiveReadout";
+import { purcellFilter } from "./purcellFilter";
+import { josephsonParametricAmplifier } from "./josephsonParametricAmplifier";
+import { quasiparticlePoisoning } from "./quasiparticlePoisoning";
+import { twoLevelSystemDefects } from "./twoLevelSystemDefects";
+import { anharmonicity } from "./anharmonicity";
+import { frequencyCollision } from "./frequencyCollision";
+import { fluxNoise } from "./fluxNoise";
+import { chargeNoise } from "./chargeNoise";
+import { paulTrap } from "./paulTrap";
 
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
@@ -199,4 +210,6 @@ export const addedTerms: DictionaryTerm[] = [
   magicStateCultivation, circuitLevelNoise, knillLaflammeConditions, quantumHammingBound, subsystemCode,
   floquetCode, realTimeDecoding, leakageReductionUnit, fluxonium, fluxQubit,
   chargeQubit, josephsonJunction, squid, tunableCoupler, readoutResonator,
+  dispersiveReadout, purcellFilter, josephsonParametricAmplifier, quasiparticlePoisoning, twoLevelSystemDefects,
+  anharmonicity, frequencyCollision, fluxNoise, chargeNoise, paulTrap,
 ];
