@@ -193,6 +193,18 @@ import { singlePhotonSource } from "./singlePhotonSource";
 import { singlePhotonDetector } from "./singlePhotonDetector";
 import { beamSplitter } from "./beamSplitter";
 
+// Batch 30: photonic computing, semiconductor, topological and NMR hardware
+import { linearOpticalQuantumComputing } from "./linearOpticalQuantumComputing";
+import { fusionBasedQuantumComputing } from "./fusionBasedQuantumComputing";
+import { hongOuMandelEffect } from "./hongOuMandelEffect";
+import { spontaneousParametricDownConversion } from "./spontaneousParametricDownConversion";
+import { quantumDot } from "./quantumDot";
+import { singletTripletQubit } from "./singletTripletQubit";
+import { majoranaZeroMode } from "./majoranaZeroMode";
+import { nuclearSpinQubit } from "./nuclearSpinQubit";
+import { nmrQuantumComputing } from "./nmrQuantumComputing";
+import { cryogenicWiring } from "./cryogenicWiring";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -226,4 +238,6 @@ export const addedTerms: DictionaryTerm[] = [
   anharmonicity, frequencyCollision, fluxNoise, chargeNoise, paulTrap,
   ionShuttling, laserCooling, sidebandCooling, magnetoOpticalTrap, hyperfineQubit,
   rydbergBlockade, atomRearrangement, singlePhotonSource, singlePhotonDetector, beamSplitter,
+  linearOpticalQuantumComputing, fusionBasedQuantumComputing, hongOuMandelEffect, spontaneousParametricDownConversion, quantumDot,
+  singletTripletQubit, majoranaZeroMode, nuclearSpinQubit, nmrQuantumComputing, cryogenicWiring,
 ];
