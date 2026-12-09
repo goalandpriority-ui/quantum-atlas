@@ -74,6 +74,18 @@ import { rabiOscillation } from "./rabiOscillation";
 import { ramseyInterferometry } from "./ramseyInterferometry";
 import { spinEcho } from "./spinEcho";
 
+// Batch 20: dynamics, open systems and more gates
+import { adiabaticTheorem } from "./adiabaticTheorem";
+import { berryPhase } from "./berryPhase";
+import { heisenbergPicture } from "./heisenbergPicture";
+import { rotatingWaveApproximation } from "./rotatingWaveApproximation";
+import { lindbladMasterEquation } from "./lindbladMasterEquation";
+import { timeEvolutionOperator } from "./timeEvolutionOperator";
+import { sGate } from "./sGate";
+import { controlledZGate } from "./controlledZGate";
+import { iswapGate } from "./iswapGate";
+import { fredkinGate } from "./fredkinGate";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -87,4 +99,6 @@ export const addedTerms: DictionaryTerm[] = [
   noDeletingTheorem, noSignallingTheorem, quantumCoherence, dephasing, amplitudeDamping,
   depolarizingChannel, thermalState, groundState, quantumHarmonicOscillator, coherentState,
   squeezedState, fockState, rabiOscillation, ramseyInterferometry, spinEcho,
+  adiabaticTheorem, berryPhase, heisenbergPicture, rotatingWaveApproximation, lindbladMasterEquation,
+  timeEvolutionOperator, sGate, controlledZGate, iswapGate, fredkinGate,
 ];
