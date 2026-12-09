@@ -1,5 +1,6 @@
 import { moreTerms } from "./dictionaryMore";
 import { deepTerms } from "./dictionaryDeep";
+import { addedTerms } from "./dictionaryNew";
 export type DictionaryFaq = { q: string; a: string };
 
 export type DictionaryTerm = {
@@ -5644,7 +5645,8 @@ const baseTerms: DictionaryTerm[] = [
 ];
 
 // Full entries in lib/content/dictionaryDeep override the short base entries field by field.
-export const dictionaryTerms: DictionaryTerm[] = [...baseTerms, ...moreTerms].map((t) =>
+// New terms (dictionary to 400, see docs/DICTIONARY_400.md) are complete entries in lib/content/dictionaryNew.
+export const dictionaryTerms: DictionaryTerm[] = [...baseTerms, ...moreTerms, ...addedTerms].map((t) =>
   deepTerms[t.slug] ? { ...t, ...deepTerms[t.slug] } : t
 );
 
