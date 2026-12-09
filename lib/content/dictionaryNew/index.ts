@@ -26,9 +26,23 @@ import { krausOperators } from "./krausOperators";
 import { quantumChannel } from "./quantumChannel";
 import { cptpMap } from "./cptpMap";
 
+// Batch 16: measurement, Pauli tools and channel representations
+import { povm } from "./povm";
+import { blochVector } from "./blochVector";
+import { pauliGroup } from "./pauliGroup";
+import { pauliTransferMatrix } from "./pauliTransferMatrix";
+import { choiMatrix } from "./choiMatrix";
+import { stinespringDilation } from "./stinespringDilation";
+import { waveFunction } from "./waveFunction";
+import { weakMeasurement } from "./weakMeasurement";
+import { quantumNonDemolitionMeasurement } from "./quantumNonDemolitionMeasurement";
+import { quantumZenoEffect } from "./quantumZenoEffect";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
   pureState, mixedState, purity, vonNeumannEntropy, schmidtDecomposition,
   purification, traceDistance, krausOperators, quantumChannel, cptpMap,
+  povm, blochVector, pauliGroup, pauliTransferMatrix, choiMatrix,
+  stinespringDilation, waveFunction, weakMeasurement, quantumNonDemolitionMeasurement, quantumZenoEffect,
 ];
