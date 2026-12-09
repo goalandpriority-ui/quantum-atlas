@@ -241,6 +241,13 @@ import { integerFactorization } from "./integerFactorization";
 import { oracleSeparation } from "./oracleSeparation";
 import { samplingComplexity } from "./samplingComplexity";
 
+// Batch 34: complexity and theory (part 1)
+import { dequantization } from "./dequantization";
+import { quantumInspiredAlgorithm } from "./quantumInspiredAlgorithm";
+import { hamiltonianSimulation } from "./hamiltonianSimulation";
+import { blockEncoding } from "./blockEncoding";
+import { qubitization } from "./qubitization";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -282,4 +289,5 @@ export const addedTerms: DictionaryTerm[] = [
   diamondNorm, processFidelity, quantumUtility, resourceEstimation, bpp,
   npComplete, qma, postbqp, queryComplexity, hiddenSubgroupProblem,
   periodFinding, discreteLogarithmProblem, integerFactorization, oracleSeparation, samplingComplexity,
+  dequantization, quantumInspiredAlgorithm, hamiltonianSimulation, blockEncoding, qubitization,
 ];
