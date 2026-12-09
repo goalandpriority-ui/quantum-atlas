@@ -86,6 +86,18 @@ import { controlledZGate } from "./controlledZGate";
 import { iswapGate } from "./iswapGate";
 import { fredkinGate } from "./fredkinGate";
 
+// Batch 21: native gates, compilation and measurement-based computing
+import { molmerSorensenGate } from "./molmerSorensenGate";
+import { crossResonanceGate } from "./crossResonanceGate";
+import { eulerAngleDecomposition } from "./eulerAngleDecomposition";
+import { kakDecomposition } from "./kakDecomposition";
+import { solovayKitaevTheorem } from "./solovayKitaevTheorem";
+import { tCount } from "./tCount";
+import { measurementBasedQuantumComputing } from "./measurementBasedQuantumComputing";
+import { clusterState } from "./clusterState";
+import { graphState } from "./graphState";
+import { midCircuitMeasurement } from "./midCircuitMeasurement";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -101,4 +113,6 @@ export const addedTerms: DictionaryTerm[] = [
   squeezedState, fockState, rabiOscillation, ramseyInterferometry, spinEcho,
   adiabaticTheorem, berryPhase, heisenbergPicture, rotatingWaveApproximation, lindbladMasterEquation,
   timeEvolutionOperator, sGate, controlledZGate, iswapGate, fredkinGate,
+  molmerSorensenGate, crossResonanceGate, eulerAngleDecomposition, kakDecomposition, solovayKitaevTheorem,
+  tCount, measurementBasedQuantumComputing, clusterState, graphState, midCircuitMeasurement,
 ];
