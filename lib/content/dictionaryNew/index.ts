@@ -98,6 +98,18 @@ import { clusterState } from "./clusterState";
 import { graphState } from "./graphState";
 import { midCircuitMeasurement } from "./midCircuitMeasurement";
 
+// Batch 22: dynamic circuits, reversible logic and the stabilizer world
+import { classicalFeedforward } from "./classicalFeedforward";
+import { qubitReset } from "./qubitReset";
+import { controlledUnitary } from "./controlledUnitary";
+import { multiControlledGate } from "./multiControlledGate";
+import { reversibleComputing } from "./reversibleComputing";
+import { uncomputation } from "./uncomputation";
+import { gateTeleportation } from "./gateTeleportation";
+import { magicState } from "./magicState";
+import { stabilizerState } from "./stabilizerState";
+import { gottesmanKnillTheorem } from "./gottesmanKnillTheorem";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -115,4 +127,6 @@ export const addedTerms: DictionaryTerm[] = [
   timeEvolutionOperator, sGate, controlledZGate, iswapGate, fredkinGate,
   molmerSorensenGate, crossResonanceGate, eulerAngleDecomposition, kakDecomposition, solovayKitaevTheorem,
   tCount, measurementBasedQuantumComputing, clusterState, graphState, midCircuitMeasurement,
+  classicalFeedforward, qubitReset, controlledUnitary, multiControlledGate, reversibleComputing,
+  uncomputation, gateTeleportation, magicState, stabilizerState, gottesmanKnillTheorem,
 ];
