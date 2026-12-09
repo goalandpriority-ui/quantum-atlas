@@ -268,6 +268,18 @@ import { atomicClock } from "./atomicClock";
 import { quantumMagnetometer } from "./quantumMagnetometer";
 import { quantumGravimeter } from "./quantumGravimeter";
 
+// Batch 37: sensing and metrology, toolchains
+import { quantumIllumination } from "./quantumIllumination";
+import { heisenbergLimit } from "./heisenbergLimit";
+import { standardQuantumLimit } from "./standardQuantumLimit";
+import { quantumImaging } from "./quantumImaging";
+import { shotNoise } from "./shotNoise";
+import { quantumFisherInformation } from "./quantumFisherInformation";
+import { machZehnderInterferometer } from "./machZehnderInterferometer";
+import { openqasm } from "./openqasm";
+import { qir } from "./qir";
+import { stim } from "./stim";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -315,4 +327,6 @@ export const addedTerms: DictionaryTerm[] = [
   quantumMoney, blindQuantumComputing, quantumMemory, entanglementDistillation,
   heraldedEntanglement, quantumFrequencyConversion, entanglementDistribution,
   atomicClock, quantumMagnetometer, quantumGravimeter,
+  quantumIllumination, heisenbergLimit, standardQuantumLimit, quantumImaging, shotNoise,
+  quantumFisherInformation, machZehnderInterferometer, openqasm, qir, stim,
 ];
