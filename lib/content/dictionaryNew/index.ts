@@ -181,6 +181,18 @@ import { fluxNoise } from "./fluxNoise";
 import { chargeNoise } from "./chargeNoise";
 import { paulTrap } from "./paulTrap";
 
+// Batch 29: trapped ions, neutral atoms and photonic hardware
+import { ionShuttling } from "./ionShuttling";
+import { laserCooling } from "./laserCooling";
+import { sidebandCooling } from "./sidebandCooling";
+import { magnetoOpticalTrap } from "./magnetoOpticalTrap";
+import { hyperfineQubit } from "./hyperfineQubit";
+import { rydbergBlockade } from "./rydbergBlockade";
+import { atomRearrangement } from "./atomRearrangement";
+import { singlePhotonSource } from "./singlePhotonSource";
+import { singlePhotonDetector } from "./singlePhotonDetector";
+import { beamSplitter } from "./beamSplitter";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -212,4 +224,6 @@ export const addedTerms: DictionaryTerm[] = [
   chargeQubit, josephsonJunction, squid, tunableCoupler, readoutResonator,
   dispersiveReadout, purcellFilter, josephsonParametricAmplifier, quasiparticlePoisoning, twoLevelSystemDefects,
   anharmonicity, frequencyCollision, fluxNoise, chargeNoise, paulTrap,
+  ionShuttling, laserCooling, sidebandCooling, magnetoOpticalTrap, hyperfineQubit,
+  rydbergBlockade, atomRearrangement, singlePhotonSource, singlePhotonDetector, beamSplitter,
 ];
