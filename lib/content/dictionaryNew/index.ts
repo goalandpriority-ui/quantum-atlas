@@ -62,6 +62,18 @@ import { quantumCoherence } from "./quantumCoherence";
 import { dephasing } from "./dephasing";
 import { amplitudeDamping } from "./amplitudeDamping";
 
+// Batch 19: oscillators, light states, noise and qubit control
+import { depolarizingChannel } from "./depolarizingChannel";
+import { thermalState } from "./thermalState";
+import { groundState } from "./groundState";
+import { quantumHarmonicOscillator } from "./quantumHarmonicOscillator";
+import { coherentState } from "./coherentState";
+import { squeezedState } from "./squeezedState";
+import { fockState } from "./fockState";
+import { rabiOscillation } from "./rabiOscillation";
+import { ramseyInterferometry } from "./ramseyInterferometry";
+import { spinEcho } from "./spinEcho";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -73,4 +85,6 @@ export const addedTerms: DictionaryTerm[] = [
   kochenSpeckerTheorem, eprParadox, localHiddenVariables, quantumNonlocality, quantumSteering,
   entanglementWitness, concurrence, entanglementEntropy, monogamyOfEntanglement, quantumDiscord,
   noDeletingTheorem, noSignallingTheorem, quantumCoherence, dephasing, amplitudeDamping,
+  depolarizingChannel, thermalState, groundState, quantumHarmonicOscillator, coherentState,
+  squeezedState, fockState, rabiOscillation, ramseyInterferometry, spinEcho,
 ];
