@@ -217,6 +217,18 @@ import { heavyHexLattice } from "./heavyHexLattice";
 import { gateSetTomography } from "./gateSetTomography";
 import { quantumProcessTomography } from "./quantumProcessTomography";
 
+// Batch 32: benchmarks, metrics and complexity
+import { cycleBenchmarking } from "./cycleBenchmarking";
+import { layerFidelity } from "./layerFidelity";
+import { clops } from "./clops";
+import { mirrorCircuits } from "./mirrorCircuits";
+import { interleavedRandomizedBenchmarking } from "./interleavedRandomizedBenchmarking";
+import { diamondNorm } from "./diamondNorm";
+import { processFidelity } from "./processFidelity";
+import { quantumUtility } from "./quantumUtility";
+import { resourceEstimation } from "./resourceEstimation";
+import { bpp } from "./bpp";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -254,4 +266,6 @@ export const addedTerms: DictionaryTerm[] = [
   singletTripletQubit, majoranaZeroMode, nuclearSpinQubit, nmrQuantumComputing, cryogenicWiring,
   qubitCalibration, spamErrors, coherentError, nonMarkovianNoise, noiseSpectroscopy,
   modularQuantumComputer, microwaveToOpticalTransduction, heavyHexLattice, gateSetTomography, quantumProcessTomography,
+  cycleBenchmarking, layerFidelity, clops, mirrorCircuits, interleavedRandomizedBenchmarking,
+  diamondNorm, processFidelity, quantumUtility, resourceEstimation, bpp,
 ];
