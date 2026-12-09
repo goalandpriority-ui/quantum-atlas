@@ -38,6 +38,18 @@ import { weakMeasurement } from "./weakMeasurement";
 import { quantumNonDemolitionMeasurement } from "./quantumNonDemolitionMeasurement";
 import { quantumZenoEffect } from "./quantumZenoEffect";
 
+// Batch 17: spin, statistics and quantum correlations
+import { spin } from "./spin";
+import { pauliExclusionPrinciple } from "./pauliExclusionPrinciple";
+import { fermion } from "./fermion";
+import { boson } from "./boson";
+import { quantumContextuality } from "./quantumContextuality";
+import { kochenSpeckerTheorem } from "./kochenSpeckerTheorem";
+import { eprParadox } from "./eprParadox";
+import { localHiddenVariables } from "./localHiddenVariables";
+import { quantumNonlocality } from "./quantumNonlocality";
+import { quantumSteering } from "./quantumSteering";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -45,4 +57,6 @@ export const addedTerms: DictionaryTerm[] = [
   purification, traceDistance, krausOperators, quantumChannel, cptpMap,
   povm, blochVector, pauliGroup, pauliTransferMatrix, choiMatrix,
   stinespringDilation, waveFunction, weakMeasurement, quantumNonDemolitionMeasurement, quantumZenoEffect,
+  spin, pauliExclusionPrinciple, fermion, boson, quantumContextuality,
+  kochenSpeckerTheorem, eprParadox, localHiddenVariables, quantumNonlocality, quantumSteering,
 ];
