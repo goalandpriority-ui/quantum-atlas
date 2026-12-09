@@ -205,6 +205,18 @@ import { nuclearSpinQubit } from "./nuclearSpinQubit";
 import { nmrQuantumComputing } from "./nmrQuantumComputing";
 import { cryogenicWiring } from "./cryogenicWiring";
 
+// Batch 31: calibration, SPAM, coherent and non-Markovian noise, noise spectroscopy, modular QC, transduction, heavy-hex, GST, QPT
+import { qubitCalibration } from "./qubitCalibration";
+import { spamErrors } from "./spamErrors";
+import { coherentError } from "./coherentError";
+import { nonMarkovianNoise } from "./nonMarkovianNoise";
+import { noiseSpectroscopy } from "./noiseSpectroscopy";
+import { modularQuantumComputer } from "./modularQuantumComputer";
+import { microwaveToOpticalTransduction } from "./microwaveToOpticalTransduction";
+import { heavyHexLattice } from "./heavyHexLattice";
+import { gateSetTomography } from "./gateSetTomography";
+import { quantumProcessTomography } from "./quantumProcessTomography";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -240,4 +252,6 @@ export const addedTerms: DictionaryTerm[] = [
   rydbergBlockade, atomRearrangement, singlePhotonSource, singlePhotonDetector, beamSplitter,
   linearOpticalQuantumComputing, fusionBasedQuantumComputing, hongOuMandelEffect, spontaneousParametricDownConversion, quantumDot,
   singletTripletQubit, majoranaZeroMode, nuclearSpinQubit, nmrQuantumComputing, cryogenicWiring,
+  qubitCalibration, spamErrors, coherentError, nonMarkovianNoise, noiseSpectroscopy,
+  modularQuantumComputer, microwaveToOpticalTransduction, heavyHexLattice, gateSetTomography, quantumProcessTomography,
 ];
