@@ -248,6 +248,14 @@ import { hamiltonianSimulation } from "./hamiltonianSimulation";
 import { blockEncoding } from "./blockEncoding";
 import { qubitization } from "./qubitization";
 
+// Batch 35: quantum communication (part 1)
+import { decoyState } from "./decoyState";
+import { mdiQkd } from "./mdiQkd";
+import { twinFieldQkd } from "./twinFieldQkd";
+import { cvQkd } from "./cvQkd";
+import { satelliteQkd } from "./satelliteQkd";
+import { cryptographicallyRelevantQuantumComputer } from "./cryptographicallyRelevantQuantumComputer";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -290,4 +298,6 @@ export const addedTerms: DictionaryTerm[] = [
   npComplete, qma, postbqp, queryComplexity, hiddenSubgroupProblem,
   periodFinding, discreteLogarithmProblem, integerFactorization, oracleSeparation, samplingComplexity,
   dequantization, quantumInspiredAlgorithm, hamiltonianSimulation, blockEncoding, qubitization,
+  decoyState, mdiQkd, twinFieldQkd, cvQkd, satelliteQkd,
+  cryptographicallyRelevantQuantumComputer,
 ];
