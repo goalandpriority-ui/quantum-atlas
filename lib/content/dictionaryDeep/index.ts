@@ -105,6 +105,17 @@ import { quantumMachineLearning } from "./quantumMachineLearning";
 import { quantumWalk } from "./quantumWalk";
 import { quantumCloudComputing } from "./quantumCloudComputing";
 import { quantumSdk } from "./quantumSdk";
+import { amplitude } from "./amplitude";
+import { observable } from "./observable";
+import { eigenvalue } from "./eigenvalue";
+import { partialTrace } from "./partialTrace";
+import { pauliErrors } from "./pauliErrors";
+import { latticeSurgery } from "./latticeSurgery";
+import { quantumStateFidelity } from "./quantumStateFidelity";
+import { quantumStateTomography } from "./quantumStateTomography";
+import { qudit } from "./qudit";
+import { quantumErrorMitigation } from "./quantumErrorMitigation";
+
 export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   qubit,
   superposition,
@@ -128,4 +139,5 @@ export const deepTerms: Record<string, Partial<DictionaryTerm>> = {
   "nisq": nisq, "quantum-supremacy": quantumSupremacy, "quantum-advantage": quantumAdvantage, "variational-quantum-algorithm": variationalQuantumAlgorithm, "ansatz": ansatz, "barren-plateau": barrenPlateau, "hybrid-quantum-classical": hybridQuantumClassical, "classical-shadow": classicalShadow, "transpilation": transpilation, "pulse-level-control": pulseLevelControl,
   "rydberg-state": rydbergState, "optical-tweezers": opticalTweezers, "qccd-architecture": qccdArchitecture, "cat-qubit": catQubit, "gkp-qubit": gkpQubit, "topological-qubit": topologicalQubit, "cryo-cmos": cryoCmos, "ancilla-qubit": ancillaQubit, "magic-state-distillation": magicStateDistillation, "qldpc-code": qldpcCode,
   "schrodinger-equation": schrodingerEquation, "uncertainty-principle": uncertaintyPrinciple, "quantum-tunneling": quantumTunneling, "quantum-annealing": quantumAnnealing, "quantum-simulator": quantumSimulator, "quantum-chemistry-simulation": quantumChemistrySimulation, "quantum-machine-learning": quantumMachineLearning, "quantum-walk": quantumWalk, "quantum-cloud-computing": quantumCloudComputing, "quantum-sdk": quantumSdk,
+  "amplitude": amplitude, "observable": observable, "eigenvalue": eigenvalue, "partial-trace": partialTrace, "pauli-errors": pauliErrors, "lattice-surgery": latticeSurgery, "quantum-state-fidelity": quantumStateFidelity, "quantum-state-tomography": quantumStateTomography, "qudit": qudit, "quantum-error-mitigation": quantumErrorMitigation,
 };
