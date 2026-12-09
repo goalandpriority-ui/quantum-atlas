@@ -146,6 +146,18 @@ import { transversalGate } from "./transversalGate";
 import { eastinKnillTheorem } from "./eastinKnillTheorem";
 import { flagQubit } from "./flagQubit";
 
+// Batch 26: Error-correction performance and theory
+import { measurementError } from "./measurementError";
+import { correlatedErrors } from "./correlatedErrors";
+import { errorBudget } from "./errorBudget";
+import { pseudoThreshold } from "./pseudoThreshold";
+import { quantumMemoryBreakEven } from "./quantumMemoryBreakEven";
+import { magicStateCultivation } from "./magicStateCultivation";
+import { circuitLevelNoise } from "./circuitLevelNoise";
+import { knillLaflammeConditions } from "./knillLaflammeConditions";
+import { quantumHammingBound } from "./quantumHammingBound";
+import { subsystemCode } from "./subsystemCode";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -171,4 +183,6 @@ export const addedTerms: DictionaryTerm[] = [
   toricCode, repetitionCode, baconShorCode, bosonicCode, concatenatedCode,
   logicalOperator, stabilizerGenerator, minimumWeightPerfectMatching, unionFindDecoder, erasureError,
   erasureConversion, biasedNoise, transversalGate, eastinKnillTheorem, flagQubit,
+  measurementError, correlatedErrors, errorBudget, pseudoThreshold, quantumMemoryBreakEven,
+  magicStateCultivation, circuitLevelNoise, knillLaflammeConditions, quantumHammingBound, subsystemCode,
 ];
