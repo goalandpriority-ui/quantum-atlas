@@ -158,6 +158,18 @@ import { knillLaflammeConditions } from "./knillLaflammeConditions";
 import { quantumHammingBound } from "./quantumHammingBound";
 import { subsystemCode } from "./subsystemCode";
 
+// Batch 27: superconducting hardware and real-time error correction
+import { floquetCode } from "./floquetCode";
+import { realTimeDecoding } from "./realTimeDecoding";
+import { leakageReductionUnit } from "./leakageReductionUnit";
+import { fluxonium } from "./fluxonium";
+import { fluxQubit } from "./fluxQubit";
+import { chargeQubit } from "./chargeQubit";
+import { josephsonJunction } from "./josephsonJunction";
+import { squid } from "./squid";
+import { tunableCoupler } from "./tunableCoupler";
+import { readoutResonator } from "./readoutResonator";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -185,4 +197,6 @@ export const addedTerms: DictionaryTerm[] = [
   erasureConversion, biasedNoise, transversalGate, eastinKnillTheorem, flagQubit,
   measurementError, correlatedErrors, errorBudget, pseudoThreshold, quantumMemoryBreakEven,
   magicStateCultivation, circuitLevelNoise, knillLaflammeConditions, quantumHammingBound, subsystemCode,
+  floquetCode, realTimeDecoding, leakageReductionUnit, fluxonium, fluxQubit,
+  chargeQubit, josephsonJunction, squid, tunableCoupler, readoutResonator,
 ];
