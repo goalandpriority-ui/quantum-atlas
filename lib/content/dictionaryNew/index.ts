@@ -110,6 +110,18 @@ import { magicState } from "./magicState";
 import { stabilizerState } from "./stabilizerState";
 import { gottesmanKnillTheorem } from "./gottesmanKnillTheorem";
 
+// Batch 23: control, compilation and the phase-flip code
+import { pauliFrame } from "./pauliFrame";
+import { dynamicalDecoupling } from "./dynamicalDecoupling";
+import { compositePulse } from "./compositePulse";
+import { dragPulse } from "./dragPulse";
+import { virtualZGate } from "./virtualZGate";
+import { nativeGateSet } from "./nativeGateSet";
+import { circuitCutting } from "./circuitCutting";
+import { qubitRouting } from "./qubitRouting";
+import { optimalControl } from "./optimalControl";
+import { phaseFlipCode } from "./phaseFlipCode";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -129,4 +141,6 @@ export const addedTerms: DictionaryTerm[] = [
   tCount, measurementBasedQuantumComputing, clusterState, graphState, midCircuitMeasurement,
   classicalFeedforward, qubitReset, controlledUnitary, multiControlledGate, reversibleComputing,
   uncomputation, gateTeleportation, magicState, stabilizerState, gottesmanKnillTheorem,
+  pauliFrame, dynamicalDecoupling, compositePulse, dragPulse, virtualZGate,
+  nativeGateSet, circuitCutting, qubitRouting, optimalControl, phaseFlipCode,
 ];
