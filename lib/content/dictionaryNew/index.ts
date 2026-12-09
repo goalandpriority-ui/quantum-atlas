@@ -256,6 +256,18 @@ import { cvQkd } from "./cvQkd";
 import { satelliteQkd } from "./satelliteQkd";
 import { cryptographicallyRelevantQuantumComputer } from "./cryptographicallyRelevantQuantumComputer";
 
+// Batch 36: quantum communication (part 2) and sensing
+import { quantumMoney } from "./quantumMoney";
+import { blindQuantumComputing } from "./blindQuantumComputing";
+import { quantumMemory } from "./quantumMemory";
+import { entanglementDistillation } from "./entanglementDistillation";
+import { heraldedEntanglement } from "./heraldedEntanglement";
+import { quantumFrequencyConversion } from "./quantumFrequencyConversion";
+import { entanglementDistribution } from "./entanglementDistribution";
+import { atomicClock } from "./atomicClock";
+import { quantumMagnetometer } from "./quantumMagnetometer";
+import { quantumGravimeter } from "./quantumGravimeter";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -300,4 +312,7 @@ export const addedTerms: DictionaryTerm[] = [
   dequantization, quantumInspiredAlgorithm, hamiltonianSimulation, blockEncoding, qubitization,
   decoyState, mdiQkd, twinFieldQkd, cvQkd, satelliteQkd,
   cryptographicallyRelevantQuantumComputer,
+  quantumMoney, blindQuantumComputing, quantumMemory, entanglementDistillation,
+  heraldedEntanglement, quantumFrequencyConversion, entanglementDistribution,
+  atomicClock, quantumMagnetometer, quantumGravimeter,
 ];
