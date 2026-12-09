@@ -229,6 +229,18 @@ import { quantumUtility } from "./quantumUtility";
 import { resourceEstimation } from "./resourceEstimation";
 import { bpp } from "./bpp";
 
+// Batch 33: complexity and theory
+import { npComplete } from "./npComplete";
+import { qma } from "./qma";
+import { postbqp } from "./postbqp";
+import { queryComplexity } from "./queryComplexity";
+import { hiddenSubgroupProblem } from "./hiddenSubgroupProblem";
+import { periodFinding } from "./periodFinding";
+import { discreteLogarithmProblem } from "./discreteLogarithmProblem";
+import { integerFactorization } from "./integerFactorization";
+import { oracleSeparation } from "./oracleSeparation";
+import { samplingComplexity } from "./samplingComplexity";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -268,4 +280,6 @@ export const addedTerms: DictionaryTerm[] = [
   modularQuantumComputer, microwaveToOpticalTransduction, heavyHexLattice, gateSetTomography, quantumProcessTomography,
   cycleBenchmarking, layerFidelity, clops, mirrorCircuits, interleavedRandomizedBenchmarking,
   diamondNorm, processFidelity, quantumUtility, resourceEstimation, bpp,
+  npComplete, qma, postbqp, queryComplexity, hiddenSubgroupProblem,
+  periodFinding, discreteLogarithmProblem, integerFactorization, oracleSeparation, samplingComplexity,
 ];
