@@ -122,6 +122,18 @@ import { qubitRouting } from "./qubitRouting";
 import { optimalControl } from "./optimalControl";
 import { phaseFlipCode } from "./phaseFlipCode";
 
+// Batch 24: Error-correction codes
+import { shorCode } from "./shorCode";
+import { steaneCode } from "./steaneCode";
+import { fiveQubitCode } from "./fiveQubitCode";
+import { cssCode } from "./cssCode";
+import { colorCode } from "./colorCode";
+import { toricCode } from "./toricCode";
+import { repetitionCode } from "./repetitionCode";
+import { baconShorCode } from "./baconShorCode";
+import { bosonicCode } from "./bosonicCode";
+import { concatenatedCode } from "./concatenatedCode";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -143,4 +155,6 @@ export const addedTerms: DictionaryTerm[] = [
   uncomputation, gateTeleportation, magicState, stabilizerState, gottesmanKnillTheorem,
   pauliFrame, dynamicalDecoupling, compositePulse, dragPulse, virtualZGate,
   nativeGateSet, circuitCutting, qubitRouting, optimalControl, phaseFlipCode,
+  shorCode, steaneCode, fiveQubitCode, cssCode, colorCode,
+  toricCode, repetitionCode, baconShorCode, bosonicCode, concatenatedCode,
 ];
