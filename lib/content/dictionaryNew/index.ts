@@ -134,6 +134,18 @@ import { baconShorCode } from "./baconShorCode";
 import { bosonicCode } from "./bosonicCode";
 import { concatenatedCode } from "./concatenatedCode";
 
+// Batch 25: Error-correction concepts
+import { logicalOperator } from "./logicalOperator";
+import { stabilizerGenerator } from "./stabilizerGenerator";
+import { minimumWeightPerfectMatching } from "./minimumWeightPerfectMatching";
+import { unionFindDecoder } from "./unionFindDecoder";
+import { erasureError } from "./erasureError";
+import { erasureConversion } from "./erasureConversion";
+import { biasedNoise } from "./biasedNoise";
+import { transversalGate } from "./transversalGate";
+import { eastinKnillTheorem } from "./eastinKnillTheorem";
+import { flagQubit } from "./flagQubit";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -157,4 +169,6 @@ export const addedTerms: DictionaryTerm[] = [
   nativeGateSet, circuitCutting, qubitRouting, optimalControl, phaseFlipCode,
   shorCode, steaneCode, fiveQubitCode, cssCode, colorCode,
   toricCode, repetitionCode, baconShorCode, bosonicCode, concatenatedCode,
+  logicalOperator, stabilizerGenerator, minimumWeightPerfectMatching, unionFindDecoder, erasureError,
+  erasureConversion, biasedNoise, transversalGate, eastinKnillTheorem, flagQubit,
 ];
