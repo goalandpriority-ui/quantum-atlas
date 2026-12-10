@@ -1,0 +1,478 @@
+import type { Lesson } from "../lessonTypes";
+import { p, h3, ul, ol, math, example, callout, table, check } from "../lessonBuild";
+
+export const qubitTypesLesson: Lesson = {
+  slug: "qubit-types-at-a-glance",
+  level: 1,
+  levelTitle: "Foundations",
+  title: "Qubit Types at a Glance",
+  seoTitle: "Qubit Types at a Glance: Superconducting, Trapped-Ion, Neutral-Atom, Photonic, Silicon Spin and Topological Qubits, and Quantum Annealers, Compared by Reported Gate Errors, Speeds, Coherence and Connectivity",
+  description:
+    "A sourced first comparison of the main ways to build qubits, using numbers the builders themselves reported: superconducting transmons (Google: 25 ns single-qubit and 42 ns CZ gates, CZ error 2.8 × 10⁻³, mean T1 68 µs), trapped ions (Quantinuum's 32-qubit H2: two-qubit infidelity 1.84 × 10⁻³, single-qubit 2.5 × 10⁻⁵), neutral atoms (99.5% two-qubit gates on up to 60 atoms in parallel; 48 logical qubits from 280 physical), silicon spin qubits (all gate fidelities above 99.5%), photonics (Gaussian boson sampling and fusion-based designs tolerating 10.4% loss per fusion) and Majorana-based topological qubits (a published roadmap, labelled as such), plus where quantum annealers fit. With worked comparisons of gate budgets and operations per coherence time.",
+  intro: [
+    "A qubit is an idea: a two-level quantum system that can be prepared, controlled and measured. Building one is an engineering choice, and several very different choices are being pursued at once. Superconducting circuits, single trapped ions, neutral atoms held by lasers, photons, electron spins in silicon and proposed topological states of matter all serve as qubits, each with its own strengths and weaknesses.",
+    "This lesson is a first map. For each platform it gives the basic physical idea and a few figures reported by groups that build it, with the source named. It then compares them on the measures Preskill listed in his NISQ paper: number of qubits, gate errors, gate speed, measurement, connectivity and how many qubits actually work well. The hardware section of the course covers each platform in depth.",
+    "Every hardware figure here is the authors' own reported value from a specific paper and device, labelled as such. Figures from different papers were measured in different ways and are not a ranking. Arithmetic comparisons are QuantumAtlas calculations.",
+  ],
+  youWillLearn: [
+    "The physical idea behind each main qubit platform.",
+    "Representative reported gate errors, speeds and coherence times, with sources.",
+    "Why gate speed and coherence must be read together.",
+    "What connectivity means and why it differs so much between platforms.",
+    "Where photonic, topological and annealing approaches differ from gate-based qubits.",
+    "How to compare platforms without being misled by single numbers.",
+  ],
+  prerequisites: [
+    { slug: "what-is-a-qubit", title: "What Is a Qubit?" },
+    { slug: "the-nisq-era", title: "The NISQ Era" },
+  ],
+  next: [
+    { slug: "units-scales-and-numbers", title: "Units, Scales and Numbers in Quantum Computing" },
+    { slug: "quantum-applications-map", title: "A Map of Quantum Computing Applications" },
+  ],
+  checkedOn: "December 10, 2026",
+  refsNote:
+    "The explanations and comparisons on this page were written for this site; arithmetic is a QuantumAtlas calculation. Every hardware figure is the cited authors' reported value for a specific device and is not a ranking of companies or platforms. Each reference below was opened on 10 December 2026; the note on each says what was checked there.",
+  sections: [
+    {
+      id: "requirements",
+      heading: "What any qubit must do",
+      blocks: [
+        p("Whatever it is made of, a useful qubit must be prepared in a known state, rotated precisely by single-qubit gates, entangled with other qubits by two-qubit gates, kept from losing its state for long enough, and measured reliably. Preskill's NISQ paper lists the measures that matter in comparing platforms: the number of qubits, the error rate of two-qubit gates, the time a gate takes, the accuracy of preparation and measurement, the connectivity (which pairs can interact) and fabrication yield, meaning how many qubits in a device actually perform well."),
+        table(
+          ["Measure", "What it tells you"],
+          [
+            ["Two-qubit gate error", "Usually the largest error source; sets how many gates a circuit can use"],
+            ["Single-qubit gate error", "Usually much smaller; still adds up"],
+            ["State preparation and measurement (SPAM) error", "How reliably you can start and read out"],
+            ["Gate time", "Sets how fast a computation runs"],
+            ["Coherence time (T1, T2)", "How long a qubit keeps its state while idle"],
+            ["Connectivity", "Which qubits can interact directly; affects SWAP overheads"],
+            ["Qubit count and yield", "How large a computation fits"],
+          ],
+          "Measures from section 4.2 of Preskill's NISQ paper.",
+        ),
+        callout("One number is never enough", "A platform with excellent gates but slow operation, or many qubits but high errors, can lose to one that looks worse on a single headline figure. Always read error, speed, coherence, connectivity and count together."),
+      ],
+    },
+    {
+      id: "encodings",
+      heading: "What plays the role of 0 and 1",
+      blocks: [
+        p("Each platform picks a different physical pair of states. Knowing which helps explain its strengths and weaknesses."),
+        table(
+          ["Platform", "|0⟩ and |1⟩ are", "Controlled by", "Main enemy of the state"],
+          [
+            ["Superconducting transmon", "The two lowest energy levels of a nonlinear circuit", "Microwave pulses", "Energy loss into materials and noise in the circuit"],
+            ["Trapped ion", "Two internal energy levels of one ion", "Lasers or microwaves", "Mostly the gates themselves; idle coherence is long"],
+            ["Neutral atom", "Two internal energy levels of one atom", "Lasers, with Rydberg states for entangling", "Atom loss and laser noise"],
+            ["Silicon spin", "Spin up and spin down of an electron in a quantum dot", "Microwave or electric fields", "Magnetic and charge noise in the material"],
+            ["Photonic", "Path, timing or polarisation of a photon", "Beam splitters, phase shifters, measurements", "Photon loss"],
+            ["Topological (proposed)", "Collective states of Majorana zero modes", "Measurements on nanowire devices", "Designed to resist local noise"],
+          ],
+          "Descriptive summary; error figures are in the platform sections above.",
+        ),
+        p("The pattern is a trade-off between isolation and control. A qubit that is very well isolated from its environment keeps its state for a long time, like an ion's internal levels or a travelling photon, but is harder to make interact with other qubits. A qubit that is strongly coupled to control wiring, like a superconducting circuit, is easy to drive fast but also couples to noise. Every platform is a different answer to the same tension."),
+      ],
+    },
+    {
+      id: "superconducting",
+      heading: "Superconducting circuits",
+      blocks: [
+        p("A superconducting qubit is an electrical circuit, made with chip-fabrication techniques, cooled until its metal superconducts. Its lowest two energy levels serve as |0⟩ and |1⟩. The dominant design is the transmon, introduced by Koch and colleagues in 2007. Their abstract explains its key trick: by operating at a much larger ratio of Josephson energy to charging energy than the earlier Cooper-pair box, its sensitivity to charge noise falls exponentially while the anharmonicity needed to address only two levels falls just as a weak power law."),
+        p("Gates are microwave pulses and are fast. Google Quantum AI's 2024 paper on error correction below threshold reports, for its 105-qubit processor, single-qubit XY rotations of 25 ns and CZ gates of 42 ns, with Z rotations done virtually in software, and a mean T1 of 68 µs. Its error budget for the 72-qubit processor used in the same paper lists:"),
+        table(
+          ["Operation (72-qubit processor)", "Reported error"],
+          [
+            ["CZ gate (excluding crosstalk and leakage)", "2.8 × 10⁻³"],
+            ["Single-qubit gate", "6.2 × 10⁻⁴"],
+            ["Readout", "0.8 × 10⁻²"],
+            ["Reset", "1.5 × 10⁻³"],
+            ["Data-qubit idle", "0.9 × 10⁻²"],
+          ],
+          "Table S4 of Google Quantum AI, arXiv:2408.13687. Authors' reported values.",
+        ),
+        p("Connectivity is fixed by the chip wiring, typically to nearest neighbours on a grid, so distant interactions need SWAPs. Strengths: very fast gates, manufacturing with established chip techniques, and the most mature error-correction demonstrations. Challenges: short coherence in absolute terms, cryogenic cooling and wiring for every qubit, and fixed local connectivity."),
+      ],
+    },
+    {
+      id: "ions",
+      heading: "Trapped ions",
+      blocks: [
+        p("A trapped-ion qubit is a single charged atom held in place by electric fields in a vacuum, with two of its internal energy levels as |0⟩ and |1⟩. Every ion of the same species is identical, which removes fabrication variation. Gates are applied with lasers or microwaves, and ions interact through their shared motion in the trap."),
+        p("Quantinuum's 2023 paper on its 'race track' H2 processor reports, for 32 qubits, an average two-qubit gate infidelity of 1.84 × 10⁻³, single-qubit infidelity of 2.5 × 10⁻⁵, and state preparation and measurement error of 1.6 × 10⁻³, along with a quantum volume of 2¹⁶ and a 32-qubit GHZ state. The device moves ions between zones of the trap (a 'quantum charge-coupled device' architecture), so any pair of ions can be brought together to interact."),
+        table(
+          ["Operation (H2, 32 qubits)", "Reported average error"],
+          [
+            ["Two-qubit gate", "1.84 × 10⁻³"],
+            ["Single-qubit gate", "2.5 × 10⁻⁵"],
+            ["State preparation and measurement", "1.6 × 10⁻³"],
+          ],
+          "From the abstract of Moses et al., arXiv:2305.03828. Authors' reported values.",
+        ),
+        p("Speed is the main trade-off. Preskill noted in 2018 that superconducting circuits are about a thousand times faster than ion-trap processors. Babbush et al. write that ion qubits enjoy hour-long coherence times but are typically limited by their two-qubit gates, with gate times within a single ion crystal ranging from hundreds of microseconds to sub-microsecond, and that a cycle rate around 10 kHz has been identified as an ambitious but attainable goal. Strengths: very high fidelities, identical qubits, flexible connectivity. Challenges: slower operations and scaling to very many ions."),
+      ],
+    },
+    {
+      id: "atoms",
+      heading: "Neutral atoms",
+      blocks: [
+        p("Neutral-atom qubits are uncharged atoms held in arrays of tightly focused laser beams called optical tweezers. Atoms can be rearranged by moving the tweezers, so the array's layout can change during a computation. Entangling gates use Rydberg states, highly excited atomic states in which neighbouring atoms interact strongly."),
+        p("Evered and colleagues (Harvard, MIT and collaborators) reported in 2023 two-qubit gates with 99.5% fidelity on up to 60 atoms in parallel, which they describe as surpassing the surface-code threshold, and note that neutral-atom arrays offer coherent control over hundreds of qubits with any-to-any connectivity in a reconfigurable architecture. Later that year Bluvstein and colleagues reported a logical processor operating with up to 280 physical qubits, including surface-code logic gates improving from distance 3 to 7 and circuits with up to 48 logical qubits."),
+        table(
+          ["Result", "Reported figure", "Source"],
+          [
+            ["Two-qubit gate fidelity", "99.5% on up to 60 atoms in parallel", "Evered et al., 2023"],
+            ["Physical qubits in a logical processor", "Up to 280", "Bluvstein et al., 2023"],
+            ["Logical qubits entangled in sampling circuits", "Up to 48, with 228 logical two-qubit gates", "Bluvstein et al., 2023"],
+          ],
+          "Authors' reported values.",
+        ),
+        p("Strengths: large arrays, reconfigurable any-to-any connectivity, parallel operations. Challenges: atom loss, relatively slow cycles compared with superconducting circuits, and reloading atoms during long computations."),
+      ],
+    },
+    {
+      id: "spins",
+      heading: "Silicon spin qubits",
+      blocks: [
+        p("A spin qubit uses the spin of a single electron (or nucleus) trapped in a tiny region of a semiconductor called a quantum dot, with spin up and spin down as |0⟩ and |1⟩. The appeal is manufacturing: spin qubits can be made with techniques close to those of ordinary computer chips and are very small."),
+        p("Xue and colleagues at QuTech reported in 2021 a two-qubit processor in silicon with single- and two-qubit gate fidelities all above 99.5%, extracted from gate set tomography, and used it to run a variational eigensolver for molecular ground-state energies. Their abstract frames the significance: two-qubit fidelities above 99% had been a long-standing goal for semiconductor spin qubits, and the common target is the surface code's error threshold of about 1%."),
+        p("Strengths: tiny size and compatibility with semiconductor manufacturing. Challenges: device-to-device variation, wiring and control at scale, and qubit counts that remain small compared with other platforms in the cited papers."),
+      ],
+    },
+    {
+      id: "photons",
+      heading: "Photons",
+      blocks: [
+        p("Photonic approaches encode quantum information in particles of light, for example in which path a photon takes or its polarisation. Photons barely interact with their environment, so they keep their quantum state well while travelling, and they can be sent through optical fibre. The difficulty is the other side of the same coin: photons barely interact with each other either, so two-qubit operations are hard and are often probabilistic."),
+        p("Two very different photonic programmes appear in the literature cited on this site. The first is special-purpose: Gaussian boson sampling devices such as Jiuzhang, which its authors describe as 50 squeezed-light inputs, a 100-mode interferometer and 100 single-photon detectors, recording up to 76 photon clicks. The second aims at universal fault-tolerant computing: PsiQuantum researchers' fusion-based quantum computation, in which small entangled resource states are joined by entangling measurements called fusions, and the probabilistic nature of fusion is handled directly by error correction. Their abstract reports a scheme that can tolerate a 10.4% probability of photon loss in each fusion."),
+        table(
+          ["Approach", "Goal", "Reported figure"],
+          [
+            ["Gaussian boson sampling (Jiuzhang)", "A specific sampling task", "100 modes, up to 76 detected clicks"],
+            ["Fusion-based quantum computation", "Universal fault tolerance", "Tolerates 10.4% photon loss per fusion in a ballistic scheme"],
+          ],
+          "From Zhong et al., arXiv:2012.01625, and Bartolucci et al., arXiv:2101.09310. Authors' reported values.",
+        ),
+        p("Strengths: room-temperature transmission, natural fit with communication, modular hardware. Challenges: photon loss, probabilistic entangling operations, and the need for many high-quality photon sources and detectors."),
+      ],
+    },
+    {
+      id: "topological",
+      heading: "Topological qubits",
+      blocks: [
+        p("Topological qubits would store information in collective states of special materials, Majorana zero modes, in a way that local noise cannot easily disturb. If realised, they could need far less error-correction overhead. Preskill's 2018 paper mentions Microsoft's programme as founded on the idea that much lower gate error rates will pay off."),
+        p("In February 2025 Microsoft researchers posted 'Roadmap to fault tolerant quantum computation using topological qubit arrays'. The abstract describes four planned generations of devices: a single-qubit device for a measurement-based benchmarking protocol; a two-qubit device performing single-qubit Clifford operations by measurement-based braiding; an eight-qubit device to show a two-qubit operation improving on logical rather than physical qubits; and an array supporting lattice surgery on two logical qubits. It is a roadmap, describing devices and protocols to be demonstrated."),
+        callout("Status matters", "For topological qubits, distinguish a plan or roadmap from a demonstrated device with measured gate errors. This lesson cites only the roadmap paper and labels it as such; the hardware lessons cover experimental results and the debate around them."),
+      ],
+    },
+    {
+      id: "annealers",
+      heading: "Quantum annealers: a different kind of machine",
+      blocks: [
+        p("Quantum annealers are often counted alongside gate-based machines, which confuses comparisons. Preskill's NISQ paper describes the D-Wave 2000Q, a 2000-qubit device available in 2018, as 'not a circuit-based quantum computer' but a quantum annealer that solves optimisation problems by a different method. In 2018 there was no convincing theoretical argument or persuasive experimental evidence that annealers speed up time to solution compared with the best classical methods. Annealer qubit counts are therefore not comparable with gate-model qubit counts."),
+      ],
+    },
+    {
+      id: "benchmarks",
+      heading: "How platforms report performance",
+      blocks: [
+        p("Groups report performance with several different benchmarks, and it helps to know what each measures before comparing numbers."),
+        table(
+          ["Benchmark", "What it measures", "Example on this page"],
+          [
+            ["Component error rates", "Average error of individual gates, preparation, readout", "CZ 2.8 × 10⁻³; two-qubit 1.84 × 10⁻³"],
+            ["Gate set tomography", "A self-consistent reconstruction of the gate set's errors", "Silicon spin fidelities above 99.5%"],
+            ["Quantum volume", "Largest square random circuit run successfully", "QV = 2¹⁶ for Quantinuum H2"],
+            ["Cross-entropy benchmarking", "Fidelity of samples from random circuits", "Used by H2 and by Google's sampling experiments"],
+            ["GHZ state fidelity", "Ability to entangle many qubits at once", "32-qubit GHZ on H2"],
+            ["Logical error per cycle", "Performance of an error-corrected qubit", "0.143% at distance 7 (Google)"],
+          ],
+          "From the papers cited on this page.",
+        ),
+        h3("Quantum volume in brief"),
+        p("Quantum volume was introduced by Cross and colleagues at IBM in 2018 as a single-number metric. Their paper defines it through square random 'model circuits' of width m and depth m. For each circuit, the heavy outputs are the bit strings whose ideal probability is above the median. A device passes size m if, with confidence, more than two-thirds of its outputs are heavy. Then log₂ V_Q is the largest m it passes, so V_Q = 2^m. An ideal device produces heavy outputs with probability approaching (1 + ln 2)/2 ≈ 0.85, and a completely noisy one about 0.5."),
+        math([
+          "log₂ V_Q = largest m with heavy-output probability > 2/3 on m-qubit, depth-m circuits",
+          "Quantinuum H2: V_Q = 2¹⁶  →  passes square circuits of width and depth 16",
+          "Ideal heavy-output probability ≈ (1 + ln 2)/2 ≈ 0.847",
+        ]),
+        p("The same paper estimates, by simulation with a simple depolarising noise model, how good the two-qubit gates must be to reach a given quantum volume on a square grid of qubits, and how measurement error tightens the requirement:"),
+        table(
+          ["log₂ V_Q", "Max two-qubit error, no measurement error", "With 1% measurement error", "With 5% measurement error"],
+          [
+            ["4", "0.028", "0.026", "0.020"],
+            ["6", "0.011", "0.010", "0.007"],
+            ["8", "0.005", "0.0045", "0.0023"],
+            ["12", "0.0015", "0.00125", "0.0002"],
+          ],
+          "Table IV of Cross et al., arXiv:1811.12926 (square-grid coupling, single-qubit error one tenth of two-qubit error). Authors' simulation estimates.",
+        ),
+        p("The paper also reports that connectivity matters: with all-to-all connectivity, log₂ V_Q = 12 is reachable with a two-qubit error of 0.0032, about twice the 0.0015 needed on a square grid. This is a concrete example of why the flexible connectivity of ions and neutral atoms can partly offset other differences."),
+        p("Because quantum volume rewards whole-system quality (gate errors, connectivity, compilation), a machine with fewer but better-connected qubits can score higher than a larger one. The original paper found values as high as 16 (log₂ V_Q = 4) on the transmon devices it tested in 2018; the paper notes that systems with high-fidelity operations, high connectivity, large gate sets and good circuit-rewriting tools are expected to score higher."),
+      ],
+    },
+    {
+      id: "budget-breakdown",
+      heading: "Where the errors come from: one detailed budget",
+      blocks: [
+        p("Headline gate errors hide a richer picture. Google's below-threshold paper gives an error budget for its 72-qubit processor, splitting the total error-correction performance into contributions from each kind of operation. The rightmost column of its Table S4 shows each component's share of the inverse suppression factor 1/Λ:"),
+        table(
+          ["Component", "Reported error", "Share of 1/Λ"],
+          [
+            ["CZ gates (excluding crosstalk and leakage)", "2.8 × 10⁻³", "41%"],
+            ["Data-qubit idle", "0.9 × 10⁻²", "20%"],
+            ["CZ crosstalk", "5.5 × 10⁻⁴", "11%"],
+            ["Readout", "0.8 × 10⁻²", "11%"],
+            ["Single-qubit gates", "6.2 × 10⁻⁴", "9%"],
+            ["CZ leakage", "2.0 × 10⁻⁴", "5%"],
+            ["Reset", "1.5 × 10⁻³", "2%"],
+            ["Leakage from heating", "2.5 × 10⁻⁴", "1%"],
+          ],
+          "Table S4 of arXiv:2408.13687. Authors' reported values.",
+        ),
+        p("Two lessons follow. First, the two-qubit gate is the largest single contributor, which is why two-qubit error is the headline figure for every platform. Second, more than half the budget comes from other sources, idling, crosstalk, readout, leakage, that a single gate fidelity does not show. A complete comparison between platforms would need budgets like this for each, and few papers publish them in the same form."),
+      ],
+    },
+    {
+      id: "scaling",
+      heading: "Paths to scale",
+      blocks: [
+        p("Each platform has a different plan for growing from tens or hundreds of qubits to the millions that large error-corrected algorithms are expected to need. The sources cited here describe some of them."),
+        table(
+          ["Platform", "Scaling idea described in the cited papers"],
+          [
+            ["Superconducting", "Larger chips and error correction; Google reports a 105-qubit processor running a distance-7 surface code"],
+            ["Trapped ions", "Charge-coupled devices that move ions between zones may support thousands of qubits; millions will likely need photonic interconnects (Babbush et al.)"],
+            ["Neutral atoms", "Large reconfigurable arrays with a zoned architecture; up to 280 physical qubits in a logical processor (Bluvstein et al.)"],
+            ["Silicon spins", "Leveraging advanced semiconductor technology (Xue et al.)"],
+            ["Photonics", "Many identical modules joined by fusions, with low depth per physical qubit (Bartolucci et al.)"],
+            ["Topological", "Four planned device generations ending in lattice surgery on logical qubits (Aasen et al., roadmap)"],
+          ],
+          "Summarised from the abstracts and text of the cited papers.",
+        ),
+        p("No platform has yet demonstrated the full path, and the plans differ in what they assume about error rates, speeds and engineering. That is a good reason to treat any claim that one platform has 'won' with caution: the cited papers describe progress on different parts of the same hard problem."),
+      ],
+    },
+    {
+      id: "spec-sheet",
+      heading: "Reading a hardware announcement",
+      blocks: [
+        ol(
+          "How many qubits, and how many are used in the result reported?",
+          "What are the two-qubit, single-qubit and measurement errors, and are they averages, medians or best cases?",
+          "How were they measured: randomised benchmarking, tomography, cross-entropy, error budget?",
+          "What are the gate times and coherence times?",
+          "What is the connectivity, and does the result require SWAPs?",
+          "Is the system gate-based, an annealer, or a special-purpose sampler?",
+          "Is the claim a measured result, a projection, or a roadmap?",
+        ),
+        p("Applied to the H2 abstract: 32 qubits, all used in the GHZ state; average errors stated for each operation type; benchmarks named (mirror benchmarking, cross-entropy, quantum volume); connectivity flexible through ion transport; gate-based; measured results. Applied to the Microsoft topological paper: a roadmap of planned devices, with no gate errors to compare."),
+      ],
+    },
+    {
+      id: "qec",
+      heading: "Error-correction milestones in the cited papers",
+      blocks: [
+        p("Because every platform's physical errors are far above what long algorithms need, progress in error correction is now a central comparison. The papers cited here report different kinds of milestone:"),
+        table(
+          ["Platform", "Reported milestone", "Source"],
+          [
+            ["Superconducting", "Surface-code memory below threshold: Λ = 2.14, 0.143% per cycle at distance 7, 2.4× beyond break-even", "Google Quantum AI, 2024"],
+            ["Neutral atoms", "Two-qubit logical gate improved from surface-code distance 3 to 7; 48 logical qubits with error detection", "Bluvstein et al., 2023"],
+            ["Trapped ions", "Error correction on a repetition code among application tests", "Moses et al., 2023"],
+            ["Silicon spins", "Gate fidelities above the ~1% surface-code threshold", "Xue et al., 2021"],
+            ["Photonic", "Fault-tolerance scheme with a 10.4% loss threshold per fusion (theory)", "Bartolucci et al., 2021"],
+            ["Topological", "Planned logical-qubit demonstrations", "Aasen et al., 2025 (roadmap)"],
+          ],
+          "Authors' reported results and plans.",
+        ),
+        p("These are different kinds of evidence: a memory experiment, a logical-gate experiment, a component threshold, a theoretical scheme and a plan. Putting them in one table is useful for orientation, but they should not be read as a race with a single scoreboard."),
+      ],
+    },
+    {
+      id: "compare",
+      heading: "Side by side",
+      blocks: [
+        p("The table gathers one representative figure per platform from the papers above. These numbers come from different devices, years and measurement methods; they show orders of magnitude and trade-offs, not a ranking."),
+        table(
+          ["Platform", "Representative two-qubit error", "Gate speed", "Connectivity", "Source of figures"],
+          [
+            ["Superconducting", "2.8 × 10⁻³ (CZ)", "42 ns CZ", "Fixed, nearest-neighbour", "Google Quantum AI, 2024"],
+            ["Trapped ions", "1.84 × 10⁻³", "Sub-µs to hundreds of µs", "Any pair, by moving ions", "Quantinuum, 2023; Babbush et al."],
+            ["Neutral atoms", "5 × 10⁻³ (99.5% fidelity)", "Not quoted here", "Reconfigurable, any-to-any", "Evered et al., 2023"],
+            ["Silicon spins", "Below 5 × 10⁻³ (fidelity above 99.5%)", "Not quoted here", "Neighbouring dots", "Xue et al., 2021"],
+            ["Photonic (FBQC)", "Loss-dominated; 10.4% loss per fusion tolerated", "Not applicable in the same way", "Set by the optical network", "Bartolucci et al., 2021"],
+            ["Topological", "No device figures cited", "—", "—", "Roadmap, Microsoft, 2025"],
+          ],
+          "Authors' reported values; 'not quoted here' means the cited paper's abstract did not give the figure.",
+        ),
+        h3("Speed and coherence together"),
+        p("A useful single figure is how many gates fit within a coherence time. For the superconducting processor above, 68 µs divided by 42 ns is about 1,600 CZ durations (QuantumAtlas calculation). For ions, coherence of an hour with gates between a microsecond and hundreds of microseconds gives millions to billions of gate durations, but each gate takes far longer in wall-clock time. Which matters more depends on the task: a long computation may favour the slow, stable platform, while a computation with a deadline favours speed."),
+        h3("Measurement is part of the comparison"),
+        p("Readout is easy to overlook. In Google's budget, readout error (0.8 × 10⁻²) is larger than the CZ error and contributes about 11% of the error-correction budget. Quantinuum reports a combined preparation and measurement error of 1.6 × 10⁻³ on H2. Preskill in 2018 described measurement error as about 1% for superconducting qubits and much better for trapped ions. Error correction measures many qubits in every cycle, so readout quality and speed feed directly into how well a platform can correct errors, not only into the final answer of a computation."),
+      ],
+    },
+    {
+      id: "fit",
+      heading: "Different strengths for different jobs",
+      blocks: [
+        p("Because the trade-offs differ, the same platform is not best for every task, even today. The cited figures suggest some natural fits, stated here as reasoning from the numbers rather than as predictions."),
+        ul(
+          "Many repetitions of shallow circuits, such as sampling or variational loops with millions of shots: fast gates help, which favours superconducting circuits, whose two-qubit gates take tens of nanoseconds.",
+          "Circuits where every pair of qubits must interact: flexible connectivity avoids SWAP overhead, which favours ions and neutral atoms.",
+          "Experiments that need very low single-qubit and measurement error on a modest number of qubits: trapped ions report single-qubit infidelities around 10⁻⁵.",
+          "Large arrays of identical qubits for error-correction experiments: neutral atoms have reported hundreds of physical qubits in one logical processor.",
+          "Sending quantum states between distant places: photons are the only platform here that travels.",
+          "Integration with conventional chip manufacturing: silicon spin qubits aim at it directly.",
+        ),
+        p("A good way to use this list is in reverse. When a result is announced, ask whether it plays to the platform's known strengths. A sampling experiment with millions of shots on a slow platform, or an all-to-all algorithm on a nearest-neighbour chip, deserves a closer look at the overheads."),
+      ],
+    },
+    {
+      id: "worked",
+      heading: "Worked problems",
+      blocks: [
+        example(
+          "Problem 1: Gate budgets",
+          "Using the reported two-qubit errors, how many two-qubit gates give an error-free probability of about e⁻¹ for the superconducting (2.8 × 10⁻³) and trapped-ion (1.84 × 10⁻³) devices?",
+          "G ≈ 1/p: about 357 and about 543.",
+          "A simplified independent-error estimate, ignoring single-qubit, idle and readout errors. QuantumAtlas calculation.",
+        ),
+        example(
+          "Problem 2: Gates per coherence time",
+          "How many 42 ns CZ gates fit in a 68 µs T1?",
+          "68 × 10⁻⁶ / 42 × 10⁻⁹ ≈ 1,619.",
+          "The error budget (about 357 gates) binds long before the coherence budget. QuantumAtlas calculation.",
+        ),
+        example(
+          "Problem 3: Wall-clock time",
+          "A circuit needs 10⁶ two-qubit gates in sequence. How long does it take at 42 ns per gate, and at 100 µs per gate?",
+          "0.042 s and 100 s.",
+          "A factor of about 2,400. Both are short in human terms; the difference matters when the circuit is repeated millions of times or forms part of error correction running for hours. QuantumAtlas calculation.",
+        ),
+        example(
+          "Problem 4: SPAM on many qubits",
+          "With a state preparation and measurement error of 1.6 × 10⁻³ per qubit, what is the chance all 32 qubits are prepared and read correctly?",
+          "(1 − 0.0016)³² ≈ 0.95.",
+          "About one shot in twenty has at least one SPAM error. QuantumAtlas calculation.",
+        ),
+        example(
+          "Problem 5: SWAP overhead",
+          "On a nearest-neighbour line, a two-qubit gate between qubits 5 apart needs the qubits moved next to each other. How many SWAPs (3 CNOTs each) are needed to bring them adjacent?",
+          "4 SWAPs, so 12 extra CNOTs, plus 12 more to move back if the layout must be restored.",
+          "On a platform with any-to-any connectivity the gate needs no SWAPs. Connectivity can therefore matter as much as raw gate error. QuantumAtlas calculation.",
+        ),
+        example(
+          "Problem 6: Readout at scale",
+          "A readout error of 0.8 × 10⁻² per qubit is applied to 49 qubits measured at once. What fraction of shots read all 49 correctly?",
+          "(1 − 0.008)⁴⁹ ≈ 0.67.",
+          "Error-correction schemes measure many qubits every cycle and are designed to tolerate such errors. QuantumAtlas calculation.",
+        ),
+        example(
+          "Problem 7: Quantum volume",
+          "A device reports V_Q = 2⁸. What size of square model circuit does it pass?",
+          "log₂ V_Q = 8, so 8 qubits at depth 8.",
+          "A device with 100 qubits but V_Q = 2⁸ cannot reliably run square random circuits wider than 8. QuantumAtlas calculation from Cross et al.'s definition.",
+        ),
+        example(
+          "Problem 8: Heavy outputs",
+          "Out of 1,000 shots on a model circuit, 700 are heavy outputs. Does this pass the two-thirds test, ignoring the confidence requirement?",
+          "700/1,000 = 0.70 > 0.667, so yes, before confidence intervals.",
+          "Cross et al. require the fraction to exceed 2/3 with statistical confidence across many circuits, so a margin of 0.03 on one circuit would not be enough by itself.",
+        ),
+        example(
+          "Problem 9: Idle errors matter",
+          "In Google's budget, idle errors contribute 20% of 1/Λ and the CZ gate 41%. If CZ error were halved with nothing else changed, roughly what fraction of the budget would remain?",
+          "The CZ share falls from 41% to about 20.5%, so the total falls to about 79.5% of its old value, assuming each contribution scales linearly with its error.",
+          "Halving the headline gate error improves the total by only about a fifth, because other errors remain. QuantumAtlas calculation under a linear assumption.",
+        ),
+        example(
+          "Problem 10: Connectivity and quantum volume",
+          "Using Cross et al.'s simulations, could a square-grid device with two-qubit error 0.003 and no measurement error reach log₂ V_Q = 12? Could an all-to-all device?",
+          "Square grid: needs 0.0015, so no. All-to-all: needs 0.0032, so yes, just.",
+          "Same gate error, different connectivity, different result. Based on the authors' simulation estimates.",
+        ),
+        example(
+          "Problem 11: Shots per second",
+          "A circuit has 100 two-qubit gate layers. Ignoring readout and reset, how long does one shot take at 42 ns per layer, and at an illustrative 200 µs per layer?",
+          "4.2 µs and 20 ms. In one hour: about 860 million shots versus 180,000 shots.",
+          "Real shot rates are lower, often limited by readout, reset and control electronics, as Google's 2019 supplement noted with its 2% duty cycle. QuantumAtlas calculation.",
+        ),
+        example(
+          "Problem 12: Logical overhead",
+          "Bluvstein et al. used up to 280 physical qubits and reported up to 48 logical qubits in one experiment. What is the ratio?",
+          "280 / 48 ≈ 5.8 physical qubits per logical qubit on average across the device. The [[8,3,2]] code blocks used for the 48-qubit circuits encode 3 logical qubits in 8 physical ones, about 2.7 each.",
+          "Error-detecting codes are much cheaper than error-correcting codes at large distance: Google reports a 101-qubit distance-7 surface code holding one logical qubit. QuantumAtlas calculation from the reported figures.",
+        ),
+        example(
+          "Problem 13: Reading a comparison table honestly",
+          "A slide says 'Platform A: 99.9% gates. Platform B: 99.5% gates. A is five times better.' What questions should you ask?",
+          "Error rates are 0.1% and 0.5%, a factor of five in error. But: which gates (single- or two-qubit)? Measured how? Averages or best pairs? On how many qubits at once? With what speed, connectivity and readout error?",
+          "Without those answers the factor of five may compare different things. The worked figures on this page each name their device and method for this reason.",
+        ),
+      ],
+    },
+    {
+      id: "mistakes",
+      heading: "Common mistakes",
+      blocks: [
+        table(
+          ["Mistake", "Correction"],
+          [
+            ["Ranking platforms by qubit count", "Errors, speed, connectivity and yield matter as much."],
+            ["Comparing annealer and gate-model qubit counts", "Annealers are a different kind of machine."],
+            ["Comparing fidelities measured by different methods as exact", "Treat cross-paper comparisons as orders of magnitude."],
+            ["Treating a roadmap as a result", "Plans and demonstrated device figures are different kinds of claim."],
+            ["Assuming long coherence means fast computing", "Coherence must be read against gate time."],
+            ["Ignoring readout because it happens only at the end", "Error correction measures qubits every cycle, so readout error enters the whole computation."],
+            ["Equating quantum volume with qubit count", "QV = 2^m reflects the largest square circuit run well, not the number of qubits."],
+            ["Judging a device by its two-qubit error alone", "Idle, crosstalk, readout and leakage errors can make up most of the budget."],
+          ],
+        ),
+      ],
+    },
+    {
+      id: "practice",
+      heading: "Practice questions",
+      blocks: [
+        check(
+          ["What design dominates superconducting qubits, and what problem did it address?", "The transmon; it greatly reduced sensitivity to charge noise."],
+          ["What CZ gate time does Google report for its 105-qubit processor?", "42 ns."],
+          ["What two-qubit infidelity did Quantinuum report for H2?", "1.84 × 10⁻³."],
+          ["How did Preskill compare superconducting and ion gate speeds?", "Superconducting circuits are about a thousand times faster."],
+          ["What fidelity did Evered et al. report for neutral-atom gates?", "99.5% on up to 60 atoms in parallel."],
+          ["How many physical qubits did Bluvstein et al.'s logical processor use?", "Up to 280."],
+          ["What fidelities did Xue et al. report for silicon spin qubits?", "All single- and two-qubit fidelities above 99.5%."],
+          ["What photon loss per fusion does the fusion-based scheme tolerate?", "10.4%."],
+          ["What does Microsoft's 2025 paper describe?", "A four-generation roadmap for Majorana-based topological qubits."],
+          ["Why are D-Wave annealer qubit counts not comparable with gate-model counts?", "Annealers are not circuit-based computers."],
+          ["About how many 42 ns gates fit in 68 µs?", "About 1,600."],
+          ["What does the [[8,3,2]] code encode?", "3 logical qubits in 8 physical qubits (an error-detecting code)."],
+          ["How many physical qubits did Google's distance-7 surface code use?", "101."],
+          ["Which platform here is the only one whose qubits travel?", "Photons."],
+          ["What two-qubit error did Cross et al. estimate for log₂ V_Q = 12 on a square grid, and with all-to-all connectivity?", "About 0.0015 and 0.0032."],
+          ["What is the trade-off between isolation and control?", "Well-isolated qubits keep their state longer but are harder to make interact; strongly coupled ones are fast to control but pick up noise."],
+          ["How is quantum volume defined?", "log₂ V_Q is the largest m such that m-qubit, depth-m model circuits give heavy outputs more than two-thirds of the time."],
+          ["What heavy-output probability does an ideal device approach?", "(1 + ln 2)/2 ≈ 0.85."],
+          ["Which component contributes most to Google's 1/Λ budget?", "CZ gates, about 41%."],
+          ["How do Babbush et al. expect ion systems to reach millions of qubits?", "Probably with photonic interconnects between modules."],
+        ),
+      ],
+    },
+  ],
+  refs: [
+    { title: "Quantum Computing in the NISQ era and beyond", url: "https://arxiv.org/abs/1801.00862", publisher: "J. Preskill, arXiv:1801.00862", note: "Opened 10 December 2026 (PDF). Checked section 4.2 measures of qubit quality; superconducting about 1,000 times faster than ions; D-Wave 2000Q as an annealer; Microsoft's topological programme." },
+    { title: "Validating quantum computers using randomized model circuits", url: "https://arxiv.org/abs/1811.12926", publisher: "A. W. Cross, L. S. Bishop, S. Sheldon, P. D. Nation, J. M. Gambetta, arXiv:1811.12926", note: "Opened 10 December 2026 (PDF). Checked: quantum volume definition (log₂ V_Q via square model circuits); heavy outputs above the median; two-thirds threshold; ideal heavy-output probability (1 + ln 2)/2 ≈ 0.85; values as high as 16 on 2018 transmon devices." },
+    { title: "Charge insensitive qubit design derived from the Cooper pair box", url: "https://arxiv.org/abs/cond-mat/0703002", publisher: "J. Koch et al., arXiv:cond-mat/0703002", note: "Opened 10 December 2026. Abstract: the transmon; increased E_J/E_C; charge dispersion falls exponentially, anharmonicity by a weak power law." },
+    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "Google Quantum AI and collaborators, arXiv:2408.13687", note: "Opened 10 December 2026 (PDF). Checked: 25 ns XY rotations, virtual Z, 42 ns CZ on the 105-qubit processor; mean T1 68 µs; Table S4 error budget (CZ 2.8 × 10⁻³, single-qubit 6.2 × 10⁻⁴, readout 0.8 × 10⁻², reset 1.5 × 10⁻³, idle 0.9 × 10⁻²). Authors' reported values." },
+    { title: "A Race Track Trapped-Ion Quantum Processor", url: "https://arxiv.org/abs/2305.03828", publisher: "S. A. Moses et al. (Quantinuum), arXiv:2305.03828", note: "Opened 10 December 2026. Abstract: QCCD race-track trap; 32 qubits; SPAM 1.6 × 10⁻³; single-qubit 2.5 × 10⁻⁵; two-qubit 1.84 × 10⁻³; QV 2¹⁶; 32-qubit GHZ. Authors' reported values." },
+    { title: "Focus beyond quadratic speedups for error-corrected quantum advantage", url: "https://arxiv.org/abs/2011.04149", publisher: "R. Babbush et al., arXiv:2011.04149", note: "Opened 10 December 2026 (PDF). Checked: ion qubits hour-long coherence; gate times from hundreds of µs to sub-µs; about 10 kHz cycle goal." },
+    { title: "High-fidelity parallel entangling gates on a neutral atom quantum computer", url: "https://arxiv.org/abs/2304.05420", publisher: "S. J. Evered et al., arXiv:2304.05420", note: "Opened 10 December 2026. Abstract: 99.5% two-qubit gates on up to 60 atoms in parallel; hundreds of qubits; any-to-any connectivity; Rydberg interactions." },
+    { title: "Logical quantum processor based on reconfigurable atom arrays", url: "https://arxiv.org/abs/2312.03982", publisher: "D. Bluvstein et al., arXiv:2312.03982", note: "Opened 10 December 2026. Abstract: up to 280 physical qubits; surface code d = 3 to 7; 48 logical qubits, 228 logical two-qubit gates, 48 logical CCZ gates." },
+    { title: "Computing with spin qubits at the surface code error threshold", url: "https://arxiv.org/abs/2107.00628", publisher: "X. Xue et al., arXiv:2107.00628", note: "Opened 10 December 2026. Abstract: silicon spin processor with all single- and two-qubit fidelities above 99.5% (gate set tomography); about 1% surface code threshold; VQE demonstration." },
+    { title: "Quantum computational advantage using photons", url: "https://arxiv.org/abs/2012.01625", publisher: "H.-S. Zhong et al., arXiv:2012.01625", note: "Opened 10 December 2026. Abstract: 50 squeezed states, 100-mode interferometer, 100 detectors, up to 76 clicks." },
+    { title: "Fusion-based quantum computation", url: "https://arxiv.org/abs/2101.09310", publisher: "S. Bartolucci et al. (PsiQuantum), arXiv:2101.09310", note: "Opened 10 December 2026. Abstract: fusions on small resource states; non-determinism handled by error correction; 10.4% photon loss per fusion tolerated." },
+    { title: "Roadmap to fault tolerant quantum computation using topological qubit arrays", url: "https://arxiv.org/abs/2502.12252", publisher: "D. Aasen et al. (Microsoft), arXiv:2502.12252", note: "Opened 10 December 2026. Abstract: four device generations from single-qubit benchmarking to lattice surgery on two logical qubits. A roadmap." },
+  ],
+};
