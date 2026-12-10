@@ -248,6 +248,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "The Born rule and collapse, measuring in other bases, partial measurement, shots, tomography from three bases, mid-circuit measurement and readout error with a worked correction.",
         available: true,
       },
+      {
+        slug: "the-computational-basis",
+        title: "The Computational Basis",
+        summary: "Bit-string labels and their order, Qiskit's little-endian convention vs big-endian, preparing basis states, diagonal gates, permutations and the Hadamard transform.",
+        available: true,
+      },
     ],
   },
   {
