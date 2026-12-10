@@ -43,6 +43,7 @@ import { numpyQuantumLesson } from "./lessons/numpy-for-quantum-computing";
 import { noCloningLesson } from "./lessons/no-cloning-theorem";
 import { quantumVsProbabilisticLesson } from "./lessons/quantum-vs-probabilistic-computing";
 import { measurementBasicsLesson } from "./lessons/measurement-basics";
+import { computationalBasisLesson } from "./lessons/the-computational-basis";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -118,6 +119,7 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "the-computational-basis": computationalBasisLesson,
   "measurement-basics": measurementBasicsLesson,
   "quantum-vs-probabilistic-computing": quantumVsProbabilisticLesson,
   "no-cloning-theorem": noCloningLesson,
