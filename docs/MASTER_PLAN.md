@@ -55,7 +55,7 @@ compare, news. Index pages repeating child summaries are normal.
 
 | Section | Today (PDF) | Target | Standard for every page |
 |---|---|---|---|
-| Learning Centre lessons | 78 (Level 0 20/20, 10 Dec) | 200 (20 per level, 10 levels) | ~5,000 words: worked numbers, a widget, checked sources, practice questions |
+| Learning Centre lessons | 86 live in learning.ts (Level 0 20/20, 10 Dec) | 200 (20 per level, 10 levels) | ~5,000 words: worked numbers, a widget, checked sources, practice questions |
 | Dictionary terms | ~130 | 400 | Two-line definition, formula or diagram, one worked example, links to lessons and papers |
 | Algorithms | ~64 | ~130 (arXiv:2407.05178 typology as checklist) | Problem, best classical method, speed-up and assumptions, circuit sketch, what it does NOT give, papers |
 | Research paper summaries | ~101 | 300, landmark first | What it showed, what it did not, numbers, link. Only papers that can be opened |
