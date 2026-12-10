@@ -163,6 +163,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Computing multi-qubit vectors and gate matrices by hand: index rule, mixed products, CNOT as a sum, product tests and qubit order.",
         available: true,
       },
+      {
+        slug: "trigonometry-for-rotations",
+        title: "Trigonometry for Rotations",
+        summary: "Radians, rotation matrices, half angles in RX, RY and RZ, choosing angles for target probabilities, atan2 and over-rotation errors.",
+        available: true,
+      },
     ],
   },
   {
