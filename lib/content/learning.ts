@@ -169,6 +169,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Radians, rotation matrices, half angles in RX, RY and RZ, choosing angles for target probabilities, atan2 and over-rotation errors.",
         available: true,
       },
+      {
+        slug: "binary-numbers-and-boolean-logic",
+        title: "Binary Numbers and Boolean Logic",
+        summary: "Binary and hex, bit order in Qiskit results, two's complement, Boolean identities, XOR and parity, and how NOT, XOR and AND become X, CNOT and Toffoli.",
+        available: true,
+      },
     ],
   },
   {

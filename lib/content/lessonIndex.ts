@@ -34,6 +34,7 @@ import { unitaryHermitianLesson } from "./lessons/unitary-and-hermitian-matrices
 import { changeOfBasisLesson } from "./lessons/change-of-basis";
 import { kroneckerLesson } from "./lessons/kronecker-products-by-hand";
 import { trigRotationsLesson } from "./lessons/trigonometry-for-rotations";
+import { binaryBooleanLesson } from "./lessons/binary-numbers-and-boolean-logic";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -109,6 +110,7 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "binary-numbers-and-boolean-logic": binaryBooleanLesson,
   "trigonometry-for-rotations": trigRotationsLesson,
   "kronecker-products-by-hand": kroneckerLesson,
   "change-of-basis": changeOfBasisLesson,
