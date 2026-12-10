@@ -236,6 +236,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Two proofs, what a CNOT really copies, the 1982 history, the optimal 5/6 cloner checked in NumPy, and what no-cloning means for QKD, error correction and teleportation.",
         available: true,
       },
+      {
+        slug: "quantum-vs-probabilistic-computing",
+        title: "Quantum versus Probabilistic Classical Computing",
+        summary: "Probability vectors vs amplitudes, stochastic vs unitary matrices, the square root of NOT, interference, sampling, a quantum walk after 100 steps and Deutsch's problem.",
+        available: true,
+      },
     ],
   },
   {
