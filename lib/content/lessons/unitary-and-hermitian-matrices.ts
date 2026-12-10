@@ -1,0 +1,457 @@
+import type { Lesson } from "../lessonTypes";
+import { p, h3, ul, ol, math, example, callout, diagram, table, check, circuit, g } from "../lessonBuild";
+
+export const unitaryHermitianLesson: Lesson = {
+  slug: "unitary-and-hermitian-matrices",
+  level: 0,
+  levelTitle: "Math Foundations",
+  title: "Unitary and Hermitian Matrices",
+  seoTitle: "Unitary and Hermitian Matrices for Quantum Computing: Gates, Observables and the Link Between Them",
+  description:
+    "The two matrix families that run quantum computing: unitary matrices (gates) and Hermitian matrices (observables and Hamiltonians). Tests for each, the Pauli decomposition, the general 2 × 2 unitary, the exponential map that turns a Hamiltonian into a gate, how close two gates are, and why most unitaries need exponentially many gates. Every example checked in NumPy and SciPy.",
+  intro: [
+    "Two kinds of matrix appear in almost every formula of quantum computing. Unitary matrices are the gates: they move a state to another state without changing its length. Hermitian matrices are the observables: they describe what can be measured, including the energy of a system, which is called its Hamiltonian. Most of the earlier lessons in this level have been preparing for these two families.",
+    "This lesson treats each family carefully and then shows how they are tied together. Every Hermitian matrix generates a family of unitaries through the exponential e^(−iHt), and every unitary is generated this way by some Hermitian matrix. That single link explains why rotation gates are exponentials of Pauli matrices, why a physical system's energy determines which gates it can perform, and why a gate's eigenvalues sit on the unit circle while an observable's sit on the real line.",
+    "You need the lessons on matrices as operators, eigenvalues and eigenvectors, Dirac notation and Euler's formula. All numbers here were computed for this lesson with NumPy and SciPy; circuits are labelled as QuantumAtlas simulations.",
+  ],
+  youWillLearn: [
+    "How to test a matrix for being unitary or Hermitian, by hand and in code.",
+    "Why unitaries preserve inner products and Hermitian matrices have real expectation values.",
+    "How to write any 2 × 2 Hermitian matrix as a combination of I, X, Y and Z, and read off its eigenvalues.",
+    "The general form of a 2 × 2 unitary and how many real parameters an n-qubit unitary has.",
+    "How e^(−iHt) turns a Hermitian matrix into a unitary, and how the rotation gates arise from it.",
+    "How to measure how close two gates are, and why a global phase does not count as a difference.",
+    "Why most n-qubit unitaries cannot be built from a small number of gates.",
+  ],
+  prerequisites: [
+    { slug: "eigenvalues-and-eigenvectors", title: "Eigenvalues and Eigenvectors" },
+    { slug: "dirac-notation", title: "Dirac Notation" },
+  ],
+  next: [
+    { slug: "the-math-of-a-qubit", title: "The Math of a Qubit" },
+    { slug: "multi-qubit-systems-tensor-products", title: "Multi-Qubit Systems and Tensor Products" },
+    { slug: "quantum-gates", title: "Quantum Gates" },
+  ],
+  checkedOn: "December 10, 2026",
+  refsNote:
+    "The explanations, examples and numbers on this page were written and computed for this site (QuantumAtlas calculation with NumPy 2.5 and SciPy 1.18; circuits are QuantumAtlas simulations). Each reference below was opened on 10 December 2026; the note on each says what was checked there.",
+  sections: [
+    {
+      id: "two-families",
+      heading: "Two families, two jobs",
+      blocks: [
+        p("A unitary matrix U satisfies U†U = UU† = I. A Hermitian matrix A satisfies A† = A. The definitions look similar, both involve the conjugate transpose, but the two families do different jobs."),
+        table(
+          ["", "Unitary U", "Hermitian A"],
+          [
+            ["Defining condition", "U†U = I", "A† = A"],
+            ["Role", "Gates, time evolution", "Observables, Hamiltonians"],
+            ["Eigenvalues", "On the unit circle, |λ| = 1", "Real numbers"],
+            ["Eigenvectors", "Orthonormal basis", "Orthonormal basis"],
+            ["Diagonal entries", "Any complex numbers with |·| ≤ 1", "Real"],
+            ["Closed under multiplication?", "Yes: UV is unitary", "No: AB is Hermitian only if A and B commute"],
+            ["Closed under addition?", "No", "Yes: A + B is Hermitian"],
+            ["Examples", "X, Y, Z, H, S, T, CNOT, RX(θ)", "X, Y, Z, Z ⊗ Z, any Hamiltonian"],
+          ],
+          "The two families side by side. The Pauli matrices belong to both.",
+        ),
+        p("The closure rows matter in practice. Gates compose: applying one gate after another always gives a gate, which is why a circuit of any length is still a single unitary. Observables add: an energy made of many terms, such as a molecular Hamiltonian written as a sum of Pauli products, is still an observable. But the product of two observables is generally not an observable. For example XZ = [[0, −1], [1, 0]], which NumPy confirms is not Hermitian; it equals −iY."),
+        p("IBM's Basics of Quantum Information course defines unitary matrices with both equations, UU† = I and U†U = I, and states that unitary matrices are exactly the linear maps that always send quantum state vectors to quantum state vectors. For square matrices of finite size, either equation implies the other, so in practice checking one is enough."),
+      ],
+    },
+    {
+      id: "unitary",
+      heading: "Unitary matrices in detail",
+      blocks: [
+        h3("What unitaries preserve"),
+        p("Using the dagger rule from the Dirac lesson, the inner product of two transformed states is ⟨Uφ|Uψ⟩ = ⟨φ|U†U|ψ⟩ = ⟨φ|ψ⟩. A unitary preserves every inner product, and so every length and every angle between states. Orthogonal states stay orthogonal; overlaps stay the same. Geometrically a unitary is a rigid rotation (possibly with reflections and phases) of the complex state space."),
+        p("This explains why a gate can never make two states more distinguishable than they were. If |⟨φ|ψ⟩|² = 0.5 before a gate, it is 0.5 after. Only measurement, which is not unitary, changes overlaps."),
+        h3("Three equivalent tests"),
+        ol(
+          "U†U = I. In NumPy: np.allclose(U.conj().T @ U, np.eye(len(U))). Qiskit's Operator class offers is_unitary() for the same check.",
+          "The columns of U form an orthonormal basis (each column has norm 1, each pair has inner product 0).",
+          "The rows of U form an orthonormal basis.",
+        ),
+        example(
+          "Testing H·S by columns",
+          "H·S = (1/√2)[[1, i], [1, −i]]. Columns: (1, 1)/√2 and (i, −i)/√2.",
+          "Norms: (1 + 1)/2 = 1 and (1 + 1)/2 = 1.",
+          "Inner product: conj(1)·i + conj(1)·(−i), all over 2 = (i − i)/2 = 0.",
+          "Orthonormal columns, so H·S is unitary, as it must be as a product of unitaries. NumPy's (HS)†(HS) is the identity to six decimals.",
+        ),
+        h3("The general single-qubit unitary"),
+        p("Any 2 × 2 unitary can be written as"),
+        math([
+          "U = e^(iγ) [[a, −b̄], [b, ā]],   with |a|² + |b|² = 1",
+        ], "γ is a global phase; a and b are complex. The bracketed matrix has determinant 1."),
+        p("Counting parameters: a and b are four real numbers with one constraint, leaving three, plus the phase γ: four real parameters in total. Dropping the physically irrelevant global phase leaves three, which is why any single-qubit gate can be written as a sequence of three rotations, for example RZ·RY·RZ with three angles."),
+        example(
+          "Building a unitary from a and b",
+          "Take a = 0.6 and b = 0.8i, so |a|² + |b|² = 1.",
+          "U = [[0.6, −conj(0.8i)], [0.8i, 0.6]] = [[0.6, 0.8i], [0.8i, 0.6]].",
+          "NumPy confirms U†U = I and det(U) = 1. Its first column is the state 0.6|0⟩ + 0.8i|1⟩ used throughout this level: this U prepares that state from |0⟩.",
+        ),
+        h3("How many parameters for n qubits?"),
+        p("An N × N unitary has N² real parameters. For n qubits, N = 2ⁿ, so the count is 4ⁿ: 4 for one qubit, 16 for two, 64 for three, and 1,048,576 for ten. The 'Counting' section near the end of this lesson uses this number to show why most unitaries are out of practical reach."),
+      ],
+    },
+    {
+      id: "hermitian",
+      heading: "Hermitian matrices in detail",
+      blocks: [
+        p("A Hermitian matrix equals its own conjugate transpose. Entry (i, j) is the conjugate of entry (j, i), so diagonal entries must be real, and entries mirrored across the diagonal are conjugates of each other."),
+        math([
+          "A = [[a, b], [b̄, d]],   a and d real, b complex",
+        ], "The general 2 × 2 Hermitian matrix: four real parameters (a, d, Re b, Im b)."),
+        h3("Real expectation values"),
+        p("For any state, ⟨ψ|A|ψ⟩ is real, because its conjugate is ⟨ψ|A†|ψ⟩ = ⟨ψ|A|ψ⟩. This is the property that makes Hermitian matrices suitable as observables: the average of a measurement must be a real number. Together with the spectral theorem from the eigenvalues lesson, every Hermitian matrix has real eigenvalues (the possible measurement results) and an orthonormal eigenbasis (the states with definite results)."),
+        h3("The Pauli decomposition"),
+        p("The four matrices I, X, Y and Z are Hermitian and form a basis for all 2 × 2 Hermitian matrices, with real coefficients:"),
+        math([
+          "A = a₀ I + a_x X + a_y Y + a_z Z,   with aₖ = tr(Pₖ A)/2 real",
+          "Eigenvalues of A:  a₀ ± √(a_x² + a_y² + a_z²)",
+        ], "The coefficient formula works because tr(PQ) = 2 if P = Q and 0 otherwise for distinct Paulis."),
+        example(
+          "Decomposing a Hermitian matrix",
+          "A = [[2, 1 − i], [1 + i, 0]]. Check Hermitian: the off-diagonal entries 1 − i and 1 + i are conjugates; the diagonal is real.",
+          "a₀ = tr(A)/2 = 1. a_x = tr(XA)/2 = 1. a_y = tr(YA)/2 = 1. a_z = tr(ZA)/2 = 1. NumPy gives all four as 1.",
+          "So A = I + X + Y + Z.",
+          "Eigenvalues: 1 ± √3 = 2.7321 and −0.7321, matching numpy.linalg.eigvalsh.",
+        ),
+        p("The same idea extends to n qubits: every 2ⁿ × 2ⁿ Hermitian matrix is a real combination of the 4ⁿ Pauli products such as X ⊗ Z ⊗ I. This is how Hamiltonians are handed to quantum hardware and to libraries. Qiskit's SparsePauliOp.from_operator builds this decomposition from a matrix, and its documentation warns that the cost is exponential in general, because the number of possible Pauli terms grows exponentially with the number of qubits."),
+        h3("Positive semidefinite matrices"),
+        p("A Hermitian matrix whose eigenvalues are all at least zero is called positive semidefinite. Density matrices are of this kind: their eigenvalues are probabilities. The matrix ρ = |ψ⟩⟨ψ| for any state is positive semidefinite, with eigenvalues 1 and 0. The density matrices lesson relies on this property."),
+      ],
+    },
+    {
+      id: "both",
+      heading: "Matrices that are both",
+      blocks: [
+        p("A matrix that is both Hermitian and unitary satisfies U = U† = U⁻¹, so U² = I. Its eigenvalues must be real and of modulus 1, so they can only be +1 and −1. The Pauli matrices, the Hadamard, CNOT, CZ, SWAP and every Pauli product are of this kind."),
+        p("Such a matrix can be written as U = P₊ − P₋, where P₊ and P₋ are the projectors onto its +1 and −1 eigenspaces. That gives it two readings at once. As a gate, it reflects: it leaves the +1 eigenspace alone and flips the sign of the −1 eigenspace. As an observable, it has the two outcomes +1 and −1. A Z measurement and a Z gate are the same matrix used for two different purposes."),
+        callout("Reflections", "Every Hermitian unitary is a reflection. H reflects across the line halfway between |0⟩ and |+⟩; Z reflects across |0⟩; CZ reflects across the subspace orthogonal to |11⟩. Grover's algorithm is built from exactly two such reflections, and its analysis is the geometry of reflections."),
+      ],
+    },
+    {
+      id: "exponential",
+      heading: "The exponential map: from Hamiltonian to gate",
+      blocks: [
+        p("If H is Hermitian, then U(t) = e^(−iHt) is unitary for every real t. The proof uses diagonalisation. Write H = Σ λₖ|vₖ⟩⟨vₖ| with real λₖ. Then e^(−iHt) = Σ e^(−iλₖt)|vₖ⟩⟨vₖ|: the same eigenvectors, with eigenvalues e^(−iλₖt) on the unit circle. A matrix with an orthonormal eigenbasis and unit-modulus eigenvalues is unitary."),
+        p("The converse is also true. Every unitary U can be written as e^(−iG) for some Hermitian G: diagonalise U, write each eigenvalue as e^(−iθₖ), and set G = Σ θₖ|vₖ⟩⟨vₖ|. G is not unique, because each θₖ can be shifted by 2π, the same branch issue met for the complex logarithm in the Euler lesson."),
+        math([
+          "Hermitian H  ──  U = e^(−iHt)  ──→  unitary U",
+          "eigenvalue λ (real)  ↦  eigenvalue e^(−iλt) (unit circle)",
+        ], "The exponential map wraps the real line around the unit circle."),
+        h3("Rotation gates as exponentials"),
+        p("This is where the rotation gates come from. With H equal to half a Pauli matrix, the exponential gives the familiar rotations; the Euler lesson derived RX(θ) = e^(−iθX/2) = cos(θ/2)I − i sin(θ/2)X from the series. More generally, for any unit vector n = (n_x, n_y, n_z), the matrix n·σ = n_xX + n_yY + n_zZ squares to I, and"),
+        math([
+          "R_n(θ) = e^(−iθ n·σ/2) = cos(θ/2) I − i sin(θ/2) (n·σ)",
+        ], "A rotation by θ about the axis n of the Bloch sphere."),
+        example(
+          "The Hadamard as a rotation",
+          "Take the axis n = (1, 0, 1)/√2, halfway between X and Z, so n·σ = (X + Z)/√2. Note (X + Z)/√2 is exactly the Hadamard matrix.",
+          "A rotation by θ = π about it: cos(π/2)I − i sin(π/2)·H = −iH.",
+          "SciPy's expm(−i(π/2)(X + Z)/√2) returns (1/√2)[[−i, −i], [−i, i]], which is −iH.",
+          "So H is a half-turn about the axis between X and Z, times the global phase i. On the Bloch sphere, that half-turn swaps the Z axis with the X axis, which is exactly what H does.",
+        ),
+        h3("Physics: which gates a device can make"),
+        p("A real device has a Hamiltonian, the energy matrix of its qubits and controls. Leaving the controls on for time t applies e^(−iHt). The gates a device can perform directly are therefore set by which Hamiltonians its controls can switch on. A two-qubit gate needs a Hamiltonian term that couples the qubits, such as Z ⊗ Z; without one, only products of single-qubit gates are possible. The hardware lessons describe the couplings used by different platforms."),
+        example(
+          "A coupling Hamiltonian generating an entangling gate",
+          "Take H = Z ⊗ Z/2 (illustrative units). Then e^(−iHt) = diag(e^(−it/2), e^(it/2), e^(it/2), e^(−it/2)).",
+          "At t = π/2 the diagonal is (e^(−iπ/4), e^(iπ/4), e^(iπ/4), e^(−iπ/4)).",
+          "Factor out e^(−iπ/4): diag(1, i, i, 1). Combined with single-qubit S† gates on both qubits this becomes diag(1, 1, 1, −1) up to global phase, which is CZ. A Z ⊗ Z coupling switched on for the right time makes a CZ gate.",
+        ),
+      ],
+    },
+    {
+      id: "euler-angles",
+      heading: "Any single-qubit gate from three angles",
+      blocks: [
+        p("The parameter count says a single-qubit gate, ignoring global phase, has three real parameters. A standard way to spend them is three rotations, about Z, then Y, then Z. Qiskit's UGate documentation states the relation as"),
+        math([
+          "U(θ, φ, λ) = P(φ) RY(θ) P(λ) = e^(i(φ + λ)/2) RZ(φ) RY(θ) RZ(λ)",
+          "U(θ, φ, λ) = [[cos(θ/2), −e^(iλ) sin(θ/2)], [e^(iφ) sin(θ/2), e^(i(φ + λ)) cos(θ/2)]]",
+        ], "The ZYZ Euler decomposition as given in the Qiskit UGate documentation."),
+        p("The documentation also notes that this matrix differs by a global phase from the definitions in the OpenQASM 2.0 and 3.0 specifications. That is the global-phase issue again: different standards pick different overall phases for the same physical gate, and all are correct."),
+        example(
+          "The Hadamard in Euler angles",
+          "Try θ = π/2, φ = 0, λ = π.",
+          "cos(π/4) = sin(π/4) = 0.7071. Entries: [[0.7071, −e^(iπ)(0.7071)], [0.7071, e^(iπ)(0.7071)]] = [[0.7071, 0.7071], [0.7071, −0.7071]].",
+          "That is exactly H. NumPy confirms U(π/2, 0, π) = H.",
+          "Without the phase factor, RZ(0)·RY(π/2)·RZ(π) gives −iH: the same gate up to the global phase −i, consistent with the formula, since e^(i(0 + π)/2) = i.",
+        ),
+        p("Compilers use this decomposition to merge any run of single-qubit gates on one wire into a single U gate, or into whatever native rotations a device offers. Since any product of single-qubit gates is again a single-qubit unitary, a long chain of them never needs more than three angles."),
+        h3("Special unitaries and the determinant"),
+        p("The determinant of a unitary has modulus 1. A unitary with determinant exactly 1 is called special unitary, and the 2 × 2 ones form the group SU(2). Multiplying by a global phase changes the determinant: det(H) = −1, while det(iH) = i²·det(H) = +1, as NumPy confirms. So iH is in SU(2) and H is not, though they are the same physical gate. Rotation gates RX, RY and RZ always have determinant 1, which is one reason their definitions carry the factor 1/2 in the angle and the e^(∓iθ/2) entries."),
+      ],
+    },
+    {
+      id: "hamiltonians",
+      heading: "A small Hamiltonian, worked through",
+      blocks: [
+        p("To see a Hermitian matrix doing its main job, take a two-qubit Hamiltonian of a kind used in studies of magnetism, the transverse-field Ising model on two sites:"),
+        math([
+          "H = Z ⊗ Z + 0.5 (X ⊗ I + I ⊗ X)",
+        ], "Coefficients chosen for illustration. Z ⊗ Z rewards anti-aligned spins with negative energy; the X terms try to flip each spin."),
+        p("It is a sum of Pauli products with real coefficients, so it is Hermitian. NumPy's eigh gives its four energies as −1.4142, −1, 1 and 1.4142. The ground energy is −√2."),
+        example(
+          "Reading the ground state",
+          "eigh returns the ground state as (−0.2706, 0.6533, 0.6533, −0.2706) on the basis 00, 01, 10, 11.",
+          "Probabilities: 0.073 for 00, 0.427 for 01, 0.427 for 10, 0.073 for 11.",
+          "Mostly anti-aligned (01 and 10), as the Z ⊗ Z term prefers, with some aligned weight mixed in by the X terms.",
+          "It is entangled. A two-qubit state (a, b, c, d) is a product state only if ad = bc. Here ad = (−0.2706)² = 0.0732 while bc = 0.6533² = 0.4268, so it cannot be written as a product.",
+        ),
+        p("Running the time evolution e^(−iHt) for this Hamiltonian on a quantum computer is a small example of quantum simulation. The Z ⊗ Z and X terms do not commute, so a Trotter product formula, from the section on commuting matrices above, is needed. Finding the −√2 ground energy with a variational circuit is a small version of what the variational quantum eigensolver does for molecules."),
+      ],
+    },
+    {
+      id: "projectors",
+      heading: "Projectors: Hermitian matrices that describe yes/no questions",
+      blocks: [
+        p("A projector is a matrix P with P² = P and P† = P. It is Hermitian, so it is an observable, and its eigenvalues can only be 0 and 1, since λ² = λ forces λ = 0 or 1. Measuring a projector answers a yes/no question: 'is the state in this subspace?' The expectation value ⟨ψ|P|ψ⟩ is the probability of the answer yes."),
+        example(
+          "The even-parity projector on two qubits",
+          "P_even = |00⟩⟨00| + |11⟩⟨11| = (I + Z ⊗ Z)/2.",
+          "Check P² = P: the cross terms contain ⟨00|11⟩ = 0, the others reproduce P.",
+          "For the Ising ground state above, ⟨P_even⟩ = 0.073 + 0.073 = 0.146. The state answers 'even parity' only about 15% of the time.",
+          "Writing P_even as (I + Z ⊗ Z)/2 shows how a projector is built from a Hermitian unitary: P₊ = (I + U)/2 for any U with eigenvalues ±1.",
+        ),
+        p("Projectors for the outcomes of a measurement add up to the identity, the completeness relation of the Dirac lesson. For the parity question, P_even + P_odd = I, where P_odd = (I − Z ⊗ Z)/2. Error-correcting codes are defined by projectors of exactly this form: the code space is the joint +1 eigenspace of several commuting Pauli products, and its projector is the product of the matching (I + U)/2 factors."),
+      ],
+    },
+    {
+      id: "not-unitary",
+      heading: "Why measurement is not a unitary",
+      blocks: [
+        p("Every step of an ideal quantum circuit is unitary except one: measurement. A projective measurement with outcome k applies Pₖ and renormalises. Pₖ is not unitary, because it sends some nonzero states to zero and so cannot be inverted. Two different states, such as |0⟩ and (|0⟩ + |1⟩)/√2, can both end up as |0⟩ after the outcome 0, and nothing afterwards can tell which one you started with."),
+        p("This is the formal statement of the familiar idea that measurement 'destroys' superposition. Unitaries preserve inner products and therefore information; projections discard it. It is also why measurements are placed at the end of most circuits, and why mid-circuit measurements, used for error correction and teleportation, must be designed so that the information they discard is information the algorithm no longer needs."),
+        callout("A larger view", "A measurement can be described as a unitary on a bigger system, the qubit plus the measuring device, followed by ignoring the device. The density matrices and quantum channels lessons develop this view. On the qubit alone, though, the effect of a measurement is never unitary."),
+      ],
+    },
+    {
+      id: "closeness",
+      heading: "How close are two gates?",
+      blocks: [
+        p("Compilers approximate gates, and hardware implements them with small errors. To compare a target U with an implemented V, a simple overlap measure for d × d unitaries is"),
+        math([
+          "F(U, V) = |tr(U†V)/d|²",
+        ], "Equals 1 when V = e^(iγ)U for some phase γ, and is smaller otherwise. This is a simple overlap measure used here for illustration; benchmarking papers define several related fidelities."),
+        p("Taking the modulus makes the measure blind to global phase, which is what we want, because a global phase is physically invisible. The phase gate and the Z rotation differ only by a phase, and indeed F(T, RZ(π/4)) = 1 in NumPy."),
+        table(
+          ["Target U", "Implemented V", "F(U, V)", "1 − F"],
+          [
+            ["T", "RZ(π/4)", "1.0000000", "0 (global phase only)"],
+            ["T", "RZ(π/4 + 0.01)", "0.9999750", "2.5 × 10⁻⁵"],
+            ["T", "RZ(π/4 + 0.1)", "0.9975021", "2.5 × 10⁻³"],
+            ["T", "S", "0.8535534", "0.146"],
+          ],
+          "Overlap of single-qubit gates. A small angle error δ gives 1 − F ≈ (δ/2)², quadratic in the error. QuantumAtlas calculation.",
+        ),
+        p("The quadratic behaviour in the table is worth noticing. An angle error of 0.01 rad costs only 2.5 × 10⁻⁵ in this measure, because 1 − F ≈ (δ/2)² for small δ. Errors that are small in angle are very small in overlap, but they add up coherently over many gates: a systematic error of δ per gate, repeated k times in the same direction, gives an angle error of kδ and a loss of about (kδ/2)². That coherent build-up is one reason calibration matters so much on real hardware."),
+      ],
+    },
+    {
+      id: "axis-error",
+      heading: "Errors in the axis, not just the angle",
+      blocks: [
+        p("A rotation can go wrong in two ways: the angle can be off, or the axis can be tilted. The general rotation formula R_n(θ) = cos(θ/2)I − i sin(θ/2) n·σ handles both, and the overlap measure from the previous section shows how much each costs."),
+        example(
+          "An X gate with a tilted axis (illustrative numbers)",
+          "Target: RX(π), a half-turn about the X axis. Implemented: a half-turn about an axis tilted by ε toward Z, n = (cos ε, 0, sin ε).",
+          "tr(RX(π)† R_n(π))/2 = cos ε, so F = cos²ε.",
+          "For ε = 0.05 rad, F = 0.99750 and 1 − F = 0.0025. For ε = 0.1 rad, F = 0.99003 and 1 − F = 0.0100. SciPy's expm gives the same values.",
+          "Applied to |0⟩, the tilted gate leaves a probability of 0.0025 (for ε = 0.05) of still reading 0 instead of 1.",
+        ),
+        p("Both kinds of error are small rotations away from the target, and both cost an amount quadratic in the error for a single gate. They are different errors with different causes, so when a gate is characterised it is useful to know which one is present; the overlap alone cannot tell them apart, since an angle error of δ and an axis tilt of ε give similar losses when δ/2 ≈ ε. The tilted-axis error here is an illustration chosen for round numbers, not a measured value."),
+      ],
+    },
+    {
+      id: "undo",
+      heading: "Undoing a unitary: running a circuit backwards",
+      blocks: [
+        p("Since U⁻¹ = U†, any unitary can be undone by applying its dagger. For a circuit, the dagger reverses the order of the gates and replaces each one by its dagger, as the matrices lesson showed: (ABC)† = C†B†A†. Self-inverse gates such as H, X and CNOT stay the same; phase gates flip the sign of their angle: T becomes T†, S becomes S†, RZ(θ) becomes RZ(−θ)."),
+        circuit({
+          title: "A circuit followed by its inverse",
+          n: 1,
+          cols: [[g.H(0)], [g.T(0)], [g.H(0)], [g.H(0)], [g.TDG(0)], [g.H(0)]],
+          shots: 1024,
+          predict: "The first three gates are H·T·H, which alone gives P(0) ≈ 0.854. The last three are its inverse: H, T†, H. Predict the outcomes.",
+          explain: "Every shot reads 0: the second half exactly undoes the first. QuantumAtlas simulation.",
+        }),
+        p("This 'compute, use, uncompute' pattern is everywhere in quantum algorithms. An oracle often needs scratch qubits to compute a function; after the result has been used, the scratch work is reversed with the dagger circuit so the scratch qubits return to |0⟩ and stop being entangled with the rest. It is also the basis of a simple hardware test: run a random circuit followed by its inverse and check how often the qubits come back to all zeros."),
+      ],
+    },
+    {
+      id: "commuting",
+      heading: "Commuting Hermitian matrices and simultaneous measurement",
+      blocks: [
+        p("Two Hermitian matrices that commute share an orthonormal eigenbasis, as the eigenvalues lesson showed with X ⊗ X and Z ⊗ Z. They can be measured together, and their unitaries commute too: e^(−iAs)e^(−iBt) = e^(−iBt)e^(−iAs)."),
+        p("When they do not commute, two things go wrong at once. First, they cannot both have definite values; the anticommuting pair X and Z is the extreme case, since XZ + ZX = 0 (NumPy confirms the zero matrix). Second, the exponential of a sum is no longer the product of exponentials: e^(−i(A + B)t) ≠ e^(−iAt)e^(−iBt) in general. Simulating a Hamiltonian that is a sum of noncommuting terms therefore needs approximations, the main one being to alternate short steps of each term. That is the Trotter method, treated in the simulation lessons, and its error is controlled by the commutators of the terms."),
+        example(
+          "Checking a product formula on a tiny case",
+          "A = X, B = Z, t = 0.1. Exact: e^(−i0.1(X + Z)). Approximation: e^(−i0.1X)e^(−i0.1Z).",
+          "Because XZ ≠ ZX, the two differ. Their difference is of order t²[X, Z]/2, small for small t and growing with t.",
+          "This is why simulation algorithms use many short time steps rather than one long one.",
+        ),
+      ],
+    },
+    {
+      id: "counting",
+      heading: "Counting: most unitaries are out of reach",
+      blocks: [
+        p("An n-qubit unitary has 4ⁿ real parameters, minus one for the global phase. A circuit built from g gates, each with a fixed number of continuous parameters (at most a few), has at most a constant times g parameters. To be able to reach every unitary, the number of gates must at least match the number of parameters, so g must grow like 4ⁿ."),
+        table(
+          ["Qubits n", "Real parameters 4ⁿ", "Rough minimum number of gates"],
+          [
+            ["1", "4", "a few"],
+            ["2", "16", "around ten"],
+            ["10", "1,048,576", "hundreds of thousands"],
+            ["50", "1.27 × 10³⁰", "far beyond any device"],
+          ],
+          "Parameter counting for general unitaries. The gate column is an order-of-magnitude reading of the counting argument, not a precise bound.",
+        ),
+        p("The conclusion is sobering and important. Almost all unitaries on many qubits cannot be built with a practical circuit. Useful quantum algorithms work because the unitaries they need are very special: products of a modest number of structured pieces, such as the quantum Fourier transform, which needs only about n² gates. A large part of quantum algorithm design is finding problems whose solution requires one of these rare, efficiently buildable unitaries."),
+      ],
+    },
+    {
+      id: "code",
+      heading: "Checking both properties in code",
+      blocks: [
+        math([
+          "import numpy as np",
+          "from scipy.linalg import expm",
+          "X = np.array([[0, 1], [1, 0]]); Z = np.diag([1, -1])",
+          "def is_unitary(U):   return np.allclose(U.conj().T @ U, np.eye(len(U)))",
+          "def is_hermitian(A): return np.allclose(A, A.conj().T)",
+          "A = np.array([[2, 1-1j], [1+1j, 0]])",
+          "print(is_hermitian(A), np.linalg.eigvalsh(A))   # True [-0.7321  2.7321]",
+          "U = expm(-1j * 0.7 * A)",
+          "print(is_unitary(U))                            # True",
+          "print(is_hermitian(X @ Z))                      # False",
+        ], "Run for this page with NumPy 2.5 and SciPy 1.18. The tolerance in allclose matters: rounding makes exact equality fail."),
+        p("Two practical notes. Always compare with a tolerance; a product of gates computed in floating point is unitary only to about 15 decimal places. And remember that eigh assumes its input is Hermitian, so run is_hermitian first if there is any doubt about where a matrix came from."),
+      ],
+    },
+    {
+      id: "worked",
+      heading: "Worked problems",
+      blocks: [
+        example(
+          "Problem 1: Is it Hermitian, unitary, both or neither?",
+          "M = [[0, i], [−i, 0]]. Conjugate transpose: transpose gives [[0, −i], [i, 0]], conjugate gives [[0, i], [−i, 0]] = M. Hermitian.",
+          "M² = [[0·0 + i·(−i), 0], [0, (−i)·i]] = I. A Hermitian matrix that squares to I is also unitary. So both. (M = −Y.)",
+        ),
+        example(
+          "Problem 2: Eigenvalues from the Pauli decomposition",
+          "A = 3I + 4Z. Coefficients a₀ = 3, a_z = 4, others 0.",
+          "Eigenvalues 3 ± 4 = 7 and −1. Check: A = diag(7, −1).",
+        ),
+        example(
+          "Problem 3: Exponentiate a Hermitian matrix",
+          "Compute e^(−iπZ/2).",
+          "Z is diagonal with eigenvalues ±1, so the result is diag(e^(−iπ/2), e^(iπ/2)) = diag(−i, i) = −iZ.",
+          "This is RZ(π), equal to Z up to the global phase −i.",
+        ),
+        example(
+          "Problem 4: Complete a unitary",
+          "The first column of a 2 × 2 unitary is (0.8, 0.6i). Find a second column.",
+          "Using the general form with a = 0.8 and b = 0.6i: second column (−conj(b), conj(a)) = (0.6i, 0.8).",
+          "Check orthogonality: conj(0.8)·0.6i + conj(0.6i)·0.8 = 0.48i − 0.48i = 0.",
+        ),
+        example(
+          "Problem 5: Overlap of two gates",
+          "Compute F(Z, S) = |tr(Z†S)/2|².",
+          "Z†S = diag(1, −1)·diag(1, i) = diag(1, −i). Trace 1 − i, divided by 2 gives (1 − i)/2, modulus squared 0.5.",
+          "So F = 0.5: Z and S are far apart as gates.",
+        ),
+        example(
+          "Problem 6: The inverse of a circuit",
+          "A circuit is S, then H, then RX(0.3). Write the inverse circuit.",
+          "Reverse the order and dagger each gate: RX(−0.3), then H, then S†.",
+        ),
+        example(
+          "Problem 7: Euler angles of X",
+          "Find θ, φ, λ with U(θ, φ, λ) = X.",
+          "X has zeros on the diagonal, so cos(θ/2) = 0 and θ = π. The off-diagonal entries are −e^(iλ) and e^(iφ); X needs both equal to 1.",
+          "e^(iφ) = 1 gives φ = 0, and −e^(iλ) = 1 gives λ = π. So X = U(π, 0, π).",
+        ),
+        example(
+          "Problem 8: A projector from a Pauli product",
+          "Write the projector onto the +1 eigenspace of X ⊗ X and find its value on |00⟩.",
+          "P₊ = (I + X ⊗ X)/2. ⟨00|P₊|00⟩ = (1 + ⟨00|X ⊗ X|00⟩)/2 = (1 + ⟨00|11⟩)/2 = 1/2.",
+          "So |00⟩ has a 50% chance of answering yes to 'is X ⊗ X equal to +1?'",
+        ),
+      ],
+    },
+    {
+      id: "mistakes",
+      heading: "Common mistakes",
+      blocks: [
+        ul(
+          "Calling a matrix Hermitian because it is symmetric. A complex symmetric matrix such as [[0, i], [i, 0]] is not Hermitian; the off-diagonal entries must be conjugates.",
+          "Assuming the product of two observables is an observable. XZ = −iY is not Hermitian.",
+          "Assuming the sum of two gates is a gate. X + Z is not unitary (it is √2 times H).",
+          "Treating e^(−i(A + B)) as e^(−iA)e^(−iB) when A and B do not commute.",
+          "Counting a global phase as a gate error. Use a phase-blind measure such as |tr(U†V)/d|².",
+          "Forgetting that a gate's inverse is its dagger, which for phase and rotation gates flips the angle.",
+          "Testing unitarity with exact equality in floating point instead of a tolerance.",
+        ),
+      ],
+    },
+    {
+      id: "practice",
+      heading: "Practice questions",
+      blocks: [
+        check(
+          ["Is [[1, 2], [2, 1]] unitary? Hermitian?", "Hermitian (real symmetric). Not unitary: its first column has norm √5."],
+          ["What are the eigenvalues of a Hermitian unitary?", "Only +1 and −1."],
+          ["Decompose [[1, 0], [0, 0]] into Paulis.", "(I + Z)/2. It is the projector |0⟩⟨0|."],
+          ["What are the eigenvalues of 2X + 2Y + Z?", "±√(4 + 4 + 1) = ±3."],
+          ["How many real parameters does a 3-qubit unitary have?", "4³ = 64."],
+          ["Is e^(−iH) unitary if H is not Hermitian?", "Not in general. For example H = iI gives e^(1)·I, which stretches vectors."],
+          ["What is the dagger of RY(0.5)?", "RY(−0.5)."],
+          ["Why is ⟨ψ|A|ψ⟩ real for Hermitian A?", "Its complex conjugate is ⟨ψ|A†|ψ⟩, which equals itself when A† = A."],
+          ["F(T, T†) = ?", "T†T† = diag(1, e^(−iπ/2)), trace 1 − i, so F = |(1 − i)/2|² = 0.5."],
+          ["What are the eigenvalues of a projector?", "0 and 1 only."],
+          ["Is the projector |0⟩⟨0| unitary?", "No. It sends |1⟩ to zero, so it cannot be inverted."],
+          ["A half-turn about an axis tilted 0.1 rad from X: what is F with RX(π)?", "cos²(0.1) ≈ 0.990."],
+          ["Is (I + Z ⊗ Z)/2 Hermitian, unitary, or a projector?", "Hermitian and a projector (onto even parity). Not unitary, since it sends |01⟩ to zero."],
+          ["What is det(RZ(θ))?", "e^(−iθ/2)·e^(iθ/2) = 1, so RZ(θ) is special unitary."],
+          ["Which Hamiltonian term is needed to make an entangling gate?", "One that couples the qubits, such as Z ⊗ Z; sums of single-qubit terms only give products of single-qubit gates."],
+        ),
+      ],
+    },
+    {
+      id: "reference",
+      heading: "Reference card",
+      blocks: [
+        table(
+          ["Fact", "Formula"],
+          [
+            ["Unitary", "U†U = UU† = I"],
+            ["Hermitian", "A† = A"],
+            ["Unitary preserves", "⟨Uφ|Uψ⟩ = ⟨φ|ψ⟩"],
+            ["General 2 × 2 unitary", "e^(iγ)[[a, −b̄], [b, ā]], |a|² + |b|² = 1"],
+            ["Pauli decomposition", "A = Σ aₖPₖ, aₖ = tr(PₖA)/2"],
+            ["2 × 2 Hermitian eigenvalues", "a₀ ± √(a_x² + a_y² + a_z²)"],
+            ["Exponential map", "U = e^(−iHt) is unitary for Hermitian H"],
+            ["Rotation about axis n", "cos(θ/2)I − i sin(θ/2) n·σ"],
+            ["Gate overlap", "F = |tr(U†V)/d|²"],
+            ["Small angle error δ", "1 − F ≈ (δ/2)²"],
+            ["Parameters of n-qubit unitary", "4ⁿ"],
+          ],
+        ),
+        p("This completes the first batch of Math Foundations lessons. The next batch covers change of basis, Kronecker products by hand, trigonometry for rotations, binary and Boolean logic, reversible computation, Big-O, modular arithmetic, Fourier series and NumPy for quantum computing. Meanwhile, the Math of a Qubit and Multi-Qubit Systems lessons put all of these tools to work on real states."),
+      ],
+    },
+  ],
+  refs: [
+    { title: "Basics of quantum information: Single systems, Quantum information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked the definition of unitary matrices by UU† = I and U†U = I, and the statement that unitaries are exactly the linear maps that send quantum state vectors to quantum state vectors." },
+    { title: "Operator (qiskit.quantum_info)", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.quantum_info.Operator", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. Checked the is_unitary method ('Return True if operator is a unitary matrix')." },
+    { title: "SparsePauliOp (qiskit.quantum_info)", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.quantum_info.SparsePauliOp", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. Checked from_operator: builds the Pauli decomposition of an operator; the documentation notes the cost is exponential in general because the number of possible Pauli terms is exponential in the number of qubits." },
+    { title: "RXGate", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RXGate", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. RX(θ) = exp(−iθX/2), the pattern generalised here to rotations about any axis." },
+    { title: "UGate", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.UGate", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. Checked U(θ, φ, λ) = P(φ)RY(θ)P(λ) = e^(i(φ+λ)/2)RZ(φ)RY(θ)RZ(λ), its matrix, and the note on global-phase differences from OpenQASM 2.0 and 3.0." },
+    { title: "numpy.linalg.eigh", url: "https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html", publisher: "NumPy documentation", note: "Opened 10 December 2026. Used for eigenvalues of Hermitian matrices; assumes the input is Hermitian." },
+  ],
+};

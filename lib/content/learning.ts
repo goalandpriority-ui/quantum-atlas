@@ -86,6 +86,54 @@ export const learningLevels: LearningLevel[] = [
     description: "The minimum math toolkit to truly understand what follows. Optional, but recommended if you want the full picture.",
     articles: [
       {
+        slug: "complex-numbers-and-the-unit-circle",
+        title: "Complex Numbers and the Unit Circle",
+        summary: "Arithmetic, modulus and phase, polar form, roots of unity and interference of amplitudes, with every number checked in Python.",
+        available: true,
+      },
+      {
+        slug: "eulers-formula-and-phase",
+        title: "Euler's Formula and Phase",
+        summary: "Three derivations of e^(iθ) = cos θ + i sin θ, complex logarithms, phase as a clock, and how the formula builds the phase and rotation gates.",
+        available: true,
+      },
+      {
+        slug: "probability-and-random-variables-for-quantum-computing",
+        title: "Probability and Random Variables for Quantum Computing",
+        summary: "Shots, expectation values, binomial shot noise, error bars, shot budgets, joint and conditional distributions and readout correction.",
+        available: true,
+      },
+      {
+        slug: "vectors-and-inner-products",
+        title: "Vectors and Inner Products",
+        summary: "Norms, the complex inner product, orthonormal bases, measurement in any basis, Gram-Schmidt, Cauchy-Schwarz and the Helstrom limit on telling states apart.",
+        available: true,
+      },
+      {
+        slug: "matrices-as-operators",
+        title: "Matrices as Operators",
+        summary: "Reading gates column by column, circuit order versus matrix order, commutation, inverses and daggers, the unitary test and stochastic matrices.",
+        available: true,
+      },
+      {
+        slug: "eigenvalues-and-eigenvectors",
+        title: "Eigenvalues and Eigenvectors",
+        summary: "Characteristic polynomials, eigen-data of every standard gate, diagonalisation, the spectral theorem, measurement outcomes, ground energies, degeneracy and eigenphases.",
+        available: true,
+      },
+      {
+        slug: "dirac-notation",
+        title: "Dirac Notation",
+        summary: "Kets, bras, brackets, ket-bras, projectors, completeness, matrix elements, dagger rules, multi-qubit labels, measurement and a NumPy translation table.",
+        available: true,
+      },
+      {
+        slug: "unitary-and-hermitian-matrices",
+        title: "Unitary and Hermitian Matrices",
+        summary: "Gates and observables: tests, the Pauli decomposition, the general 2 × 2 unitary, the exponential map, gate overlap and why most unitaries are out of reach.",
+        available: true,
+      },
+      {
         slug: "linear-algebra-for-quantum-computing",
         title: "Linear Algebra for Quantum Computing",
         summary: "Vectors, matrices, and complex numbers — the mathematical language quantum computing is written in.",
