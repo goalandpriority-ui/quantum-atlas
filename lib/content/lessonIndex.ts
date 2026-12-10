@@ -28,6 +28,7 @@ import { eulerPhaseLesson } from "./lessons/eulers-formula-and-phase";
 import { probabilityLesson } from "./lessons/probability-and-random-variables-for-quantum-computing";
 import { vectorsLesson } from "./lessons/vectors-and-inner-products";
 import { matricesLesson } from "./lessons/matrices-as-operators";
+import { eigenLesson } from "./lessons/eigenvalues-and-eigenvectors";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -103,6 +104,7 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "eigenvalues-and-eigenvectors": eigenLesson,
   "matrices-as-operators": matricesLesson,
   "vectors-and-inner-products": vectorsLesson,
   "probability-and-random-variables-for-quantum-computing": probabilityLesson,

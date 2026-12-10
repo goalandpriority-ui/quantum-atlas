@@ -133,6 +133,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Reading gates column by column, circuit order versus matrix order, commutation, inverses and daggers, the unitary test and stochastic matrices.",
         available: true,
       },
+      {
+        slug: "eigenvalues-and-eigenvectors",
+        title: "Eigenvalues and Eigenvectors",
+        summary: "Characteristic polynomials, eigen-data of every standard gate, diagonalisation, the spectral theorem, measurement outcomes, ground energies, degeneracy and eigenphases.",
+        available: true,
+      },
     ],
   },
   {
