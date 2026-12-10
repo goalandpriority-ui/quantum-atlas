@@ -23,6 +23,9 @@ import { vqeLesson } from "./lessons/variational-quantum-eigensolver";
 import { qpeLesson } from "./lessons/quantum-phase-estimation";
 import type { Metadata } from "next";
 import type { Lesson } from "./lessonTypes";
+import { complexNumbersLesson } from "./lessons/complex-numbers-and-the-unit-circle";
+import { eulerPhaseLesson } from "./lessons/eulers-formula-and-phase";
+import { probabilityLesson } from "./lessons/probability-and-random-variables-for-quantum-computing";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -98,6 +101,9 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "probability-and-random-variables-for-quantum-computing": probabilityLesson,
+  "eulers-formula-and-phase": eulerPhaseLesson,
+  "complex-numbers-and-the-unit-circle": complexNumbersLesson,
   "what-is-quantum-computing": whatIsQcLesson,
   "what-is-a-qubit": whatIsQubitLesson,
   "bit-vs-qubit": bitVsQubitLesson,

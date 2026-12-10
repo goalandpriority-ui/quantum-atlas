@@ -103,6 +103,24 @@ export const learningLevels: LearningLevel[] = [
         summary: "How individual qubits mathematically combine into the larger systems that make quantum computing powerful.",
         available: true,
       },
+      {
+        slug: "complex-numbers-and-the-unit-circle",
+        title: "Complex Numbers and the Unit Circle",
+        summary: "Arithmetic, modulus and phase, polar form, roots of unity and interference of amplitudes, with every number checked in Python.",
+        available: true,
+      },
+      {
+        slug: "eulers-formula-and-phase",
+        title: "Euler's Formula and Phase",
+        summary: "Three derivations of e^(iθ) = cos θ + i sin θ, complex logarithms, phase as a clock, and how the formula builds the phase and rotation gates.",
+        available: true,
+      },
+      {
+        slug: "probability-and-random-variables-for-quantum-computing",
+        title: "Probability and Random Variables for Quantum Computing",
+        summary: "Shots, expectation values, binomial shot noise, error bars, shot budgets, joint and conditional distributions and readout correction.",
+        available: true,
+      },
     ],
   },
   {
