@@ -98,9 +98,27 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "trigonometry-for-rotations",
+        title: "Trigonometry for Rotations",
+        summary: "Radians, rotation matrices, half angles in RX, RY and RZ, choosing angles for target probabilities, atan2 and over-rotation errors.",
+        available: true,
+      },
+      {
+        slug: "binary-numbers-and-boolean-logic",
+        title: "Binary Numbers and Boolean Logic",
+        summary: "Binary and hex, bit order in Qiskit results, two's complement, Boolean identities, XOR and parity, and how NOT, XOR and AND become X, CNOT and Toffoli.",
+        available: true,
+      },
+      {
         slug: "probability-and-random-variables-for-quantum-computing",
         title: "Probability and Random Variables for Quantum Computing",
         summary: "Shots, expectation values, binomial shot noise, error bars, shot budgets, joint and conditional distributions and readout correction.",
+        available: true,
+      },
+      {
+        slug: "linear-algebra-for-quantum-computing",
+        title: "Linear Algebra for Quantum Computing",
+        summary: "Vectors, matrices, and complex numbers — the mathematical language quantum computing is written in.",
         available: true,
       },
       {
@@ -134,9 +152,9 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
-        slug: "linear-algebra-for-quantum-computing",
-        title: "Linear Algebra for Quantum Computing",
-        summary: "Vectors, matrices, and complex numbers — the mathematical language quantum computing is written in.",
+        slug: "change-of-basis",
+        title: "Change of Basis",
+        summary: "Coordinates, basis-change matrices, operators as B†AB, and measuring in the X, Y, tilted and Bell bases.",
         available: true,
       },
       {
@@ -152,27 +170,9 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
-        slug: "change-of-basis",
-        title: "Change of Basis",
-        summary: "Coordinates, basis-change matrices, operators as B†AB, and measuring in the X, Y, tilted and Bell bases.",
-        available: true,
-      },
-      {
         slug: "kronecker-products-by-hand",
         title: "Kronecker Products by Hand",
         summary: "Computing multi-qubit vectors and gate matrices by hand: index rule, mixed products, CNOT as a sum, product tests and qubit order.",
-        available: true,
-      },
-      {
-        slug: "trigonometry-for-rotations",
-        title: "Trigonometry for Rotations",
-        summary: "Radians, rotation matrices, half angles in RX, RY and RZ, choosing angles for target probabilities, atan2 and over-rotation errors.",
-        available: true,
-      },
-      {
-        slug: "binary-numbers-and-boolean-logic",
-        title: "Binary Numbers and Boolean Logic",
-        summary: "Binary and hex, bit order in Qiskit results, two's complement, Boolean identities, XOR and parity, and how NOT, XOR and AND become X, CNOT and Toffoli.",
         available: true,
       },
       {
