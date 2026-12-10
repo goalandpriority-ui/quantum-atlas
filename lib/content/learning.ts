@@ -127,6 +127,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Norms, the complex inner product, orthonormal bases, measurement in any basis, Gram-Schmidt, Cauchy-Schwarz and the Helstrom limit on telling states apart.",
         available: true,
       },
+      {
+        slug: "matrices-as-operators",
+        title: "Matrices as Operators",
+        summary: "Reading gates column by column, circuit order versus matrix order, commutation, inverses and daggers, the unitary test and stochastic matrices.",
+        available: true,
+      },
     ],
   },
   {
