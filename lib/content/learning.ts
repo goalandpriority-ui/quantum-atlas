@@ -157,6 +157,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Coordinates, basis-change matrices, operators as B†AB, and measuring in the X, Y, tilted and Bell bases.",
         available: true,
       },
+      {
+        slug: "kronecker-products-by-hand",
+        title: "Kronecker Products by Hand",
+        summary: "Computing multi-qubit vectors and gate matrices by hand: index rule, mixed products, CNOT as a sum, product tests and qubit order.",
+        available: true,
+      },
     ],
   },
   {
