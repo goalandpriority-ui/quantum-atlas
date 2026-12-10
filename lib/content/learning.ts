@@ -86,24 +86,6 @@ export const learningLevels: LearningLevel[] = [
     description: "The minimum math toolkit to truly understand what follows. Optional, but recommended if you want the full picture.",
     articles: [
       {
-        slug: "linear-algebra-for-quantum-computing",
-        title: "Linear Algebra for Quantum Computing",
-        summary: "Vectors, matrices, and complex numbers — the mathematical language quantum computing is written in.",
-        available: true,
-      },
-      {
-        slug: "the-math-of-a-qubit",
-        title: "The Math of a Qubit",
-        summary: "How the Bloch sphere and inner products precisely describe a qubit's state.",
-        available: true,
-      },
-      {
-        slug: "multi-qubit-systems-tensor-products",
-        title: "Multi-Qubit Systems & Tensor Products",
-        summary: "How individual qubits mathematically combine into the larger systems that make quantum computing powerful.",
-        available: true,
-      },
-      {
         slug: "complex-numbers-and-the-unit-circle",
         title: "Complex Numbers and the Unit Circle",
         summary: "Arithmetic, modulus and phase, polar form, roots of unity and interference of amplitudes, with every number checked in Python.",
@@ -143,6 +125,30 @@ export const learningLevels: LearningLevel[] = [
         slug: "dirac-notation",
         title: "Dirac Notation",
         summary: "Kets, bras, brackets, ket-bras, projectors, completeness, matrix elements, dagger rules, multi-qubit labels, measurement and a NumPy translation table.",
+        available: true,
+      },
+      {
+        slug: "unitary-and-hermitian-matrices",
+        title: "Unitary and Hermitian Matrices",
+        summary: "Gates and observables: tests, the Pauli decomposition, the general 2 × 2 unitary, the exponential map, gate overlap and why most unitaries are out of reach.",
+        available: true,
+      },
+      {
+        slug: "linear-algebra-for-quantum-computing",
+        title: "Linear Algebra for Quantum Computing",
+        summary: "Vectors, matrices, and complex numbers — the mathematical language quantum computing is written in.",
+        available: true,
+      },
+      {
+        slug: "the-math-of-a-qubit",
+        title: "The Math of a Qubit",
+        summary: "How the Bloch sphere and inner products precisely describe a qubit's state.",
+        available: true,
+      },
+      {
+        slug: "multi-qubit-systems-tensor-products",
+        title: "Multi-Qubit Systems & Tensor Products",
+        summary: "How individual qubits mathematically combine into the larger systems that make quantum computing powerful.",
         available: true,
       },
     ],
