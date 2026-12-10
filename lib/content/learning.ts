@@ -284,6 +284,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Where the terms come from, random circuit sampling and XEB, Google's 2019 claim and the classical replies, and Gaussian boson sampling.",
         available: true,
       },
+      {
+        slug: "what-quantum-computers-are-bad-at",
+        title: "What Quantum Computers Are Bad At",
+        summary: "Big data and I/O, slow arithmetic, quadratic speed-ups, NP-complete problems, read-out, copying and storage, with published resource numbers.",
+        available: true,
+      },
     ],
   },
   {
