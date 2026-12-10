@@ -260,6 +260,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Angles from amplitudes, six landmark states, measurement and overlap, every gate as a rotation, mixed states, decoherence with reported T1/T2, and uniform random states.",
         available: true,
       },
+      {
+        slug: "circuit-model-overview",
+        title: "The Circuit Model: An Overview",
+        summary: "Wires, gates, matrix order, size, width and depth, universal gate sets and what compilation does, with Qiskit-checked gate counts.",
+        available: true,
+      },
     ],
   },
   {
