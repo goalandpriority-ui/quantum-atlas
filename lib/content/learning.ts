@@ -278,6 +278,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "What Noisy Intermediate-Scale Quantum means, the 1/p gate budget, VQE and QAOA, zero-noise extrapolation, barren plateaus and below-threshold error correction.",
         available: true,
       },
+      {
+        slug: "quantum-advantage-vs-supremacy",
+        title: "Quantum Advantage vs Quantum Supremacy",
+        summary: "Where the terms come from, random circuit sampling and XEB, Google's 2019 claim and the classical replies, and Gaussian boson sampling.",
+        available: true,
+      },
     ],
   },
   {
