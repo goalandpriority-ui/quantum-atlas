@@ -304,6 +304,19 @@ import { timeCrystal } from "./timeCrystal";
 import { quantumScrambling } from "./quantumScrambling";
 import { eigenstateThermalization } from "./eigenstateThermalization";
 
+// Batch 40: ML encodings, fault tolerance and lattice gauge simulation
+import { latticeGaugeTheorySimulation } from "./latticeGaugeTheorySimulation";
+import { amplitudeEncoding } from "./amplitudeEncoding";
+import { angleEncoding } from "./angleEncoding";
+import { featureMap } from "./featureMap";
+import { dataReUploading } from "./dataReUploading";
+import { quantumNeuralNetwork } from "./quantumNeuralNetwork";
+import { quantumReservoirComputing } from "./quantumReservoirComputing";
+import { faultTolerantQuantumComputer } from "./faultTolerantQuantumComputer";
+import { earlyFaultTolerance } from "./earlyFaultTolerance";
+import { quantumRoadmap } from "./quantumRoadmap";
+import { logicalGate } from "./logicalGate";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -357,4 +370,6 @@ export const addedTerms: DictionaryTerm[] = [
   quantumCompiler, circuitOptimization, noiseModel, shots, expectationValue, parameterShiftRule,
   qubo, quantumOptimization, isingModel, hubbardModel, heisenbergModel,
   spinGlass, quantumPhaseTransition, timeCrystal, quantumScrambling, eigenstateThermalization,
+  latticeGaugeTheorySimulation, amplitudeEncoding, angleEncoding, featureMap, dataReUploading, quantumNeuralNetwork,
+  quantumReservoirComputing, faultTolerantQuantumComputer, earlyFaultTolerance, quantumRoadmap, logicalGate,
 ];
