@@ -193,6 +193,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Remainders, Z_N, Euclid and modular inverses, Euler's theorem, repeated squaring, orders, the Chinese remainder theorem, toy RSA and the reduction from factoring to order finding.",
         available: true,
       },
+      {
+        slug: "fourier-series-introduction",
+        title: "Fourier Series: An Introduction",
+        summary: "Building periodic functions from waves: coefficients by orthogonality, the square wave, Parseval, the DFT in NumPy and how the QFT exposes a period.",
+        available: true,
+      },
     ],
   },
   {

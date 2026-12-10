@@ -1,0 +1,460 @@
+import type { Lesson } from "../lessonTypes";
+import { p, h3, ul, ol, math, example, callout, table, check, circuit, g } from "../lessonBuild";
+
+export const fourierSeriesLesson: Lesson = {
+  slug: "fourier-series-introduction",
+  level: 0,
+  levelTitle: "Math Foundations",
+  title: "Fourier Series: An Introduction",
+  seoTitle: "Fourier Series for Quantum Computing: Coefficients, Parseval, the DFT and the Road to the Quantum Fourier Transform",
+  description:
+    "A from-scratch introduction to Fourier series with quantum computing in mind: building periodic functions from sines and cosines, computing coefficients by orthogonality, the square wave and its partial sums, even and odd functions, the complex form, Parseval's formula, sampling and the discrete Fourier transform in NumPy, and how the quantum Fourier transform exposes the period of a state. Formulas cited to the NIST DLMF and every number computed for the page.",
+  intro: [
+    "Many things repeat: a vibrating string, an alternating current, the sequence aˣ mod N in Shor's algorithm. Fourier's idea was that any reasonable repeating pattern can be written as a sum of pure waves, sines and cosines of different frequencies, each with its own strength. Finding those strengths turns a complicated periodic pattern into a short list of numbers.",
+    "Quantum computing uses this idea at its core. The quantum Fourier transform is the discrete version of a Fourier series, applied to the amplitudes of a quantum state, and it is the step in Shor's algorithm and in phase estimation that turns a hidden period into something a measurement can read. To understand why it works, the classical version comes first.",
+    "This lesson builds Fourier series from the identities of the trigonometry lesson, cites the definitions to the NIST DLMF §1.8, and moves to the discrete transform as NumPy computes it. It finishes with the quantum Fourier transform on small examples, run as QuantumAtlas simulations.",
+  ],
+  youWillLearn: [
+    "What a Fourier series is and what its coefficients mean.",
+    "How orthogonality of sines and cosines gives a formula for each coefficient.",
+    "How the square wave is built from odd harmonics, and what happens at its jumps.",
+    "How even and odd symmetry simplify a series, and how the complex form works.",
+    "What Parseval's formula says, and how it evaluates sums such as 1 + 1/4 + 1/9 + ….",
+    "How sampling turns a series into the discrete Fourier transform, and how to read NumPy's output.",
+    "How the quantum Fourier transform maps a periodic state to sharp peaks.",
+  ],
+  prerequisites: [
+    { slug: "trigonometry-for-rotations", title: "Trigonometry for Rotations" },
+    { slug: "eulers-formula-and-phase", title: "Euler's Formula and Phase" },
+  ],
+  next: [
+    { slug: "numpy-for-quantum-computing", title: "NumPy for Quantum Computing" },
+    { slug: "modular-arithmetic", title: "Modular Arithmetic" },
+  ],
+  checkedOn: "December 10, 2026",
+  refsNote:
+    "The explanations, examples and numbers on this page were written and computed for this site (QuantumAtlas calculation in Python 3 and NumPy 2.5; circuits are QuantumAtlas simulations). Formulas are cited to the NIST DLMF by equation number. Each reference below was opened on 10 December 2026; the note on each says what was checked there.",
+  sections: [
+    {
+      id: "idea",
+      heading: "The idea: periodic patterns from pure waves",
+      blocks: [
+        p("A function f is periodic with period 2π if f(x + 2π) = f(x) for every x. The simplest periodic functions are cos(nx) and sin(nx) for whole numbers n. The number n is the frequency: cos(nx) completes n full oscillations in each interval of length 2π. n = 1 is the fundamental; n = 2, 3, … are the harmonics."),
+        p("A Fourier series writes a periodic function as a weighted sum of these waves. DLMF 1.8.1 gives the standard form:"),
+        math([
+          "f(x) = ½a₀ + Σ_{n=1}^{∞} ( aₙ cos(nx) + bₙ sin(nx) )",
+        ], "DLMF 1.8.1. The numbers aₙ and bₙ are the Fourier coefficients."),
+        p("The coefficients say how much of each frequency the function contains. A function with a big b₃ has a strong third harmonic. Knowing the list of coefficients is the same as knowing the function, but for many purposes the list is far more useful: it reveals hidden repetition, separates signal from noise and, in quantum algorithms, exposes periods."),
+        example(
+          "A function that is already a Fourier series",
+          "f(x) = 3 + 2cos(x) − 0.5 sin(4x).",
+          "Its coefficients are a₀ = 6 (because the constant term is ½a₀), a₁ = 2, b₄ = −0.5, and all others are zero.",
+          "Most functions are not given like this. The next section shows how to find the coefficients of any reasonable periodic function.",
+        ),
+      ],
+    },
+    {
+      id: "orthogonality",
+      heading: "Finding coefficients by orthogonality",
+      blocks: [
+        p("The key fact is that different waves are orthogonal over a full period. For whole numbers m and n ≥ 1:"),
+        math([
+          "∫_{−π}^{π} sin(mx) sin(nx) dx = π if m = n, 0 if m ≠ n",
+          "∫_{−π}^{π} cos(mx) cos(nx) dx = π if m = n, 0 if m ≠ n",
+          "∫_{−π}^{π} sin(mx) cos(nx) dx = 0 always",
+        ], "Orthogonality of the trigonometric functions."),
+        p("These follow from the addition formulas of the trigonometry lesson. Subtracting DLMF 4.21.3 for u + v from the same formula for u − v gives 2 sin u sin v = cos(u − v) − cos(u + v). With u = mx and v = nx, the integral of each cosine over a full period is zero unless its frequency is zero, which happens only for m − n = 0. The other two lines work the same way."),
+        p("Now multiply both sides of the series by sin(mx) and integrate over one period. Every term vanishes except the one with n = m, which contributes π·bₘ. So bₘ is the integral of f(x) sin(mx), divided by π. The same trick with cos(mx) gives aₘ. DLMF 1.8.2 records the result:"),
+        math([
+          "aₙ = (1/π) ∫_{−π}^{π} f(x) cos(nx) dx,   n = 0, 1, 2, …",
+          "bₙ = (1/π) ∫_{−π}^{π} f(x) sin(nx) dx,   n = 1, 2, …",
+        ], "DLMF 1.8.2."),
+        callout("This is an inner product", "The integral ∫ f(x) g(x) dx behaves like the inner product of two vectors with infinitely many components. Orthogonality means the waves form an orthogonal basis, and each coefficient is the component of f along one basis wave, exactly like finding coordinates with inner products in the change-of-basis lesson."),
+      ],
+    },
+    {
+      id: "square",
+      heading: "Worked example: the square wave",
+      blocks: [
+        p("Take the square wave that equals +1 for 0 < x < π and −1 for −π < x < 0, repeated with period 2π. It jumps at every multiple of π, so it is about as unlike a smooth sine wave as a function can be. Its Fourier series still exists."),
+        example(
+          "Computing the coefficients",
+          "The function is odd, f(−x) = −f(x), so every aₙ is zero (see the symmetry section).",
+          "bₙ = (1/π)[∫_{−π}^{0} (−1) sin(nx) dx + ∫_{0}^{π} sin(nx) dx] = (2/π) ∫_{0}^{π} sin(nx) dx = (2/π)·(1 − cos(nπ))/n.",
+          "cos(nπ) is −1 for odd n and +1 for even n. So bₙ = 4/(nπ) for odd n and 0 for even n.",
+          "f(x) = (4/π)( sin x + sin(3x)/3 + sin(5x)/5 + … ).",
+        ),
+        p("Only odd harmonics appear, and their strengths fall off as 1/n. Adding more terms makes the sum hug the square shape more tightly."),
+        table(
+          ["Terms kept (up to n =)", "Partial sum at x = π/2", "Error from the true value 1"],
+          [
+            ["1", "1.2732", "+0.2732"],
+            ["3", "0.8488", "−0.1512"],
+            ["5", "1.1035", "+0.1035"],
+            ["7", "0.9216", "−0.0784"],
+            ["99", "0.9936", "−0.0064"],
+          ],
+          "Partial sums of the square-wave series at its midpoint (QuantumAtlas calculation). They approach 1, alternating above and below.",
+        ),
+        h3("What happens at a jump"),
+        p("At x = 0 the square wave jumps from −1 to +1. Every term sin(nx) is zero there, so the series gives 0. DLMF 1.8.11 states that at a jump the series converges to ½f(x−) + ½f(x+), the average of the values on either side, which here is ½(−1) + ½(1) = 0. The series picks the midpoint."),
+        p("Near the jump something less tidy happens. The partial sums overshoot the value 1 just to the right of x = 0. In a numerical scan the maximum of the partial sum is about 1.179 both with terms up to n = 99 and with terms up to n = 999 (QuantumAtlas calculation). Adding terms squeezes the overshoot closer to the jump but does not reduce its height. Sharp edges are therefore hard to represent with a finite number of waves."),
+      ],
+    },
+    {
+      id: "symmetry",
+      heading: "Even and odd functions",
+      blocks: [
+        p("DLMF §1.8 notes that if f(−x) = f(x), an even function, then bₙ = 0 for all n, and if f is odd, then aₙ = 0. The reason is visible in the formulas: the product of an even function with the odd sin(nx) is odd, and an odd function integrates to zero over a symmetric interval."),
+        table(
+          ["Function on (−π, π)", "Symmetry", "Nonzero coefficients", "Decay of coefficients"],
+          [
+            ["Square wave (±1)", "odd", "bₙ = 4/(nπ), odd n", "1/n"],
+            ["Sawtooth f(x) = x", "odd", "bₙ = 2(−1)^(n+1)/n", "1/n"],
+            ["Triangle f(x) = |x|", "even", "a₀ = π, aₙ = −4/(πn²) for odd n", "1/n²"],
+            ["cos²x = ½ + ½cos(2x)", "even", "a₀ = 1, a₂ = ½", "finite"],
+          ],
+          "Coefficients of four functions, each checked by numerical integration in NumPy (QuantumAtlas calculation).",
+        ),
+        p("The last column shows a general pattern. Functions with jumps, like the square wave and the sawtooth (which jumps at ±π when repeated), have coefficients that fall as 1/n. The triangle wave has no jumps, only corners, and its coefficients fall faster, as 1/n². Smoother functions have faster-decaying coefficients; DLMF 1.8.7 states that if f has period 2π and its m-th derivative is piecewise continuous, the coefficients are o(n⁻ᵐ). A smooth function needs only a few terms; a function with jumps needs many."),
+        example(
+          "The triangle wave from its first terms",
+          "|x| ≈ π/2 − (4/π)(cos x + cos(3x)/9 + cos(5x)/25).",
+          "At x = 0 the true value is 0. The three-term sum gives 1.5708 − 1.2732 × (1 + 0.1111 + 0.04) ≈ 0.105. With terms up to n = 99, the error is below 0.007 (QuantumAtlas calculation).",
+        ),
+      ],
+    },
+    {
+      id: "pulse",
+      heading: "Narrow in one domain, wide in the other",
+      blocks: [
+        p("Take a pulse: f(x) = 1 for |x| < w/2 and 0 elsewhere in (−π, π), repeated with period 2π. It is even, so only cosine terms appear. From DLMF 1.8.2, a₀ = w/π and, for n ≥ 1, aₙ = (1/π)∫_{−w/2}^{w/2} cos(nx) dx = 2 sin(nw/2)/(nπ)."),
+        table(
+          ["Pulse width w", "a₀/2", "a₁", "a₂", "a₃", "a₄", "First zero of aₙ"],
+          [
+            ["π/2 (a quarter of the period)", "0.25", "0.4502", "0.3183", "0.1501", "0", "n = 4"],
+            ["π/8 (a sixteenth)", "0.0625", "0.1242", "0.1218", "0.1179", "0.1125", "n = 16"],
+          ],
+          "Coefficients of a rectangular pulse, from the formula and confirmed by numerical integration (QuantumAtlas calculation).",
+        ),
+        p("The narrow pulse has small coefficients that stay nearly constant over many harmonics, and its first zero is four times further out than for the wide pulse. A pulse four times narrower spreads its frequencies four times wider. The limiting case is Problem 7 above: a single spike in the samples contains every frequency equally."),
+        p("This trade-off between width in one domain and width in the other is built into Fourier analysis. In quantum mechanics it appears as the relation between position and momentum descriptions of a particle; in quantum computing it appears in the QFT, which turns a state sharply concentrated on one label into a state spread evenly over all labels, and a state spread periodically into one concentrated on a few labels."),
+        h3("Multiplying waves creates new frequencies"),
+        p("The product of two waves is a sum of waves at the sum and difference frequencies. From the addition formula DLMF 4.21.3, adding cos(u + v) and cos(u − v) gives 2 cos u cos v, so cos(3x)·cos(x) = ½cos(2x) + ½cos(4x). Sampling the product at 16 points and taking the DFT gives 4 at frequencies 2, 4, 12 and 14 and zero elsewhere, matching (16/2) × ½ = 4 for each of the two cosines and their mirror frequencies (QuantumAtlas calculation). Mixing frequencies this way is how radio receivers shift signals and, in quantum control, how drive signals at one frequency address qubits at another; the arithmetic is the same identity."),
+      ],
+    },
+    {
+      id: "triangle",
+      heading: "A continuous wave: the triangle",
+      blocks: [
+        p("The square wave jumps, and its coefficients shrink only as 1/n. To see what a function without jumps looks like in frequency space, take f(x) = |x| on (−π, π), repeated with period 2π. The graph is a row of peaks and valleys joined by straight lines: continuous everywhere, with corners at x = 0 and x = ±π."),
+        p("The function is even, so every bₙ is zero. The constant term is a₀ = (1/π)∫_{−π}^{π} |x| dx = π, which puts a₀/2 = π/2, the average height. For n ≥ 1, integrating by parts once gives aₙ = (2/(πn²))((−1)ⁿ − 1). That is zero for even n and −4/(πn²) for odd n."),
+        math(["|x| = π/2 − (4/π) [ cos x + cos(3x)/9 + cos(5x)/25 + cos(7x)/49 + … ]"]),
+        table(
+          ["n", "aₙ for the triangle", "bₙ for the square wave (for comparison)"],
+          [
+            ["1", "−1.2732", "1.2732"],
+            ["3", "−0.1415", "0.4244"],
+            ["5", "−0.0509", "0.2546"],
+            ["7", "−0.0260", "0.1819"],
+          ],
+          "Square-wave values are 4/(nπ); triangle values are −4/(πn²). QuantumAtlas calculation.",
+        ),
+        p("By the seventh harmonic the triangle coefficient is seven times smaller than the square-wave one. The reason is the integration by parts: each time the function (and its derivatives) can be differentiated without creating a jump, another factor of 1/n appears. The square wave has a jump, so 1/n; the triangle is continuous but its slope jumps, so 1/n²."),
+        h3("How fast the partial sums settle"),
+        p("The worst error of the triangle's partial sums occurs at the corner x = 0, where the true value is 0. Summing up to harmonic N and measuring the largest gap over a fine grid of 20,001 points gives:"),
+        table(
+          ["Highest harmonic N", "Partial sum at x = 0", "Largest error anywhere"],
+          [
+            ["1", "0.2976", "0.2976"],
+            ["3", "0.1561", "0.1561"],
+            ["5", "0.1052", "0.1052"],
+            ["11", "0.0529", "0.0529"],
+          ],
+          "QuantumAtlas calculation with NumPy.",
+        ),
+        p("The error shrinks steadily toward zero everywhere, with no fixed overshoot. Compare the square wave, where the largest value stayed near 1.179 however many terms were added. A continuous periodic function with a piecewise continuous derivative has a series that converges uniformly, and the table shows that in numbers."),
+        h3("A sum for free"),
+        p("Putting x = 0 into the series gives 0 = π/2 − (4/π)(1 + 1/9 + 1/25 + …), so the sum of 1/n² over odd n is π²/8, the same result Parseval's formula gave for the square wave. Applying Parseval's formula to the triangle itself gives the sum of 1/n⁴ over odd n as π⁴/96 ≈ 1.01468; a direct sum of 100,000 odd terms in Python agrees to 15 digits (QuantumAtlas calculation)."),
+        example(
+          "Why this matters for quantum circuits",
+          "Smooth amplitude profiles have spectra that fall off quickly, so a few frequencies describe them well. When a QFT is applied to a state whose amplitudes vary smoothly with the label, most of the probability lands on a few low-frequency outcomes. A state with a sharp jump in its amplitudes spreads probability across many outcomes. This is the same 1/n versus 1/n² story in a finite setting.",
+        ),
+      ],
+    },
+    {
+      id: "complex",
+      heading: "The complex form",
+      blocks: [
+        p("Sines and cosines can be combined into complex exponentials using Euler's formula. DLMF 1.8.3 and 1.8.4 give the complex Fourier series:"),
+        math([
+          "f(x) = Σ_{n=−∞}^{∞} cₙ e^(inx)",
+          "cₙ = (1/2π) ∫_{−π}^{π} f(x) e^(−inx) dx",
+        ], "DLMF 1.8.3 and 1.8.4. Negative n are now included."),
+        p("The two forms carry the same information. DLMF relates them by cₙ = ½(aₙ − i bₙ) and c₋ₙ = ½(aₙ + i bₙ) for n > 0, with c₀ = ½a₀. For the square wave, cₙ = −2i/(nπ) for odd n, a pure imaginary number, and c₋ₙ is its conjugate."),
+        p("The complex form is the one used in quantum computing and in NumPy. Each term e^(inx) is a point moving round the unit circle n times per period, so cₙ is a complex number whose magnitude is the strength of frequency n and whose angle is its phase. The phases matter: two functions can have the same magnitudes |cₙ| and look completely different, just as two quantum states can have the same measurement probabilities and different relative phases."),
+        example(
+          "A shift changes only phases",
+          "Shifting a function by s, g(x) = f(x − s), multiplies each coefficient by e^(−ins): cₙ(g) = e^(−ins) cₙ(f).",
+          "The magnitudes |cₙ| do not change. A Fourier transform therefore detects how often a pattern repeats regardless of where the pattern starts.",
+          "This property is why period finding works whatever the offset of the periodic state, as the quantum examples below show.",
+        ),
+      ],
+    },
+    {
+      id: "parseval",
+      heading: "Parseval's formula: Pythagoras for functions",
+      blocks: [
+        p("For vectors in an orthonormal basis, the squared length equals the sum of squared coordinates. Fourier series have the same property. DLMF 1.8.5 and 1.8.6 give it in both forms:"),
+        math([
+          "(1/π) ∫_{−π}^{π} |f(x)|² dx = ½|a₀|² + Σ_{n≥1} ( |aₙ|² + |bₙ|² )",
+          "(1/2π) ∫_{−π}^{π} |f(x)|² dx = Σ_{n} |cₙ|²",
+        ], "Parseval's formula, DLMF 1.8.5 and 1.8.6."),
+        p("The left side measures the total 'energy' of the function; the right side splits it among frequencies. In quantum terms, if the cₙ were amplitudes of a state, Parseval's formula would say that the transform keeps the total probability fixed. That is the defining property of a unitary transform, and the quantum Fourier transform has it."),
+        example(
+          "Checking Parseval on the square wave",
+          "Left side: |f|² = 1 everywhere, so (1/π) × 2π = 2.",
+          "Right side: Σ over odd n of (4/(nπ))² = (16/π²)(1 + 1/9 + 1/25 + …).",
+          "Setting them equal gives 1 + 1/9 + 1/25 + … = π²/8 ≈ 1.2337. A numerical sum to n = 100,000 gives 16/π² × that sum ≈ 1.99999 (QuantumAtlas calculation).",
+        ),
+        example(
+          "The sum of 1/n² from the sawtooth",
+          "f(x) = x has bₙ = 2(−1)^(n+1)/n. Left side: (1/π)∫x² dx = (1/π)(2π³/3) = 2π²/3.",
+          "Right side: Σ 4/n². Equating: Σ 1/n² = π²/6 ≈ 1.644934.",
+          "A direct sum to n = 100,000 gives 1.644924, approaching π²/6 (QuantumAtlas calculation). A Fourier series has evaluated an infinite sum of numbers.",
+        ),
+      ],
+    },
+    {
+      id: "sampling",
+      heading: "From series to samples: the discrete Fourier transform",
+      blocks: [
+        p("Computers do not store functions, they store samples. Take n equally spaced samples a₀, a₁, …, a_{n−1} of one period. The discrete Fourier transform (DFT) plays the role of the coefficient integrals, with sums in place of integrals. NumPy's documentation defines it as"),
+        math([
+          "A_k = Σ_{m=0}^{n−1} a_m exp(−2πi mk/n),   k = 0, …, n − 1",
+        ], "The DFT as defined in the numpy.fft documentation. NumPy computes it with the fast Fourier transform algorithm of Cooley and Tukey."),
+        p("The documentation also explains how to read the output. A[0] is the zero-frequency term, the sum of the samples. A[1] up to A[n/2 − 1] are positive frequencies and the upper half holds negative frequencies in decreasing order; np.fft.fftfreq gives the frequency of each entry. For real input, the transform is Hermitian: the entry for frequency −f is the complex conjugate of the entry for +f."),
+        example(
+          "A two-tone signal",
+          "Sample f(x) = cos(2x) + 0.5 sin(3x) at the 8 points x = 2πm/8.",
+          "np.fft.fft returns, rounded: [0, 0, 4, −2i, 0, 2i, 4, 0].",
+          "Frequency 2 (entries 2 and 6) has value 4 = (8/2) × 1, from the cosine of amplitude 1. Frequency 3 (entries 3 and 5) has ∓2i = (8/2) × 0.5 with a phase of ∓90°, from the sine of amplitude 0.5.",
+          "The pairs at k and 8 − k are complex conjugates, as the documentation says for real input.",
+        ),
+        h3("Normalisation conventions"),
+        p("Different fields scale the DFT differently. NumPy's default, which its documentation calls 'backward', leaves the forward transform unscaled and divides the inverse by n. With norm='ortho' both directions are scaled by 1/√n, which makes the transform unitary. With norm='forward' the forward transform is divided by n. When comparing a result with a textbook, check both the sign of the exponent and the scaling."),
+        table(
+          ["norm", "Forward scaling", "Inverse scaling", "Unitary?"],
+          [
+            ["'backward' (default)", "1", "1/n", "No"],
+            ["'ortho'", "1/√n", "1/√n", "Yes"],
+            ["'forward'", "1/n", "1", "No"],
+          ],
+          "NumPy's normalisation options, from the numpy.fft documentation.",
+        ),
+      ],
+    },
+    {
+      id: "real-signals",
+      heading: "Real signals: sampling rates, aliasing and leakage",
+      blocks: [
+        p("Real signals have periods measured in seconds rather than 2π. A signal with period T is handled by rescaling: the frequencies become n/T cycles per second. In practice one records a stretch of signal at a fixed sampling rate and lets the DFT report frequencies in the same units. NumPy's fftfreq takes the sample spacing d as an argument and returns frequencies in cycles per unit of d."),
+        example(
+          "Finding two tones in one second of data",
+          "Sample sin(2π·5t) + 0.3 cos(2π·12t) at 64 points over one second, so d = 1/64.",
+          "np.fft.fft gives nonzero entries only at frequencies ±5 and ±12 (from fftfreq(64, d=1/64)). The values are ∓32i at ±5 and 9.6 at ±12.",
+          "Dividing by n/2 = 32 recovers the amplitudes: 32/32 = 1 for the 5-cycle sine and 9.6/32 = 0.3 for the 12-cycle cosine. The ±i marks a sine, the real value a cosine (QuantumAtlas calculation).",
+        ),
+        h3("Aliasing: frequencies that cannot be told apart"),
+        p("With n samples per period, frequencies above n/2 cannot be distinguished from lower ones. The NumPy documentation notes that for an even number of points, entry n/2 represents both the positive and negative Nyquist frequency. Beyond that, a high frequency folds back onto a low one."),
+        example(
+          "cos(7x) sampled at 8 points",
+          "At the points x = 2πm/8, cos(7x) takes exactly the same values as cos(x), because 7 ≡ −1 (mod 8) and cosine is even. NumPy confirms the two sample arrays are equal.",
+          "Its DFT is [0, 4, 0, 0, 0, 0, 0, 4], the transform of cos(x). From the samples alone, frequency 7 is invisible; it has been aliased to frequency 1.",
+          "Frequencies are only defined modulo the number of samples, a direct link to the Modular Arithmetic lesson.",
+        ),
+        h3("Leakage: a frequency between the bins"),
+        p("The DFT reports only whole-number frequencies 0, 1, …, n − 1. A signal whose frequency falls between them, such as cos(2.5x) sampled at 8 points over one period, does not repeat cleanly in the window. Its transform magnitudes come out as 1, 1.19, 2.80, 2.40, 1, 2.40, 2.80, 1.19: largest near 2 and 3 but spread over every bin (QuantumAtlas calculation). The energy has leaked."),
+        p("This is the classical version of the smeared peaks seen for the period-5 state on 16 labels in the quantum section below. In both cases the cure is the same idea: a larger window (more samples, or more qubits) makes the peak sharper relative to its width, and post-processing estimates the true value from where the weight concentrates."),
+      ],
+    },
+    {
+      id: "matrix",
+      heading: "The DFT as a matrix",
+      blocks: [
+        p("Because the DFT is linear, it is a matrix. For n = 4 the entries are powers of ω = e^(−2πi/4) = −i in NumPy's convention. With the unitary scaling 1/√n, the matrix is unitary, so its columns form an orthonormal basis: the Fourier basis that appeared in the change-of-basis lesson."),
+        p("IBM's course defines the quantum Fourier transform as QFT_N = (1/√N) Σ_{x,y} ω_N^(xy) |x⟩⟨y|, with ω_N = e^(2πi/N), and describes it as essentially the discrete Fourier transform viewed as a unitary operation. Its exponent has the opposite sign to NumPy's forward fft. So the QFT applied to a vector of amplitudes equals np.fft.ifft(v, norm='ortho'); this identity was checked numerically for this page on random vectors (QuantumAtlas calculation)."),
+        table(
+          ["", "|0⟩", "|1⟩", "|2⟩", "|3⟩"],
+          [
+            ["row 0", "0.5", "0.5", "0.5", "0.5"],
+            ["row 1", "0.5", "0.5i", "−0.5", "−0.5i"],
+            ["row 2", "0.5", "−0.5", "0.5", "−0.5"],
+            ["row 3", "0.5", "−0.5i", "−0.5", "0.5i"],
+          ],
+          "QFT_4 with ω = i, computed in NumPy. The same matrix was obtained by multiplying out the two-qubit circuit used below.",
+        ),
+      ],
+    },
+    {
+      id: "period",
+      heading: "Periodic states and the quantum Fourier transform",
+      blocks: [
+        p("Now apply the transform to amplitudes that repeat. Take N = 16 basis states and the state with equal amplitude on 0, 4, 8 and 12, a pattern with period r = 4. Its QFT has all its weight on 0, 4, 8 and 12, each with probability 1/4: multiples of N/r = 4. Shift the pattern to 3, 7, 11, 15 and the probabilities after the QFT are exactly the same, because a shift only changes phases (QuantumAtlas calculation)."),
+        table(
+          ["State (equal amplitudes on)", "Period r", "Outcomes after QFT_16", "Spacing N/r"],
+          [
+            ["0, 4, 8, 12", "4", "0, 4, 8, 12, each 0.25", "4"],
+            ["3, 7, 11, 15", "4", "0, 4, 8, 12, each 0.25", "4"],
+            ["1, 6, 11", "5 (does not divide 16)", "peaks near 0, 3, 6, 10, 13, largest 0.188 at 0 and 0.169 at 3 and 13", "3.2"],
+          ],
+          "QFT outcome probabilities for periodic states (QuantumAtlas calculation).",
+        ),
+        p("When the period divides N, the peaks are exact. When it does not, they are smeared around the multiples of N/r, which is why Shor's algorithm uses continued fractions to recover r from a measured value, as the Modular Arithmetic lesson showed. Either way, a measurement after the QFT lands near a multiple of N/r with high probability, and that is enough to find r."),
+        h3("On qubits: the two-qubit QFT"),
+        p("For two qubits, with x = 2q₁ + q₀ in Qiskit's order, the circuit H on q₁, a controlled phase of π/2 between q₀ and q₁, H on q₀, and a SWAP implements QFT_4 exactly; multiplying the gate matrices in NumPy reproduces the table above. The state (|0⟩ + |2⟩)/√2, which has period 2 among 4 labels, is made by a single H on q₁."),
+        circuit({
+          title: "Period 2 in, multiples of 2 out",
+          n: 2,
+          cols: [[g.H(1)], [g.H(1)], [g.CP(0, 1, Math.PI / 2)], [g.H(0)], [g.SWAP(0, 1)]],
+          shots: 1024,
+          predict: "The first H makes (|0⟩ + |2⟩)/√2. The rest is QFT_4. Which outcomes appear?",
+          explain: "Only 00 and 10, that is 0 and 2, about half each: multiples of N/r = 4/2. QuantumAtlas simulation.",
+        }),
+        circuit({
+          title: "Shifted pattern, same peaks",
+          n: 2,
+          cols: [[g.X(0), g.H(1)], [g.H(1)], [g.CP(0, 1, Math.PI / 2)], [g.H(0)], [g.SWAP(0, 1)]],
+          shots: 1024,
+          predict: "Now the input is (|1⟩ + |3⟩)/√2, the same period shifted by 1. Do the outcomes change?",
+          explain: "Still only 0 and 2. The shift changed the relative sign of the two outputs, (|0⟩ − |2⟩)/√2, which a measurement cannot see. QuantumAtlas simulation.",
+        }),
+        callout("The whole story in one line", "A Fourier series turns a periodic function into a few strong frequencies; the quantum Fourier transform turns a periodic quantum state into a few likely outcomes, spaced by N/r. Finding the period of aˣ mod N in Shor's algorithm is this idea with a very large N."),
+      ],
+    },
+    {
+      id: "phase-estimation",
+      heading: "A preview of phase estimation",
+      blocks: [
+        p("Phase estimation, the engine behind Shor's algorithm, is a Fourier problem. Its register ends up holding amplitudes proportional to e^(2πiθy) for y = 0, …, 2ᵐ − 1, a pure wave whose frequency θ is the unknown phase. Applying the inverse QFT concentrates the weight near y = 2ᵐθ, and measuring reads off an approximation of θ. IBM's course develops the full procedure; the numbers below show the Fourier part of it."),
+        table(
+          ["θ", "Qubits m", "Peak at y", "Probability of that y", "Comment"],
+          [
+            ["0.25", "3", "2 (2/8 = 0.25)", "1.000", "θ is a multiple of 1/8: exact"],
+            ["0.1", "3", "1 (1/8 = 0.125)", "0.877", "nearest value, high probability"],
+            ["0.3", "3", "2 (0.25)", "0.578", "next most likely is y = 3 with 0.259"],
+            ["0.3", "6", "19 (0.297)", "0.875", "19 or 20 together: 0.930"],
+          ],
+          "Outcome probabilities after the inverse QFT on a wave of frequency θ, computed with np.fft.fft(v, norm='ortho') (QuantumAtlas calculation).",
+        ),
+        p("When 2ᵐθ is a whole number, the peak is perfect. When it is not, the weight spreads over neighbouring values, exactly like leakage, and adding qubits makes the estimate sharper: with 6 qubits instead of 3, the most likely outcome for θ = 0.3 is within 0.003 of the true value and occurs with probability 0.875. That trade, more qubits for more precision, is the cost structure of phase estimation."),
+      ],
+    },
+    {
+      id: "code",
+      heading: "Fourier analysis in NumPy",
+      blocks: [
+        math([
+          "import numpy as np",
+          "x = 2 * np.pi * np.arange(8) / 8",
+          "a = np.cos(2 * x) + 0.5 * np.sin(3 * x)",
+          "A = np.fft.fft(a)",
+          "print(np.round(A, 4))          # [0, 0, 4, -2j, 0, 2j, 4, 0]",
+          "print(np.fft.fftfreq(8))       # [0, .125, .25, .375, -.5, -.375, -.25, -.125]",
+          "v = np.zeros(16); v[[0, 4, 8, 12]] = 0.5",
+          "qft = np.fft.ifft(v, norm='ortho')   # QFT_16 applied to v",
+          "print(np.round(np.abs(qft)**2, 4))   # 0.25 at 0, 4, 8, 12",
+        ], "Run for this page with NumPy 2.5 (output rounded). fftfreq returns cycles per sample; multiply by n for whole-period frequencies."),
+        p("Two habits avoid most confusion: always check the sign convention (QFT uses +, NumPy's forward fft uses −) and the normalisation (use norm='ortho' when comparing with quantum states, since quantum transforms must be unitary)."),
+      ],
+    },
+    {
+      id: "worked",
+      heading: "Worked problems",
+      blocks: [
+        example("Problem 1: Read off coefficients", "What are the Fourier coefficients of 1 − 2 sin(5x)?", "a₀ = 2 (since ½a₀ = 1), b₅ = −2, all others 0."),
+        example("Problem 2: Symmetry", "Which coefficients of f(x) = x³ on (−π, π) are zero?", "x³ is odd, so every aₙ is zero."),
+        example("Problem 3: Value at a jump", "The sawtooth f(x) = x repeated with period 2π jumps from π to −π at x = π. What does its series give at x = π?", "The average ½(π) + ½(−π) = 0, by DLMF 1.8.11. Indeed every sin(nπ) is 0."),
+        example("Problem 4: Complex coefficient", "For the square wave, what is c₁?", "c₁ = ½(a₁ − i b₁) = ½(0 − i·4/π) = −2i/π ≈ −0.6366i."),
+        example("Problem 5: Parseval", "A function has a₀ = 2, a₁ = 1, b₂ = 1 and no other terms. What is (1/π)∫|f|² dx?", "½ × 4 + 1 + 1 = 4."),
+        example("Problem 6: DFT of a constant", "What is np.fft.fft of [1, 1, 1, 1]?", "[4, 0, 0, 0]: all the weight at zero frequency."),
+        example("Problem 7: DFT of a spike", "What is np.fft.fft of [0, 1, 0, 0]?", "[1, −i, −1, i]: equal magnitude at every frequency, with phases e^(−2πik/4). A sharp spike contains all frequencies."),
+        example("Problem 8: Aliasing", "Sampled at 10 points per period, which lower frequency does frequency 13 look like?", "13 ≡ 3 (mod 10), so frequency 3. For a cosine, 7 ≡ −3 would also look like 3."),
+        example("Problem 9: Amplitude from the DFT", "A real signal of 128 samples has |A| = 25.6 at frequency 9 and nothing else except its mirror at −9. What is the amplitude of the wave?", "25.6/(128/2) = 0.4."),
+        example("Problem 10: Phase estimation", "With m = 4 qubits and θ = 0.375, where is the peak and how likely is it?", "2⁴ × 0.375 = 6 exactly, so y = 6 with probability 1."),
+        example("Problem 11: QFT peaks", "A state on N = 32 labels has period 8. Where are the QFT peaks?", "At multiples of 32/8 = 4: 0, 4, 8, …, 28, eight peaks of probability 1/8 each if the amplitudes are equal."),
+      ],
+    },
+    {
+      id: "mistakes",
+      heading: "Common mistakes",
+      blocks: [
+        ul(
+          "Forgetting the ½ in front of a₀ in DLMF 1.8.1.",
+          "Integrating over the wrong interval. The formulas assume one full period, here −π to π.",
+          "Mixing sign conventions: NumPy's forward fft uses e^(−2πimk/n), the QFT uses e^(+2πixy/N).",
+          "Comparing an unnormalised fft output with quantum amplitudes. Use norm='ortho'.",
+          "Reading fft entries above n/2 as high positive frequencies. They are negative frequencies.",
+          "Expecting a finite series to remove the overshoot near a jump. More terms narrow it; they do not lower it.",
+          "Assuming magnitudes alone describe a function or a state. Phases carry shifts and interference.",
+        ),
+      ],
+    },
+    {
+      id: "practice",
+      heading: "Practice questions",
+      blocks: [
+        check(
+          ["What does the series of a function converge to at a jump?", "The average of the left and right limits (DLMF 1.8.11)."],
+          ["Why does the square wave have only sine terms?", "It is odd, so all aₙ vanish."],
+          ["How fast do the square-wave coefficients decay?", "As 1/n."],
+          ["What sum does Parseval's formula give from the sawtooth?", "Σ 1/n² = π²/6."],
+          ["Write cₙ in terms of aₙ and bₙ for n > 0.", "cₙ = ½(aₙ − i bₙ)."],
+          ["Which NumPy norm makes the DFT unitary?", "'ortho'."],
+          ["What is A[0] in NumPy's fft?", "The sum of the samples, the zero-frequency term."],
+          ["What does shifting a function do to |cₙ|?", "Nothing; only the phases change."],
+          ["Which NumPy call equals the QFT on a vector v?", "np.fft.ifft(v, norm='ortho')."],
+          ["How fast do the triangle-wave coefficients |x| decay, and why faster than the square wave?", "As 1/n², because the triangle is continuous; only its slope jumps."],
+          ["A rectangular pulse is made four times narrower. What happens to the spread of its coefficients?", "They spread about four times wider; the first zero of aₙ moves from n = 4 to n = 16 when w goes from π/2 to π/8."],
+          ["Write cos(3x)·cos(x) as a sum of cosines.", "½cos(2x) + ½cos(4x), from the addition formula for cosine."],
+          ["Sampling cos(3x)cos(x) at 16 points, at which DFT indices do nonzero values appear?", "k = 2, 4, 12 and 14, each with value 4."],
+          ["A state on 64 labels has period 16. What spacing do the QFT peaks have?", "64/16 = 4."],
+          ["Why are smooth functions cheap to represent with Fourier series?", "Their coefficients decay fast, so a few terms suffice (DLMF 1.8.7)."],
+          ["How many gates does the two-qubit QFT circuit on this page use?", "Four: H, controlled phase, H, SWAP."],
+        ),
+      ],
+    },
+    {
+      id: "reference",
+      heading: "Reference card",
+      blocks: [
+        table(
+          ["Idea", "Formula", "Source"],
+          [
+            ["Fourier series", "½a₀ + Σ (aₙ cos nx + bₙ sin nx)", "DLMF 1.8.1"],
+            ["Coefficients", "aₙ, bₙ = (1/π)∫ f · cos, sin", "DLMF 1.8.2"],
+            ["Complex form", "Σ cₙ e^(inx), cₙ = (1/2π)∫ f e^(−inx)", "DLMF 1.8.3, 1.8.4"],
+            ["Parseval", "(1/2π)∫|f|² = Σ|cₙ|²", "DLMF 1.8.5, 1.8.6"],
+            ["At a jump", "½f(x−) + ½f(x+)", "DLMF 1.8.11"],
+            ["DFT", "A_k = Σ a_m e^(−2πimk/n)", "numpy.fft"],
+            ["QFT", "(1/√N) Σ ω^(xy)|x⟩⟨y|, ω = e^(2πi/N)", "IBM course"],
+            ["Period r on N labels", "QFT peaks at multiples of N/r", "QuantumAtlas calculation"],
+          ],
+        ),
+        ol(
+          "Decompose into waves; the coefficients are inner products.",
+          "Use symmetry to skip zero coefficients.",
+          "Check total energy with Parseval.",
+          "In code, fix the sign convention and normalisation before comparing results.",
+        ),
+      ],
+    },
+  ],
+  refs: [
+    { title: "DLMF §1.8: Fourier series", url: "https://dlmf.nist.gov/1.8", publisher: "NIST Digital Library of Mathematical Functions", note: "Opened 10 December 2026. Checked 1.8.1 and 1.8.2 (series and coefficients), the even/odd remarks, 1.8.3 and 1.8.4 (complex form) with cₙ = ½(aₙ − i bₙ), 1.8.5 and 1.8.6 (Parseval), 1.8.7 (decay of coefficients) and 1.8.11 (convergence to the average at a jump)." },
+    { title: "DLMF §4.21: Trigonometric identities", url: "https://dlmf.nist.gov/4.21", publisher: "NIST Digital Library of Mathematical Functions", note: "Opened 10 December 2026. Addition formula 4.21.3 used to derive orthogonality." },
+    { title: "Discrete Fourier Transform (numpy.fft)", url: "https://numpy.org/doc/stable/reference/routines.fft.html", publisher: "NumPy documentation", note: "Opened 10 December 2026. Checked the DFT definition, the standard order of outputs and fftfreq, the Hermitian property for real input, and the 'backward', 'ortho' and 'forward' normalisations." },
+    { title: "numpy.fft.fft", url: "https://numpy.org/doc/stable/reference/generated/numpy.fft.fft.html", publisher: "NumPy documentation", note: "Opened 10 December 2026. Checked that fft computes the one-dimensional DFT with the FFT algorithm of Cooley and Tukey." },
+    { title: "Fundamentals of quantum algorithms: Phase estimation procedure", url: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked the definition QFT_N = (1/√N) Σ ω_N^(xy)|x⟩⟨y| and its description as the discrete Fourier transform viewed as a unitary operation." },
+  ],
+};
