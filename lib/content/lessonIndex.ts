@@ -31,6 +31,7 @@ import { matricesLesson } from "./lessons/matrices-as-operators";
 import { eigenLesson } from "./lessons/eigenvalues-and-eigenvectors";
 import { diracLesson } from "./lessons/dirac-notation";
 import { unitaryHermitianLesson } from "./lessons/unitary-and-hermitian-matrices";
+import { changeOfBasisLesson } from "./lessons/change-of-basis";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -106,6 +107,7 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "change-of-basis": changeOfBasisLesson,
   "unitary-and-hermitian-matrices": unitaryHermitianLesson,
   "dirac-notation": diracLesson,
   "eigenvalues-and-eigenvectors": eigenLesson,

@@ -151,6 +151,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "How individual qubits mathematically combine into the larger systems that make quantum computing powerful.",
         available: true,
       },
+      {
+        slug: "change-of-basis",
+        title: "Change of Basis",
+        summary: "Coordinates, basis-change matrices, operators as B†AB, and measuring in the X, Y, tilted and Bell bases.",
+        available: true,
+      },
     ],
   },
   {
