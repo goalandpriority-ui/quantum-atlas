@@ -30,7 +30,7 @@ export const howQcWorksLesson: Lesson = {
     { slug: "what-is-a-qubit", title: "What Is a Qubit?" },
     { slug: "quantum-gates", title: "Quantum Gates" },
   ],
-  checkedOn: "December 2, 2026",
+  checkedOn: "December 10, 2026",
   refsNote:
     "All the small calculations (the amplitude lists, the Bell state, the search example, the memory table) are my own, done with numpy. The estimate of resources for factoring is from the abstract of Craig Gidney’s 2025 paper, which I opened. Statements about how the different hardware approaches work are general background that I did not look up for this page, and the text says so.",
   sections: [
@@ -379,5 +379,10 @@ export const howQcWorksLesson: Lesson = {
   ],
   refs: [
     { title: "How to factor 2048 bit RSA integers with less than a million noisy qubits", url: "https://arxiv.org/abs/2505.15917", publisher: "Craig Gidney (arXiv:2505.15917, 2025)", note: "Abstract opened. Less than a million noisy qubits, less than a week, versus 20 million qubits and 8 hours in 2019, under the assumptions listed." },
+    { title: "Basics of quantum information: Single systems, Quantum information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked quantum state vectors, the Euclidean-norm condition, unitary operations and the standard single-qubit gates used in the problems." },
+    { title: "Basics of quantum information: Multiple systems, Quantum information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked tensor products of state vectors, Bell states and multi-qubit operations." },
+    { title: "A fast quantum mechanical algorithm for database search", url: "https://arxiv.org/abs/quant-ph/9605043", publisher: "L. K. Grover, arXiv:quant-ph/9605043", note: "Opened 10 December 2026. Abstract: an item among N is found in O(√N) steps, against about N/2 classical look-ups for a 50% chance." },
+    { title: "Tight bounds on quantum searching", url: "https://arxiv.org/abs/quant-ph/9605034", publisher: "M. Boyer, G. Brassard, P. Høyer, A. Tapp, arXiv:quant-ph/9605034", note: "Opened 10 December 2026. PDF: after j iterations the marked amplitude is sin((2j + 1)θ) with sin²θ = t/N for t marked items, the formula used for the Grover problems." },
+    { title: "HGate", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.HGate", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. The Hadamard matrix used in the solutions." },
   ],
 };

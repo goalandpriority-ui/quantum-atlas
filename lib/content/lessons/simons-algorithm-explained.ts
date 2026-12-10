@@ -33,7 +33,7 @@ export const simonLesson: Lesson = {
     { slug: "shors-algorithm", title: "Shor’s Algorithm" },
     { slug: "quantum-complexity-theory", title: "Quantum Complexity Theory" },
   ],
-  checkedOn: "December 3, 2026",
+  checkedOn: "December 10, 2026",
   refsNote:
     "I did not open a source for Simon’s original paper or for the formal statement of the classical lower bound in this session. The problem statement, the circuit and the classical lower bound are given in their standard textbook form, and I flag that. I did open the arXiv abstract of Cleve, Ekert, Macchiavello and Mosca (1997), which presents several algorithms as instances of one pattern. All probabilities, tables and the worked example are from my own exact calculations and a simulation I wrote. Qiskit was not installed, so no Qiskit code was run.",
   sections: [
@@ -371,5 +371,8 @@ export const simonLesson: Lesson = {
   ],
   refs: [
     { title: "Quantum Algorithms Revisited", url: "https://arxiv.org/abs/quant-ph/9708016", publisher: "arXiv (Cleve, Ekert, Macchiavello, Mosca, 1997)", note: "Opened the abstract page. Presents several quantum algorithms as instances of one phase-estimation-like pattern." },
+    { title: "Fundamentals of quantum algorithms: Simon's algorithm", url: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked the statement of Simon's problem as a promise problem, the exponential advantage over classical (including probabilistic) algorithms, and that the technique inspired Shor's algorithm." },
+    { title: "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer", url: "https://arxiv.org/abs/quant-ph/9508027", publisher: "P. W. Shor, arXiv:quant-ph/9508027", note: "Opened 10 December 2026. Abstract: factoring and discrete logarithms in a number of steps polynomial in the input size on a quantum computer." },
+    { title: "Built-in Types: Bitwise operations on integer types", url: "https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types", publisher: "Python documentation", note: "Opened 10 December 2026. Checked that x ^ y is the bitwise exclusive or of x and y, the operation behind the hidden mask s and the GF(2) equations." },
   ],
 };
