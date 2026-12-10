@@ -241,6 +241,57 @@ import { integerFactorization } from "./integerFactorization";
 import { oracleSeparation } from "./oracleSeparation";
 import { samplingComplexity } from "./samplingComplexity";
 
+// Batch 34: complexity and theory (part 1)
+import { dequantization } from "./dequantization";
+import { quantumInspiredAlgorithm } from "./quantumInspiredAlgorithm";
+import { hamiltonianSimulation } from "./hamiltonianSimulation";
+import { blockEncoding } from "./blockEncoding";
+import { qubitization } from "./qubitization";
+
+// Batch 35: quantum communication (part 1)
+import { decoyState } from "./decoyState";
+import { mdiQkd } from "./mdiQkd";
+import { twinFieldQkd } from "./twinFieldQkd";
+import { cvQkd } from "./cvQkd";
+import { satelliteQkd } from "./satelliteQkd";
+import { cryptographicallyRelevantQuantumComputer } from "./cryptographicallyRelevantQuantumComputer";
+
+// Batch 36: quantum communication (part 2) and sensing
+import { quantumMoney } from "./quantumMoney";
+import { blindQuantumComputing } from "./blindQuantumComputing";
+import { quantumMemory } from "./quantumMemory";
+import { entanglementDistillation } from "./entanglementDistillation";
+import { heraldedEntanglement } from "./heraldedEntanglement";
+import { quantumFrequencyConversion } from "./quantumFrequencyConversion";
+import { entanglementDistribution } from "./entanglementDistribution";
+import { atomicClock } from "./atomicClock";
+import { quantumMagnetometer } from "./quantumMagnetometer";
+import { quantumGravimeter } from "./quantumGravimeter";
+
+// Batch 37: sensing and metrology, toolchains
+import { quantumIllumination } from "./quantumIllumination";
+import { heisenbergLimit } from "./heisenbergLimit";
+import { standardQuantumLimit } from "./standardQuantumLimit";
+import { quantumImaging } from "./quantumImaging";
+import { shotNoise } from "./shotNoise";
+import { quantumFisherInformation } from "./quantumFisherInformation";
+import { machZehnderInterferometer } from "./machZehnderInterferometer";
+import { openqasm } from "./openqasm";
+import { qir } from "./qir";
+import { stim } from "./stim";
+
+// Batch 38: simulators, compilers and measurement
+import { stateVectorSimulator } from "./stateVectorSimulator";
+import { tensorNetworkSimulator } from "./tensorNetworkSimulator";
+import { stabilizerSimulator } from "./stabilizerSimulator";
+import { matrixProductState } from "./matrixProductState";
+import { quantumCompiler } from "./quantumCompiler";
+import { circuitOptimization } from "./circuitOptimization";
+import { noiseModel } from "./noiseModel";
+import { shots } from "./shots";
+import { expectationValue } from "./expectationValue";
+import { parameterShiftRule } from "./parameterShiftRule";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -282,4 +333,14 @@ export const addedTerms: DictionaryTerm[] = [
   diamondNorm, processFidelity, quantumUtility, resourceEstimation, bpp,
   npComplete, qma, postbqp, queryComplexity, hiddenSubgroupProblem,
   periodFinding, discreteLogarithmProblem, integerFactorization, oracleSeparation, samplingComplexity,
+  dequantization, quantumInspiredAlgorithm, hamiltonianSimulation, blockEncoding, qubitization,
+  decoyState, mdiQkd, twinFieldQkd, cvQkd, satelliteQkd,
+  cryptographicallyRelevantQuantumComputer,
+  quantumMoney, blindQuantumComputing, quantumMemory, entanglementDistillation,
+  heraldedEntanglement, quantumFrequencyConversion, entanglementDistribution,
+  atomicClock, quantumMagnetometer, quantumGravimeter,
+  quantumIllumination, heisenbergLimit, standardQuantumLimit, quantumImaging, shotNoise,
+  quantumFisherInformation, machZehnderInterferometer, openqasm, qir, stim,
+  stateVectorSimulator, tensorNetworkSimulator, stabilizerSimulator, matrixProductState,
+  quantumCompiler, circuitOptimization, noiseModel, shots, expectationValue, parameterShiftRule,
 ];
