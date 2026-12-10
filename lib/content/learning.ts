@@ -187,6 +187,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Input size in bits, the Big-O definition with constants, growth tables, costs of arithmetic and factoring, polynomial vs exponential, circuit depth and Grover query counts.",
         available: true,
       },
+      {
+        slug: "modular-arithmetic",
+        title: "Modular Arithmetic",
+        summary: "Remainders, Z_N, Euclid and modular inverses, Euler's theorem, repeated squaring, orders, the Chinese remainder theorem, toy RSA and the reduction from factoring to order finding.",
+        available: true,
+      },
     ],
   },
   {

@@ -37,6 +37,7 @@ import { trigRotationsLesson } from "./lessons/trigonometry-for-rotations";
 import { binaryBooleanLesson } from "./lessons/binary-numbers-and-boolean-logic";
 import { reversibleLesson } from "./lessons/reversible-computation";
 import { bigOLesson } from "./lessons/big-o-and-complexity-basics";
+import { modularLesson } from "./lessons/modular-arithmetic";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -112,6 +113,7 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "modular-arithmetic": modularLesson,
   "big-o-and-complexity-basics": bigOLesson,
   "reversible-computation": reversibleLesson,
   "binary-numbers-and-boolean-logic": binaryBooleanLesson,
