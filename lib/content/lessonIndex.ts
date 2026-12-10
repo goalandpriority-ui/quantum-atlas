@@ -46,6 +46,7 @@ import { measurementBasicsLesson } from "./lessons/measurement-basics";
 import { computationalBasisLesson } from "./lessons/the-computational-basis";
 import { blochSphereLesson } from "./lessons/the-bloch-sphere";
 import { circuitModelLesson } from "./lessons/circuit-model-overview";
+import { kindsOfSpeedupLesson } from "./lessons/kinds-of-quantum-speedup";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -121,6 +122,7 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "kinds-of-quantum-speedup": kindsOfSpeedupLesson,
   "circuit-model-overview": circuitModelLesson,
   "the-bloch-sphere": blochSphereLesson,
   "the-computational-basis": computationalBasisLesson,
