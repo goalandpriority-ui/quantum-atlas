@@ -199,6 +199,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Building periodic functions from waves: coefficients by orthogonality, the square wave, Parseval, the DFT in NumPy and how the QFT exposes a period.",
         available: true,
       },
+      {
+        slug: "numpy-for-quantum-computing",
+        title: "NumPy for Quantum Computing",
+        summary: "State vectors, gates, kron and qubit order, sampling shots, eigh, partial traces and a small simulator checked against Qiskit, all run in NumPy.",
+        available: true,
+      },
     ],
   },
   {

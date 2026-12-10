@@ -39,6 +39,7 @@ import { reversibleLesson } from "./lessons/reversible-computation";
 import { bigOLesson } from "./lessons/big-o-and-complexity-basics";
 import { modularLesson } from "./lessons/modular-arithmetic";
 import { fourierSeriesLesson } from "./lessons/fourier-series-introduction";
+import { numpyQuantumLesson } from "./lessons/numpy-for-quantum-computing";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -114,6 +115,7 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "numpy-for-quantum-computing": numpyQuantumLesson,
   "fourier-series-introduction": fourierSeriesLesson,
   "modular-arithmetic": modularLesson,
   "big-o-and-complexity-basics": bigOLesson,
