@@ -266,6 +266,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Wires, gates, matrix order, size, width and depth, universal gate sets and what compilation does, with Qiskit-checked gate counts.",
         available: true,
       },
+      {
+        slug: "kinds-of-quantum-speedup",
+        title: "Kinds of Quantum Speed-up",
+        summary: "Exponential, quadratic and polynomial speed-ups, proven vs conjectured, and why a quadratic speed-up may take hours to years to pay off.",
+        available: true,
+      },
     ],
   },
   {
