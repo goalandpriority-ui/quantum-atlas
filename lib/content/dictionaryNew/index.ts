@@ -304,6 +304,30 @@ import { timeCrystal } from "./timeCrystal";
 import { quantumScrambling } from "./quantumScrambling";
 import { eigenstateThermalization } from "./eigenstateThermalization";
 
+// Batch 40: ML encodings, fault tolerance and lattice gauge simulation
+import { latticeGaugeTheorySimulation } from "./latticeGaugeTheorySimulation";
+import { amplitudeEncoding } from "./amplitudeEncoding";
+import { angleEncoding } from "./angleEncoding";
+import { featureMap } from "./featureMap";
+import { dataReUploading } from "./dataReUploading";
+import { quantumNeuralNetwork } from "./quantumNeuralNetwork";
+import { quantumReservoirComputing } from "./quantumReservoirComputing";
+import { faultTolerantQuantumComputer } from "./faultTolerantQuantumComputer";
+import { earlyFaultTolerance } from "./earlyFaultTolerance";
+import { quantumRoadmap } from "./quantumRoadmap";
+import { logicalGate } from "./logicalGate";
+
+// Batch 41: classical public-key cryptography and NIST post-quantum standards
+import { rsa } from "./rsa";
+import { ellipticCurveCryptography } from "./ellipticCurveCryptography";
+import { diffieHellman } from "./diffieHellman";
+import { mlKem } from "./mlKem";
+import { mlDsa } from "./mlDsa";
+import { slhDsa } from "./slhDsa";
+import { fnDsa } from "./fnDsa";
+import { cryptoAgility } from "./cryptoAgility";
+import { hybridKeyExchange } from "./hybridKeyExchange";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -357,4 +381,7 @@ export const addedTerms: DictionaryTerm[] = [
   quantumCompiler, circuitOptimization, noiseModel, shots, expectationValue, parameterShiftRule,
   qubo, quantumOptimization, isingModel, hubbardModel, heisenbergModel,
   spinGlass, quantumPhaseTransition, timeCrystal, quantumScrambling, eigenstateThermalization,
+  latticeGaugeTheorySimulation, amplitudeEncoding, angleEncoding, featureMap, dataReUploading, quantumNeuralNetwork,
+  quantumReservoirComputing, faultTolerantQuantumComputer, earlyFaultTolerance, quantumRoadmap, logicalGate,
+  rsa, ellipticCurveCryptography, diffieHellman, mlKem, mlDsa, slhDsa, fnDsa, cryptoAgility, hybridKeyExchange,
 ];
