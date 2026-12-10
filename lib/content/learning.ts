@@ -272,6 +272,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Exponential, quadratic and polynomial speed-ups, proven vs conjectured, and why a quadratic speed-up may take hours to years to pay off.",
         available: true,
       },
+      {
+        slug: "the-nisq-era",
+        title: "The NISQ Era",
+        summary: "What Noisy Intermediate-Scale Quantum means, the 1/p gate budget, VQE and QAOA, zero-noise extrapolation, barren plateaus and below-threshold error correction.",
+        available: true,
+      },
     ],
   },
   {
