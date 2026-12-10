@@ -181,6 +181,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Why quantum circuits must be reversible: Toffoli and Fredkin, the y ⊕ f(x) oracle form, garbage and uncomputation, and Landauer's kT ln 2.",
         available: true,
       },
+      {
+        slug: "big-o-and-complexity-basics",
+        title: "Big-O and Complexity Basics",
+        summary: "Input size in bits, the Big-O definition with constants, growth tables, costs of arithmetic and factoring, polynomial vs exponential, circuit depth and Grover query counts.",
+        available: true,
+      },
     ],
   },
   {
