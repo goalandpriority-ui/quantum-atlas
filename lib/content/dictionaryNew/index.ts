@@ -292,6 +292,18 @@ import { shots } from "./shots";
 import { expectationValue } from "./expectationValue";
 import { parameterShiftRule } from "./parameterShiftRule";
 
+// Batch 39: optimization and many-body physics
+import { qubo } from "./qubo";
+import { quantumOptimization } from "./quantumOptimization";
+import { isingModel } from "./isingModel";
+import { hubbardModel } from "./hubbardModel";
+import { heisenbergModel } from "./heisenbergModel";
+import { spinGlass } from "./spinGlass";
+import { quantumPhaseTransition } from "./quantumPhaseTransition";
+import { timeCrystal } from "./timeCrystal";
+import { quantumScrambling } from "./quantumScrambling";
+import { eigenstateThermalization } from "./eigenstateThermalization";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -343,4 +355,6 @@ export const addedTerms: DictionaryTerm[] = [
   quantumFisherInformation, machZehnderInterferometer, openqasm, qir, stim,
   stateVectorSimulator, tensorNetworkSimulator, stabilizerSimulator, matrixProductState,
   quantumCompiler, circuitOptimization, noiseModel, shots, expectationValue, parameterShiftRule,
+  qubo, quantumOptimization, isingModel, hubbardModel, heisenbergModel,
+  spinGlass, quantumPhaseTransition, timeCrystal, quantumScrambling, eigenstateThermalization,
 ];
