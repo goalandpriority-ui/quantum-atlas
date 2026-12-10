@@ -175,6 +175,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Binary and hex, bit order in Qiskit results, two's complement, Boolean identities, XOR and parity, and how NOT, XOR and AND become X, CNOT and Toffoli.",
         available: true,
       },
+      {
+        slug: "reversible-computation",
+        title: "Reversible Computation",
+        summary: "Why quantum circuits must be reversible: Toffoli and Fredkin, the y ⊕ f(x) oracle form, garbage and uncomputation, and Landauer's kT ln 2.",
+        available: true,
+      },
     ],
   },
   {
