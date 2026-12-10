@@ -254,6 +254,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Bit-string labels and their order, Qiskit's little-endian convention vs big-endian, preparing basis states, diagonal gates, permutations and the Hadamard transform.",
         available: true,
       },
+      {
+        slug: "the-bloch-sphere",
+        title: "The Bloch Sphere",
+        summary: "Angles from amplitudes, six landmark states, measurement and overlap, every gate as a rotation, mixed states, decoherence with reported T1/T2, and uniform random states.",
+        available: true,
+      },
     ],
   },
   {
