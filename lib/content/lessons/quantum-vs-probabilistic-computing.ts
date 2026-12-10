@@ -1,0 +1,472 @@
+import type { Lesson } from "../lessonTypes";
+import { p, h3, ul, ol, math, example, callout, table, check, circuit, g } from "../lessonBuild";
+
+export const quantumVsProbabilisticLesson: Lesson = {
+  slug: "quantum-vs-probabilistic-computing",
+  level: 1,
+  levelTitle: "Foundations",
+  title: "Quantum versus Probabilistic Classical Computing",
+  seoTitle: "Quantum vs Probabilistic Classical Computing: Probability Vectors vs Amplitudes, Stochastic vs Unitary Matrices, Interference and the Quantum Walk",
+  description:
+    "A side-by-side account of randomised classical computing and quantum computing with every number worked out: probability vectors and quantum state vectors, stochastic and unitary matrices, why only permutation matrices are both, the square root of NOT that no coin can implement, an interferometer whose output depends on a phase, sampling versus amplitudes, what measurement changes, a random walk against a quantum walk after 100 steps (spread 10 versus 54), and Deutsch's problem. Sourced to IBM's Basics of Quantum Information and Fundamentals of Quantum Algorithms courses and Kempe's review of quantum walks.",
+  intro: [
+    "A common first picture of a qubit is a coin spinning in the air: heads and tails at once until it lands. The picture is not useless, but it hides the one thing that makes quantum computing different. A spinning coin is a probabilistic bit, and computers have used probabilistic bits for decades: randomised algorithms flip coins all the time. If a qubit were only that, quantum computers would offer nothing new.",
+    "This lesson sets probabilistic classical computing and quantum computing side by side, using the same vectors-and-matrices language for both, as IBM's Basics of Quantum Information course does. The two frameworks share a great deal: states are vectors, operations are matrices, measurement gives random classical outcomes. They differ in two rules, and those two rules produce interference, the effect that no amount of coin flipping can imitate.",
+    "Every example is computed, and the circuits can be run in the widgets. The framework follows IBM's course; quantum-walk behaviour follows Julia Kempe's review; the numbers are QuantumAtlas calculations in NumPy and the circuits are QuantumAtlas simulations.",
+  ],
+  youWillLearn: [
+    "How probability vectors and quantum state vectors differ in exactly two rules.",
+    "Why operations are stochastic matrices in one case and unitary matrices in the other, and which matrices are both.",
+    "Why no random process can act as a 'square root of NOT', while a quantum gate can.",
+    "How a phase changes measurement probabilities through interference, with a table of values.",
+    "Why randomised computations are easy to simulate by sampling and quantum ones are not.",
+    "How a quantum walk spreads about five times further than a random walk after 100 steps.",
+    "How Deutsch's problem separates one quantum query from any classical strategy.",
+  ],
+  prerequisites: [
+    { slug: "probability-and-random-variables-for-quantum-computing", title: "Probability and Random Variables for Quantum Computing" },
+    { slug: "bit-vs-qubit", title: "Bit vs Qubit" },
+  ],
+  next: [
+    { slug: "measurement-basics", title: "Measurement Basics" },
+    { slug: "kinds-of-quantum-speedup", title: "Kinds of Quantum Speed-up" },
+  ],
+  checkedOn: "December 10, 2026",
+  refsNote:
+    "The explanations, examples and numbers on this page were written and computed for this site (QuantumAtlas calculation in NumPy 2.5.3; circuit widgets are QuantumAtlas simulations). Each reference below was opened on 10 December 2026; the note on each says what was checked there.",
+  sections: [
+    {
+      id: "states",
+      heading: "Two kinds of uncertain state",
+      blocks: [
+        p("IBM's course begins classical information with a probabilistic state: a column vector that lists the probability of each classical state. For a bit, the top entry is the probability of 0 and the bottom entry the probability of 1. Such a probability vector has two properties: all entries are non-negative real numbers, and the entries add to 1."),
+        p("A quantum state of the same bit-sized system, a qubit, is also a column vector indexed by the classical states 0 and 1. The course gives its two properties: the entries are complex numbers, and the sum of the absolute values squared of the entries equals 1. In the course's words, these changes are simple, but they give rise to the differences between quantum and classical information."),
+        table(
+          ["", "Probabilistic bit", "Qubit"],
+          [
+            ["State", "Probability vector (p₀, p₁)", "Quantum state vector (α₀, α₁)"],
+            ["Entries", "Non-negative reals", "Complex numbers"],
+            ["Normalisation", "p₀ + p₁ = 1", "|α₀|² + |α₁|² = 1 (Euclidean norm 1)"],
+            ["Probability of reading 0", "p₀", "|α₀|²"],
+            ["Operations", "Stochastic matrices", "Unitary matrices"],
+            ["Combining operations", "Matrix product, last operation leftmost", "Matrix product, last operation leftmost"],
+            ["Can entries cancel?", "No: all terms are ≥ 0", "Yes: amplitudes can have opposite signs or phases"],
+          ],
+          "Framework as set out in IBM's Basics of Quantum Information course, single-systems unit.",
+        ),
+        p("Several states make the difference concrete. The fair coin is (½, ½). The qubit states |+⟩ = (1/√2, 1/√2) and |−⟩ = (1/√2, −1/√2) both give 0 and 1 with probability ½ each when measured in the standard basis, so a measurement alone cannot tell them from each other or from the coin. The state (1/√2, i/√2) also gives ½ and ½. Four different descriptions, one measurement statistic. The course points out that |+⟩ and |−⟩ behave differently once operations are applied; that difference is the subject of this lesson."),
+        h3("How many numbers does a state need?"),
+        p("A probability vector on n bits has 2ⁿ entries that sum to 1, so 2ⁿ − 1 free real numbers. A quantum state on n qubits has 2ⁿ complex entries; normalisation removes one real number and the irrelevant global phase removes another, leaving 2·2ⁿ − 2 real numbers. Both grow exponentially. Size alone is not what separates them: a probabilistic computer working on 300 bits also has a state vector with more entries than there are atoms in a laptop. The difference lies in what operations can do to those entries."),
+        table(
+          ["Bits or qubits n", "Probability vector: free reals", "Quantum state: free reals"],
+          [
+            ["1", "1", "2"],
+            ["2", "3", "6"],
+            ["10", "1,023", "2,046"],
+            ["50", "≈ 1.13 × 10¹⁵", "≈ 2.25 × 10¹⁵"],
+          ],
+          "2ⁿ − 1 and 2·2ⁿ − 2. QuantumAtlas calculation.",
+        ),
+      ],
+    },
+    {
+      id: "operations",
+      heading: "Stochastic matrices and unitary matrices",
+      blocks: [
+        p("A deterministic operation sends each classical state a to f(a). The course lists the four functions from one bit to one bit: the identity, NOT, constant 0 and constant 1. Each is a matrix with exactly one 1 in every column."),
+        table(
+          ["Function", "Matrix (columns are inputs 0, 1)", "Reversible?", "Unitary?"],
+          [
+            ["Identity f(a) = a", "[[1, 0], [0, 1]]", "Yes", "Yes"],
+            ["NOT f(a) = ¬a", "[[0, 1], [1, 0]]", "Yes", "Yes"],
+            ["Constant 0", "[[1, 1], [0, 0]]", "No", "No"],
+            ["Constant 1", "[[0, 0], [1, 1]]", "No", "No"],
+          ],
+          "The four deterministic operations on a bit, from IBM's course; the last two columns are QuantumAtlas checks.",
+        ),
+        p("A probabilistic operation is represented by a stochastic matrix: all entries are non-negative reals and every column sums to 1. The course's example leaves 0 alone and turns 1 into a fair coin; its matrix is [[1, ½], [0, ½]]. The course also shows that it is a random choice of deterministic operations: ½ times the identity plus ½ times the constant-0 matrix. Every stochastic matrix can be written as such a mixture."),
+        p("Quantum operations are unitary matrices: U†U = I. The course notes that a matrix is unitary exactly when multiplying by it never changes the Euclidean norm of a vector, so unitary matrices are the linear maps that always turn quantum state vectors into quantum state vectors, just as stochastic matrices are the ones that always turn probability vectors into probability vectors."),
+        callout("Where the two worlds meet", "IBM's course states that a matrix is both stochastic and unitary if and only if it is a permutation matrix. For one bit that means only the identity and NOT. Everything else a quantum computer does, starting with the Hadamard gate, has no stochastic counterpart, and every coin flip, starting with [[1, ½], [0, ½]], has no unitary counterpart."),
+        h3("Checking the two conditions"),
+        table(
+          ["Matrix", "Stochastic?", "Unitary?"],
+          [
+            ["NOT [[0, 1], [1, 0]]", "Yes", "Yes"],
+            ["Fair coin [[½, ½], [½, ½]]", "Yes", "No: columns are not orthogonal"],
+            ["Hadamard (1/√2)[[1, 1], [1, −1]]", "No: entry −1/√2 is negative", "Yes"],
+            ["[[1, ½], [0, ½]]", "Yes", "No"],
+            ["Phase S = [[1, 0], [0, i]]", "No: entry i is not real", "Yes"],
+          ],
+          "QuantumAtlas calculation.",
+        ),
+        p("The fair-coin matrix and the Hadamard matrix look alike: both turn a definite 0 into a 50/50 outcome. The difference appears when each is applied twice. The coin matrix squared is itself, [[½, ½], [½, ½]]: once randomised, the bit stays random. The Hadamard squared is the identity: the second H undoes the first. The Bit vs Qubit lesson works through that two-step example in detail; the rest of this lesson looks at other consequences of the same two rules."),
+      ],
+    },
+    {
+      id: "sqrtnot",
+      heading: "The square root of NOT",
+      blocks: [
+        p("Here is a concrete task that separates the two worlds. Find an operation M that, applied twice, acts as NOT: M² = X. Think of it as half a NOT."),
+        h3("No random process can do it"),
+        p("Write a general stochastic 2 × 2 matrix as M = [[a, b], [1 − a, 1 − b]] with a and b between 0 and 1. The top-left entry of M² is a² + b(1 − a). For M² to equal NOT, that entry must be 0. Both terms are non-negative, so both must vanish: a = 0 and b(1 − 0) = 0, giving b = 0. Then M = [[0, 0], [1, 1]], the constant-1 function, and its square is itself, not NOT. So no stochastic matrix squares to NOT."),
+        p("Intuitively, a random process that is applied twice and must end in a definite flipped state has no room for randomness in the middle: any probability spread after the first step cannot be gathered back up, because probabilities only add."),
+        h3("A quantum gate can"),
+        p("The matrix V = ½[[1 + i, 1 − i], [1 − i, 1 + i]] is unitary, and V² = [[0, 1], [1, 0]] = X. It can be built from familiar gates as V = H·S·H, since (HSH)² = H S² H = H Z H = X. Applied once to |0⟩, it gives ½(1 + i)|0⟩ + ½(1 − i)|1⟩: a 50/50 state with complex amplitudes. Applied again, the amplitudes on |0⟩ cancel and those on |1⟩ add."),
+        math([
+          "V|0⟩ = ½(1 + i)|0⟩ + ½(1 − i)|1⟩",
+          "V²|0⟩: amplitude of |0⟩ = ½(1 + i)·½(1 + i) + ½(1 − i)·½(1 − i) = ¼(2i) + ¼(−2i) = 0",
+          "        amplitude of |1⟩ = ½(1 − i)·½(1 + i) + ½(1 + i)·½(1 − i) = ¼·2 + ¼·2 = 1",
+        ]),
+        circuit({
+          title: "Half a NOT, twice",
+          n: 1,
+          cols: [[g.H(0)], [g.S(0)], [g.H(0)], [g.H(0)], [g.S(0)], [g.H(0)]],
+          shots: 1024,
+          predict: "H·S·H is half a NOT. Applying it twice starts from |0⟩. What is read out?",
+          explain: "Always 1. After one half-NOT the outcome would be 50/50; after two, the amplitudes interfere to give a definite flip. QuantumAtlas simulation.",
+        }),
+        circuit({
+          title: "Half a NOT, once",
+          n: 1,
+          cols: [[g.H(0)], [g.S(0)], [g.H(0)]],
+          shots: 1024,
+          predict: "Stop after one H·S·H. What does the measurement show?",
+          explain: "About half 0 and half 1. Measured at the midpoint it looks exactly like a coin; the hidden phases only show up in what happens next. QuantumAtlas simulation.",
+        }),
+      ],
+    },
+    {
+      id: "interference",
+      heading: "Interference: a phase you cannot see, then can",
+      blocks: [
+        p("The cleanest demonstration of interference is a three-step circuit: H, then a phase gate P(φ) = diag(1, e^{iφ}), then H again. The middle step changes nothing a measurement could detect: after H the qubit reads 0 or 1 with probability ½ whatever φ is. Yet the final probabilities depend strongly on φ."),
+        math([
+          "H P(φ) H |0⟩ = ½(1 + e^{iφ}) |0⟩ + ½(1 − e^{iφ}) |1⟩",
+          "P(read 0) = |½(1 + e^{iφ})|² = cos²(φ/2)",
+        ]),
+        table(
+          ["Phase φ", "P(read 0)", "P(read 1)", "Classical analogue (coin, nothing, coin)"],
+          [
+            ["0", "1", "0", "½, ½"],
+            ["π/3", "0.75", "0.25", "½, ½"],
+            ["π/2", "0.5", "0.5", "½, ½"],
+            ["π", "0", "1", "½, ½"],
+          ],
+          "QuantumAtlas calculation. The classical column replaces each H by a fair coin and the phase by doing nothing, since a probability vector has no phase to change.",
+        ),
+        p("In the classical version, two coin flips in a row leave a fair coin, and there is no place for φ to act. In the quantum version the two paths to each outcome carry amplitudes that add with a relative phase φ. At φ = 0 they add fully on 0 and cancel fully on 1; at φ = π the roles swap. This is the same arithmetic as two light waves meeting in phase or out of phase."),
+        circuit({
+          title: "H, phase π, H",
+          n: 1,
+          cols: [[g.H(0)], [g.Z(0)], [g.H(0)]],
+          shots: 1024,
+          predict: "Z is P(π). From the table, what should the shots show?",
+          explain: "Always 1: the paths to 0 cancel. With no Z in the middle the result would always be 0. QuantumAtlas simulation.",
+        }),
+        p("Quantum algorithms are built from this effect at scale. They arrange many paths so that the amplitudes for wrong answers cancel and those for right answers add. A probabilistic algorithm can only spread probability out or concentrate it by conditioning on what it has seen; it has no negative or complex weights with which to cancel."),
+      ],
+    },
+    {
+      id: "sampling",
+      heading: "Why randomised computations are easy to simulate",
+      blocks: [
+        p("The course points out that every stochastic matrix is a random choice of deterministic operations. That fact has a practical consequence. To simulate a randomised circuit on n bits, you do not need the 2ⁿ-entry probability vector at all. Start with one bit string, and at each step flip the coins the circuit calls for and apply the chosen deterministic operation. At the end you hold one bit string, drawn with exactly the right probability. Repeating gives a sample of outcomes, at a cost proportional to the number of gates per run, for any n."),
+        p("The same trick fails for quantum circuits. A single path through the circuit has an amplitude, not a probability, and the probability of an outcome is the squared magnitude of the sum of the amplitudes of all paths that lead to it. Paths cannot be sampled one at a time and then added up afterwards, because the squaring happens after the sum and some terms cancel. In the interferometer above, each of the two paths to outcome 1 at φ = 0 has a nonzero amplitude, ½ and −½, yet the outcome never happens."),
+        table(
+          ["Question", "Randomised classical circuit", "Quantum circuit"],
+          [
+            ["Can it be simulated by following one random path at a time?", "Yes: one bit string per run", "Not in general: path amplitudes must be summed before squaring"],
+            ["Memory needed by that simulation", "n bits", "Up to 2ⁿ complex amplitudes for a full state-vector simulation"],
+            ["Effect of applying a randomising step twice", "Stays random", "Can return to a definite state"],
+            ["Can two paths to an outcome cancel?", "No", "Yes"],
+          ],
+          "QuantumAtlas summary of the points above.",
+        ),
+        p("This is the core reason quantum computing might offer speed-ups that randomness alone cannot. It is not a proof that quantum computers are more powerful: special families of quantum circuits can be simulated efficiently, and later lessons cover them. But it shows where the extra power, if any, has to come from."),
+      ],
+    },
+    {
+      id: "measurement",
+      heading: "What measuring changes",
+      blocks: [
+        p("For probabilistic states, IBM's course makes a careful point: a probabilistic state describes knowledge, not necessarily something physical, and looking at the system changes our knowledge but not the system. A covered coin is already heads or tails; uncovering it only tells us which. Someone who did not look still describes it as (½, ½), and both descriptions are fine."),
+        p("Quantum measurement is different. The state |+⟩ is not secretly 0 or secretly 1. Measuring it does change what happens next, as this comparison shows."),
+        table(
+          ["Procedure starting from |+⟩", "Final P(read 0)"],
+          [
+            ["Apply H, then measure", "1"],
+            ["Measure, then apply H, then measure again", "½"],
+          ],
+          "QuantumAtlas calculation. H|+⟩ = |0⟩ exactly, but after a measurement the qubit is |0⟩ or |1⟩, and H turns either into a 50/50 state.",
+        ),
+        p("If |+⟩ were a covered coin, the extra look in the second row would change nothing, and both rows would agree. They do not. The intermediate measurement destroyed the relative phase between the two amplitudes, which is exactly the information that interference uses. The Measurement Basics lesson develops this further."),
+        circuit({
+          title: "|+⟩ through H: no intermediate look",
+          n: 1,
+          cols: [[g.H(0)], [g.H(0)]],
+          shots: 1024,
+          predict: "The first H makes |+⟩; the second H acts on it. What do the shots show?",
+          explain: "Always 0. Compare with the table's second row, where a measurement in the middle gives 50/50. QuantumAtlas simulation.",
+        }),
+      ],
+    },
+    {
+      id: "walk",
+      heading: "A random walk and a quantum walk",
+      blocks: [
+        p("A classical random walk on a line starts at position 0 and at each step moves left or right with a fair coin. Kempe's review of quantum random walks states the standard results: after T steps the variance is T, so the typical distance from the start is about √T, and the distribution is a bell curve peaked at the origin."),
+        p("The quantum walk replaces the coin with a qubit and the coin flip with a Hadamard gate. Each step applies H to the coin qubit and then shifts the walker left or right depending on the coin state. Nothing is measured until the end. Kempe's review describes the result: the variance grows as T², so the typical distance is of order T, the walk spreads quadratically faster, and the distribution is roughly uniform over the interval from −T/√2 to T/√2 instead of peaked at the origin."),
+        table(
+          ["Steps T", "Random walk: standard deviation", "Quantum walk: standard deviation", "Quantum walk: probability within ±√T of start"],
+          [
+            ["10", "3.16", "5.47", "0.22"],
+            ["50", "7.07", "27.07", "0.09"],
+            ["100", "10.0", "54.12", "0.07"],
+          ],
+          "QuantumAtlas simulation of the Hadamard walk on a line, starting at 0 with coin state (|↑⟩ + i|↓⟩)/√2, which gives a symmetric distribution.",
+        ),
+        p("After 100 steps the random walker is typically about 10 positions from the start and stays within ±10 with probability about 0.73. The quantum walker's standard deviation is about 54, and only 7% of its probability lies within ±10 of the start. The most likely positions are near ±68, close to the edge T/√2 ≈ 70.7 that the review describes, and 96% of the probability lies inside ±70.7."),
+        p("The quantum walk is not 'many random walks at once'. If it were, it would look like the bell curve. The distribution is pushed outwards because paths that wander back toward the middle interfere destructively. Kempe's review covers how this behaviour leads to quantum algorithms, and the site's Quantum Walks lesson goes further."),
+      ],
+    },
+    {
+      id: "deutsch",
+      heading: "A problem where one quantum query beats every classical strategy",
+      blocks: [
+        p("IBM's Fundamentals of Quantum Algorithms course presents Deutsch's problem. You are given a function f from one bit to one bit as a black box. The question is whether f is constant (f(0) = f(1)) or balanced (f(0) ≠ f(1)). The course states that every classical query algorithm that solves the problem correctly must query both bits, f(0) and f(1), while Deutsch's algorithm solves it with a single query."),
+        p("What about a randomised classical algorithm allowed only one query? It learns one value, say f(0) = 1. The other value is equally consistent with constant and balanced, since f(1) could be 1 or 0. Whatever it guesses, if each of the four possible functions is equally likely, it is right with probability exactly ½. Randomness does not help: no coin can reveal a bit it has not queried."),
+        table(
+          ["Strategy", "Queries", "Probability of a correct answer"],
+          [
+            ["Deterministic classical", "2", "1"],
+            ["Randomised classical", "1", "½ (when the four functions are equally likely)"],
+            ["Deutsch's algorithm", "1", "1"],
+          ],
+          "First and third rows from IBM's course; second row a QuantumAtlas calculation.",
+        ),
+        p("The course calls this a modest advantage, one query as opposed to two. It matters because it is clean: interference turns one query into knowledge of f(0) ⊕ f(1), a property of the function that no single classical value contains."),
+      ],
+    },
+    {
+      id: "mixture",
+      heading: "A coin inside a quantum computer: mixtures versus superpositions",
+      blocks: [
+        p("A quantum computer can hold classical uncertainty too. Suppose someone prepares |0⟩ or |1⟩ by flipping a fair coin and does not tell you which. That is a mixture, and it is described by the density matrix ρ = ½|0⟩⟨0| + ½|1⟩⟨1| = I/2. The superposition |+⟩ has density matrix |+⟩⟨+| = [[½, ½], [½, ½]]. Both have ½ on the diagonal, so both read 0 or 1 with probability ½ when measured directly."),
+        p("The off-diagonal entries are the difference. They record the relative phase between the amplitudes, and they are zero for the coin. Apply H to each, which acts on a density matrix as ρ ↦ HρH†:"),
+        table(
+          ["Starting state", "Density matrix", "After H", "P(read 0) after H"],
+          [
+            ["Coin mixture of |0⟩ and |1⟩", "[[½, 0], [0, ½]]", "[[½, 0], [0, ½]]", "½"],
+            ["Superposition |+⟩", "[[½, ½], [½, ½]]", "[[1, 0], [0, 0]]", "1"],
+          ],
+          "QuantumAtlas calculation in NumPy.",
+        ),
+        p("The coin mixture is unchanged by H: I/2 is unchanged by every unitary, which is a matrix form of 'once randomised, stays random'. The superposition becomes definite. Measuring |+⟩ in the middle of a circuit turns its density matrix into the coin mixture, which is why the measure-then-H procedure earlier gave ½. The Density Matrices lesson develops this language fully; for this lesson the point is that a quantum computer contains the probabilistic computer as the diagonal part of its description."),
+      ],
+    },
+    {
+      id: "randomness",
+      heading: "Quantum algorithms are still random",
+      blocks: [
+        p("Quantum does not mean deterministic. Most quantum algorithms end with a measurement whose outcome is random, and they are designed so that the right answer has high probability. Grover's search is a good example. Boyer, Brassard, Høyer and Tapp's analysis gives the amplitude of the marked item after j iterations as sin((2j + 1)θ), with sin²θ = 1/N for a single marked item among N. The success probability is therefore sin²((2j + 1)θ)."),
+        table(
+          ["N", "0 iterations", "1", "2", "3"],
+          [
+            ["4", "0.25", "1.0", "0.25", "0.25"],
+            ["8", "0.125", "0.7813", "0.9453", "0.3301"],
+            ["16", "0.0625", "0.4727", "0.9084", "0.9613"],
+          ],
+          "sin²((2j + 1)θ) with sin²θ = 1/N, evaluated by QuantumAtlas.",
+        ),
+        p("Two features stand out. For N = 8, two iterations give 94.5% and a third drops to 33%: too many steps overshoot, because amplitudes rotate rather than simply accumulate. A probabilistic search never behaves this way; more random guesses never lower the chance of having found the item. And for N = 1,024, 25 Grover iterations give a success probability of 0.9995, while 25 random classical queries find the item with probability only about 0.024. The quantum algorithm is still random, but its randomness is shaped by interference."),
+      ],
+    },
+    {
+      id: "estimation",
+      heading: "Estimating a probability: sampling versus amplitude estimation",
+      blocks: [
+        p("A large part of classical randomised computing is Monte Carlo estimation: run a random process many times and count how often something happens. If the true probability is a, the fraction observed after N runs has standard deviation √(a(1 − a)/N). The error falls as 1/√N, so each extra decimal digit costs a hundred times more runs."),
+        p("Quantum amplitude estimation, introduced by Brassard, Høyer, Mosca and Tapp, does better by using interference instead of counting. Their paper states that after M iterations the estimate is within 2π√(a(1 − a))/M + π²/M² of the true value with probability at least 8/π² ≈ 0.81. The error falls as 1/M, not 1/√M."),
+        table(
+          ["Target error for a = 0.5", "Classical runs for that standard deviation", "Amplitude-estimation iterations for that bound"],
+          [
+            ["0.03", "278", "about 108"],
+            ["0.01", "2,500", "about 318"],
+            ["0.001", "250,000", "about 3,145"],
+          ],
+          "Classical: N = a(1 − a)/ε². Quantum: smallest M with π/M + π²/M² ≤ ε. QuantumAtlas calculation. The two columns use different confidence levels (one standard deviation, about 68%, against at least 81%), so treat the comparison as approximate.",
+        ),
+        p("The gap is the quadratic speed-up the paper describes: roughly √N quantum iterations do the work of N classical samples. The Kinds of Quantum Speed-up lesson puts this in context. Note what the comparison counts: iterations of an algorithm run forwards and backwards on a quantum computer, against independent classical runs. Each quantum iteration is a longer circuit, and on noisy hardware the advantage shrinks."),
+      ],
+    },
+    {
+      id: "erasure",
+      heading: "Forgetting: what stochastic matrices can do and unitaries cannot",
+      blocks: [
+        p("The constant-0 function from the course's list, [[1, 1], [0, 0]], is a perfectly good stochastic matrix. It erases a bit: whatever went in, 0 comes out, and the input cannot be recovered. Randomised computing uses such steps constantly, for example to reset memory between runs."),
+        p("No unitary can erase. A unitary matrix is invertible (its inverse is U†), so its output always determines its input. That is why the quantum operations in a circuit, as opposed to the measurements and resets added around them, are all reversible, and why the Reversible Computation lesson matters for quantum computing. Discarding information in a quantum computer is done by measuring or resetting a qubit, which are not unitary operations, or by moving the unwanted information into an extra qubit that is later ignored."),
+        table(
+          ["Step", "Stochastic?", "Unitary?", "Reversible?"],
+          [
+            ["Reset a bit to 0", "Yes", "No", "No"],
+            ["Flip with probability ¼", "Yes ([[¾, ¼], [¼, ¾]])", "No", "No"],
+            ["NOT", "Yes", "Yes", "Yes"],
+            ["Hadamard", "No", "Yes", "Yes (H is its own inverse)"],
+          ],
+          "QuantumAtlas summary.",
+        ),
+      ],
+    },
+    {
+      id: "same",
+      heading: "What the two frameworks share",
+      blocks: [
+        p("It is easy to overstate the difference. Much of quantum information works exactly like probabilistic information, and the course stresses the common structure."),
+        ul(
+          "Both describe states as vectors indexed by classical states, written in the same Dirac notation.",
+          "Both describe operations as matrices and compositions as matrix products, with the order of multiplication reversed relative to the order of application.",
+          "Both give random classical outcomes when measured, with probabilities computed from the state vector.",
+          "Both include the classical reversible operations: permutation matrices are both stochastic and unitary.",
+          "A quantum computer can imitate any coin flip: apply H to a fresh |0⟩ and measure. So quantum computing includes randomised computing as a special case.",
+        ),
+        p("One more shared feature is easy to miss: both frameworks are linear. A stochastic matrix applied to a mixture of two probability vectors gives the same mixture of the two outputs, and a unitary applied to a superposition gives the same superposition of the outputs. Linearity is what made the no-cloning proof work, and it is also why neither framework allows an operation such as 'square every probability' or 'copy an unknown state'. Where the frameworks differ is in which linear maps are allowed and what kind of numbers they act on."),
+        p("The two rules that differ are small to state: amplitudes instead of probabilities, and unitary instead of stochastic matrices. Everything in this lesson, from the square root of NOT to the quantum walk, follows from them."),
+      ],
+    },
+    {
+      id: "code",
+      heading: "Checking it in NumPy",
+      blocks: [
+        math([
+          "import numpy as np",
+          "def is_stochastic(M): return np.all(np.isreal(M)) and np.all(np.real(M) >= 0) and np.allclose(np.sum(M, axis=0), 1)",
+          "def is_unitary(U):    return np.allclose(U.conj().T @ U, np.eye(len(U)))",
+          "H = np.array([[1, 1], [1, -1]]) / np.sqrt(2); S = np.diag([1, 1j]); X = np.array([[0, 1], [1, 0]])",
+          "coin = np.full((2, 2), 0.5)",
+          "is_stochastic(coin), is_unitary(coin)     # (True, False)",
+          "is_stochastic(H), is_unitary(H)           # (False, True)",
+          "np.allclose(coin @ coin, coin)            # True: still random after two flips",
+          "V = H @ S @ H",
+          "np.allclose(V @ V, X)                     # True: half a NOT",
+          "for phi in [0, np.pi/3, np.pi/2, np.pi]:",
+          "    out = H @ np.diag([1, np.exp(1j*phi)]) @ H @ np.array([1, 0])",
+          "    print(round(abs(out[0])**2, 4))       # 1.0, 0.75, 0.5, 0.0",
+        ]),
+        p("These lines reproduce the stochastic and unitary checks, the half-NOT and the interferometer table. The NumPy for Quantum Computing lesson explains each function used."),
+      ],
+    },
+    {
+      id: "worked",
+      heading: "Worked problems",
+      blocks: [
+        example(
+          "Problem 1: Is it stochastic, unitary, both or neither?",
+          "A = [[0.3, 0.6], [0.7, 0.4]], B = [[0, 1], [1, 0]], C = [[0.6, 0.8], [0.8, −0.6]].",
+          "A: columns sum to 1 and entries are non-negative, so stochastic; columns are not orthogonal (0.3·0.6 + 0.7·0.4 = 0.46), so not unitary.",
+          "B: a permutation, so both. C: entry −0.6 rules out stochastic; columns are orthonormal (0.36 + 0.64 = 1, 0.48 − 0.48 = 0), so unitary.",
+        ),
+        example(
+          "Problem 2: A biased coin twice",
+          "M = [[0.9, 0.2], [0.1, 0.8]] starting from 0.",
+          "After one step: (0.9, 0.1). After two: (0.9·0.9 + 0.2·0.1, 0.1·0.9 + 0.8·0.1) = (0.83, 0.17).",
+          "The probability of 0 only drifts. No stochastic matrix can bring it back to exactly 1 after spreading it, unless it spreads it nowhere.",
+        ),
+        example(
+          "Problem 3: Interferometer at φ = 2π/3",
+          "P(read 0) = cos²(π/3).",
+          "cos(π/3) = 0.5, so P(0) = 0.25 and P(1) = 0.75.",
+          "The classical analogue still gives ½ and ½.",
+        ),
+        example(
+          "Problem 4: Write the coin matrix as a mixture of deterministic operations",
+          "coin = [[½, ½], [½, ½]].",
+          "½·[[1, 1], [0, 0]] + ½·[[0, 0], [1, 1]]: half the time output constant 0, half the time constant 1.",
+          "Another decomposition: ½·identity + ½·NOT. A stochastic matrix can have several such decompositions.",
+        ),
+        example(
+          "Problem 5: Free parameters for 20 bits and 20 qubits",
+          "2²⁰ = 1,048,576.",
+          "Probability vector: 1,048,575 free reals. Quantum state: 2 × 1,048,576 − 2 = 2,097,150 free reals.",
+          "Same order of magnitude. The extra power is not in the count of numbers but in the signs and phases.",
+        ),
+        example(
+          "Problem 6: Randomised Deutsch with prior knowledge",
+          "Suppose you know f is constant with probability 0.7. You may make no queries.",
+          "Guess 'constant' and you are right with probability 0.7.",
+          "One classical query does not improve this: one value of f says nothing about whether the other matches. One quantum query (Deutsch's algorithm) gives certainty.",
+        ),
+        example(
+          "Problem 7: Quantum walk versus random walk at T = 200",
+          "Random walk standard deviation: √200 ≈ 14.1. The quantum walk's standard deviation grows in proportion to T; the table gives about 0.54T.",
+          "Estimate: 0.54 × 200 ≈ 108.",
+          "The ratio grows with T: about 1.7 at T = 10, 5.4 at T = 100 and about 7.7 at T = 200.",
+        ),
+        example(
+          "Problem 8: Which mixture does a measurement leave?",
+          "A qubit in (√3/2)|0⟩ + (1/2)|1⟩ is measured, and the result is not recorded.",
+          "Its density matrix becomes ¾|0⟩⟨0| + ¼|1⟩⟨1| = [[0.75, 0], [0, 0.25]]: the diagonal is kept and the off-diagonal entries (√3/4 ≈ 0.433 before) are set to zero.",
+          "Applying H afterwards gives P(read 0) = ½, whereas applying H to the unmeasured state gives (√3/2 + 1/2)²/2 ≈ 0.933.",
+        ),
+        example(
+          "Problem 9: Monte Carlo versus amplitude estimation at a = 0.1",
+          "Target error 0.01.",
+          "Classical: N = 0.1 × 0.9 / 0.0001 = 900 runs for one standard deviation.",
+          "Quantum bound: 2π × 0.3/M + π²/M² ≤ 0.01 needs M = 194. The quantum saving is smaller when a is near 0 or 1, because classical sampling is also more precise there.",
+        ),
+      ],
+    },
+    {
+      id: "mistakes",
+      heading: "Common mistakes",
+      blocks: [
+        table(
+          ["Mistake", "Correction"],
+          [
+            ["'A qubit in superposition is a coin that has not landed.'", "A coin's state is knowledge about a definite value; |+⟩ and |−⟩ give the same coin-like statistics but behave differently under H."],
+            ["'Quantum power comes from the exponential number of amplitudes.'", "Probability vectors are just as large. The difference is cancellation between amplitudes."],
+            ["'H is just a coin flip.'", "H² = I, while two coin flips leave a random bit."],
+            ["'A quantum walk is many classical walks in parallel.'", "Its distribution is not a bell curve; interference pushes it outwards."],
+            ["'Randomised algorithms are a weaker form of quantum algorithms.'", "They are a special case quantum computers can run; whether quantum adds power depends on the problem."],
+            ["'Measuring a qubit just reveals its value.'", "Measurement changes later statistics, as the |+⟩ example shows."],
+          ],
+        ),
+      ],
+    },
+    {
+      id: "practice",
+      heading: "Practice questions",
+      blocks: [
+        check(
+          ["What two properties define a probability vector?", "Non-negative real entries that sum to 1."],
+          ["What two properties define a quantum state vector?", "Complex entries whose absolute values squared sum to 1."],
+          ["Which matrices are both stochastic and unitary?", "Permutation matrices."],
+          ["Is the Hadamard matrix stochastic?", "No: it has a negative entry."],
+          ["Why can no stochastic matrix square to NOT?", "The top-left entry of M² is a² + b(1 − a) ≥ 0, which forces a = b = 0, and then M² ≠ NOT."],
+          ["Give a unitary that squares to X.", "H·S·H = ½[[1 + i, 1 − i], [1 − i, 1 + i]]."],
+          ["What is P(read 0) for H P(φ) H |0⟩?", "cos²(φ/2)."],
+          ["Why can a randomised circuit be simulated with n bits of memory?", "Each stochastic step is a random choice of deterministic operations, so one random path at a time gives correct samples."],
+          ["What does measuring a probabilistic state change, according to IBM's course?", "Our knowledge, not the system."],
+          ["Starting from |+⟩, what is P(0) after H, and after measure-then-H?", "1 and ½."],
+          ["How does a random walk's standard deviation grow with T? A quantum walk's?", "As √T; in proportion to T."],
+          ["After 100 steps, roughly where are a quantum walk's most likely positions?", "Near ±68, close to ±T/√2 ≈ ±70.7."],
+          ["How many queries does every classical algorithm need for Deutsch's problem?", "Two."],
+          ["With one query, what success probability can a randomised classical algorithm guarantee for uniformly random f?", "½."],
+          ["What density matrix describes a fair coin's choice of |0⟩ or |1⟩?", "I/2."],
+          ["What does H do to I/2?", "Nothing: I/2 is unchanged by every unitary."],
+          ["For Grover with N = 8, what is the success probability after 2 and after 3 iterations?", "About 0.945 and 0.330."],
+          ["Can more random classical guesses ever lower the chance of having found an item?", "No; only quantum amplitudes can overshoot."],
+          ["How does the Monte Carlo error fall with the number of runs N? The amplitude-estimation error with iterations M?", "As 1/√N; as 1/M."],
+          ["Why can no unitary erase a bit?", "Unitaries are invertible, so the output determines the input."],
+        ),
+      ],
+    },
+  ],
+  refs: [
+    { title: "Basics of quantum information: Single systems, classical information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/classical-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked: probability vectors and their two properties; measurement changes knowledge, not the system; the four deterministic functions on a bit; stochastic matrices, their two properties and the example [[1, ½], [0, ½]] as ½·identity + ½·constant-0; every stochastic matrix as a random choice of deterministic operations; composition as matrix product." },
+    { title: "Basics of quantum information: Single systems, quantum information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked: the two properties of quantum state vectors; Euclidean norm; |+⟩ and |−⟩ equal under standard-basis measurement but different under operations; unitary matrices as the norm-preserving maps; a matrix is both stochastic and unitary if and only if it is a permutation matrix." },
+    { title: "Fundamentals of quantum algorithms: Deutsch's algorithm", url: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked that every classical query algorithm must query both f(0) and f(1), that Deutsch's algorithm uses one query, and the description 'one query as opposed to two'." },
+    { title: "Tight bounds on quantum searching", url: "https://arxiv.org/abs/quant-ph/9605034", publisher: "M. Boyer, G. Brassard, P. Høyer, A. Tapp, Fortschritte der Physik 46, 493 (1998), arXiv:quant-ph/9605034", note: "Opened 10 December 2026 (PDF). Checked the amplitudes k_j = sin((2j + 1)θ) with sin²θ = 1/N for one marked item, and sin²θ = t/N for t marked items." },
+    { title: "Quantum Amplitude Amplification and Estimation", url: "https://arxiv.org/abs/quant-ph/0005055", publisher: "G. Brassard, P. Høyer, M. Mosca, A. Tapp, arXiv:quant-ph/0005055", note: "Opened 10 December 2026 (abstract and PDF). Checked the estimation bound 2π√(a(1 − a))/M + π²/M² with probability at least 8/π², and the quadratic speed-up language." },
+    { title: "Quantum random walks: an introductory overview", url: "https://arxiv.org/abs/quant-ph/0303081", publisher: "J. Kempe, Contemporary Physics 44, 307 (2003), arXiv:quant-ph/0303081", note: "Opened 10 December 2026 (abstract and PDF). Checked: classical walk variance T; quantum walk U = S·(C ⊗ I); quantum variance scaling as T², spreading quadratically faster and roughly uniformly over [−T/√2, T/√2]." },
+  ],
+};
