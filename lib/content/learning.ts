@@ -121,6 +121,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Shots, expectation values, binomial shot noise, error bars, shot budgets, joint and conditional distributions and readout correction.",
         available: true,
       },
+      {
+        slug: "vectors-and-inner-products",
+        title: "Vectors and Inner Products",
+        summary: "Norms, the complex inner product, orthonormal bases, measurement in any basis, Gram-Schmidt, Cauchy-Schwarz and the Helstrom limit on telling states apart.",
+        available: true,
+      },
     ],
   },
   {
