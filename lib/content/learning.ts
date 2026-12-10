@@ -242,6 +242,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Probability vectors vs amplitudes, stochastic vs unitary matrices, the square root of NOT, interference, sampling, a quantum walk after 100 steps and Deutsch's problem.",
         available: true,
       },
+      {
+        slug: "measurement-basics",
+        title: "Measurement Basics",
+        summary: "The Born rule and collapse, measuring in other bases, partial measurement, shots, tomography from three bases, mid-circuit measurement and readout error with a worked correction.",
+        available: true,
+      },
     ],
   },
   {
