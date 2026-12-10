@@ -230,6 +230,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "A side-by-side comparison of classical and quantum information units.",
         available: true,
       },
+      {
+        slug: "no-cloning-theorem",
+        title: "The No-Cloning Theorem",
+        summary: "Two proofs, what a CNOT really copies, the 1982 history, the optimal 5/6 cloner checked in NumPy, and what no-cloning means for QKD, error correction and teleportation.",
+        available: true,
+      },
     ],
   },
   {
