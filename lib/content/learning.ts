@@ -290,6 +290,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Big data and I/O, slow arithmetic, quadratic speed-ups, NP-complete problems, read-out, copying and storage, with published resource numbers.",
         available: true,
       },
+      {
+        slug: "qubit-types-at-a-glance",
+        title: "Qubit Types at a Glance",
+        summary: "Superconducting, ion, neutral-atom, spin, photonic and topological qubits compared with reported gate errors, speeds and coherence.",
+        available: true,
+      },
     ],
   },
   {
