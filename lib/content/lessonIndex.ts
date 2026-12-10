@@ -29,6 +29,7 @@ import { probabilityLesson } from "./lessons/probability-and-random-variables-fo
 import { vectorsLesson } from "./lessons/vectors-and-inner-products";
 import { matricesLesson } from "./lessons/matrices-as-operators";
 import { eigenLesson } from "./lessons/eigenvalues-and-eigenvectors";
+import { diracLesson } from "./lessons/dirac-notation";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -104,6 +105,7 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "dirac-notation": diracLesson,
   "eigenvalues-and-eigenvectors": eigenLesson,
   "matrices-as-operators": matricesLesson,
   "vectors-and-inner-products": vectorsLesson,

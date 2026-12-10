@@ -139,6 +139,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Characteristic polynomials, eigen-data of every standard gate, diagonalisation, the spectral theorem, measurement outcomes, ground energies, degeneracy and eigenphases.",
         available: true,
       },
+      {
+        slug: "dirac-notation",
+        title: "Dirac Notation",
+        summary: "Kets, bras, brackets, ket-bras, projectors, completeness, matrix elements, dagger rules, multi-qubit labels, measurement and a NumPy translation table.",
+        available: true,
+      },
     ],
   },
   {
