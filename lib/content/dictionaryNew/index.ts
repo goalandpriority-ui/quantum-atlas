@@ -280,6 +280,18 @@ import { openqasm } from "./openqasm";
 import { qir } from "./qir";
 import { stim } from "./stim";
 
+// Batch 38: simulators, compilers and measurement
+import { stateVectorSimulator } from "./stateVectorSimulator";
+import { tensorNetworkSimulator } from "./tensorNetworkSimulator";
+import { stabilizerSimulator } from "./stabilizerSimulator";
+import { matrixProductState } from "./matrixProductState";
+import { quantumCompiler } from "./quantumCompiler";
+import { circuitOptimization } from "./circuitOptimization";
+import { noiseModel } from "./noiseModel";
+import { shots } from "./shots";
+import { expectationValue } from "./expectationValue";
+import { parameterShiftRule } from "./parameterShiftRule";
+
 export const addedTerms: DictionaryTerm[] = [
   complexNumber, innerProduct, outerProduct, orthonormalBasis, computationalBasis,
   hermitianOperator, projector, commutator, spectralTheorem, matrixExponential,
@@ -329,4 +341,6 @@ export const addedTerms: DictionaryTerm[] = [
   atomicClock, quantumMagnetometer, quantumGravimeter,
   quantumIllumination, heisenbergLimit, standardQuantumLimit, quantumImaging, shotNoise,
   quantumFisherInformation, machZehnderInterferometer, openqasm, qir, stim,
+  stateVectorSimulator, tensorNetworkSimulator, stabilizerSimulator, matrixProductState,
+  quantumCompiler, circuitOptimization, noiseModel, shots, expectationValue, parameterShiftRule,
 ];
