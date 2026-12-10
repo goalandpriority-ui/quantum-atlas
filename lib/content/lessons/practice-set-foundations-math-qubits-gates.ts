@@ -28,8 +28,8 @@ export const practiceFoundationsLesson: Lesson = {
     { slug: "practice-set-algorithms", title: "Practice Set 2: Quantum Algorithms" },
     { slug: "practice-problem-set", title: "Practice Problem Set" },
   ],
-  checkedOn: "December 3, 2026",
-  refsNote: "All answers are my own numerical calculations. No external source was needed for this set beyond standard definitions of the gates.",
+  checkedOn: "December 10, 2026",
+  refsNote: "All answers are QuantumAtlas numerical calculations. The definitions of states, gates and tensor products they rely on were checked on 10 December 2026 against the sources below.",
   sections: [
     {
       id: "states",
@@ -247,5 +247,10 @@ export const practiceFoundationsLesson: Lesson = {
     },
   ],
   refs: [
+    { title: "Basics of quantum information: Single systems, Quantum information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked quantum state vectors, the Euclidean-norm condition, unitary operations and the standard single-qubit gates used in the problems." },
+    { title: "Basics of quantum information: Multiple systems, Quantum information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked tensor products of state vectors, Bell states and multi-qubit operations." },
+    { title: "HGate", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.HGate", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. The Hadamard matrix used in the solutions." },
+    { title: "CXGate", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.CXGate", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. Checked the CNOT matrix and the note that Qiskit uses the little-endian convention (higher qubit indices more significant), which is the bit order used for the answers." },
+    { title: "numpy.kron", url: "https://numpy.org/doc/stable/reference/generated/numpy.kron.html", publisher: "NumPy documentation", note: "Opened 10 December 2026. Checked the block structure and index rule of the Kronecker product used to build multi-qubit vectors and matrices." },
   ],
 };

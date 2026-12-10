@@ -28,8 +28,8 @@ export const practiceAlgorithmsLesson: Lesson = {
     { slug: "practice-set-hardware-physics-qiskit", title: "Practice Set 3: Hardware, Physics and Qiskit" },
     { slug: "practice-problem-set", title: "Practice Problem Set" },
   ],
-  checkedOn: "December 3, 2026",
-  refsNote: "All results are my own calculations. The Grover formula sin²((2k+1)θ) with θ = arcsin(1/√N) is the standard one; I did not open a source for it in this session,. I evaluated it directly in code and did not run a separate simulation of Grover’s circuit for this set.",
+  checkedOn: "December 10, 2026",
+  refsNote: "All results are QuantumAtlas calculations. The Grover success formula sin²((2k+1)θ) with sin²θ = t/N (θ = arcsin(1/√N) for one marked item) was checked on 10 December 2026 against the Boyer–Brassard–Høyer–Tapp paper listed below, and was evaluated directly in code; no separate simulation of Grover's circuit was run for this set. Every source below was opened on 10 December 2026.",
   sections: [
     {
       id: "grover",
@@ -245,5 +245,11 @@ export const practiceAlgorithmsLesson: Lesson = {
     },
   ],
   refs: [
+    { title: "A fast quantum mechanical algorithm for database search", url: "https://arxiv.org/abs/quant-ph/9605043", publisher: "L. K. Grover, arXiv:quant-ph/9605043", note: "Opened 10 December 2026. Abstract: an item among N is found in O(√N) steps, against about N/2 classical look-ups for a 50% chance." },
+    { title: "Tight bounds on quantum searching", url: "https://arxiv.org/abs/quant-ph/9605034", publisher: "M. Boyer, G. Brassard, P. Høyer, A. Tapp, arXiv:quant-ph/9605034", note: "Opened 10 December 2026. PDF: after j iterations the marked amplitude is sin((2j + 1)θ) with sin²θ = t/N for t marked items, the formula used for the Grover problems." },
+    { title: "Quantum Algorithms Revisited", url: "https://arxiv.org/abs/quant-ph/9708016", publisher: "R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, arXiv:quant-ph/9708016", note: "Opened 10 December 2026. Abstract: several quantum algorithms (including Deutsch–Jozsa) viewed as instances of quantum phase estimation." },
+    { title: "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer", url: "https://arxiv.org/abs/quant-ph/9508027", publisher: "P. W. Shor, arXiv:quant-ph/9508027", note: "Opened 10 December 2026. Abstract: factoring and discrete logarithms in a number of steps polynomial in the input size on a quantum computer." },
+    { title: "A Quantum Approximate Optimization Algorithm", url: "https://arxiv.org/abs/1411.4028", publisher: "E. Farhi, J. Goldstone, S. Gutmann, arXiv:1411.4028", note: "Opened 10 December 2026. Abstract: depth parameter p, quality improving with p; for p = 1 on 3-regular graphs the cut is at least 0.6924 times the optimum." },
+    { title: "A variational eigenvalue solver on a quantum processor", url: "https://arxiv.org/abs/1304.3061", publisher: "A. Peruzzo et al., arXiv:1304.3061", note: "Opened 10 December 2026. Abstract: the variational approach combining a small quantum processor with classical optimisation, as an alternative to phase estimation." },
   ],
 };

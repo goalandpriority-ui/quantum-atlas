@@ -28,9 +28,8 @@ export const practiceLesson: Lesson = {
     { slug: "quantum-teleportation-lesson", title: "Quantum Teleportation" },
   ],
   next: [],
-  checkedOn: "December 2, 2026",
-  refsNote:
-    "This page opens no new sources. All arithmetic was computed by me in Python with numpy. The physical facts used (the 0.16 dB/km fibre loss figure, the surface-code qubit count 2d² − 1, the error-suppression factor Λ = 2.14 and the BB84 25% error) are taken from the earlier lessons, where their sources are listed. I did not re-verify them here.",
+  checkedOn: "December 10, 2026",
+  refsNote: "This page's arithmetic was computed in Python with NumPy (QuantumAtlas calculation). On 10 December 2026 the physical facts it uses were re-checked against the primary sources below: the 0.16 dB/km fibre loss (Yin et al. abstract), the surface-code count 2d² − 1 and the suppression factor Λ = 2.14 (Google Quantum AI paper), and the 25% disagreement rate caused by an intercept-and-resend eavesdropper (Bennett and Brassard's BB84 paper).",
   sections: [
     {
       id: "how",
@@ -297,5 +296,10 @@ export const practiceLesson: Lesson = {
   ],
   refs: [
     { title: "Course lessons referenced by this problem set", url: "https://quantumatlas.in/learn", publisher: "QuantumAtlas Learning Centre", note: "Sources for the underlying facts are listed at the end of each lesson. No new external sources are used on this page." },
+    { title: "Satellite-based entanglement distribution over 1200 kilometers", url: "https://arxiv.org/abs/1707.01339", publisher: "J. Yin et al., arXiv:1707.01339 (Science 2017)", note: "Opened 10 December 2026. Abstract: compares with direct transmission through the best commercial telecom fibres with a loss of 0.16 dB/km." },
+    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "Google Quantum AI and collaborators, arXiv:2408.13687", note: "Opened 10 December 2026. Abstract: logical error suppressed by Λ = 2.14 ± 0.02 per increase of code distance by two; 101-qubit distance-7 code with 0.143% error per cycle. PDF: a distance-d code uses 2d² − 1 physical qubits (49 data plus 48 measure qubits at d = 7, plus 4 leakage-removal qubits)." },
+    { title: "Quantum cryptography: Public key distribution and coin tossing", url: "https://arxiv.org/abs/2003.06557", publisher: "C. H. Bennett and G. Brassard, arXiv:2003.06557 (reprint of the 1984 paper)", note: "Opened 10 December 2026. PDF: an eavesdropper who measures and resends every photon in the rectilinear basis induces disagreements in 1/4 of the photons later re-measured in the original basis." },
+    { title: "A fast quantum mechanical algorithm for database search", url: "https://arxiv.org/abs/quant-ph/9605043", publisher: "L. K. Grover, arXiv:quant-ph/9605043", note: "Opened 10 December 2026. Abstract: an item among N is found in O(√N) steps, against about N/2 classical look-ups for a 50% chance." },
+    { title: "Basics of quantum information: Single systems, Quantum information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked quantum state vectors, the Euclidean-norm condition, unitary operations and the standard single-qubit gates used in the problems." },
   ],
 };

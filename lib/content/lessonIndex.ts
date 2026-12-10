@@ -31,6 +31,15 @@ import { matricesLesson } from "./lessons/matrices-as-operators";
 import { eigenLesson } from "./lessons/eigenvalues-and-eigenvectors";
 import { diracLesson } from "./lessons/dirac-notation";
 import { unitaryHermitianLesson } from "./lessons/unitary-and-hermitian-matrices";
+import { changeOfBasisLesson } from "./lessons/change-of-basis";
+import { kroneckerLesson } from "./lessons/kronecker-products-by-hand";
+import { trigRotationsLesson } from "./lessons/trigonometry-for-rotations";
+import { binaryBooleanLesson } from "./lessons/binary-numbers-and-boolean-logic";
+import { reversibleLesson } from "./lessons/reversible-computation";
+import { bigOLesson } from "./lessons/big-o-and-complexity-basics";
+import { modularLesson } from "./lessons/modular-arithmetic";
+import { fourierSeriesLesson } from "./lessons/fourier-series-introduction";
+import { numpyQuantumLesson } from "./lessons/numpy-for-quantum-computing";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -106,6 +115,15 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "numpy-for-quantum-computing": numpyQuantumLesson,
+  "fourier-series-introduction": fourierSeriesLesson,
+  "modular-arithmetic": modularLesson,
+  "big-o-and-complexity-basics": bigOLesson,
+  "reversible-computation": reversibleLesson,
+  "binary-numbers-and-boolean-logic": binaryBooleanLesson,
+  "trigonometry-for-rotations": trigRotationsLesson,
+  "kronecker-products-by-hand": kroneckerLesson,
+  "change-of-basis": changeOfBasisLesson,
   "unitary-and-hermitian-matrices": unitaryHermitianLesson,
   "dirac-notation": diracLesson,
   "eigenvalues-and-eigenvectors": eigenLesson,

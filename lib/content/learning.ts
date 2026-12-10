@@ -98,9 +98,27 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "trigonometry-for-rotations",
+        title: "Trigonometry for Rotations",
+        summary: "Radians, rotation matrices, half angles in RX, RY and RZ, choosing angles for target probabilities, atan2 and over-rotation errors.",
+        available: true,
+      },
+      {
+        slug: "binary-numbers-and-boolean-logic",
+        title: "Binary Numbers and Boolean Logic",
+        summary: "Binary and hex, bit order in Qiskit results, two's complement, Boolean identities, XOR and parity, and how NOT, XOR and AND become X, CNOT and Toffoli.",
+        available: true,
+      },
+      {
         slug: "probability-and-random-variables-for-quantum-computing",
         title: "Probability and Random Variables for Quantum Computing",
         summary: "Shots, expectation values, binomial shot noise, error bars, shot budgets, joint and conditional distributions and readout correction.",
+        available: true,
+      },
+      {
+        slug: "linear-algebra-for-quantum-computing",
+        title: "Linear Algebra for Quantum Computing",
+        summary: "Vectors, matrices, and complex numbers — the mathematical language quantum computing is written in.",
         available: true,
       },
       {
@@ -134,9 +152,9 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
-        slug: "linear-algebra-for-quantum-computing",
-        title: "Linear Algebra for Quantum Computing",
-        summary: "Vectors, matrices, and complex numbers — the mathematical language quantum computing is written in.",
+        slug: "change-of-basis",
+        title: "Change of Basis",
+        summary: "Coordinates, basis-change matrices, operators as B†AB, and measuring in the X, Y, tilted and Bell bases.",
         available: true,
       },
       {
@@ -149,6 +167,42 @@ export const learningLevels: LearningLevel[] = [
         slug: "multi-qubit-systems-tensor-products",
         title: "Multi-Qubit Systems & Tensor Products",
         summary: "How individual qubits mathematically combine into the larger systems that make quantum computing powerful.",
+        available: true,
+      },
+      {
+        slug: "kronecker-products-by-hand",
+        title: "Kronecker Products by Hand",
+        summary: "Computing multi-qubit vectors and gate matrices by hand: index rule, mixed products, CNOT as a sum, product tests and qubit order.",
+        available: true,
+      },
+      {
+        slug: "reversible-computation",
+        title: "Reversible Computation",
+        summary: "Why quantum circuits must be reversible: Toffoli and Fredkin, the y ⊕ f(x) oracle form, garbage and uncomputation, and Landauer's kT ln 2.",
+        available: true,
+      },
+      {
+        slug: "big-o-and-complexity-basics",
+        title: "Big-O and Complexity Basics",
+        summary: "Input size in bits, the Big-O definition with constants, growth tables, costs of arithmetic and factoring, polynomial vs exponential, circuit depth and Grover query counts.",
+        available: true,
+      },
+      {
+        slug: "modular-arithmetic",
+        title: "Modular Arithmetic",
+        summary: "Remainders, Z_N, Euclid and modular inverses, Euler's theorem, repeated squaring, orders, the Chinese remainder theorem, toy RSA and the reduction from factoring to order finding.",
+        available: true,
+      },
+      {
+        slug: "fourier-series-introduction",
+        title: "Fourier Series: An Introduction",
+        summary: "Building periodic functions from waves: coefficients by orthogonality, the square wave, Parseval, the DFT in NumPy and how the QFT exposes a period.",
+        available: true,
+      },
+      {
+        slug: "numpy-for-quantum-computing",
+        title: "NumPy for Quantum Computing",
+        summary: "State vectors, gates, kron and qubit order, sampling shots, eigh, partial traces and a small simulator checked against Qiskit, all run in NumPy.",
         available: true,
       },
     ],

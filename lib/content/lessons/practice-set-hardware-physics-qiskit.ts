@@ -30,8 +30,8 @@ export const practiceHardwareLesson: Lesson = {
     { slug: "practice-set-algorithms", title: "Practice Set 2" },
     { slug: "from-simulator-to-real-hardware", title: "From Simulator to Real Hardware" },
   ],
-  checkedOn: "December 3, 2026",
-  refsNote: "All answers are my own calculations or simulations. The decoherence and error-accumulation models are simplified textbook-style models, and I did not check them against data from any specific device.",
+  checkedOn: "December 10, 2026",
+  refsNote: "All answers are QuantumAtlas calculations or simulations. The decoherence and error-accumulation models are simplified models and were not checked against data from any specific device. The bit order, the purity, entropy and fidelity formulas, the density-matrix conditions and the surface-code threshold idea were checked on 10 December 2026 against the sources below.",
   sections: [
     {
       id: "qiskit",
@@ -268,5 +268,10 @@ export const practiceHardwareLesson: Lesson = {
     },
   ],
   refs: [
+    { title: "CXGate", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.CXGate", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. Checked the CNOT matrix and the note that Qiskit uses the little-endian convention (higher qubit indices more significant), which is the bit order used for the answers." },
+    { title: "EstimatorOptions", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/options-estimator-options", publisher: "Qiskit IBM Runtime documentation", note: "Opened 10 December 2026. Checked the default_precision and default_shots options that relate shot counts to the precision of expectation values." },
+    { title: "Quantum information (qiskit.quantum_info)", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. Checked the definitions used for purity Tr[ρ²], von Neumann entropy −Tr[ρ log ρ] and state fidelity F(ρ₁, ρ₂) = (Tr√(√ρ₁ ρ₂ √ρ₁))²." },
+    { title: "General formulation of quantum information: Density matrix basics", url: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked the two conditions for a density matrix: unit trace and positive semidefiniteness." },
+    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "Google Quantum AI and collaborators, arXiv:2408.13687", note: "Opened 10 December 2026. Abstract: logical error suppressed by Λ = 2.14 ± 0.02 per increase of code distance by two; 101-qubit distance-7 code with 0.143% error per cycle. PDF: a distance-d code uses 2d² − 1 physical qubits (49 data plus 48 measure qubits at d = 7, plus 4 leakage-removal qubits)." },
   ],
 };

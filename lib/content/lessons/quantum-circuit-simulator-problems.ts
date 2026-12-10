@@ -31,7 +31,7 @@ export const simulatorProblemsLesson: Lesson = {
     { slug: "from-simulator-to-real-hardware", title: "From Simulator to Real Hardware" },
     { slug: "common-beginner-mistakes", title: "Common Beginner Mistakes" },
   ],
-  checkedOn: "December 2026",
+  checkedOn: "December 10, 2026",
   refsNote: "All numerical answers were computed in this project with a NumPy state-vector simulator, or from standard formulas stated in the text. Qiskit code shown is not run.",
   sections: [
     {
@@ -268,5 +268,11 @@ export const simulatorProblemsLesson: Lesson = {
       ],
     },
   ],
-  refs: [],
+  refs: [
+    { title: "numpy.kron", url: "https://numpy.org/doc/stable/reference/generated/numpy.kron.html", publisher: "NumPy documentation", note: "Opened 10 December 2026. Checked the block structure and index rule of the Kronecker product used to build multi-qubit vectors and matrices." },
+    { title: "numpy.einsum", url: "https://numpy.org/doc/stable/reference/generated/numpy.einsum.html", publisher: "NumPy documentation", note: "Opened 10 December 2026. Used for applying a gate to one axis of a reshaped state vector." },
+    { title: "numpy.matmul", url: "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html", publisher: "NumPy documentation", note: "Opened 10 December 2026. Matrix product used by the state-vector simulator." },
+    { title: "Statevector", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.quantum_info.Statevector", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. The Qiskit class that the page's simulator results can be compared with." },
+    { title: "CXGate", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.CXGate", publisher: "Qiskit API documentation, IBM", note: "Opened 10 December 2026. Checked the CNOT matrix and the note that Qiskit uses the little-endian convention (higher qubit indices more significant), which is the bit order used for the answers." },
+  ],
 };
