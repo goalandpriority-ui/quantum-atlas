@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumGate: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "A gate is a unitary matrix",
@@ -124,9 +124,11 @@ export const quantumGate: Partial<DictionaryTerm> = {
     { label: "Lesson: quantum gates", href: "/learn/quantum-gates" },
   ],
   sources: [
-    { label: "D. Deutsch, “Quantum computational networks,” Proceedings of the Royal Society A (1989)", note: "Defined the quantum circuit model. Cited from memory." },
-    { label: "A. Barenco et al., “Elementary gates for quantum computation,” Physical Review A 52 (1995)", note: "One-qubit gates plus CNOT are universal; gate counts for Toffoli and controlled gates. Cited from memory." },
-    { label: "C. M. Dawson and M. A. Nielsen, “The Solovay–Kitaev algorithm” (2005)", note: "An accessible account of the Solovay–Kitaev theorem. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 11 Dec 2026. One-qubit gates together with the two-qubit XOR (CNOT) can build any unitary on any number of qubits; the paper counts the gates needed for Toffoli-type and other controlled gates.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "C. M. Dawson and M. A. Nielsen, “The Solovay–Kitaev algorithm”, arXiv:quant-ph/0505030 (2005)", note: "Opened 11 Dec 2026. Compiles any one-qubit gate into gates from a fixed finite set to accuracy ε, with a sequence of O(log^3.97(1/ε)) gates found in O(log^2.71(1/ε)) time.", href: "https://arxiv.org/abs/quant-ph/0505030" },
+    { label: "D. Gottesman, “The Heisenberg representation of quantum computers”, arXiv:quant-ph/9807006 (1998)", note: "Opened 11 Dec 2026. Tracks how Pauli operators evolve instead of states; the stabilizer operations it covers produce entanglement but fall short of full quantum computing power (the Gottesman–Knill theorem).", href: "https://arxiv.org/abs/quant-ph/9807006" },
     { label: "QuantumAtlas worked-example check", note: "All matrices and numbers on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };

@@ -3,7 +3,7 @@ import type { DictionaryTerm } from "../dictionary";
 // Numbers recomputed with NumPy on 8 Dec 2026. Example values are round illustrative
 // numbers, not figures for a particular device; device figures are on hardware pages.
 export const t1T2Times: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "Two numbers, two kinds of loss",
@@ -105,9 +105,8 @@ export const t1T2Times: Partial<DictionaryTerm> = {
     { label: "Hardware database: published T1 and T2 values with sources", href: "/hardware" },
   ],
   sources: [
-    { label: "F. Bloch, “Nuclear induction,” Physical Review 70 (1946)", note: "The Bloch equations that define T1 and T2. Cited from memory." },
-    { label: "E. L. Hahn, “Spin echoes,” Physical Review 80 (1950)", note: "The spin echo. Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits,” Applied Physics Reviews (2019)", note: "Practical description of T1, T2*, T2E and their measurement. Cited from memory." },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Density matrix basics”", note: "Opened 11 Dec 2026. Diagonal entries are the probabilities of a standard basis measurement; off-diagonal entries describe superposition and relative phase; pure states are ρ = |ψ⟩⟨ψ|.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics" },
     { label: "QuantumAtlas worked-example check", note: "All numbers on this page were recomputed in NumPy on 8 December 2026, including a Monte Carlo check of the idle-fidelity formula." },
   ],
 };
