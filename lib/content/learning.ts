@@ -320,6 +320,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Feynman, Deutsch, BB84 in Bangalore, Shor and Grover, error correction, the first qubits, the cloud, NISQ, Sycamore, logical qubits and the 2025 Nobel Prize, each from an opened source.",
         available: true,
       },
+      {
+        slug: "classical-gates-and-circuits-recap",
+        title: "Classical Gates and Circuits, a Recap",
+        summary: "Truth tables, NAND universality, size and depth, adders with exact gate counts, Shannon's counting bound, circuit families, and how Toffoli turns any classical circuit into a quantum one.",
+        available: true,
+      },
     ],
   },
   {
