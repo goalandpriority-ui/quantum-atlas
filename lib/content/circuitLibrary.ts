@@ -292,7 +292,7 @@ export const examples: CircuitExample[] = [
     ],
     expected: "Eight outcomes, each about 12.5% in the shot histogram.",
     tryThis: ["Increase the shots to 4096 and see the counts even out.", "Use fewer shots and see how uneven small samples look.", "Add an X on one qubit to bias the first bit."],
-    links: [{ label: "Superposition example", href: "/circuit-builder/examples#superposition" }, { label: "Hype cycle: random numbers", href: "/hype-cycle/atomic-clocks-and-quantum-random-numbers" }],
+    links: [{ label: "Superposition example", href: "/circuit-builder/examples#superposition" }, { label: "Hype cycle: random numbers", href: "/hype-cycle#atomic-clocks-and-quantum-random-numbers" }],
     faq: [{ q: "Can I use this for passwords or keys?", a: "No. This simulator is not a source of secure randomness." }],
   },
 ];

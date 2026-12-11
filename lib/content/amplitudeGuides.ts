@@ -358,7 +358,7 @@ export const guides: AmpGuide[] = [
       },
     ],
     tryIt: [
-      { label: "Hype cycle: quantum finance and optimisation", href: "/hype-cycle/quantum-finance-optimization" },
+      { label: "Hype cycle: quantum finance and optimisation", href: "/hype-cycle#quantum-finance-optimization" },
       { label: "Industry: finance", href: "/industries/finance" },
       { label: "Algorithm page: Quantum Monte Carlo integration", href: "/algorithms/quantum-monte-carlo-integration" },
     ],

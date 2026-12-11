@@ -502,7 +502,7 @@ export const guides: BosonGuide[] = [
     ],
     tryIt: [
       { label: "Lab: the Many photons tab, the divergence line", href: "/boson-sampling-lab" },
-      { label: "Hype cycle: random circuit sampling advantage", href: "/hype-cycle/random-circuit-sampling-advantage" },
+      { label: "Hype cycle: random circuit sampling advantage", href: "/hype-cycle#random-circuit-sampling-advantage" },
       { label: "Research: classical algorithm for Gaussian boson sampling, 2024", href: "/research/oh-classical-algorithm-gaussian-boson-sampling-2024" },
     ],
     faq: [

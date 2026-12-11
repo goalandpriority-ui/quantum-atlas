@@ -171,7 +171,7 @@ export default function Page() {
           <li><Link href="/quantum-noise-lab" className="text-quantum hover:underline">Quantum Noise Lab</Link></li>
           <li><Link href="/hhl-linear-systems-lab" className="text-quantum hover:underline">HHL Linear Systems Lab</Link></li>
           <li><Link href="/myths/quantum-supremacy-means-better-than-classical" className="text-quantum hover:underline">Myth: supremacy means better than classical</Link></li>
-          <li><Link href="/hype-cycle/random-circuit-sampling-advantage" className="text-quantum hover:underline">Hype cycle: random circuit sampling</Link></li>
+          <li><Link href="/hype-cycle#random-circuit-sampling-advantage" className="text-quantum hover:underline">Hype cycle: random circuit sampling</Link></li>
           <li><Link href="/dictionary/quantum-advantage" className="text-quantum hover:underline">Dictionary: quantum advantage</Link></li>
           <li><Link href="/future/quantum-advantage-2030-future" className="text-quantum hover:underline">Quantum advantage in 2030?</Link></li>
         </ul>

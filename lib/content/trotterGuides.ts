@@ -422,7 +422,7 @@ export const guides: TrotterGuide[] = [
     tryIt: [
       { label: "Research: Low and Chuang, optimal Hamiltonian simulation", href: "/research/low-chuang-optimal-hamiltonian-simulation-2017" },
       { label: "People: Seth Lloyd", href: "/people/seth-lloyd" },
-      { label: "Hype cycle: fault-tolerant chemistry and materials", href: "/hype-cycle/fault-tolerant-chemistry-and-materials" },
+      { label: "Hype cycle: fault-tolerant chemistry and materials", href: "/hype-cycle#fault-tolerant-chemistry-and-materials" },
     ],
     faq: [
       { q: "Is Trotter obsolete?", a: "No. It is simple, needs no extra qubits, and is still competitive at modest accuracy. Other methods win at high accuracy." },

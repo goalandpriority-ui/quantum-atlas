@@ -184,7 +184,7 @@ export default function Page() {
           <li><Link href="/dictionary/quantum-annealing" className="text-quantum hover:underline">Dictionary: quantum annealing</Link></li>
           <li><Link href="/research/kadowaki-nishimori-quantum-annealing-1998" className="text-quantum hover:underline">Research: Kadowaki and Nishimori, 1998</Link></li>
           <li><Link href="/research/johnson-quantum-annealing-manufactured-spins-2011" className="text-quantum hover:underline">Research: quantum annealing with manufactured spins</Link></li>
-          <li><Link href="/hype-cycle/quantum-annealing" className="text-quantum hover:underline">Hype cycle: quantum annealing</Link></li>
+          <li><Link href="/hype-cycle#quantum-annealing" className="text-quantum hover:underline">Hype cycle: quantum annealing</Link></li>
         </ul>
       </section>
 

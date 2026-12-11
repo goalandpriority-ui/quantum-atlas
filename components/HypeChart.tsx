@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import {
   hypeItems,
   phaseInfo,
@@ -168,9 +167,9 @@ export default function HypeChart() {
             </div>
           ))}
         </div>
-        <Link href={`/hype-cycle/${selected.slug}`} className="text-sm text-quantum hover:underline">
-          → Full assessment: claims vs evidence, sources, what would change our view
-        </Link>
+        <a href={`#${selected.slug}`} className="text-sm text-quantum hover:underline">
+          → Full assessment below: claims vs evidence, sources, what would change our view
+        </a>
       </div>
 
       <ol className="grid sm:grid-cols-2 gap-2 text-sm">

@@ -128,8 +128,8 @@ export default function Page() {
         <ul className="grid sm:grid-cols-2 gap-2 text-sm">
           <li><Link href="/dictionary/quantum-random-number-generator" className="text-quantum hover:underline">Dictionary: Quantum random number generator</Link></li>
           <li><Link href="/future/quantum-randomness-future" className="text-quantum hover:underline">Future: Quantum randomness</Link></li>
-          <li><Link href="/hype-cycle/certified-randomness" className="text-quantum hover:underline">Hype cycle: Certified randomness</Link></li>
-          <li><Link href="/hype-cycle/atomic-clocks-and-quantum-random-numbers" className="text-quantum hover:underline">Hype cycle: Atomic clocks and quantum random numbers</Link></li>
+          <li><Link href="/hype-cycle#certified-randomness" className="text-quantum hover:underline">Hype cycle: Certified randomness</Link></li>
+          <li><Link href="/hype-cycle#atomic-clocks-and-quantum-random-numbers" className="text-quantum hover:underline">Hype cycle: Atomic clocks and quantum random numbers</Link></li>
           <li><Link href="/myths/quantum-random-numbers-required-for-security" className="text-quantum hover:underline">Myth: Quantum random numbers are required for security</Link></li>
           <li><Link href="/circuit-builder/examples#random-number-generator" className="text-quantum hover:underline">Circuit Builder: random number generator</Link></li>
           <li><Link href="/e91-qkd-lab" className="text-quantum hover:underline">E91 and CHSH Key Distribution Lab</Link></li>

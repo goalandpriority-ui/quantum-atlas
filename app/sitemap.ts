@@ -9,7 +9,6 @@ import { researchPapers } from "@/lib/content/research";
 import { learningLevels } from "@/lib/content/learning";
 import { courses } from "@/lib/content/courses";
 import { people } from "@/lib/content/people";
-import { hypeItems } from "@/lib/content/hypeCycle";
 import { readiness } from "@/lib/content/industryReadiness";
 import { guides as groverGuides } from "@/lib/content/groverGuides";
 import { guides as entangleGuides } from "@/lib/content/entangleGuides";
@@ -291,13 +290,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const hypePages = hypeItems.map((h) => ({
-    url: `${BASE_URL}/hype-cycle/${h.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
-
   const groverPages = groverGuides.map((g) => ({
     url: `${BASE_URL}/grovers-builder/${g.slug}`,
     lastModified: now,
@@ -525,7 +517,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...learnPages,
     ...coursePages,
     ...peoplePages,
-    ...hypePages,
     ...readinessPages,
     ...groverPages,
     ...entanglePages,

@@ -415,7 +415,7 @@ export const guides: RcsGuide[] = [
     tryIt: [
       { label: "Lab: Memory and time", href: "/random-circuit-sampling-lab" },
       { label: "Research: Tindall et al., tensor-network simulation, 2024", href: "/research/tindall-tensor-network-eagle-kicked-ising-2024" },
-      { label: "Hype cycle: random circuit sampling advantage", href: "/hype-cycle/random-circuit-sampling-advantage" },
+      { label: "Hype cycle: random circuit sampling advantage", href: "/hype-cycle#random-circuit-sampling-advantage" },
     ],
     faq: [
       { q: "How many qubits can a laptop simulate exactly?", a: "Around the mid-twenties with a state vector, depending on memory. The lab handles up to twelve in the browser." },

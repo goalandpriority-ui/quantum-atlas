@@ -185,7 +185,7 @@ export default function Page() {
           <li><Link href="/research/arute-quantum-supremacy-2019" className="text-quantum hover:underline">Research: Arute et al., 2019</Link></li>
           <li><Link href="/research/boixo-characterizing-supremacy-2018" className="text-quantum hover:underline">Research: Boixo et al., 2018</Link></li>
           <li><Link href="/research/aharonov-noisy-random-circuit-sampling-2023" className="text-quantum hover:underline">Research: noisy random circuit sampling</Link></li>
-          <li><Link href="/hype-cycle/random-circuit-sampling-advantage" className="text-quantum hover:underline">Hype cycle: random circuit sampling</Link></li>
+          <li><Link href="/hype-cycle#random-circuit-sampling-advantage" className="text-quantum hover:underline">Hype cycle: random circuit sampling</Link></li>
           <li><Link href="/myths/quantum-supremacy-means-better-than-classical" className="text-quantum hover:underline">Myth: supremacy means better than classical</Link></li>
           <li><Link href="/boson-sampling-lab" className="text-quantum hover:underline">Boson Sampling Lab</Link></li>
           <li><Link href="/future/quantum-advantage-2030-future" className="text-quantum hover:underline">Quantum advantage in 2030?</Link></li>
