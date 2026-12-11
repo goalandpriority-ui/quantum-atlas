@@ -40,6 +40,23 @@ import { bigOLesson } from "./lessons/big-o-and-complexity-basics";
 import { modularLesson } from "./lessons/modular-arithmetic";
 import { fourierSeriesLesson } from "./lessons/fourier-series-introduction";
 import { numpyQuantumLesson } from "./lessons/numpy-for-quantum-computing";
+import { noCloningLesson } from "./lessons/no-cloning-theorem";
+import { quantumVsProbabilisticLesson } from "./lessons/quantum-vs-probabilistic-computing";
+import { measurementBasicsLesson } from "./lessons/measurement-basics";
+import { computationalBasisLesson } from "./lessons/the-computational-basis";
+import { blochSphereLesson } from "./lessons/the-bloch-sphere";
+import { circuitModelLesson } from "./lessons/circuit-model-overview";
+import { kindsOfSpeedupLesson } from "./lessons/kinds-of-quantum-speedup";
+import { nisqEraLesson } from "./lessons/the-nisq-era";
+import { advantageVsSupremacyLesson } from "./lessons/quantum-advantage-vs-supremacy";
+import { badAtLesson } from "./lessons/what-quantum-computers-are-bad-at";
+import { qubitTypesLesson } from "./lessons/qubit-types-at-a-glance";
+import { dictionaryTourLesson } from "./lessons/a-tour-of-the-dictionary-and-glossary";
+import { classicalGatesRecapLesson } from "./lessons/classical-gates-and-circuits-recap";
+import { historyLesson } from "./lessons/a-short-history-of-quantum-computing";
+import { readingAbstractLesson } from "./lessons/reading-a-quantum-computing-paper-abstract";
+import { applicationsMapLesson } from "./lessons/quantum-applications-map";
+import { unitsScalesLesson } from "./lessons/units-scales-and-numbers";
 import { linearAlgebraLesson } from "./lessons/linear-algebra-for-quantum-computing";
 import { mathOfAQubitLesson } from "./lessons/the-math-of-a-qubit";
 import { tensorLesson } from "./lessons/multi-qubit-systems-tensor-products";
@@ -115,6 +132,23 @@ export const lessons: Record<string, Lesson> = {
   "linear-algebra-for-quantum-computing": linearAlgebraLesson,
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
+  "qubit-types-at-a-glance": qubitTypesLesson,
+  "a-tour-of-the-dictionary-and-glossary": dictionaryTourLesson,
+  "classical-gates-and-circuits-recap": classicalGatesRecapLesson,
+  "a-short-history-of-quantum-computing": historyLesson,
+  "reading-a-quantum-computing-paper-abstract": readingAbstractLesson,
+  "quantum-applications-map": applicationsMapLesson,
+  "units-scales-and-numbers": unitsScalesLesson,
+  "what-quantum-computers-are-bad-at": badAtLesson,
+  "quantum-advantage-vs-supremacy": advantageVsSupremacyLesson,
+  "the-nisq-era": nisqEraLesson,
+  "kinds-of-quantum-speedup": kindsOfSpeedupLesson,
+  "circuit-model-overview": circuitModelLesson,
+  "the-bloch-sphere": blochSphereLesson,
+  "the-computational-basis": computationalBasisLesson,
+  "measurement-basics": measurementBasicsLesson,
+  "quantum-vs-probabilistic-computing": quantumVsProbabilisticLesson,
+  "no-cloning-theorem": noCloningLesson,
   "numpy-for-quantum-computing": numpyQuantumLesson,
   "fourier-series-introduction": fourierSeriesLesson,
   "modular-arithmetic": modularLesson,
