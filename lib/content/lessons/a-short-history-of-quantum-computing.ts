@@ -1,0 +1,408 @@
+import type { Lesson } from "../lessonTypes";
+import { p, h3, ul, ol, example, callout, diagram, table, check } from "../lessonBuild";
+
+export const historyLesson: Lesson = {
+  slug: "a-short-history-of-quantum-computing",
+  level: 1,
+  levelTitle: "Foundations",
+  title: "A Short History of Quantum Computing, From Feynman to Today",
+  seoTitle: "A Short History of Quantum Computing: Feynman 1982, Deutsch 1985, BB84 in Bangalore, Shor and Grover, Error Correction, the First Qubits, the Cloud, NISQ, Sycamore, Logical Qubits, Willow and the 2025 Nobel Prize",
+  description:
+    "The history of quantum computing told through the papers and announcements that shaped it, each opened for this lesson: Feynman's 1982 article, Deutsch's universal quantum computer, BB84 (first published in Bangalore in 1984), Shor's and Grover's algorithms, the fault-tolerance results of 1996 and 1997, the first superconducting qubit and NMR factoring of 15, surface codes, IBM's five-qubit cloud machine in 2016, Preskill's NISQ, Sycamore and Jiuzhang, 48 logical qubits, Google's below-threshold memory, Quantum Echoes and the 2025 Nobel Prize in Physics.",
+  intro: [
+    "Quantum computing is younger than the personal computer. Its founding ideas date from the early 1980s, its famous algorithms from the mid-1990s, and its first working qubits from the turn of the century. Almost everything you read in today's news builds on a few dozen papers written in that period.",
+    "Knowing that history makes the news easier to read. You can tell which claims are new and which are restatements of results from the 1990s, why error correction gets so much attention, and why every claim of quantum advantage is followed by a classical response. This lesson tells the story in seven periods, each anchored to papers and announcements that were opened for this lesson.",
+    "The story is selective. A full history would need many more names, countries and laboratories. The aim here is to give you a frame that the rest of the Learning Centre can hang on, with real sources you can open yourself.",
+  ],
+  youWillLearn: [
+    "Why Feynman and Deutsch are treated as the starting points of the field.",
+    "How quantum cryptography began, in a paper first published at a conference in Bangalore.",
+    "What Shor's and Grover's algorithms changed in the mid-1990s.",
+    "Why the error-correction and fault-tolerance results of 1995 to 1997 matter so much.",
+    "How hardware moved from single qubits to cloud machines, sampling experiments and logical qubits.",
+    "How the field's own language changed: NISQ, supremacy, advantage, below threshold, verifiable.",
+    "Which recurring patterns help you judge new announcements.",
+  ],
+  prerequisites: [
+    { slug: "what-is-quantum-computing", title: "What Is Quantum Computing?" },
+  ],
+  next: [
+    { slug: "classical-gates-and-circuits-recap", title: "Classical Gates and Circuits, a Recap" },
+    { slug: "quantum-advantage-vs-supremacy", title: "Quantum Advantage vs Quantum Supremacy" },
+  ],
+  checkedOn: "December 11, 2026",
+  refsNote:
+    "Each paper, abstract or announcement below was opened on 11 December 2026, and the note on each says what was checked there. Where only a publisher's citation page could be opened, the lesson describes the paper through another opened source and says so. The framing into periods, the summaries and the arithmetic were written for this site.",
+  sections: [
+    {
+      id: "why-history",
+      heading: "Why a history lesson belongs in Foundations",
+      blocks: [
+        p("It is tempting to skip history in a technical subject. In quantum computing that would be a mistake, for three reasons."),
+        ol(
+          "The core ideas are still the ones from the 1980s and 1990s. Shor's factoring algorithm, Grover's search algorithm and the threshold theorem for fault tolerance all date from 1994 to 1997, and they still define what people expect quantum computers to do.",
+          "The field has a habit of strong claims followed by careful corrections. Knowing earlier rounds of that cycle helps you read the current one calmly.",
+          "Many terms you meet every day (universal quantum computer, fault tolerance, NISQ, quantum supremacy, below threshold) were introduced in specific papers. Reading those papers tells you what the terms were meant to mean.",
+        ),
+        diagram("qc-timeline", "Selected milestones from Feynman's 1982 article to Google's 2025 Quantum Echoes announcement. Dates are for the first public paper or announcement."),
+        p("The periods used below are a teaching device. Real research does not stop and start at neat boundaries, and several threads (algorithms, error correction, hardware, cryptography) run in parallel throughout."),
+      ],
+    },
+    {
+      id: "feynman",
+      heading: "1981 to 1982: Feynman asks whether nature can be simulated",
+      blocks: [
+        p("Richard Feynman's article 'Simulating physics with computers' appeared in the International Journal of Theoretical Physics, volume 21, pages 467 to 488, in June 1982. The publisher's record shows it was received in May 1981. It is one of the most often cited starting points for the field."),
+        p("Its central question is whether ordinary computers can efficiently simulate quantum physics, and its suggestion is that a computer built from quantum parts might do better. Many later papers state the debt directly. The 2022 assessment by Lee and co-authors of quantum chemistry, for example, opens its abstract by noting that the idea of using quantum mechanical devices to simulate other quantum systems is commonly ascribed to Feynman."),
+        callout("A note on this source", "The publisher's page for Feynman's article could be opened, but the article itself is behind a paywall, so this lesson describes it through its citation record and through later papers that summarize it. That is a common situation with older papers; say so when you rely on a summary."),
+        p("Feynman's idea matters for two reasons. First, it pointed to the application that many researchers still consider the most natural: simulating molecules and materials. Second, it framed quantum computing as a question about physics and computation together, which is why the field has always needed both physicists and computer scientists."),
+      ],
+    },
+    {
+      id: "deutsch",
+      heading: "1985: Deutsch defines a universal quantum computer",
+      blocks: [
+        p("David Deutsch's paper 'Quantum theory, the Church-Turing principle and the universal quantum computer' was published in the Proceedings of the Royal Society of London A, volume 400, pages 97 to 117, in 1985; the paper records that it was received on 13 July 1984."),
+        p("Deutsch's abstract makes an unusual move. It argues that underlying the Church-Turing hypothesis, the computer-science idea that a universal machine can compute anything computable, there is an implicit physical assertion. He restates it as a physical principle, that every finitely realizable physical system can be perfectly simulated by a universal model computing machine, and then describes a quantum generalization of Turing machines. In the paper he writes that this establishes the sense in which his machine Q is a universal quantum computer."),
+        p("Why it matters: Feynman asked whether quantum systems could be simulated; Deutsch gave a precise model of a quantum computer that computer scientists could reason about. Most later complexity theory of quantum computation descends from models of this kind."),
+        table(
+          ["", "Feynman 1982", "Deutsch 1985"],
+          [
+            ["Starting question", "Can classical computers simulate quantum physics efficiently?", "What does the Church-Turing principle mean physically?"],
+            ["Main contribution", "Proposal that quantum systems could simulate quantum systems", "A formal universal quantum computer"],
+            ["Journal", "International Journal of Theoretical Physics 21", "Proceedings of the Royal Society A 400"],
+            ["Audience", "Physicists", "Physicists and computer scientists"],
+          ],
+        ),
+      ],
+    },
+    {
+      id: "bb84",
+      heading: "1984: quantum cryptography begins, in Bangalore",
+      blocks: [
+        p("While the idea of a quantum computer was taking shape, a related idea was already published. Charles Bennett and Gilles Brassard presented 'Quantum cryptography: Public key distribution and coin tossing' at the International Conference on Computers, Systems and Signal Processing in Bangalore, India, in 1984, on pages 175 to 179 of its proceedings. The protocol it describes is now called BB84."),
+        p("The abstract says that the uncertainty principle gives rise to cryptographic phenomena that ordinary transmission media cannot achieve, and describes a way to distribute random key information between two users with the assurance that it remains unknown to anyone else. Because the original proceedings were hard to find, the authors later posted a scan to arXiv (arXiv:2003.06557, in March 2020), and a freshly typeset version appeared in Theoretical Computer Science in 2014 for the paper's 30th anniversary."),
+        callout("Two different quantum technologies", "BB84 does not need a quantum computer. It needs the ability to send and measure single quantum states. Quantum key distribution and quantum computing share ideas and history, but they are different technologies with different timelines."),
+        p("For readers in India, BB84 is a nice detail of the field's history: one of its founding papers was first published at a conference in Bangalore."),
+      ],
+    },
+    {
+      id: "algorithms",
+      heading: "1994 to 1996: the algorithms that made it matter",
+      blocks: [
+        p("Through the late 1980s and early 1990s, quantum computing was mainly a theoretical curiosity. That changed with Peter Shor's factoring algorithm. Shor's results circulated as a technical report in 1994 (DIMACS technical report 94-37, 'Algorithms for Quantum Computation: Discrete Log and Factoring'), and the full paper was posted to arXiv as quant-ph/9508027 on 31 August 1995, with a revised version in January 1996."),
+        p("The abstract begins by noting that a digital computer is generally believed to be an efficient universal computing device, able to simulate any physical computing device with at most a polynomial increase in time, and then says that this may not be true when quantum mechanics is taken into consideration. The paper gives polynomial-time quantum algorithms for factoring and discrete logarithms, two problems at the heart of widely used public-key cryptography."),
+        p("In 1996, Lov Grover posted 'A fast quantum mechanical algorithm for database search' (quant-ph/9605043, 31 May 1996). Its abstract uses the image of a phone directory: a desired entry can be found in only O(√N) steps, and the algorithm is within a small constant factor of the fastest possible quantum algorithm for the task."),
+        table(
+          ["Algorithm", "Year posted", "Problem", "Speed-up compared with classical"],
+          [
+            ["Shor", "1994 report, 1995 arXiv", "Factoring and discrete logarithms", "Polynomial time where the best known classical methods are much slower"],
+            ["Grover", "1996", "Unstructured search", "O(√N) steps instead of about N"],
+          ],
+        ),
+        example(
+          "How big is a square-root speed-up?",
+          "For N = 10⁶ items, a classical search checks up to 10⁶ items; Grover needs on the order of √(10⁶) = 10³ steps.",
+          "For N = 10¹², the numbers are 10¹² and 10⁶.",
+          "The gain grows with N, but each quantum step is far slower and noisier than a classical one, which is why the applications map lesson treats Grover's speed-up with caution. QuantumAtlas arithmetic.",
+        ),
+        p("These two algorithms gave the field its lasting public identity: a threat to today's cryptography and a general-purpose speed-up for search. Both claims are real and both carry fine print, which later lessons explore in detail."),
+      ],
+    },
+    {
+      id: "error-correction",
+      heading: "1995 to 1997: error correction makes it plausible",
+      blocks: [
+        p("Shor's algorithm created an obvious objection. Quantum states are fragile; any real device makes errors; and quantum information cannot simply be copied to make backups, as the no-cloning theorem shows. Without a way to correct errors, a long quantum computation seemed impossible."),
+        p("The answer came quickly. In January 1996, Andrew Steane posted 'Multiple particle interference and quantum error correction' (quant-ph/9601029). Its abstract says a quantum channel can recover from arbitrary decoherence of a number of qubits, and concludes that quantum computation can be made free of errors in the presence of physically realistic levels of decoherence."),
+        p("In November 1996, Dorit Aharonov and Michael Ben-Or posted 'Fault Tolerant Quantum Computation with Constant Error' (quant-ph/9611025). Their abstract explains that earlier fault-tolerance results needed the error probability to shrink as the computation grew, and shows instead that computation is possible when the error probability is below some constant threshold. For the explicit codes they present, that threshold is about 10⁻⁶."),
+        p("In July 1997, Alexei Kitaev posted 'Fault-tolerant quantum computation by anyons' (quant-ph/9707021). Its abstract describes computing by moving excitations around each other, so that the computation is fault-tolerant by its physical nature. Kitaev's ideas are a root of the surface code, the error-correcting code most hardware groups pursue today."),
+        callout("The threshold idea in one sentence", "If every physical operation fails with probability below a certain threshold, then adding more physical qubits to each logical qubit makes the logical qubit better rather than worse. Everything in modern error-correction experiments is a test of that sentence."),
+        example(
+          "Why the threshold number moved",
+          "Aharonov and Ben-Or's explicit codes reached a threshold of about 10⁻⁶ in 1996.",
+          "Google's 2024 abstract reports surface code memories operating below threshold on current hardware.",
+          "Current two-qubit errors, such as the average 1.84 × 10⁻³ reported for the 2023 trapped-ion processor later in this lesson, are about 1,800 times larger than 10⁻⁶ (1.84 × 10⁻³ ÷ 10⁻⁶ ≈ 1,840).",
+          "So the threshold that matters for today's codes must sit far above the 1996 figure. The gap reflects decades of better codes and analysis, not a change in the basic idea. QuantumAtlas arithmetic.",
+        ),
+      ],
+    },
+    {
+      id: "first-hardware",
+      heading: "1999 to 2001: the first qubits and the first factoring",
+      blocks: [
+        p("Theory had run well ahead of experiment. The late 1990s and early 2000s produced the first convincing demonstrations that real devices could hold and control quantum information."),
+        h3("A superconducting qubit, 1999"),
+        p("Yasunobu Nakamura, Yuri Pashkin and Jaw-Shen Tsai reported 'Coherent control of macroscopic quantum states in a single-Cooper-pair box' (arXiv:cond-mat/9904003, April 1999; published in Nature). Their device was a small superconducting electrode connected to a reservoir through a Josephson junction, forming an artificial two-level system. A short voltage pulse drove coherent evolution, and the abstract concludes that the results demonstrate coherent operation and measurement of a quantum state of a single two-level system. This is a direct ancestor of the superconducting qubits used by Google and IBM today."),
+        h3("Factoring 15 with NMR, 2001"),
+        p("Lieven Vandersypen, Isaac Chuang and colleagues reported 'Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance' (arXiv:quant-ph/0112176, December 2001; published in Nature). They used seven spin-1/2 nuclei in a single molecule as qubits, manipulated with room-temperature liquid-state NMR, and implemented the simplest instance of Shor's algorithm: factoring N = 15 into 3 and 5."),
+        p("The abstract is a model of honest scope. It notes that the approach could in principle scale, but states plainly that such scalability is not implied by the present work. Two decades later, headlines about factoring small numbers still need the same caution."),
+        table(
+          ["Experiment", "Platform", "What it showed", "What it did not show"],
+          [
+            ["Nakamura, Pashkin, Tsai 1999", "Superconducting Cooper-pair box", "Coherent control and measurement of one two-level system", "Gates between qubits or long coherence"],
+            ["Vandersypen et al. 2001", "Seven nuclear spins, liquid NMR", "Shor's algorithm factoring 15", "A scalable path to large numbers"],
+          ],
+        ),
+      ],
+    },
+    {
+      id: "surface-codes",
+      heading: "2012: surface codes become the plan",
+      blocks: [
+        p("In the 2000s and early 2010s, researchers turned the threshold idea into concrete engineering plans. A widely used summary is 'Surface codes: Towards practical large-scale quantum computation' by Austin Fowler, Matteo Mariantoni, John Martinis and Andrew Cleland (arXiv:1208.0928, August 2012; Physical Review A 86, 032324). Its abstract presents itself as an introduction to surface code quantum computing, including how to complete the set of gates needed for a universal quantum computer."),
+        p("The surface code suited superconducting hardware well because it needs only nearest-neighbour interactions on a two-dimensional grid. When you read about Google's distance-7 memory or IBM's error-correction roadmap, you are reading about descendants of this plan. One of the paper's authors, John Martinis, later led Google's 2019 Sycamore experiment and shared the 2025 Nobel Prize in Physics."),
+      ],
+    },
+    {
+      id: "cloud",
+      heading: "2016: quantum computers on the cloud",
+      blocks: [
+        p("For most of its history, quantum hardware was available only inside a few laboratories. On 4 May 2016, IBM announced the IBM Quantum Experience, which let anyone run circuits on a five-qubit superconducting processor over the internet. IBM's press release quoted Arvind Krishna calling the moment 'the birth of quantum cloud computing'."),
+        p("Ten years later, an IBM blog post by Robert Davis dated 4 May 2026 looked back on the launch. It recalls that the first cloud processor had just five qubits, and that the original announcement anticipated up to 100-qubit devices by 2026."),
+        p("Cloud access changed who could learn the subject. Students and engineers anywhere, including in India, could write a circuit, send it to real hardware and see the noise for themselves. It also created a new kind of claim: that a company's machine is 'available' to users, which says nothing by itself about how good it is. The units lesson explains how to read quality metrics such as quantum volume and gate fidelity."),
+      ],
+    },
+    {
+      id: "nisq",
+      heading: "2018: Preskill names the NISQ era",
+      blocks: [
+        p("By 2017, devices with tens of qubits were being built, but none could run Shor's algorithm on a useful scale. John Preskill gave the period a name in 'Quantum Computing in the NISQ era and beyond' (arXiv:1801.00862, January 2018; Quantum 2, 79, 2018)."),
+        p("NISQ stands for Noisy Intermediate-Scale Quantum. Preskill's abstract says that quantum computers with 50 to 100 qubits may be able to perform tasks beyond today's classical computers, but that noise in quantum gates will limit the size of quantum circuits that can be executed reliably. It suggests NISQ devices will be useful tools for exploring many-body quantum physics, that a 100-qubit computer will not change the world right away, and that the community should keep working towards fully fault-tolerant quantum computing."),
+        p("The term spread quickly and is still in use. Its value is that it separates two questions that headlines often merge: what noisy machines can do now, and what error-corrected machines might do later. The NISQ era lesson in this level goes further."),
+      ],
+    },
+    {
+      id: "supremacy",
+      heading: "2019 to 2020: supremacy, advantage and the classical response",
+      blocks: [
+        p("On 23 October 2019, Google's research blog post by John Martinis and Sergio Boixo announced that its 54-qubit Sycamore processor, running random circuits on 53 qubits, had performed the target computation in 200 seconds, and estimated that the world's fastest supercomputer would need 10,000 years for a similar output. The full results were published in Nature."),
+        p("Two days earlier, IBM researchers led by Edwin Pednault had posted arXiv:1910.09534, arguing that with secondary storage the Summit supercomputer could simulate such circuits in a matter of days. Their paper gives an estimate of 2.55 days for the 53-qubit, 20-cycle circuit. The reading-abstracts lesson works through this exchange in detail."),
+        p("In December 2020, a team led from the University of Science and Technology of China, with Han-Sen Zhong as first author and Jian-Wei Pan as corresponding author, reported 'Quantum computational advantage using photons' (arXiv:2012.01625; Science 370, 1460). Their experiment, often called Jiuzhang, sent 50 squeezed states into a 100-mode interferometer read by 100 detectors, saw up to 76 output photon clicks in an output space of dimension 10³⁰, and reported a sampling rate 10¹⁴ times faster than the best known classical simulation on supercomputers."),
+        table(
+          ["Experiment", "Platform", "Task", "Claimed gap"],
+          [
+            ["Sycamore, 2019", "Superconducting, 53 qubits used", "Random circuit sampling", "200 s against an estimated 10,000 years"],
+            ["Jiuzhang, 2020", "Photons, 100 modes", "Gaussian boson sampling", "Sampling rate 10¹⁴ times faster than best known classical simulation"],
+          ],
+        ),
+        p("Both experiments chose tasks designed to be hard for classical computers rather than useful in themselves. Both drew classical responses. The pattern of claim, classical rebuttal and improved claim is now a normal part of the field, which is why the term 'quantum advantage' is usually paired with careful wording about which classical method is beaten."),
+      ],
+    },
+    {
+      id: "logical-qubits",
+      heading: "2023 to 2024: from physical qubits to logical qubits",
+      blocks: [
+        p("After 2020, attention shifted from raw sampling to error correction: building logical qubits from many physical ones and showing they improve as they grow."),
+        ul(
+          "In May 2023, S. A. Moses and co-authors described a race-track trapped-ion processor (arXiv:2305.03828; Physical Review X), initially operated with 32 qubits, with an average two-qubit gate infidelity of 1.84(5) × 10⁻³, quantum volume 2¹⁶ and a 32-qubit GHZ state.",
+          "In December 2023, Dolev Bluvstein and co-authors reported a 'Logical quantum processor based on reconfigurable atom arrays' (arXiv:2312.03982; DOI in Nature). Using neutral atoms with up to 280 physical qubits, they ran sampling circuits with up to 48 logical qubits, operated 40 colour-code qubits, and improved two-qubit logic as the surface code distance grew from 3 to 7.",
+          "In August 2024, Google posted 'Quantum error correction below the surface code threshold' (arXiv:2408.13687; Nature). A 101-qubit distance-7 surface code memory reached 0.143% error per cycle, errors fell by a factor of 2.14 with each step in distance, and the logical memory outlived its best physical qubit by a factor of 2.4.",
+        ),
+        p("Google's December 2024 announcement of the Willow chip, by Hartmut Neven, described these error-correction results together with a random circuit sampling benchmark finished in under five minutes, against an estimated 10²⁵ years for a leading supercomputer."),
+        callout("What changed in this period", "Earlier milestones were about individual qubits or hard sampling tasks. These are about the structure needed for long computations: logical qubits that improve with size. That is the shift from the NISQ question to the fault-tolerance question."),
+      ],
+    },
+    {
+      id: "pqc",
+      heading: "2024: the cryptographic response becomes official",
+      blocks: [
+        p("Shor's 1994 algorithm took thirty years to produce its biggest practical effect, and that effect came from classical engineers. On 13 August 2024, the US National Institute of Standards and Technology published FIPS 203, a standard for a key-establishment method designed to resist quantum attacks. NIST's transition report, NIST IR 8547, dated October 2026, sets out a plan to deprecate quantum-vulnerable public-key algorithms such as RSA and elliptic-curve methods at 112-bit security after 2030 and disallow them after 2035."),
+        p("Meanwhile, estimates of how large a quantum computer would need to be kept falling. Craig Gidney's May 2025 preprint (arXiv:2505.15917) estimates that a 2048-bit RSA integer could be factored in less than a week by a machine with fewer than a million noisy qubits, under stated hardware assumptions, compared with about 20 million qubits in his 2019 estimate with Martin Ekerå. No such machine exists, but the direction of travel is one reason the migration is under way."),
+        p("The post-quantum cryptography lesson in the Learning Centre covers the standards. For history, the point is that a theoretical result from 1994 has already changed how real software is written, before any quantum computer large enough to run it has been built."),
+      ],
+    },
+    {
+      id: "2025",
+      heading: "2025: verifiable advantage and a Nobel Prize",
+      blocks: [
+        p("On 22 October 2025, Google's blog post by Hartmut Neven and Vadim Smelyanskiy announced Quantum Echoes, an algorithm that measures an out-of-time-order correlator (OTOC) on the 105-qubit Willow chip. Google described it as the first verifiable quantum advantage on hardware, said it ran about 13,000 times faster than the best classical algorithm on one of the world's fastest supercomputers, and reported publication in Nature."),
+        p("Two parts of that announcement are worth reading carefully. 'Verifiable' is defined in the post as meaning that another quantum computer of similar quality could reproduce the result. And the chemistry application it describes, run with UC Berkeley on molecules of 15 and 28 atoms, is presented as a proof-of-principle experiment rather than a deployed tool."),
+        p("Earlier the same month, the 2025 Nobel Prize in Physics was awarded jointly to John Clarke, Michel H. Devoret and John M. Martinis 'for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit'. The citation is about the physics of superconducting electric circuits, the same physics on which today's superconducting qubits rest. It is a reminder that the hardware of the 2020s depends on basic physics discovered long before anyone built a useful qubit."),
+      ],
+    },
+    {
+      id: "platforms",
+      heading: "The platforms, followed through time",
+      blocks: [
+        p("A second way to read the history is by hardware platform. Each of the main approaches appears in the story above at a different moment, and following one thread at a time shows how slowly hardware matures."),
+        table(
+          ["Platform", "Early milestone in this lesson", "Later milestone in this lesson"],
+          [
+            ["Superconducting circuits", "Coherent control of a Cooper-pair box, 1999", "Sycamore 2019; below-threshold memory 2024; Quantum Echoes 2025"],
+            ["Nuclear spins in molecules (NMR)", "Factoring 15 with seven spins, 2001", "The 2001 abstract itself said scaling was not implied"],
+            ["Trapped ions", "Race-track processor with 32 qubits, 2023", "Quantum volume 2¹⁶ and a 32-qubit GHZ state in the same paper"],
+            ["Neutral atoms", "Reconfigurable arrays with up to 280 physical qubits, 2023", "Up to 48 logical qubits in the same paper"],
+            ["Photons", "Jiuzhang Gaussian boson sampling, 2020", "Up to 76 photon clicks in a 100-mode interferometer"],
+          ],
+        ),
+        p("The superconducting thread is the longest in this lesson: about a quarter of a century separates the 1999 Cooper-pair box from the 2024 below-threshold memory, and the Nobel Prize of 2025 recognized physics underneath both. The qubit types lesson in this level compares the platforms directly. The point here is historical: no platform went from first qubit to useful machine quickly, and claims that one will do so in a year or two deserve the same caution as the early abstracts showed."),
+      ],
+    },
+    {
+      id: "vocabulary",
+      heading: "How the field's vocabulary grew",
+      blocks: [
+        p("Many words you meet in quantum computing news can be traced to a moment in this history. Knowing where a word came from helps you use it the way its authors meant."),
+        table(
+          ["Term", "Where it appears in this lesson", "What it meant there"],
+          [
+            ["Universal quantum computer", "Deutsch, 1985", "A quantum machine that can simulate any finitely realizable physical system"],
+            ["Quantum key distribution", "Bennett and Brassard, 1984", "Sharing a secret key with security based on quantum measurement"],
+            ["Fault tolerance with constant error", "Aharonov and Ben-Or, 1996", "Reliable computation when every error rate is below a fixed threshold"],
+            ["Surface code", "Fowler et al., 2012 (with roots in Kitaev, 1997)", "A two-dimensional error-correcting code with nearest-neighbour checks"],
+            ["NISQ", "Preskill, 2018", "Noisy machines of about 50 to 100 qubits, before fault tolerance"],
+            ["Quantum supremacy", "Google's 2019 announcement", "A task done on a quantum device that is estimated to be infeasible classically"],
+            ["Quantum computational advantage", "Zhong et al., 2020 title", "The same idea in less charged wording"],
+            ["Below threshold", "Google, 2024", "Logical errors falling as the code grows"],
+            ["Verifiable quantum advantage", "Google, 2025", "A result another quantum computer of similar quality could reproduce"],
+          ],
+        ),
+        p("The drift from 'supremacy' to 'advantage' to 'verifiable advantage' is not only fashion. Each step answers a criticism of the step before: that the word was loaded, that the task was useless, that the result could not be checked. The quantum advantage versus supremacy lesson discusses that debate in detail."),
+      ],
+    },
+    {
+      id: "history-in-news",
+      heading: "Reading history claims in the news",
+      blocks: [
+        p("News stories often lean on history to make a result sound bigger. Three kinds of claim are common, and each can be checked against the record above."),
+        ul(
+          "'The first quantum computer to...': check whether an earlier paper already did a smaller version. The 2001 NMR experiment factored 15 decades before most of today's headlines about factoring.",
+          "'A problem that has stumped scientists for decades': check which decade. Error correction has been understood in principle since 1995 to 1997; the recent achievement is doing it well enough in hardware.",
+          "'Overturns what we knew': check whether the new result contradicts an earlier one or extends it. Most milestones in this lesson extend earlier work rather than overturn it.",
+        ),
+        p("A good habit is to ask which earlier paper a new result builds on, then open that paper's abstract. The reading-abstracts lesson in this level gives a method for doing that quickly."),
+      ],
+    },
+    {
+      id: "timeline-table",
+      heading: "The whole story in one table",
+      blocks: [
+        table(
+          ["Year", "Event", "Kind", "Source opened"],
+          [
+            ["1982", "Feynman, 'Simulating physics with computers'", "Idea", "Springer citation page"],
+            ["1984", "Bennett and Brassard, BB84, Bangalore", "Protocol", "arXiv:2003.06557"],
+            ["1985", "Deutsch, universal quantum computer", "Theory", "Author's PDF"],
+            ["1994 to 1995", "Shor, factoring and discrete logarithms", "Algorithm", "DIMACS TR 94-37; arXiv quant-ph/9508027"],
+            ["1996", "Grover, search in O(√N) steps", "Algorithm", "arXiv quant-ph/9605043"],
+            ["1996", "Steane, quantum error correction", "Theory", "arXiv quant-ph/9601029"],
+            ["1996", "Aharonov and Ben-Or, constant-error threshold", "Proof", "arXiv quant-ph/9611025"],
+            ["1997", "Kitaev, fault tolerance by anyons", "Theory", "arXiv quant-ph/9707021"],
+            ["1999", "Nakamura et al., coherent superconducting qubit", "Experiment", "arXiv cond-mat/9904003"],
+            ["2001", "Vandersypen et al., NMR factors 15", "Experiment", "arXiv quant-ph/0112176"],
+            ["2012", "Fowler et al., surface codes", "Review and plan", "arXiv:1208.0928"],
+            ["2016", "IBM Quantum Experience, five qubits online", "Access", "IBM press release"],
+            ["2018", "Preskill names NISQ", "Perspective", "arXiv:1801.00862"],
+            ["2019", "Sycamore, 200 s claim; IBM's 2.55-day estimate", "Experiment and response", "Google blog; arXiv:1910.09534"],
+            ["2020", "Jiuzhang photonic advantage", "Experiment", "arXiv:2012.01625"],
+            ["2023", "48 logical qubits on neutral atoms", "Experiment", "arXiv:2312.03982"],
+            ["2024", "Below-threshold surface code; FIPS 203", "Experiment; standard", "arXiv:2408.13687"],
+            ["2025", "Quantum Echoes; Nobel Prize in Physics", "Experiment; award", "Google blog; nobelprize.org"],
+          ],
+        ),
+      ],
+    },
+    {
+      id: "patterns",
+      heading: "Patterns that repeat",
+      blocks: [
+        p("Looking across forty-five years, a few patterns appear again and again. They are useful tools for reading the next announcement."),
+        ol(
+          "Theory leads, hardware follows by decades. Shor's algorithm was published in the mid-1990s; the best current resource estimates still describe machines that do not exist.",
+          "Every advantage claim invites a classical response. Sycamore was followed by IBM's estimate within days; dequantization results such as Tang's have done the same for some algorithms.",
+          "Honest abstracts state their limits. The 2001 NMR paper said scalability was not implied; Preskill said a 100-qubit machine would not change the world right away. The best work in the field tells you what it did not show.",
+          "Error correction is the hinge. The jump from 'interesting physics' to 'plausible technology' came from the error-correction results of 1995 to 1997, and the jump from NISQ to fault tolerance depends on experiments like those of 2023 and 2024.",
+          "Words change faster than machines. 'Supremacy' gave way to 'advantage', and 'advantage' is now often qualified as 'verifiable' or 'useful'. Each new word marks a real distinction worth learning.",
+        ),
+        table(
+          ["When you read...", "Ask, using the history"],
+          [
+            ["A new factoring record on a small number", "Is this like the 2001 NMR result: a demonstration with no scaling implied?"],
+            ["A new advantage claim", "What classical method is beaten, and how long until a response?"],
+            ["A new logical-qubit result", "Does the logical error fall as the code grows, as in 2024?"],
+            ["A new term for a new era", "Which paper introduced it, and what did that paper say it meant?"],
+          ],
+        ),
+        p("One more pattern is worth naming because it is easy to miss: the time between an idea and its first convincing test keeps being long. Feynman's question of 1982 waited until the 2020s for experiments such as Quantum Echoes that Google presents as a step toward molecular simulation. The threshold theorem of 1996 waited until 2024 for a surface code memory whose errors fell clearly as it grew. If you keep these gaps in mind, you will neither dismiss the field because progress seems slow nor expect a single announcement to finish the job."),
+      ],
+    },
+    {
+      id: "myths",
+      heading: "Common myths about the history",
+      blocks: [
+        table(
+          ["Myth", "What the sources show"],
+          [
+            ["Quantum computing started with Google's 2019 experiment", "The founding ideas date from 1982 to 1985 and the key algorithms from 1994 to 1996."],
+            ["Shor's algorithm has already broken real encryption", "Experiments have factored tiny numbers such as 15; estimates for RSA-2048 still assume machines that do not exist."],
+            ["Error correction was a recent invention", "Quantum error correction and fault-tolerance thresholds were developed in 1995 to 1997."],
+            ["Quantum cryptography needs a quantum computer", "BB84 (1984) needs only the ability to send and measure single quantum states."],
+            ["Cloud access means a machine is powerful", "IBM's 2016 cloud machine had five qubits; access and capability are different things."],
+            ["The Nobel Prize in 2025 was for building a quantum computer", "The prize citation is for macroscopic tunnelling and energy quantisation in an electric circuit, the physics underneath superconducting qubits."],
+          ],
+        ),
+      ],
+    },
+    {
+      id: "practice",
+      heading: "Practice questions",
+      blocks: [
+        check(
+          ["Where and when was Feynman's 'Simulating physics with computers' published?", "International Journal of Theoretical Physics 21, pages 467 to 488, June 1982."],
+          ["What did Deutsch's 1985 paper define?", "A universal quantum computer, as a quantum generalization of Turing machines."],
+          ["Where was BB84 first published?", "At the International Conference on Computers, Systems and Signal Processing in Bangalore, India, in 1984."],
+          ["Does BB84 need a quantum computer?", "No. It needs the ability to send and measure single quantum states."],
+          ["When was Shor's factoring paper posted to arXiv?", "31 August 1995, with a 1994 technical report before it."],
+          ["How many steps does Grover's algorithm need for N items?", "On the order of √N."],
+          ["What did Aharonov and Ben-Or show in 1996?", "Fault-tolerant computation is possible when errors are below a constant threshold; about 10⁻⁶ for their explicit codes."],
+          ["What physical device did Nakamura, Pashkin and Tsai control in 1999?", "A single-Cooper-pair box, a superconducting two-level system."],
+          ["Which number did the 2001 NMR experiment factor, and with how many qubits?", "15, using seven nuclear spins."],
+          ["What did that 2001 abstract say about scalability?", "That scalability is not implied by the present work."],
+          ["Why does the surface code suit superconducting hardware?", "It needs only nearest-neighbour interactions on a two-dimensional grid."],
+          ["When did IBM put a quantum computer on the cloud, and how many qubits did it have?", "4 May 2016, five qubits."],
+          ["What does NISQ stand for, and who introduced it?", "Noisy Intermediate-Scale Quantum; John Preskill in 2018."],
+          ["What qubit range did Preskill's abstract give for NISQ machines?", "50 to 100 qubits."],
+          ["What was IBM's estimate for simulating Sycamore's 53-qubit, 20-cycle circuit?", "About 2.55 days on Summit using secondary storage."],
+          ["How many photon clicks did the 2020 Jiuzhang experiment observe at most?", "Up to 76."],
+          ["How many logical qubits did Bluvstein et al. use, and on what platform?", "Up to 48 logical qubits on reconfigurable neutral-atom arrays with up to 280 physical qubits."],
+          ["What logical error per cycle did Google's distance-7 memory reach?", "0.143% per cycle."],
+          ["What does 'verifiable' mean in Google's 2025 Quantum Echoes post?", "Another quantum computer of similar quality could reproduce the result."],
+          ["Who received the 2025 Nobel Prize in Physics, and for what?", "John Clarke, Michel H. Devoret and John M. Martinis, for macroscopic quantum tunnelling and energy quantisation in an electric circuit."],
+          ["Roughly how much larger is a two-qubit error of 1.84 × 10⁻³ than Aharonov and Ben-Or's threshold of 10⁻⁶?", "About 1,800 times larger, which is why today's codes need much higher thresholds."],
+          ["Which platform thread runs from 1999 to 2025 in this lesson?", "Superconducting circuits, from the Cooper-pair box to Willow and Quantum Echoes."],
+          ["Which two words did the field use before 'verifiable advantage' for beyond-classical results?", "Quantum supremacy and quantum (computational) advantage."],
+        ),
+      ],
+    },
+  ],
+  refs: [
+    { title: "Simulating physics with computers", url: "https://link.springer.com/article/10.1007/BF02650179", publisher: "R. P. Feynman, International Journal of Theoretical Physics 21, 467–488 (1982)", note: "Opened 11 December 2026 (publisher's citation page; the article is paywalled). Checked: journal, volume 21, pages 467–488, issue date June 1982, received 7 May 1981. The article's content is described here through later opened sources." },
+    { title: "Quantum theory, the Church-Turing principle and the universal quantum computer", url: "https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf", publisher: "D. Deutsch, Proceedings of the Royal Society of London A 400, 97–117 (1985)", note: "Opened 11 December 2026 (author's PDF; the publisher's abstract page was also opened). Checked: title, journal, volume, pages, year, received 13 July 1984; Church-Turing principle restated physically; 'universal quantum computer'." },
+    { title: "Quantum cryptography: Public key distribution and coin tossing", url: "https://arxiv.org/abs/2003.06557", publisher: "C. H. Bennett and G. Brassard, arXiv:2003.06557", note: "Opened 11 December 2026. Checked: 1984 proceedings of the International Conference on Computers, Systems and Signal Processing, Bangalore, pages 175–179; arXiv scan posted 14 March 2020; typeset version in Theoretical Computer Science 560 (2014); abstract wording on key distribution." },
+    { title: "Algorithms for Quantum Computation: Discrete Log and Factoring (DIMACS TR 94-37)", url: "https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/1994/94-37.html", publisher: "P. W. Shor, DIMACS technical reports, 1994", note: "Opened 11 December 2026. Checked: title, author and 1994 report number." },
+    { title: "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer", url: "https://arxiv.org/abs/quant-ph/9508027", publisher: "P. W. Shor, arXiv:quant-ph/9508027", note: "Opened 11 December 2026. Checked: submitted 31 August 1995, v2 29 January 1996; first two sentences of the abstract." },
+    { title: "A fast quantum mechanical algorithm for database search", url: "https://arxiv.org/abs/quant-ph/9605043", publisher: "L. K. Grover, arXiv:quant-ph/9605043", note: "Opened 11 December 2026. Checked: submitted 31 May 1996, v3 20 November 1996; O(√N) steps; within a small constant factor of the fastest possible quantum algorithm." },
+    { title: "Multiple Particle Interference and Quantum Error Correction", url: "https://arxiv.org/abs/quant-ph/9601029", publisher: "A. Steane, arXiv:quant-ph/9601029", note: "Opened 11 December 2026. Checked: submitted 30 January 1996; recovery from arbitrary decoherence of several qubits; error-free computation under realistic decoherence." },
+    { title: "Fault Tolerant Quantum Computation with Constant Error", url: "https://arxiv.org/abs/quant-ph/9611025", publisher: "D. Aharonov and M. Ben-Or, arXiv:quant-ph/9611025", note: "Opened 11 December 2026. Checked: submitted 14 November 1996; constant threshold; about 10⁻⁶ for the explicit codes." },
+    { title: "Fault-tolerant quantum computation by anyons", url: "https://arxiv.org/abs/quant-ph/9707021", publisher: "A. Yu. Kitaev, arXiv:quant-ph/9707021", note: "Opened 11 December 2026. Checked: submitted 9 July 1997; computation by moving excitations; fault-tolerant by its physical nature." },
+    { title: "Coherent control of macroscopic quantum states in a single-Cooper-pair box", url: "https://arxiv.org/abs/cond-mat/9904003", publisher: "Y. Nakamura, Yu. A. Pashkin, J. S. Tsai, arXiv:cond-mat/9904003", note: "Opened 11 December 2026. Checked: submitted 1 April 1999, Nature DOI 10.1038/19718; Josephson-junction two-level system; voltage-pulse control; coherent operation and measurement of a single two-level system." },
+    { title: "Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance", url: "https://arxiv.org/abs/quant-ph/0112176", publisher: "L. M. K. Vandersypen et al., arXiv:quant-ph/0112176", note: "Opened 11 December 2026. Checked: submitted 30 December 2001, Nature DOI 10.1038/414883a; factoring 15; seven spin-1/2 nuclei; room-temperature liquid NMR; 'scalability is not implied by the present work'." },
+    { title: "Surface codes: Towards practical large-scale quantum computation", url: "https://arxiv.org/abs/1208.0928", publisher: "A. G. Fowler, M. Mariantoni, J. M. Martinis, A. N. Cleland, arXiv:1208.0928", note: "Opened 11 December 2026. Checked: submitted 4 August 2012; Physical Review A 86, 032324 (2012); an introduction to surface code quantum computing." },
+    { title: "IBM Makes Quantum Computing Available on IBM Cloud to Accelerate Innovation", url: "https://uk.newsroom.ibm.com/2016-May-04-IBM-Makes-Quantum-Computing-Available-on-IBM-Cloud-to-Accelerate-Innovation", publisher: "IBM press release, 4 May 2016", note: "Opened 11 December 2026. Checked: date; five superconducting qubits; IBM Quantum Experience; Arvind Krishna quote. Company statement." },
+    { title: "A decade of quantum on the cloud (IBM Quantum blog)", url: "https://www.ibm.com/quantum/blog/decade-of-quantum", publisher: "IBM Quantum blog, R. Davis, 4 May 2026", note: "Opened 11 December 2026. Checked: first cloud processor had five qubits; the 2016 announcement anticipated up to 100-qubit devices by 2026. Company statement." },
+    { title: "Quantum Computing in the NISQ era and beyond", url: "https://arxiv.org/abs/1801.00862", publisher: "J. Preskill, arXiv:1801.00862 (Quantum 2, 79, 2018)", note: "Opened 11 December 2026. Checked: v1 2 January 2018; NISQ = Noisy Intermediate-Scale Quantum; 50–100 qubits; noise limits circuit size; 100 qubits will not change the world right away; fault tolerance remains the goal." },
+    { title: "Quantum Supremacy Using a Programmable Superconducting Processor (blog)", url: "https://research.google/blog/quantum-supremacy-using-a-programmable-superconducting-processor/", publisher: "Google Research blog, J. Martinis and S. Boixo, 23 October 2019", note: "Opened 11 December 2026. Checked: 54-qubit Sycamore, 53 qubits used, 200 seconds, 10,000-year estimate. Company statement." },
+    { title: "Leveraging Secondary Storage to Simulate Deep 54-qubit Sycamore Circuits", url: "https://arxiv.org/abs/1910.09534", publisher: "E. Pednault et al., arXiv:1910.09534", note: "Opened 11 December 2026 (abstract and PDF). Checked: submitted 21 October 2019; Summit; 'a matter of days'; 2.55-day estimate for the 20-cycle 53-qubit circuit." },
+    { title: "Quantum computational advantage using photons", url: "https://arxiv.org/abs/2012.01625", publisher: "H.-S. Zhong et al., arXiv:2012.01625 (Science 370, 1460, 2020)", note: "Opened 11 December 2026. Checked: submitted 3 December 2020; 50 squeezed states; 100-mode interferometer; 100 detectors; up to 76 photon clicks; output space 10³⁰; sampling rate 10¹⁴ times faster." },
+    { title: "A Race Track Trapped-Ion Quantum Processor", url: "https://arxiv.org/abs/2305.03828", publisher: "S. A. Moses et al., arXiv:2305.03828 (Physical Review X)", note: "Opened 11 December 2026. Checked: v1 5 May 2023; 32 qubits; two-qubit infidelity 1.84(5) × 10⁻³; QV 2¹⁶; 32-qubit GHZ." },
+    { title: "Logical quantum processor based on reconfigurable atom arrays", url: "https://arxiv.org/abs/2312.03982", publisher: "D. Bluvstein et al., arXiv:2312.03982", note: "Opened 11 December 2026. Checked: submitted 7 December 2023, Nature DOI 10.1038/s41586-023-06927-3; up to 280 physical qubits; up to 48 logical qubits; 40 colour-code qubits; surface code distance 3 to 7." },
+    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "Google Quantum AI and collaborators, arXiv:2408.13687", note: "Opened 11 December 2026. Checked: 24 August 2024; 101-qubit distance-7 memory; 0.143% per cycle; Λ = 2.14; 2.4 times the best physical lifetime." },
+    { title: "Meet Willow, our state-of-the-art quantum chip", url: "https://blog.google/technology/research/google-willow-quantum-chip/", publisher: "Google, H. Neven, 9 December 2024", note: "Opened 11 December 2026. Checked: under five minutes against 10²⁵ years for random circuit sampling. Company statement." },
+    { title: "How to factor 2048 bit RSA integers with less than a million noisy qubits", url: "https://arxiv.org/abs/2505.15917", publisher: "C. Gidney, arXiv:2505.15917", note: "Opened 11 December 2026. Checked: 21 May 2025; less than a week; less than a million noisy qubits; 2019 comparison of 20 million qubits and 8 hours." },
+    { title: "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard", url: "https://csrc.nist.gov/pubs/fips/203/final", publisher: "NIST, 13 August 2024", note: "Opened 11 December 2026. Checked: publication date 13 August 2024." },
+    { title: "Transition to Post-Quantum Cryptography Standards (NIST IR 8547)", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", publisher: "NIST, October 2026", note: "Opened 11 December 2026 (PDF). Checked: quantum-vulnerable algorithms including RSA, ECDSA and ECDH at 112-bit security deprecated after 2030 and disallowed after 2035." },
+    { title: "Our Quantum Echoes algorithm is a big step toward real-world applications for quantum computing", url: "https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/", publisher: "Google, H. Neven and V. Smelyanskiy, 22 October 2025", note: "Opened 11 December 2026. Checked: OTOC on 105-qubit Willow; about 13,000 times faster than the best classical algorithm on a leading supercomputer; Nature publication; definition of 'verifiable'; 15- and 28-atom proof-of-principle with UC Berkeley. Company statement." },
+    { title: "The Nobel Prize in Physics 2025", url: "https://www.nobelprize.org/prizes/physics/2025/summary/", publisher: "NobelPrize.org", note: "Opened 11 December 2026. Checked: John Clarke, Michel H. Devoret and John M. Martinis; prize motivation quoted in the lesson." },
+  ],
+};

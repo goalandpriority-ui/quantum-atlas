@@ -314,6 +314,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "arXiv identifiers and versions, preprints versus peer review, five kinds of claim, hedging words, and worked readings of real abstracts.",
         available: true,
       },
+      {
+        slug: "a-short-history-of-quantum-computing",
+        title: "A Short History of Quantum Computing, From Feynman to Today",
+        summary: "Feynman, Deutsch, BB84 in Bangalore, Shor and Grover, error correction, the first qubits, the cloud, NISQ, Sycamore, logical qubits and the 2025 Nobel Prize, each from an opened source.",
+        available: true,
+      },
     ],
   },
   {
