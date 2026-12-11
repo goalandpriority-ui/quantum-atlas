@@ -296,6 +296,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Superconducting, ion, neutral-atom, spin, photonic and topological qubits compared with reported gate errors, speeds and coherence.",
         available: true,
       },
+      {
+        slug: "units-scales-and-numbers",
+        title: "Units, Scales and Numbers in Quantum Computing",
+        summary: "Qubit counts, nanoseconds and microseconds, gigahertz and millikelvin, fidelity and nines, shots and statistical error, logical error per cycle, quantum volume and CLOPS, with worked numbers.",
+        available: true,
+      },
     ],
   },
   {
