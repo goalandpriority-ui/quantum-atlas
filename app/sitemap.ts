@@ -22,7 +22,6 @@ import { guides as variationalGuides } from "@/lib/content/variationalGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as qftGuides } from "@/lib/content/qftGuides";
 import { guides as walkGuides } from "@/lib/content/walkGuides";
-import { entries as popEntries } from "@/lib/content/popCulture";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
 import { calculators } from "@/lib/content/calculators";
@@ -380,13 +379,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const popPages = popEntries.map((e) => ({
-    url: `${BASE_URL}/pop-culture/${e.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const peoplePages = people.map((p) => ({
     url: `${BASE_URL}/people/${p.slug}`,
     lastModified: now,
@@ -522,7 +514,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...oraclePages,
     ...qftPages,
     ...walkPages,
-    ...popPages,
     ...labPages,
     ...labGuidePages,
   ];

@@ -9,6 +9,7 @@ const nextConfig = {
       { source: "/circuit-builder/examples/:slug", destination: "/circuit-builder/examples", permanent: true },
       { source: "/hype-cycle/:slug", destination: "/hype-cycle", permanent: true },
       { source: "/industry-readiness/:slug", destination: "/industry-readiness", permanent: true },
+      { source: "/pop-culture/:slug", destination: "/pop-culture", permanent: true },
     ];
   },
 };
