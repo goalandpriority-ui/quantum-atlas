@@ -114,7 +114,7 @@ export const pauliGates: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Bloch Sphere Lab: X, Y and Z as half turns", href: "/bloch-sphere" },
-    { label: "Circuit Builder gate page for X", href: "/circuit-builder/gates/x" },
+    { label: "Circuit Builder gate page for X", href: "/circuit-builder/gates#x" },
     { label: "Stabilizer Formalism Lab: Pauli strings and the tableau", href: "/stabilizer-formalism-lab" },
     { label: "Error Correction Lab: bit flips and phase flips", href: "/quantum-error-correction-lab" },
     { label: "Quantum Tomography Lab: estimate ⟨X⟩, ⟨Y⟩, ⟨Z⟩ from shots", href: "/tomography-lab" },

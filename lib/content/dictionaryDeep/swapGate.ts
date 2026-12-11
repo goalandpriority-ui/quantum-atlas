@@ -90,7 +90,7 @@ export const swapGate: Partial<DictionaryTerm> = {
     { q: "A SWAP costs 3 CNOTs at 99.5% fidelity. Estimate the SWAP fidelity.", a: "0.995³ ≈ 0.985." },
   ],
   tryIt: [
-    { label: "Circuit Builder gate page for SWAP", href: "/circuit-builder/gates/swap" },
+    { label: "Circuit Builder gate page for SWAP", href: "/circuit-builder/gates#swap" },
     { label: "Quantum Compiler Lab: routing and SWAP insertion", href: "/compiler-lab" },
     { label: "Spin Qubit Lab: exchange and square-root-of-SWAP", href: "/spin-qubit-lab" },
     { label: "Quantum Kernel Lab: overlaps between states", href: "/quantum-kernel-lab" },

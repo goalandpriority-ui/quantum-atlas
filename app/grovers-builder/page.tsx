@@ -134,7 +134,7 @@ export default function Page() {
           <ul className="space-y-2 text-sm">
             <li><Link href="/algorithms/grovers-algorithm" className="text-quantum hover:underline">Algorithm page: Grover’s algorithm</Link></li>
             <li><Link href="/learn/grovers-algorithm" className="text-quantum hover:underline">Lesson: Grover’s algorithm</Link></li>
-            <li><Link href="/circuit-builder/examples/grover-two-qubits" className="text-quantum hover:underline">Two-qubit Grover in the Circuit Builder</Link></li>
+            <li><Link href="/circuit-builder/examples#grover-two-qubits" className="text-quantum hover:underline">Two-qubit Grover in the Circuit Builder</Link></li>
             <li><Link href="/calculators/grover-search-calculator" className="text-quantum hover:underline">Grover search calculator</Link></li>
             <li><Link href="/people/lov-grover" className="text-quantum hover:underline">Lov Grover</Link></li>
             <li><Link href="/learn/interference-visual" className="text-quantum hover:underline">Interference, visually</Link></li>

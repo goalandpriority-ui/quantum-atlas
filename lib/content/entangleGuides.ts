@@ -83,7 +83,7 @@ export const guides: EntangleGuide[] = [
         ],
       },
     ],
-    tryIt: [{ label: "Open the Entanglement Lab", href: "/entanglement-visualizer" }, { label: "Build a Bell state gate by gate", href: "/circuit-builder/examples/bell-state" }, { label: "Dictionary: entanglement", href: "/dictionary/entanglement" }],
+    tryIt: [{ label: "Open the Entanglement Lab", href: "/entanglement-visualizer" }, { label: "Build a Bell state gate by gate", href: "/circuit-builder/examples#bell-state" }, { label: "Dictionary: entanglement", href: "/dictionary/entanglement" }],
     faq: [
       { q: "Is every two-qubit state entangled?", a: "No. Product states are not entangled, and the lab includes one. Most random pure states are entangled to some degree." },
       { q: "Can a single qubit be entangled?", a: "Entanglement is a property of a joint state, so it is always between two or more systems. A single qubit can be entangled with others, which is what makes its own state look mixed." },
@@ -337,7 +337,7 @@ export const guides: EntangleGuide[] = [
         ],
       },
     ],
-    tryIt: [{ label: "Open the Three qubits tab", href: "/entanglement-visualizer" }, { label: "Build a GHZ state", href: "/circuit-builder/examples/ghz-state" }],
+    tryIt: [{ label: "Open the Three qubits tab", href: "/entanglement-visualizer" }, { label: "Build a GHZ state", href: "/circuit-builder/examples#ghz-state" }],
     faq: [
       { q: "Which is better, GHZ or W?", a: "Neither. GHZ is better for tests of strong non-classical behaviour and some sensing tasks. W is more resilient to losing a particle. The best choice depends on the task." },
       { q: "How many types of entanglement exist for four qubits?", a: "More than two, and the classification grows quickly with the number of qubits." },
@@ -447,7 +447,7 @@ export const guides: EntangleGuide[] = [
         ],
       },
     ],
-    tryIt: [{ label: "Open the Entanglement Lab", href: "/entanglement-visualizer" }, { label: "Teleportation in the Circuit Builder", href: "/circuit-builder/examples/quantum-teleportation" }, { label: "Superdense coding", href: "/circuit-builder/examples/superdense-coding" }, { label: "Dictionary: entanglement swapping", href: "/dictionary/entanglement-swapping" }, { label: "Networking lesson", href: "/learn/quantum-networking-fundamentals" }],
+    tryIt: [{ label: "Open the Entanglement Lab", href: "/entanglement-visualizer" }, { label: "Teleportation in the Circuit Builder", href: "/circuit-builder/examples#quantum-teleportation" }, { label: "Superdense coding", href: "/circuit-builder/examples#superdense-coding" }, { label: "Dictionary: entanglement swapping", href: "/dictionary/entanglement-swapping" }, { label: "Networking lesson", href: "/learn/quantum-networking-fundamentals" }],
     faq: [
       { q: "Does using up entanglement destroy it?", a: "In teleportation and superdense coding the pair is consumed. It is a resource, spent when used." },
       { q: "Can entanglement be stored?", a: "Yes, in quantum memories, but only for a limited time that depends on the platform and its coherence." },

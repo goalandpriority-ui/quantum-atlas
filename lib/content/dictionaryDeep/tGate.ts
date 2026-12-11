@@ -103,7 +103,7 @@ export const tGate: Partial<DictionaryTerm> = {
     { q: "A circuit has 50 Toffoli gates and nothing else non-Clifford. Roughly what is its T-count with the standard decomposition?", a: "50 × 7 = 350." },
   ],
   tryIt: [
-    { label: "Circuit Builder gate page for T", href: "/circuit-builder/gates/t" },
+    { label: "Circuit Builder gate page for T", href: "/circuit-builder/gates#t" },
     { label: "Stabilizer Formalism Lab: what Clifford circuits can and cannot do", href: "/stabilizer-formalism-lab" },
     { label: "Surface code overhead calculator", href: "/calculators/surface-code-overhead-calculator" },
     { label: "Shor Resource Lab: T-count and the cost of factoring", href: "/shor-resource-lab" },

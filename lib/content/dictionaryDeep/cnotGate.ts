@@ -103,7 +103,7 @@ export const cnotGate: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Circuit Builder: H then CNOT for a Bell state", href: "/circuit-builder" },
-    { label: "Circuit Builder gate page for CNOT", href: "/circuit-builder/gates/cx" },
+    { label: "Circuit Builder gate page for CNOT", href: "/circuit-builder/gates#cx" },
     { label: "Entanglement Lab: Bell states, GHZ and W states", href: "/entanglement-visualizer" },
     { label: "Quantum Compiler Lab: CNOT counts and SWAP routing", href: "/compiler-lab" },
     { label: "Oracle Algorithms Lab: phase kickback in Deutsch–Jozsa", href: "/oracle-algorithms-lab" },

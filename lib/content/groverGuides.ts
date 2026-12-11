@@ -98,7 +98,7 @@ export const guides: GroverGuide[] = [
         ],
       },
     ],
-    tryIt: [{ label: "Open the interactive lab", href: "/grovers-builder" }, { label: "Open the same circuit in the Circuit Builder", href: "/circuit-builder/examples/grover-two-qubits" }],
+    tryIt: [{ label: "Open the interactive lab", href: "/grovers-builder" }, { label: "Open the same circuit in the Circuit Builder", href: "/circuit-builder/examples#grover-two-qubits" }],
     faq: [
       { q: "Does Grover’s algorithm check all items at once?", a: "No. It prepares a superposition of all candidates, but a measurement returns only one. The speedup comes from interference that makes the right answer more likely, not from reading all the results." },
       { q: "Why is the oracle phase flip enough?", a: "Because diffusion compares every amplitude with the average. A negative amplitude lies far from the average, so reflecting it moves it far in the positive direction." },
@@ -295,7 +295,7 @@ export const guides: GroverGuide[] = [
         ],
       },
     ],
-    tryIt: [{ label: "Open the Grover circuit in the Circuit Builder", href: "/circuit-builder/examples/grover-two-qubits" }, { label: "Dictionary: quantum oracle", href: "/dictionary/quantum-oracle" }, { label: "Dictionary: ancilla qubit", href: "/dictionary/ancilla-qubit" }],
+    tryIt: [{ label: "Open the Grover circuit in the Circuit Builder", href: "/circuit-builder/examples#grover-two-qubits" }, { label: "Dictionary: quantum oracle", href: "/dictionary/quantum-oracle" }, { label: "Dictionary: ancilla qubit", href: "/dictionary/ancilla-qubit" }],
     faq: [
       { q: "Does the oracle know the answer?", a: "In a real application it does not. It only checks a candidate. In demonstrations like the lab, the oracle is built from the known answer for teaching." },
       { q: "Why must helper qubits be returned to |0⟩?", a: "If they hold information about the candidate, they become entangled with it and the interference that boosts the answer no longer works." },

@@ -40,7 +40,7 @@ export const examples: CircuitExample[] = [
     expected: "Statevector: 0.707|0⟩ + 0.707|1⟩. Probabilities: 50% and 50%.",
     tryThis: ["Add a second H after the first. What happens, and why?", "Replace H with RY at π/2 and compare the probabilities.", "Turn on gate noise and see how the split changes."],
     misconceptions: [{ myth: "Superposition means the qubit is both 0 and 1 at the same time, like a spinning coin.", fact: "It is a state with definite amplitudes for each outcome. The word “both” hides the fact that the amplitudes can interfere, which a spinning coin cannot do." }],
-    links: [{ label: "Superposition", href: "/dictionary/superposition" }, { label: "Hadamard gate reference", href: "/circuit-builder/gates/h" }],
+    links: [{ label: "Superposition", href: "/dictionary/superposition" }, { label: "Hadamard gate reference", href: "/circuit-builder/gates#h" }],
     faq: [{ q: "Is a Hadamard-based random number truly random?", a: "On real hardware the outcome of an ideal measurement is believed to be fundamentally random, though real devices have noise and bias. This simulator uses a pseudo-random generator, so its results are not truly random." }],
   },
   {
@@ -61,7 +61,7 @@ export const examples: CircuitExample[] = [
     ],
     expected: "Final state |1⟩ with 100% probability. Remove the Z and the result is |0⟩ with certainty instead.",
     tryThis: ["Delete the Z gate and compare.", "Swap Z for S then S again. Is the result the same as Z?", "Use the step slider to watch the phase appear in the state vector table."],
-    links: [{ label: "Quantum interference", href: "/dictionary/quantum-interference" }, { label: "Z gate reference", href: "/circuit-builder/gates/z" }],
+    links: [{ label: "Quantum interference", href: "/dictionary/quantum-interference" }, { label: "Z gate reference", href: "/circuit-builder/gates#z" }],
     faq: [{ q: "Why does a gate that changes no probabilities matter?", a: "Because later gates can convert phase differences into probability differences. Phase is where much of a quantum algorithm’s power comes from." }],
   },
   {
@@ -83,7 +83,7 @@ export const examples: CircuitExample[] = [
     expected: "Probabilities: 50% for |00⟩ and 50% for |11⟩. The Qubits tab shows both qubits as fully mixed, which is the sign of entanglement.",
     tryThis: ["Add an X on q1 before the CNOT. Which Bell state do you get?", "Turn noise on and watch 01 and 10 start to appear.", "Open the Qubits tab and compare each qubit’s Bloch length to 1."],
     misconceptions: [{ myth: "Measuring one qubit instantly sends a signal to the other.", fact: "The outcomes are correlated, but each one on its own is random, so no message can be sent this way." }],
-    links: [{ label: "Bell state", href: "/dictionary/bell-state" }, { label: "Entanglement", href: "/dictionary/entanglement" }, { label: "CNOT reference", href: "/circuit-builder/gates/cx" }, { label: "Entanglement visualiser", href: "/entanglement-visualizer" }],
+    links: [{ label: "Bell state", href: "/dictionary/bell-state" }, { label: "Entanglement", href: "/dictionary/entanglement" }, { label: "CNOT reference", href: "/circuit-builder/gates#cx" }, { label: "Entanglement visualiser", href: "/entanglement-visualizer" }],
     faq: [{ q: "How many Bell states are there?", a: "Four: Φ+, Φ−, Ψ+ and Ψ−. They form a basis for two qubits, and each can be made by adding X or Z gates before the CNOT." }],
   },
   {
@@ -103,7 +103,7 @@ export const examples: CircuitExample[] = [
     ],
     expected: "Probabilities: 50% for |000⟩ and 50% for |111⟩.",
     tryThis: ["Increase the noise to 3% and measure how much probability leaks to other outcomes.", "Extend to five qubits with more CNOTs.", "Change the second CNOT to start from q0 and compare the result."],
-    links: [{ label: "Entanglement", href: "/dictionary/entanglement" }, { label: "Bell state example", href: "/circuit-builder/examples/bell-state" }],
+    links: [{ label: "Entanglement", href: "/dictionary/entanglement" }, { label: "Bell state example", href: "/circuit-builder/examples#bell-state" }],
     faq: [{ q: "Why are GHZ states used as hardware benchmarks?", a: "Because creating them needs many two-qubit gates in sequence, so the fraction of correct outcomes drops quickly as noise increases." }],
   },
   {
@@ -124,7 +124,7 @@ export const examples: CircuitExample[] = [
     ],
     expected: "Final state |01⟩ with 100% probability.",
     tryThis: ["Change the starting values with the toggles and check all four inputs.", "Replace the three CNOTs with the SWAP gate and compare.", "Set q0 into superposition with H first and see that the swap still works."],
-    links: [{ label: "SWAP reference", href: "/circuit-builder/gates/swap" }, { label: "Qubit connectivity", href: "/learn/from-simulator-to-real-hardware" }],
+    links: [{ label: "SWAP reference", href: "/circuit-builder/gates#swap" }, { label: "Qubit connectivity", href: "/learn/from-simulator-to-real-hardware" }],
     faq: [{ q: "Why not just use a SWAP gate?", a: "Hardware has a small native gate set, often including a CNOT-like gate. A SWAP is compiled into three of them." }],
   },
   {
@@ -144,7 +144,7 @@ export const examples: CircuitExample[] = [
     ],
     expected: "|111⟩ with 100% probability. Change either control to 0 and the target stays 0.",
     tryThis: ["Put H on both controls and see the four-way superposition produce the AND truth table in the amplitudes.", "Check how many CNOTs and T gates a Toffoli needs on real hardware: six CNOTs and seven T-type gates in the standard decomposition."],
-    links: [{ label: "Toffoli reference", href: "/circuit-builder/gates/ccx" }, { label: "T gate", href: "/circuit-builder/gates/t" }],
+    links: [{ label: "Toffoli reference", href: "/circuit-builder/gates#ccx" }, { label: "T gate", href: "/circuit-builder/gates#t" }],
     faq: [{ q: "Why are T gates expensive?", a: "In most error-correction schemes, T gates need extra resources called magic states, so the T count is a key cost measure." }],
   },
   {
@@ -165,7 +165,7 @@ export const examples: CircuitExample[] = [
     ],
     expected: "|11⟩ with 100% probability, the message Alice encoded.",
     tryThis: ["Remove the X to send 10.", "Remove both Alice gates to send 00.", "Use only X to send 01."],
-    links: [{ label: "Bell state", href: "/circuit-builder/examples/bell-state" }, { label: "Quantum communication", href: "/learn/quantum-networking-fundamentals" }],
+    links: [{ label: "Bell state", href: "/circuit-builder/examples#bell-state" }, { label: "Quantum communication", href: "/learn/quantum-networking-fundamentals" }],
     faq: [{ q: "Does superdense coding beat the limits of communication?", a: "No. It uses previously shared entanglement as a resource, and the total resource count is consistent with known limits." }],
   },
   {
@@ -272,7 +272,7 @@ export const examples: CircuitExample[] = [
     ],
     expected: "All eight outcomes have probability 12.5%. In the State vector tab the phase of |k⟩ increases by 1/4 of a half-turn (π/4) with each step of k.",
     tryThis: ["Change the input to |010⟩ and see the phases wind twice as fast.", "Apply the circuit twice with the gates inverted in between to recover the input.", "Read the Qiskit code and compare it with Qiskit’s built-in QFT."],
-    links: [{ label: "Shor’s algorithm lesson", href: "/learn/shors-algorithm" }, { label: "Controlled-phase reference", href: "/circuit-builder/gates/cp" }, { label: "Peter Shor", href: "/people/peter-shor" }],
+    links: [{ label: "Shor’s algorithm lesson", href: "/learn/shors-algorithm" }, { label: "Controlled-phase reference", href: "/circuit-builder/gates#cp" }, { label: "Peter Shor", href: "/people/peter-shor" }],
     faq: [{ q: "Why does the QFT need so few gates?", a: "For n qubits it needs about n²/2 gates, much fewer than the cost of a classical fast Fourier transform on 2^n values, though reading the result out is limited by measurement." }],
   },
   {
@@ -292,7 +292,7 @@ export const examples: CircuitExample[] = [
     ],
     expected: "Eight outcomes, each about 12.5% in the shot histogram.",
     tryThis: ["Increase the shots to 4096 and see the counts even out.", "Use fewer shots and see how uneven small samples look.", "Add an X on one qubit to bias the first bit."],
-    links: [{ label: "Superposition example", href: "/circuit-builder/examples/superposition" }, { label: "Hype cycle: random numbers", href: "/hype-cycle/atomic-clocks-and-quantum-random-numbers" }],
+    links: [{ label: "Superposition example", href: "/circuit-builder/examples#superposition" }, { label: "Hype cycle: random numbers", href: "/hype-cycle/atomic-clocks-and-quantum-random-numbers" }],
     faq: [{ q: "Can I use this for passwords or keys?", a: "No. This simulator is not a source of secure randomness." }],
   },
 ];

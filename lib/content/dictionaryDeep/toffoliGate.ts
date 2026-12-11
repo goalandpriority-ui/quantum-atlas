@@ -101,7 +101,7 @@ export const toffoliGate: Partial<DictionaryTerm> = {
     { q: "How many T gates in 12 standard Toffolis?", a: "12 × 7 = 84." },
   ],
   tryIt: [
-    { label: "Circuit Builder gate page for CCX (Toffoli)", href: "/circuit-builder/gates/ccx" },
+    { label: "Circuit Builder gate page for CCX (Toffoli)", href: "/circuit-builder/gates#ccx" },
     { label: "Grover's Algorithm Lab: multi-controlled gates in the oracle and diffusion", href: "/grovers-builder" },
     { label: "Quantum Compiler Lab: decompose a Toffoli into native gates", href: "/compiler-lab" },
     { label: "Shor Resource Lab: how reversible arithmetic drives the cost", href: "/shor-resource-lab" },

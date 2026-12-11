@@ -206,7 +206,7 @@ export const guides: BlochGuide[] = [
         ],
       },
     ],
-    tryIt: [{ label: "Prepare a state with Ry then Rz", href: "/bloch-sphere" }, { label: "Rotation gates in the gate reference", href: "/circuit-builder/gates/ry" }],
+    tryIt: [{ label: "Prepare a state with Ry then Rz", href: "/bloch-sphere" }, { label: "Rotation gates in the gate reference", href: "/circuit-builder/gates#ry" }],
     faq: [
       { q: "Is Ry(π/2) the same as H?", a: "No. Ry(π/2) takes |0⟩ to |+⟩ like H does, but it rotates other states differently. H is a half-turn about a tilted axis." },
       { q: "Why is a 720-degree rotation needed to return the matrix to itself?", a: "The matrix uses half angles, so a 360-degree turn gives −1 times the identity, a global phase. The sphere cannot show it, and it has no effect on measurements." },

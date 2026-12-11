@@ -142,7 +142,7 @@ export default function Page() {
           <li><Link href="/learn/qiskit-quantum-fourier-transform" className="text-quantum hover:underline">Lesson: Qiskit quantum Fourier transform</Link></li>
           <li><Link href="/learn/quantum-phase-estimation" className="text-quantum hover:underline">Lesson: Quantum phase estimation</Link></li>
           <li><Link href="/dictionary/quantum-fourier-transform" className="text-quantum hover:underline">Dictionary: quantum Fourier transform</Link></li>
-          <li><Link href="/circuit-builder/examples/quantum-fourier-transform" className="text-quantum hover:underline">Circuit Builder: Quantum Fourier Transform</Link></li>
+          <li><Link href="/circuit-builder/examples#quantum-fourier-transform" className="text-quantum hover:underline">Circuit Builder: Quantum Fourier Transform</Link></li>
           <li><Link href="/oracle-algorithms-lab" className="text-quantum hover:underline">Oracle Algorithms Lab</Link></li>
           <li><Link href="/people/alexei-kitaev" className="text-quantum hover:underline">People: Alexei Kitaev</Link></li>
         </ul>

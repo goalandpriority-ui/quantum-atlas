@@ -231,7 +231,7 @@ export const guides: MetroGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Fringes tab: set k = 8 and read the period of the signal", href: "/quantum-metrology-lab" },
-      { label: "Circuit builder: GHZ state example", href: "/circuit-builder/examples/ghz-state" },
+      { label: "Circuit builder: GHZ state example", href: "/circuit-builder/examples#ghz-state" },
       { label: "Entanglement visualizer: GHZ, W states and monogamy", href: "/entanglement-visualizer/ghz-w-states-and-monogamy" },
     ],
     faq: [

@@ -145,8 +145,8 @@ export default function Page() {
             <li><Link href="/learn/entanglement-visual" className="text-quantum hover:underline">Entanglement, visually</Link></li>
             <li><Link href="/dictionary/bell-state" className="text-quantum hover:underline">Dictionary: Bell state</Link></li>
             <li><Link href="/people/john-bell" className="text-quantum hover:underline">John Bell</Link></li>
-            <li><Link href="/circuit-builder/examples/bell-state" className="text-quantum hover:underline">Build a Bell state gate by gate</Link></li>
-            <li><Link href="/circuit-builder/examples/ghz-state" className="text-quantum hover:underline">Build a GHZ state</Link></li>
+            <li><Link href="/circuit-builder/examples#bell-state" className="text-quantum hover:underline">Build a Bell state gate by gate</Link></li>
+            <li><Link href="/circuit-builder/examples#ghz-state" className="text-quantum hover:underline">Build a GHZ state</Link></li>
             <li><Link href="/learn/quantum-teleportation-lesson" className="text-quantum hover:underline">Teleportation lesson</Link></li>
             <li><Link href="/calculators/chsh-bell-test-calculator" className="text-quantum hover:underline">CHSH calculator</Link></li>
           </ul>

@@ -131,7 +131,7 @@ export default function Page() {
           <li><Link href="/hype-cycle/certified-randomness" className="text-quantum hover:underline">Hype cycle: Certified randomness</Link></li>
           <li><Link href="/hype-cycle/atomic-clocks-and-quantum-random-numbers" className="text-quantum hover:underline">Hype cycle: Atomic clocks and quantum random numbers</Link></li>
           <li><Link href="/myths/quantum-random-numbers-required-for-security" className="text-quantum hover:underline">Myth: Quantum random numbers are required for security</Link></li>
-          <li><Link href="/circuit-builder/examples/random-number-generator" className="text-quantum hover:underline">Circuit Builder: random number generator</Link></li>
+          <li><Link href="/circuit-builder/examples#random-number-generator" className="text-quantum hover:underline">Circuit Builder: random number generator</Link></li>
           <li><Link href="/e91-qkd-lab" className="text-quantum hover:underline">E91 and CHSH Key Distribution Lab</Link></li>
           <li><Link href="/bb84-quantum-key-lab" className="text-quantum hover:underline">BB84 Quantum Key Lab</Link></li>
         </ul>

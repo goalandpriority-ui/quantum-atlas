@@ -11,7 +11,6 @@ import { courses } from "@/lib/content/courses";
 import { people } from "@/lib/content/people";
 import { hypeItems } from "@/lib/content/hypeCycle";
 import { readiness } from "@/lib/content/industryReadiness";
-import { gates } from "@/lib/content/gates";
 import { guides as groverGuides } from "@/lib/content/groverGuides";
 import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
@@ -26,7 +25,6 @@ import { guides as oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as qftGuides } from "@/lib/content/qftGuides";
 import { guides as walkGuides } from "@/lib/content/walkGuides";
 import { entries as popEntries } from "@/lib/content/popCulture";
-import { examples as circuitExamples } from "@/lib/content/circuitLibrary";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
 import { calculators } from "@/lib/content/calculators";
@@ -300,18 +298,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const gatePages = gates.map((g) => ({
-    url: `${BASE_URL}/circuit-builder/gates/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
-  const circuitExamplePages = circuitExamples.map((e) => ({
-    url: `${BASE_URL}/circuit-builder/examples/${e.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
   const groverPages = groverGuides.map((g) => ({
     url: `${BASE_URL}/grovers-builder/${g.slug}`,
     lastModified: now,
@@ -541,7 +527,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...peoplePages,
     ...hypePages,
     ...readinessPages,
-    ...gatePages,
     ...groverPages,
     ...entanglePages,
     ...blochPages,
@@ -556,7 +541,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...qftPages,
     ...walkPages,
     ...popPages,
-    ...circuitExamplePages,
     ...labPages,
     ...labGuidePages,
   ];
