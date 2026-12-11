@@ -326,6 +326,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Truth tables, NAND universality, size and depth, adders with exact gate counts, Shannon's counting bound, circuit families, and how Toffoli turns any classical circuit into a quantum one.",
         available: true,
       },
+      {
+        slug: "a-tour-of-the-dictionary-and-glossary",
+        title: "A Tour of the Dictionary and Glossary",
+        summary: "How the Dictionary and Acronym Glossary are organised, how to read an entry, core Level 1 vocabulary with sources, and a method for learning new terms.",
+        available: true,
+      },
     ],
   },
   {

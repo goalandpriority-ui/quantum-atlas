@@ -51,6 +51,7 @@ import { nisqEraLesson } from "./lessons/the-nisq-era";
 import { advantageVsSupremacyLesson } from "./lessons/quantum-advantage-vs-supremacy";
 import { badAtLesson } from "./lessons/what-quantum-computers-are-bad-at";
 import { qubitTypesLesson } from "./lessons/qubit-types-at-a-glance";
+import { dictionaryTourLesson } from "./lessons/a-tour-of-the-dictionary-and-glossary";
 import { classicalGatesRecapLesson } from "./lessons/classical-gates-and-circuits-recap";
 import { historyLesson } from "./lessons/a-short-history-of-quantum-computing";
 import { readingAbstractLesson } from "./lessons/reading-a-quantum-computing-paper-abstract";
@@ -132,6 +133,7 @@ export const lessons: Record<string, Lesson> = {
   "the-math-of-a-qubit": mathOfAQubitLesson,
   "multi-qubit-systems-tensor-products": tensorLesson,
   "qubit-types-at-a-glance": qubitTypesLesson,
+  "a-tour-of-the-dictionary-and-glossary": dictionaryTourLesson,
   "classical-gates-and-circuits-recap": classicalGatesRecapLesson,
   "a-short-history-of-quantum-computing": historyLesson,
   "reading-a-quantum-computing-paper-abstract": readingAbstractLesson,
