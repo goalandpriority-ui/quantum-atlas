@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Disclaimer | QuantumAtlas",
+  title: "Disclaimer",
   description: "Important disclaimers about the educational content, research summaries, and tools on QuantumAtlas.",
 };
 

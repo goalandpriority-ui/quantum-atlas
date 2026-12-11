@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import SearchClient from "./SearchClient";
 
 export const metadata = {
-  title: "Search | QuantumAtlas",
+  title: "Search",
   description: "Search the whole site — dictionary terms, algorithms, hardware, companies, research papers, learning articles, and courses.",
 };
 

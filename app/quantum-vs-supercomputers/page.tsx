@@ -2,7 +2,7 @@ import Link from "next/link";
 import SimulationWall from "@/components/SimulationWall";
 
 export const metadata = {
-  title: "Quantum Computers vs Supercomputers: The Complete Comparison | QuantumAtlas",
+  title: "Quantum Computers vs Supercomputers: The Complete Comparison",
   description:
     "A deep comparison of quantum computers and classical supercomputers: how each is built, how they are measured, what the simulation wall means, real advantage claims and classical rebuttals, energy, hybrid HPC systems, and the future.",
 };

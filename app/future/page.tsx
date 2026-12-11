@@ -2,7 +2,7 @@ import Link from "next/link";
 import { futureTopics, futureCategoryLabels, type FutureCategory } from "@/lib/content/future";
 
 export const metadata = {
-  title: "Quantum Future Predictions: Referenced Forecasts on Where Quantum Technology Is Heading | QuantumAtlas",
+  title: "Quantum Future Predictions: Referenced Forecasts on Where Quantum Technology Is Heading",
   description:
     "Detailed, referenced forecasts on quantum computing, security, networks, industry, and policy, with timelines, confidence levels, signals to watch, and reasons each forecast could be wrong.",
 };

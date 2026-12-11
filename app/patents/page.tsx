@@ -11,7 +11,7 @@ import {
 import PatentSearchBuilder from "@/components/PatentSearchBuilder";
 
 export const metadata = {
-  title: "Quantum Computing Patents: How They Work and How to Search Them | QuantumAtlas",
+  title: "Quantum Computing Patents: How They Work and How to Search Them",
   description:
     "What can be patented in quantum computing, how patent rules differ in the US, Europe, China, India and Singapore, the classification codes to search, why patent counts mislead, and a search builder.",
   alternates: { canonical: "/patents" },

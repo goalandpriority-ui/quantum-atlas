@@ -3,7 +3,7 @@ import { jobRoles } from "@/lib/content/jobs";
 import { jobCountries } from "@/lib/content/jobCountries";
 
 export const metadata = {
-  title: "Quantum Computing Jobs: Live Openings by Country and Role Guides | QuantumAtlas",
+  title: "Quantum Computing Jobs: Live Openings by Country and Role Guides",
   description:
     "Find quantum computing jobs in the United States, India, Singapore, the UK, Canada, Germany, Australia, the Netherlands and France, with live openings and honest role guides.",
 };

@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const term = getTermBySlug(params.slug);
   if (!term) return {};
   return {
-    title: `${term.term} — Definition, Examples & Explanation | QuantumAtlas`,
+    title: `${term.term} — Definition, Examples & Explanation`,
     description: term.shortDefinition,
   };
 }

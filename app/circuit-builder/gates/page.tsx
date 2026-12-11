@@ -2,7 +2,7 @@ import Link from "next/link";
 import { gates, GATES_REVIEWED } from "@/lib/content/gates";
 
 export const metadata = {
-  title: "Quantum Gate Reference: H, X, CNOT, T, Toffoli and More | QuantumAtlas",
+  title: "Quantum Gate Reference: H, X, CNOT, T, Toffoli and More",
   description: "A plain-English reference for 17 quantum gates and measurement: matrices, what each does to |0⟩ and |1⟩, identities, uses, and Qiskit and OpenQASM code.",
   alternates: { canonical: "/circuit-builder/gates" },
 };

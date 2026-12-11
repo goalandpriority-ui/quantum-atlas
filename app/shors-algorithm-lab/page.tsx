@@ -6,7 +6,7 @@ import { orderOf, reduce, baseSummary, outcomeStats, countingQubits, postProcess
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Shor’s Algorithm Simulator: Factor Numbers Step by Step | QuantumAtlas",
+  title: "Shor’s Algorithm Simulator: Factor Numbers Step by Step",
   description:
     "An interactive Shor’s algorithm lab. Factor small numbers, see the exact period-finding distribution, watch continued fractions recover the period, find which guesses work, and try toy RSA. With 8 in-depth guides.",
   alternates: { canonical: "/shors-algorithm-lab" },

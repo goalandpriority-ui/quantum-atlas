@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const p = getProgrammeBySlug(params.slug);
   if (!p) return {};
   return {
-    title: `${p.name} | QuantumAtlas`,
+    title: `${p.name}`,
     description: p.metaDescription,
     alternates: { canonical: `/programmes/${p.slug}` },
   };

@@ -6,7 +6,7 @@ import { tPhi, idleFidelity, idleErrorApprox, idleTimeFor, t2Star } from "@/lib/
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Decoherence T1/T2 Lab: inversion recovery, Ramsey, echo and idle gate error | QuantumAtlas",
+  title: "Decoherence T1/T2 Lab: inversion recovery, Ramsey, echo and idle gate error",
   description:
     "Simulate T1 inversion recovery, Ramsey fringes with detuning wander, Hahn echo and decay fits with shot noise, then turn T1 and T2 into an idle gate-error budget. Exact formulas checked against Kraus operators. 8 in-depth guides.",
   alternates: { canonical: "/decoherence-t1-t2-lab" },

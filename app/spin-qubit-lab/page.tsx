@@ -6,7 +6,7 @@ import { czCalib, czInfidelity, noisyInfidelity, swapProb, sqrtSwapInfidelity, t
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Spin Qubit Lab: exchange, the square root of swap, controlled-Z with a field gradient, nuclear noise and echo | QuantumAtlas",
+  title: "Spin Qubit Lab: exchange, the square root of swap, controlled-Z with a field gradient, nuclear noise and echo",
   description:
     "Explore electron-spin qubits in quantum dots: the exchange coupling and the swap oscillation, the square-root-of-swap gate, a controlled-Z gate calibrated with a magnetic field difference, how nuclear-spin noise sets T2* and gate error, and what a spin echo recovers. Honest about the idealised two-spin model. 8 in-depth guides.",
   alternates: { canonical: "/spin-qubit-lab" },

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Global Quantum Computing by Country | QuantumAtlas",
+  title: "Global Quantum Computing by Country",
   description:
     "How the US, China, EU, UK, Canada, Japan, India, and Australia compare in quantum computing investment, research, hardware, and policy.",
 };

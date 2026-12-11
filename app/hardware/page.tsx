@@ -2,7 +2,7 @@ import Link from "next/link";
 import { processors } from "@/lib/content/hardware";
 
 export const metadata = {
-  title: "Quantum Hardware Database | QuantumAtlas",
+  title: "Quantum Hardware Database",
   description:
     "Specs, architectures, and comparisons for major quantum processors — IBM Condor, Google Sycamore, IonQ Forte, Rigetti Novera, and more.",
 };

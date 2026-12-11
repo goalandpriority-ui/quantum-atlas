@@ -6,7 +6,7 @@ import { order, baseStats, runStats, estimate, DEFAULT_RES, fmtBig, fmtTime, fac
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Shor Resource Lab: period finding, continued fractions and the cost of factoring | QuantumAtlas",
+  title: "Shor Resource Lab: period finding, continued fractions and the cost of factoring",
   description:
     "See the quantum step of Shor's algorithm on small numbers with its exact output distribution, recover the period with continued fractions, count which bases work, and scale the cost with a simple surface-code resource model. Honest about what a simple model can and cannot say about RSA-2048. 8 in-depth guides.",
   alternates: { canonical: "/shor-resource-lab" },

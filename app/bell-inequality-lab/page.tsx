@@ -6,7 +6,7 @@ import { werner, bellState, chsh, IDEAL, gameWin, chshWithEfficiency, etaThresho
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Bell Inequality Lab: CHSH, Tsirelson bound, detection efficiency and statistics | QuantumAtlas",
+  title: "Bell Inequality Lab: CHSH, Tsirelson bound, detection efficiency and statistics",
   description:
     "Explore the CHSH inequality: the local bound of 2, the quantum value 2√2, the PR box at 4, the CHSH game, detection efficiency and the statistics of a finite Bell test. Exact calculations and simulated experiments. 8 in-depth guides.",
   alternates: { canonical: "/bell-inequality-lab" },

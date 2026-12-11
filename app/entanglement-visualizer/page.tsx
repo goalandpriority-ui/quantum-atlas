@@ -6,7 +6,7 @@ import { baseState, depolarise, concurrence, maxChsh, corr, TRIS, reducedPair } 
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Entanglement Lab: Bell Tests, CHSH Game, GHZ vs W and Noise | QuantumAtlas",
+  title: "Entanglement Lab: Bell Tests, CHSH Game, GHZ vs W and Noise",
   description:
     "Explore quantum entanglement with an exact simulator: measure Bell pairs at any angle, run a CHSH Bell test, play the CHSH game, add noise, and compare GHZ and W states. With 8 in-depth guides.",
   alternates: { canonical: "/entanglement-visualizer" },

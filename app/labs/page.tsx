@@ -2,7 +2,7 @@ import Link from "next/link";
 import { labGroups, allLabs, extraTools } from "@/lib/content/labsRegistry";
 
 export const metadata = {
-  title: `Interactive Quantum Computing Labs: ${allLabs.length} Free Browser Simulations | QuantumAtlas`,
+  title: `Interactive Quantum Computing Labs: ${allLabs.length} Free Browser Simulations`,
   description:
     "Every interactive lab on QuantumAtlas, grouped by topic: qubits and entanglement, circuits, algorithms, optimisation, cryptography, noise, error correction and qubit hardware. Each lab runs in your browser and comes with in-depth guides.",
   alternates: { canonical: "/labs" },

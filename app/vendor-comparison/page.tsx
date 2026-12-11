@@ -15,7 +15,7 @@ import VendorExplorer, { VendorRow } from "@/components/VendorExplorer";
 import VendorWizard from "@/components/VendorWizard";
 
 export const metadata = {
-  title: "Quantum Vendor Comparison: IBM, Google, IonQ, Quantinuum, D-Wave and More | QuantumAtlas",
+  title: "Quantum Vendor Comparison: IBM, Google, IonQ, Quantinuum, D-Wave and More",
   description:
     "Compare 20 quantum computing vendors side by side: technology, access, strengths, challenges, who each suits and what to verify. Includes a vendor finder, access routes and a fair pilot playbook.",
   alternates: { canonical: "/vendor-comparison" },

@@ -6,7 +6,7 @@ import { blochToRho, purity, entropy, fidelity, traceDistance, partialTrace, mul
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Density Matrix Lab: mixed states, partial trace, fidelity and trace distance | QuantumAtlas",
+  title: "Density Matrix Lab: mixed states, partial trace, fidelity and trace distance",
   description:
     "Build qubit density matrices from the Bloch vector, compute purity and entropy, see why different mixtures give the same state, trace out qubits of GHZ and W states, and compare states by fidelity and trace distance. 8 in-depth guides.",
   alternates: { canonical: "/density-matrix-lab" },

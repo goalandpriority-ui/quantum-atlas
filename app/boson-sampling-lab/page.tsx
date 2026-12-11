@@ -6,7 +6,7 @@ import { haarUnitary, distribution, unitarityError, hom11, binom } from "@/lib/q
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Boson Sampling Lab: photon interference, permanents, output distributions and loss | QuantumAtlas",
+  title: "Boson Sampling Lab: photon interference, permanents, output distributions and loss",
   description:
     "Explore boson sampling with exact calculations: Hong-Ou-Mandel interference, output distributions of random linear-optical networks computed with permanents, bosons against distinguishable particles, the exponential cost of the permanent, and photon loss. Honest about what small simulations cannot show. 8 in-depth guides.",
   alternates: { canonical: "/boson-sampling-lab" },

@@ -6,7 +6,7 @@ import { werner, phiPlus, chshS, qber, eveState, rateBB84, rateDI, wernerThresho
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "E91 and CHSH Key Distribution Lab: entangled pairs, Bell test and eavesdropping | QuantumAtlas",
+  title: "E91 and CHSH Key Distribution Lab: entangled pairs, Bell test and eavesdropping",
   description:
     "Simulate the E91 protocol: entangled pairs, three measurement angles, the CHSH value, noise, an intercept-and-resend eavesdropper, sampling statistics and key-rate bounds. 8 in-depth guides.",
   alternates: { canonical: "/e91-qkd-lab" },

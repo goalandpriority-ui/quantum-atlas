@@ -6,7 +6,7 @@ import { h2, hmin, vnYield, leftoverLength, certifiedMinEntropy, wernerS, monobi
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Random Number Lab: bias, extraction, NIST-style tests and certified randomness | QuantumAtlas",
+  title: "Quantum Random Number Lab: bias, extraction, NIST-style tests and certified randomness",
   description:
     "Explore quantum random number generation: biased sources, Shannon and min-entropy, von Neumann and Toeplitz extraction, three NIST-style statistical tests, and the CHSH bound on certified randomness. 8 in-depth guides.",
   alternates: { canonical: "/quantum-random-number-lab" },

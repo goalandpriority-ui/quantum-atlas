@@ -2,7 +2,7 @@ import Link from "next/link";
 import { institutions, INSTITUTIONS_REVIEWED } from "@/lib/content/institutions";
 
 export const metadata = {
-  title: "Quantum Universities and Research Labs: India, Singapore, USA, China | QuantumAtlas",
+  title: "Quantum Universities and Research Labs: India, Singapore, USA, China",
   description:
     "Sourced guides to the universities, hubs and national labs that do quantum research in India, Singapore, the United States and China: what they run, how they are funded, and how to study or work there.",
   alternates: { canonical: "/institutions" },

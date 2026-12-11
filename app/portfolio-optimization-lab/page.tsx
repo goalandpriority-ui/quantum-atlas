@@ -6,7 +6,7 @@ import { bestSubset, minPenaltySubset, gridBest, continuousBest, encodedMinPenal
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Portfolio Optimization Lab: from mean-variance to a QUBO on qubits | QuantumAtlas",
+  title: "Portfolio Optimization Lab: from mean-variance to a QUBO on qubits",
   description:
     "Follow a portfolio problem from the convex mean-variance form to a cost over bits: choose K assets with a penalty, spread whole units on a grid, count the qubits, and see where classical solvers already win. Six invented assets, every result checked against SciPy. Not financial advice. 8 in-depth guides.",
   alternates: { canonical: "/portfolio-optimization-lab" },

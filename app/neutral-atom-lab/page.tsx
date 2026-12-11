@@ -6,7 +6,7 @@ import { blockadeEvolve, czGate, blockadeRadius, pairShiftMHz, neighboursWithin,
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Neutral-Atom Qubit Lab: Rydberg blockade, the controlled-phase gate, decay trade-offs and tweezer arrays | QuantumAtlas",
+  title: "Neutral-Atom Qubit Lab: Rydberg blockade, the controlled-phase gate, decay trade-offs and tweezer arrays",
   description:
     "Explore neutral-atom quantum computing: two atoms driven under Rydberg blockade, the three-pulse controlled-phase gate with decay and imperfect blockade, the trade-off that sets the best Rabi frequency, and the arithmetic of loading and rearranging tweezer arrays. Honest about what a two-atom model cannot show. 8 in-depth guides.",
   alternates: { canonical: "/neutral-atom-lab" },

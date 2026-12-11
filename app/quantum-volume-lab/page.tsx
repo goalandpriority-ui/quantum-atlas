@@ -6,7 +6,7 @@ import { meanHop, sweepHop, qFromInfidelity, blocksFor, hopEstimate, passTest, P
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Volume Lab: model circuits, heavy outputs, noise and the pass test | QuantumAtlas",
+  title: "Quantum Volume Lab: model circuits, heavy outputs, noise and the pass test",
   description:
     "Explore the quantum volume test: random square circuits, heavy outputs above the median, how noise lowers the heavy output probability, the two-thirds pass criterion with its statistical margin, and the largest size that passes. Honest about what one number cannot tell you. 8 in-depth guides.",
   alternates: { canonical: "/quantum-volume-lab" },

@@ -6,7 +6,7 @@ import { modes, finalFidelity, rabiOverNu } from "@/lib/quantum/ion";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Trapped-Ion Qubit Lab: ion-chain normal modes, the Mølmer-Sørensen gate, thermal motion and chain length | QuantumAtlas",
+  title: "Trapped-Ion Qubit Lab: ion-chain normal modes, the Mølmer-Sørensen gate, thermal motion and chain length",
   description:
     "Explore trapped-ion quantum computing: the equilibrium positions and normal modes of an ion chain, the Mølmer-Sørensen entangling gate with its phase-space loops, how laser detuning and thermal motion cause errors, and how chain length limits gate speed. Honest about what a first-order model cannot show. 8 in-depth guides.",
   alternates: { canonical: "/trapped-ion-lab" },

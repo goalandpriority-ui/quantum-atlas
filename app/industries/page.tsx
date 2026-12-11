@@ -2,7 +2,7 @@ import Link from "next/link";
 import { industries } from "@/lib/content/industries";
 
 export const metadata = {
-  title: "Quantum Computing by Industry | QuantumAtlas",
+  title: "Quantum Computing by Industry",
   description:
     "How quantum computing applies to finance, healthcare, logistics, and cybersecurity — practical use cases, current maturity, and realistic timelines.",
 };

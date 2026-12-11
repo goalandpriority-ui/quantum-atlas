@@ -6,7 +6,7 @@ import { PRESETS, RING5_UNWEIGHTED, bruteForce } from "@/lib/quantum/annealing";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Annealing Lab: Ising energies, the minimum gap, anneal time and simulated annealing | QuantumAtlas",
+  title: "Quantum Annealing Lab: Ising energies, the minimum gap, anneal time and simulated annealing",
   description:
     "Simulate quantum annealing exactly on small Ising and Max-Cut problems: energy levels and the minimum gap, success probability against anneal time, a classical simulated-annealing comparison, and gap statistics of random instances. Honest about what small simulations cannot show. 8 in-depth guides.",
   alternates: { canonical: "/quantum-annealing-lab" },

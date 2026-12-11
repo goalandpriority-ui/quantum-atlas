@@ -6,7 +6,7 @@ import { moscaMargin, exposedFraction, latestStart, probLate, triQuantile, planY
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Migration Timeline Lab: Mosca's inequality, harvest now decrypt later and quantum-safe planning | QuantumAtlas",
+  title: "Migration Timeline Lab: Mosca's inequality, harvest now decrypt later and quantum-safe planning",
   description:
     "Put numbers on the move to post-quantum cryptography: shelf life, migration time and an uncertain arrival date. See the margin, the share of data exposed, the chance of being late, a ranked list of asset classes and the latest start date. Honest that the inputs are yours and nobody knows when. 8 in-depth guides.",
   alternates: { canonical: "/migration-timeline-lab" },

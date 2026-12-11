@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { country: string } }): M
   const c = getJobCountry(params.country);
   if (!c) return {};
   return {
-    title: `Quantum Computing Jobs in ${c.name}: Live Openings and Guide | QuantumAtlas`,
+    title: `Quantum Computing Jobs in ${c.name}: Live Openings and Guide`,
     description: c.metaDescription,
   };
 }

@@ -5,7 +5,7 @@ import { guides, references, METRO_REVIEWED } from "@/lib/content/metrologyGuide
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Metrology Lab: Fisher information, GHZ states, dephasing and spin squeezing | QuantumAtlas",
+  title: "Quantum Metrology Lab: Fisher information, GHZ states, dephasing and spin squeezing",
   description:
     "Compare separate qubits with GHZ states, see how dephasing limits the Heisenberg scaling, estimate a phase from repeated runs and squeeze a spin ensemble. Exact small simulations with reference tables. 8 in-depth guides.",
   alternates: { canonical: "/quantum-metrology-lab" },

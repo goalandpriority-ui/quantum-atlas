@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const c = getCourseBySlug(params.slug);
   if (!c) return {};
   return {
-    title: `${c.title} (${c.provider}): Honest Review | QuantumAtlas`,
+    title: `${c.title} (${c.provider}): Honest Review`,
     description: c.description.slice(0, 155),
   };
 }

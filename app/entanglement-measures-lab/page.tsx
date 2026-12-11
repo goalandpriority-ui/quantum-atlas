@@ -7,7 +7,7 @@ import { krausOf } from "@/lib/quantum/channels";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Entanglement Measures Lab: concurrence, negativity and the PPT test | QuantumAtlas",
+  title: "Entanglement Measures Lab: concurrence, negativity and the PPT test",
   description:
     "Compute concurrence, entanglement of formation, negativity, entropy of entanglement and the largest CHSH value for two-qubit states. Test separability with the partial transpose and watch noise remove entanglement. 8 in-depth guides.",
   alternates: { canonical: "/entanglement-measures-lab" },

@@ -6,7 +6,7 @@ import { teleportAvgFormula, superdenseSuccess, message, teleport } from "@/lib/
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Teleportation Simulator with Superdense Coding | QuantumAtlas",
+  title: "Quantum Teleportation Simulator with Superdense Coding",
   description:
     "An interactive quantum teleportation and superdense coding lab. Teleport a qubit step by step with exact amplitudes, see why no signal travels faster than light, test noisy entanglement, and send two bits in one qubit. With 8 in-depth guides.",
   alternates: { canonical: "/quantum-teleportation-lab" },

@@ -6,7 +6,7 @@ import { buildModel, opError, stepsForError, gateCountTFIM } from "@/lib/quantum
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Hamiltonian Simulation Lab: Trotter formulas, error and gate cost | QuantumAtlas",
+  title: "Hamiltonian Simulation Lab: Trotter formulas, error and gate cost",
   description:
     "Simulate small Ising and Heisenberg chains exactly, then compare first, second and fourth-order Trotter formulas: measured error, error scaling, commutator bound and CNOT cost. With 8 in-depth guides.",
   alternates: { canonical: "/hamiltonian-simulation-lab" },
