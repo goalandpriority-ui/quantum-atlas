@@ -1,4 +1,4 @@
-export const READINESS_REVIEWED = "November 2026";
+export const READINESS_REVIEWED = "December 2026";
 
 export type Stage = "act-now" | "pilot" | "learn" | "watch";
 export type Maturity = "early" | "piloting" | "promising";
@@ -16,6 +16,7 @@ export type Readiness = {
   ninety: string[];
   vendorQs: string[];
   teams: string[];
+  sources: { label: string; url: string; note: string }[];
 };
 
 export const stageInfo: Record<Stage, { label: string; short: string; meaning: string; who: string }> = {
@@ -69,8 +70,8 @@ export const readiness: Readiness[] = [
     verdict: "The one place where action is needed now. Standards exist, and the work is a classical migration that does not depend on quantum hardware arriving.",
     bestBets: [
       { name: "Post-quantum cryptography migration", maturity: "promising", why: "NIST has published standards, and large browsers and providers already deploy hybrid key exchange." },
-      { name: "Quantum random number generation", maturity: "promising", why: "Commercial devices are available and well understood." },
-      { name: "Quantum key distribution", maturity: "piloting", why: "Real networks exist, but several agencies prefer post-quantum cryptography for most uses." },
+      { name: "Quantum random number generation", maturity: "promising", why: "A major review calls quantum random number generation one of the most mature quantum technologies." },
+      { name: "Quantum key distribution", maturity: "piloting", why: "Real links exist, but the NSA does not recommend QKD for national security systems and prefers post-quantum cryptography." },
     ],
     notYet: ["Do not expect quantum computers to break your current keys this year.", "Do not buy QKD as a replacement for a cryptography inventory."],
     doNow: [
@@ -82,6 +83,13 @@ export const readiness: Readiness[] = [
     ninety: ["Complete a first inventory of internet-facing systems.", "Test hybrid key exchange in a non-critical service.", "Draft a migration plan with owners and dates tied to your regulator’s guidance."],
     vendorQs: ["Which NIST-standardised algorithms do you support today, and in which products?", "How do you handle larger keys and signatures in constrained devices?"],
     teams: ["Security architecture", "Infrastructure", "Procurement", "Risk and compliance"],
+    sources: [
+      { label: "NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)", url: "https://csrc.nist.gov/pubs/fips/203/final", note: "The main post-quantum key-exchange standard, ML-KEM." },
+      { label: "NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "RSA, ECDSA and EdDSA deprecated after 2030 and disallowed after 2035; earlier dates for US federal high-value systems." },
+      { label: "Cloudflare blog, State of the post-quantum Internet in 2025 (28 October 2025)", url: "https://blog.cloudflare.com/pq-2025", note: "Most human traffic to Cloudflare used hybrid post-quantum key agreement by late October 2025." },
+      { label: "NSA, Quantum Key Distribution (QKD) and Quantum Cryptography (QC)", url: "https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/", note: "Why the NSA does not recommend QKD for national security systems." },
+      { label: "Herrero-Collantes and Garcia-Escartin, Quantum random number generators, Reviews of Modern Physics 89, 015004 (2017)", url: "https://arxiv.org/abs/1604.03304", note: "Calls quantum random number generation one of the most mature quantum technologies." },
+    ],
   },
   {
     slug: "government-public-sector",
@@ -90,9 +98,9 @@ export const readiness: Readiness[] = [
     scores: { fit: 4, hardware: 3, evidence: 3, urgency: 5 },
     verdict: "Secrets with long lifetimes and national security duties make cryptographic migration urgent, while computing and sensing programmes are long-term research investments.",
     bestBets: [
-      { name: "Post-quantum migration of government systems", maturity: "promising", why: "Agencies in several countries have published timelines for replacing vulnerable algorithms." },
-      { name: "Quantum sensing and timing", maturity: "piloting", why: "Navigation, timing and measurement devices are moving toward field trials." },
-      { name: "National research programmes", maturity: "piloting", why: "Funding for research and skills has a long lead time and builds domestic capability." },
+      { name: "Post-quantum migration of government systems", maturity: "promising", why: "NIST’s final IR 8547 retires today’s public-key algorithms after 2030 and bars them after 2035, with earlier dates for US federal high-value systems." },
+      { name: "Quantum sensing and timing", maturity: "piloting", why: "Atomic clocks and atomic vapour magnetometers are already established quantum sensors, and India’s national mission sets clock and magnetometer targets." },
+      { name: "National research programmes", maturity: "piloting", why: "India’s National Quantum Mission, for example, runs to 2030–31 with about ₹6,003.65 crore, because skills and capability take years to build." },
     ],
     notYet: ["Do not plan services around a quantum computer in the next few years.", "Avoid treating a funding announcement as a capability."],
     doNow: [
@@ -104,6 +112,11 @@ export const readiness: Readiness[] = [
     ninety: ["Appoint an accountable owner for cryptographic migration.", "Inventory systems that hold long-lived sensitive data.", "Include post-quantum requirements in new procurements."],
     vendorQs: ["Is your product certified or on track for evaluation against post-quantum standards?", "Can the product be updated in the field without replacement?"],
     teams: ["CIO and CISO offices", "Procurement", "Policy", "Science and technology units"],
+    sources: [
+      { label: "NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "RSA, ECDSA and EdDSA deprecated after 2030 and disallowed after 2035; earlier dates for US federal high-value systems." },
+      { label: "Press Information Bureau, Government of India, National Quantum Mission update (March 2025)", url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2111953", note: "Budget, period, targets and thematic hubs of India’s mission." },
+      { label: "Degen, Reinhard and Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", url: "https://www.arxiv.org/abs/1611.02427", note: "Names atomic clocks, atomic vapour magnetometers and SQUIDs as established quantum sensors." },
+    ],
   },
   {
     slug: "telecommunications",
@@ -113,8 +126,8 @@ export const readiness: Readiness[] = [
     verdict: "Networks carry long-lived data and have long equipment lifecycles, so post-quantum planning matters now. Quantum networking is an emerging product area.",
     bestBets: [
       { name: "Post-quantum protection of network traffic and signalling", maturity: "promising", why: "Telecom equipment stays in service for many years, so migration needs early planning." },
-      { name: "Quantum key distribution links", maturity: "piloting", why: "Trials run in several countries, mostly for specialised customers." },
-      { name: "Quantum networking research", maturity: "early", why: "Repeaters and entanglement distribution are still laboratory-stage." },
+      { name: "Quantum key distribution links", maturity: "piloting", why: "Long links have been shown, such as a 2017 satellite experiment over 1,203 km, but the NSA prefers post-quantum cryptography for most uses." },
+      { name: "Quantum networking research", maturity: "early", why: "A three-node laboratory network was shown in 2021; quantum repeaters are still being researched." },
     ],
     notYet: ["A general quantum internet is a long-term research goal.", "QKD does not remove the need for post-quantum cryptography."],
     doNow: [
@@ -126,6 +139,12 @@ export const readiness: Readiness[] = [
     ninety: ["List cryptographic dependencies across core and access networks.", "Run a lab test of a hybrid key exchange.", "Ask equipment vendors for firmware roadmaps."],
     vendorQs: ["What is your upgrade path for existing deployed equipment?", "What does QKD add beyond post-quantum cryptography in this deployment?"],
     teams: ["Network architecture", "Security", "Standards", "Product"],
+    sources: [
+      { label: "Cloudflare blog, State of the post-quantum Internet in 2025 (28 October 2025)", url: "https://blog.cloudflare.com/pq-2025", note: "Most human traffic to Cloudflare used hybrid post-quantum key agreement by late October 2025." },
+      { label: "NSA, Quantum Key Distribution (QKD) and Quantum Cryptography (QC)", url: "https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/", note: "Why the NSA does not recommend QKD for national security systems." },
+      { label: "Yin et al., Satellite-based entanglement distribution over 1200 kilometers, Science 356 (2017)", url: "https://arxiv.org/abs/1707.01339", note: "Entangled photons delivered to ground stations 1,203 km apart." },
+      { label: "Pompili et al., Realization of a multinode quantum network of remote solid-state qubits, Science 372 (2021)", url: "https://arxiv.org/pdf/2102.04471", note: "A three-node laboratory quantum network." },
+    ],
   },
   {
     slug: "space-defense",
@@ -134,9 +153,9 @@ export const readiness: Readiness[] = [
     scores: { fit: 4, hardware: 3, evidence: 3, urgency: 4 },
     verdict: "Satellites and defence systems last for decades and cannot be easily patched, so cryptographic planning is urgent. Quantum sensing and communication are active research areas.",
     bestBets: [
-      { name: "Crypto-agile design for long-lived assets", maturity: "promising", why: "A satellite launched this decade may still operate in the 2040s." },
-      { name: "Quantum sensing for navigation and detection", maturity: "piloting", why: "Cold-atom and magnetometer systems are in field trials." },
-      { name: "Satellite quantum communication", maturity: "piloting", why: "Experimental satellites have demonstrated entanglement and key distribution." },
+      { name: "Crypto-agile design for long-lived assets", maturity: "promising", why: "Satellites are hard to update after launch, so algorithms chosen now must stay replaceable for the life of the mission." },
+      { name: "Quantum sensing for navigation and detection", maturity: "piloting", why: "Quantum sensors can measure rotations and magnetic fields, and some, such as atomic vapour magnetometers, are already established." },
+      { name: "Satellite quantum communication", maturity: "piloting", why: "A Chinese satellite delivered entangled photons to ground stations 1,203 km apart in 2017." },
     ],
     notYet: ["Do not assume quantum sensors replace existing navigation soon.", "Satellite QKD is not yet a routine service."],
     doNow: [
@@ -148,6 +167,11 @@ export const readiness: Readiness[] = [
     ninety: ["Catalogue cryptography in current and planned systems.", "Add crypto-agility requirements to the next specification.", "Review sensor trial results with an independent technical reviewer."],
     vendorQs: ["Can cryptographic algorithms be changed after launch?", "What is the field-tested performance of the sensor, including size and power?"],
     teams: ["Systems engineering", "Security", "R&D", "Procurement"],
+    sources: [
+      { label: "NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "RSA, ECDSA and EdDSA deprecated after 2030 and disallowed after 2035; earlier dates for US federal high-value systems." },
+      { label: "Yin et al., Satellite-based entanglement distribution over 1200 kilometers, Science 356 (2017)", url: "https://arxiv.org/abs/1707.01339", note: "Entangled photons delivered to ground stations 1,203 km apart." },
+      { label: "Degen, Reinhard and Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", url: "https://www.arxiv.org/abs/1611.02427", note: "Names atomic clocks, atomic vapour magnetometers and SQUIDs as established quantum sensors." },
+    ],
   },
   {
     slug: "finance",
@@ -170,17 +194,22 @@ export const readiness: Readiness[] = [
     ninety: ["Name a quantum lead in quantitative research.", "Pick one workload with a measurable baseline, such as a risk metric.", "Agree an exit criterion with the sponsor."],
     vendorQs: ["How does the quantum method compare with our best classical solver on the same data?", "What resources does the approach need once error correction overhead is included?"],
     teams: ["Quantitative research", "Risk", "Technology", "Information security"],
+    sources: [
+      { label: "Herman et al., A survey of quantum computing for finance (2022)", url: "https://arxiv.org/abs/2201.02773", note: "Survey of optimisation, simulation and machine-learning proposals in finance." },
+      { label: "Bennett, Bernstein, Brassard and Vazirani, Strengths and weaknesses of quantum computing (1997)", url: "https://arxiv.org/abs/quant-ph/9701001", note: "Brute-force search speedups are at most quadratic." },
+      { label: "Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits (2025)", url: "https://arxiv.org/abs/2505.15917", note: "Current best estimate of the machine needed to break RSA-2048." },
+    ],
   },
   {
     slug: "pharmaceuticals",
     label: "Pharmaceuticals",
     stage: "pilot",
     scores: { fit: 5, hardware: 2, evidence: 2, urgency: 3 },
-    verdict: "Molecular simulation is among the most credible long-term uses, but demonstrated impact on drug pipelines is small and most bottlenecks are biological, not computational.",
+    verdict: "Molecular simulation is among the most credible long-term uses, but demonstrated impact on drug pipelines is small, and a 2023 review finds the clearest advantage in a narrow part of drug design.",
     bestBets: [
       { name: "Quantum chemistry for small-molecule properties", maturity: "promising", why: "The simulation problem is a natural match for quantum computers." },
       { name: "Hybrid workflows with classical AI tools", maturity: "piloting", why: "Quantum steps are small parts of larger pipelines." },
-      { name: "Protein structure and folding", maturity: "early", why: "Classical AI tools currently lead." },
+      { name: "Protein structure and folding", maturity: "early", why: "We have not seen a published quantum result that competes with classical tools here." },
     ],
     notYet: ["No quantum computer has discovered a drug.", "Do not expect clinical-stage timelines to shorten because of quantum computing in the near term."],
     doNow: [
@@ -192,6 +221,11 @@ export const readiness: Readiness[] = [
     ninety: ["Map the computational steps and where accuracy is the bottleneck.", "Review published resource estimates for target molecules.", "Scope a collaboration with a clear classical baseline."],
     vendorQs: ["For which molecule size and accuracy does the quantum method beat the classical baseline?", "Which parts of the workflow remain classical?"],
     teams: ["Computational chemistry", "Discovery IT", "Research partnerships"],
+    sources: [
+      { label: "Santagati et al., Drug design on quantum computers (2023)", url: "https://ar5iv.labs.arxiv.org/html/2301.04114", note: "Finds a clear but narrow niche for fault-tolerant machines in drug design." },
+      { label: "Reiher et al., Elucidating reaction mechanisms on quantum computers, PNAS 114 (2017)", url: "https://arxiv.org/abs/1605.03590v2", note: "Resource estimate for nitrogen fixation in nitrogenase on an error-corrected machine." },
+      { label: "Acharya et al. (Google Quantum AI), Quantum error correction below the surface code threshold, arXiv 2408.13687 (2024)", url: "https://arxiv.org/abs/2408.13687", note: "Logical error falls as the surface code grows, on 101 qubits." },
+    ],
   },
   {
     slug: "chemicals",
@@ -214,6 +248,11 @@ export const readiness: Readiness[] = [
     ninety: ["Select target problems with measurable accuracy gaps.", "Review the latest resource estimates.", "Sign a small research agreement with clear outputs."],
     vendorQs: ["What accuracy has been shown for systems similar to ours?", "Which classical methods were compared?"],
     teams: ["Process R&D", "Computational chemistry", "Innovation"],
+    sources: [
+      { label: "Reiher et al., Elucidating reaction mechanisms on quantum computers, PNAS 114 (2017)", url: "https://arxiv.org/abs/1605.03590v2", note: "Resource estimate for nitrogen fixation in nitrogenase on an error-corrected machine." },
+      { label: "Lloyd, Universal quantum simulators, Science 273, 1073–1077 (1996)", url: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf", note: "Quantum computers can efficiently simulate local quantum systems." },
+      { label: "Santagati et al., Drug design on quantum computers (2023)", url: "https://ar5iv.labs.arxiv.org/html/2301.04114", note: "Finds a clear but narrow niche for fault-tolerant machines in drug design." },
+    ],
   },
   {
     slug: "materials-science",
@@ -236,6 +275,11 @@ export const readiness: Readiness[] = [
     ninety: ["List modelling failures in current projects.", "Map each to a candidate quantum method.", "Run a literature review of resource estimates."],
     vendorQs: ["Which published benchmark shows an advantage on a materials problem?", "How do error rates limit the system size?"],
     teams: ["Materials R&D", "Modelling and simulation", "Metrology"],
+    sources: [
+      { label: "Lloyd, Universal quantum simulators, Science 273, 1073–1077 (1996)", url: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf", note: "Quantum computers can efficiently simulate local quantum systems." },
+      { label: "Reiher et al., Elucidating reaction mechanisms on quantum computers, PNAS 114 (2017)", url: "https://arxiv.org/abs/1605.03590v2", note: "Resource estimate for nitrogen fixation in nitrogenase on an error-corrected machine." },
+      { label: "Degen, Reinhard and Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", url: "https://www.arxiv.org/abs/1611.02427", note: "Names atomic clocks, atomic vapour magnetometers and SQUIDs as established quantum sensors." },
+    ],
   },
   {
     slug: "energy",
@@ -246,7 +290,7 @@ export const readiness: Readiness[] = [
     bestBets: [
       { name: "Battery and electrolyte materials", maturity: "promising", why: "Chemistry simulation is the strongest long-term fit." },
       { name: "Grid and market optimisation", maturity: "early", why: "Classical solvers are very capable." },
-      { name: "Quantum sensing for exploration and monitoring", maturity: "piloting", why: "Gravimeters and magnetometers are in field trials." },
+      { name: "Quantum sensing for exploration and monitoring", maturity: "piloting", why: "Magnetometers are established quantum sensors; their use for exploration and monitoring is still being tested." },
     ],
     notYet: ["Do not plan grid operations around quantum optimisation."],
     doNow: [
@@ -258,6 +302,12 @@ export const readiness: Readiness[] = [
     ninety: ["Identify one research partner.", "Review operational technology cryptography.", "Brief leadership on realistic timelines."],
     vendorQs: ["What performance has the sensor shown in outdoor, non-laboratory conditions?"],
     teams: ["R&D", "Operations technology", "Strategy"],
+    sources: [
+      { label: "Reiher et al., Elucidating reaction mechanisms on quantum computers, PNAS 114 (2017)", url: "https://arxiv.org/abs/1605.03590v2", note: "Resource estimate for nitrogen fixation in nitrogenase on an error-corrected machine." },
+      { label: "Lloyd, Universal quantum simulators, Science 273, 1073–1077 (1996)", url: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf", note: "Quantum computers can efficiently simulate local quantum systems." },
+      { label: "Farhi, Goldstone and Gutmann, A quantum approximate optimization algorithm (2014)", url: "https://ar5iv.labs.arxiv.org/html/1411.4028", note: "The standard quantum heuristic for combinatorial optimisation and its first performance bound." },
+      { label: "Degen, Reinhard and Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", url: "https://www.arxiv.org/abs/1611.02427", note: "Names atomic clocks, atomic vapour magnetometers and SQUIDs as established quantum sensors." },
+    ],
   },
   {
     slug: "semiconductors-electronics",
@@ -266,7 +316,7 @@ export const readiness: Readiness[] = [
     scores: { fit: 4, hardware: 2, evidence: 2, urgency: 3 },
     verdict: "This sector builds the components quantum computers depend on, such as cryogenic electronics, so the opportunity is as a supplier and manufacturer as much as a user.",
     bestBets: [
-      { name: "Supplying quantum hardware components", maturity: "piloting", why: "Control chips, cryogenic electronics and packaging are in demand." },
+      { name: "Supplying quantum hardware components", maturity: "piloting", why: "Roadmaps such as IBM’s plan for a 200-logical-qubit machine in 2029 need control electronics and packaging at far larger scale than today." },
       { name: "Materials and device simulation", maturity: "early", why: "Long-term fit for correlated materials." },
       { name: "Quantum-safe chips and secure elements", maturity: "promising", why: "Hardware needs post-quantum support." },
     ],
@@ -280,6 +330,11 @@ export const readiness: Readiness[] = [
     ninety: ["Map where your products appear in a quantum system.", "Check post-quantum readiness of your secure products.", "Talk to two quantum hardware companies."],
     vendorQs: ["What volumes and specifications do you need from suppliers?"],
     teams: ["Product management", "Device engineering", "Security"],
+    sources: [
+      { label: "IBM Quantum blog, IBM lays out clear path to fault-tolerant quantum computing (June 2025)", url: "https://www.ibm.com/quantum/blog/large-scale-ftqc", note: "IBM’s plan for a 200-logical-qubit machine in 2029." },
+      { label: "Acharya et al. (Google Quantum AI), Quantum error correction below the surface code threshold, arXiv 2408.13687 (2024)", url: "https://arxiv.org/abs/2408.13687", note: "Logical error falls as the surface code grows, on 101 qubits." },
+      { label: "NIST FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024)", url: "https://csrc.nist.gov/pubs/fips/204/final", note: "The main post-quantum signature standard, ML-DSA." },
+    ],
   },
   {
     slug: "aerospace-defense",
@@ -288,7 +343,7 @@ export const readiness: Readiness[] = [
     scores: { fit: 4, hardware: 3, evidence: 3, urgency: 3 },
     verdict: "Sensing, secure communication and long-lived systems make this a strong sector for early work, with computing as a longer-term bet.",
     bestBets: [
-      { name: "Quantum sensing and navigation", maturity: "piloting", why: "Inertial and magnetic sensors are being trialled." },
+      { name: "Quantum sensing and navigation", maturity: "piloting", why: "Quantum sensors can measure rotations and magnetic fields; navigation use is still being tested." },
       { name: "Post-quantum security for long-lived platforms", maturity: "promising", why: "Platforms last decades." },
       { name: "Simulation and optimisation", maturity: "early", why: "Needs large machines." },
     ],
@@ -302,6 +357,11 @@ export const readiness: Readiness[] = [
     ninety: ["Select one sensing use case with measurable performance.", "Add cryptographic requirements to specifications.", "Check export-control implications."],
     vendorQs: ["What are the sensor’s size, power and drift in real operating conditions?"],
     teams: ["Systems engineering", "Security", "Legal and export control"],
+    sources: [
+      { label: "Degen, Reinhard and Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", url: "https://www.arxiv.org/abs/1611.02427", note: "Names atomic clocks, atomic vapour magnetometers and SQUIDs as established quantum sensors." },
+      { label: "NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "RSA, ECDSA and EdDSA deprecated after 2030 and disallowed after 2035; earlier dates for US federal high-value systems." },
+      { label: "Yin et al., Satellite-based entanglement distribution over 1200 kilometers, Science 356 (2017)", url: "https://arxiv.org/abs/1707.01339", note: "Entangled photons delivered to ground stations 1,203 km apart." },
+    ],
   },
   {
     slug: "healthcare",
@@ -311,7 +371,7 @@ export const readiness: Readiness[] = [
     verdict: "Healthcare data is long-lived and sensitive, so security matters now. Clinical uses of quantum computing are speculative, while sensing and imaging research is promising.",
     bestBets: [
       { name: "Post-quantum protection of patient data", maturity: "promising", why: "Medical records must stay private for decades." },
-      { name: "Quantum sensing in imaging and diagnostics", maturity: "early", why: "Magnetometers for brain and heart signals are in research use." },
+      { name: "Quantum sensing in imaging and diagnostics", maturity: "early", why: "Sensitive magnetometers are established quantum sensors; medical uses are still research." },
       { name: "Drug discovery partnerships", maturity: "early", why: "See the pharmaceuticals assessment." },
     ],
     notYet: ["Do not expect quantum computing to change clinical operations in the next several years."],
@@ -324,6 +384,11 @@ export const readiness: Readiness[] = [
     ninety: ["Identify long-retention data stores.", "Ask suppliers about cryptographic roadmaps.", "Brief clinical informatics leaders."],
     vendorQs: ["What clinical evidence supports the sensor, and which regulatory pathway applies?"],
     teams: ["Information security", "Clinical informatics", "Research"],
+    sources: [
+      { label: "Santagati et al., Drug design on quantum computers (2023)", url: "https://ar5iv.labs.arxiv.org/html/2301.04114", note: "Finds a clear but narrow niche for fault-tolerant machines in drug design." },
+      { label: "Degen, Reinhard and Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", url: "https://www.arxiv.org/abs/1611.02427", note: "Names atomic clocks, atomic vapour magnetometers and SQUIDs as established quantum sensors." },
+      { label: "NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)", url: "https://csrc.nist.gov/pubs/fips/203/final", note: "The main post-quantum key-exchange standard, ML-KEM." },
+    ],
   },
   {
     slug: "biotechnology-genomics",
@@ -344,6 +409,11 @@ export const readiness: Readiness[] = [
     ninety: ["Inventory stored genomic data and its access protections.", "Review contract terms on data retention."],
     vendorQs: ["How is stored data encrypted, and can you upgrade it to post-quantum methods?"],
     teams: ["Data governance", "Security", "Bioinformatics"],
+    sources: [
+      { label: "NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)", url: "https://csrc.nist.gov/pubs/fips/203/final", note: "The main post-quantum key-exchange standard, ML-KEM." },
+      { label: "Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits (2025)", url: "https://arxiv.org/abs/2505.15917", note: "Current best estimate of the machine needed to break RSA-2048." },
+      { label: "Santagati et al., Drug design on quantum computers (2023)", url: "https://ar5iv.labs.arxiv.org/html/2301.04114", note: "Finds a clear but narrow niche for fault-tolerant machines in drug design." },
+    ],
   },
   {
     slug: "logistics",
@@ -365,6 +435,10 @@ export const readiness: Readiness[] = [
     ninety: ["Benchmark your current solver on your hardest problems.", "Record the optimality gap to know what a better method could gain."],
     vendorQs: ["How does the solution compare with a tuned commercial classical solver on our data?"],
     teams: ["Operations research", "Supply-chain analytics"],
+    sources: [
+      { label: "Bennett, Bernstein, Brassard and Vazirani, Strengths and weaknesses of quantum computing (1997)", url: "https://arxiv.org/abs/quant-ph/9701001", note: "Brute-force search speedups are at most quadratic." },
+      { label: "Farhi, Goldstone and Gutmann, A quantum approximate optimization algorithm (2014)", url: "https://ar5iv.labs.arxiv.org/html/1411.4028", note: "The standard quantum heuristic for combinatorial optimisation and its first performance bound." },
+    ],
   },
   {
     slug: "manufacturing",
@@ -386,6 +460,11 @@ export const readiness: Readiness[] = [
     ninety: ["List measurement problems limited by sensor precision.", "Ask two sensor vendors for field data."],
     vendorQs: ["Is the sensor robust on a factory floor, and what is the service model?"],
     teams: ["Quality engineering", "R&D", "Operations"],
+    sources: [
+      { label: "Degen, Reinhard and Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", url: "https://www.arxiv.org/abs/1611.02427", note: "Names atomic clocks, atomic vapour magnetometers and SQUIDs as established quantum sensors." },
+      { label: "Reiher et al., Elucidating reaction mechanisms on quantum computers, PNAS 114 (2017)", url: "https://arxiv.org/abs/1605.03590v2", note: "Resource estimate for nitrogen fixation in nitrogenase on an error-corrected machine." },
+      { label: "Farhi, Goldstone and Gutmann, A quantum approximate optimization algorithm (2014)", url: "https://ar5iv.labs.arxiv.org/html/1411.4028", note: "The standard quantum heuristic for combinatorial optimisation and its first performance bound." },
+    ],
   },
   {
     slug: "automotive",
@@ -395,7 +474,7 @@ export const readiness: Readiness[] = [
     verdict: "Battery materials research and secure vehicle software are the real near-term links. Traffic and design optimisation claims are mostly speculative.",
     bestBets: [
       { name: "Battery and materials research", maturity: "piloting", why: "Chemistry simulation is the strongest fit." },
-      { name: "Post-quantum security for vehicle software", maturity: "promising", why: "Vehicles stay on the road for 15 years or more." },
+      { name: "Post-quantum security for vehicle software", maturity: "promising", why: "Vehicles stay in use for many years, so their software and keys must be replaceable." },
       { name: "Design and traffic optimisation", maturity: "early", why: "Limited evidence." },
     ],
     notYet: ["Do not expect quantum computing to change vehicle design tools soon."],
@@ -407,6 +486,11 @@ export const readiness: Readiness[] = [
     ninety: ["Review the cryptography in update and key-management systems.", "Identify one research partner."],
     vendorQs: ["Can your security module be updated to new algorithms in vehicles already sold?"],
     teams: ["Vehicle software and security", "Battery R&D"],
+    sources: [
+      { label: "Lloyd, Universal quantum simulators, Science 273, 1073–1077 (1996)", url: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf", note: "Quantum computers can efficiently simulate local quantum systems." },
+      { label: "NIST FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024)", url: "https://csrc.nist.gov/pubs/fips/204/final", note: "The main post-quantum signature standard, ML-DSA." },
+      { label: "Farhi, Goldstone and Gutmann, A quantum approximate optimization algorithm (2014)", url: "https://ar5iv.labs.arxiv.org/html/1411.4028", note: "The standard quantum heuristic for combinatorial optimisation and its first performance bound." },
+    ],
   },
   {
     slug: "insurance",
@@ -427,6 +511,10 @@ export const readiness: Readiness[] = [
     ninety: ["Inventory long-retention records and their cryptographic protection.", "Brief actuarial leadership."],
     vendorQs: ["Which published evidence supports the claimed speedup on insurance workloads?"],
     teams: ["Actuarial", "Data science", "Security"],
+    sources: [
+      { label: "Herman et al., A survey of quantum computing for finance (2022)", url: "https://arxiv.org/abs/2201.02773", note: "Survey of optimisation, simulation and machine-learning proposals in finance." },
+      { label: "NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "RSA, ECDSA and EdDSA deprecated after 2030 and disallowed after 2035; earlier dates for US federal high-value systems." },
+    ],
   },
   {
     slug: "oil-gas-mining",
@@ -435,7 +523,7 @@ export const readiness: Readiness[] = [
     scores: { fit: 3, hardware: 2, evidence: 1, urgency: 2 },
     verdict: "Quantum sensing for subsurface measurement is the nearest-term link. Reservoir simulation is a long-term computing idea.",
     bestBets: [
-      { name: "Quantum gravimetry and magnetometry for exploration", maturity: "piloting", why: "Field trials are under way." },
+      { name: "Quantum gravimetry and magnetometry for exploration", maturity: "piloting", why: "Magnetometry is an established quantum sensing technique; its use for exploration is still being tested." },
       { name: "Reservoir and geophysical simulation", maturity: "early", why: "Mostly theoretical." },
     ],
     notYet: ["Do not expect quantum computing to replace seismic processing tools soon."],
@@ -447,6 +535,10 @@ export const readiness: Readiness[] = [
     ninety: ["Ask a sensor vendor for outdoor trial data.", "Review security of remote operations links."],
     vendorQs: ["What is the sensor’s sensitivity outside laboratory conditions?"],
     teams: ["Geoscience", "Operations technology"],
+    sources: [
+      { label: "Degen, Reinhard and Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", url: "https://www.arxiv.org/abs/1611.02427", note: "Names atomic clocks, atomic vapour magnetometers and SQUIDs as established quantum sensors." },
+      { label: "Lloyd, Universal quantum simulators, Science 273, 1073–1077 (1996)", url: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf", note: "Quantum computers can efficiently simulate local quantum systems." },
+    ],
   },
   {
     slug: "climate-environment",
@@ -467,6 +559,10 @@ export const readiness: Readiness[] = [
     ninety: ["Identify one materials problem limited by simulation accuracy.", "Brief leadership on realistic timelines."],
     vendorQs: ["What independent evidence supports the claimed environmental impact?"],
     teams: ["Research", "Sustainability", "Data science"],
+    sources: [
+      { label: "Reiher et al., Elucidating reaction mechanisms on quantum computers, PNAS 114 (2017)", url: "https://arxiv.org/abs/1605.03590v2", note: "Resource estimate for nitrogen fixation in nitrogenase on an error-corrected machine." },
+      { label: "Lloyd, Universal quantum simulators, Science 273, 1073–1077 (1996)", url: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf", note: "Quantum computers can efficiently simulate local quantum systems." },
+    ],
   },
   {
     slug: "artificial-intelligence-data-centers",
@@ -475,8 +571,8 @@ export const readiness: Readiness[] = [
     scores: { fit: 2, hardware: 1, evidence: 1, urgency: 2 },
     verdict: "Quantum computers are not an AI accelerator. Data centres do have a role as hosts and integrators of quantum hardware, and a security role in migration.",
     bestBets: [
-      { name: "Hosting and integrating quantum hardware", maturity: "piloting", why: "Quantum systems are being placed alongside classical supercomputers." },
-      { name: "Post-quantum security of infrastructure", maturity: "promising", why: "Cloud providers are deploying it." },
+      { name: "Hosting and integrating quantum hardware", maturity: "piloting", why: "Cloud services such as Amazon Braket already offer quantum processors next to classical computing." },
+      { name: "Post-quantum security of infrastructure", maturity: "promising", why: "Cloudflare reports that most human traffic to its network already uses post-quantum key agreement." },
       { name: "Quantum machine learning", maturity: "early", why: "No proven advantage for mainstream AI." },
     ],
     notYet: ["Do not expect quantum computers to train large models."],
@@ -488,6 +584,12 @@ export const readiness: Readiness[] = [
     ninety: ["Review the cryptography in management and storage systems.", "Talk to customers about hybrid workflow demand."],
     vendorQs: ["What are the power, cooling and space needs of the quantum system?"],
     teams: ["Infrastructure", "Security", "Product"],
+    sources: [
+      { label: "Tang, A quantum-inspired classical algorithm for recommendation systems (2018)", url: "https://arxiv.org/abs/1807.04271", note: "A classical algorithm that removed a claimed exponential quantum speedup." },
+      { label: "McClean et al., Barren plateaus in quantum neural network training landscapes (2018)", url: "https://www.arxiv.org/abs/1803.11173", note: "Training many-parameter quantum circuits can become exponentially hard." },
+      { label: "Amazon Braket developer guide, supported devices", url: "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html", note: "Quantum processors and simulators offered through a cloud service." },
+      { label: "Cloudflare blog, State of the post-quantum Internet in 2025 (28 October 2025)", url: "https://blog.cloudflare.com/pq-2025", note: "Most human traffic to Cloudflare used hybrid post-quantum key agreement by late October 2025." },
+    ],
   },
   {
     slug: "retail-consumer-goods",
@@ -508,6 +610,10 @@ export const readiness: Readiness[] = [
     ninety: ["Add a post-quantum question to supplier reviews."],
     vendorQs: ["Is this product genuinely quantum, or classical software with a quantum label?"],
     teams: ["Security", "Strategy"],
+    sources: [
+      { label: "Cloudflare blog, State of the post-quantum Internet in 2025 (28 October 2025)", url: "https://blog.cloudflare.com/pq-2025", note: "Most human traffic to Cloudflare used hybrid post-quantum key agreement by late October 2025." },
+      { label: "Farhi, Goldstone and Gutmann, A quantum approximate optimization algorithm (2014)", url: "https://ar5iv.labs.arxiv.org/html/1411.4028", note: "The standard quantum heuristic for combinatorial optimisation and its first performance bound." },
+    ],
   },
   {
     slug: "aviation-airlines",
@@ -527,6 +633,11 @@ export const readiness: Readiness[] = [
     ninety: ["Check certification and update timelines for avionics cryptography."],
     vendorQs: ["Can cryptographic algorithms be updated within certification rules?"],
     teams: ["Operations research", "Avionics engineering", "Security"],
+    sources: [
+      { label: "Farhi, Goldstone and Gutmann, A quantum approximate optimization algorithm (2014)", url: "https://ar5iv.labs.arxiv.org/html/1411.4028", note: "The standard quantum heuristic for combinatorial optimisation and its first performance bound." },
+      { label: "Bennett, Bernstein, Brassard and Vazirani, Strengths and weaknesses of quantum computing (1997)", url: "https://arxiv.org/abs/quant-ph/9701001", note: "Brute-force search speedups are at most quadratic." },
+      { label: "NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "RSA, ECDSA and EdDSA deprecated after 2030 and disallowed after 2035; earlier dates for US federal high-value systems." },
+    ],
   },
   {
     slug: "transportation",
@@ -546,6 +657,10 @@ export const readiness: Readiness[] = [
     ninety: ["List safety-critical systems with long lifecycles and their cryptography."],
     vendorQs: ["Can the control system receive cryptographic updates over its lifetime?"],
     teams: ["Operations technology", "Security", "Planning"],
+    sources: [
+      { label: "Farhi, Goldstone and Gutmann, A quantum approximate optimization algorithm (2014)", url: "https://ar5iv.labs.arxiv.org/html/1411.4028", note: "The standard quantum heuristic for combinatorial optimisation and its first performance bound." },
+      { label: "NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "RSA, ECDSA and EdDSA deprecated after 2030 and disallowed after 2035; earlier dates for US federal high-value systems." },
+    ],
   },
   {
     slug: "agriculture",
@@ -554,7 +669,7 @@ export const readiness: Readiness[] = [
     scores: { fit: 2, hardware: 1, evidence: 1, urgency: 1 },
     verdict: "The best-known link is fertiliser chemistry, a long-term target. Day-to-day farming will not be affected by quantum computing in the near term.",
     bestBets: [
-      { name: "Catalysts for nitrogen fixation", maturity: "early", why: "A frequently cited long-term chemistry problem." },
+      { name: "Catalysts for nitrogen fixation", maturity: "early", why: "Reiher and colleagues used nitrogen fixation as their worked example of a chemistry problem for an error-corrected machine." },
       { name: "Crop and supply optimisation", maturity: "early", why: "No evidence of advantage." },
     ],
     notYet: ["Do not expect quantum tools for farmers in the next several years."],
@@ -565,6 +680,10 @@ export const readiness: Readiness[] = [
     ninety: ["Share one short update with leadership and revisit next year."],
     vendorQs: ["What independent evidence supports a quantum benefit for this use?"],
     teams: ["Strategy", "R&D"],
+    sources: [
+      { label: "Reiher et al., Elucidating reaction mechanisms on quantum computers, PNAS 114 (2017)", url: "https://arxiv.org/abs/1605.03590v2", note: "Resource estimate for nitrogen fixation in nitrogenase on an error-corrected machine." },
+      { label: "Farhi, Goldstone and Gutmann, A quantum approximate optimization algorithm (2014)", url: "https://ar5iv.labs.arxiv.org/html/1411.4028", note: "The standard quantum heuristic for combinatorial optimisation and its first performance bound." },
+    ],
   },
 ];
 

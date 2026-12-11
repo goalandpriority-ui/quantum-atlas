@@ -9,7 +9,6 @@ import { researchPapers } from "@/lib/content/research";
 import { learningLevels } from "@/lib/content/learning";
 import { courses } from "@/lib/content/courses";
 import { people } from "@/lib/content/people";
-import { readiness } from "@/lib/content/industryReadiness";
 import { guides as groverGuides } from "@/lib/content/groverGuides";
 import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
@@ -388,13 +387,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const readinessPages = readiness.map((r) => ({
-    url: `${BASE_URL}/industry-readiness/${r.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const peoplePages = people.map((p) => ({
     url: `${BASE_URL}/people/${p.slug}`,
     lastModified: now,
@@ -517,7 +509,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...learnPages,
     ...coursePages,
     ...peoplePages,
-    ...readinessPages,
     ...groverPages,
     ...entanglePages,
     ...blochPages,

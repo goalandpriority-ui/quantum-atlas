@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 
 type Row = {
   slug: string;
@@ -56,17 +55,16 @@ export default function ReadinessExplorer({ rows }: { rows: Row[] }) {
           <button key={s.v} className={btn(sort === s.v)} onClick={() => setSort(s.v)}>{s.l}</button>
         ))}
       </div>
-      <p className="text-xs text-ink-soft mb-3" aria-live="polite">{list.length} industries</p>
       <div className="grid md:grid-cols-2 gap-4">
         {list.map((r) => (
-          <Link key={r.slug} href={`/industry-readiness/${r.slug}`} className="rounded-xl border border-line bg-surface p-5 hover:border-quantum transition-colors">
+          <a key={r.slug} href={`#${r.slug}`} className="rounded-xl border border-line bg-surface p-5 hover:border-quantum transition-colors">
             <p className="font-mono text-[11px] uppercase tracking-wide text-quantum mb-1">{r.stageLabel}</p>
             <h3 className="font-serif text-lg font-semibold text-ink mb-2">{r.label}</h3>
             <p className="text-sm text-ink-muted leading-relaxed mb-3">{r.verdict}</p>
             <p className="font-mono text-[11px] text-ink-soft">
               Fit {r.scores.fit} · Hardware {r.scores.hardware} · Evidence {r.scores.evidence} · Waiting {r.scores.urgency}
             </p>
-          </Link>
+          </a>
         ))}
       </div>
     </div>
