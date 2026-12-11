@@ -6,7 +6,7 @@ import { expectedQber, evadeProb, keyFraction } from "@/lib/quantum/bb84";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "BB84 Quantum Key Distribution Simulator: Alice, Bob and Eve | QuantumAtlas",
+  title: "BB84 Quantum Key Distribution Simulator: Alice, Bob and Eve",
   description:
     "An interactive BB84 lab. Send photons, sift the key, add an eavesdropper and channel noise, watch the error rate rise, and see how much secret key survives. With 8 in-depth guides.",
   alternates: { canonical: "/bb84-quantum-key-lab" },

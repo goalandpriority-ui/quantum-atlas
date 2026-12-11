@@ -6,7 +6,7 @@ import { lweFailureFormula, wotsParams, lamportSigBytes, merkleSigBytes, lamport
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Post-Quantum Crypto Lab: noisy equations, hash-based signatures and sizes | QuantumAtlas",
+  title: "Post-Quantum Crypto Lab: noisy equations, hash-based signatures and sizes",
   description:
     "Build a toy lattice encryption from noisy equations, watch noise make decryption possible and sometimes fail, run the attack that fails once noise is added, compute hash-based signature sizes with a real SHA-256, and add up the bytes of a post-quantum connection. Honest about what a toy can and cannot show. 8 in-depth guides.",
   alternates: { canonical: "/post-quantum-crypto-lab" },

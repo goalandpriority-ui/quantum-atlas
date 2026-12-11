@@ -6,7 +6,7 @@ import { measure1, mulberry32, len3, channel, avgInfidelityChan, processTomograp
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Tomography Lab: states, unphysical estimates and process reconstruction | QuantumAtlas",
+  title: "Quantum Tomography Lab: states, unphysical estimates and process reconstruction",
   description:
     "Rebuild quantum states and gates from measurement counts: Pauli measurements of one and two qubits, linear inversion, the one over square root of N law for the error, why estimates can have negative eigenvalues, projection onto physical states, and how readout error becomes gate error in process tomography. Honest about the cost and limits. 8 in-depth guides.",
   alternates: { canonical: "/tomography-lab" },

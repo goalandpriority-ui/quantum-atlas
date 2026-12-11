@@ -2,7 +2,7 @@ import Link from "next/link";
 import { programmes, PROGRAMMES_REVIEWED } from "@/lib/content/programmes";
 
 export const metadata = {
-  title: "National Quantum Programmes: USA, China, India and Singapore | QuantumAtlas",
+  title: "National Quantum Programmes: USA, China, India and Singapore",
   description:
     "Sourced guides to national quantum programmes in the United States, China, India and Singapore: laws, funding, institutions, milestones, export controls and honest strengths and gaps.",
   alternates: { canonical: "/programmes" },

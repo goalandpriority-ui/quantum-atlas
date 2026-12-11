@@ -6,7 +6,7 @@ import { layout, decodeSide, exactFailure, physicalQubits, distanceFor, ruleOfTh
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Surface Code Lab: decoder, threshold and overhead simulator | QuantumAtlas",
+  title: "Surface Code Lab: decoder, threshold and overhead simulator",
   description:
     "Click errors onto a rotated surface code and watch the checks light and a minimum-weight matching decoder respond. Measure the threshold, the suppression factor and the qubit overhead. 8 in-depth guides.",
   alternates: { canonical: "/surface-code-lab" },

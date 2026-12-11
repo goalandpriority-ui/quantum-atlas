@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { country: string } }): M
   const c = getNewsCountry(params.country);
   if (!c) return {};
   return {
-    title: `Quantum Computing News in ${c.name}: Latest Headlines | QuantumAtlas`,
+    title: `Quantum Computing News in ${c.name}: Latest Headlines`,
     description: `Daily updated quantum computing headlines related to ${c.name}, with links to jobs, learning tracks and national programme guides.`,
   };
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import QuantumOrAIPicker from "@/components/QuantumOrAIPicker";
 
 export const metadata = {
-  title: "Quantum Computing vs AI: The Complete Honest Comparison | QuantumAtlas",
+  title: "Quantum Computing vs AI: The Complete Honest Comparison",
   description:
     "A deep comparison of quantum computing and artificial intelligence: how each works, what each is good at, quantum machine learning explained, data loading limits, how AI helps quantum hardware, myths, careers and FAQs.",
 };

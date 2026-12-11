@@ -6,7 +6,7 @@ import { randomCircuit, run, probs, gateCounts, memoryBytes } from "@/lib/quantu
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Random Circuit Sampling Lab: Porter-Thomas statistics, cross-entropy benchmarking, noise and classical simulation | QuantumAtlas",
+  title: "Random Circuit Sampling Lab: Porter-Thomas statistics, cross-entropy benchmarking, noise and classical simulation",
   description:
     "Simulate random quantum circuits exactly and explore the benchmark behind supremacy claims: Porter-Thomas output statistics, linear cross-entropy benchmarking, the effect of gate noise, classical shortcuts and the memory wall. Honest about what small simulations cannot show. 8 in-depth guides.",
   alternates: { canonical: "/random-circuit-sampling-lab" },

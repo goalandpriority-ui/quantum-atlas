@@ -12,7 +12,7 @@ import {
 import ProgrammeChart from "@/components/ProgrammeChart";
 
 export const metadata = {
-  title: "Quantum Computing Investment Tracker: Government Funding, Listings and Rounds | QuantumAtlas",
+  title: "Quantum Computing Investment Tracker: Government Funding, Listings and Rounds",
   description:
     "National quantum programmes compared (US, EU, UK, India, Singapore and more), a log of company listings and funding rounds, how to read funding numbers, and where to find primary data.",
   alternates: { canonical: "/investment-tracker" },

@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const paper = getResearchBySlug(params.slug);
   if (!paper) return {};
   return {
-    title: `${paper.title} — Explained | QuantumAtlas`,
+    title: `${paper.title} — Explained`,
     description: paper.plainSummary.slice(0, 155),
   };
 }

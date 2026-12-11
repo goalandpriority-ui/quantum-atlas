@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const topic = getMythTopic(params.slug);
   if (!topic) return {};
   return {
-    title: `Myth: ${topic.myth} | QuantumAtlas`,
+    title: `Myth: ${topic.myth}`,
     description: topic.summary.slice(0, 155),
   };
 }

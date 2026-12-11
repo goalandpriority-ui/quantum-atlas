@@ -6,7 +6,7 @@ import { qpeClosed, qpeRequiredT, qftGateCount, recoverDenominator, periodicDist
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "QFT and Phase Estimation Lab: quantum Fourier transform, step by step | QuantumAtlas",
+  title: "QFT and Phase Estimation Lab: quantum Fourier transform, step by step",
   description:
     "Step through the quantum Fourier transform gate by gate, estimate a phase with counting qubits, and recover a period with continued fractions. Exact simulator, reference tables and 8 in-depth guides.",
   alternates: { canonical: "/qft-phase-estimation-lab" },

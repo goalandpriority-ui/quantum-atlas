@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Quantum Computing: The Complete Guide (2026) | QuantumAtlas",
+  title: "Quantum Computing: The Complete Guide (2026)",
   description:
     "The most comprehensive guide to quantum computing — covering history, qubits, superposition, entanglement, algorithms, hardware, real-world applications, and the future of quantum technology.",
 };

@@ -6,7 +6,7 @@ import { pSuccess, optimalK } from "@/lib/quantum/grover";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Grover’s Algorithm Simulator: Interactive Lab, Step-by-Step Guide and Qiskit Code | QuantumAtlas",
+  title: "Grover’s Algorithm Simulator: Interactive Lab, Step-by-Step Guide and Qiskit Code",
   description:
     "Explore Grover’s search algorithm with an exact simulator: mark items, step through oracle and diffusion, see the success curve and overshoot, compare with classical search, add noise, and export Qiskit code. With 8 in-depth guides.",
   alternates: { canonical: "/grovers-builder" },

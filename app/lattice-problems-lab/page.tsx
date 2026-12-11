@@ -6,7 +6,7 @@ import { gauss2d, gaussianHeuristic, norm, qaryLattice, lll, enumerateSvp } from
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Lattice Problems Lab: bases, LLL reduction, shortest and closest vectors | QuantumAtlas",
+  title: "Lattice Problems Lab: bases, LLL reduction, shortest and closest vectors",
   description:
     "Draw a lattice and change its basis, reduce it with Gauss and LLL, find the exact shortest vector by enumeration, compare it with the Gaussian heuristic, decode noisy targets with a good and a bad basis, and watch the cost of exact search grow. Honest about what small dimensions can and cannot show. 8 in-depth guides.",
   alternates: { canonical: "/lattice-problems-lab" },

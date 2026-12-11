@@ -7,7 +7,7 @@ export function generateMetadata(): Metadata {
   const p = getPersonBySlug("lov-grover");
   if (!p) return {};
   return {
-    title: `${p.name}: Biography and Contributions | QuantumAtlas`,
+    title: `${p.name}: Biography and Contributions`,
     description: p.shortBio,
     alternates: { canonical: "/people/lov-grover" },
   };

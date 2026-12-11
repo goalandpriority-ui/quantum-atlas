@@ -6,7 +6,7 @@ import { kernelValue, angleKernelClosed } from "@/lib/quantum/qkernel";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Kernel Lab: feature maps, kernel classification, shot noise and concentration | QuantumAtlas",
+  title: "Quantum Kernel Lab: feature maps, kernel classification, shot noise and concentration",
   description:
     "Explore quantum kernel methods: the angle-encoding and ZZ feature maps, Gram matrices, kernel ridge classification against a tuned RBF baseline, shot noise and regularisation, and exponential concentration. Exact simulation, honest comparisons. 8 in-depth guides.",
   alternates: { canonical: "/quantum-kernel-lab" },

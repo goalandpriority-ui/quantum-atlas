@@ -5,7 +5,7 @@ import { fetchLiveJobs, formatMoney, type LiveJob } from "@/lib/adzuna";
 export const revalidate = 21600;
 
 export const metadata = {
-  title: "Quantum Computing Salaries: Live Data from Job Postings | QuantumAtlas",
+  title: "Quantum Computing Salaries: Live Data from Job Postings",
   description:
     "Salary figures taken from real, current quantum computing job postings in nine countries, with sample sizes shown, plus a guide to what drives pay and where to verify it.",
 };

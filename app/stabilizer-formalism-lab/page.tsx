@@ -7,7 +7,7 @@ import { mulberry32 } from "@/lib/quantum/sim";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Stabilizer Formalism Lab: Clifford tableau simulator | QuantumAtlas",
+  title: "Stabilizer Formalism Lab: Clifford tableau simulator",
   description:
     "Build Clifford circuits, watch the stabilizer generators and tableau update, measure, compute entanglement from bit matrices, count stabilizer states and simulate hundreds of qubits. 8 in-depth guides.",
   alternates: { canonical: "/stabilizer-formalism-lab" },

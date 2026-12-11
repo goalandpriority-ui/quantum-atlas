@@ -6,7 +6,7 @@ import { gatesUntil, pureDephasingTime, relax, pZero, depolFidelityAfter } from 
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Noise and Decoherence Lab: T1, T2, Noise Channels and Gate Budgets | QuantumAtlas",
+  title: "Quantum Noise and Decoherence Lab: T1, T2, Noise Channels and Gate Budgets",
   description:
     "Watch a qubit lose energy and phase, simulate T1, Ramsey, echo and Rabi experiments with shot noise, explore five noise channels on the Bloch sphere, and see how many gates a noisy qubit survives. With 8 in-depth guides.",
   alternates: { canonical: "/quantum-noise-lab" },

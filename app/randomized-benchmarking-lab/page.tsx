@@ -6,7 +6,7 @@ import { depolarizing, coherentX, relaxation, avgInfidelity, sequenceSurvival, r
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Randomized Benchmarking Lab: Clifford sequences, decay fits, noise types and interleaved gates | QuantumAtlas",
+  title: "Randomized Benchmarking Lab: Clifford sequences, decay fits, noise types and interleaved gates",
   description:
     "Explore randomized benchmarking of a single qubit: the decay of survival with sequence length, why the error rate does not depend on state preparation and measurement, coherent against incoherent noise, the best sequence length and its precision, and interleaved benchmarking of one gate. Honest about what one average number cannot tell you. 8 in-depth guides.",
   alternates: { canonical: "/randomized-benchmarking-lab" },

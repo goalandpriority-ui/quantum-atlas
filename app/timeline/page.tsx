@@ -2,7 +2,7 @@ import TimelineClient from "@/components/TimelineClient";
 import { timelineEvents } from "@/lib/content/timeline";
 
 export const metadata = {
-  title: "Quantum Computing Timeline, 1900 to 2026 | QuantumAtlas",
+  title: "Quantum Computing Timeline, 1900 to 2026",
   description:
     "A detailed timeline of quantum physics and quantum computing from Planck in 1900 to the error-correction era of 2026, with descriptions, why each event matters, and references for every entry.",
 };

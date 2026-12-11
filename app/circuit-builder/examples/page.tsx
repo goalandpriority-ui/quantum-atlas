@@ -2,7 +2,7 @@ import Link from "next/link";
 import { examples, CIRCUITS_REVIEWED } from "@/lib/content/circuitLibrary";
 
 export const metadata = {
-  title: "Quantum Circuit Examples: Bell State, Teleportation, Grover, QFT and More | QuantumAtlas",
+  title: "Quantum Circuit Examples: Bell State, Teleportation, Grover, QFT and More",
   description: "13 worked quantum circuits with step-by-step explanations, expected results and exercises. Open each one in the free Circuit Builder and change it yourself.",
   alternates: { canonical: "/circuit-builder/examples" },
 };

@@ -7,7 +7,7 @@ import { blochToRho, rhoToBloch } from "@/lib/quantum/density";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Channels Lab: Kraus operators, Choi matrix and the Bloch ball | QuantumAtlas",
+  title: "Quantum Channels Lab: Kraus operators, Choi matrix and the Bloch ball",
   description:
     "Explore qubit quantum channels: Kraus operators, the Choi matrix and complete positivity, the image of the Bloch ball, repeated use, composition and average gate fidelity. Seven channels and a map that is not one. 8 in-depth guides.",
   alternates: { canonical: "/quantum-channels-lab" },

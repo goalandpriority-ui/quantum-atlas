@@ -6,7 +6,7 @@ import { groverBestK, groverProb, serialIterations, parallelGrover, machinesForD
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Grover Attack Lab: quantum key search, toy ciphers and the real cost of the square root | QuantumAtlas",
+  title: "Grover Attack Lab: quantum key search, toy ciphers and the real cost of the square root",
   description:
     "Simulate Grover search and watch the success probability rise and fall, run it against a small cipher with known plaintext pairs, split the search across parallel machines, and compare AES key sizes. Honest about what an iteration costs and what a toy cannot show. 8 in-depth guides.",
   alternates: { canonical: "/grover-attack-lab" },

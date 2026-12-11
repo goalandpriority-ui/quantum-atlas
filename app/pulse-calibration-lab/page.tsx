@@ -6,7 +6,7 @@ import { pulse, idealX, avgInfidelity, rabiP1, ramseyBest, amplifySigma, amplify
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Pulse Calibration Lab: Rabi, Ramsey, error amplification and pulse shape | QuantumAtlas",
+  title: "Pulse Calibration Lab: Rabi, Ramsey, error amplification and pulse shape",
   description:
     "Explore how a qubit gate is calibrated: Rabi oscillations and the pi pulse, Ramsey experiments for the qubit frequency and their best delay, error amplification by repeating a pulse, and how pulse shape changes sensitivity to detuning. Honest about the two-level model. 8 in-depth guides.",
   alternates: { canonical: "/pulse-calibration-lab" },

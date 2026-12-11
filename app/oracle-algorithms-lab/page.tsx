@@ -6,7 +6,7 @@ import { buildFunction, djRun, bvRun, simonRun, classicalFooled, expectedSimonSa
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Oracle Algorithms Lab: Deutsch–Jozsa, Bernstein–Vazirani and Simon | QuantumAtlas",
+  title: "Oracle Algorithms Lab: Deutsch–Jozsa, Bernstein–Vazirani and Simon",
   description:
     "Step through Deutsch–Jozsa, Bernstein–Vazirani and Simon’s algorithm with an exact simulator. Build your own hidden function, watch phase kickback, compare classical and quantum query counts. With 8 in-depth guides.",
   alternates: { canonical: "/oracle-algorithms-lab" },

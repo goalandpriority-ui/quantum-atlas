@@ -3,7 +3,7 @@ import { entries, patterns, TONE_LABEL, POP_REVIEWED, type Tone } from "@/lib/co
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Computing in Movies and TV: Fact-Checked | QuantumAtlas",
+  title: "Quantum Computing in Movies and TV: Fact-Checked",
   description:
     "What films and TV shows say about quantum physics and quantum computers, and what is actually true. Ant-Man, Endgame, Devs, Dark Matter, Interstellar, Star Trek and more, each with a detailed fact-check.",
   alternates: { canonical: "/pop-culture" },

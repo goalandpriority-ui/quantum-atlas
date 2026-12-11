@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const topic = getFutureTopic(params.slug);
   if (!topic) return {};
   return {
-    title: `${topic.title}: Forecast and Timeline | QuantumAtlas`,
+    title: `${topic.title}: Forecast and Timeline`,
     description: topic.summary.slice(0, 155),
   };
 }

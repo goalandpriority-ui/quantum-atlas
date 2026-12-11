@@ -2,7 +2,7 @@ import Link from "next/link";
 import { people, eraInfo, PersonEra, PEOPLE_REVIEWED } from "@/lib/content/people";
 
 export const metadata = {
-  title: "Quantum Computing Pioneers: Biographies and Timeline | QuantumAtlas",
+  title: "Quantum Computing Pioneers: Biographies and Timeline",
   description:
     "Full biographies of the scientists who built quantum computing, from Feynman, Deutsch and Bell to Shor, Grover, Kitaev, Preskill and the 2022 Nobel laureates, with timelines, key papers and common misunderstandings.",
 };

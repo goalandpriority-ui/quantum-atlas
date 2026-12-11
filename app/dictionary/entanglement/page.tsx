@@ -4,7 +4,7 @@ import { getTermBySlug } from "@/lib/content/dictionary";
 import { notFound } from "next/navigation";
 
 export const metadata = {
-  title: "Entanglement — Definition, Animation & Use Cases | QuantumAtlas",
+  title: "Entanglement — Definition, Animation & Use Cases",
   description:
     "What is quantum entanglement? Definition, technical explanation, analogy, and real-world use cases.",
 };

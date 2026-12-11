@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import BlochMark from "@/components/BlochMark";
 import { SectionHeader, Card } from "@/components/Section";
@@ -7,6 +8,12 @@ import { learningLevels } from "@/lib/content/learning";
 import { algorithms } from "@/lib/content/algorithms";
 import { industries } from "@/lib/content/industries";
 import { newsItems } from "@/lib/content/news";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   const previewTerms = dictionaryTerms.slice(0, 6);

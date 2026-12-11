@@ -7,7 +7,7 @@ import { newsItems as archive } from "@/lib/content/news";
 export const revalidate = 1800;
 
 export const metadata = {
-  title: "Quantum Computing News Today: Daily Updated Headlines and Context | QuantumAtlas",
+  title: "Quantum Computing News Today: Daily Updated Headlines and Context",
   description:
     "Daily updated quantum computing news from many sources: top stories, trending topics, company mentions, new research preprints, country editions and a guide to reading the hype.",
 };

@@ -11,7 +11,7 @@ import ReadinessExplorer from "@/components/ReadinessExplorer";
 import OrgReadinessCheck from "@/components/OrgReadinessCheck";
 
 export const metadata = {
-  title: "Is My Industry Quantum-Ready? Readiness Guide for 24 Industries | QuantumAtlas",
+  title: "Is My Industry Quantum-Ready? Readiness Guide for 24 Industries",
   description:
     "An honest quantum readiness assessment for 24 industries: what is credible now, what is not, what to do in the next 90 days, and questions to ask vendors. Includes an organisation self-check.",
   alternates: { canonical: "/industry-readiness" },

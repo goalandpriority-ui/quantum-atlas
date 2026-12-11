@@ -6,7 +6,7 @@ import { groundQubo, groundIsing, quboToIsing, partitionIsing, minDifference, mi
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Ising and QUBO Lab: encode problems as energies, penalties, partitioning and local minima | QuantumAtlas",
+  title: "Ising and QUBO Lab: encode problems as energies, penalties, partitioning and local minima",
   description:
     "Write optimisation problems the way quantum annealers and QAOA expect them: convert between QUBO and Ising forms, partition numbers, turn rules into penalty weights, and measure how greedy descent and simulated annealing cope with local minima. Every result is checked by trying all assignments. 8 in-depth guides.",
   alternates: { canonical: "/ising-qubo-lab" },

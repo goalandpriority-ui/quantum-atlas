@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How to Read Quantum Computing News Without Falling for Hype | QuantumAtlas",
+  title: "How to Read Quantum Computing News Without Falling for Hype",
   description:
     "A practical guide to judging quantum computing headlines: qubit counts, quantum advantage claims, preprints versus peer review, funding news and press releases.",
 };

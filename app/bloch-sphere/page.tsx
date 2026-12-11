@@ -6,7 +6,7 @@ import { applyGate, probPlus, shortest, CHALLENGES } from "@/lib/quantum/bloch";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Bloch Sphere Simulator: Visualise Qubit States, Gates and Measurement | QuantumAtlas",
+  title: "Bloch Sphere Simulator: Visualise Qubit States, Gates and Measurement",
   description:
     "An interactive Bloch sphere. Apply gates and watch them rotate the qubit, set any state by angle, measure in the X, Y and Z bases, solve gate puzzles, and test whether gate order matters. With 8 in-depth guides.",
   alternates: { canonical: "/bloch-sphere" },

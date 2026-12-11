@@ -2,7 +2,7 @@ import { dictionaryTerms } from "@/lib/content/dictionary";
 import { Card } from "@/components/Section";
 
 export const metadata = {
-  title: "Quantum Dictionary | QuantumAtlas",
+  title: "Quantum Dictionary",
   description:
     "Quantum computing terms explained with plain-language definitions, technical definitions, analogies, key facts, and FAQs.",
 };

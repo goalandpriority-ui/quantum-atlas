@@ -6,7 +6,7 @@ import { analyze, codeById, logicalError, repLogical, pseudoThreshold } from "@/
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Error Correction Simulator: Repetition, Steane, Shor and 5-Qubit Codes | QuantumAtlas",
+  title: "Quantum Error Correction Simulator: Repetition, Steane, Shor and 5-Qubit Codes",
   description:
     "An interactive quantum error correction lab. Flip qubits, read the syndrome, watch the decoder fix errors, and compare the 3-qubit, 5-qubit, Steane and Shor codes with exact logical error rates. With 8 in-depth guides.",
   alternates: { canonical: "/quantum-error-correction-lab" },

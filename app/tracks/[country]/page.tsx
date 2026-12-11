@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { country: string } }): M
   const t = getTrack(params.country);
   if (!t) return {};
   return {
-    title: `Quantum Computing Track for ${t.name}: Programmes, Funding, Careers | QuantumAtlas`,
+    title: `Quantum Computing Track for ${t.name}: Programmes, Funding, Careers`,
     description: t.metaDescription,
   };
 }

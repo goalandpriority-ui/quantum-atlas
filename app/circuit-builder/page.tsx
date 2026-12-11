@@ -5,7 +5,7 @@ import { gates } from "@/lib/content/gates";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Circuit Builder: Free Online Simulator with Bloch Spheres, Shots and Qiskit Export | QuantumAtlas",
+  title: "Quantum Circuit Builder: Free Online Simulator with Bloch Spheres, Shots and Qiskit Export",
   description:
     "Build and simulate quantum circuits with up to 5 qubits in your browser. See probabilities, phases, per-qubit Bloch vectors, noisy shot histograms, and export to Qiskit or OpenQASM. Includes 13 worked examples and 11 challenges.",
   alternates: { canonical: "/circuit-builder" },

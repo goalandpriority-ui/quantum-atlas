@@ -7,7 +7,7 @@ import { exportCircuit, bitOrder } from "@/lib/quantum/convert";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Circuit Converter: Qiskit, Cirq, PennyLane and OpenQASM | QuantumAtlas",
+  title: "Quantum Circuit Converter: Qiskit, Cirq, PennyLane and OpenQASM",
   description:
     "Convert a quantum circuit between Qiskit, Cirq, PennyLane, OpenQASM 2.0 and OpenQASM 3.0. Start from 13 examples or your Circuit Builder circuit, paste QASM or Qiskit code to read it back, and see the gate and bit-order cheat sheets. With 8 in-depth guides.",
   alternates: { canonical: "/quantum-circuit-converter" },

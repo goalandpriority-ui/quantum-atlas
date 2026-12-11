@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pairs, FRAMEWORKS_REVIEWED } from "@/lib/content/frameworks";
 
 export const metadata = {
-  title: "Quantum Framework Comparisons: Qiskit, Cirq, PennyLane, Braket and More | QuantumAtlas",
+  title: "Quantum Framework Comparisons: Qiskit, Cirq, PennyLane, Braket and More",
   description: "Head-to-head comparisons of quantum programming frameworks: Qiskit vs Cirq, Qiskit vs PennyLane, Braket, pytket, Q# and CUDA-Q, with side-by-side Bell state code and clear advice on when to pick which.",
   alternates: { canonical: "/frameworks/compare" },
 };

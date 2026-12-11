@@ -6,7 +6,7 @@ import { energies, spinHamiltonian, pauliDecompose, vqeEnergy, vqeOptimum, noisy
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Chemistry Lab: the hydrogen molecule from integrals to qubits | QuantumAtlas",
+  title: "Quantum Chemistry Lab: the hydrogen molecule from integrals to qubits",
   description:
     "Compute the hydrogen molecule from first principles: Gaussian integrals, Hartree-Fock, the exact energy in a minimal basis, the 15-term qubit Hamiltonian and a one-angle variational circuit with realistic measurement noise. Honest about what a two-electron example can and cannot show. 8 in-depth guides.",
   alternates: { canonical: "/quantum-chemistry-lab" },

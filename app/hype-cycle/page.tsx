@@ -11,7 +11,7 @@ import HypeChart from "@/components/HypeChart";
 import HypeChecklist from "@/components/HypeChecklist";
 
 export const metadata = {
-  title: "Quantum Computing Hype Cycle Tracker: What Is Real and What Is Hype | QuantumAtlas",
+  title: "Quantum Computing Hype Cycle Tracker: What Is Real and What Is Hype",
   description: `Where ${hypeItems.length} quantum technologies and claims stand on a hype cycle, from fault tolerance and QML to post-quantum cryptography and stocks. Evidence scores, sources and a hype checklist.`,
   alternates: { canonical: "/hype-cycle" },
 };

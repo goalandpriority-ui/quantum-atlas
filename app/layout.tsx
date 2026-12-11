@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   creator: "QuantumAtlas",
   publisher: "QuantumAtlas",
   metadataBase: new URL("https://quantumatlas.in"),
-  alternates: {
-    canonical: "/",
-  },
+  // No canonical here: a canonical in the root layout is inherited by every page that
+  // does not set its own, which pointed hundreds of pages at the homepage. The homepage
+  // sets its own canonical in app/page.tsx; other pages set theirs or use their own URL.
   openGraph: {
     type: "website",
     locale: "en_US",

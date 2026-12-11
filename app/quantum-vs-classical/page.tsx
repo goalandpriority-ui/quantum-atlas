@@ -6,7 +6,7 @@ import StateSpaceCalculator from "@/components/StateSpaceCalculator";
 import ProblemFitChecker from "@/components/ProblemFitChecker";
 
 export const metadata = {
-  title: "Quantum vs Classical Computing: The Complete Comparison | QuantumAtlas",
+  title: "Quantum vs Classical Computing: The Complete Comparison",
   description:
     "A deep, plain-language comparison of quantum and classical computing: bits vs qubits, how speedups really work, complexity classes, algorithms, hardware, real advantage claims, myths, and what it means for you.",
 };

@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const calc = getCalculator(params.slug);
   if (!calc) return {};
   return {
-    title: `${calc.title}: Free Interactive Quantum Calculator | QuantumAtlas`,
+    title: `${calc.title}: Free Interactive Quantum Calculator`,
     description: calc.summary.slice(0, 155),
   };
 }

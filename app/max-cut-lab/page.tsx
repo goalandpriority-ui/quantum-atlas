@@ -6,7 +6,7 @@ import { PRESET_GRAPHS, summarize, expectedBestOfK } from "@/lib/quantum/maxcut"
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Max-Cut Lab: best cuts, classical heuristics and one-layer QAOA on small graphs | QuantumAtlas",
+  title: "Max-Cut Lab: best cuts, classical heuristics and one-layer QAOA on small graphs",
   description:
     "Split the nodes of a graph to cut as many edges as possible. Find exact best cuts, measure the one-half random baseline, greedy and local search, and simulate one-layer QAOA exactly on seven small graphs, with closed-formula checks and an honest look at what the numbers do not show. 8 in-depth guides.",
   alternates: { canonical: "/max-cut-lab" },

@@ -6,7 +6,7 @@ import { system2, system4, runHHL, exactSolution, ampRounds, kappa } from "@/lib
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "HHL Linear Systems Lab: phase estimation, condition number and success probability | QuantumAtlas",
+  title: "HHL Linear Systems Lab: phase estimation, condition number and success probability",
   description:
     "Simulate the HHL quantum algorithm for linear systems on 2 by 2 and 4 by 4 matrices: exact phase estimation, the controlled rotation, fidelity with the classical solution, success probability, condition number and a cost sketch against classical solvers. 8 in-depth guides.",
   alternates: { canonical: "/hhl-linear-systems-lab" },

@@ -6,7 +6,7 @@ import { lineWalk, cycleWalk, classicalCycle, ctqwCycle, ctrwCycle, displacement
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Walk Lab: Hadamard walk, cycles and continuous-time walks | QuantumAtlas",
+  title: "Quantum Walk Lab: Hadamard walk, cycles and continuous-time walks",
   description:
     "Run an exact quantum walk on a line and a ring, compare it with a classical random walk, and see why it spreads in proportion to the number of steps. Four tabs, reference tables and 8 in-depth guides.",
   alternates: { canonical: "/quantum-walk-lab" },

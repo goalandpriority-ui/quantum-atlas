@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const industry = getIndustryBySlug(params.slug);
   if (!industry) return {};
   return {
-    title: `${industry.name} | QuantumAtlas`,
+    title: `${industry.name}`,
     description: industry.metaDescription ?? industry.summary,
   };
 }

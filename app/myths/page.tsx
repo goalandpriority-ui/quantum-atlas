@@ -3,7 +3,7 @@ import { mythTopics, mythCategoryLabels, type MythCategory } from "@/lib/content
 import { verdictStyle } from "@/components/MythPage";
 
 export const metadata = {
-  title: "Quantum Computing Myths, Debunked | QuantumAtlas",
+  title: "Quantum Computing Myths, Debunked",
   description:
     "Detailed, referenced fact-checks of common quantum computing myths: encryption, speed, qubits, entanglement, hype, and more, each with a verdict, evidence, and sources.",
 };

@@ -4,7 +4,7 @@ import { getTermBySlug } from "@/lib/content/dictionary";
 import { notFound } from "next/navigation";
 
 export const metadata = {
-  title: "Qubit — Definition, Examples & Visual Explanation | QuantumAtlas",
+  title: "Qubit — Definition, Examples & Visual Explanation",
   description:
     "What is a qubit? Definition, technical explanation, analogy, and real-world use cases.",
 };

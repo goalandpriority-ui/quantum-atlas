@@ -2,7 +2,7 @@ import { companies } from "@/lib/content/companies";
 import { Card } from "@/components/Section";
 
 export const metadata = {
-  title: "Quantum Computing Companies | QuantumAtlas",
+  title: "Quantum Computing Companies",
   description:
     "Profiles of leading quantum computing companies — IBM, Google, Microsoft, IonQ, Rigetti, and more.",
 };

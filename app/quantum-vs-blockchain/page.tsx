@@ -2,7 +2,7 @@ import Link from "next/link";
 import CryptoThreatChecker from "@/components/CryptoThreatChecker";
 
 export const metadata = {
-  title: "Quantum Computing vs Blockchain: Risks, Myths and Migration | QuantumAtlas",
+  title: "Quantum Computing vs Blockchain: Risks, Myths and Migration",
   description:
     "A deep, plain-language guide to how quantum computers could affect Bitcoin, Ethereum and other blockchains: signatures vs mining, exposed public keys, post-quantum signatures, migration challenges, myths and a timeline.",
 };

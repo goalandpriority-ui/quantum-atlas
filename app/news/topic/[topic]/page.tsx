@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { topic: string } }): Met
   const t = getTopic(params.topic);
   if (!t) return {};
   return {
-    title: `${t.title}: Latest Headlines and Background | QuantumAtlas`,
+    title: `${t.title}: Latest Headlines and Background`,
     description: `${t.short}. Daily updated headlines plus a plain-language guide to what matters and how to judge the claims.`,
   };
 }

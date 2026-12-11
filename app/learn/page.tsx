@@ -4,7 +4,7 @@ import ProgressSummary from "@/components/ProgressSummary";
 import DoneBadge from "@/components/DoneBadge";
 
 export const metadata = {
-  title: "Quantum Learning Center | QuantumAtlas",
+  title: "Quantum Learning Center",
   description: "Learn quantum computing from the basics to advanced algorithms and hardware.",
 };
 

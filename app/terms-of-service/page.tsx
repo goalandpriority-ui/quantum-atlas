@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Terms of Service | QuantumAtlas",
+  title: "Terms of Service",
   description: "The terms governing your use of QuantumAtlas.",
 };
 

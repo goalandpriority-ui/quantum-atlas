@@ -6,7 +6,7 @@ import { benchmark, compile, successEstimate } from "@/lib/quantum/qc";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Compiler Lab: native gates, optimization, routing and success | QuantumAtlas",
+  title: "Quantum Compiler Lab: native gates, optimization, routing and success",
   description:
     "Compile small circuits to the native gates rz, sx and cx, merge and cancel gates, route them onto a line, ring or star coupling map with SWAPs, search layouts, and see how gate counts turn into a success estimate. Every compiled circuit is checked against the original. Honest about what a five-qubit compiler can and cannot show. 8 in-depth guides.",
   alternates: { canonical: "/compiler-lab" },

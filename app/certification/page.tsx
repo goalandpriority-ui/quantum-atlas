@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Quantum Computing Certification | QuantumAtlas",
+  title: "Quantum Computing Certification",
   description:
     "Earn a QuantumAtlas Quantum Computing Certificate. Pass a 20-question exam with 73% or higher to receive a personalized, printable certificate.",
 };

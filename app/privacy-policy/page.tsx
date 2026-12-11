@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Privacy Policy | QuantumAtlas",
+  title: "Privacy Policy",
   description: "How QuantumAtlas collects, uses, and protects information from visitors to this site.",
 };
 

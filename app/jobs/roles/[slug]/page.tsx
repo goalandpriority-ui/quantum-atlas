@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const r = getJobBySlug(params.slug);
   if (!r) return {};
   return {
-    title: `${r.title}: Skills, Path, Interview Topics and Reality Check | QuantumAtlas`,
+    title: `${r.title}: Skills, Path, Interview Topics and Reality Check`,
     description: r.description.slice(0, 155),
   };
 }

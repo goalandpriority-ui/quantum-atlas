@@ -6,7 +6,7 @@ import { spectrum, piPulseErrors, idleFidelity, twoPi } from "@/lib/quantum/tran
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Transmon Qubit Lab: energy levels, charge noise, drive pulses, leakage and decoherence | QuantumAtlas",
+  title: "Transmon Qubit Lab: energy levels, charge noise, drive pulses, leakage and decoherence",
   description:
     "Explore the transmon, the main superconducting qubit: exact energy levels of the Cooper-pair box, exponential suppression of charge noise, a three-level model of a driven pulse with leakage and DRAG, and the trade-off between gate speed and decoherence. Honest about what a single-qubit model cannot show. 8 in-depth guides.",
   alternates: { canonical: "/transmon-lab" },

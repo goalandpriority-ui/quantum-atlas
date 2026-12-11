@@ -6,7 +6,7 @@ import { GRAPHS, maxCut, expectedCut, optimiseQaoa, exactGround, numParams } fro
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "VQE and QAOA Playground: Train a Quantum Circuit Yourself | QuantumAtlas",
+  title: "VQE and QAOA Playground: Train a Quantum Circuit Yourself",
   description:
     "Solve MaxCut with QAOA on seven small graphs and find ground-state energies with VQE on spin chains. Drag the angles, see the cost landscape, run the optimiser, and compare with exact answers. With 8 in-depth guides.",
   alternates: { canonical: "/vqe-qaoa-playground" },

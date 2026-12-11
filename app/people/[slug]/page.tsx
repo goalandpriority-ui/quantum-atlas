@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const p = getPersonBySlug(params.slug);
   if (!p) return {};
   return {
-    title: `${p.name}: Biography and Contributions | QuantumAtlas`,
+    title: `${p.name}: Biography and Contributions`,
     description: p.shortBio,
     alternates: { canonical: `/people/${p.slug}` },
   };

@@ -6,7 +6,7 @@ import { GAMES, pureNash, mixedNash, STRAT, quantumPay, strategyGrid, bestGain, 
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Quantum Game Theory Lab: the entangled Prisoner's Dilemma, equilibria and noise | QuantumAtlas",
+  title: "Quantum Game Theory Lab: the entangled Prisoner's Dilemma, equilibria and noise",
   description:
     "Explore classical two-by-two games with exact pure and mixed equilibria, then the Eisert-Wilkens-Lewenstein quantum Prisoner's Dilemma: the payoffs of each pair of moves, where Defect and Defect stops being an equilibrium, where Q and Q starts, and what simple noise does. Honest about what the new equilibrium does and does not show. 8 in-depth guides.",
   alternates: { canonical: "/quantum-game-theory-lab" },

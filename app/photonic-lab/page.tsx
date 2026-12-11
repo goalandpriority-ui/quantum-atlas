@@ -6,7 +6,7 @@ import { nsGate, czPost, mziVisibility, allPhotonsSurvive } from "@/lib/quantum/
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Photonic Qubit Lab: interferometers, the nonlinear-sign gate, photon interference and loss | QuantumAtlas",
+  title: "Photonic Qubit Lab: interferometers, the nonlinear-sign gate, photon interference and loss",
   description:
     "Explore photonic quantum computing: dual-rail qubits and Mach-Zehnder interferometers, the heralded nonlinear-sign gate of the KLM scheme, a post-selected controlled-Z gate that works one time in nine, how photon distinguishability and loss spoil gates, and the arithmetic of resources. Honest about what ideal-component models cannot show. 8 in-depth guides.",
   alternates: { canonical: "/photonic-lab" },

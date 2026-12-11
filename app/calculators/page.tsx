@@ -2,7 +2,7 @@ import Link from "next/link";
 import { calculators, calculatorCategoryLabels, type CalculatorCategory } from "@/lib/content/calculators";
 
 export const metadata = {
-  title: "Quantum Computing Calculators: Free Interactive Tools | QuantumAtlas",
+  title: "Quantum Computing Calculators: Free Interactive Tools",
   description:
     "In-depth interactive calculators for quantum computing: Bell tests, Grover search, error correction overhead, noise budgets, RSA resource estimates, post-quantum migration, and more, each with formulas, worked examples, and references.",
 };

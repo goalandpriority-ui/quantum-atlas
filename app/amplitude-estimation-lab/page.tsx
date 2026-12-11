@@ -6,7 +6,7 @@ import { bestIterations, successAfter, estimateDist, probWithinBound, groverCall
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: "Amplitude Estimation and Quantum Counting Lab: exact simulator | QuantumAtlas",
+  title: "Amplitude Estimation and Quantum Counting Lab: exact simulator",
   description:
     "Estimate an unknown amplitude with phase estimation on the Grover operator, see the exact outcome distribution and error bound, compare with classical sampling, and count marked items. 8 in-depth guides.",
   alternates: { canonical: "/amplitude-estimation-lab" },
