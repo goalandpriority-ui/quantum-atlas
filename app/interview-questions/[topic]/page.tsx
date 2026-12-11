@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { topics, getTopic, INTERVIEW_REVIEWED } from "@/lib/content/interviewQuestions";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { noindexRobots } from "@/lib/seo/noindex";
 
 export const dynamicParams = false;
 
@@ -14,7 +15,8 @@ export function generateMetadata({ params }: { params: { topic: string } }): Met
   const t = getTopic(params.topic);
   if (!t) return {};
   return {
-    title: `${t.title}: Quantum Computing Interview Questions and Answers | ${SITE_NAME}`,
+    robots: noindexRobots,
+    title: `${t.title}: Quantum Computing Interview Questions and Answers`,
     description: `${t.questions.length} interview questions with model answers on ${t.title.toLowerCase()}. ${t.summary}`,
     alternates: { canonical: `/interview-questions/${t.slug}` },
   };

@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const e = examples.find((x) => x.slug === params.slug);
   if (!e) return {};
   return {
-    title: `${e.title} | ${SITE_NAME}`,
+    title: `${e.title}`,
     description: `${e.summary} Step-by-step explanation, expected result, Qiskit code and exercises.`,
     alternates: { canonical: `/circuit-builder/examples/${e.slug}` },
   };

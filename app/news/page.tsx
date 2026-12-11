@@ -3,10 +3,12 @@ import NewsList from "@/components/NewsList";
 import { getNews, clusterStories, topicCounts, companyCounts } from "@/lib/newsFeeds";
 import { newsTopics, newsCountries } from "@/lib/content/newsTopics";
 import { newsItems as archive } from "@/lib/content/news";
+import { noindexRobots } from "@/lib/seo/noindex";
 
 export const revalidate = 1800;
 
 export const metadata = {
+  robots: noindexRobots,
   title: "Quantum Computing News Today: Daily Updated Headlines and Context",
   description:
     "Daily updated quantum computing news from many sources: top stories, trending topics, company mentions, new research preprints, country editions and a guide to reading the hype.",

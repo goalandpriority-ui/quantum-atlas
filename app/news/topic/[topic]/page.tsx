@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import NewsList from "@/components/NewsList";
 import { getNews } from "@/lib/newsFeeds";
 import { newsTopics, getTopic } from "@/lib/content/newsTopics";
+import { noindexRobots } from "@/lib/seo/noindex";
 
 export const revalidate = 1800;
 export const dynamicParams = false;
@@ -16,6 +17,7 @@ export function generateMetadata({ params }: { params: { topic: string } }): Met
   const t = getTopic(params.topic);
   if (!t) return {};
   return {
+    robots: noindexRobots,
     title: `${t.title}: Latest Headlines and Background`,
     description: `${t.short}. Daily updated headlines plus a plain-language guide to what matters and how to judge the claims.`,
   };

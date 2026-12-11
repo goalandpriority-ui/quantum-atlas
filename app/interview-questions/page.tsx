@@ -4,7 +4,7 @@ import { topics, allQuestions, INTERVIEW_REVIEWED } from "@/lib/content/intervie
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
-  title: `Quantum Computing Interview Questions and Answers (${allQuestions.length}+ by topic) | ${SITE_NAME}`,
+  title: `Quantum Computing Interview Questions and Answers (${allQuestions.length}+ by topic)`,
   description: `${allQuestions.length} quantum computing interview questions with model answers across 12 topics: fundamentals, gates, entanglement, algorithms, error correction, hardware, cryptography, maths, coding and careers. Search, filter by level, and practise.`,
   alternates: { canonical: "/interview-questions" },
 };

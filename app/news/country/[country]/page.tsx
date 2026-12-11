@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import NewsList from "@/components/NewsList";
 import { getEdition } from "@/lib/newsFeeds";
 import { newsCountries, getNewsCountry } from "@/lib/content/newsTopics";
+import { noindexRobots } from "@/lib/seo/noindex";
 
 export const revalidate = 1800;
 export const dynamicParams = false;
@@ -16,6 +17,7 @@ export function generateMetadata({ params }: { params: { country: string } }): M
   const c = getNewsCountry(params.country);
   if (!c) return {};
   return {
+    robots: noindexRobots,
     title: `Quantum Computing News in ${c.name}: Latest Headlines`,
     description: `Daily updated quantum computing headlines related to ${c.name}, with links to jobs, learning tracks and national programme guides.`,
   };

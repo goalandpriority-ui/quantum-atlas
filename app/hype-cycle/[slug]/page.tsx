@@ -19,7 +19,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const item = hypeItems.find((i) => i.slug === params.slug);
   if (!item) return {};
   return {
-    title: `${item.name}: Hype or Real? | ${SITE_NAME}`,
+    title: `${item.name}: Hype or Real?`,
     description: item.summary,
     alternates: { canonical: `/hype-cycle/${item.slug}` },
   };

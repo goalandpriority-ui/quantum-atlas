@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { isNoindexPath } from "@/lib/seo/noindex";
 import { dictionaryTerms } from "@/lib/content/dictionary";
 import { algorithms } from "@/lib/content/algorithms";
 import { processors } from "@/lib/content/hardware";
@@ -561,6 +562,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Keep the first entry for each URL, so labs listed both above and in the registry appear once.
+  // Pages marked noindex (lib/seo/noindex.ts) are left out of the sitemap.
   const seen = new Set<string>();
-  return all.filter((e) => (seen.has(e.url) ? false : (seen.add(e.url), true)));
+  return all.filter((e) => {
+    if (seen.has(e.url)) return false;
+    seen.add(e.url);
+    return !isNoindexPath(e.url.slice(BASE_URL.length) || "/");
+  });
 }
