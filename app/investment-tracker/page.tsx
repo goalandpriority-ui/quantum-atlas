@@ -158,7 +158,7 @@ export default function InvestmentTrackerPage() {
           The first three listed through mergers with special purpose acquisition companies in 2021 and 2022. Four more listed or moved to list in 2026, according to our company profiles, which carry the dates and sources. Listing details change, so confirm tickers and status on the exchange. Large technology companies with quantum
           programmes include {bigTech.join(", ")}; their quantum spending is not reported separately. See our{" "}
           <Link href="/companies" className="text-quantum hover:underline">company profiles</Link> and{" "}
-          <Link href="/hype-cycle/quantum-computing-stocks" className="text-quantum hover:underline">hype cycle entry on valuations</Link>.
+          <Link href="/hype-cycle#quantum-computing-stocks" className="text-quantum hover:underline">hype cycle entry on valuations</Link>.
         </p>
       </section>
 

@@ -414,7 +414,7 @@ export const guides: AnnealGuide[] = [
     ],
     tryIt: [
       { label: "Lab: the Versus simulated annealing tab", href: "/quantum-annealing-lab" },
-      { label: "Hype cycle: quantum annealing", href: "/hype-cycle/quantum-annealing" },
+      { label: "Hype cycle: quantum annealing", href: "/hype-cycle#quantum-annealing" },
       { label: "Future: quantum annealing", href: "/future/quantum-annealing-future" },
     ],
     faq: [
@@ -560,7 +560,7 @@ export const guides: AnnealGuide[] = [
     tryIt: [
       { label: "Lab: the Gap scaling tab", href: "/quantum-annealing-lab" },
       { label: "Guide: The minimum gap", href: "/quantum-annealing-lab/the-minimum-gap" },
-      { label: "Hype cycle: quantum annealing", href: "/hype-cycle/quantum-annealing" },
+      { label: "Hype cycle: quantum annealing", href: "/hype-cycle#quantum-annealing" },
     ],
     faq: [
       { q: "Does the table prove that annealing scales badly?", a: "No. Three sizes, twelve instances each and sizes this small cannot show a scaling law." },

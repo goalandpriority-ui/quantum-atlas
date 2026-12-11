@@ -453,7 +453,7 @@ export const guides: QKGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Classify tab", href: "/quantum-kernel-lab" },
-      { label: "Hype cycle: random circuit sampling advantage", href: "/hype-cycle/random-circuit-sampling-advantage" },
+      { label: "Hype cycle: random circuit sampling advantage", href: "/hype-cycle#random-circuit-sampling-advantage" },
       { label: "Quantum advantage in 2030?", href: "/future/quantum-advantage-2030-future" },
     ],
     faq: [

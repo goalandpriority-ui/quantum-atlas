@@ -410,7 +410,7 @@ export const guides: QrngGuide[] = [
     tryIt: [
       { label: "Lab, Certified randomness tab: slide S and read the bits per run", href: "/quantum-random-number-lab" },
       { label: "E91 and CHSH Key Distribution Lab", href: "/e91-qkd-lab" },
-      { label: "Hype cycle: Certified randomness", href: "/hype-cycle/certified-randomness" },
+      { label: "Hype cycle: Certified randomness", href: "/hype-cycle#certified-randomness" },
     ],
     faq: [
       { q: "Is certified randomness the same as QKD?", a: "It uses the same Bell test but for a different goal: unpredictable output instead of a shared secret key." },

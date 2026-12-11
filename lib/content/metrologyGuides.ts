@@ -283,7 +283,7 @@ export const guides: MetroGuide[] = [
     tryIt: [
       { label: "Lab, Dephasing tab: raise p from 0.001 to 0.05 and watch the best group shrink", href: "/quantum-metrology-lab" },
       { label: "Quantum Noise Lab: dephasing and T2", href: "/quantum-noise-lab" },
-      { label: "Hype cycle: quantum sensing", href: "/hype-cycle/quantum-sensing" },
+      { label: "Hype cycle: quantum sensing", href: "/hype-cycle#quantum-sensing" },
     ],
     faq: [
       { q: "Is the optimum exactly 1/(2 ln(1/v))?", a: "For a continuous group size and a total large enough to fit it, yes. The lab uses whole groups, so its best size differs a little." },
@@ -435,8 +435,8 @@ export const guides: MetroGuide[] = [
     ],
     tryIt: [
       { label: "Future: Quantum sensing", href: "/future/quantum-sensing-future" },
-      { label: "Hype cycle: Quantum sensing", href: "/hype-cycle/quantum-sensing" },
-      { label: "Hype cycle: Atomic clocks and quantum random numbers", href: "/hype-cycle/atomic-clocks-and-quantum-random-numbers" },
+      { label: "Hype cycle: Quantum sensing", href: "/hype-cycle#quantum-sensing" },
+      { label: "Hype cycle: Atomic clocks and quantum random numbers", href: "/hype-cycle#atomic-clocks-and-quantum-random-numbers" },
       { label: "Institution: IIT Bombay sensing hub", href: "/institutions/iit-bombay-qmet-sensing-hub" },
     ],
     faq: [
