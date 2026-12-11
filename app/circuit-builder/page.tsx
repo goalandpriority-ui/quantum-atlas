@@ -110,7 +110,7 @@ export default function Page() {
         <h2 className="font-serif text-xl font-semibold text-ink mb-4">Start from an example</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {examples.map((e) => (
-            <Link key={e.slug} href={`/circuit-builder/examples/${e.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
+            <Link key={e.slug} href={`/circuit-builder/examples#${e.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
               <p className="text-sm font-semibold text-ink">{e.title}</p>
               <p className="text-xs text-ink-soft mt-1">{e.level} · {e.qubits} qubit{e.qubits === 1 ? "" : "s"}</p>
               <p className="text-xs text-ink-muted mt-2">{e.summary}</p>

@@ -134,7 +134,7 @@ export default function Page() {
           <li><Link href="/learn/simons-algorithm-explained" className="text-quantum hover:underline">Lesson: Simon’s algorithm explained</Link></li>
           <li><Link href="/learn/qiskit-deutsch-jozsa-bernstein-vazirani" className="text-quantum hover:underline">Lesson: Qiskit Deutsch–Jozsa and Bernstein–Vazirani</Link></li>
           <li><Link href="/dictionary/phase-kickback" className="text-quantum hover:underline">Dictionary: phase kickback</Link></li>
-          <li><Link href="/circuit-builder/examples/deutsch-jozsa" className="text-quantum hover:underline">Circuit Builder: Deutsch–Jozsa</Link></li>
+          <li><Link href="/circuit-builder/examples#deutsch-jozsa" className="text-quantum hover:underline">Circuit Builder: Deutsch–Jozsa</Link></li>
           <li><Link href="/people/david-deutsch" className="text-quantum hover:underline">People: David Deutsch</Link></li>
         </ul>
       </section>

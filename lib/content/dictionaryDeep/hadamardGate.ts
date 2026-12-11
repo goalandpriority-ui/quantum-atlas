@@ -117,7 +117,7 @@ export const hadamardGate: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Circuit Builder: H once, H twice, H on several qubits", href: "/circuit-builder" },
-    { label: "Circuit Builder gate page for H", href: "/circuit-builder/gates/h" },
+    { label: "Circuit Builder gate page for H", href: "/circuit-builder/gates#h" },
     { label: "Oracle Algorithms Lab: Deutsch–Jozsa and Bernstein–Vazirani", href: "/oracle-algorithms-lab" },
     { label: "Bloch Sphere Lab: watch H swap the poles and the equator", href: "/bloch-sphere" },
     { label: "Grover's Algorithm Lab: H in the diffusion step", href: "/grovers-builder" },

@@ -235,7 +235,7 @@ export const guides: StabGuide[] = [
     tryIt: [
       { label: "Lab, Circuit and tableau tab: add H on qubit 0 then CNOT 0,1 and compare with the rules", href: "/stabilizer-formalism-lab" },
       { label: "Lab: tick Show destabilizers to see the partner rows", href: "/stabilizer-formalism-lab" },
-      { label: "Circuit builder: Bell state example", href: "/circuit-builder/examples/bell-state" },
+      { label: "Circuit builder: Bell state example", href: "/circuit-builder/examples#bell-state" },
     ],
     faq: [
       { q: "Is T a Clifford gate?", a: "No. T maps X to a combination of X and Y, which is not a single Pauli. That is why T is the gate that lets quantum circuits do more than stabilizer ones." },

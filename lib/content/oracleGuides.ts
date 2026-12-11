@@ -180,7 +180,7 @@ export const guides: OracleGuide[] = [
     tryIt: [
       { label: "Open the Deutsch–Jozsa tab", href: "/oracle-algorithms-lab" },
       { label: "Algorithm page: Deutsch–Jozsa", href: "/algorithms/deutsch-jozsa" },
-      { label: "Circuit Builder example", href: "/circuit-builder/examples/deutsch-jozsa" },
+      { label: "Circuit Builder example", href: "/circuit-builder/examples#deutsch-jozsa" },
     ],
     faq: [
       { q: "Why 2^(n−1) + 1 classical queries?", a: "A balanced function has 2^(n−1) zeros and 2^(n−1) ones. You could see 2^(n−1) equal answers and still be unsure. The next query settles it." },
@@ -234,7 +234,7 @@ export const guides: OracleGuide[] = [
     tryIt: [
       { label: "Open the Bernstein–Vazirani tab", href: "/oracle-algorithms-lab" },
       { label: "Algorithm page: Bernstein–Vazirani", href: "/algorithms/bernstein-vazirani" },
-      { label: "Circuit Builder example", href: "/circuit-builder/examples/bernstein-vazirani" },
+      { label: "Circuit Builder example", href: "/circuit-builder/examples#bernstein-vazirani" },
     ],
     faq: [
       { q: "Is Bernstein–Vazirani really faster than classical?", a: "In query count, yes: 1 against n. Each classical query returns a single bit and the secret has n bits, so no classical method, randomised or not, can do it in fewer than about n queries." },
@@ -459,7 +459,7 @@ export const guides: OracleGuide[] = [
     ],
     tryIt: [
       { label: "Lesson: Qiskit Deutsch–Jozsa and Bernstein–Vazirani", href: "/learn/qiskit-deutsch-jozsa-bernstein-vazirani" },
-      { label: "Circuit Builder: Deutsch–Jozsa example", href: "/circuit-builder/examples/deutsch-jozsa" },
+      { label: "Circuit Builder: Deutsch–Jozsa example", href: "/circuit-builder/examples#deutsch-jozsa" },
       { label: "Circuit Converter", href: "/quantum-circuit-converter" },
       { label: "Noise and Decoherence Lab", href: "/quantum-noise-lab" },
     ],

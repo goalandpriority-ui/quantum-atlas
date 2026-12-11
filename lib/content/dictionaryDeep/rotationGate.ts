@@ -116,7 +116,7 @@ export const rotationGate: Partial<DictionaryTerm> = {
     { label: "Pulse Calibration Lab: Rabi amplitude and over-rotation", href: "/pulse-calibration-lab" },
     { label: "VQE and QAOA Playground: train rotation angles", href: "/vqe-qaoa-playground" },
     { label: "Quantum Compiler Lab: Euler decomposition into native gates", href: "/compiler-lab" },
-    { label: "Circuit Builder gate page for RY", href: "/circuit-builder/gates/ry" },
+    { label: "Circuit Builder gate page for RY", href: "/circuit-builder/gates#ry" },
   ],
   sources: [
     { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information", note: "Rotation operators and the Z–Y decomposition of single-qubit gates. Cited from memory." },

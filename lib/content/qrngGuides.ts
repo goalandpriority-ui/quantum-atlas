@@ -116,7 +116,7 @@ export const guides: QrngGuide[] = [
     tryIt: [
       { label: "Lab, Source tab: slide p and read the two entropies", href: "/quantum-random-number-lab" },
       { label: "Dictionary: Quantum random number generator", href: "/dictionary/quantum-random-number-generator" },
-      { label: "Circuit Builder: random number generator example", href: "/circuit-builder/examples/random-number-generator" },
+      { label: "Circuit Builder: random number generator example", href: "/circuit-builder/examples#random-number-generator" },
     ],
     faq: [
       { q: "Is a Hadamard gate and a measurement a quantum random number generator?", a: "It is the textbook picture of one. A real device has to be built, calibrated and checked, and its raw output is rarely perfectly fair." },

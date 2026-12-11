@@ -157,7 +157,7 @@ export const guides: QftGuide[] = [
     ],
     tryIt: [
       { label: "Lab: step through the circuit for n = 3, one qubit per step", href: "/qft-phase-estimation-lab" },
-      { label: "Circuit Builder example: Quantum Fourier Transform", href: "/circuit-builder/examples/quantum-fourier-transform" },
+      { label: "Circuit Builder example: Quantum Fourier Transform", href: "/circuit-builder/examples#quantum-fourier-transform" },
       { label: "Lesson: Qiskit quantum Fourier transform", href: "/learn/qiskit-quantum-fourier-transform" },
     ],
     faq: [
@@ -484,7 +484,7 @@ export const guides: QftGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Gate counts tab: Approximate QFT sliders", href: "/qft-phase-estimation-lab" },
-      { label: "Circuit Builder example: Quantum Fourier Transform", href: "/circuit-builder/examples/quantum-fourier-transform" },
+      { label: "Circuit Builder example: Quantum Fourier Transform", href: "/circuit-builder/examples#quantum-fourier-transform" },
     ],
     faq: [
       { q: "Who proposed the approximate QFT?", a: "It is credited to Don Coppersmith in a 1994 IBM report. Check the original for details." },
