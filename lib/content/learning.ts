@@ -302,6 +302,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Qubit counts, nanoseconds and microseconds, gigahertz and millikelvin, fidelity and nines, shots and statistical error, logical error per cycle, quantum volume and CLOPS, with worked numbers.",
         available: true,
       },
+      {
+        slug: "quantum-applications-map",
+        title: "A Map of Quantum Computing Applications",
+        summary: "Chemistry and materials simulation, breaking RSA, search and optimization, Monte Carlo and finance, linear algebra and machine learning, with published resource estimates and the fine print.",
+        available: true,
+      },
     ],
   },
   {
