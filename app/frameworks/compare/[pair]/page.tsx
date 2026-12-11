@@ -10,7 +10,7 @@ export function generateStaticParams() { return pairs.map((p) => ({ pair: p.slug
 export function generateMetadata({ params }: { params: { pair: string } }): Metadata {
   const p = pairs.find((x) => x.slug === params.pair);
   if (!p) return {};
-  return { title: `${p.title} | ${SITE_NAME}`, description: p.summary, alternates: { canonical: `/frameworks/compare/${p.slug}` } };
+  return { title: `${p.title}`, description: p.summary, alternates: { canonical: `/frameworks/compare/${p.slug}` } };
 }
 
 export default function Page({ params }: { params: { pair: string } }) {

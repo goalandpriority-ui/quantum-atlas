@@ -11,7 +11,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const f = frameworks.find((x) => x.slug === params.slug);
   if (!f) return {};
   return {
-    title: `${f.name}: Guide, Strengths, Weaknesses and Code | ${SITE_NAME}`,
+    title: `${f.name}: Guide, Strengths, Weaknesses and Code`,
     description: `${f.name} by ${f.maker}: what it is, who it is for, install and Bell state code, pitfalls, hardware access and how it compares. ${f.tagline}`,
     alternates: { canonical: `/frameworks/${f.slug}` },
   };

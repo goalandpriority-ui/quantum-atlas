@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import JobCountryView from "@/components/JobCountryView";
 import { jobCountries, getJobCountry } from "@/lib/content/jobCountries";
 import { fetchLiveJobs } from "@/lib/adzuna";
+import { noindexRobots } from "@/lib/seo/noindex";
 
 export const revalidate = 21600;
 export const dynamicParams = false;
@@ -15,6 +16,7 @@ export function generateMetadata({ params }: { params: { country: string } }): M
   const c = getJobCountry(params.country);
   if (!c) return {};
   return {
+    robots: noindexRobots,
     title: `Quantum Computing Jobs in ${c.name}: Live Openings and Guide`,
     description: c.metaDescription,
   };

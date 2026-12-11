@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const g = guides.find((x) => x.slug === params.slug);
   if (!g) return {};
   return {
-    title: `${g.title} | ${SITE_NAME}`,
+    title: `${g.title}`,
     description: g.summary,
     alternates: { canonical: `/shors-algorithm-lab/${g.slug}` },
   };

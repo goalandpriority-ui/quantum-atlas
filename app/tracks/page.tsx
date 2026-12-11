@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { tracks } from "@/lib/content/tracks";
+import { noindexRobots } from "@/lib/seo/noindex";
 
 export const metadata = {
+  robots: noindexRobots,
   title: "Quantum Learning Tracks by Country: India, Singapore, United States",
   description:
     "Country-specific quantum computing learning tracks: national programmes, institutions, funding, careers and a 12-week plan for India, Singapore and the United States.",

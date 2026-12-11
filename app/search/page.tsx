@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import SearchClient from "./SearchClient";
+import { noindexRobots } from "@/lib/seo/noindex";
 
 export const metadata = {
+  robots: noindexRobots,
   title: "Search",
   description: "Search the whole site — dictionary terms, algorithms, hardware, companies, research papers, learning articles, and courses.",
 };

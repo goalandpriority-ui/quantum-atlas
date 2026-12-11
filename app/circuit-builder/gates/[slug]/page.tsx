@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const g = gates.find((x) => x.slug === params.slug);
   if (!g) return {};
   return {
-    title: `${g.name}: Matrix, Effect and Code | ${SITE_NAME}`,
+    title: `${g.name}: Matrix, Effect and Code`,
     description: `${g.oneLine} Matrix, what it does to basis states, identities, uses, and Qiskit and OpenQASM code.`,
     alternates: { canonical: `/circuit-builder/gates/${g.slug}` },
   };

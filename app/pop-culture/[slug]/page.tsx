@@ -14,7 +14,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const e = entries.find((x) => x.slug === params.slug);
   if (!e) return {};
   return {
-    title: `${e.title} (${e.year}): Is the Quantum Science Real? | ${SITE_NAME}`,
+    title: `${e.title} (${e.year}): Is the Quantum Science Real?`,
     description: `${e.title}: what it says about quantum physics, what is real, what is invented. Verdict: ${e.verdict}.`,
     alternates: { canonical: `/pop-culture/${e.slug}` },
   };

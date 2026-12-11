@@ -22,7 +22,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const r = getReadiness(params.slug);
   if (!r) return {};
   return {
-    title: `Is ${r.label} Quantum-Ready? Readiness Assessment | ${SITE_NAME}`,
+    title: `Is ${r.label} Quantum-Ready? Readiness Assessment`,
     description: `${r.verdict} Includes best bets, what not to expect, a 90-day plan and vendor questions for ${r.label.toLowerCase()}.`,
     alternates: { canonical: `/industry-readiness/${r.slug}` },
   };
