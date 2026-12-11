@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const swapGate: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "Definition",
@@ -97,9 +97,10 @@ export const swapGate: Partial<DictionaryTerm> = {
     { label: "Dictionary: qubit connectivity", href: "/dictionary/qubit-connectivity" },
   ],
   sources: [
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, “Quantum fingerprinting”, arXiv:quant-ph/0102001 (Physical Review Letters 87, 167902, 2001)", note: "Opened 11 Dec 2026. Quantum fingerprints exponentially shorter than the strings, with a test that tells any two unknown fingerprints apart with high probability.", href: "https://arxiv.org/abs/quant-ph/0102001" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Quantum circuits, “Limitations on quantum information”", note: "Opened 11 Dec 2026. States that differ by a global phase are equivalent, while relative phase matters; the no-cloning theorem; non-orthogonal states cannot be discriminated perfectly, and a CNOT copies standard basis states.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information" },
     { label: "D. Loss and D. P. DiVincenzo, “Quantum computation with quantum dots” (1998)", note: "√SWAP from the exchange interaction.", href: "/research/loss-divincenzo-spin-qubits-quantum-dots-1998" },
-    { label: "H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, “Quantum fingerprinting,” Physical Review Letters 87 (2001)", note: "The SWAP test. Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information", note: "SWAP from three CNOTs and related identities. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "All matrices and numbers on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };
