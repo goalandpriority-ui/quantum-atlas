@@ -114,7 +114,7 @@ export default function Page({ params }: { params: { slug: string } }) {
       {myPairs.length > 0 && (
         <section className="mb-8">
           <h2 className="font-serif text-xl font-semibold text-ink mb-2">Compared with others</h2>
-          <ul className="space-y-1 text-sm">{myPairs.map((p) => <li key={p.slug}><Link href={`/frameworks/compare/${p.slug}`} className="text-quantum hover:underline">{p.title}</Link></li>)}</ul>
+          <ul className="space-y-1 text-sm">{myPairs.map((p) => <li key={p.slug}><Link href={`/frameworks/compare#${p.slug}`} className="text-quantum hover:underline">{p.title}</Link></li>)}</ul>
         </section>
       )}
 

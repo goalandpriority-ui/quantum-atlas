@@ -126,7 +126,7 @@ export default function FrameworksPage() {
         <h2 className="font-serif text-xl font-semibold text-ink mb-4">Head-to-head comparisons</h2>
         <div className="grid sm:grid-cols-2 gap-3">
           {pairs.map((p) => (
-            <Link key={p.slug} href={`/frameworks/compare/${p.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
+            <Link key={p.slug} href={`/frameworks/compare#${p.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
               <p className="text-sm font-semibold text-ink">{p.title}</p>
               <p className="text-xs text-ink-muted mt-1">{p.summary}</p>
             </Link>

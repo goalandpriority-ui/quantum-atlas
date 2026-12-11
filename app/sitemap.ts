@@ -190,6 +190,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/interview-questions", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/roadmap", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/frameworks", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/frameworks/compare", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/certification", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/certification/exam", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/people", priority: 0.7, changeFrequency: "monthly" as const },

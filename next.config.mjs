@@ -10,6 +10,7 @@ const nextConfig = {
       { source: "/hype-cycle/:slug", destination: "/hype-cycle", permanent: true },
       { source: "/industry-readiness/:slug", destination: "/industry-readiness", permanent: true },
       { source: "/pop-culture/:slug", destination: "/pop-culture", permanent: true },
+      { source: "/frameworks/compare/:pair", destination: "/frameworks/compare", permanent: true },
     ];
   },
 };
