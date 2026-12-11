@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const decoherence: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "What actually happens",
@@ -33,8 +33,8 @@ export const decoherence: Partial<DictionaryTerm> = {
     {
       h: "Fighting decoherence",
       list: [
-        "Materials and design: cleaner interfaces, fewer two-level defects, better shielding and filtering. The transmon was designed to be insensitive to charge noise, which was the main problem of its predecessor.",
-        "Cooling: superconducting and spin qubits run at about 10–20 millikelvin in dilution refrigerators so that thermal excitations are rare.",
+        "Materials and design: cleaner interfaces, fewer two-level defects, better shielding and filtering. The transmon was designed to be far less sensitive to charge noise, which was the main problem of its predecessor, the Cooper pair box.",
+        "Cooling: superconducting qubits run at about 10–20 millikelvin in dilution refrigerators so that thermal excitations are rare.",
         "Dynamical decoupling: sequences of π pulses (spin echo, CPMG, XY-4) reverse slow phase drifts. The echo time T2E is usually longer than the free-decay time T2*.",
         "Decoherence-free subspaces: encode information in combinations of qubits that a shared noise source affects equally.",
         "Faster gates: more operations fit inside the coherence time.",
@@ -111,10 +111,10 @@ export const decoherence: Partial<DictionaryTerm> = {
     { label: "Quantum Channels Lab: amplitude damping and dephasing on the Bloch ball", href: "/quantum-channels-lab" },
   ],
   sources: [
-    { label: "H. D. Zeh, “On the interpretation of measurement in quantum theory,” Foundations of Physics 1 (1970)", note: "Early paper on decoherence. Cited from memory." },
-    { label: "W. H. Zurek, “Decoherence, einselection, and the quantum origins of the classical,” Reviews of Modern Physics 75 (2003)", note: "Review of decoherence and pointer states. Cited from memory." },
-    { label: "Nobel Prize in Physics 2012, Haroche and Wineland", note: "Awarded for methods to measure and manipulate individual quantum systems. Cited from memory." },
-    { label: "J. Koch et al., charge-insensitive qubit design (2007)", note: "The transmon's protection from charge noise.", href: "/research/koch-transmon-charge-insensitive-qubit-2007" },
+    { label: "W. H. Zurek, “Decoherence, einselection, and the quantum origins of the classical”, arXiv:quant-ph/0105127 (Reviews of Modern Physics 75, 715, 2003)", note: "Opened 11 Dec 2026. The environment monitors certain observables of a system and destroys interference between their pointer states (einselection); in a measurement this turns system–apparatus entanglement into classical correlation.", href: "https://arxiv.org/abs/quant-ph/0105127" },
+    { label: "Nobel Prize in Physics 2012, press release", note: "Opened 11 Dec 2026. Haroche and Wineland, “for ground-breaking experimental methods that enable measuring and manipulation of individual quantum systems”; the release explains that single particles lose their quantum properties when they interact with their surroundings.", href: "https://www.nobelprize.org/prizes/physics/2012/press-release/" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
+    { label: "J. Koch, T. M. Yu, J. Gambetta et al., “Charge insensitive qubit design derived from the Cooper pair box”, arXiv:cond-mat/0703002 (Physical Review A 76, 042319, 2007)", note: "Opened 11 Dec 2026. Introduces the transmon: at large EJ/EC charge dispersion falls exponentially while anharmonicity falls only as a weak power law, giving a large drop in charge-noise sensitivity.", href: "https://arxiv.org/abs/cond-mat/0703002" },
     { label: "QuantumAtlas worked-example check", note: "All numbers on this page were recomputed in NumPy on 8 December 2026, including a Monte Carlo check of the idle-fidelity formula." },
   ],
 };

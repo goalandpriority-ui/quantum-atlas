@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumInterference: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "Amplitudes add, then you square",
@@ -33,7 +33,7 @@ export const quantumInterference: Partial<DictionaryTerm> = {
       h: "Which-path information destroys it",
       p: [
         "If anything in the environment records which path was taken, the two paths are no longer indistinguishable and the cross term vanishes. The record does not have to be read by anyone: it only has to exist. More precisely, if the two paths leave the environment in states |e₀⟩ and |e₁⟩, the fringe visibility is multiplied by |⟨e₀|e₁⟩|. Perfectly distinguishable records give zero visibility.",
-        "There is a quantitative trade-off, the Englert–Greenberger–Yasin relation: the path distinguishability D and the fringe visibility V satisfy D² + V² ≤ 1. Partial path information gives partial fringes. Decoherence in a quantum computer is the same effect: the environment learning a little about the qubit's state erodes the interference that algorithms depend on.",
+        "There is a quantitative trade-off, the Englert relation (also derived by Jaeger, Shimony and Vaidman): the path distinguishability D and the fringe visibility V satisfy D² + V² ≤ 1. Partial path information gives partial fringes. Decoherence in a quantum computer is the same effect: the environment learning a little about the qubit's state erodes the interference that algorithms depend on.",
       ],
       formula: [
         "V = (P_max − P_min) / (P_max + P_min)",
@@ -105,10 +105,9 @@ export const quantumInterference: Partial<DictionaryTerm> = {
     { label: "Dictionary: superposition", href: "/dictionary/superposition" },
   ],
   sources: [
-    { label: "B.-G. Englert, “Fringe visibility and which-way information: an inequality,” Physical Review Letters 77 (1996)", note: "The D² + V² ≤ 1 relation. Cited from memory." },
-    { label: "D. M. Greenberger and A. Yasin, “Simultaneous wave and particle knowledge in a neutron interferometer,” Physics Letters A 128 (1988)", note: "Earlier form of the trade-off. Cited from memory." },
-    { label: "R. P. Feynman, R. B. Leighton and M. Sands, The Feynman Lectures on Physics, Volume III, chapter 1", note: "Amplitudes for alternative paths. Cited from memory." },
-    { label: "L. K. Grover, “A fast quantum mechanical algorithm for database search” (1996)", note: "Amplitude amplification. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "F. De Zela, “Comment on ‘Fringe visibility and which-way information: an inequality’”, arXiv:1305.0861", note: "Opened 11 Dec 2026. States the relation D² + V² ≤ 1 between path distinguishability and fringe visibility, attributed to Englert (1996) and to Jaeger, Shimony and Vaidman, and repairs a step in Englert's proof. Equality for pure path markers is a QuantumAtlas derivation.", href: "https://arxiv.org/abs/1305.0861" },
+    { label: "L. K. Grover, “A fast quantum mechanical algorithm for database search”, arXiv:quant-ph/9605043 (1996)", note: "Opened 11 Dec 2026. Finds a marked item among N in about √N steps by adjusting phases so that correct answers add and wrong ones cancel.", href: "https://arxiv.org/abs/quant-ph/9605043" },
     { label: "QuantumAtlas worked-example check", note: "All numbers on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };

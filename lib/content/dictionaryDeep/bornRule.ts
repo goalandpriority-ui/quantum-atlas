@@ -2,12 +2,12 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const bornRule: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "The rule",
       p: [
-        "The Born rule connects the mathematics of quantum states to the numbers seen in experiments. If a system is in the state |ψ⟩ and you measure in a basis {|k⟩}, the probability of outcome k is the squared magnitude of the amplitude ⟨k|ψ⟩. Max Born proposed it in 1926, in a footnote correcting his own paper: he had first written the amplitude itself, then added that the probability is its square.",
+        "The Born rule connects the mathematics of quantum states to the numbers seen in experiments. If a system is in the state |ψ⟩ and you measure in a basis {|k⟩}, the probability of outcome k is the squared magnitude of the amplitude ⟨k|ψ⟩. Max Born proposed it in 1926, in his papers on scattering, where he first tied the probabilities to collision processes rather than to measurement.",
         "For mixed states and general measurements the same rule reads P(k) = Tr(Πₖ ρ), where Πₖ is the projector (or measurement operator) for outcome k. Every quantum prediction that is compared with lab data, from a single qubit readout to a whole circuit's output histogram, goes through this rule.",
       ],
       formula: [
@@ -104,10 +104,11 @@ export const bornRule: Partial<DictionaryTerm> = {
     { label: "Dictionary: measurement collapse", href: "/dictionary/measurement-collapse" },
   ],
   sources: [
-    { label: "M. Born, “Zur Quantenmechanik der Stoßvorgänge,” Zeitschrift für Physik 37 (1926)", note: "The probability interpretation, with the squared-magnitude correction in a footnote. Cited from memory." },
-    { label: "A. M. Gleason, “Measures on the closed subspaces of a Hilbert space” (1957)", note: "Gleason's theorem. Cited from memory." },
-    { label: "U. Sinha et al., “Ruling out multi-order interference in quantum mechanics,” Science 329 (2010)", note: "Three-slit test of the Born rule. Cited from memory." },
-    { label: "W. H. Zurek, “Probabilities from entanglement, Born's rule from envariance” (2005)", note: "One proposed derivation. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "A. Neumaier, “The Born rule – 100 years ago and today”, arXiv:2502.08545", note: "Opened 11 Dec 2026. Born's two 1926 papers on scattering introduced the probabilistic interpretation, first tied to collision processes rather than to measurement.", href: "https://arxiv.org/abs/2502.08545" },
+    { label: "P. Busch, “Quantum states and generalized observables: a simple proof of Gleason's theorem”, arXiv:quant-ph/9909073 (Physical Review Letters 91, 120403, 2003)", note: "Opened 11 Dec 2026. Cites Gleason (J. Math. Mech. 6, 885, 1957): if the Hilbert space dimension is at least 3, all states are density operators and probabilities are tr[ρE]; Busch extends this with generalised observables.", href: "https://arxiv.org/abs/quant-ph/9909073" },
+    { label: "U. Sinha, C. Couteau, T. Jennewein, R. Laflamme and G. Weihs, “Ruling out multi-order interference in quantum mechanics”, arXiv:1007.4193", note: "Opened 11 Dec 2026. A three-slit photon experiment bounds third-order interference below 10⁻² of the two-path interference, as the Born rule predicts.", href: "https://arxiv.org/abs/1007.4193" },
+    { label: "W. H. Zurek, “Probabilities from entanglement, Born's rule from envariance”, arXiv:quant-ph/0405161 (Physical Review A 71, 052105, 2005)", note: "Opened 11 Dec 2026. Derives the Born rule from a symmetry of entangled states that Zurek calls envariance.", href: "https://arxiv.org/abs/quant-ph/0405161" },
     { label: "QuantumAtlas worked-example check", note: "All probabilities and shot counts on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const tGate: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "Definition and its family",
@@ -40,12 +40,12 @@ export const tGate: Partial<DictionaryTerm> = {
         head: ["Circuit", "T-count in standard constructions", "Note"],
         rows: [
           ["Toffoli (CCX)", "7", "With 6 CNOTs and no ancilla"],
-          ["Temporary logical AND (compute and uncompute)", "4", "Gidney's construction: the AND result goes into a fresh qubit and is later erased by measurement"],
+          ["Temporary logical AND (compute and uncompute)", "4", "Gidney's construction: four T gates compute the AND into a fresh qubit, and erasing it later costs no T gates"],
           ["Controlled-S", "3", "Cheaper than a general controlled phase"],
           ["Arbitrary Rz(θ) to accuracy ε", "about 3·log₂(1/ε)", "From optimal Clifford+T synthesis; grows slowly with accuracy"],
           ["n-bit adder (ripple carry)", "proportional to n", "Each carry step uses Toffoli-like logic"],
         ],
-        caption: "Counts are from published constructions cited from memory; check the source for the variant you use.",
+        caption: "Counts from the opened papers listed under Sources (Amy et al. for Toffoli, Gidney for the temporary AND, Ross and Selinger for rotations); the controlled-S and adder rows are QuantumAtlas circuit counts. Check the source for the variant you use.",
       },
     },
     {
@@ -110,11 +110,13 @@ export const tGate: Partial<DictionaryTerm> = {
     { label: "Dictionary: magic state distillation", href: "/dictionary/magic-state-distillation" },
   ],
   sources: [
-    { label: "S. Bravyi and A. Kitaev, “Universal quantum computation with ideal Clifford gates and noisy ancillas,” Physical Review A 71 (2005)", note: "Magic states and 15-to-1 distillation with the 35p³ leading term. Cited from memory." },
-    { label: "B. Eastin and E. Knill, “Restrictions on transversal encoded quantum gate sets” (2009)", note: "No code has a universal transversal gate set. Cited from memory." },
-    { label: "M. Amy, D. Maslov, M. Mosca and M. Roetteler, meet-in-the-middle T-depth optimisation (2013)", note: "T-count and T-depth of Toffoli and related circuits. Cited from memory." },
-    { label: "C. Gidney, “Halving the cost of quantum addition,” Quantum 2 (2018)", note: "The 4-T temporary AND. Cited from memory." },
-    { label: "N. J. Ross and P. Selinger, “Optimal ancilla-free Clifford+T approximation of z-rotations” (2016)", note: "About 3·log₂(1/ε) T gates per rotation. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "S. Bravyi and A. Kitaev, “Universal quantum computation with ideal Clifford gates and noisy ancillas”, arXiv:quant-ph/0403025 (Physical Review A 71, 022316, 2005)", note: "Opened 11 Dec 2026. Clifford gates plus magic states give universal quantum computing; Section VI's 15-qubit protocol takes 15 noisy copies with error ε and outputs one with error ≈ 35ε³ (Eq. 38), threshold ε₀ ≈ 0.141. Its 'H-type' magic state is related to the T-gate state T|+⟩ by a Clifford rotation (QuantumAtlas check).", href: "https://arxiv.org/abs/quant-ph/0403025" },
+    { label: "B. Eastin and E. Knill, “Restrictions on transversal encoded quantum gate sets”, arXiv:0811.4262 (Physical Review Letters 102, 110502, 2009)", note: "Opened 11 Dec 2026. A code that can detect any error on a single physical subsystem cannot have a universal set of transversal encoded gates.", href: "https://arxiv.org/abs/0811.4262" },
+    { label: "M. Amy, D. Maslov, M. Mosca and M. Roetteler, “A meet-in-the-middle algorithm for fast synthesis of depth-optimal quantum circuits”, arXiv:1206.0758 (IEEE TCAD 32, 818, 2013)", note: "Opened 11 Dec 2026. Finds a Clifford+T Toffoli decomposition with T-depth 3, a 40% reduction on the previous best.", href: "https://arxiv.org/abs/1206.0758" },
+    { label: "C. Gidney, “Halving the cost of quantum addition”, arXiv:1709.06648 (Quantum 2, 74, 2018)", note: "Opened 11 Dec 2026. A temporary logical-AND uses four T gates to compute the AND of two qubits into an ancilla and zero T gates to erase it later, cutting an n-bit adder from 8n + O(1) to 4n + O(1) T gates.", href: "https://arxiv.org/abs/1709.06648" },
+    { label: "N. J. Ross and P. Selinger, “Optimal ancilla-free Clifford+T approximation of z-rotations”, arXiv:1403.2975 (2014)", note: "Opened 11 Dec 2026. In the typical case the approximating circuits have T-count 3·log₂(1/ε) + O(log(log(1/ε))).", href: "https://arxiv.org/abs/1403.2975" },
+    { label: "V. V. Shende and I. L. Markov, “On the CNOT-cost of TOFFOLI gates”, arXiv:0803.2316 (2008)", note: "Opened 11 Dec 2026. Proves the standard six-CNOT Toffoli decomposition is CNOT-optimal, and that the n-qubit Toffoli needs at least 2n CNOTs.", href: "https://arxiv.org/abs/0803.2316" },
     { label: "QuantumAtlas worked-example check", note: "Matrix identities and probabilities on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };

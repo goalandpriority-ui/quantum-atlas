@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers and identities recomputed with NumPy on 8 Dec 2026.
 export const cnotGate: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "Truth table and matrix",
@@ -109,9 +109,9 @@ export const cnotGate: Partial<DictionaryTerm> = {
     { label: "Oracle Algorithms Lab: phase kickback in Deutsch–Jozsa", href: "/oracle-algorithms-lab" },
   ],
   sources: [
-    { label: "A. Barenco et al., “Elementary gates for quantum computation,” Physical Review A 52 (1995)", note: "CNOT plus one-qubit gates are universal; decompositions of controlled gates. Cited from memory." },
-    { label: "C. Monroe et al., “Demonstration of a fundamental quantum logic gate,” Physical Review Letters 75 (1995)", note: "An early experimental CNOT, in a trapped ion. Cited from memory." },
-    { label: "W. K. Wootters and W. H. Zurek, “A single quantum cannot be cloned,” Nature 299 (1982)", note: "The no-cloning theorem. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 11 Dec 2026. One-qubit gates together with the two-qubit XOR (CNOT) can build any unitary on any number of qubits; the paper counts the gates needed for Toffoli-type and other controlled gates.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Quantum circuits, “Limitations on quantum information”", note: "Opened 11 Dec 2026. States that differ by a global phase are equivalent, while relative phase matters; the no-cloning theorem; non-orthogonal states cannot be discriminated perfectly, and a CNOT copies standard basis states.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information" },
     { label: "QuantumAtlas worked-example check", note: "All matrices and numbers on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };

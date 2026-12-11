@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumTeleportation: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "What is moved and what is not",
@@ -37,7 +37,7 @@ export const quantumTeleportation: Partial<DictionaryTerm> = {
     {
       h: "History",
       p: [
-        "The protocol was proposed in 1993 by Bennett, Brassard, Crépeau, Jozsa, Peres and Wootters. The first experiments with photons were reported in 1997 by groups in Innsbruck and Rome. Teleportation has since been demonstrated with atoms, ions, superconducting circuits and spins, and over long distances, including a 2017 ground-to-satellite experiment by the Micius team in China.",
+        "The protocol was proposed in 1993 by Bennett, Brassard, Crépeau, Jozsa, Peres and Wootters. The first experiments with photons were reported in 1997 by groups in Innsbruck and Rome. It has since been demonstrated over long distances, including a 2017 experiment that teleported photon qubits from a ground station in Ngari, Tibet, to the Micius satellite, up to 1,400 km away.",
       ],
     },
     {
@@ -98,10 +98,11 @@ export const quantumTeleportation: Partial<DictionaryTerm> = {
     { label: "Dictionary: Bell state", href: "/dictionary/bell-state" },
   ],
   sources: [
-    { label: "C. H. Bennett et al., “Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels,” Physical Review Letters 70, 1895 (1993)", note: "The protocol. Cited from memory." },
-    { label: "D. Bouwmeester et al., “Experimental quantum teleportation,” Nature 390 (1997)", note: "First photonic demonstration (Innsbruck). Cited from memory." },
-    { label: "M. Horodecki, P. Horodecki and R. Horodecki, “General teleportation channel, singlet fraction, and quasidistillation” (1999)", note: "F_teleport = (2F + 1)/3. Cited from memory." },
-    { label: "J.-G. Ren et al., “Ground-to-satellite quantum teleportation,” Nature 549 (2017)", note: "Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Entanglement in action, “Quantum teleportation”", note: "Opened 11 Dec 2026. Teleportation uses one e-bit (a shared Bell pair) and two bits of classical communication, and the e-bit is used up.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation" },
+    { label: "R. Liss and T. Mor, “Quantum communication: celebrating the silver jubilee of teleportation”, Entropy 22, 628 (2020), editorial", note: "Opened 11 Dec 2026. In 1993 Bennett, Brassard, Crépeau, Jozsa, Peres and Wootters published the teleportation paper (Physical Review Letters, 29 March 1993); teleportation was demonstrated in 1997–1998 by three research groups, including the 1997 experiment at Sapienza University in Rome.", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7517162" },
+    { label: "D. Bouwmeester, J.-W. Pan, K. Mattle, M. Eibl, H. Weinfurter and A. Zeilinger, “Experimental quantum teleportation”, arXiv:1901.11004 (arXiv posting of the 1997 paper)", note: "Opened 11 Dec 2026. The photonic teleportation experiment carried out at the Institut für Experimentalphysik, Universität Innsbruck, dated 11 December 1997.", href: "https://arxiv.org/abs/1901.11004" },
+    { label: "M. Horodecki, P. Horodecki and R. Horodecki, “General teleportation channel, singlet fraction and quasi-distillation”, arXiv:quant-ph/9807091 (1998)", note: "Opened 11 Dec 2026. For a state on C^d ⊗ C^d the optimal teleportation fidelity is f = (F·d + 1)/(d + 1), where F is the best reachable singlet fraction; d = 2 gives (2F + 1)/3 (QuantumAtlas substitution).", href: "https://arxiv.org/abs/quant-ph/9807091" },
+    { label: "J.-G. Ren et al., “Ground-to-satellite quantum teleportation”, arXiv:1707.00934 (Nature 549, 2017)", note: "Opened 11 Dec 2026. Teleports independent single-photon qubits from a ground observatory in Ngari, Tibet, to the Micius satellite in low Earth orbit, over distances up to 1,400 km, with average fidelity 0.80 ± 0.01, above the classical limit.", href: "https://arxiv.org/abs/1707.00934" },
     { label: "QuantumAtlas worked-example check", note: "All four outcome branches simulated in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const tensorProduct: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "How systems combine",
@@ -31,7 +31,7 @@ export const tensorProduct: Partial<DictionaryTerm> = {
     {
       h: "Qubit ordering conventions",
       p: [
-        "There is no universal agreement on which qubit is written first. Many textbooks put qubit 0 on the left, so |01⟩ means qubit 0 is 0 and qubit 1 is 1. Qiskit uses the opposite (little-endian) order: the rightmost bit is qubit 0. Cirq and many other tools follow the textbook order. When a result looks 'swapped', the ordering convention is the first thing to check. Gate matrices for CNOT also look different depending on the convention, even though the physical operation is the same.",
+        "There is no universal agreement on which qubit is written first. The more common convention puts qubit 0 on the left, so |01⟩ means qubit 0 is 0 and qubit 1 is 1. Qiskit uses the opposite (little-endian) order: the rightmost bit is qubit 0, and IBM's own course calls this reversal a frequent source of confusion. When a result looks 'swapped', the ordering convention is the first thing to check. Gate matrices for CNOT also look different depending on the convention, even though the physical operation is the same.",
       ],
       table: {
         head: ["Bitstring shown", "Textbook order (q0 first)", "Qiskit order (q0 last)"],
@@ -104,9 +104,10 @@ export const tensorProduct: Partial<DictionaryTerm> = {
     { label: "Dictionary: Hilbert space", href: "/dictionary/hilbert-space" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 2.1.7", note: "Tensor products of vectors and operators. Cited from memory." },
-    { label: "W. K. Wootters, “Entanglement of formation of an arbitrary state of two qubits,” Physical Review Letters 80 (1998)", note: "Concurrence. Cited from memory." },
-    { label: "Qiskit documentation on qubit ordering", note: "Little-endian bit order. Cited from memory, not opened for this page." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "W. K. Wootters, “Entanglement of formation of an arbitrary state of two qubits”, arXiv:quant-ph/9709029 (Physical Review Letters 80, 2245, 1998)", note: "Opened 11 Dec 2026. Defines the concurrence C(ψ) = |⟨ψ|ψ̃⟩| for pure states and C(ρ) = max{0, λ₁ − λ₂ − λ₃ − λ₄} for mixed states, from 0 for product states to 1 for the singlet. For a pure state it equals 2|ad − bc| (QuantumAtlas derivation, checked in NumPy).", href: "https://arxiv.org/abs/quant-ph/9709029" },
+    { label: "IBM Quantum Documentation, “Bit ordering in the Qiskit SDK”", note: "Opened 11 Dec 2026. By default Qiskit uses little-endian ordering: in a bit string bit 0 is the rightmost bit and bit n−1 the leftmost; in an integer bit 0 is the least significant bit; in circuit diagrams qubit 0 is the top wire. The page notes this can confuse readers who expect the leftmost bit to be bit 0.", href: "https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Quantum circuits, “Circuits”", note: "Opened 11 Dec 2026. Wires stand for qubits and gates for operations; information flows left to right with no feedback loops; measurements write outcomes to classical bits drawn as double lines. The course calls Qiskit's qubit ordering a reversal of the more common convention and a frequent source of confusion.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits" },
     { label: "QuantumAtlas worked-example check", note: "All vectors and matrices recomputed in NumPy on 8 December 2026." },
   ],
 };

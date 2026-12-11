@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const entanglement: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "The precise definition",
@@ -151,11 +151,14 @@ export const entanglement: Partial<DictionaryTerm> = {
     { label: "Lesson: entanglement", href: "/learn/entanglement" },
   ],
   sources: [
-    { label: "A. Einstein, B. Podolsky and N. Rosen, Physical Review 47, 777 (1935)", note: "The EPR paper that questioned completeness of quantum mechanics. Cited from memory." },
-    { label: "E. Schrödinger, “Discussion of probability relations between separated systems” (1935)", note: "Introduced the word entanglement (Verschränkung). Cited from memory." },
-    { label: "J. S. Bell, “On the Einstein Podolsky Rosen paradox,” Physics 1, 195 (1964)", note: "Bell's theorem. Cited from memory." },
-    { label: "J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, Physical Review Letters 23, 880 (1969)", note: "The CHSH inequality used in the examples. Cited from memory." },
-    { label: "W. K. Wootters, “Entanglement of formation of an arbitrary state of two qubits” (1998)", note: "The concurrence measure. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Entanglement in action, “CHSH game”", note: "Opened 11 Dec 2026. CHSH stands for Clauser, Horne, Shimony and Holt (1969). Classical strategies win at most 3/4 of the time; the entangled strategy wins with probability cos²(π/8) = (2+√2)/4 ≈ 0.85, the quantum optimum first proved by Tsirelson. With S = 8p − 4 (a QuantumAtlas conversion), these are S = 2 and S = 2√2.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game" },
+    { label: "A. Fine, “The Einstein–Podolsky–Rosen argument in quantum theory”, Stanford Encyclopedia of Philosophy (Spring 2021 archive)", note: "Opened 11 Dec 2026. EPR, Physical Review 47, 777–780 (1935), argued the quantum description is incomplete; Schrödinger introduced the term entanglement in his response; Bell (1964) derived inequalities that quantum theory violates.", href: "https://plato.stanford.edu/archives/spr2021/entries/qt-epr/" },
+    { label: "B. Hensen et al., “Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km”, arXiv:1508.05949 (Nature, 2015)", note: "Opened 11 Dec 2026. Closes the detection and locality loopholes and measures S = 2.42 ± 0.20 against the local bound S ≤ 2 over 245 trials.", href: "https://arxiv.org/abs/1508.05949" },
+    { label: "Nobel Prize in Physics 2022, press release", note: "Opened 11 Dec 2026. Aspect, Clauser and Zeilinger, “for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science”.", href: "https://www.nobelprize.org/prizes/physics/2022/press-release/" },
+    { label: "W. K. Wootters, “Entanglement of formation of an arbitrary state of two qubits”, arXiv:quant-ph/9709029 (Physical Review Letters 80, 2245, 1998)", note: "Opened 11 Dec 2026. Defines the concurrence C(ψ) = |⟨ψ|ψ̃⟩| for pure states and C(ρ) = max{0, λ₁ − λ₂ − λ₃ − λ₄} for mixed states, from 0 for product states to 1 for the singlet. For a pure state it equals 2|ad − bc| (QuantumAtlas derivation, checked in NumPy).", href: "https://arxiv.org/abs/quant-ph/9709029" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Entanglement in action, “Quantum teleportation”", note: "Opened 11 Dec 2026. Teleportation uses one e-bit (a shared Bell pair) and two bits of classical communication, and the e-bit is used up.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation" },
+    { label: "R. de Wolf, “Quantum Computing: Lecture Notes”, arXiv:1907.09415", note: "Opened 11 Dec 2026. Chapter 1, Exercise 9: with a shared EPR pair, sending one qubit carries two classical bits (superdense coding); without entanglement one qubit gives at most one bit, a special case of Holevo's theorem.", href: "https://arxiv.org/abs/1907.09415" },
     { label: "QuantumAtlas worked-example check", note: "All numbers on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };

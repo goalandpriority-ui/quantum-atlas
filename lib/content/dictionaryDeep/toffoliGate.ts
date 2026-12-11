@@ -2,12 +2,12 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Truth table and decomposition counts checked on 8 Dec 2026.
 export const toffoliGate: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "What it does",
       p: [
-        "The Toffoli gate, also called CCNOT or CCX, acts on three qubits: two controls and one target. It flips the target only when both controls are 1. On basis states the target becomes t ⊕ (a AND b), and the controls pass through unchanged. It was introduced by Tommaso Toffoli in 1980 as a reversible logic gate, before quantum computing existed.",
+        "The Toffoli gate, also called CCNOT or CCX, acts on three qubits: two controls and one target. It flips the target only when both controls are 1. On basis states the target becomes t ⊕ (a AND b), and the controls pass through unchanged. It is named after Tommaso Toffoli, whose 1980 work on reversible logic came before quantum computing existed.",
       ],
       table: {
         head: ["a b t (in)", "a b t (out)"],
@@ -26,7 +26,7 @@ export const toffoliGate: Partial<DictionaryTerm> = {
       p: [
         "Ordinary AND gates throw information away: from an output of 0 you cannot tell whether the inputs were 00, 01 or 10. Quantum gates must be unitary and therefore reversible, so they cannot discard information. Toffoli solves this by keeping the inputs and writing the result into a separate target.",
         "Toffoli is universal for classical reversible computation: with ancilla bits set to 0 or 1, it can build NOT, AND, OR and fan-out, and therefore any Boolean function. This is how quantum algorithms evaluate classical functions on superpositions: the oracle in Grover's search and the modular arithmetic in Shor's algorithm are, at bottom, large reversible circuits made of Toffolis, CNOTs and X gates.",
-        "Reversible computing leaves behind 'garbage' bits that hold intermediate results. In a quantum algorithm garbage is harmful, because it stays entangled with the answer and spoils interference. The standard fix, due to Charles Bennett, is compute–copy–uncompute: compute the result, copy it with CNOT into a clean register, then run the computation backwards to return the garbage to zero.",
+        "Reversible computing leaves behind 'garbage' bits that hold intermediate results. In a quantum algorithm garbage is harmful, because it stays entangled with the answer and spoils interference. The standard fix, from Charles Bennett's 1973 work on reversible computation, is compute–copy–uncompute: compute the result, copy it with CNOT into a clean register, then run the computation backwards to return the garbage to zero.",
       ],
     },
     {
@@ -108,12 +108,13 @@ export const toffoliGate: Partial<DictionaryTerm> = {
     { label: "Dictionary: T gate", href: "/dictionary/t-gate" },
   ],
   sources: [
-    { label: "T. Toffoli, “Reversible computing,” MIT technical report (1980)", note: "Introduced the gate for reversible classical logic. Cited from memory." },
-    { label: "C. H. Bennett, “Logical reversibility of computation,” IBM Journal of Research and Development (1973)", note: "Compute–copy–uncompute. Cited from memory." },
-    { label: "A. Barenco et al., “Elementary gates for quantum computation” (1995)", note: "Decompositions of Toffoli and multi-controlled gates. Cited from memory." },
-    { label: "Y. Shi, “Both Toffoli and controlled-NOT need little help to do universal quantum computation” (2003)", note: "Toffoli + H universality. Cited from memory." },
-    { label: "D. Aharonov, “A simple proof that Toffoli and Hadamard are quantum universal” (2003)", note: "Cited from memory." },
-    { label: "V. V. Shende and I. L. Markov, “On the CNOT-cost of TOFFOLI gates” (2009)", note: "Six CNOTs are necessary without ancillas. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "T. Toffoli, “Reversible computing”, MIT technical memo MIT-LCS-TM-151 (February 1980)", note: "Opened 11 Dec 2026. Toffoli's theory of circuits built from invertible primitives; it defines the controlled-swap (Fredkin) gate and discusses Bennett's 1973 compute–copy–uncompute construction for reversible computing.", href: "https://dspace.mit.edu/handle/1721.1/148978" },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 11 Dec 2026. One-qubit gates together with the two-qubit XOR (CNOT) can build any unitary on any number of qubits; the paper counts the gates needed for Toffoli-type and other controlled gates.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "V. V. Shende and I. L. Markov, “On the CNOT-cost of TOFFOLI gates”, arXiv:0803.2316 (2008)", note: "Opened 11 Dec 2026. Proves the standard six-CNOT Toffoli decomposition is CNOT-optimal, and that the n-qubit Toffoli needs at least 2n CNOTs.", href: "https://arxiv.org/abs/0803.2316" },
+    { label: "M. Amy, D. Maslov, M. Mosca and M. Roetteler, “A meet-in-the-middle algorithm for fast synthesis of depth-optimal quantum circuits”, arXiv:1206.0758 (IEEE TCAD 32, 818, 2013)", note: "Opened 11 Dec 2026. Finds a Clifford+T Toffoli decomposition with T-depth 3, a 40% reduction on the previous best.", href: "https://arxiv.org/abs/1206.0758" },
+    { label: "Y. Shi, “Both Toffoli and controlled-NOT need little help to do universal quantum computation”, arXiv:quant-ph/0205115 (2002)", note: "Opened 11 Dec 2026. Toffoli plus any real one-qubit gate that does not preserve the computational basis is universal.", href: "https://arxiv.org/abs/quant-ph/0205115" },
+    { label: "D. Aharonov, “A simple proof that Toffoli and Hadamard are quantum universal”, arXiv:quant-ph/0301040 (2003)", note: "Opened 11 Dec 2026. A short proof of Shi's result that Toffoli and Hadamard together can perform any quantum computation.", href: "https://arxiv.org/abs/quant-ph/0301040" },
     { label: "QuantumAtlas worked-example check", note: "Truth tables and state calculations on this page were rechecked in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const bellState: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "The four states",
@@ -21,7 +21,7 @@ export const bellState: Partial<DictionaryTerm> = {
       h: "Preparing and identifying them",
       p: [
         "The circuit H on the first qubit then CNOT maps the four input basis states to the four Bell states: |00⟩ → Φ⁺, |01⟩ → Ψ⁺, |10⟩ → Φ⁻, |11⟩ → Ψ⁻. Running the same circuit backwards, CNOT then H, maps each Bell state back to a distinct basis state, so measuring both qubits afterwards tells you which Bell state you had. This is a Bell measurement.",
-        "In practice a Bell measurement is easy with gates and hard with photons alone: with only linear optics and no extra resources, at most two of the four Bell states can be distinguished, a limit that matters for photonic teleportation and entanglement swapping.",
+        "In practice a Bell measurement is easy with gates and hard with photons alone: with only linear optics a Bell measurement that never fails is impossible, and the standard scheme succeeds half the time, a limit that matters for photonic teleportation and entanglement swapping.",
       ],
       table: {
         head: ["Bell state", "Stabilizers (eigenvalue +1)", "Bits after CNOT then H"],
@@ -111,10 +111,11 @@ export const bellState: Partial<DictionaryTerm> = {
     { label: "Teleportation fidelity calculator", href: "/calculators/teleportation-fidelity-calculator" },
   ],
   sources: [
-    { label: "J. S. Bell, “On the Einstein Podolsky Rosen paradox” (1964)", note: "Bell's theorem. Cited from memory." },
-    { label: "C. H. Bennett et al., “Teleporting an unknown quantum state via dual classical and EPR channels,” Physical Review Letters 70 (1993)", note: "Teleportation using a Bell pair. Cited from memory." },
-    { label: "R. F. Werner, “Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model” (1989)", note: "The Werner state. Cited from memory." },
-    { label: "N. Lütkenhaus, J. Calsamiglia and K.-A. Suominen, “Bell measurements for teleportation” (1999)", note: "Linear-optics limit on Bell measurement. Cited from memory." },
-    { label: "QuantumAtlas worked-example check", note: "All states and numbers on this page were recomputed in NumPy on 8 December 2026." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Entanglement in action, “CHSH game”", note: "Opened 11 Dec 2026. CHSH stands for Clauser, Horne, Shimony and Holt (1969). Classical strategies win at most 3/4 of the time; the entangled strategy wins with probability cos²(π/8) = (2+√2)/4 ≈ 0.85, the quantum optimum first proved by Tsirelson. With S = 8p − 4 (a QuantumAtlas conversion), these are S = 2 and S = 2√2.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game" },
+    { label: "A. Fine, “The Einstein–Podolsky–Rosen argument in quantum theory”, Stanford Encyclopedia of Philosophy (Spring 2021 archive)", note: "Opened 11 Dec 2026. EPR, Physical Review 47, 777–780 (1935), argued the quantum description is incomplete; Schrödinger introduced the term entanglement in his response; Bell (1964) derived inequalities that quantum theory violates.", href: "https://plato.stanford.edu/archives/spr2021/entries/qt-epr/" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Entanglement in action, “Quantum teleportation”", note: "Opened 11 Dec 2026. Teleportation uses one e-bit (a shared Bell pair) and two bits of classical communication, and the e-bit is used up.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation" },
+    { label: "N. Lütkenhaus, J. Calsamiglia and K.-A. Suominen, “On Bell measurements for teleportation”, arXiv:quant-ph/9809063 (Physical Review A 59, 3295, 1999)", note: "Opened 11 Dec 2026. A Bell measurement that never fails is impossible with linear optics; the Innsbruck scheme succeeds in 50% of cases.", href: "https://arxiv.org/abs/quant-ph/9809063" },
+    { label: "QuantumAtlas worked-example check", note: "All states and numbers on this page were recomputed in NumPy on 8 December 2026. The Werner-state thresholds (entangled for p > 1/3 by the partial-transpose test, CHSH violation for p > 1/√2, fidelity (1 + 3p)/4) were rechecked in NumPy on 11 December 2026." },
   ],
 };

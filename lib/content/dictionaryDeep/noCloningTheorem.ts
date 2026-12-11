@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const noCloningTheorem: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "The statement",
@@ -101,10 +101,9 @@ export const noCloningTheorem: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum repeater", href: "/dictionary/quantum-repeater" },
   ],
   sources: [
-    { label: "W. K. Wootters and W. H. Zurek, “A single quantum cannot be cloned,” Nature 299, 802 (1982)", note: "The theorem. Cited from memory." },
-    { label: "D. Dieks, “Communication by EPR devices,” Physics Letters A 92 (1982)", note: "Independent proof. Cited from memory." },
-    { label: "V. Bužek and M. Hillery, “Quantum copying: Beyond the no-cloning theorem,” Physical Review A 54 (1996)", note: "The optimal universal cloner, fidelity 5/6. Cited from memory." },
-    { label: "A. K. Pati and S. L. Braunstein, “Impossibility of deleting an unknown quantum state,” Nature 404 (2000)", note: "The no-deleting theorem. Cited from memory." },
+    { label: "V. Scarani, S. Iblisdir, N. Gisin and A. Acín, “Quantum cloning”, arXiv:quant-ph/0511088 (Reviews of Modern Physics 77, 1225, 2005)", note: "Opened 11 Dec 2026. Section I.C.1: the papers of Wootters and Zurek (1982) and Dieks (1982) established no-cloning as a consequence of linearity. The Bužek–Hillery 1 → 2 cloner reaches the optimal fidelity 5/6; measuring in a random basis gives 2/3. Probabilistic exact cloning (Duan and Guo) works only with some probability.", href: "https://arxiv.org/abs/quant-ph/0511088" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Quantum circuits, “Limitations on quantum information”", note: "Opened 11 Dec 2026. States that differ by a global phase are equivalent, while relative phase matters; the no-cloning theorem; non-orthogonal states cannot be discriminated perfectly, and a CNOT copies standard basis states.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information" },
+    { label: "A. K. Pati and S. L. Braunstein, “Impossibility of deleting an unknown quantum state”, arXiv:quant-ph/9911090 (Nature 404, 164, 2000)", note: "Opened 11 Dec 2026. Linearity forbids deleting one of two copies of an arbitrary unknown state against a blank.", href: "https://arxiv.org/abs/quant-ph/9911090" },
     { label: "QuantumAtlas worked-example check", note: "All states and numbers on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers and identities recomputed with NumPy on 8 Dec 2026.
 export const pauliGates: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "The three matrices",
@@ -120,9 +120,11 @@ export const pauliGates: Partial<DictionaryTerm> = {
     { label: "Quantum Tomography Lab: estimate ⟨X⟩, ⟨Y⟩, ⟨Z⟩ from shots", href: "/tomography-lab" },
   ],
   sources: [
-    { label: "W. Pauli, “Zur Quantenmechanik des magnetischen Elektrons,” Zeitschrift für Physik 43 (1927)", note: "Introduced the matrices for electron spin. Cited from memory." },
+    { label: "D. Giulini, “Concepts of symmetry in the work of Wolfgang Pauli”, arXiv:0802.4341", note: "Opened 11 Dec 2026. Describes Pauli's 1927 paper “Zur Quantenmechanik des magnetischen Elektrons”, which brought the electron's spin into non-relativistic quantum mechanics.", href: "https://arxiv.org/abs/0802.4341" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Bloch sphere”", note: "Opened 11 Dec 2026. The parametrisation cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩, the poles and equator points, orthogonal states as antipodal points, mixed states inside the Bloch ball with I/2 at the centre, and the Pauli expansion that gives the Bloch vector.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere" },
+    { label: "D. Gottesman, “The Heisenberg representation of quantum computers”, arXiv:quant-ph/9807006 (1998)", note: "Opened 11 Dec 2026. Tracks how Pauli operators evolve instead of states; the stabilizer operations it covers produce entanglement but fall short of full quantum computing power (the Gottesman–Knill theorem).", href: "https://arxiv.org/abs/quant-ph/9807006" },
     { label: "D. Gottesman, Stabilizer codes and quantum error correction, PhD thesis, Caltech (1997)", note: "Pauli groups and stabilizer codes.", href: "/research/gottesman-stabilizer-codes-thesis-1997" },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information", note: "Pauli algebra, measurement of observables and discretisation of errors. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "All matrices and numbers on this page were recomputed in NumPy on 8 December 2026." },
   ],
 };

@@ -2,13 +2,13 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const bellInequality: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "The question Bell answered",
       p: [
         "In 1935 Einstein, Podolsky and Rosen argued that quantum mechanics might be incomplete: perhaps entangled particles carry hidden instructions, fixed when they are created, that decide every measurement result. In 1964 John Bell showed that this idea can be tested. Any theory in which results are set by such local instructions (local hidden variables) must satisfy certain limits on correlations between distant measurements. Quantum mechanics predicts correlations that break those limits.",
-        "A Bell inequality is one such limit. Experiments since the 1970s have found the quantum prediction and violated the inequalities. The 2022 Nobel Prize in Physics went to Alain Aspect, John Clauser and Anton Zeilinger for this experimental work.",
+        "A Bell inequality is one such limit. Experiments have found the quantum prediction and violated the inequalities. The 2022 Nobel Prize in Physics went to Alain Aspect, John Clauser and Anton Zeilinger for this experimental work.",
       ],
     },
     {
@@ -39,7 +39,7 @@ export const bellInequality: Partial<DictionaryTerm> = {
     {
       h: "Loophole-free tests",
       p: [
-        "In 2015 three experiments (in Delft, Vienna and at NIST in Boulder) closed the locality and detection loopholes at the same time, each reporting a statistically significant violation.",
+        "In 2015 three experiments (in Delft, in Vienna, and one led from NIST in Boulder) closed the locality and detection loopholes at the same time, each reporting a statistically significant violation.",
       ],
     },
     {
@@ -99,11 +99,12 @@ export const bellInequality: Partial<DictionaryTerm> = {
     { label: "Dictionary: entanglement", href: "/dictionary/entanglement" },
   ],
   sources: [
-    { label: "J. S. Bell, “On the Einstein Podolsky Rosen paradox,” Physics 1, 195 (1964)", note: "Cited from memory." },
-    { label: "J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, “Proposed experiment to test local hidden-variable theories,” Physical Review Letters 23 (1969)", note: "The CHSH inequality. Cited from memory." },
-    { label: "B. S. Cirel'son (Tsirelson), “Quantum generalizations of Bell's inequality” (1980)", note: "The 2√2 bound. Cited from memory." },
-    { label: "B. Hensen et al., Nature 526 (2015); M. Giustina et al. and L. K. Shalm et al., Physical Review Letters 115 (2015)", note: "Loophole-free tests. Cited from memory." },
-    { label: "Nobel Prize in Physics 2022 (Aspect, Clauser, Zeilinger)", note: "Cited from memory." },
+    { label: "A. Fine, “The Einstein–Podolsky–Rosen argument in quantum theory”, Stanford Encyclopedia of Philosophy (Spring 2021 archive)", note: "Opened 11 Dec 2026. EPR, Physical Review 47, 777–780 (1935), argued the quantum description is incomplete; Schrödinger introduced the term entanglement in his response; Bell (1964) derived inequalities that quantum theory violates.", href: "https://plato.stanford.edu/archives/spr2021/entries/qt-epr/" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Entanglement in action, “CHSH game”", note: "Opened 11 Dec 2026. CHSH stands for Clauser, Horne, Shimony and Holt (1969). Classical strategies win at most 3/4 of the time; the entangled strategy wins with probability cos²(π/8) = (2+√2)/4 ≈ 0.85, the quantum optimum first proved by Tsirelson. With S = 8p − 4 (a QuantumAtlas conversion), these are S = 2 and S = 2√2.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game" },
+    { label: "B. Hensen et al., “Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km”, arXiv:1508.05949 (Nature 526, 2015)", note: "Opened 11 Dec 2026. Closes the detection and locality loopholes, with the two laboratories on the Delft University of Technology campus 1,280 m apart, and measures S = 2.42 ± 0.20 against the local bound S ≤ 2.", href: "https://arxiv.org/abs/1508.05949" },
+    { label: "M. Giustina et al., “Significant-loophole-free test of Bell's theorem with entangled photons”, arXiv:1511.03190 (Physical Review Letters 115, 250401, 2015)", note: "Opened 11 Dec 2026. A Bell test that closes the most significant loopholes at the same time; the setup was in a sub-basement of the Hofburg in Vienna.", href: "https://arxiv.org/abs/1511.03190" },
+    { label: "L. K. Shalm et al., “A strong loophole-free test of local realism”, arXiv:1511.03189 (Physical Review Letters 115, 250402, 2015)", note: "Opened 11 Dec 2026. All relevant events are spacelike separated (locality loophole) and high-efficiency detectors remove the need for fair sampling (detection loophole); the lead affiliation is NIST in Boulder, Colorado.", href: "https://arxiv.org/abs/1511.03189" },
+    { label: "Nobel Prize in Physics 2022, press release", note: "Opened 11 Dec 2026. Aspect, Clauser and Zeilinger, “for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science”.", href: "https://www.nobelprize.org/prizes/physics/2022/press-release/" },
     { label: "QuantumAtlas worked-example check", note: "Correlations and the classical bound (all 16 cases) recomputed in NumPy on 8 December 2026." },
   ],
 };
