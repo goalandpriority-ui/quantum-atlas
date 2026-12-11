@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const universalGateSet: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "What 'universal' means here",
@@ -91,10 +91,10 @@ export const universalGateSet: Partial<DictionaryTerm> = {
     { label: "Dictionary: T gate", href: "/dictionary/t-gate" },
   ],
   sources: [
-    { label: "A. Barenco et al., “Elementary gates for quantum computation,” Physical Review A 52 (1995)", note: "Single-qubit gates plus CNOT are universal. Cited from memory." },
-    { label: "C. M. Dawson and M. A. Nielsen, “The Solovay–Kitaev algorithm” (2005)", note: "Constructive approximation with exponent near 4. Cited from memory." },
-    { label: "N. J. Ross and P. Selinger, “Optimal ancilla-free Clifford+T approximation of z-rotations” (2016)", note: "About 3·log₂(1/ε) T gates. Cited from memory." },
-    { label: "G. Vidal and C. M. Dawson, “Universal quantum circuit for two-qubit transformations with three CNOT gates” (2004)", note: "Cited from memory." },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 11 Dec 2026. One-qubit gates together with the two-qubit XOR (CNOT) can build any unitary on any number of qubits; the paper counts the gates needed for Toffoli-type and other controlled gates.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "C. M. Dawson and M. A. Nielsen, “The Solovay–Kitaev algorithm”, arXiv:quant-ph/0505030 (2005)", note: "Opened 11 Dec 2026. Compiles any one-qubit gate into gates from a fixed finite set to accuracy ε, with a sequence of O(log^3.97(1/ε)) gates found in O(log^2.71(1/ε)) time.", href: "https://arxiv.org/abs/quant-ph/0505030" },
+    { label: "N. J. Ross and P. Selinger, “Optimal ancilla-free Clifford+T approximation of z-rotations”, arXiv:1403.2975 (2014)", note: "Opened 11 Dec 2026. In the typical case the approximating circuits have T-count 3·log₂(1/ε) + O(log(log(1/ε))).", href: "https://arxiv.org/abs/1403.2975" },
+    { label: "G. Vidal and C. M. Dawson, “A universal quantum circuit for two-qubit transformations with three CNOT gates”, arXiv:quant-ph/0307177 (Physical Review A 69, 010301, 2004)", note: "Opened 11 Dec 2026. Three CNOT gates, with single-qubit gates, are necessary and sufficient to implement an arbitrary two-qubit unitary; the paper also identifies the two-qubit gates that need only two.", href: "https://arxiv.org/abs/quant-ph/0307177" },
     { label: "QuantumAtlas worked-example check", note: "Matrix identities recomputed in NumPy on 8 December 2026." },
   ],
 };

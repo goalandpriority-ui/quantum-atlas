@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const eigenstate: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "Definition",
@@ -91,8 +91,9 @@ export const eigenstate: Partial<DictionaryTerm> = {
     { label: "Dictionary: Hamiltonian", href: "/dictionary/hamiltonian" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, sections 2.1 and 2.2", note: "Spectral decomposition and projective measurement. Cited from memory." },
-    { label: "A. Yu. Kitaev, “Quantum measurements and the Abelian stabilizer problem” (1995)", note: "Phase estimation. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "IBM Quantum Learning, Fundamentals of quantum algorithms, “Phase-estimation procedure”", note: "Opened 11 Dec 2026. For a unitary U with eigenvector |ψ⟩ and eigenvalue e^(2πiθ), phase kickback and an inverse quantum Fourier transform estimate θ; the best m-bit approximation is found with probability at least 4/π².", href: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure" },
+    { label: "A. Yu. Kitaev, “Quantum measurements and the Abelian Stabilizer Problem”, arXiv:quant-ph/9511026 (1995)", note: "Opened 11 Dec 2026. The method rests on a procedure for measuring an eigenvalue of a unitary operator, the idea behind phase estimation.", href: "https://arxiv.org/abs/quant-ph/9511026" },
     { label: "QuantumAtlas worked-example check", note: "All eigenvalues and eigenvectors recomputed in NumPy on 8 December 2026." },
   ],
 };

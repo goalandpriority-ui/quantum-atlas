@@ -1,8 +1,8 @@
 import type { DictionaryTerm } from "../dictionary";
 
-// Numbers recomputed with NumPy on 8 Dec 2026 (physical constants: CODATA values from memory).
+// Numbers recomputed with NumPy on 8 Dec 2026; constants checked against the NIST CODATA 2022 wallet card on 11 Dec 2026.
 export const hamiltonian: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "The energy operator, and the generator of time evolution",
@@ -32,18 +32,18 @@ export const hamiltonian: Partial<DictionaryTerm> = {
       table: {
         head: ["Platform (typical)", "Qubit energy gap expressed as frequency"],
         rows: [
-          ["Superconducting transmon", "a few GHz"],
-          ["Electron spin in silicon (in a magnetic field)", "about 10–40 GHz, set by the field"],
-          ["Trapped-ion hyperfine qubit", "about 1–13 GHz, set by the atom"],
-          ["Trapped-ion optical qubit", "hundreds of THz"],
+          ["Superconducting transmon", "about 3–6 GHz"],
+          ["Electron spin in silicon (in a magnetic field)", "set by the field: about 28 GHz per tesla"],
+          ["Trapped-ion hyperfine qubit", "about 1–10 GHz, set by the atom"],
+          ["Trapped-ion optical qubit", "about 100–1000 THz"],
         ],
-        caption: "Order-of-magnitude ranges cited from memory; specific devices vary.",
+        caption: "Transmon range from Krantz et al.; trapped-ion ranges from Bruzewicz et al.; the silicon row is a QuantumAtlas calculation, f = gμB·B/h with g = 2 and the CODATA Bohr magneton. Specific devices vary.",
       },
     },
     {
       h: "Simulating Hamiltonians",
       p: [
-        "Feynman's original motivation for quantum computers was to simulate quantum systems, which means implementing e^(−iHt) for a given H. When H is a sum of terms that do not commute, the exponential of the sum is not the product of exponentials. Trotterisation approximates it by alternating short steps of each term; the error shrinks as the steps get shorter, at the cost of more gates. Newer methods such as qubitisation and quantum signal processing reach better scaling for long simulations.",
+        "Simulating a quantum system on a quantum computer means implementing e^(−iHt) for a given H. When H is a sum of terms that do not commute, the exponential of the sum is not the product of exponentials. Trotterisation approximates it by alternating short steps of each term; the error shrinks as the steps get shorter, at the cost of more gates. Newer methods such as qubitisation and quantum signal processing reach better scaling for long simulations.",
       ],
     },
   ],
@@ -95,10 +95,10 @@ export const hamiltonian: Partial<DictionaryTerm> = {
     { label: "Dictionary: eigenstate", href: "/dictionary/eigenstate" },
   ],
   sources: [
-    { label: "R. P. Feynman, “Simulating physics with computers,” International Journal of Theoretical Physics 21 (1982)", note: "Motivation for quantum simulation. Cited from memory." },
-    { label: "S. Lloyd, “Universal quantum simulators,” Science 273 (1996)", note: "Trotter-based simulation. Cited from memory." },
-    { label: "G. H. Low and I. L. Chuang, “Hamiltonian simulation by qubitization,” Quantum 3 (2019)", note: "Cited from memory." },
-    { label: "CODATA values of the Planck and Boltzmann constants", note: "Used for the thermal example. Cited from memory." },
+    { label: "NIST, CODATA internationally recommended 2022 values of the fundamental physical constants (wallet card)", note: "Opened 11 Dec 2026. Planck constant h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ and Boltzmann constant k = 1.380 649 × 10⁻²³ J K⁻¹, both exact defining constants of the SI; Bohr magneton μB = 9.274 010 0657 × 10⁻²⁴ J T⁻¹.", href: "https://pml.nist.gov/cuu/pdf/wallet_2022.pdf" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section II.A gives transmon qubit frequencies of about 3–6 GHz, and Section III.B.2 says typical qubits are designed near 5 GHz and run at about 20 mK.", href: "https://arxiv.org/abs/1904.06560" },
+    { label: "C. D. Bruzewicz, J. Chiaverini, R. McConnell and J. M. Sage, “Trapped-ion quantum computing: progress and challenges”, arXiv:1904.04178 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Hyperfine qubits are split by an energy of order gigahertz (Fig. 3: about 1–10 GHz); optical qubits by an optical transition, typically hundreds of terahertz (Fig. 3: 100–1000 THz).", href: "https://arxiv.org/abs/1904.04178" },
+    { label: "G. H. Low and I. L. Chuang, “Hamiltonian simulation by qubitization”, arXiv:1610.06546 (Quantum 3, 163, 2019)", note: "Opened 11 Dec 2026. Approximates e^(−iHt) with a query complexity the authors show is optimal in all parameters, using at most two extra ancilla qubits.", href: "https://arxiv.org/abs/1610.06546" },
     { label: "QuantumAtlas worked-example check", note: "All eigenvalues and numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

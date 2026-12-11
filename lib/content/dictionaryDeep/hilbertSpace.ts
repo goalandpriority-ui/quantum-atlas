@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const hilbertSpace: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "What the term means in practice",
@@ -27,7 +27,7 @@ export const hilbertSpace: Partial<DictionaryTerm> = {
     {
       h: "Exponential growth with qubit count",
       p: [
-        "Combining systems multiplies their dimensions, because the joint space is the tensor product. n qubits live in a space of dimension 2ⁿ. A general state needs 2ⁿ complex amplitudes to write down, which is why exact classical simulation by storing the state vector runs out of memory at around 45–50 qubits on the largest supercomputers.",
+        "Combining systems multiplies their dimensions, because the joint space is the tensor product. n qubits live in a space of dimension 2ⁿ. A general state needs 2ⁿ complex amplitudes to write down, which is why storing the full state vector stops being practical in the mid-40s: at 16 bytes per amplitude, 45 qubits already need about 0.56 petabytes and 50 qubits about 18 petabytes.",
         "This size is not the same as information you can get out. Holevo's bound limits the classical information that n qubits can deliver to n bits. The large space matters because interference between its many amplitudes can be steered during a computation, not because the amplitudes can be read.",
       ],
       table: {
@@ -106,9 +106,9 @@ export const hilbertSpace: Partial<DictionaryTerm> = {
     { label: "Dictionary: density matrix", href: "/dictionary/density-matrix" },
   ],
   sources: [
-    { label: "J. von Neumann, Mathematical Foundations of Quantum Mechanics (1932)", note: "Hilbert-space formulation of quantum mechanics. Cited from memory." },
-    { label: "P. A. M. Dirac, The Principles of Quantum Mechanics (1930 and later editions)", note: "Bra–ket notation. Cited from memory." },
-    { label: "A. S. Holevo, “Bounds for the quantity of information transmitted by a quantum communication channel” (1973)", note: "Holevo's bound. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "J. Wright (scribe N. Resch), “Quantum information theory and Holevo's bound”, CMU 18-859BB Lecture 18 (10 Nov 2015)", note: "Opened 11 Dec 2026. Theorem 5.9 states Holevo's 1973 bound: accessible information ≤ Holevo information ≤ log d. For n qubits d = 2ⁿ, so at most n bits can be read out.", href: "https://www.cs.cmu.edu/~odonnell/quantum15/lecture18.pdf" },
     { label: "QuantumAtlas worked-example check", note: "Inner products and memory figures recomputed in NumPy on 8 December 2026." },
   ],
 };

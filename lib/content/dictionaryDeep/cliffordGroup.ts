@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const cliffordGroup: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "Definition",
@@ -24,7 +24,7 @@ export const cliffordGroup: Partial<DictionaryTerm> = {
       table: {
         head: ["Qubits", "Clifford elements (up to phase)"],
         rows: [["1", "24"], ["2", "11,520"], ["3", "92,897,280"]],
-        caption: "Counts cited from memory; see the randomized-benchmarking literature.",
+        caption: "Counts from Koenig and Smolin's formula 2^(n²+2n) ∏ (4ʲ − 1). QuantumAtlas also enumerated the one- and two-qubit groups by computer search on 11 December 2026 and got 24 and 11,520.",
       },
     },
     {
@@ -97,9 +97,10 @@ export const cliffordGroup: Partial<DictionaryTerm> = {
     { label: "Dictionary: T gate", href: "/dictionary/t-gate" },
   ],
   sources: [
+    { label: "D. Gottesman, “The Heisenberg representation of quantum computers”, arXiv:quant-ph/9807006 (1998)", note: "Opened 11 Dec 2026. Tracks how Pauli operators evolve instead of states; the stabilizer operations it covers produce entanglement but fall short of full quantum computing power (the Gottesman–Knill theorem).", href: "https://arxiv.org/abs/quant-ph/9807006" },
+    { label: "S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits”, arXiv:quant-ph/0406196 (Physical Review A 70, 052328, 2004)", note: "Opened 11 Dec 2026. Restates the Gottesman–Knill theorem, gives a faster tableau simulation that avoids Gaussian elimination, and shows that simulating stabilizer circuits is complete for the class ParityL.", href: "https://arxiv.org/abs/quant-ph/0406196" },
+    { label: "R. Koenig and J. A. Smolin, “How to efficiently select an arbitrary Clifford group element”, arXiv:1406.2170 (Journal of Mathematical Physics 55, 2014)", note: "Opened 11 Dec 2026. Eq. (1) gives the size of the n-qubit Clifford group with global phases removed: 2^(n²+2n) ∏ⱼ₌₁ⁿ (4ʲ − 1).", href: "https://arxiv.org/abs/1406.2170" },
     { label: "D. Gottesman, “Stabilizer codes and quantum error correction,” PhD thesis, Caltech (1997)", note: "Stabilizer formalism.", href: "/research/gottesman-stabilizer-codes-thesis-1997" },
-    { label: "D. Gottesman, “The Heisenberg representation of quantum computers” (1998)", note: "Gottesman–Knill theorem. Cited from memory." },
-    { label: "S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits,” Physical Review A 70 (2004)", note: "Tableau simulation. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "All conjugation identities recomputed in NumPy on 8 December 2026." },
   ],
 };

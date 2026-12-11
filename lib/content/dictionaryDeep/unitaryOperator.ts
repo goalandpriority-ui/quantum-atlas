@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const unitaryOperator: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "Definition",
@@ -40,7 +40,7 @@ export const unitaryOperator: Partial<DictionaryTerm> = {
       table: {
         head: ["Qubits", "Real parameters (ignoring global phase)", "Lower bound on CNOTs for a generic unitary"],
         rows: [["1", "3", "0"], ["2", "15", "3"], ["3", "63", "14"], ["4", "255", "61"]],
-        caption: "CNOT bound ⌈(4ⁿ − 3n − 1)/4⌉ from Shende, Markov and Bullock; cited from memory.",
+        caption: "CNOT bound ⌈(4ⁿ − 3n − 1)/4⌉ as stated by Shende, Bullock and Markov; the table values are QuantumAtlas evaluations of that formula.",
       },
     },
   ],
@@ -98,8 +98,10 @@ export const unitaryOperator: Partial<DictionaryTerm> = {
     { label: "Dictionary: Hamiltonian", href: "/dictionary/hamiltonian" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, chapters 2 and 4", note: "Unitary evolution and gate decompositions. Cited from memory." },
-    { label: "V. V. Shende, I. L. Markov and S. S. Bullock, “Minimal universal two-qubit controlled-NOT-based circuits” (2004)", note: "CNOT lower bounds. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "V. V. Shende, S. S. Bullock and I. L. Markov, “Synthesis of quantum logic circuits”, arXiv:quant-ph/0406176 (IEEE Transactions on Computer-Aided Design 25, 2006)", note: "Opened 11 Dec 2026. Section 1 states that generic n-qubit operators need at least ⌈(4ⁿ − 3n − 1)/4⌉ CNOTs, and the paper's own construction uses (23/48)·4ⁿ − (3/2)·2ⁿ + 4/3, within a factor of two of that bound.", href: "https://arxiv.org/abs/quant-ph/0406176" },
+    { label: "G. Vidal and C. M. Dawson, “A universal quantum circuit for two-qubit transformations with three CNOT gates”, arXiv:quant-ph/0307177 (Physical Review A 69, 010301, 2004)", note: "Opened 11 Dec 2026. Three CNOT gates, with single-qubit gates, are necessary and sufficient to implement an arbitrary two-qubit unitary; the paper also identifies the two-qubit gates that need only two.", href: "https://arxiv.org/abs/quant-ph/0307177" },
     { label: "QuantumAtlas worked-example check", note: "All matrix products and eigenvalues recomputed in NumPy on 8 December 2026." },
   ],
 };

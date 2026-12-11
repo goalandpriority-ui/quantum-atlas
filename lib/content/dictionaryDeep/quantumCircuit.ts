@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumCircuit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 11, 2026",
   article: [
     {
       h: "How to read a circuit diagram",
@@ -44,7 +44,7 @@ export const quantumCircuit: Partial<DictionaryTerm> = {
     {
       h: "Circuits as a model of computation",
       p: [
-        "The circuit model is the standard way to define what a quantum computer can do efficiently. A problem is in BQP if a family of circuits, one for each input size and with size polynomial in it, solves it with probability at least 2/3. Other models (measurement-based, adiabatic, topological) are equivalent in power, up to polynomial overhead, so the circuit picture loses nothing.",
+        "The circuit model is the standard way to define what a quantum computer can do efficiently. A problem is in BQP if a family of circuits, one for each input size and with size polynomial in it, solves it with probability at least 2/3. Other models, such as measurement-based and adiabatic computing, are equivalent in power, up to polynomial overhead, so the circuit picture loses nothing.",
       ],
     },
   ],
@@ -106,9 +106,11 @@ export const quantumCircuit: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum gate", href: "/dictionary/quantum-gate" },
   ],
   sources: [
-    { label: "D. Deutsch, “Quantum computational networks,” Proceedings of the Royal Society A 425 (1989)", note: "Introduced the quantum circuit model. Cited from memory." },
-    { label: "A. C.-C. Yao, “Quantum circuit complexity” (1993)", note: "Equivalence of quantum circuits and quantum Turing machines. Cited from memory." },
-    { label: "E. Bernstein and U. Vazirani, “Quantum complexity theory” (1993/1997)", note: "Definition of BQP. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Quantum circuits, “Circuits”", note: "Opened 11 Dec 2026. Wires stand for qubits and gates for operations; information flows left to right with no feedback loops; measurements write outcomes to classical bits drawn as double lines. The course calls Qiskit's qubit ordering a reversal of the more common convention and a frequent source of confusion.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits" },
+    { label: "IBM Quantum Learning, Fundamentals of quantum algorithms, “Deutsch–Jozsa algorithm”", note: "Opened 11 Dec 2026. Gives H⊗ⁿ|x⟩ as a normalised sum of (−1)^(x·y)|y⟩, and solves the Bernstein–Vazirani problem (find s from f(x) = s·x) with one query, where classical algorithms need n.", href: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm" },
+    { label: "J. Watrous, “Quantum computational complexity”, arXiv:0804.3401 (2008)", note: "Opened 11 Dec 2026. Section IV.1 defines BQP through polynomial-time generated families of quantum circuits that accept yes-instances with probability at least 2/3 and no-instances with probability at most 1/3.", href: "https://arxiv.org/abs/0804.3401" },
+    { label: "R. Raussendorf and H. J. Briegel, “Computational model underlying the one-way quantum computer”, arXiv:quant-ph/0108067 (2001)", note: "Opened 11 Dec 2026. Any quantum logic network can be simulated on the one-way (measurement-based) quantum computer.", href: "https://arxiv.org/abs/quant-ph/0108067" },
+    { label: "D. Aharonov, W. van Dam, J. Kempe, Z. Landau, S. Lloyd and O. Regev, “Adiabatic quantum computation is equivalent to standard quantum computation”, arXiv:quant-ph/0405098 (2004)", note: "Opened 11 Dec 2026. Shows that the adiabatic model and the standard circuit model are polynomially equivalent.", href: "https://arxiv.org/abs/quant-ph/0405098" },
     { label: "QuantumAtlas worked-example check", note: "States and probabilities recomputed in NumPy on 8 December 2026." },
   ],
 };
