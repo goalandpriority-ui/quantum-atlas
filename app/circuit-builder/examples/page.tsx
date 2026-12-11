@@ -4,6 +4,8 @@ import { examples, CIRCUITS_REVIEWED } from "@/lib/content/circuitLibrary";
 import { gates } from "@/lib/content/gates";
 import { toQiskit, stats } from "@/lib/quantum/sim";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { examplesIntro, EXAMPLES_REFERENCES } from "@/lib/content/circuitExamplesGuide";
+import { GuideSections, ReferenceList } from "@/components/guide/GuideBlocks";
 
 // All worked circuits on one page. Each example used to have its own short page under
 // /circuit-builder/examples/<slug>; those URLs now redirect here (next.config.mjs) and
@@ -61,6 +63,16 @@ export default function Page() {
         ))}
       </section>
 
+      <section className="mb-12 rounded-2xl border border-line bg-surface p-5">
+        <h2 className="font-serif text-lg font-semibold text-ink mb-3">Guide</h2>
+        <ul className="grid sm:grid-cols-2 gap-1 text-sm">
+          {examplesIntro.map((g) => <li key={g.id}><a href={`#${g.id}`} className="text-quantum hover:underline">{g.heading}</a></li>)}
+          <li><a href="#references" className="text-quantum hover:underline">References</a></li>
+        </ul>
+      </section>
+
+      <GuideSections sections={examplesIntro} />
+
       {levels.map((lv) => (
         <div key={lv}>
           {examples.filter((e) => e.level === lv).map((e) => {
@@ -71,7 +83,7 @@ export default function Page() {
               <section key={e.slug} id={e.slug} className="mb-14 scroll-mt-24 border-t border-line pt-8">
                 <h2 className="font-serif text-2xl font-semibold text-ink mb-2">{e.title}</h2>
                 <p className="text-ink-muted mb-1 leading-relaxed">{e.summary}</p>
-                <p className="text-xs text-ink-soft mb-5">{e.level} · {e.qubits} qubit{e.qubits === 1 ? "" : "s"} · {info.gates} gates · {info.twoQ} two-qubit · depth {info.depth}</p>
+                <p className="text-xs text-ink-soft mb-5">{e.level} · {e.qubits} qubit{e.qubits === 1 ? "" : "s"} · {info.gates} gates · {info.twoQ} two-qubit · T count {info.tCount} · depth {info.depth}</p>
 
                 <Link href={`/circuit-builder?load=${e.slug}`} className="inline-block rounded-lg bg-quantum px-4 py-2 text-sm font-semibold text-white mb-6">Open in the Circuit Builder</Link>
 
@@ -133,6 +145,8 @@ export default function Page() {
           })}
         </div>
       ))}
+
+      <ReferenceList refs={EXAMPLES_REFERENCES} />
 
       <p className="text-sm text-ink-muted">Every gate used above is explained in the <Link href="/circuit-builder/gates" className="text-quantum hover:underline">gate reference</Link>.</p>
     </div>

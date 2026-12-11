@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { gates, GATES_REVIEWED } from "@/lib/content/gates";
 import { examples } from "@/lib/content/circuitLibrary";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { gatesIntro, GATES_REFERENCES } from "@/lib/content/gatesGuide";
+import { GuideSections, ReferenceList } from "@/components/guide/GuideBlocks";
 
 // One reference page for every gate in the Circuit Builder. Each gate used to have its
 // own short page under /circuit-builder/gates/<slug>; those URLs now redirect here
@@ -74,6 +76,16 @@ export default function Page() {
           ))}
         </div>
       </section>
+
+      <section className="mb-12 rounded-2xl border border-line bg-surface p-5">
+        <h2 className="font-serif text-lg font-semibold text-ink mb-3">Guide</h2>
+        <ul className="grid sm:grid-cols-2 gap-1 text-sm">
+          {gatesIntro.map((g) => <li key={g.id}><a href={`#${g.id}`} className="text-quantum hover:underline">{g.heading}</a></li>)}
+          <li><a href="#references" className="text-quantum hover:underline">References</a></li>
+        </ul>
+      </section>
+
+      <GuideSections sections={gatesIntro} />
 
       {gates.map((g) => {
         const related = g.related.map((s) => gates.find((x) => x.slug === s)).filter((x): x is (typeof gates)[number] => !!x);
@@ -152,6 +164,8 @@ export default function Page() {
           </section>
         );
       })}
+
+      <ReferenceList refs={GATES_REFERENCES} />
 
       <p className="text-sm text-ink-muted">Ready to try them? <Link href="/circuit-builder" className="text-quantum hover:underline">Open the Circuit Builder</Link> or work through the <Link href="/circuit-builder/examples" className="text-quantum hover:underline">circuit examples</Link>.</p>
     </div>
