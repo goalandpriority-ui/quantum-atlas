@@ -308,6 +308,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Chemistry and materials simulation, breaking RSA, search and optimization, Monte Carlo and finance, linear algebra and machine learning, with published resource estimates and the fine print.",
         available: true,
       },
+      {
+        slug: "reading-a-quantum-computing-paper-abstract",
+        title: "How to Read a Quantum Computing Paper Abstract",
+        summary: "arXiv identifiers and versions, preprints versus peer review, five kinds of claim, hedging words, and worked readings of real abstracts.",
+        available: true,
+      },
     ],
   },
   {
