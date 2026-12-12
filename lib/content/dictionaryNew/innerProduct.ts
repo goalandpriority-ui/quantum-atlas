@@ -34,7 +34,7 @@ export const innerProduct: DictionaryTerm = {
       "Inner product versus trace distance: both measure closeness, but trace distance is a true distance and directly gives the best chance of telling two states apart. For pure states they are linked: D = √(1 − |⟨a|b⟩|²).",
       "Complex versus real inner product: for real vectors the conjugation does nothing and the inner product is the familiar dot product. Quantum states need the complex version, or the length of a state such as (1, i)/√2 would come out as zero."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Formula", value: "⟨a|b⟩ = Σ a_k* b_k" },
     { label: "Symmetry", value: "⟨a|b⟩ = ⟨b|a⟩*" },
@@ -129,8 +129,8 @@ export const innerProduct: DictionaryTerm = {
     { label: "Dictionary: Dirac notation", href: "/dictionary/dirac-notation" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 2.1", note: "Cited from memory." },
-    { label: "H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, “Quantum fingerprinting” (2001)", note: "Origin of the swap test. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, “Quantum fingerprinting”, arXiv:quant-ph/0102001 (Physical Review Letters 87, 167902, 2001)", note: "Opened 11 Dec 2026. Quantum fingerprints exponentially shorter than the strings, with a test that tells any two unknown fingerprints apart with high probability.", href: "https://arxiv.org/abs/quant-ph/0102001" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

@@ -34,7 +34,7 @@ export const outerProduct: DictionaryTerm = {
       "State vector versus density matrix: |ψ⟩ keeps a meaningless global phase and cannot describe mixtures; |ψ⟩⟨ψ| removes the phase and extends naturally to mixtures, at the cost of squaring the number of entries.",
       "Outer product versus projector: |ψ⟩⟨ψ| for a normalised |ψ⟩ is itself a projector; |a⟩⟨b| with a ≠ b is not, since it is neither Hermitian nor idempotent."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Matrix entries", value: "(|a⟩⟨b|)_ij = a_i b_j*" },
     { label: "Action", value: "(|a⟩⟨b|)|c⟩ = ⟨b|c⟩ |a⟩" },
@@ -145,8 +145,9 @@ export const outerProduct: DictionaryTerm = {
     { label: "Dictionary: Dirac notation", href: "/dictionary/dirac-notation" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 2.1.6", note: "Cited from memory." },
-    { label: "P. A. M. Dirac, The Principles of Quantum Mechanics (1930)", note: "Origin of bra–ket notation. Cited from memory." },
+    { label: "P. A. M. Dirac, “A new notation for quantum mechanics”, Mathematical Proceedings of the Cambridge Philosophical Society 35(3), 416–418 (1939)", note: "Opened 12 Dec 2026. Bibliographic record checked: the paper that introduced bra and ket notation.", href: "https://centre.santafe.edu/thermocomp/A_new_notation_for_quantum_mechanics" },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Density matrix basics”", note: "Opened 11 Dec 2026. Diagonal entries are the probabilities of a standard basis measurement; off-diagonal entries describe superposition and relative phase; pure states are ρ = |ψ⟩⟨ψ|.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics" },
+    { label: "R. de Wolf, “Quantum Computing: Lecture Notes”, arXiv:1907.09415", note: "Opened 12 Dec 2026. Section 1.2.2: an observable M = Σ λᵢPᵢ is a Hermitian matrix; outcome λᵢ has probability ‖Pᵢ|φ⟩‖², and the expected value is Tr(M|φ⟩⟨φ|).", href: "https://arxiv.org/abs/1907.09415" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
