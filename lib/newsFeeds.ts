@@ -33,7 +33,7 @@ type FeedDef = {
   maxAgeDays: number;
 };
 
-const REVALIDATE = 1800;
+const REVALIDATE = 86400; // once a day: each refresh re-downloads every feed, which uses Vercel transfer
 const UA = "QuantumAtlasBot/1.0 (+https://quantumatlas.in)";
 
 export const publisherFeeds: FeedDef[] = [

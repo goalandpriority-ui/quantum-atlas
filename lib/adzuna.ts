@@ -72,7 +72,7 @@ export async function fetchLiveJobs(country: string, perQuery = 30): Promise<Liv
           `https://api.adzuna.com/v1/api/jobs/${country}/search/1` +
           `?app_id=${encodeURIComponent(appId)}&app_key=${encodeURIComponent(appKey)}` +
           `&results_per_page=${perQuery}&what=${encodeURIComponent(q)}&sort_by=date&content-type=application/json`;
-        const res = await fetch(url, { next: { revalidate: 21600 } });
+        const res = await fetch(url, { next: { revalidate: 86400 } });
         if (!res.ok) throw new Error(`status ${res.status}`);
         return (await res.json()) as { count?: number; results?: AdzunaRaw[] };
       })

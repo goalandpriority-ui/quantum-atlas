@@ -2,7 +2,7 @@ import Link from "next/link";
 import { jobCountries } from "@/lib/content/jobCountries";
 import { fetchLiveJobs, formatMoney, type LiveJob } from "@/lib/adzuna";
 
-export const revalidate = 21600;
+export const revalidate = 86400; // rebuild once a day
 
 export const metadata = {
   title: "Quantum Computing Salaries: Live Data from Job Postings",
@@ -68,7 +68,7 @@ const negotiation = [
 
 const faq = [
   { q: "How much does a quantum computing engineer earn?", a: "It depends heavily on country, employer and role. The table on this page shows figures taken from current job postings that disclose a salary, along with how many postings each figure is based on. Treat small samples with caution and check other sources." },
-  { q: "Where does the salary data on this page come from?", a: "From live job postings supplied by the Adzuna API. We only use postings where the employer listed a salary range, and we exclude figures Adzuna estimated itself. The page refreshes about every six hours." },
+  { q: "Where does the salary data on this page come from?", a: "From live job postings supplied by the Adzuna API. We only use postings where the employer listed a salary range, and we exclude figures Adzuna estimated itself. The page refreshes about once a day." },
   { q: "Why do some countries show no figure?", a: "Salary disclosure varies. Where fewer than three relevant postings list a salary, we show no figure instead of guessing." },
   { q: "Is the median the same as what I will be offered?", a: "No. The figure is the median of the midpoints of advertised ranges. Offers can land anywhere in or outside a range, and many roles are never advertised with a salary." },
   { q: "Do quantum jobs pay more than regular software jobs?", a: "Not automatically. Specialist hardware and research roles can pay well, but many positions are at start-ups, universities and laboratories with their own pay structures. Compare against software roles in the same city and company type." },
@@ -120,7 +120,7 @@ export default async function SalaryPage() {
         postings it rests on. Where there is not enough data, we say so and show nothing.
       </p>
       <p className="text-sm text-ink-soft max-w-2xl mb-10">
-        Refreshed about every six hours. Postings come from Adzuna. Figures are annual, before tax, in each country’s
+        Refreshed about once a day. Postings come from Adzuna. Figures are annual, before tax, in each country’s
         currency, and use the midpoint of the range the employer advertised. Estimated salaries are excluded.
       </p>
 

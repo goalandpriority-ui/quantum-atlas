@@ -4,12 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import BlochMark from "./BlochMark";
-import { dictionaryTerms } from "@/lib/content/dictionary";
-import { algorithms } from "@/lib/content/algorithms";
-import { processors } from "@/lib/content/hardware";
-import { companies } from "@/lib/content/companies";
-import { industries } from "@/lib/content/industries";
-import { researchPapers } from "@/lib/content/research";
 import { labGroups, allLabs } from "@/lib/content/labsRegistry";
 
 type DropdownItem = { href: string; label: string; desc?: string };
@@ -139,15 +133,29 @@ const nav: NavItem[] = [
   },
 ];
 
-function buildRandomPool(): string[] {
-  return [
-    ...dictionaryTerms.map((t) => `/dictionary/${t.slug}`),
-    ...algorithms.map((a) => `/algorithms/${a.slug}`),
-    ...processors.map((p) => `/hardware/${p.slug}`),
-    ...companies.map((c) => `/companies/${c.slug}`),
-    ...industries.map((i) => `/industries/${i.slug}`),
-    ...researchPapers.map((r) => `/research/${r.slug}`),
-  ];
+// The random-article list is read from the sitemap only when someone clicks "Surprise Me".
+// Importing the dictionary, research and company data here used to put several MB of
+// article text into the JavaScript of every page.
+const RANDOM_PREFIXES = ["/dictionary/", "/algorithms/", "/hardware/", "/companies/", "/industries/", "/research/"];
+
+async function pickRandomArticle(): Promise<string> {
+  try {
+    const res = await fetch("/sitemap.xml");
+    const xml = await res.text();
+    const paths = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g))
+      .map((m) => {
+        try {
+          return new URL(m[1].trim()).pathname;
+        } catch {
+          return "";
+        }
+      })
+      .filter((p) => RANDOM_PREFIXES.some((pre) => p.startsWith(pre) && p.length > pre.length));
+    if (paths.length > 0) return paths[Math.floor(Math.random() * paths.length)];
+  } catch {
+    // fall through to the dictionary index
+  }
+  return "/dictionary";
 }
 
 function DarkModeToggle() {
@@ -234,7 +242,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             const links = item.dropdown ? item.dropdown.flat() : [];
             return (
               <div key={item.href}>
-                <Link href={item.href} onClick={onClose}
+                <Link href={item.href} onClick={onClose} prefetch={false}
                   className="font-mono text-xs uppercase tracking-widest text-quantum">
                   {item.label}
                 </Link>
@@ -242,7 +250,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                   <ul className="mt-2 space-y-0.5">
                     {links.map((l) => (
                       <li key={l.href + l.label}>
-                        <Link href={l.href} onClick={onClose}
+                        <Link href={l.href} onClick={onClose} prefetch={false}
                           className="flex flex-col px-2 py-2 rounded-lg hover:bg-quantum-50 transition-colors">
                           <span className="text-sm font-medium text-ink">{l.label}</span>
                           {l.desc && <span className="text-xs text-ink-soft">{l.desc}</span>}
@@ -262,9 +270,8 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
 
 function RandomArticleButton({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
-  const goRandom = () => {
-    const pool = buildRandomPool();
-    router.push(pool[Math.floor(Math.random() * pool.length)]);
+  const goRandom = async () => {
+    router.push(await pickRandomArticle());
   };
 
   if (compact) {

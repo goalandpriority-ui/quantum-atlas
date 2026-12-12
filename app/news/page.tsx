@@ -5,7 +5,7 @@ import { newsTopics, newsCountries } from "@/lib/content/newsTopics";
 import { newsItems as archive } from "@/lib/content/news";
 import { noindexRobots } from "@/lib/seo/noindex";
 
-export const revalidate = 1800;
+export const revalidate = 86400; // rebuild once a day
 
 export const metadata = {
   robots: noindexRobots,
@@ -45,7 +45,7 @@ export default async function NewsPage() {
       <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">Quantum Computing News</h1>
       <p className="text-ink-muted max-w-2xl mb-3">
         Headlines from quantum news outlets, science publishers and research preprints, collected automatically
-        and refreshed about every 30 minutes. We link to the original reports, group stories that several sources
+        and refreshed about once a day. We link to the original reports, group stories that several sources
         cover, and add background so you can judge what a headline really means.
       </p>
       <p className="text-sm text-ink-soft max-w-2xl mb-10">

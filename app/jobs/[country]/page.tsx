@@ -5,7 +5,7 @@ import { jobCountries, getJobCountry } from "@/lib/content/jobCountries";
 import { fetchLiveJobs } from "@/lib/adzuna";
 import { noindexRobots } from "@/lib/seo/noindex";
 
-export const revalidate = 21600;
+export const revalidate = 86400; // rebuild once a day
 export const dynamicParams = false;
 
 export function generateStaticParams() {

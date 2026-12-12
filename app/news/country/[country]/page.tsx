@@ -6,7 +6,7 @@ import { getEdition } from "@/lib/newsFeeds";
 import { newsCountries, getNewsCountry } from "@/lib/content/newsTopics";
 import { noindexRobots } from "@/lib/seo/noindex";
 
-export const revalidate = 1800;
+export const revalidate = 86400; // rebuild once a day
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: { country: string } }) 
         Quantum Computing News: {c.name}
       </h1>
       <p className="text-lg text-ink-muted max-w-2xl mb-3">
-        Recent headlines mentioning quantum computing in connection with {c.name}, refreshed about every 30 minutes.
+        Recent headlines mentioning quantum computing in connection with {c.name}, refreshed about once a day.
       </p>
       <p className="text-sm text-ink-soft max-w-2xl mb-10">
         Headlines come from a news search and link to the original publishers. Matching is automatic, so a few
