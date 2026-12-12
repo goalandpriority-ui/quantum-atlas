@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy (CODATA constants) on 8 Dec 2026.
 export const uncertaintyPrinciple: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A limit on sharp values, not on instruments",
@@ -30,7 +30,7 @@ export const uncertaintyPrinciple: Partial<DictionaryTerm> = {
         rows: [
           ["Quantum key distribution", "An eavesdropper cannot learn both bases' values; entropic bounds quantify how much she can know"],
           ["Quantum sensing", "Squeezed states reduce noise in one quadrature at the cost of the other, below the vacuum level"],
-          ["Gravitational-wave detectors", "Inject squeezed light to beat shot noise (cited from memory)"],
+          ["Gravitational-wave detectors", "Inject squeezed vacuum to beat shot noise; up to 3 dB better sensitivity above 50 Hz in LIGO's 2019 run"],
           ["Trapped ions and atoms", "Ground-state motion has a minimum spread, setting how well atoms are localised"],
           ["Measurement back-action", "Measuring one observable disturbs incompatible ones, a constraint on readout and feedback design"],
         ],
@@ -39,7 +39,7 @@ export const uncertaintyPrinciple: Partial<DictionaryTerm> = {
     {
       h: "Preparation versus disturbance",
       p: [
-        "Two different statements are often mixed up. The preparation uncertainty relation (Robertson's) is about spreads in a single state. The measurement–disturbance trade-off is about how much measuring one quantity disturbs another. Heisenberg's original microscope argument was about disturbance; Ozawa (2003) showed that the naive form ε(x)η(p) ≥ ħ/2 can be violated and gave a corrected inequality, later tested with neutron spins (cited from memory). Both kinds of statement are true in their proper forms; they are not the same statement.",
+        "Two different statements are often mixed up. The preparation uncertainty relation (Robertson's) is about spreads in a single state. The measurement–disturbance trade-off is about how much measuring one quantity disturbs another. Heisenberg's original microscope argument was about disturbance; Ozawa (2003) showed that the naive form ε(x)η(p) ≥ ħ/2 can be violated and gave a corrected inequality, later tested with neutron spins by Erhart and colleagues (2012), whose data violated the naive form and obeyed Ozawa's. Both kinds of statement are true in their proper forms; they are not the same statement.",
       ],
     },
   ],
@@ -98,10 +98,10 @@ export const uncertaintyPrinciple: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum key distribution", href: "/dictionary/quantum-key-distribution" },
   ],
   sources: [
-    { label: "W. Heisenberg, “Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik” (1927)", note: "Cited from memory." },
-    { label: "H. P. Robertson, “The uncertainty principle,” Physical Review (1929)", note: "Cited from memory." },
-    { label: "H. Maassen and J. B. M. Uffink, “Generalized entropic uncertainty relations” (1988)", note: "Cited from memory." },
-    { label: "M. Ozawa, “Universally valid reformulation of the Heisenberg uncertainty principle on noise and disturbance in measurement” (2003)", note: "Cited from memory." },
+    { label: "P. J. Coles, M. Berta, M. Tomamichel and S. Wehner, “Entropic uncertainty relations and their applications”, arXiv:1511.04857 (Reviews of Modern Physics 89, 015002, 2017)", note: "Opened 12 Dec 2026. Reviews Heisenberg's 1927 argument, notes that Kennard (1927) gave the first rigorous position–momentum relation, states Robertson's 1929 relation (Eq. 2) and the Maassen–Uffink 1988 entropic relation H(X) + H(Z) ≥ log(1/c) (Eq. 31).", href: "https://arxiv.org/abs/1511.04857" },
+    { label: "M. Ozawa, “Universally valid reformulation of the Heisenberg uncertainty principle on noise and disturbance in measurement”, arXiv:quant-ph/0207121 (Physical Review A 67, 042105, 2003)", note: "Opened 12 Dec 2026. Shows that the naive noise–disturbance product bound can fail and proves a corrected inequality that holds for all measurements.", href: "https://arxiv.org/abs/quant-ph/0207121" },
+    { label: "J. Erhart, S. Sponar, G. Sulyok, G. Badurek, M. Ozawa and Y. Hasegawa, “Experimental demonstration of a universally valid error–disturbance uncertainty relation in spin measurements”, arXiv:1201.1833 (Nature Physics, 2012, DOI 10.1038/nphys2194)", note: "Opened 12 Dec 2026. Neutron spin measurements violated Heisenberg's original error–disturbance product and obeyed Ozawa's generalised relation.", href: "https://arxiv.org/abs/1201.1833" },
+    { label: "M. Tse et al., “Quantum-Enhanced Advanced LIGO Detectors in the Era of Gravitational-Wave Astronomy”, Physical Review Letters 123, 231107 (2019), Caltech repository record", note: "Opened 12 Dec 2026. First use of squeezed vacuum in direct gravitational-wave measurement; up to 3 dB better sensitivity above 50 Hz in the O3 run.", href: "https://authors.library.caltech.edu/records/crg0q-cxa33" },
     { label: "SciPy physical constants (CODATA)", note: "", href: "https://docs.scipy.org/doc/scipy/reference/constants.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

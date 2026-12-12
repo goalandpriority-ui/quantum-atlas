@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const variationalQuantumAlgorithm: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A quantum circuit with knobs, tuned by a classical optimiser",
@@ -40,7 +40,7 @@ export const variationalQuantumAlgorithm: Partial<DictionaryTerm> = {
         "Local minima and traps: even without plateaus, the landscape can be rugged.",
         "No performance guarantee: unlike phase estimation, a VQA gives a best-effort answer with no proof of accuracy.",
         "Classical competition: for problems small enough to run today, classical methods (DMRG, coupled cluster, good heuristics for optimisation) usually match or beat VQAs.",
-        "Possible classical simulability: some work argues that ansätze provably free of barren plateaus may also be efficiently simulable classically (cited from memory of Cerezo et al., 2023 preprint).",
+        "Possible classical simulability: some work argues that ansätze provably free of barren plateaus may also be efficiently simulable classically (Cerezo and colleagues, 2023 preprint).",
       ],
     },
   ],
@@ -92,10 +92,11 @@ export const variationalQuantumAlgorithm: Partial<DictionaryTerm> = {
     { label: "Shot count calculator", href: "/calculators/shot-count-calculator" },
   ],
   sources: [
+    { label: "M. Cerezo, A. Arrasmith, R. Babbush et al., “Variational quantum algorithms”, arXiv:2012.09265 (Nature Reviews Physics 3, 625–644, 2021)", note: "Opened 12 Dec 2026. Review of variational quantum algorithms: cost functions, ansätze, gradients, optimisers, barren plateaus and applications.", href: "https://arxiv.org/abs/2012.09265" },
+    { label: "M. Cerezo, M. Larocca, D. García-Martín et al., “Does provable absence of barren plateaus imply classical simulability?”, arXiv:2312.09121 (preprint)", note: "Opened 12 Dec 2026. Argues that the structure used to avoid barren plateaus tends to confine the problem to small subspaces, so many such losses may be classically simulable once data is gathered from a quantum device; lists caveats.", href: "https://arxiv.org/abs/2312.09121" },
     { label: "A. Peruzzo et al., “A variational eigenvalue solver on a photonic quantum processor” (2014)", note: "", href: "/research/peruzzo-variational-eigensolver-2014" },
     { label: "E. Farhi, J. Goldstone and S. Gutmann, “A quantum approximate optimization algorithm” (2014)", note: "", href: "/research/farhi-qaoa-2014" },
     { label: "A. Kandala et al., hardware-efficient VQE (2017)", note: "", href: "/research/kandala-hardware-efficient-vqe-2017" },
-    { label: "M. Cerezo et al., “Variational quantum algorithms,” Nature Reviews Physics (2021)", note: "Review. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

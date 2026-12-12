@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026. Energy-gap values in the examples are illustrative.
 export const topologicalQubit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Information stored in the shape of a system",
@@ -27,9 +27,9 @@ export const topologicalQubit: Partial<DictionaryTerm> = {
       h: "A contested history",
       list: [
         "Several experiments from 2012 onward reported signatures consistent with Majorana modes, but alternative explanations (trivial bound states from disorder) could produce similar signals.",
-        "A 2018 Nature paper reporting quantised Majorana conductance was retracted in 2021 after data problems were found (cited from memory).",
-        "In 2025 Microsoft announced a chip it called Majorana 1 and published a Nature paper on interferometric parity measurements; the paper's editorial note and several physicists said the data did not by themselves prove topological Majorana modes (cited from memory). These are the company's claims, and independent confirmation is still pending.",
-        "Separately, quantum processors from Google and Quantinuum have prepared states with non-Abelian anyon properties in simulated form, which is a different thing from a hardware topological qubit (cited from memory).",
+        "A Nature paper reporting quantised Majorana conductance, published on 28 March 2018, was retracted in March 2021. Data in two figures had been corrected for charge jumps without this being stated, and the authors apologised for insufficient scientific rigour.",
+        "In 2025 Microsoft announced a chip it called Majorana 1 and published a Nature paper on interferometric parity measurements; Nature's editors noted that the results do not represent evidence for topological modes, and a commentary in APS Physics said the company's announcement went beyond what the peer-reviewed paper presented. These are the company's claims, and independent confirmation is still pending.",
+        "Separately, Google braided non-Abelian Ising anyons encoded in a superconducting processor (Andersen and colleagues, 2022 preprint), and Quantinuum prepared non-Abelian D4 topological order on 27 trapped-ion qubits (Iqbal and colleagues, Nature 2024). These simulate anyons on ordinary qubits, which is a different thing from a hardware topological qubit.",
       ],
     },
     {
@@ -82,9 +82,13 @@ export const topologicalQubit: Partial<DictionaryTerm> = {
     { label: "Dictionary: fault tolerance", href: "/dictionary/fault-tolerance" },
   ],
   sources: [
+    { label: "C. Nayak, S. H. Simon, A. Stern, M. Freedman and S. Das Sarma, “Non-Abelian anyons and topological quantum computation”, arXiv:0707.1889 (Reviews of Modern Physics 80, 1083, 2008)", note: "Opened 12 Dec 2026. Review of non-Abelian anyons, Majorana-based proposals and topological quantum computation.", href: "https://arxiv.org/abs/0707.1889" },
+    { label: "H. Zhang et al., “Retraction Note: Quantized Majorana conductance”, Nature 591, 30 (2021), RePEc record", note: "Opened 12 Dec 2026. Retraction notice for the 2018 Nature paper on quantised Majorana conductance.", href: "https://ideas.repec.org/a/nat/nature/v591y2021i7851d10.1038_s41586-021-03373-x.html" },
+    { label: "Retraction Watch, “Authors retract Nature Majorana paper, apologize for ‘insufficient scientific rigour’” (8 March 2021)", note: "Opened 12 Dec 2026. The original paper was published on 28 March 2018; data in Fig. 2a and Extended Data Fig. 4b had been corrected for charge jumps without this being stated, and the authors apologised for insufficient scientific rigour.", href: "https://retractionwatch.com/2021/03/08/authors-retract-nature-majorana-paper-apologize-for-insufficient-scientific-rigour" },
+    { label: "M. Rini, “Microsoft's claim of a topological qubit faces tough questions”, Physics 18, 68 (21 March 2025)", note: "Opened 12 Dec 2026. Nature's editors said the published results do not represent evidence for topological modes; Microsoft's Majorana 1 announcement went beyond what the peer-reviewed paper presented.", href: "https://physics.aps.org/articles/pdf/10.1103/Physics.18.68" },
+    { label: "T. I. Andersen et al., “Non-Abelian braiding of graph vertices in a superconducting processor”, arXiv:2210.10255 (2022)", note: "Opened 12 Dec 2026. Google encoded projective non-Abelian Ising anyons in a superconducting processor and braided them.", href: "https://arxiv.org/abs/2210.10255" },
+    { label: "M. Iqbal et al., “Non-Abelian topological order and anyons on a trapped-ion processor”, arXiv:2305.03766 (Nature, 2024, DOI 10.1038/s41586-023-06934-4)", note: "Opened 12 Dec 2026. Quantinuum prepared non-Abelian D4 topological order on 27 qubits of its H2 trapped-ion processor.", href: "https://arxiv.org/abs/2305.03766" },
     { label: "A. Yu. Kitaev, “Fault-tolerant quantum computation by anyons” (2003)", note: "", href: "/research/kitaev-fault-tolerant-anyons-2003" },
-    { label: "C. Nayak et al., “Non-Abelian anyons and topological quantum computation,” Reviews of Modern Physics (2008)", note: "Review. Cited from memory." },
-    { label: "Microsoft Azure Quantum, interferometric single-shot parity measurement, Nature (2025)", note: "Not opened for this page; cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };
