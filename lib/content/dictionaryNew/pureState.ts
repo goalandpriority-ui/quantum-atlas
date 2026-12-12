@@ -34,7 +34,7 @@ export const pureState: DictionaryTerm = {
     "State vector versus density matrix for a pure state: both describe the same physics. The vector needs 2ⁿ complex numbers for n qubits, the density matrix 4ⁿ; the vector carries an extra global phase that has no physical meaning.",
     "Pure globally versus pure locally: a product state |a⟩|b⟩ is pure as a whole and in each part; an entangled pure state is pure only as a whole.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Test", value: "Tr(ρ²) = 1, equivalently rank(ρ) = 1" },
     { label: "Entropy", value: "S(ρ) = 0" },
@@ -132,7 +132,8 @@ export const pureState: DictionaryTerm = {
     { label: "Dictionary: density matrix", href: "/dictionary/density-matrix" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 2.4", note: "Standard definitions of pure and mixed states. Cited from memory." },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Density matrix basics”", note: "Opened 11 Dec 2026. Diagonal entries are the probabilities of a standard basis measurement; off-diagonal entries describe superposition and relative phase; pure states are ρ = |ψ⟩⟨ψ|.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics" },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Bloch sphere”", note: "Opened 11 Dec 2026. The parametrisation cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩, the poles and equator points, orthogonal states as antipodal points, mixed states inside the Bloch ball with I/2 at the centre, and the Pauli expansion that gives the Bloch vector.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

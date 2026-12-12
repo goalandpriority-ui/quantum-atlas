@@ -34,7 +34,7 @@ export const blochVector: DictionaryTerm = {
     "Bloch vector versus state vector angles: a pure state cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩ has r = (sin θ cos φ, sin θ sin φ, cos θ). The half-angle explains why orthogonal states are antipodal.",
     "Estimated versus physical vector: an estimate from finite shots can have length greater than 1. Such an estimate must be projected back into the ball before it is used as a state.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Components", value: "r = (⟨X⟩, ⟨Y⟩, ⟨Z⟩)" },
     { label: "State", value: "ρ = (I + r·σ)/2" },
@@ -132,8 +132,8 @@ export const blochVector: DictionaryTerm = {
     { label: "Dictionary: Bloch sphere", href: "/dictionary/bloch-sphere" },
   ],
   sources: [
-    { label: "F. Bloch, “Nuclear induction”, Physical Review 70 (1946)", note: "Origin of the vector picture, for nuclear spins. Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 4.2 and exercise 2.72", note: "Bloch representation of mixed states. Cited from memory." },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Bloch sphere”", note: "Opened 11 Dec 2026. The parametrisation cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩, the poles and equator points, orthogonal states as antipodal points, mixed states inside the Bloch ball with I/2 at the centre, and the Pauli expansion that gives the Bloch vector.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere" },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Density matrix basics”", note: "Opened 11 Dec 2026. Diagonal entries are the probabilities of a standard basis measurement; off-diagonal entries describe superposition and relative phase; pure states are ρ = |ψ⟩⟨ψ|.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

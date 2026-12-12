@@ -34,7 +34,7 @@ export const spectralTheorem: DictionaryTerm = {
       "Eigenvectors versus eigenprojectors: when an eigenvalue repeats, eigenvectors can be chosen in many ways, but the projector onto the eigenspace is unique; measurement outcomes correspond to the projectors.",
       "Spectral form versus Pauli form: a Hermitian operator can be given by its eigenvalues and projectors or by Pauli-string coefficients. The first is natural for measurement and functions; the second is natural for hardware, which measures Pauli strings."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Applies to", value: "Normal matrices (A A† = A† A), including Hermitian and unitary" },
     { label: "Form", value: "A = Σ λ_k P_k = U D U†" },
@@ -124,8 +124,9 @@ export const spectralTheorem: DictionaryTerm = {
     { label: "Dictionary: Hermitian operator", href: "/dictionary/hermitian-operator" },
   ],
   sources: [
-    { label: "S. Axler, Linear Algebra Done Right, chapter on the spectral theorem", note: "Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 2.1.6", note: "Cited from memory." },
+    { label: "S. Axler, Linear Algebra Done Right, fourth edition (Springer, 2024; open access)", note: "Opened 12 Dec 2026. The book's site describes it as open access under a Creative Commons licence and says its treatment of inner product spaces leads to the finite-dimensional spectral theorem and its consequences, such as the singular value decomposition.", href: "https://linear.axler.net/" },
+    { label: "R. de Wolf, “Quantum Computing: Lecture Notes”, arXiv:1907.09415", note: "Opened 12 Dec 2026. Section 1.2.2: an observable M = Σ λᵢPᵢ is a Hermitian matrix; outcome λᵢ has probability ‖Pᵢ|φ⟩‖², and the expected value is Tr(M|φ⟩⟨φ|).", href: "https://arxiv.org/abs/1907.09415" },
+    { label: "LAPACK Users' Guide, “Eigenvalue Problems” (section 3.4.3)", note: "Opened 12 Dec 2026. Reducing a dense symmetric matrix to tridiagonal form with xSYTRD costs (4/3)n³ + O(n²) flops; eigenvalues of the tridiagonal matrix alone then cost O(n²) more.", href: "https://netlib.org/lapack/lug/node70.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

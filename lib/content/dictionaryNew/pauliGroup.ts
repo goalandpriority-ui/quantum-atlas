@@ -34,7 +34,7 @@ export const pauliGroup: DictionaryTerm = {
     "Pauli strings versus general Hermitian operators: every Hermitian operator is a real combination of Pauli strings, but a generic one needs exponentially many terms. Physical Hamiltonians usually need only polynomially many.",
     "Commute versus qubit-wise commute: Pauli strings that commute can be measured together, but only those that commute on every qubit can share a plain product-basis readout.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Size (n qubits)", value: "4ⁿ⁺¹ elements, 4ⁿ strings without phase" },
     { label: "Commutation", value: "Always commute or anticommute" },
@@ -134,8 +134,9 @@ export const pauliGroup: DictionaryTerm = {
     { label: "Dictionary: stabilizer code", href: "/dictionary/stabilizer-code" },
   ],
   sources: [
+    { label: "S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits”, arXiv:quant-ph/0406196 (Physical Review A 70, 052328, 2004)", note: "Opened 11 Dec 2026. Restates the Gottesman–Knill theorem, gives a faster tableau simulation that avoids Gaussian elimination, and shows that simulating stabilizer circuits is complete for the class ParityL.", href: "https://arxiv.org/abs/quant-ph/0406196" },
+    { label: "D. Gottesman, “The Heisenberg representation of quantum computers”, arXiv:quant-ph/9807006 (1998)", note: "Opened 11 Dec 2026. Tracks how Pauli operators evolve instead of states; the stabilizer operations it covers produce entanglement but fall short of full quantum computing power (the Gottesman–Knill theorem).", href: "https://arxiv.org/abs/quant-ph/9807006" },
     { label: "D. Gottesman, “Stabilizer codes and quantum error correction” (1997)", note: "", href: "/research/gottesman-stabilizer-codes-thesis-1997" },
-    { label: "S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits”, Physical Review A 70 (2004)", note: "Binary tableau representation. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
