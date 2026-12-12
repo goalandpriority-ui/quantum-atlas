@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumSensing: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Measuring with quantum states",
@@ -48,7 +48,7 @@ export const quantumSensing: Partial<DictionaryTerm> = {
     {
       h: "Uses",
       p: [
-        "Medical imaging of heart and brain signals with magnetometers; mapping underground structures with gravimeters; navigation without satellite signals using atom-based accelerometers and gyroscopes; studying magnetism in materials at the nanoscale with NV centres; and redefining time standards with optical clocks. Gravitational-wave observatories such as LIGO inject squeezed light to lower quantum noise (cited from memory). Many of these are closer to deployment than quantum computing, because they need only one or a few well-controlled qubits.",
+        "Medical imaging of heart and brain signals with magnetometers; mapping underground structures with gravimeters; navigation without satellite signals using atom-based accelerometers and gyroscopes; studying magnetism in materials at the nanoscale with NV centres; and redefining time standards with optical clocks. The Advanced LIGO detectors inject squeezed vacuum, which improved their sensitivity above 50 Hz by up to 3 dB in the 2019 observing run. Many of these are closer to deployment than quantum computing, because they need only one or a few well-controlled qubits.",
       ],
     },
   ],
@@ -106,9 +106,10 @@ export const quantumSensing: Partial<DictionaryTerm> = {
     { label: "Dictionary: GHZ state", href: "/dictionary/ghz-state" },
   ],
   sources: [
-    { label: "C. L. Degen, F. Reinhard and P. Cappellaro, “Quantum sensing,” Reviews of Modern Physics (2017)", note: "Review and three-tier definition. Cited from memory." },
-    { label: "V. Giovannetti, S. Lloyd and L. Maccone, “Quantum-enhanced measurements: beating the standard quantum limit” (2004)", note: "Cited from memory." },
-    { label: "N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields” (1950)", note: "Cited from memory." },
+    { label: "C. L. Degen, F. Reinhard and P. Cappellaro, “Quantum sensing”, arXiv:1611.02427 (Reviews of Modern Physics 89, 035002, 2017)", note: "Opened 12 Dec 2026. Three definitions of quantum sensing (a quantum object, quantum coherence, entanglement); Ramsey interferometry as the canonical protocol; squeezed vacuum used in gravitational-wave detectors.", href: "https://arxiv.org/abs/1611.02427" },
+    { label: "V. Giovannetti, S. Lloyd and L. Maccone, “Quantum-enhanced measurements: beating the standard quantum limit”, arXiv:quant-ph/0412078 (Science 306, 2004)", note: "Opened 12 Dec 2026. The standard quantum limit can be beaten with squeezing and entanglement, down to the Heisenberg limit.", href: "https://arxiv.org/abs/quant-ph/0412078" },
+    { label: "The Nobel Prize in Physics 1989, summary page (nobelprize.org)", note: "Opened 12 Dec 2026. Norman F. Ramsey received half the prize “for the invention of the separated oscillatory fields method and its use in the hydrogen maser and other atomic clocks”.", href: "https://www.nobelprize.org/prizes/physics/1989/summary/" },
+    { label: "M. Tse et al., “Quantum-Enhanced Advanced LIGO Detectors in the Era of Gravitational-Wave Astronomy”, Physical Review Letters 123, 231107 (2019), Caltech repository record", note: "Opened 12 Dec 2026. First use of squeezed vacuum in direct gravitational-wave measurement; up to 3 dB better sensitivity above 50 Hz in the O3 run.", href: "https://authors.library.caltech.edu/records/crg0q-cxa33" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

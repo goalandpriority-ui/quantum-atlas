@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumRepeater: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Why fibre alone cannot go far",
@@ -28,7 +28,7 @@ export const quantumRepeater: Partial<DictionaryTerm> = {
           ["Second", "Heralded entanglement", "Quantum error correction on encoded pairs", "Good local gates"],
           ["Third", "Loss-tolerant error-correcting codes, sent one way", "Quantum error correction", "Many high-quality qubits per node; very fast"],
         ],
-        caption: "Classification in the style of Muralidharan et al. (2016), cited from memory.",
+        caption: "Classification from Muralidharan et al. (2016).",
       },
     },
     {
@@ -44,7 +44,7 @@ export const quantumRepeater: Partial<DictionaryTerm> = {
     {
       h: "Where things stand",
       p: [
-        "Elements of repeaters (memory-assisted links, swapping between memories, small multi-node networks in Delft using NV centres, and memory-enhanced links using silicon-vacancy centres or atomic ensembles) have been demonstrated in laboratories and over metropolitan fibre (cited from memory). A repeater chain that beats direct transmission over long distances at useful rates has not yet been built. In the meantime, long-distance QKD relies on trusted nodes and satellites.",
+        "Elements of repeaters have been demonstrated in laboratories: a three-node network of NV centres in Delft with entanglement swapping through the middle node (2021), and a single spin memory in a diamond nanophotonic resonator that raised an MDI-QKD key rate four-fold over loss-equivalent direct transmission (2020). A repeater chain that beats direct transmission over long distances at useful rates has not yet been built. In the meantime, long-distance QKD relies on trusted nodes and satellites.",
       ],
     },
   ],
@@ -103,9 +103,11 @@ export const quantumRepeater: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum internet", href: "/dictionary/quantum-internet" },
   ],
   sources: [
-    { label: "H.-J. Briegel, W. Dür, J. I. Cirac and P. Zoller, “Quantum repeaters: the role of imperfect local operations in quantum communication” (1998)", note: "Cited from memory." },
-    { label: "L.-M. Duan, M. D. Lukin, J. I. Cirac and P. Zoller, “Long-distance quantum communication with atomic ensembles and linear optics” (2001)", note: "DLCZ. Cited from memory." },
-    { label: "S. Muralidharan et al., “Optimal architectures for long distance quantum communication” (2016)", note: "Repeater generations. Cited from memory." },
+    { label: "H.-J. Briegel, W. Dür, J. I. Cirac and P. Zoller, “Quantum repeaters for communication”, arXiv:quant-ph/9803056 (Physical Review Letters 81, 5932, 1998)", note: "Opened 12 Dec 2026. A repeater scheme that overcomes the exponential growth of error probability with channel length.", href: "https://arxiv.org/abs/quant-ph/9803056" },
+    { label: "L.-M. Duan, M. D. Lukin, J. I. Cirac and P. Zoller, “Long-distance quantum communication with atomic ensembles and linear optics”, arXiv:quant-ph/0105105 (Nature 414, 413–418, 2001)", note: "Opened 12 Dec 2026. Atomic ensembles, beam splitters and single-photon detectors; the communication efficiency scales polynomially with channel length.", href: "https://arxiv.org/abs/quant-ph/0105105" },
+    { label: "S. Muralidharan, L. Li, J. Kim, N. Lütkenhaus, M. D. Lukin and L. Jiang, “Efficient long distance quantum communication”, arXiv:1509.08435 (Scientific Reports 6, 20463, 2016)", note: "Opened 12 Dec 2026. Three generations: the first uses heralded entanglement generation and purification, the second heralded generation plus error correction, the third error correction for both loss and operation errors with one-way signalling and high-fidelity gates.", href: "https://arxiv.org/abs/1509.08435" },
+    { label: "M. Pompili, S. L. N. Hermans, S. Baier et al., “Realization of a multinode quantum network of remote solid-state qubits”, arXiv:2102.04471 (Science, 2021)", note: "Opened 12 Dec 2026. A three-node network of diamond qubits; entanglement swapping through the middle node and three-node multipartite states without post-selection.", href: "https://arxiv.org/abs/2102.04471" },
+    { label: "M. K. Bhaskar et al., “Experimental demonstration of memory-enhanced quantum communication”, arXiv:1909.01323 (Nature 580, 2020)", note: "Opened 12 Dec 2026. A single solid-state spin memory in a nanophotonic diamond resonator gave a four-fold increase in MDI-QKD key rate over loss-equivalent direct transmission.", href: "https://arxiv.org/abs/1909.01323" },
     { label: "S. Wehner, D. Elkouss and R. Hanson, “Quantum internet: A vision for the road ahead” (2018)", note: "", href: "/research/wehner-quantum-internet-vision-2018" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

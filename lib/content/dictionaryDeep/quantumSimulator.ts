@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumSimulator: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Two meanings",
@@ -91,10 +91,10 @@ export const quantumSimulator: Partial<DictionaryTerm> = {
     { label: "Algorithm: Trotter–Suzuki decomposition", href: "/algorithms/trotter-suzuki-decomposition" },
   ],
   sources: [
+    { label: "I. M. Georgescu, S. Ashhab and F. Nori, “Quantum simulation”, arXiv:1308.6253 (Reviews of Modern Physics 86, 153, 2014)", note: "Opened 12 Dec 2026. Review of quantum simulation and its platforms.", href: "https://arxiv.org/abs/1308.6253" },
     { label: "R. P. Feynman, “Simulating physics with computers” (1982)", note: "", href: "/research/feynman-simulating-physics-1982" },
     { label: "S. Lloyd, “Universal quantum simulators” (1996)", note: "", href: "/research/lloyd-universal-quantum-simulators-1996" },
     { label: "S. Ebadi et al., 256-atom programmable quantum simulator (2021)", note: "", href: "/research/ebadi-256-atom-quantum-simulator-2021" },
-    { label: "I. M. Georgescu, S. Ashhab and F. Nori, “Quantum simulation,” Reviews of Modern Physics (2014)", note: "Review. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

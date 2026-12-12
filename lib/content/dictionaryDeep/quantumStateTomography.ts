@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026. Counts in the examples are illustrative.
 export const quantumStateTomography: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Rebuilding a state from its shadows",
@@ -95,9 +95,9 @@ export const quantumStateTomography: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum state fidelity", href: "/dictionary/quantum-state-fidelity" },
   ],
   sources: [
+    { label: "D. F. V. James, P. G. Kwiat, W. J. Munro and A. G. White, “On the measurement of qubits”, arXiv:quant-ph/0103121 (Physical Review A 64, 052312, 2001)", note: "Opened 12 Dec 2026. Tomographic reconstruction and a maximum-likelihood method, which always gives a non-negative density matrix.", href: "https://arxiv.org/abs/quant-ph/0103121" },
+    { label: "Z. Hradil, “Quantum state estimation”, arXiv:quant-ph/9609012 (Physical Review A 55, R1561, 1997)", note: "Opened 12 Dec 2026. Proposes state estimation by maximum likelihood.", href: "https://arxiv.org/abs/quant-ph/9609012" },
     { label: "H.-Y. Huang, R. Kueng and J. Preskill, “Predicting many properties of a quantum system from very few measurements” (2020)", note: "", href: "/research/huang-classical-shadows-2020" },
-    { label: "D. F. V. James, P. G. Kwiat, W. J. Munro and A. G. White, “Measurement of qubits” (2001)", note: "Maximum-likelihood reconstruction for photonic qubits. Cited from memory." },
-    { label: "Z. Hradil, “Quantum-state estimation” (1997)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };
