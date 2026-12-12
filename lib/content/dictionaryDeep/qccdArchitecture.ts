@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Arithmetic recomputed on 8 Dec 2026. Timing values in the examples are illustrative, not device specifications.
 export const qccdArchitecture: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Moving ions instead of wiring them",
@@ -40,7 +40,7 @@ export const qccdArchitecture: Partial<DictionaryTerm> = {
     {
       h: "In practice",
       p: [
-        "Quantinuum's H-series machines use a QCCD design with ytterbium qubit ions and barium coolant ions (cited from memory; see the QuantumAtlas hardware page for the H2). Research groups have demonstrated junction transport and 2D trap layouts. Alternatives for scaling trapped ions include photonic links between separate traps and long chains with individually addressed beams; the two approaches can also be combined.",
+        "The QCCD system that Pino and colleagues described in 2021 used ¹⁷¹Yb⁺ ions as qubits and ¹³⁸Ba⁺ ions as coolants, one coolant for each qubit; Quantinuum's H-series machines are also QCCD designs (see the QuantumAtlas hardware page for the H2). Research groups have demonstrated junction transport and 2D trap layouts. Alternatives for scaling trapped ions include photonic links between separate traps and long chains with individually addressed beams; the two approaches can also be combined.",
       ],
     },
   ],
@@ -96,8 +96,8 @@ export const qccdArchitecture: Partial<DictionaryTerm> = {
     { label: "Dictionary: trapped ion qubit", href: "/dictionary/trapped-ion-qubit" },
   ],
   sources: [
+    { label: "J. M. Pino et al., “Demonstration of the trapped-ion quantum CCD computer architecture”, arXiv:2003.01293 (Nature, 2021)", note: "Opened 12 Dec 2026. A Honeywell cryogenic surface trap; ¹⁷¹Yb⁺ hyperfine clock states as qubits and ¹³⁸Ba⁺ as coolant ions, paired one to one; tested with four- and six-qubit circuits and a quantum volume of 64.", href: "https://arxiv.org/abs/2003.01293" },
     { label: "D. Kielpinski, C. Monroe and D. J. Wineland, “Architecture for a large-scale ion-trap quantum computer” (2002)", note: "", href: "/research/kielpinski-ion-trap-architecture-2002" },
-    { label: "J. M. Pino et al., “Demonstration of the trapped-ion quantum CCD computer architecture” (2021)", note: "Cited from memory." },
     { label: "QuantumAtlas hardware page: Quantinuum H2", note: "", href: "/hardware/quantinuum-h2" },
     { label: "QuantumAtlas worked-example check", note: "Arithmetic recomputed on 8 December 2026; times are illustrative." },
   ],

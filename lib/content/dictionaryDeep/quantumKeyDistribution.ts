@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumKeyDistribution: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "What QKD does and does not do",
@@ -39,7 +39,7 @@ export const quantumKeyDistribution: Partial<DictionaryTerm> = {
     {
       h: "Practical security",
       p: [
-        "Security proofs assume ideal devices. Real devices have side channels: researchers have shown attacks that blind single-photon detectors with bright light and take control of their output (cited from memory). Decoy states fix the multi-photon problem of weak laser pulses, and measurement-device-independent protocols remove detector attacks entirely. National security agencies in several countries have published guidance preferring post-quantum cryptography over QKD for most uses, citing cost, distance and the need for special hardware (cited from memory; check the agency's current guidance).",
+        "Security proofs assume ideal devices. Real devices have side channels: Lydersen and colleagues showed in 2010 that tailored bright light can blind the single-photon detectors of commercial systems and take control of their output. Decoy states fix the multi-photon problem of weak laser pulses, and measurement-device-independent protocols remove detector attacks entirely. Some national security agencies prefer post-quantum cryptography: the UK's NCSC, for example, will not support QKD for government or military use, noting that QKD provides no authentication and needs specialised hardware.",
       ],
     },
   ],
@@ -92,11 +92,12 @@ export const quantumKeyDistribution: Partial<DictionaryTerm> = {
     { label: "Dictionary: trusted node", href: "/dictionary/trusted-node" },
   ],
   sources: [
-    { label: "C. H. Bennett and G. Brassard, “Quantum cryptography: public key distribution and coin tossing” (1984)", note: "BB84. Cited from memory." },
+    { label: "C. H. Bennett and G. Brassard, “Quantum cryptography: Public key distribution and coin tossing”, arXiv:2003.06557 (scan of the 1984 Bangalore paper; reprinted in Theoretical Computer Science 560, 2014)", note: "Opened 12 Dec 2026. The original BB84 paper.", href: "https://arxiv.org/abs/2003.06557" },
+    { label: "S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, “Fundamental limits of repeaterless quantum communications”, arXiv:1510.08863 (Nature Communications, 2017)", note: "Opened 12 Dec 2026. For the lossy channel the secret-key capacity is −log₂(1 − η); at high loss this is about 1.44η secret bits per channel use.", href: "https://arxiv.org/abs/1510.08863" },
+    { label: "L. Lydersen, C. Wiechers, C. Wittmann, D. Elser, J. Skaar and V. Makarov, “Hacking commercial quantum cryptography systems by tailored bright illumination”, arXiv:1008.4593 (Nature Photonics, 2010)", note: "Opened 12 Dec 2026. The detectors of two commercial QKD systems were fully remote-controlled with bright light, allowing the key to be taken without a trace.", href: "https://arxiv.org/abs/1008.4593" },
+    { label: "UK National Cyber Security Centre, “Quantum security technologies” (white paper)", note: "Opened 12 Dec 2026. The NCSC will not support QKD for government or military use and recommends post-quantum cryptography as the primary mitigation; it notes that QKD provides no authentication and needs specialised hardware.", href: "https://www.ncsc.gov.uk/whitepaper/quantum-security-technologies" },
     { label: "A. K. Ekert, “Quantum cryptography based on Bell's theorem” (1991)", note: "E91.", href: "/research/ekert-quantum-cryptography-bell-1991" },
     { label: "P. W. Shor and J. Preskill, “Simple proof of security of the BB84 quantum key distribution protocol” (2000)", note: "11% threshold.", href: "/research/shor-preskill-bb84-security-proof-2000" },
-    { label: "S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, “Fundamental limits of repeaterless quantum communications” (2017)", note: "PLOB bound. Cited from memory." },
-    { label: "L. Lydersen et al., “Hacking commercial quantum cryptography systems by tailored bright illumination” (2010)", note: "Detector blinding. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Rates and fractions recomputed in NumPy on 8 December 2026." },
   ],
 };

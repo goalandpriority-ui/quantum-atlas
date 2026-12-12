@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const qldpcCode: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Sparse checks, many logical qubits",
@@ -20,7 +20,7 @@ export const qldpcCode: Partial<DictionaryTerm> = {
     {
       h: "Why flat layouts are limited",
       p: [
-        "Bravyi, Poulin and Terhal proved in 2010 that codes with local checks on a 2D grid satisfy k d² ≤ c n (cited from memory). The surface code sits at this limit with k = 1. To beat it, some checks must connect distant qubits. That is the hardware price: qLDPC codes need long-range couplers, multi-layer wiring, movable qubits (atoms or ions), or photonic links.",
+        "Bravyi, Poulin and Terhal proved in 2010 that codes with local checks on a 2D grid satisfy k d² ≤ c n, where c depends only on how local the checks are. The surface code sits at this limit with k = 1. To beat it, some checks must connect distant qubits. That is the hardware price: qLDPC codes need long-range couplers, multi-layer wiring, movable qubits (atoms or ions), or photonic links.",
       ],
     },
     {
@@ -93,10 +93,10 @@ export const qldpcCode: Partial<DictionaryTerm> = {
     { label: "Dictionary: surface code", href: "/dictionary/surface-code" },
   ],
   sources: [
+    { label: "S. Bravyi, D. Poulin and B. Terhal, “Tradeoffs for reliable quantum information storage in 2D systems”, arXiv:0909.5200 (Physical Review Letters 104, 050503, 2010)", note: "Opened 12 Dec 2026. Shows that k d² = O(n) for 2D codes with local checks, with a constant that depends only on the locality of the checks.", href: "https://arxiv.org/abs/0909.5200" },
+    { label: "J.-P. Tillich and G. Zémor, “Quantum LDPC codes with positive rate and minimum distance proportional to n^½”, arXiv:0903.0566 (IEEE Transactions on Information Theory, 2014)", note: "Opened 12 Dec 2026. Quantum LDPC codes with fixed non-zero rate whose minimum distance grows as the square root of the block length.", href: "https://arxiv.org/abs/0903.0566" },
     { label: "S. Bravyi et al., “High-threshold and low-overhead fault-tolerant quantum memory” (2024)", note: "Gross code.", href: "/research/bravyi-high-threshold-low-overhead-memory-2024" },
     { label: "P. Panteleev and G. Kalachev, “Asymptotically good quantum and locally testable classical LDPC codes” (2022)", note: "", href: "/research/panteleev-kalachev-good-qldpc-codes-2022" },
-    { label: "S. Bravyi, D. Poulin and B. Terhal, “Tradeoffs for reliable quantum information storage in 2D systems” (2010)", note: "Cited from memory." },
-    { label: "J.-P. Tillich and G. Zémor, “Quantum LDPC codes with positive rate and minimum distance proportional to √n” (2009)", note: "Hypergraph product. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

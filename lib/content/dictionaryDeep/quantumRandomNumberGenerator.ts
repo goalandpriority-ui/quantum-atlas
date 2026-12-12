@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumRandomNumberGenerator: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Randomness from measurement",
@@ -41,13 +41,13 @@ export const quantumRandomNumberGenerator: Partial<DictionaryTerm> = {
         "Trusted device: the model of the source is trusted and the min-entropy is estimated from it. Fast and practical.",
         "Semi-device-independent: some assumptions (such as a bound on dimension or energy) but not a full model.",
         "Source-independent: the measurement is trusted, the source is not.",
-        "Device-independent: randomness is certified by a Bell inequality violation alone. Even devices built by an adversary cannot fake it. Rates are very low, and such generators have been built only in laboratories, such as the NIST randomness beacon experiments (cited from memory).",
+        "Device-independent: randomness is certified by a Bell inequality violation alone. Even devices built by an adversary cannot fake it. Rates are very low, and such generators have been built only in laboratories, such as Pironio and colleagues' 2010 experiment, which certified 42 random numbers, and a 2017 Bell-test experiment that produced 256 certified random bits.",
       ],
     },
     {
       h: "Where QRNGs are used",
       p: [
-        "Cryptographic keys, nonces and seeds; QKD itself, which needs random basis choices; lotteries and gaming where auditable randomness matters; and Monte Carlo simulation. Some smartphones have included a small QRNG chip for key generation (cited from memory). For most software, a well-seeded cryptographic pseudo-random generator is already adequate; the value of a QRNG lies in providing a high-quality seed whose entropy can be argued from physics.",
+        "Cryptographic keys, nonces and seeds; QKD itself, which needs random basis choices; lotteries and gaming where auditable randomness matters; and Monte Carlo simulation. For most software, a well-seeded cryptographic pseudo-random generator is already adequate; the value of a QRNG lies in providing a high-quality seed whose entropy can be argued from physics.",
       ],
     },
     {
@@ -102,10 +102,10 @@ export const quantumRandomNumberGenerator: Partial<DictionaryTerm> = {
     { label: "Dictionary: Born rule", href: "/dictionary/born-rule" },
   ],
   sources: [
-    { label: "M. Herrero-Collantes and J. C. Garcia-Escartin, “Quantum random number generators,” Reviews of Modern Physics (2017)", note: "Review. Cited from memory." },
-    { label: "S. Pironio et al., “Random numbers certified by Bell's theorem” (2010)", note: "Device-independent randomness. Cited from memory." },
-    { label: "J. von Neumann, “Various techniques used in connection with random digits” (1951)", note: "Extractor. Cited from memory." },
-    { label: "NIST SP 800-90B, Recommendation for the entropy sources used for random bit generation (2018)", note: "Not opened for this page; cited from memory." },
+    { label: "M. Herrero-Collantes and J. C. Garcia-Escartin, “Quantum random number generators”, arXiv:1604.03304 (Reviews of Modern Physics 89, 015004, 2017)", note: "Opened 12 Dec 2026. Review; includes von Neumann extraction, in which pairs of equal results are discarded.", href: "https://arxiv.org/abs/1604.03304" },
+    { label: "S. Pironio et al., “Random numbers certified by Bell's theorem”, arXiv:0911.3427 (Nature, 2010)", note: "Opened 12 Dec 2026. A Bell inequality violation guarantees 42 new random numbers with 99% confidence.", href: "https://arxiv.org/abs/0911.3427" },
+    { label: "P. Bierhorst et al., “Experimentally generated random numbers certified by the impossibility of superluminal signaling”, arXiv:1702.05178 (2017)", note: "Opened 12 Dec 2026. From the data of a Bell test experiment, an extractor produced 256 new random bits, uniform to within 0.001.", href: "https://arxiv.org/abs/1702.05178" },
+    { label: "NIST SP 800-90B, “Recommendation for the Entropy Sources Used for Random Bit Generation” (January 2018)", note: "Opened 12 Dec 2026. Defines min-entropy as −log₂ of the largest outcome probability, the measure of how well guessing the most likely output works.", href: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90B.pdf" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

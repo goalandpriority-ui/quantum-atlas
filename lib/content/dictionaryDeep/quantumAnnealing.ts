@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers checked by enumeration on 8 Dec 2026.
 export const quantumAnnealing: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Letting a quantum system settle into a low-energy answer",
@@ -43,7 +43,7 @@ export const quantumAnnealing: Partial<DictionaryTerm> = {
     {
       h: "Judging annealing results",
       p: [
-        "Speedup claims for annealers have repeatedly depended on the classical comparison: simulated annealing, parallel tempering, specialised heuristics or exact solvers. Fair benchmarks compare time-to-solution at fixed success probability, include embedding and post-processing time, and use the best available classical method. D-Wave's 2025 claim concerned simulating the dynamics of magnetic models rather than optimisation (see the King et al. research page), and classical simulations of related cases followed (cited from memory).",
+        "Speedup claims for annealers have repeatedly depended on the classical comparison: simulated annealing, parallel tempering, specialised heuristics or exact solvers. Fair benchmarks compare time-to-solution at fixed success probability, include embedding and post-processing time, and use the best available classical method. D-Wave's 2025 claim concerned simulating the dynamics of magnetic models rather than optimisation (see the King et al. research page), and in 2025 Tindall and colleagues reported tensor-network simulations of these spin-glass dynamics, which had been claimed to be beyond classical reach.",
       ],
     },
   ],
@@ -91,6 +91,7 @@ export const quantumAnnealing: Partial<DictionaryTerm> = {
     { label: "Hardware: D-Wave Advantage2", href: "/hardware/dwave-advantage2" },
   ],
   sources: [
+    { label: "J. Tindall, A. Mello, M. Fishman, M. Stoudenmire and D. Sels, “Dynamics of disordered quantum systems with two- and three-dimensional tensor networks”, arXiv:2503.05693 (2025)", note: "Opened 12 Dec 2026. Simulates with lattice-specific tensor networks the spin-glass dynamics run on D-Wave's annealer, which had been claimed to be beyond classical reach.", href: "https://arxiv.org/abs/2503.05693" },
     { label: "T. Kadowaki and H. Nishimori, “Quantum annealing in the transverse Ising model” (1998)", note: "", href: "/research/kadowaki-nishimori-quantum-annealing-1998" },
     { label: "M. W. Johnson et al., “Quantum annealing with manufactured spins” (2011)", note: "", href: "/research/johnson-quantum-annealing-manufactured-spins-2011" },
     { label: "D. Aharonov et al., adiabatic computation equivalent to the circuit model (2007)", note: "", href: "/research/aharonov-adiabatic-equivalent-circuit-2007" },
