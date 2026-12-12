@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Arithmetic and identities checked with NumPy on 8 Dec 2026. Code conventions are described, not run.
 export const quantumSdk: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The software between you and the qubits",
@@ -90,8 +90,8 @@ export const quantumSdk: Partial<DictionaryTerm> = {
     { label: "Dictionary: global phase", href: "/dictionary/global-phase" },
   ],
   sources: [
-    { label: "Qiskit documentation (bit ordering)", note: "Not opened for this page; convention cited from memory. Check the current documentation." },
-    { label: "A. W. Cross et al., “OpenQASM 3: a broader and deeper quantum assembly language” (2022)", note: "Cited from memory." },
+    { label: "IBM Quantum documentation, “Bit ordering in the Qiskit SDK”", note: "Opened 12 Dec 2026. In strings, bit n−1 is the leftmost bit and bit 0 the rightmost; by default Qiskit follows the little-endian convention.", href: "https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering" },
+    { label: "A. W. Cross et al., “OpenQASM 3: A broader and deeper quantum assembly language”, arXiv:2104.14722 (ACM Transactions on Quantum Computing, 2022)", note: "Opened 12 Dec 2026. Adds arbitrary control flow and calls to external classical functions.", href: "https://arxiv.org/abs/2104.14722" },
     { label: "QuantumAtlas framework pages", note: "Detailed comparisons.", href: "/frameworks/compare" },
     { label: "QuantumAtlas worked-example check", note: "Identity and memory figures checked on 8 December 2026." },
   ],
