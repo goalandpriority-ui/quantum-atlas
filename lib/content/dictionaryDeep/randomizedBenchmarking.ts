@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const randomizedBenchmarking: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "One error rate, free of readout errors",
@@ -34,7 +34,7 @@ export const randomizedBenchmarking: Partial<DictionaryTerm> = {
       h: "What the number does and does not say",
       list: [
         "RB reports an average over all input states. The worst-case error, which matters for fault tolerance, can be much larger, especially for coherent errors.",
-        "Error per Clifford is not error per native gate: a single-qubit Clifford compiles to more than one physical pulse. A common convention divides by the average number of native gates per Clifford, for example 1.875 for one decomposition (cited from memory); check which convention a paper uses.",
+        "Error per Clifford is not error per native gate: a single-qubit Clifford compiles to more than one physical pulse. A common convention divides by the average number of native gates per Clifford, for example 1.875 in the decomposition Barends and colleagues used (2014); check which convention a paper uses.",
         "Gate-dependent noise and leakage can make the decay non-exponential. A poor fit is a warning, not a detail.",
         "RB says nothing about which error occurred; tomography or gate-set tomography is needed for that.",
       ],
@@ -85,7 +85,7 @@ export const randomizedBenchmarking: Partial<DictionaryTerm> = {
         "d = 4",
         "r = 3 × (1 − 0.99)/4 = 0.0075",
       ],
-      result: "0.75% per two-qubit Clifford. A two-qubit Clifford contains on average about 1.5 CNOTs plus single-qubit gates (cited from memory), so the CNOT error itself is smaller.",
+      result: "0.75% per two-qubit Clifford. In the construction Córcoles and colleagues used, a two-qubit Clifford contains on average 1.5 CNOTs plus single-qubit gates, so the CNOT error itself is smaller.",
     },
   ],
   practice: [
@@ -102,9 +102,12 @@ export const randomizedBenchmarking: Partial<DictionaryTerm> = {
     { label: "Dictionary: gate fidelity", href: "/dictionary/gate-fidelity" },
   ],
   sources: [
-    { label: "E. Knill et al., “Randomized benchmarking of quantum gates” (2008)", note: "Cited from memory." },
-    { label: "E. Magesan, J. M. Gambetta and J. Emerson, “Scalable and robust randomized benchmarking of quantum processes” (2011)", note: "Decay model and r formula. Cited from memory." },
-    { label: "E. Magesan et al., “Efficient measurement of quantum gate error by interleaved randomized benchmarking” (2012)", note: "Cited from memory." },
+    { label: "E. Knill, D. Leibfried, R. Reichle et al., “Randomized benchmarking of quantum gates”, arXiv:0707.0963 (Physical Review A 77, 012307, 2008)", note: "Opened 12 Dec 2026. Long sequences of randomly chosen gates on trapped-ion qubits; error probability per randomised π/2 pulse 0.00482(17).", href: "https://arxiv.org/abs/0707.0963" },
+    { label: "E. Magesan, J. M. Gambetta and J. Emerson, “Characterizing quantum gates via randomized benchmarking”, arXiv:1109.6887 (Physical Review A 85, 042311, 2012)", note: "Opened 12 Dec 2026. Eq. (3.9): zeroth-order model F = A₀pᵐ + B₀ with preparation and measurement errors absorbed in A₀ and B₀; Eq. (3.4): r = (d − 1)(1 − p)/d with d = 2ⁿ.", href: "https://arxiv.org/abs/1109.6887" },
+    { label: "E. Magesan, J. M. Gambetta and J. Emerson, “Robust randomized benchmarking of quantum processes”, arXiv:1009.3639 (Physical Review Letters 106, 180504, 2011)", note: "Opened 12 Dec 2026. Randomized benchmarking estimates an average error rate under general time- and gate-dependent noise.", href: "https://arxiv.org/abs/1009.3639" },
+    { label: "E. Magesan, J. M. Gambetta, B. R. Johnson et al., “Efficient measurement of quantum gate error by interleaved randomized benchmarking”, arXiv:1203.4550 (Physical Review Letters 109, 080505, 2012)", note: "Opened 12 Dec 2026. Eq. (4): r_est = (d − 1)(1 − p_int/p)/d, a bounded estimate valid when the noise varies little across the Clifford gates.", href: "https://arxiv.org/abs/1203.4550" },
+    { label: "R. Barends, J. Kelly, A. Megrant et al., “Logic gates at the surface code threshold: superconducting qubits poised for fault-tolerant quantum computing”, arXiv:1402.4848 (2014)", note: "Opened 12 Dec 2026. Supplementary information: “The average number of single qubit gates per single qubit Clifford is 1.875”, so per-gate error is the per-Clifford error divided by 1.875.", href: "https://arxiv.org/abs/1402.4848" },
+    { label: "A. D. Córcoles, J. M. Gambetta, J. M. Chow et al., “Process verification of two-qubit quantum gates by randomized benchmarking”, arXiv:1210.7011 (2012)", note: "Opened 12 Dec 2026. Their construction of the two-qubit Clifford group uses on average 1.5 CNOT gates per Clifford.", href: "https://arxiv.org/abs/1210.7011" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

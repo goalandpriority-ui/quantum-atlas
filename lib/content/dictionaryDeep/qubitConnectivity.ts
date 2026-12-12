@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const qubitConnectivity: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Which qubits can talk directly",
@@ -17,7 +17,7 @@ export const qubitConnectivity: Partial<DictionaryTerm> = {
         rows: [
           ["Linear chain", "2", "Early devices, some spin-qubit arrays", "Simple wiring; long routing distances"],
           ["Square grid", "Up to 4", "Superconducting chips designed for the surface code", "Good for local codes; routing still needed for algorithms"],
-          ["Heavy-hex", "2 or 3", "IBM superconducting processors", "Fewer neighbours reduce frequency collisions and crosstalk (IBM's stated rationale, cited from memory)"],
+          ["Heavy-hex", "2 or 3", "IBM superconducting processors", "Fewer neighbours reduce frequency collisions and crosstalk, the reason Chamberland and colleagues give for the layout"],
           ["All-to-all", "All others", "Trapped ions in one chain", "No routing within the chain; gates can be slower and chains limited in size"],
           ["Reconfigurable", "Changes during the circuit", "Neutral atoms moved by tweezers; ions shuttled in QCCD traps", "Flexible; movement takes time"],
           ["Long-range couplers", "Grid plus some long links", "Proposals for qLDPC codes on superconducting chips", "Enables more efficient codes; harder to build"],
@@ -41,7 +41,7 @@ export const qubitConnectivity: Partial<DictionaryTerm> = {
     {
       h: "Routing is a hard problem",
       p: [
-        "Finding the fewest SWAPs to run a circuit on a given coupling graph is NP-hard in general (cited from memory), so compilers use heuristics such as SABRE, which look ahead at upcoming gates and choose SWAPs greedily. Initial placement matters too: mapping heavily interacting logical qubits to nearby physical qubits can remove most SWAPs. Some algorithms (QAOA on hardware-native graphs, nearest-neighbour Trotter steps) are chosen precisely because they fit a device's connectivity.",
+        "Finding the fewest SWAPs to run a circuit on a given coupling graph is NP-hard: Ito and colleagues proved this in 2023 even for qubits on a simple line. Compilers therefore use heuristics such as SABRE, a SWAP-based search that also runs through the circuit backwards to choose a good starting layout. Initial placement matters too: mapping heavily interacting logical qubits to nearby physical qubits can remove most SWAPs. Some algorithms (QAOA on hardware-native graphs, nearest-neighbour Trotter steps) are chosen precisely because they fit a device's connectivity.",
       ],
     },
   ],
@@ -101,8 +101,9 @@ export const qubitConnectivity: Partial<DictionaryTerm> = {
     { label: "Dictionary: swap gate", href: "/dictionary/swap-gate" },
   ],
   sources: [
-    { label: "G. Li, Y. Ding and Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices” (2019)", note: "SABRE. Cited from memory." },
-    { label: "C. Chamberland et al., “Topological and subsystem codes on low-degree graphs with flag qubits” (2020)", note: "Heavy-hex layout. Cited from memory." },
+    { label: "G. Li, Y. Ding and Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices”, arXiv:1809.02573 (2019)", note: "Opened 12 Dec 2026. SABRE: a SWAP-based bidirectional heuristic search, with a reverse traversal of the circuit to choose the initial mapping and a decay effect that trades depth against gate count.", href: "https://arxiv.org/abs/1809.02573" },
+    { label: "C. Chamberland, G. Zhu, T. J. Yoder, J. B. Hertzberg and A. W. Cross, “Topological and subsystem codes on low-degree graphs with flag qubits”, arXiv:1907.09528 (Physical Review X 10, 011022, 2020)", note: "Opened 12 Dec 2026. Introduces the heavy-hexagon and heavy-square layouts, described as suited to superconducting qubits because they minimise frequency collisions and crosstalk.", href: "https://arxiv.org/abs/1907.09528" },
+    { label: "T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi and Y. Okamoto, “Algorithmic theory of qubit routing”, arXiv:2305.02059 (WADS 2023)", note: "Opened 12 Dec 2026. Theorem 1 proves qubit routing (fewest swaps) NP-hard even when the coupling graph is a path; the paper notes earlier NP-hardness arguments were informal.", href: "https://arxiv.org/abs/2305.02059" },
     { label: "A. W. Cross et al., “Validating quantum computers using randomized model circuits” (2019)", note: "Connectivity in QV.", href: "/research/cross-quantum-volume-2019" },
     { label: "QuantumAtlas worked-example check", note: "Distances computed in NumPy on 8 December 2026." },
   ],

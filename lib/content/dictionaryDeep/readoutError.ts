@@ -2,12 +2,12 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const readoutError: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "When the measurement reports the wrong bit",
       p: [
-        "A readout (measurement) error happens when the device reports 1 for a qubit that was in |0⟩, or 0 for one that was in |1⟩. It is separate from gate errors: the computation may have been perfect, and the final bit is still recorded wrongly. On many current devices readout is among the largest single error sources, often around 1% per qubit or worse for typical qubits (cited from memory; varies widely by platform and device).",
+        "A readout (measurement) error happens when the device reports 1 for a qubit that was in |0⟩, or 0 for one that was in |1⟩. It is separate from gate errors: the computation may have been perfect, and the final bit is still recorded wrongly. On many devices readout is among the largest single error sources. On Google's 53-qubit Sycamore processor in 2019, for example, the average readout error was 3.1% per qubit measured alone and 3.8% with all qubits measured together, against 0.16% for single-qubit gates and 0.62% for two-qubit gates running simultaneously. Figures vary widely by platform and device.",
       ],
     },
     {
@@ -24,7 +24,7 @@ export const readoutError: Partial<DictionaryTerm> = {
       h: "The assignment matrix",
       p: [
         "Readout errors for one qubit are summarised by a 2 × 2 assignment (confusion) matrix A, whose entry A[i][j] is the probability of reporting i when the true state was j. Measured probabilities equal A times the true probabilities. If A is known from calibration (prepare |0⟩, measure many times; prepare |1⟩, measure many times), the true distribution can be estimated by inverting A. This is readout error mitigation.",
-        "For n qubits the full matrix is 2ⁿ × 2ⁿ, which quickly becomes impossible to calibrate. A common approximation assumes errors are independent and uses a tensor product of n single-qubit matrices. Other methods randomly flip qubits before measurement (twirling) so that errors become symmetric and easier to correct.",
+        "For n qubits the full matrix is 2ⁿ × 2ⁿ, which quickly becomes impossible to calibrate. A common approximation assumes errors are independent and uses a tensor product of n single-qubit matrices. Other methods avoid a noise model altogether: van den Berg, Minev and Temme turn the readout bias in an expectation value into a single factor that is measured and divided out.",
       ],
       formula: [
         "p_measured = A · p_true",
@@ -82,8 +82,9 @@ export const readoutError: Partial<DictionaryTerm> = {
     { label: "Dictionary: syndrome measurement", href: "/dictionary/syndrome-measurement" },
   ],
   sources: [
-    { label: "S. Bravyi, S. Sheldon, A. Kandala, D. C. McKay and J. M. Gambetta, “Mitigating measurement errors in multiqubit experiments,” Physical Review A 103 (2021)", note: "Cited from memory." },
-    { label: "E. van den Berg, Z. K. Minev and K. Temme, “Model-free readout-error mitigation for quantum expectation values” (2022)", note: "Twirled readout. Cited from memory." },
+    { label: "Arute et al. (2019), full paper text, Fig. 2a (copy hosted on a University of Virginia course site)", note: "Opened 12 Dec 2026. Average errors on the 53-qubit Sycamore processor, isolated and simultaneous: single-qubit gates 0.15% and 0.16%, two-qubit gates 0.36% and 0.62%, readout 3.1% and 3.8%.", href: "https://uvatoc.github.io/docs/quantumsupremacy.pdf" },
+    { label: "S. Bravyi, S. Sheldon, A. Kandala, D. C. McKay and J. M. Gambetta, “Mitigating measurement errors in multi-qubit experiments”, arXiv:2006.14044 (Physical Review A 103, 042605, 2021)", note: "Opened 12 Dec 2026. Tensor-product and correlated Markovian noise models; mitigation applies the inverse noise matrix to measured outcome probabilities, with overhead growing exponentially in the maximum error rate times the number of qubits.", href: "https://arxiv.org/abs/2006.14044" },
+    { label: "E. van den Berg, Z. K. Minev and K. Temme, “Model-free readout-error mitigation for quantum expectation values”, arXiv:2012.09738 (Physical Review A 105, 032620, 2022)", note: "Opened 12 Dec 2026. Turns readout bias in an expectation value into a single multiplicative factor that is measured and divided out, with no assumption on the form of the noise.", href: "https://arxiv.org/abs/2012.09738" },
     { label: "QuantumAtlas worked-example check", note: "Matrix inversion and probabilities recomputed in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026. Device parameters in the examples are illustrative.
 export const qudit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "More than two levels",
@@ -34,8 +34,8 @@ export const qudit: Partial<DictionaryTerm> = {
     {
       h: "Platforms",
       list: [
-        "Superconducting circuits: the |2⟩ level of a transmon is reached with a drive at a frequency shifted by the anharmonicity; qutrit gates and qutrit-assisted Toffoli decompositions have been demonstrated (cited from memory).",
-        "Trapped ions: an ion's many sublevels allow qudits of several levels; Ringbauer and colleagues reported a universal trapped-ion qudit processor with dimensions up to 7 (2022, cited from memory).",
+        "Superconducting circuits: the |2⟩ level of a transmon is reached with a drive at a frequency shifted by the anharmonicity; Fedorov and colleagues used this third level to shorten a three-qubit Toffoli gate, reaching a gate fidelity of 68.5% (2012).",
+        "Trapped ions: an ion's many sublevels allow qudits of several levels; Ringbauer and colleagues reported a universal trapped-ion qudit processor with local dimension up to 7 (2022).",
         "Photons: path, orbital angular momentum and time-bin encodings give high-dimensional states, used in high-dimensional QKD to carry more than one bit per photon.",
         "Molecular and nuclear spins: spins larger than ½ have 2s + 1 levels naturally.",
       ],
@@ -114,9 +114,10 @@ export const qudit: Partial<DictionaryTerm> = {
     { label: "Dictionary: Hilbert space", href: "/dictionary/hilbert-space" },
   ],
   sources: [
-    { label: "M. Ringbauer et al., “A universal qudit quantum processor with trapped ions,” Nature Physics (2022)", note: "Cited from memory." },
-    { label: "Y. Wang, Z. Hu, B. C. Sanders and S. Kais, “Qudits and high-dimensional quantum computing,” Frontiers in Physics (2020)", note: "Review. Cited from memory." },
-    { label: "D. Gottesman, “Fault-tolerant quantum computation with higher-dimensional systems” (1998)", note: "Generalised Paulis and stabilizer codes for qudits. Cited from memory." },
+    { label: "M. Ringbauer, M. Meth, L. Postler, R. Stricker, R. Blatt, P. Schindler and T. Monz, “A universal qudit quantum processor with trapped ions”, arXiv:2109.06903 (Nature Physics 18, 1053, 2022)", note: "Opened 12 Dec 2026. A trapped-ion processor with local Hilbert-space dimension up to 7.", href: "https://arxiv.org/abs/2109.06903" },
+    { label: "Y. Wang, Z. Hu, B. C. Sanders and S. Kais, “Qudits and high-dimensional quantum computing”, arXiv:2008.00959 (Frontiers in Physics, 2020)", note: "Opened 12 Dec 2026. Review of qudit gates, qudit versions of algorithms such as the quantum Fourier transform and phase estimation, and platforms including photonics, ion traps and NMR.", href: "https://arxiv.org/abs/2008.00959" },
+    { label: "D. Gottesman, “Fault-tolerant quantum computation with higher-dimensional systems”, arXiv:quant-ph/9802007 (1998)", note: "Opened 12 Dec 2026. Generalises stabilizer codes to d-dimensional systems and shows universal fault-tolerant computation is possible with them for prime d.", href: "https://arxiv.org/abs/quant-ph/9802007" },
+    { label: "A. Fedorov, L. Steffen, M. Baur, M. P. da Silva and A. Wallraff, “Implementation of a Toffoli gate with superconducting circuits”, arXiv:1108.3966 (Nature, 2012)", note: "Opened 12 Dec 2026. Uses the third energy level of the transmon to cut the number of gates and the gate time; gate fidelity 68.5 ± 0.5%.", href: "https://arxiv.org/abs/1108.3966" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };
