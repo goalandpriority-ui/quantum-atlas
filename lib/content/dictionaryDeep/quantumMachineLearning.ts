@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumMachineLearning: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A broad label",
@@ -18,7 +18,7 @@ export const quantumMachineLearning: Partial<DictionaryTerm> = {
         rows: [
           ["Classical data, classical processing", "Ordinary ML (included for completeness)", "—"],
           ["Classical data, quantum processing", "Variational classifiers, quantum kernels, quantum linear-algebra methods", "No demonstrated practical advantage on real datasets; dequantisation removed several claimed speedups"],
-          ["Quantum data, quantum processing", "Learning properties of quantum states or processes with a quantum memory", "Proven exponential advantages in sample complexity for some tasks (Huang et al., 2022; cited from memory)"],
+          ["Quantum data, quantum processing", "Learning properties of quantum states or processes with a quantum memory", "Proven exponential advantages in sample complexity for some tasks (Huang et al., 2022)"],
           ["Quantum data, classical processing", "Classical ML on classical shadows or measurement records", "Practical and growing; used in characterisation and phase classification"],
           ["Classical ML for quantum computing", "Decoders, calibration, control (e.g. neural-network decoders)", "In active use (e.g. AlphaQubit decoder, see research page)"],
         ],
@@ -84,10 +84,10 @@ export const quantumMachineLearning: Partial<DictionaryTerm> = {
     { label: "Dictionary: barren plateau", href: "/dictionary/barren-plateau" },
   ],
   sources: [
+    { label: "H.-Y. Huang et al., “Quantum advantage in learning from experiments”, arXiv:2112.00778 (Science, 2022)", note: "Opened 12 Dec 2026. With a quantum memory, a quantum machine can learn some properties of physical systems from exponentially fewer experiments than conventional methods need.", href: "https://arxiv.org/abs/2112.00778" },
     { label: "V. Havlíček et al., “Supervised learning with quantum-enhanced feature spaces” (2019)", note: "", href: "/research/havlicek-quantum-enhanced-feature-spaces-2019" },
     { label: "H.-Y. Huang et al., “Power of data in quantum machine learning” (2021)", note: "", href: "/research/huang-power-of-data-qml-2021" },
     { label: "E. Tang, quantum-inspired recommendation algorithm (2019)", note: "", href: "/research/tang-quantum-inspired-recommendation-2019" },
-    { label: "H.-Y. Huang et al., “Quantum advantage in learning from experiments,” Science (2022)", note: "Cited from memory." },
     { label: "J. Bausch et al., AlphaQubit decoder (2024)", note: "", href: "/research/bausch-alphaqubit-decoder-2024" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

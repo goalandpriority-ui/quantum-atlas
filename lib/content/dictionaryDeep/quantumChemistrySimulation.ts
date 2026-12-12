@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumChemistrySimulation: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Computing molecules with a quantum computer",
@@ -29,7 +29,7 @@ export const quantumChemistrySimulation: Partial<DictionaryTerm> = {
         rows: [
           ["Reiher et al. (2017)", "FeMoco, the nitrogenase cofactor", "About 10¹⁴ or more gates with Trotterised phase estimation (see research page)"],
           ["Lee et al. (2021)", "FeMoco with tensor hypercontraction and qubitization", "About 4 million physical qubits and about 4 days (see research page)"],
-          ["Later work", "Cytochrome P450, battery electrolytes and others", "Similar scale; estimates keep falling as algorithms improve (cited from memory)"],
+          ["Later work", "Cytochrome P450, battery electrolytes and others", "Surface-code and photonic resource estimates (Goings et al. 2022; Kim et al. 2022)"],
         ],
         caption: "Estimates assume error-corrected machines with specific error rates and cycle times; they are not predictions of when such machines will exist.",
       },
@@ -37,7 +37,7 @@ export const quantumChemistrySimulation: Partial<DictionaryTerm> = {
     {
       h: "Chemical accuracy",
       p: [
-        "Chemists often target an energy error of 1 kcal/mol, called chemical accuracy, because reaction rates change by roughly a factor of five at room temperature for each 1 kcal/mol in a barrier (cited from memory). In atomic units this is about 1.6 milli-Hartree. Note that chemical accuracy refers to agreement with experiment, which also requires a large enough basis set; reaching 1.6 mHa relative to the exact answer in a small basis does not guarantee it.",
+        "Chemists often target an energy error of 1.6 milli-Hartree, about 1 kcal/mol, called chemical accuracy. McArdle and colleagues note that with energies this accurate, a reaction rate at room temperature can be estimated to within an order of magnitude using the Eyring equation. Note that chemical accuracy refers to agreement with experiment, which also requires a large enough basis set; reaching 1.6 mHa relative to the exact answer in a small basis does not guarantee it.",
       ],
       formula: [
         "1 kcal/mol ≈ 1.594 × 10⁻³ Hartree ≈ 43.4 meV",
@@ -89,10 +89,12 @@ export const quantumChemistrySimulation: Partial<DictionaryTerm> = {
     { label: "Dictionary: ansatz", href: "/dictionary/ansatz" },
   ],
   sources: [
+    { label: "S. McArdle, S. Endo, A. Aspuru-Guzik, S. C. Benjamin and X. Yuan, “Quantum computational chemistry”, arXiv:1808.10402 (Reviews of Modern Physics 92, 015003, 2020)", note: "Opened 12 Dec 2026. Defines chemical accuracy as an error of 1.6 × 10⁻³ Hartree, and notes that with energies this accurate a room-temperature reaction rate can be estimated to within an order of magnitude with the Eyring equation.", href: "https://arxiv.org/abs/1808.10402" },
+    { label: "J. J. Goings et al., “Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers”, arXiv:2202.01244 (PNAS, 2022)", note: "Opened 12 Dec 2026. Classical and surface-code resource estimates suggest that large enough cytochrome P450 models could be a quantum advantage problem.", href: "https://arxiv.org/abs/2202.01244" },
+    { label: "I. H. Kim et al., “Fault-tolerant resource estimate for quantum chemical simulations: Case study on Li-ion battery electrolyte molecules”, arXiv:2104.10653 (Physical Review Research 4, 023019, 2022)", note: "Opened 12 Dec 2026. Resource estimates for simulating Li-ion battery electrolyte molecules on a fault-tolerant photonic quantum computer.", href: "https://arxiv.org/abs/2104.10653" },
     { label: "A. Aspuru-Guzik et al., “Simulated quantum computation of molecular energies” (2005)", note: "", href: "/research/aspuru-guzik-molecular-energies-2005" },
     { label: "M. Reiher et al., “Elucidating reaction mechanisms on quantum computers” (2017)", note: "", href: "/research/reiher-reaction-mechanisms-quantum-computers-2017" },
     { label: "J. Lee et al., “Even more efficient quantum computations of chemistry through tensor hypercontraction” (2021)", note: "", href: "/research/lee-tensor-hypercontraction-chemistry-2021" },
-    { label: "S. McArdle et al., “Quantum computational chemistry,” Reviews of Modern Physics (2020)", note: "Review. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

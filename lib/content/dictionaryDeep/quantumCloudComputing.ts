@@ -2,22 +2,22 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Arithmetic recomputed on 8 Dec 2026. Prices in the examples are illustrative placeholders, not real provider prices.
 export const quantumCloudComputing: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Quantum hardware as a remote service",
       p: [
-        "Quantum cloud computing means running circuits on quantum hardware, or large simulators, operated by someone else and reached over the internet. Almost everyone who runs code on a real quantum computer does it this way, because the machines need specialised facilities: dilution refrigerators, vacuum systems, lasers and teams to calibrate them. IBM put a 5-qubit device on the cloud in 2016 (cited from memory); today several hardware companies and the major cloud platforms offer access.",
+        "Quantum cloud computing means running circuits on quantum hardware, or large simulators, operated by someone else and reached over the internet. Almost everyone who runs code on a real quantum computer does it this way, because the machines need specialised facilities: dilution refrigerators, vacuum systems, lasers and teams to calibrate them. IBM put a processor of five superconducting qubits on its cloud in May 2016; today several hardware companies and the major cloud platforms offer access.",
         "The user writes a circuit in an SDK, submits it as a job, waits in a queue, and receives measurement counts or estimated expectation values. The provider compiles the circuit for the device, runs it, and returns results.",
       ],
     },
     {
       h: "Kinds of access",
       table: {
-        head: ["Model", "How it works", "Examples (cited from memory; check current offerings)"],
+        head: ["Model", "How it works", "Examples (from the providers' own pages, December 2026)"],
         rows: [
-          ["Hardware vendor platform", "The maker runs its own devices and SDK", "IBM Quantum Platform (Qiskit), Quantinuum Nexus, IonQ Cloud"],
-          ["Cloud marketplace", "A general cloud provider offers devices from several makers", "Amazon Braket, Microsoft Azure Quantum"],
+          ["Hardware vendor platform", "The maker runs its own devices and SDK", "IBM's quantum cloud (Qiskit), Quantinuum Nexus"],
+          ["Cloud marketplace", "A general cloud provider offers devices from several makers", "Amazon Braket (AQT, IonQ, IQM, QuEra, Rigetti), Microsoft Azure Quantum (IonQ, Pasqal, Quantinuum, Rigetti)"],
           ["Dedicated or on-premises systems", "A machine installed at a customer site or reserved for one organisation", "National labs, universities, some companies"],
           ["Simulators as a service", "Large classical simulators, often GPU-based", "Offered by most platforms"],
         ],
@@ -86,8 +86,11 @@ export const quantumCloudComputing: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum SDK", href: "/dictionary/quantum-sdk" },
   ],
   sources: [
-    { label: "IBM Quantum, Amazon Braket and Azure Quantum documentation", note: "Not opened for this page; service names cited from memory. Check current offerings and prices on the providers' own pages." },
-    { label: "A. Broadbent, J. Fitzsimons and E. Kashefi, “Universal blind quantum computation” (2009)", note: "Cited from memory." },
+    { label: "IBM, “IBM Makes Quantum Computing Available on IBM Cloud to Accelerate Innovation” (press release, 4 May 2016)", note: "Opened 12 Dec 2026. A processor of five superconducting qubits made available through the IBM Cloud.", href: "https://uk.newsroom.ibm.com/2016-May-04-IBM-Makes-Quantum-Computing-Available-on-IBM-Cloud-to-Accelerate-Innovation" },
+    { label: "Amazon Web Services, Amazon Braket hardware providers page", note: "Opened 12 Dec 2026. Lists AQT, IonQ, IQM, QuEra and Rigetti as hardware providers.", href: "https://aws.amazon.com/braket/hardware-providers/" },
+    { label: "Microsoft Learn, “Quantum computing providers on Azure Quantum”", note: "Opened 12 Dec 2026. Lists IonQ, Pasqal, Quantinuum and Rigetti hardware, with Quantum Circuits marked as coming soon.", href: "https://learn.microsoft.com/en-us/azure/quantum/qc-target-list" },
+    { label: "Quantinuum, Nexus product page", note: "Opened 12 Dec 2026. Its Nexus Console runs jobs on Quantinuum hardware and emulators from the cloud.", href: "https://www.quantinuum.com/products-solutions/nexus" },
+    { label: "A. Broadbent, J. Fitzsimons and E. Kashefi, “Universal blind quantum computation”, arXiv:0807.4154 (FOCS 2009, pp. 517–526)", note: "Opened 12 Dec 2026. A client who can only prepare single qubits runs a computation on a quantum server while the inputs, outputs and computation remain private.", href: "https://arxiv.org/abs/0807.4154" },
     { label: "QuantumAtlas worked-example check", note: "Arithmetic recomputed on 8 December 2026; prices are placeholders." },
   ],
 };

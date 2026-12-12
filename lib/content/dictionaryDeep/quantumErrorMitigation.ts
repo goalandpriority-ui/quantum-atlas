@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026. Measured values in the examples are illustrative.
 export const quantumErrorMitigation: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   useCases: [
     "Estimating energies and other expectation values on noisy hardware, for example in variational algorithms",
     "Stretching the useful depth of circuits on processors that cannot yet run error correction",
@@ -105,11 +105,12 @@ export const quantumErrorMitigation: Partial<DictionaryTerm> = {
     { label: "Dictionary: Pauli errors", href: "/dictionary/pauli-errors" },
   ],
   sources: [
+    { label: "W. J. Huggins et al., “Virtual Distillation for Quantum Error Mitigation”, arXiv:2011.07064 (Physical Review X 11, 041036, 2021)", note: "Opened 12 Dec 2026. Mitigates errors by entangling and measuring M copies of a noisy state.", href: "https://arxiv.org/abs/2011.07064" },
+    { label: "B. Koczor, “Exponential Error Suppression for Near-Term Quantum Devices”, arXiv:2011.05942 (Physical Review X 11, 031057, 2021)", note: "Opened 12 Dec 2026. The error is suppressed exponentially as Qⁿ with the number of copies n, where Q < 1.", href: "https://arxiv.org/abs/2011.05942" },
+    { label: "S. Endo, S. C. Benjamin and Y. Li, “Practical Quantum Error Mitigation for Near-Future Applications”, arXiv:1712.09271 (Physical Review X 8, 031027, 2018)", note: "Opened 12 Dec 2026. Builds on error extrapolation and quasi-probability decomposition.", href: "https://arxiv.org/abs/1712.09271" },
     { label: "K. Temme, S. Bravyi and J. M. Gambetta, “Error mitigation for short-depth quantum circuits” (2017)", note: "", href: "/research/temme-error-mitigation-short-depth-2017" },
     { label: "Y. Kim et al., “Evidence for the utility of quantum computing before fault tolerance” (2023)", note: "", href: "/research/kim-utility-before-fault-tolerance-2023" },
     { label: "Y. Quek et al., “Exponentially tighter bounds on limitations of quantum error mitigation” (2024)", note: "", href: "/research/quek-limits-of-error-mitigation-2024" },
-    { label: "W. J. Huggins et al., “Virtual distillation for quantum error mitigation” (2021); B. Koczor, “Exponential error suppression for near-term quantum devices” (2021)", note: "Cited from memory." },
-    { label: "S. Endo, S. C. Benjamin and Y. Li, “Practical quantum error mitigation for near-future applications” (2018)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };
