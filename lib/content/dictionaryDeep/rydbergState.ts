@@ -1,8 +1,8 @@
 import type { DictionaryTerm } from "../dictionary";
 
-// Numbers recomputed with NumPy on 8 Dec 2026. The rubidium quantum defect (≈3.13 for nS states) is cited from memory.
+// Numbers recomputed with NumPy on 8 Dec 2026. Rubidium nS quantum defect (≈3.13) and ionization energy from Mack et al. (2011); Ry and a₀ from the NIST CODATA 2022 wallet card.
 export const rydbergState: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "An atom with one electron far from home",
@@ -31,20 +31,20 @@ export const rydbergState: Partial<DictionaryTerm> = {
           ["Binding energy", "n⁻²", "Easy to ionise with small fields"],
           ["Level spacing", "n⁻³", "Neighbouring levels tens of GHz apart, reachable with microwaves"],
           ["Transition dipole between neighbours", "n²", "Strong coupling to microwaves and to each other"],
-          ["Radiative lifetime", "n³", "Tens to hundreds of µs; shortened by blackbody radiation at room temperature"],
+          ["Radiative lifetime", "n³", "Longer than about 50 µs at room temperature for n above 50, blackbody effects included"],
           ["Polarisability", "n⁷", "Very sensitive to stray electric fields"],
-          ["Van der Waals coefficient C₆", "n¹¹", "Interactions over several µm"],
+          ["Van der Waals coefficient C₆", "n¹¹", "Interactions reach micrometres (crossover near 9.5 µm for the 100s state)"],
         ],
-        caption: "Standard scaling laws for alkali Rydberg atoms (see Gallagher's textbook, cited from memory).",
+        caption: "Lifetime, dipole and van der Waals scalings from Saffman, Walker and Mølmer (2010); radius, binding energy and spacing follow from E = −Ry/n*².",
       },
     },
     {
       h: "Using Rydberg states in practice",
       list: [
-        "Excitation: usually two lasers via an intermediate level (for rubidium, about 780 nm then 480 nm), or a single ultraviolet laser; cited from memory.",
+        "Excitation: usually two lasers via an intermediate level (for rubidium, 780 nm to the 5p₃/₂ level, then light near 480 nm).",
         "Gate error from decay: the atom must spend as little time as possible in the Rydberg state, so gates are fast compared with the lifetime.",
         "Field control: electrodes cancel stray electric fields, because the large polarisability shifts the levels.",
-        "Choice of n: higher n gives stronger interactions but more field sensitivity and, with blackbody radiation, not always longer effective lifetimes. Experiments pick a compromise, often n of 50–80.",
+        "Choice of n: higher n gives stronger interactions but more field sensitivity and, with blackbody radiation, not always longer effective lifetimes. Experiments pick a compromise; the Saffman review works through examples at n = 50 and n = 100.",
         "Beyond computing: Rydberg atoms are used as sensitive electric-field and microwave sensors, and in quantum simulation of spin models.",
       ],
     },
@@ -102,10 +102,11 @@ export const rydbergState: Partial<DictionaryTerm> = {
     { label: "Dictionary: neutral atom qubit", href: "/dictionary/neutral-atom-qubit" },
   ],
   sources: [
-    { label: "T. F. Gallagher, Rydberg Atoms (Cambridge University Press, 1994)", note: "Scaling laws. Cited from memory." },
+    { label: "M. Mack, F. Karlewski, H. Hattermann, S. Höckh, F. Jessen, D. Cano and J. Fortágh, “Measurement of absolute transition frequencies of ⁸⁷Rb to nS and nD Rydberg states by means of electromagnetically induced transparency”, arXiv:1103.6221 (Physical Review A 83, 052515, 2011)", note: "Opened 12 Dec 2026. Table I gives the ⁸⁷Rb nS₁/₂ quantum defect δ₀ = 3.131 180 7(8) with δ₂ = 0.178 7(2); Table II gives the ionization energy as 1 010.029 164 6 THz (33 690.946 44 cm⁻¹), about 4.18 eV.", href: "https://arxiv.org/abs/1103.6221" },
+    { label: "M. Saffman, T. G. Walker and K. Mølmer, “Quantum information with Rydberg atoms”, arXiv:0909.4777 (Reviews of Modern Physics 82, 2313, 2010)", note: "Opened 12 Dec 2026. Radiative lifetimes scale as n³ and van der Waals interactions as about n¹¹; dipole matrix elements are of order 0.5–1.5 n²a₀; for n above 50, lifetimes exceed about 50 µs at room temperature with blackbody effects included; the crossover length for the 100s state is about 9.5 µm; worked examples at n = 50 and n = 100.", href: "https://arxiv.org/abs/0909.4777" },
+    { label: "NIST, CODATA internationally recommended 2022 values of the fundamental physical constants (wallet card)", note: "Opened 12 Dec 2026. Rydberg frequency cR∞ = 3.289 841 960 2500(36) × 10¹⁵ Hz, Planck constant h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ and Bohr radius a₀ = 5.291 772 105 44(82) × 10⁻¹¹ m; QuantumAtlas derived Ry = h·cR∞ ≈ 13.606 eV from these.", href: "https://pml.nist.gov/cuu/pdf/wallet_2022.pdf" },
     { label: "D. Jaksch et al., “Fast quantum gates for neutral atoms” (2000)", note: "", href: "/research/jaksch-fast-gates-neutral-atoms-2000" },
     { label: "S. J. Evered et al., “High-fidelity parallel entangling gates on a neutral-atom quantum computer” (2023)", note: "", href: "/research/evered-parallel-entangling-gates-atoms-2023" },
-    { label: "M. Saffman, T. G. Walker and K. Mølmer, “Quantum information with Rydberg atoms” (2010)", note: "Review. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

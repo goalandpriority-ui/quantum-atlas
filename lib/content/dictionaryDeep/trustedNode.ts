@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const trustedNode: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Relaying keys by hand-off",
@@ -19,7 +19,7 @@ export const trustedNode: Partial<DictionaryTerm> = {
     {
       h: "Why networks use them anyway",
       p: [
-        "Fibre loss limits direct QKD to a few hundred kilometres, and quantum repeaters are not ready. Trusted nodes are the only way to run QKD over national distances today. China's Beijing–Shanghai backbone, roughly 2,000 km with around 30 trusted relay stations, and its connection to the Micius satellite are the best-known example (cited from memory). Satellites can also act as trusted nodes: a satellite that does QKD with two ground stations can combine the two keys and let them share one, but the satellite knows that key too.",
+        "Fibre loss limits direct QKD to a few hundred kilometres, and quantum repeaters are not ready. Trusted nodes are the only way to run QKD over national distances today. China's network is the best-known example: Chen and colleagues (2021) describe a fibre network of more than 2,000 km, built from more than 700 fibre QKD links on a trusted-relay structure and joined by two satellite-to-ground links, serving users up to 4,600 km apart. Satellites can also act as trusted nodes: a satellite that does QKD with two ground stations can combine the two keys and let them share one, but the satellite knows that key too.",
       ],
     },
     {
@@ -47,7 +47,7 @@ export const trustedNode: Partial<DictionaryTerm> = {
     {
       h: "Critiques",
       p: [
-        "Security agencies in several countries have pointed out that trusted nodes bring back exactly the insider and physical-access risks that QKD was meant to remove, while adding cost and hardware that is hard to certify (cited from memory of published agency positions; check current guidance). Supporters argue that the stations are easier to guard than the whole fibre route, and that combining QKD with classical encryption gives defence in depth.",
+        "A 2024 joint position paper from the French, German, Dutch and Swedish security authorities points out that long fibre QKD links need trusted nodes, so end-to-end security cannot be achieved over long distances, and that satellites act as trusted nodes in most current systems. It adds that QKD has very large life-cycle costs and still lacks recognised evaluation methods, and it gives priority to migrating to post-quantum cryptography. The UK NCSC likewise does not support QKD for government or military use. Supporters argue that the stations are easier to guard than the whole fibre route, and that combining QKD with classical encryption gives defence in depth.",
       ],
     },
   ],
@@ -105,9 +105,11 @@ export const trustedNode: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum repeater", href: "/dictionary/quantum-repeater" },
   ],
   sources: [
-    { label: "Y.-A. Chen et al., “An integrated space-to-ground quantum communication network over 4,600 kilometres” (2021)", note: "Beijing–Shanghai backbone and satellite links. Cited from memory." },
+    { label: "Y.-A. Chen et al., “An integrated space-to-ground quantum communication network over 4,600 kilometres”, Nature 589, 214–219 (2021), RePEc record", note: "Opened 12 Dec 2026. A fibre network of more than 2,000 km with more than 700 fibre QKD links, built on a trusted-relay structure and joined by two satellite-to-ground links, serving users up to 4,600 km apart.", href: "https://ideas.repec.org/a/nat/nature/v589y2021i7841d10.1038_s41586-020-03093-8.html" },
+    { label: "ANSSI, BSI, NLNCSA and the Swedish Armed Forces, “Position paper on quantum key distribution” (2024)", note: "Opened 12 Dec 2026. Long fibre QKD needs trusted nodes, so end-to-end security cannot be achieved over long distances; satellites act as trusted nodes in most current systems; QKD carries very large life-cycle costs and still lacks recognised evaluation methods; the priority should be migrating to post-quantum cryptography, in hybrid solutions where needed.", href: "https://cyber.gouv.fr/en/publications/jointly-led-international-publications/position-paper-on-quantum-key-distribution/" },
+    { label: "UK National Cyber Security Centre, “Quantum security technologies” (white paper)", note: "Opened 12 Dec 2026. The NCSC will not support QKD for government or military use and recommends post-quantum cryptography as the primary mitigation; it notes that QKD provides no authentication and needs specialised hardware.", href: "https://www.ncsc.gov.uk/whitepaper/quantum-security-technologies" },
+    { label: "J. Yin et al., “Satellite-based entanglement distribution over 1200 kilometers”, arXiv:1707.01339 (Science 356, 1140–1144, 2017)", note: "Opened 12 Dec 2026. Entangled photon pairs sent by two satellite-to-ground downlinks to two locations 1,203 km apart.", href: "https://arxiv.org/abs/1707.01339" },
     { label: "S. Wehner, D. Elkouss and R. Hanson, “Quantum internet: A vision for the road ahead” (2018)", note: "Trusted-repeater stage.", href: "/research/wehner-quantum-internet-vision-2018" },
-    { label: "National cybersecurity agency positions on QKD", note: "Not opened for this page; check your agency's current guidance." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

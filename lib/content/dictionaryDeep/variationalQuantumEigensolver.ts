@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed in Python on 8 Dec 2026. The Hamiltonians in the examples are toy models.
 export const variationalQuantumEigensolver: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Guess, measure, adjust",
@@ -100,9 +100,10 @@ export const variationalQuantumEigensolver: Partial<DictionaryTerm> = {
     { label: "Dictionary: barren plateau", href: "/dictionary/barren-plateau" },
   ],
   sources: [
+    { label: "K. Mitarai, M. Negoro, M. Kitagawa and K. Fujii, “Quantum circuit learning”, arXiv:1803.00745 (Physical Review A 98, 032309, 2018)", note: "Opened 12 Dec 2026. Eq. (3) obtains the gradient with respect to a rotation angle from the expectation values at shifts of ±π/2, as (⟨B⟩⁺ − ⟨B⟩⁻)/2.", href: "https://arxiv.org/abs/1803.00745" },
+    { label: "M. Schuld, V. Bergholm, C. Gogolin, J. Izaac and N. Killoran, “Evaluating analytic gradients on quantum hardware”, arXiv:1811.11184 (Physical Review A 99, 032331, 2019)", note: "Opened 12 Dec 2026. Gives exact gradients by running the same circuit twice with a single gate parameter shifted, and extends the rule to more gate types.", href: "https://arxiv.org/abs/1811.11184" },
     { label: "A. Peruzzo et al., “A variational eigenvalue solver on a photonic quantum processor” (2014)", note: "", href: "/research/peruzzo-variational-eigensolver-2014" },
     { label: "A. Kandala et al., “Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets” (2017)", note: "", href: "/research/kandala-hardware-efficient-vqe-2017" },
-    { label: "K. Mitarai et al. (2018) and M. Schuld et al. (2019), parameter-shift gradients", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Energies, gradients and shot counts recomputed in Python on 8 December 2026." },
   ],
 };

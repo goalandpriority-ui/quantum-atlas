@@ -1,8 +1,8 @@
 import type { DictionaryTerm } from "../dictionary";
 
-// Numbers recomputed with NumPy on 8 Dec 2026 (constants from memory).
+// Numbers recomputed with NumPy on 8 Dec 2026, using e, ε₀, u and ħ from the NIST CODATA 2022 wallet card.
 export const trappedIonQubit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Atoms held by electric fields",
@@ -16,24 +16,24 @@ export const trappedIonQubit: Partial<DictionaryTerm> = {
       table: {
         head: ["Encoding", "Levels", "Typical splitting", "Notes"],
         rows: [
-          ["Hyperfine", "Two hyperfine levels of the ground state", "About 1–13 GHz, set by the atom", "Very long coherence; driven by microwaves or Raman laser pairs"],
-          ["Optical", "Ground state and a long-lived excited state", "Hundreds of THz", "Driven by one narrow laser; limited by excited-state lifetime (around a second for Ca-40)"],
-          ["Zeeman", "Magnetic sublevels", "MHz, set by the field", "Simple but sensitive to magnetic noise"],
+          ["Hyperfine", "Two hyperfine levels of the ground state", "About 1–10 GHz (typical)", "Very long coherence; driven by microwaves or Raman laser pairs"],
+          ["Optical", "Ground state and a long-lived excited state", "Hundreds of THz", "Driven by one narrow laser; limited by the excited-state lifetime, typically one to tens of seconds"],
+          ["Zeeman", "Magnetic sublevels", "About 1–10 MHz, set by the field", "Simple but sensitive to magnetic noise"],
         ],
-        caption: "Typical ranges cited from memory.",
+        caption: "Typical ranges from Bruzewicz and colleagues (2019), Fig. 3.",
       },
     },
     {
       h: "Gates, readout and scaling",
       p: [
         "Cirac and Zoller proposed the first ion gate in 1995. Most machines now use the Mølmer–Sørensen gate, which entangles ions through their shared motion without needing the motion cooled to its ground state. Readout uses state-dependent fluorescence: a laser makes one qubit state scatter many photons and the other stay dark, giving high readout fidelity.",
-        "The main limits are speed and scaling. Two-qubit gates typically take tens to hundreds of microseconds, roughly a thousand times slower than superconducting gates, and long chains become crowded with vibrational modes. The quantum charge-coupled device (QCCD) design proposed by Kielpinski, Monroe and Wineland in 2002 shuttles ions between zones of a segmented trap; other routes link separate traps with photons.",
+        "The main limits are speed and scaling. Two-qubit gates typically take about 10–100 microseconds, roughly a thousand times slower than superconducting gates, and long chains become crowded with vibrational modes. The quantum charge-coupled device (QCCD) design proposed by Kielpinski, Monroe and Wineland in 2002 shuttles ions between zones of a segmented trap; other routes link separate traps with photons.",
       ],
     },
     {
       h: "Strengths and weaknesses",
       list: [
-        "Identical qubits and very long coherence times (seconds or longer for hyperfine qubits, cited from memory).",
+        "Identical qubits and very long coherence times: about 50 s for hyperfine qubits without dynamical decoupling, and up to about 600 s with it (Bruzewicz and colleagues, 2019).",
         "Some of the highest reported gate and readout fidelities of any platform.",
         "All-to-all connectivity within a chain, so no SWAP routing is needed there.",
         "Slow gates and shuttling, which lengthen run times for deep circuits.",
@@ -85,10 +85,11 @@ export const trappedIonQubit: Partial<DictionaryTerm> = {
     { label: "Dictionary: gate fidelity", href: "/dictionary/gate-fidelity" },
   ],
   sources: [
+    { label: "C. D. Bruzewicz, J. Chiaverini, R. McConnell and J. M. Sage, “Trapped-ion quantum computing: progress and challenges”, arXiv:1904.04178 (Applied Physics Reviews 6, 2019)", note: "Opened 12 Dec 2026. Fig. 3 gives typical splittings: hyperfine about 1–10 GHz, Zeeman about 1–10 MHz, optical 100–1000 THz with excited-state lifetimes typically one to tens of seconds; Sec. I A puts two-qubit gate times at about 10–100 µs; Sec. I D reports hyperfine-qubit coherence of about 50 s without dynamical decoupling and up to about 600 s with it.", href: "https://arxiv.org/abs/1904.04178" },
+    { label: "NIST, CODATA internationally recommended 2022 values of the fundamental physical constants (wallet card)", note: "Opened 12 Dec 2026. Elementary charge e = 1.602 176 634 × 10⁻¹⁹ C, electric constant ε₀ = 8.854 187 8188(14) × 10⁻¹² F m⁻¹, atomic mass constant u = 1.660 539 068 92(52) × 10⁻²⁷ kg and reduced Planck constant ħ = 1.054 571 817 × 10⁻³⁴ J s.", href: "https://pml.nist.gov/cuu/pdf/wallet_2022.pdf" },
     { label: "J. I. Cirac and P. Zoller, “Quantum computations with cold trapped ions” (1995)", note: "First proposal.", href: "/research/cirac-zoller-trapped-ions-1995" },
     { label: "K. Mølmer and A. Sørensen, “Multiparticle entanglement of hot trapped ions” (1999)", note: "The standard ion gate.", href: "/research/molmer-sorensen-hot-ions-1999" },
     { label: "D. Kielpinski, C. Monroe and D. J. Wineland, “Architecture for a large-scale ion-trap quantum computer” (2002)", note: "QCCD.", href: "/research/kielpinski-ion-trap-architecture-2002" },
-    { label: "C. D. Bruzewicz et al., “Trapped-ion quantum computing: progress and challenges,” Applied Physics Reviews 6 (2019)", note: "Typical parameters. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Ion spacing and timing recomputed in NumPy on 8 December 2026." },
   ],
 };
