@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const leakageError: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Falling out of the qubit",
@@ -27,7 +27,7 @@ export const leakageError: Partial<DictionaryTerm> = {
     {
       h: "Measuring leakage",
       p: [
-        "A three-state readout that distinguishes |2⟩ from |1⟩ gives a direct count. Without one, leakage can be estimated from randomized benchmarking: if the population in the computational subspace is tracked, it decays to a plateau rather than staying constant. Fitting p(m) = A + Bλᵐ to that population gives an average leakage rate per gate (Wood and Gambetta's method, cited from memory).",
+        "A three-state readout that distinguishes |2⟩ from |1⟩ gives a direct count. Without one, leakage can be estimated from randomized benchmarking: if the population in the computational subspace is tracked, it decays to a plateau rather than staying constant. Fitting p(m) = A + Bλᵐ to that population gives an average leakage rate per gate (the leakage randomized benchmarking method of Wood and Gambetta).",
       ],
       formula: [
         "computational-subspace population:  p(m) = A + B λᵐ",
@@ -88,9 +88,9 @@ export const leakageError: Partial<DictionaryTerm> = {
     { label: "Dictionary: transmon", href: "/dictionary/transmon" },
   ],
   sources: [
-    { label: "C. J. Wood and J. M. Gambetta, “Quantification and characterization of leakage errors” (2018)", note: "Leakage RB. Cited from memory." },
-    { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits” (2009)", note: "DRAG. Cited from memory." },
-    { label: "Y. Wu, S. Kolkowitz, S. Puri and J. D. Thompson, “Erasure conversion for fault-tolerant quantum computing in alkaline earth Rydberg atom arrays” (2022)", note: "Cited from memory." },
+    { label: "C. J. Wood and J. M. Gambetta, “Quantification and characterization of leakage errors”, arXiv:1704.03081 (Physical Review A 97, 032306, 2018)", note: "Opened 12 Dec 2026. Leakage randomized benchmarking: the computational-subspace population is fitted to p(m) = A + Bλ₁ᵐ, giving leakage rate L₁ = (1 − A)(1 − λ₁) and seepage rate L₂ = A(1 − λ₁).", href: "https://arxiv.org/abs/1704.03081" },
+    { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits”, arXiv:0901.0534 (Physical Review Letters 103, 110501, 2009)", note: "Opened 12 Dec 2026. DRAG: a second control proportional to the time derivative of the first cancels leakage to the third level, cutting the gate error by about an order of magnitude.", href: "https://arxiv.org/abs/0901.0534" },
+    { label: "Y. Wu, S. Kolkowitz, S. Puri and J. D. Thompson, “Erasure conversion for fault-tolerant quantum computing in alkaline earth Rydberg atom arrays”, arXiv:2201.03540 (Nature Communications, 2022)", note: "Opened 12 Dec 2026. Proposal with ¹⁷¹Yb: about 98% of errors converted to detectable erasures, raising the surface-code threshold from 0.937% to 4.15%.", href: "https://arxiv.org/abs/2201.03540" },
     { label: "Google Quantum AI, “Quantum error correction below the surface code threshold” (2024)", note: "Uses leakage removal in each cycle.", href: "/research/google-below-threshold-2024" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026. The 35p³ formula is from Bravyi and Kitaev (2005).
 export const magicStateDistillation: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Making the one gate error correction cannot do cheaply",
@@ -33,7 +33,7 @@ export const magicStateDistillation: Partial<DictionaryTerm> = {
           ["15-to-1 (Reed–Muller)", "15 inputs, 1 output, cubic suppression", "The standard reference protocol"],
           ["Triorthogonal codes (e.g. 3k + 8 → k)", "Many outputs per batch", "Better ratio at the same suppression order"],
           ["10-to-2 and related", "Smaller codes, quadratic suppression", "Useful for early levels"],
-          ["Low-overhead factory layouts", "Distil at small code distance for early levels", "Litinski (2019) argued factories are much cheaper than earlier estimates (cited from memory)"],
+          ["Low-overhead factory layouts", "Distil at small code distance for early levels", "Litinski (2019) argued that distilling a magic state can cost less than a logical Clifford gate on full-distance qubits"],
           ["Magic state cultivation", "Grow and check a T state inside a colour code, then move it to the surface code", "Gidney et al. (2024): near-billion-to-one infidelity at 0.1% physical error with far less space-time (see the research page)"],
         ],
       },
@@ -89,10 +89,10 @@ export const magicStateDistillation: Partial<DictionaryTerm> = {
     { label: "Dictionary: fault tolerance", href: "/dictionary/fault-tolerance" },
   ],
   sources: [
+    { label: "D. Litinski, “Magic State Distillation: Not as Costly as You Think”, arXiv:1905.06903 (Quantum 3, 205, 2019)", note: "Opened 12 Dec 2026. Most qubits in a distillation protocol can use a much lower code distance; the paper argues it can cost less to distil a magic state than to perform a logical Clifford gate on full-distance logical qubits.", href: "https://arxiv.org/abs/1905.06903" },
     { label: "S. Bravyi and A. Kitaev, “Universal quantum computation with ideal Clifford gates and noisy ancillas” (2005)", note: "15-to-1 protocol, 35p³.", href: "/research/bravyi-kitaev-magic-states-2005" },
     { label: "B. Eastin and E. Knill, “Restrictions on transversal encoded quantum gate sets” (2009)", note: "", href: "/research/eastin-knill-transversal-gates-2009" },
     { label: "C. Gidney, N. Shutty and C. Jones, “Magic state cultivation” (2024)", note: "", href: "/research/gidney-magic-state-cultivation-2024" },
-    { label: "D. Litinski, “Magic state distillation: not as costly as you think” (2019)", note: "Cited from memory." },
     { label: "C. Gidney, RSA-2048 with less than a million noisy qubits (2025)", note: "", href: "/research/gidney-rsa-million-qubits-2025" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

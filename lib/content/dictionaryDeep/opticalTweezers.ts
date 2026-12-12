@@ -2,12 +2,12 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const opticalTweezers: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Holding single atoms with focused light",
       p: [
-        "An optical tweezer is a tightly focused laser beam that traps a small particle at its focus. Arthur Ashkin developed the technique for microscopic particles and living cells (he shared the 2018 Nobel Prize in Physics for it; cited from memory). In quantum computing, tweezers hold individual neutral atoms, one per trap, in arrays of hundreds to thousands of sites. Each atom is a qubit; the array pattern sets which atoms are close enough to interact.",
+        "An optical tweezer is a tightly focused laser beam that traps a small particle at its focus. Arthur Ashkin developed the technique for microscopic particles and living cells (he received half of the 2018 Nobel Prize in Physics for it). In quantum computing, tweezers hold individual neutral atoms, one per trap, in arrays of hundreds to thousands of sites. Each atom is a qubit; the array pattern sets which atoms are close enough to interact.",
         "The trap works through the light's effect on the atom's energy. For light tuned below an atomic resonance (red-detuned), the atom's energy is lowered where the light is brightest, so it is pulled towards the focus. The trap is shallow by everyday standards, around a millikelvin deep, so atoms must first be laser-cooled to tens of microkelvin.",
       ],
       formula: [
@@ -42,7 +42,7 @@ export const opticalTweezers: Partial<DictionaryTerm> = {
     {
       h: "Limits",
       p: [
-        "Atom lifetime in the trap is limited by collisions with background gas, typically seconds to tens of seconds in good vacuum; large arrays lose an atom somewhere quite often, so continuous reloading schemes are being developed (cited from memory). Laser power limits array size, since each site needs milliwatts. Movement speed is limited by heating: move too fast and the atom gains motional energy or is lost.",
+        "Each atom stays trapped only for a limited time, so in a large array some atom is lost quite often. Norcia and colleagues showed in 2024 that reloading can keep a 1,225-site array filled for runs longer than a single atom's lifetime. Laser power limits array size, since each site needs milliwatts. Movement speed is limited by heating: move too fast and the atom gains motional energy or is lost.",
       ],
     },
   ],
@@ -90,9 +90,10 @@ export const opticalTweezers: Partial<DictionaryTerm> = {
     { label: "Dictionary: Rydberg state", href: "/dictionary/rydberg-state" },
   ],
   sources: [
+    { label: "Nobel Prize outreach, “The Nobel Prize in Physics 2018” press release", note: "Opened 12 Dec 2026. Half the prize went to Arthur Ashkin “for the optical tweezers and their application to biological systems”.", href: "https://www.nobelprize.org/prizes/physics/2018/press-release/" },
+    { label: "D. Barredo, S. de Léséleuc, V. Lienhard, T. Lahaye and A. Browaeys, “An atom-by-atom assembler of defect-free arbitrary 2D atomic arrays”, arXiv:1607.03042 (Science 354, 2016)", note: "Opened 12 Dec 2026. Up to 50 atoms in 2D arrays, rearranged one by one with a moving optical tweezer.", href: "https://arxiv.org/abs/1607.03042" },
+    { label: "M. A. Norcia et al., “Iterative assembly of ¹⁷¹Yb atom arrays with cavity-enhanced optical lattices”, arXiv:2401.16177 (2024)", note: "Opened 12 Dec 2026. Arrays of 1,225 sites filled to 99% by iterative assembly, and kept filled indefinitely by reloading, for runs longer than a single atom's lifetime.", href: "https://arxiv.org/abs/2401.16177" },
     { label: "M. Endres et al., “Atom-by-atom assembly of defect-free one-dimensional cold atom arrays” (2016)", note: "", href: "/research/endres-atom-by-atom-assembly-2016" },
-    { label: "D. Barredo et al., “An atom-by-atom assembler of defect-free arbitrary two-dimensional atomic arrays” (2016)", note: "Cited from memory." },
-    { label: "A. Ashkin et al., “Observation of a single-beam gradient force optical trap for dielectric particles” (1986)", note: "Cited from memory." },
     { label: "S. Ebadi et al., 256-atom quantum simulator (2021)", note: "", href: "/research/ebadi-256-atom-quantum-simulator-2021" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

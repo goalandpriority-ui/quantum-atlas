@@ -2,12 +2,12 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const pulseLevelControl: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Below the gate abstraction",
       p: [
-        "Every quantum gate is ultimately a shaped analogue signal: a microwave pulse for superconducting and spin qubits, a laser pulse for ions and neutral atoms. Pulse-level control means working with those signals directly, choosing their amplitude, duration, frequency, phase and envelope, rather than with named gates. Hardware teams always work at this level to calibrate gates. Some cloud platforms have offered pulse access to users for research into custom gates, faster operations and characterisation; IBM later deprecated its public pulse interface (cited from memory; check current documentation).",
+        "Every quantum gate is ultimately a shaped analogue signal: a microwave pulse for superconducting and spin qubits, a laser pulse for ions and neutral atoms. Pulse-level control means working with those signals directly, choosing their amplitude, duration, frequency, phase and envelope, rather than with named gates. Hardware teams always work at this level to calibrate gates. Some cloud platforms have offered pulse access to users for research into custom gates, faster operations and characterisation; IBM's Qiskit SDK deprecated its pulse module in version 1.3 and removed it in version 2.0.",
       ],
     },
     {
@@ -89,10 +89,10 @@ export const pulseLevelControl: Partial<DictionaryTerm> = {
     { label: "Dictionary: leakage error", href: "/dictionary/leakage-error" },
   ],
   sources: [
-    { label: "F. Motzoi et al., “Simple pulses for elimination of leakage in weakly nonlinear qubits” (2009)", note: "DRAG. Cited from memory." },
-    { label: "N. Khaneja et al., “Optimal control of coupled spin dynamics: design of NMR pulse sequences by gradient ascent algorithms” (2005)", note: "GRAPE. Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits” (2019)", note: "Cited from memory." },
-    { label: "N. Earnest, C. Tornow and D. J. Egger, “Pulse-efficient circuit transpilation for quantum applications on cross-resonance-based hardware” (2021)", note: "Cited from memory." },
+    { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits”, arXiv:0901.0534 (Physical Review Letters 103, 110501, 2009)", note: "Opened 12 Dec 2026. DRAG: a second control proportional to the time derivative of the first cancels leakage to the third level, cutting the gate error by about an order of magnitude.", href: "https://arxiv.org/abs/0901.0534" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
+    { label: "N. Earnest, C. Tornow and D. J. Egger, “Pulse-efficient circuit transpilation for quantum applications on cross-resonance-based hardware”, arXiv:2105.01063 (Physical Review Research 3, 043088, 2021)", note: "Opened 12 Dec 2026. Scaled cross-resonance pulses cut errors by up to 50% for RZZ and SU(4) gates and shortened a QAOA schedule by up to 52%.", href: "https://arxiv.org/abs/2105.01063" },
+    { label: "IBM Quantum, Qiskit SDK 2.0 release notes", note: "Opened 12 Dec 2026. “Qiskit Pulse has been completely removed in this release, following its deprecation in Qiskit v1.3.”", href: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.0" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

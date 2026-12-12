@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026. Cycle times, distances and layout factors in the examples are illustrative.
 export const latticeSurgery: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Computing with patches of code",
@@ -31,7 +31,7 @@ export const latticeSurgery: Partial<DictionaryTerm> = {
     {
       h: "From parity measurements to gates",
       p: [
-        "A logical CNOT can be built from two joint measurements and an ancilla patch. Prepare the ancilla in |+⟩, measure Z_control⊗Z_ancilla, then measure X_ancilla⊗X_target, and finally measure the ancilla in the Z basis. After Pauli corrections chosen by the three outcomes, the control and target have undergone a CNOT. More generally, any Clifford operation can be built from multi-qubit Pauli measurements, and a T gate can be applied by measuring a joint Pauli between a data qubit and a magic state. Litinski's 2019 “Game of Surface Codes” turned this into a layout language in which a computation is a sequence of Pauli product measurements on tiles of patches (cited from memory).",
+        "A logical CNOT can be built from two joint measurements and an ancilla patch. Prepare the ancilla in |+⟩, measure Z_control⊗Z_ancilla, then measure X_ancilla⊗X_target, and finally measure the ancilla in the Z basis. After Pauli corrections chosen by the three outcomes, the control and target have undergone a CNOT. More generally, any Clifford operation can be built from multi-qubit Pauli measurements, and a T gate can be applied by measuring a joint Pauli between a data qubit and a magic state. Litinski's 2019 “Game of Surface Codes” turned this into a layout language in which a computation is a sequence of Pauli product measurements on tiles of patches.",
       ],
     },
     {
@@ -115,10 +115,10 @@ export const latticeSurgery: Partial<DictionaryTerm> = {
     { label: "Dictionary: magic state distillation", href: "/dictionary/magic-state-distillation" },
   ],
   sources: [
+    { label: "D. Litinski, “A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery”, arXiv:1808.02892 (Quantum 3, 128, 2019)", note: "Opened 12 Dec 2026. Section 1.1: the only operations required for universal quantum computing are Pauli product measurements, and a π/8 rotation corresponds to a P ⊗ Z measurement involving a magic state.", href: "https://arxiv.org/abs/1808.02892" },
     { label: "C. Horsman, A. G. Fowler, S. Devitt and R. Van Meter, “Surface code quantum computing by lattice surgery” (2012)", note: "", href: "/research/horsman-lattice-surgery-2012" },
     { label: "A. G. Fowler et al., “Surface codes: towards practical large-scale quantum computation” (2012)", note: "Source of the logical-error rule of thumb.", href: "/research/fowler-surface-codes-2012" },
     { label: "C. Gidney and M. Ekerå, “How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits” (2019)", note: "", href: "/research/gidney-ekera-rsa-20-million-qubits-2019" },
-    { label: "D. Litinski, “A Game of Surface Codes” (2019)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };
