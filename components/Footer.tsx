@@ -119,6 +119,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className="text-sm leading-snug text-ink-muted hover:text-quantum transition-colors"
                   >
                     {link.label}
@@ -133,7 +134,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} QuantumAtlas. Built for curious minds.</span>
         <nav className="flex flex-wrap gap-x-4 gap-y-1">
           {legalLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-quantum transition-colors">
+            <Link key={link.href} href={link.href} prefetch={false} className="hover:text-quantum transition-colors">
               {link.label}
             </Link>
           ))}

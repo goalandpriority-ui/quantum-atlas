@@ -6,7 +6,7 @@ import { getNews } from "@/lib/newsFeeds";
 import { newsTopics, getTopic } from "@/lib/content/newsTopics";
 import { noindexRobots } from "@/lib/seo/noindex";
 
-export const revalidate = 1800;
+export const revalidate = 86400; // rebuild once a day
 export const dynamicParams = false;
 
 export function generateStaticParams() {
