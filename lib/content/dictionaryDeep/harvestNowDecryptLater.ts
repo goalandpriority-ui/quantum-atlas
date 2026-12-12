@@ -2,13 +2,13 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Arithmetic recomputed on 8 Dec 2026.
 export const harvestNowDecryptLater: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The threat in one sentence",
       p: [
         "An adversary records encrypted traffic today and stores it, planning to decrypt it once a quantum computer can break the public-key cryptography that protected it. The danger is not that a quantum computer exists now, but that data captured now may still be sensitive when one does. Anything protected by RSA or elliptic-curve key exchange, including most TLS traffic, VPN sessions and many messaging protocols, is exposed in this way unless the key exchange is replaced with a post-quantum one.",
-        "Storage is cheap and interception at internet exchange points, undersea cables or compromised servers is within reach of well-resourced actors, so security agencies treat the threat as plausible for long-lived secrets (cited from memory of public agency guidance).",
+        "Storage is cheap, and national guidance names the threat directly: the UK National Cyber Security Centre warns of an attacker collecting and storing data today and decrypting it at some point in the future.",
       ],
     },
     {
@@ -87,9 +87,9 @@ export const harvestNowDecryptLater: Partial<DictionaryTerm> = {
     { label: "Dictionary: post-quantum cryptography", href: "/dictionary/post-quantum-cryptography" },
   ],
   sources: [
+    { label: "UK National Cyber Security Centre, “Next steps in preparing for post-quantum cryptography” (version 2.0, 14 August 2024)", note: "Opened 12 Dec 2026. Names the risk of an attacker collecting and storing data today and decrypting it at some point in the future.", href: "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography" },
     { label: "M. Mosca, “Cybersecurity in an era with quantum computers: will we be ready?” IEEE Security & Privacy (2018)", note: "Mosca's inequality.", href: "/research/mosca-cybersecurity-quantum-computers-2018" },
     { label: "C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits” (2025)", note: "Resource estimate relevant to z.", href: "/research/gidney-rsa-million-qubits-2025" },
-    { label: "National cybersecurity agency guidance on quantum-safe migration", note: "Not opened for this page; check current guidance from your national agency." },
     { label: "QuantumAtlas worked-example check", note: "Arithmetic recomputed on 8 December 2026." },
   ],
 };

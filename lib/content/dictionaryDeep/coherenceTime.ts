@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const coherenceTime: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Three numbers, three experiments",
@@ -39,7 +39,7 @@ export const coherenceTime: Partial<DictionaryTerm> = {
       h: "Pitfalls when reading coherence numbers",
       list: [
         "Best qubit versus median: a chip's best T₁ can be several times its median. Ask for the distribution.",
-        "Drift over time: two-level-system defects in superconducting circuits move in frequency, so T₁ of one qubit can fluctuate by a large factor over hours (cited from memory of published T₁ time series).",
+        "Drift over time: T₁ of a superconducting qubit can fluctuate unpredictably in frequency and time, and Klimov and colleagues showed that two-level-system defects cause the largest fluctuations.",
         "Idle versus operating point: tunable qubits may have long coherence at one frequency and shorter coherence where gates are performed.",
         "Coherence is not gate quality: long T₁ with slow gates can be worse than short T₁ with fast gates. The ratio of coherence time to gate time matters more.",
         "Different platforms use different conventions (for example, trapped-ion and NV papers often quote T₂ under dynamical decoupling, which can be much longer than a bare echo).",
@@ -48,7 +48,7 @@ export const coherenceTime: Partial<DictionaryTerm> = {
     {
       h: "Typical orders of magnitude",
       p: [
-        "Superconducting qubits typically report T₁ and T₂ in the tens to hundreds of microseconds, trapped-ion and neutral-atom hyperfine qubits report T₂ from seconds upward with decoupling, and electron-spin qubits range from microseconds (T₂*) to milliseconds or longer (with decoupling). These are broad ranges from the literature, cited from memory; check the specific paper or device page for any number you plan to use.",
+        "Reported coherence times differ by orders of magnitude between platforms, and between qubits on the same chip. For any number you plan to use, take it from the specific paper or device page, and note whether it is T₁, T₂* or an echo T₂.",
       ],
     },
   ],
@@ -104,9 +104,10 @@ export const coherenceTime: Partial<DictionaryTerm> = {
     { label: "Dictionary: gate fidelity", href: "/dictionary/gate-fidelity" },
   ],
   sources: [
-    { label: "E. L. Hahn, “Spin echoes,” Physical Review (1950)", note: "Echo sequence. Cited from memory." },
-    { label: "N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields” (1950)", note: "Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits” (2019)", note: "Measurement conventions. Cited from memory." },
+    { label: "E. L. Hahn, “Spin echoes”, Physical Review 80, 580 (1950)", note: "Opened 12 Dec 2026. Abstract page: pulses applied to spins produce spontaneous echo signals at times set by the pulse sequence.", href: "https://journals.aps.org/pr/abstract/10.1103/PhysRev.80.580" },
+    { label: "The Nobel Prize in Physics 1989, summary page (nobelprize.org)", note: "Opened 12 Dec 2026. Norman F. Ramsey received half the prize “for the invention of the separated oscillatory fields method and its use in the hydrogen maser and other atomic clocks”.", href: "https://www.nobelprize.org/prizes/physics/1989/summary/" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
+    { label: "P. V. Klimov, J. Kelly, Z. Chen et al., “Fluctuations of energy-relaxation times in superconducting qubits”, arXiv:1809.01043 (Physical Review Letters 121, 090502, 2018)", note: "Opened 12 Dec 2026. T₁ fluctuates unpredictably in frequency and time; two-level-system defects cause the largest fluctuations.", href: "https://arxiv.org/abs/1809.01043" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

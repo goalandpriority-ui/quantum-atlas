@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const classicalShadow: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Measure first, decide what to estimate later",
@@ -92,9 +92,9 @@ export const classicalShadow: Partial<DictionaryTerm> = {
     { label: "Dictionary: Bell state", href: "/dictionary/bell-state" },
   ],
   sources: [
+    { label: "H.-Y. Huang, R. Kueng and J. Preskill, “Efficient estimation of Pauli observables by derandomization”, arXiv:2103.07510 (Physical Review Letters 127, 030503, 2021)", note: "Opened 12 Dec 2026. Replaces random single-qubit measurements with fixed Pauli measurements; order log L copies suffice for L low-weight Pauli observables.", href: "https://arxiv.org/abs/2103.07510" },
+    { label: "S. Chen, W. Yu, P. Zeng and S. T. Flammia, “Robust shadow estimation”, arXiv:2011.09636 (PRX Quantum 2, 030348, 2021)", note: "Opened 12 Dec 2026. Mitigates measurement noise in the Huang–Kueng–Preskill shadow protocol.", href: "https://arxiv.org/abs/2011.09636" },
     { label: "H.-Y. Huang, R. Kueng and J. Preskill, “Predicting many properties of a quantum system from very few measurements” (2020)", note: "", href: "/research/huang-classical-shadows-2020" },
-    { label: "H.-Y. Huang, R. Kueng and J. Preskill, “Efficient estimation of Pauli observables by derandomization” (2021)", note: "Cited from memory." },
-    { label: "S. Chen, W. Yu, P. Zeng and S. T. Flammia, “Robust shadow estimation” (2021)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const catQubit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A qubit with one kind of error almost switched off",
@@ -20,7 +20,7 @@ export const catQubit: Partial<DictionaryTerm> = {
     {
       h: "Why biased noise helps",
       p: [
-        "A general qubit needs a two-dimensional code like the surface code to fight both bit and phase flips. If bit flips are rare enough to ignore, a one-dimensional repetition code that corrects only phase flips is enough. A repetition code needs far fewer qubits for a given distance and only nearest-neighbour connections in a line. Proposals for cat-qubit computers estimate large savings in qubit count compared with transmon-based surface codes (cited from memory of Alice & Bob and AWS publications; these are the makers' estimates).",
+        "A general qubit needs a two-dimensional code like the surface code to fight both bit and phase flips. If bit flips are rare enough to ignore, a one-dimensional repetition code that corrects only phase flips is enough. A repetition code needs far fewer qubits for a given distance and only nearest-neighbour connections in a line. Guillaud and Mirrahimi proposed this route as hardware-efficient: with bias-preserving gates, the repetition-cat design also avoids the costly preparation and distillation of magic states.",
       ],
     },
     {
@@ -35,7 +35,7 @@ export const catQubit: Partial<DictionaryTerm> = {
     {
       h: "Who is working on them",
       p: [
-        "Alice & Bob (France) build cat qubits as their main platform, and Amazon Web Services announced a chip called Ocelot in 2025 that combines cat qubits with a repetition code (cited from memory; see the QuantumAtlas company and hardware pages). Academic groups at Yale, ENS Paris and elsewhere developed much of the underlying physics.",
+        "Amazon Web Services announced Ocelot in February 2025, a nine-qubit chip in which five qubits are cat qubits, used for a simpler form of error correction; a related paper by Putterman and colleagues concatenates cat qubits with a distance-5 repetition code. Academic groups at Yale, ENS Paris and elsewhere developed much of the underlying physics.",
       ],
     },
   ],
@@ -83,10 +83,11 @@ export const catQubit: Partial<DictionaryTerm> = {
     { label: "Dictionary: superconducting qubit", href: "/dictionary/superconducting-qubit" },
   ],
   sources: [
+    { label: "J. Guillaud and M. Mirrahimi, “Repetition cat qubits for fault-tolerant quantum computation”, arXiv:1904.09474 (Physical Review X 9, 041053, 2019)", note: "Opened 12 Dec 2026. Bit flips are suppressed exponentially with photon number; bias-preserving gates and a repetition code give protected operations without magic state distillation.", href: "https://arxiv.org/abs/1904.09474" },
+    { label: "H. Putterman, K. Noh, C. T. Hann et al., “Hardware-efficient quantum error correction via concatenated bosonic qubits”, arXiv:2409.13025", note: "Opened 12 Dec 2026. Cat qubits concatenated with a distance-5 repetition code that corrects phase flips; logical bit flips fall as photon number rises.", href: "https://arxiv.org/abs/2409.13025" },
+    { label: "MIT Technology Review, “Amazon Web Services introduces its first quantum computing chip” (27 February 2025)", note: "Opened 12 Dec 2026. Ocelot is AWS's first-generation chip: nine qubits, five of them cat qubits, used for a simpler form of error correction.", href: "https://www.technologyreview.com/2025/02/27/1112560/amazon-quantum-computing-chip-makes-its-debut/" },
     { label: "M. Mirrahimi et al., “Dynamically protected cat-qubits” (2014)", note: "", href: "/research/mirrahimi-dynamically-protected-cat-qubits-2014" },
     { label: "R. Lescanne et al., “Exponential suppression of bit-flips in a qubit encoded in an oscillator” (2020)", note: "", href: "/research/lescanne-exponential-bit-flip-suppression-2020" },
-    { label: "J. Guillaud and M. Mirrahimi, “Repetition cat qubits for fault-tolerant quantum computation” (2019)", note: "Cited from memory." },
-    { label: "AWS, Ocelot announcement (2025)", note: "Not opened for this page; cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

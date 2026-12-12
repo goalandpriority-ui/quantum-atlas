@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026. The error model in the examples is a simplified Gaussian-shift model.
 export const gkpQubit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A qubit made of a grid",
@@ -19,7 +19,7 @@ export const gkpQubit: Partial<DictionaryTerm> = {
     {
       h: "Real GKP states are finite",
       p: [
-        "Ideal combs have infinite energy. Real states replace each spike with a narrow Gaussian peak of width Δ and wrap the whole comb in a broad Gaussian envelope. Peak width is often quoted as squeezing in decibels: more squeezing means narrower peaks and fewer errors. Around 10 dB is commonly cited as a target for fault-tolerant use (cited from memory; exact targets depend on the surrounding code).",
+        "Ideal combs have infinite energy. Real states replace each spike with a narrow Gaussian peak of width Δ and wrap the whole comb in a broad Gaussian envelope. Peak width is often quoted as squeezing in decibels: more squeezing means narrower peaks and fewer errors. Fukui and colleagues (2018) noted that earlier fault-tolerant schemes needed 14.8 dB of squeezing and proposed a method needing less than 10 dB; exact targets depend on the surrounding code.",
       ],
     },
     {
@@ -34,7 +34,7 @@ export const gkpQubit: Partial<DictionaryTerm> = {
     {
       h: "Experiments",
       p: [
-        "Campagne-Ibarcq and colleagues (2020) prepared and stabilised a GKP qubit in a superconducting cavity with repeated error correction (see the research page). Sivak and colleagues (2023) reported a GKP logical qubit living about 2.3 times longer than the best unprotected qubit in the same device, with control tuned by reinforcement learning (see the research page). Trapped-ion experiments have encoded GKP states in an ion's motion, and photonic companies are developing optical GKP sources (cited from memory).",
+        "Campagne-Ibarcq and colleagues (2020) prepared and stabilised a GKP qubit in a superconducting cavity with repeated error correction (see the research page). Sivak and colleagues (2023) reported a GKP logical qubit living about 2.3 times longer than the best unprotected qubit in the same device, with control tuned by reinforcement learning (see the research page). Flühmann and colleagues (2019) encoded a GKP-type qubit in the motion of a single trapped ion, and Konno and colleagues (2024) produced a GKP state in propagating light at a telecommunication wavelength.",
       ],
     },
   ],
@@ -84,6 +84,9 @@ export const gkpQubit: Partial<DictionaryTerm> = {
     { label: "Dictionary: logical qubit", href: "/dictionary/logical-qubit" },
   ],
   sources: [
+    { label: "K. Fukui, A. Tomita, A. Okamoto and K. Fujii, “High-threshold fault-tolerant quantum computation with analog quantum error correction”, arXiv:1712.00294 (Physical Review X 8, 021054, 2018)", note: "Opened 12 Dec 2026. Earlier fault-tolerant schemes required 14.8 dB of squeezing; the proposed method relaxes this to below 10 dB.", href: "https://arxiv.org/abs/1712.00294" },
+    { label: "C. Flühmann, T. L. Nguyen, M. Marinelli, V. Negnevitsky, K. Mehta and J. P. Home, “Encoding a qubit in a trapped-ion mechanical oscillator”, arXiv:1807.01033 (Nature, 2019)", note: "Opened 12 Dec 2026. GKP-type qubit in the motion of one calcium ion; logical states prepared with 87.3% average squared fidelity.", href: "https://arxiv.org/abs/1807.01033" },
+    { label: "University of Tokyo press release on S. Konno et al., “Logical states for fault-tolerant quantum computation with propagating light”, Science (2024)", note: "Opened 12 Dec 2026. A GKP state realised in propagating light at a telecommunication wavelength, verified by homodyne measurement.", href: "https://www.t.u-tokyo.ac.jp/en/press/pr2024-01-19-001" },
     { label: "D. Gottesman, A. Kitaev and J. Preskill, “Encoding a qubit in an oscillator” (2001)", note: "", href: "/research/gottesman-kitaev-preskill-encoding-oscillator-2001" },
     { label: "P. Campagne-Ibarcq et al., “Quantum error correction of a qubit encoded in grid states of an oscillator” (2020)", note: "", href: "/research/campagne-ibarcq-gkp-error-correction-2020" },
     { label: "V. V. Sivak et al., “Real-time quantum error correction beyond break-even” (2023)", note: "", href: "/research/sivak-error-correction-beyond-break-even-2023" },

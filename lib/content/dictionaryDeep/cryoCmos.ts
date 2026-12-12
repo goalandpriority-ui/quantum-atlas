@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Arithmetic recomputed on 8 Dec 2026. Power budgets in the examples are illustrative.
 export const cryoCmos: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Control electronics moved into the cold",
@@ -18,20 +18,20 @@ export const cryoCmos: Partial<DictionaryTerm> = {
         rows: [
           ["Threshold voltage", "Increases", "Needs adjusted supply voltages or device choices"],
           ["Carrier mobility", "Increases", "Faster transistors, partly offsetting the threshold shift"],
-          ["Leakage current", "Falls sharply", "Lower static power"],
-          ["Subthreshold slope", "Steeper (saturates below some temperature)", "Better switching, enables lower voltages"],
-          ["Device mismatch", "Often worse", "Calibration and larger devices for analogue parts"],
-          ["Simulation models", "Room-temperature models fail", "Foundry models must be re-characterised at 4 K"],
+          ["Leakage current", "Very low", "Lower static power; charge can even be stored on floating gates"],
+          ["Subthreshold slope", "Steeper", "Higher on/off current ratio for digital logic"],
+          ["Device mismatch", "Reported to get worse", "Calibration and larger devices for analogue parts"],
+          ["Simulation models", "No standard cryogenic models for commercial processes", "Designers adapt and re-characterise models at 4 K"],
         ],
-        caption: "General trends reported in cryo-CMOS literature (cited from memory); details depend on the process.",
+        caption: "Trends as reported by Patra et al. (2018), and for leakage by Pauka et al. (2019); details depend on the process.",
       },
     },
     {
       h: "What has been built",
       list: [
-        "Intel's Horse Ridge controllers (from 2019) for spin qubits, operating at about 3–4 K (cited from memory).",
-        "Google's cryo-CMOS controller for transmon qubits, reported in 2019 (cited from memory).",
-        "Microsoft's Gooseberry and related cryo-CMOS work for its quantum programme (cited from memory).",
+        "Intel's Horse Ridge (announced December 2019), a control chip designed to operate at about 4 K for silicon spin and superconducting qubit systems.",
+        "A 28 nm cryogenic CMOS pulse modulator for transmon control using under 2 mW, from Bardin and colleagues (2019).",
+        "A chip of about 100,000 transistors operating near 100 mK to control many qubit gate electrodes, from Pauka, Reilly and colleagues (2019).",
         "Research chips from groups in Delft, EPFL and elsewhere for multiplexed readout and control.",
         "For spin qubits made in silicon, there is a further goal: integrating qubits and control on the same chip, possible if qubits can work at around 1 K (“hot” qubits).",
       ],
@@ -75,7 +75,7 @@ export const cryoCmos: Partial<DictionaryTerm> = {
   practice: [
     { q: "At what temperature does cryo-CMOS usually operate?", a: "Around 4 K." },
     { q: "Why not put the control electronics at the coldest stage?", a: "The cooling power there is tiny, so dissipated heat would warm the qubits." },
-    { q: "What happens to transistor leakage at 4 K?", a: "It falls sharply." },
+    { q: "What happens to transistor leakage at 4 K?", a: "It becomes very low, low enough that one design stores charge on floating gates near 100 mK." },
     { q: "Name one alternative to cryo-CMOS for reducing wiring.", a: "Multiplexing, SFQ superconducting logic, or photonic links." },
     { q: "If V is halved in P = C V² f, how does power change?", a: "It falls by four times." },
   ],
@@ -86,9 +86,10 @@ export const cryoCmos: Partial<DictionaryTerm> = {
     { label: "Dictionary: spin qubit", href: "/dictionary/spin-qubit" },
   ],
   sources: [
-    { label: "E. Charbon et al., “Cryo-CMOS for quantum computing” (IEDM 2016)", note: "Cited from memory." },
-    { label: "J. C. Bardin et al., “Design and characterization of a 28-nm bulk-CMOS cryogenic quantum controller” (2019)", note: "Google. Cited from memory." },
-    { label: "B. Patra et al., cryo-CMOS controller for spin qubits (Intel Horse Ridge, 2020)", note: "Cited from memory." },
+    { label: "B. Patra, R. M. Incandela, J. P. G. van Dijk et al. (incl. E. Charbon), “Cryo-CMOS circuits and systems for quantum computing applications”, IEEE Journal of Solid-State Circuits 53, 309 (2018), TU Delft repository copy", note: "Opened 12 Dec 2026. At 4 K: higher mobility, higher threshold voltage, steeper subthreshold slope; mismatch reported to deteriorate; no standard cryogenic models for commercial processes.", href: "https://pure.tudelft.nl/ws/portalfiles/portal/45181608/26955419_08036394.pdf" },
+    { label: "J. C. Bardin, E. Jeffrey, E. Lucero et al., “A 28nm bulk-CMOS 4-to-8GHz <2mW cryogenic pulse modulator for scalable quantum computing”, arXiv:1902.10864 (ISSCC 2019)", note: "Opened 12 Dec 2026. Cryogenic CMOS circuit optimised for transmon control, validated in quantum control experiments.", href: "https://arxiv.org/abs/1902.10864" },
+    { label: "S. J. Pauka, K. Das, R. Kalra et al., “A cryogenic interface for controlling many qubits”, arXiv:1912.01299 (2019)", note: "Opened 12 Dec 2026. About 100,000 transistors operating near 100 mK, using the low leakage of cold transistors to store charge on floating gates.", href: "https://arxiv.org/abs/1912.01299" },
+    { label: "Intel news release, “Intel introduces ‘Horse Ridge’ to enable commercially viable quantum computers” (9 December 2019)", note: "Opened 12 Dec 2026. A mixed-signal control chip in Intel 22FFL, designed to operate at about 4 kelvin, for silicon spin and superconducting qubit systems.", href: "https://download.intel.com/newsroom/2021/archive/2019-12-09-news-intel-introduces-horse-ridge-enable-commercially-viable-quantum-computers.pdf" },
     { label: "QuantumAtlas worked-example check", note: "Arithmetic recomputed on 8 December 2026; budgets are illustrative." },
   ],
 };
