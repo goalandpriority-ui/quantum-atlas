@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed in Python on 8 Dec 2026. Device parameters in the examples are illustrative.
 export const randomCircuitSampling: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   useCases: [
     "Testing whether a processor can run circuits that are hard to simulate classically",
     "Benchmarking full-system fidelity with cross-entropy benchmarking",
@@ -13,7 +13,7 @@ export const randomCircuitSampling: Partial<DictionaryTerm> = {
       h: "A task designed to be hard to fake",
       p: [
         "Random circuit sampling (RCS) is the task of producing bit strings whose statistics match the output distribution of a randomly chosen quantum circuit. The circuit is built from layers of randomly selected single-qubit gates and a fixed pattern of two-qubit gates, deep enough that the output state is spread over almost all 2ⁿ bit strings with a characteristic, highly uneven pattern of probabilities. A quantum processor runs the circuit and measures. A classical computer, as far as anyone knows, has to simulate the circuit to imitate it, at a cost that grows exponentially with the number of qubits for sufficiently deep circuits.",
-        "RCS was chosen for quantum-advantage experiments because it plays to a noisy processor's strengths: it needs no error correction, no useful algorithm and no particular input, only many qubits and good gates. Google's 2019 Sycamore experiment used it with 53 qubits and 20 cycles, and later experiments by Google and by Chinese groups used larger circuits (cited from memory). The task has no known practical use; it is a test of whether a machine can do something classical computers struggle to reproduce.",
+        "RCS was chosen for quantum-advantage experiments because it plays to a noisy processor's strengths: it needs no error correction, no useful algorithm and no particular input, only many qubits and good gates. Google's 2019 Sycamore experiment used it with 53 qubits and 20 cycles. The Zuchongzhi team in China later ran up to 56 qubits and 20 cycles (2021), and Google ran 67 qubits at 32 cycles (2023). The task has no known practical use; it is a test of whether a machine can do something classical computers struggle to reproduce.",
         "The QuantumAtlas RCS lab and its guides cover the output distribution (Porter–Thomas statistics) and cross-entropy scoring in depth. This entry looks at the fidelity budget of an RCS experiment, how many samples are needed to see a small signal, why verification is paradoxical, and what limits the claims.",
       ],
       formula: [
@@ -38,7 +38,7 @@ export const randomCircuitSampling: Partial<DictionaryTerm> = {
         head: ["Issue", "What it means"],
         rows: [
           ["Verification paradox", "The circuits where the claim matters most are the ones whose scores cannot be checked directly; confidence rests on extrapolation"],
-          ["Improving classical algorithms", "Google's 2019 paper estimated 10,000 years on a supercomputer; tensor-network groups later reported reproducing samples of comparable quality far faster (cited from memory; see the RCS lab guides)"],
+          ["Improving classical algorithms", "Google's 2019 paper estimated 10,000 years on a supercomputer. IBM researchers estimated days on the Summit supercomputer using disk storage, and Pan, Chen and Zhang produced a million samples at fidelity about 0.0037 in about 15 hours on 512 GPUs"],
           ["Noise makes it easier to fake", "Aharonov and colleagues (2023) gave a polynomial-time classical algorithm for random circuits with constant noise per gate, so noisy RCS cannot stay classically hard as systems grow unless noise falls"],
           ["No useful output", "Passing an RCS test shows control and fidelity, not the ability to solve a practical problem"],
         ],
@@ -91,9 +91,13 @@ export const randomCircuitSampling: Partial<DictionaryTerm> = {
     { label: "Classical simulation memory calculator", href: "/calculators/classical-simulation-memory-calculator" },
   ],
   sources: [
+    { label: "S. Boixo, S. V. Isakov, V. N. Smelyanskiy, R. Babbush, N. Ding, Z. Jiang, M. J. Bremner, J. M. Martinis and H. Neven, “Characterizing quantum supremacy in near-term devices”, arXiv:1608.00263 (Nature Physics, 2018)", note: "Opened 12 Dec 2026. Proposes sampling from random circuits as a supremacy test, with cross entropy approximating circuit fidelity and extrapolated beyond the simulable regime; argues about fifty superconducting qubits could suffice.", href: "https://arxiv.org/abs/1608.00263" },
+    { label: "Y. Wu et al., “Strong quantum computational advantage using a superconducting quantum processor”, arXiv:2106.14734 (Physical Review Letters 127, 180501, 2021)", note: "Opened 12 Dec 2026. Zuchongzhi, 66 working qubits; random circuit sampling with up to 56 qubits and 20 cycles, estimated at 2–3 orders of magnitude harder to simulate than the 53-qubit Sycamore task.", href: "https://arxiv.org/abs/2106.14734" },
+    { label: "A. Morvan et al., “Phase transition in random circuit sampling”, arXiv:2304.11119 (Nature, 2024)", note: "Opened 12 Dec 2026. Random circuit sampling with 67 qubits at 32 cycles, stated to be beyond existing classical supercomputers even accounting for noise.", href: "https://arxiv.org/abs/2304.11119" },
+    { label: "E. Pednault, J. A. Gunnels, G. Nannicini, L. Horesh and R. Wisnieff, “Leveraging secondary storage to simulate deep 54-qubit Sycamore circuits”, arXiv:1910.09534 (2019)", note: "Opened 12 Dec 2026. Estimates that, using disk storage on the Summit supercomputer, such circuits could be simulated with high fidelity in a matter of days.", href: "https://arxiv.org/abs/1910.09534" },
+    { label: "F. Pan, K. Chen and P. Zhang, “Solving the sampling problem of the Sycamore quantum circuits”, arXiv:2111.03011 (Physical Review Letters 129, 090502)", note: "Opened 12 Dec 2026. Tensor-network contraction produced a million bitstrings for the 53-qubit, 20-cycle circuit at fidelity about 0.0037 in about 15 hours on 512 GPUs.", href: "https://arxiv.org/abs/2111.03011" },
     { label: "F. Arute et al., “Quantum supremacy using a programmable superconducting processor” (2019)", note: "", href: "/research/arute-quantum-supremacy-2019" },
     { label: "D. Aharonov, X. Gao, Z. Landau, Y. Liu and U. Vazirani, “A polynomial-time classical algorithm for noisy random circuit sampling” (2023)", note: "", href: "/research/aharonov-noisy-random-circuit-sampling-2023" },
-    { label: "S. Boixo et al., “Characterizing quantum supremacy in near-term devices” (2018)", note: "Proposal of RCS with cross-entropy scoring. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Fidelity products, sample counts and memory recomputed in Python on 8 December 2026." },
   ],
 };
