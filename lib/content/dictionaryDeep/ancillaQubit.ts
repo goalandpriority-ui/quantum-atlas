@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Results checked by hand and with NumPy on 8 Dec 2026.
 export const ancillaQubit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Helper qubits",
@@ -67,7 +67,7 @@ export const ancillaQubit: Partial<DictionaryTerm> = {
     },
     {
       title: "Multi-controlled X with ancillas",
-      setup: "Build an X gate controlled on 5 qubits using Toffoli gates and clean ancillas (standard construction, cited from memory of Barenco et al., 1995).",
+      setup: "Build an X gate controlled on 5 qubits using Toffoli gates and clean ancillas (the standard construction with clean ancillas; see Barenco et al., 1995).",
       steps: [
         "Use n − 2 = 3 ancillas to hold partial ANDs",
         "Compute the ANDs: 3 Toffolis; final Toffoli onto the target: 1; uncompute: 3",
@@ -90,9 +90,9 @@ export const ancillaQubit: Partial<DictionaryTerm> = {
     { label: "Dictionary: phase kickback", href: "/dictionary/phase-kickback" },
   ],
   sources: [
-    { label: "C. H. Bennett, “Logical reversibility of computation” (1973)", note: "Uncomputation. Cited from memory." },
-    { label: "A. Barenco et al., “Elementary gates for quantum computation” (1995)", note: "Multi-controlled gates with ancillas. Cited from memory." },
-    { label: "R. Chao and B. W. Reichardt, “Quantum error correction with only two extra qubits” (2018)", note: "Flag qubits. Cited from memory." },
+    { label: "C. H. Bennett, “Logical reversibility of computation”, IBM Journal of Research and Development 17, 525–532 (1973)", note: "Opened 12 Dec 2026. A reversible machine saves its intermediate results, copies the output, then retraces its steps backward to dispose of the intermediate results.", href: "https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html" },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 11 Dec 2026. One-qubit gates together with the two-qubit XOR (CNOT) can build any unitary on any number of qubits; the paper counts the gates needed for Toffoli-type and other controlled gates.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "R. Chao and B. W. Reichardt, “Quantum error correction with only two extra qubits”, arXiv:1705.02329 (Physical Review Letters 121, 050502, 2018)", note: "Opened 12 Dec 2026. Adds ‘flag’ qubits that catch faults which could spread into correlated data errors, giving fault-tolerant error correction for distance-three codes with only two ancillas.", href: "https://arxiv.org/abs/1705.02329" },
     { label: "D. Gottesman and I. L. Chuang, gate teleportation (1999)", note: "", href: "/research/gottesman-chuang-teleportation-gates-1999" },
     { label: "QuantumAtlas worked-example check", note: "Results checked on 8 December 2026." },
   ],

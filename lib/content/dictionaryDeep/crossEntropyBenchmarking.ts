@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Toy example computed with NumPy on 8 Dec 2026.
 export const crossEntropyBenchmarking: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Scoring samples against ideal probabilities",
@@ -38,7 +38,7 @@ export const crossEntropyBenchmarking: Partial<DictionaryTerm> = {
     {
       h: "The verification problem",
       p: [
-        "The circuits that matter most for supremacy claims are exactly the ones whose ideal probabilities cannot be computed. Experiments therefore verify XEB on smaller or simplified circuits that can be simulated and extrapolate, relying on a fidelity model. Later classical simulations using tensor networks reproduced the 2019 sampling task with similar or higher XEB in much less time than first estimated (cited from memory), so XEB-based claims are best read with the classical-spoofing literature in mind.",
+        "The circuits that matter most for supremacy claims are exactly the ones whose ideal probabilities cannot be computed. Experiments therefore verify XEB on smaller or simplified circuits that can be simulated and extrapolate, relying on a fidelity model. Pan, Chen and Zhang later solved the 2019 sampling task with tensor networks in about 15 hours on 512 GPUs, at an estimated fidelity of about 0.0037, higher than the experiment's, against the original estimate of about 10,000 years, so XEB-based claims are best read with the classical-spoofing literature in mind.",
       ],
     },
   ],
@@ -89,9 +89,10 @@ export const crossEntropyBenchmarking: Partial<DictionaryTerm> = {
     { label: "Dictionary: randomized benchmarking", href: "/dictionary/randomized-benchmarking" },
   ],
   sources: [
+    { label: "F. Arute et al., “Quantum supremacy using a programmable superconducting processor”, Nature 574, 505–510 (2019), Google Research publication page", note: "Opened 12 Dec 2026. 53 qubits; the Sycamore processor takes about 200 seconds to sample one circuit instance a million times, which the authors estimate would take a state-of-the-art supercomputer about 10,000 years.", href: "https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/" },
+    { label: "F. Pan, K. Chen and P. Zhang, “Solving the sampling problem of the Sycamore quantum circuits”, arXiv:2111.03011 (Physical Review Letters 129, 090502)", note: "Opened 12 Dec 2026. Tensor-network contraction produced a million bitstrings for the 53-qubit, 20-cycle circuit at fidelity about 0.0037 in about 15 hours on 512 GPUs.", href: "https://arxiv.org/abs/2111.03011" },
     { label: "S. Boixo et al., “Characterizing quantum supremacy in near-term devices” (2018)", note: "XEB proposal.", href: "/research/boixo-characterizing-supremacy-2018" },
     { label: "F. Arute et al., “Quantum supremacy using a programmable superconducting processor” (2019)", note: "Linear XEB at scale.", href: "/research/arute-quantum-supremacy-2019" },
-    { label: "Tensor-network simulations of the 2019 sampling task (2021–2022)", note: "Several groups. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Toy example and products computed in NumPy on 8 December 2026." },
   ],
 };

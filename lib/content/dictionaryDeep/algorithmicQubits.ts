@@ -1,13 +1,13 @@
 import type { DictionaryTerm } from "../dictionary";
 
-// Numbers recomputed with NumPy on 8 Dec 2026. The metric definition is from memory of IonQ's published description (not opened for this page).
+// Numbers recomputed with NumPy on 8 Dec 2026. The metric definition is from IonQ's published description, opened 12 Dec 2026.
 export const algorithmicQubits: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A vendor metric for usable width",
       p: [
-        "Algorithmic qubits (#AQ) is a benchmark introduced by IonQ to describe how many qubits a machine can use in real algorithm circuits. Raw qubit count does not answer that, because noise limits how many gates can run before the result is lost. As IonQ described it (cited from memory; not opened for this page), a system has #AQ = N if it runs a set of benchmark circuits, drawn from the QED-C application-oriented benchmark suite, at widths up to N with up to N² two-qubit gates, with each circuit's result fidelity above a threshold of 1/e ≈ 0.37.",
+        "Algorithmic qubits (#AQ) is a benchmark introduced by IonQ to describe how many qubits a machine can use in real algorithm circuits. Raw qubit count does not answer that, because noise limits how many gates can run before the result is lost. In IonQ's published definition, a system has #AQ = N if it runs a set of benchmark circuits, taken from the QED-C application-oriented benchmark repository, at widths up to N with up to N² two-qubit (CX) gates, and each circuit's result fidelity, minus its statistical error, stays above a threshold of 1/e ≈ 0.37.",
         "It is a metric defined and reported by one company about its own and others' systems. Numbers quoted with it are that company's claims unless independently reproduced, and the definition has changed over time. Treat it as one view among several, not a neutral ranking.",
       ],
     },
@@ -22,7 +22,7 @@ export const algorithmicQubits: Partial<DictionaryTerm> = {
           ["Layer fidelity / EPLG", "Layers of two-qubit gates across the chip", "One layer, measured at scale", "Error per layered gate"],
           ["Logical qubits", "Error-corrected memory or gates", "Many cycles", "Number of logical qubits and their error rates"],
         ],
-        caption: "EPLG (error per layered gate) is a metric proposed by IBM researchers in 2023 (cited from memory).",
+        caption: "EPLG (error per layered gate) was proposed by McKay and colleagues in 2023 and measured on IBM processors.",
       },
     },
     {
@@ -86,7 +86,7 @@ export const algorithmicQubits: Partial<DictionaryTerm> = {
   ],
   practice: [
     { q: "Who introduced the algorithmic qubits metric?", a: "IonQ." },
-    { q: "What is the fidelity threshold used for passing?", a: "1/e, about 0.37 (as described by IonQ; cited from memory)." },
+    { q: "What is the fidelity threshold used for passing?", a: "1/e, about 0.37, according to IonQ's published definition." },
     { q: "How many two-qubit gates are allowed at #AQ = 30?", a: "Up to 900." },
     { q: "Is #AQ an independent standard?", a: "No. It is a vendor-defined metric; claims made with it should be treated as the vendor's claims." },
     { q: "Why does #AQ require rapidly falling error rates?", a: "The gate budget grows as N², so the allowed error per gate falls roughly as 1/N²." },
@@ -98,8 +98,9 @@ export const algorithmicQubits: Partial<DictionaryTerm> = {
     { label: "Dictionary: circuit depth", href: "/dictionary/circuit-depth" },
   ],
   sources: [
-    { label: "IonQ, description of the algorithmic qubits metric", note: "Not opened for this page; definition cited from memory. Check IonQ's current documentation." },
-    { label: "T. Lubinski et al., “Application-oriented performance benchmarks for quantum computing” (QED-C, 2021)", note: "Benchmark suite. Cited from memory." },
+    { label: "IonQ, “Algorithmic Qubits: A Better Single-Number Metric” (IonQ resources page, last updated 23 January 2025)", note: "Opened 12 Dec 2026. #AQ = N when every benchmark circuit, taken from the QED-C repository, has width at most N and at most N² CX gates, and its classical fidelity minus statistical error exceeds the threshold t = 1/e ≈ 0.37.", href: "https://ionq.com/resources/algorithmic-qubits-a-better-single-number-metric" },
+    { label: "T. Lubinski, S. Johri, P. Varosy et al., “Application-oriented performance benchmarks for quantum computing”, arXiv:2110.03137 (IEEE Transactions on Quantum Engineering, 2023)", note: "Opened 12 Dec 2026. Open-source suite that maps result fidelity as a function of circuit width and depth across many algorithms.", href: "https://arxiv.org/abs/2110.03137" },
+    { label: "D. C. McKay, I. Hincks, E. J. Pritchett, M. Carroll, L. C. G. Govia and S. T. Merkel, “Benchmarking quantum processor performance at scale”, arXiv:2311.05933 (2023)", note: "Opened 12 Dec 2026. Defines error per layered gate (EPLG) from layer fidelity on a connected chain of two-qubit gates; reports EPLG at N = 80 on two IBM processors.", href: "https://arxiv.org/abs/2311.05933" },
     { label: "A. W. Cross et al., “Validating quantum computers using randomized model circuits” (2019)", note: "Quantum volume, for comparison.", href: "/research/cross-quantum-volume-2019" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

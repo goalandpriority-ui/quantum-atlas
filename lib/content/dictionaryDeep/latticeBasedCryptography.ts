@@ -1,8 +1,8 @@
 import type { DictionaryTerm } from "../dictionary";
 
-// Toy LWE example computed with NumPy on 8 Dec 2026. Real parameter values are from memory of FIPS 203 (not opened for this page).
+// Toy LWE example computed with NumPy on 8 Dec 2026. Real parameter values are from FIPS 203, opened 12 Dec 2026.
 export const latticeBasedCryptography: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Hiding a secret with small errors",
@@ -20,13 +20,13 @@ export const latticeBasedCryptography: Partial<DictionaryTerm> = {
     {
       h: "From LWE to ML-KEM",
       p: [
-        "Plain LWE needs large matrices. Ring-LWE and module-LWE add algebraic structure (polynomials modulo xⁿ + 1) so that a whole matrix is described by a few polynomials, shrinking keys and speeding up arithmetic with the number-theoretic transform. ML-KEM (FIPS 203) uses module-LWE with polynomials of degree 256 and modulus q = 3329 (from memory of the standard); its three parameter sets differ in the module rank, which sets the security level. ML-DSA (FIPS 204) and Falcon use related lattice problems for signatures.",
+        "Plain LWE needs large matrices. Ring-LWE and module-LWE add algebraic structure (polynomials modulo xⁿ + 1) so that a whole matrix is described by a few polynomials, shrinking keys and speeding up arithmetic with the number-theoretic transform. ML-KEM (FIPS 203) uses module-LWE with polynomials of degree 256 and modulus q = 3329; its three parameter sets differ in the module rank, which sets the security level. ML-DSA (FIPS 204) and Falcon use related lattice problems for signatures.",
       ],
     },
     {
       h: "Why quantum computers are not expected to break it",
       p: [
-        "Shor's algorithm exploits periodic structure in factoring and discrete logarithms. Lattice problems do not have that structure in any known useful way. The best known attacks, classical or quantum, use lattice reduction (such as the BKZ algorithm) and sieving, and quantum versions give only modest improvements in the exponent. Parameters are chosen so that even these improved attacks remain far out of reach. That is a belief based on decades of study, not a proof; a 2024 preprint claiming a quantum algorithm for LWE was found to contain an error within days (cited from memory), which shows both the scrutiny and the uncertainty.",
+        "Shor's algorithm exploits periodic structure in factoring and discrete logarithms. Lattice problems do not have that structure in any known useful way. The best known attacks, classical or quantum, use lattice reduction (such as the BKZ algorithm) and sieving, and quantum versions give only modest improvements in the exponent. Parameters are chosen so that even these improved attacks remain far out of reach. That is a belief based on decades of study, not a proof; a 2024 preprint claiming a quantum algorithm for LWE was found within about a week to contain a bug that its author could not fix, which shows both the scrutiny and the uncertainty.",
       ],
     },
     {
@@ -85,9 +85,10 @@ export const latticeBasedCryptography: Partial<DictionaryTerm> = {
     { label: "Dictionary: harvest now, decrypt later", href: "/dictionary/harvest-now-decrypt-later" },
   ],
   sources: [
-    { label: "O. Regev, “On lattices, learning with errors, random linear codes, and cryptography” (2005; JACM 2009)", note: "Cited from memory." },
-    { label: "V. Lyubashevsky, C. Peikert and O. Regev, “On ideal lattices and learning with errors over rings” (2010)", note: "Ring-LWE. Cited from memory." },
-    { label: "NIST FIPS 203, ML-KEM (2024)", note: "Parameters n = 256, q = 3329. Not opened for this page; cited from memory." },
+    { label: "O. Regev, “On lattices, learning with errors, random linear codes, and cryptography”, arXiv:2401.03703", note: "Opened 12 Dec 2026. Quantum reduction from worst-case lattice problems (GapSVP, SIVP) to the learning with errors problem, and a public-key cryptosystem based on it.", href: "https://arxiv.org/abs/2401.03703" },
+    { label: "V. Lyubashevsky, C. Peikert and O. Regev, “On ideal lattices and learning with errors over rings”, IACR ePrint 2012/230 (full version of the EUROCRYPT 2010 paper)", note: "Opened 12 Dec 2026. Introduces ring-LWE and shows it is pseudorandom if worst-case ideal-lattice problems are hard for quantum algorithms.", href: "https://eprint.iacr.org/2012/230" },
+    { label: "NIST, FIPS 203, “Module-Lattice-Based Key-Encapsulation Mechanism Standard” (13 August 2024)", note: "Opened 12 Dec 2026. n = 256 and q = 3329 throughout; parameter sets ML-KEM-512, -768 and -1024 with module rank k ∈ {2, 3, 4}; derived from round-three CRYSTALS-KYBER.", href: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf" },
+    { label: "Y. Chen, “Quantum algorithms for lattice problems”, IACR ePrint 2024/555", note: "Opened 12 Dec 2026. Posted 10 April 2024; the author's note of 18 April says Step 9 contains a bug he does not know how to fix, so the claimed polynomial-time quantum algorithm for LWE no longer holds.", href: "https://eprint.iacr.org/2024/555" },
     { label: "QuantumAtlas worked-example check", note: "The toy encryption was computed in NumPy on 8 December 2026." },
   ],
 };

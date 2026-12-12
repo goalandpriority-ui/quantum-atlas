@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const crosstalk: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "When operating one qubit disturbs another",
@@ -94,9 +94,9 @@ export const crosstalk: Partial<DictionaryTerm> = {
     { label: "Dictionary: qubit connectivity", href: "/dictionary/qubit-connectivity" },
   ],
   sources: [
-    { label: "J. M. Gambetta et al., “Characterization of addressability by simultaneous randomized benchmarking” (2012)", note: "Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits” (2019)", note: "ZZ coupling and couplers. Cited from memory." },
-    { label: "P. Murali et al., “Software mitigation of crosstalk on noisy intermediate-scale quantum computers” (2020)", note: "Crosstalk-aware scheduling. Cited from memory." },
+    { label: "J. M. Gambetta, A. D. Córcoles, S. T. Merkel et al., “Characterization of addressability by simultaneous randomized benchmarking”, arXiv:1204.6308 (Physical Review Letters 109, 240504, 2012)", note: "Opened 12 Dec 2026. Addressability is read from the difference between gate fidelities measured in isolation and simultaneously.", href: "https://arxiv.org/abs/1204.6308" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
+    { label: "P. Murali, D. C. McKay, M. Martonosi and A. Javadi-Abhari, “Software mitigation of crosstalk on noisy intermediate-scale quantum computers”, arXiv:2001.02826 (ASPLOS 2020)", note: "Opened 12 Dec 2026. Crosstalk-aware scheduling improved application error rates by up to 5.6× on IBM 20-qubit systems.", href: "https://arxiv.org/abs/2001.02826" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

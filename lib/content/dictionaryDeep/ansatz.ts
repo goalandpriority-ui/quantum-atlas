@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const ansatz: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "An educated guess for the shape of the answer",
@@ -95,10 +95,10 @@ export const ansatz: Partial<DictionaryTerm> = {
     { label: "Dictionary: barren plateau", href: "/dictionary/barren-plateau" },
   ],
   sources: [
+    { label: "H. R. Grimsley, S. E. Economou, E. Barnes and N. J. Mayhall, “An adaptive variational algorithm for exact molecular simulations on a quantum computer”, arXiv:1812.11173 (Nature Communications, 2019)", note: "Opened 12 Dec 2026. ADAPT-VQE grows the ansatz one operator at a time, chosen by the molecule being simulated.", href: "https://arxiv.org/abs/1812.11173" },
+    { label: "S. Sim, P. D. Johnson and A. Aspuru-Guzik, “Expressibility and entangling capability of parameterized quantum circuits for hybrid quantum-classical algorithms”, arXiv:1905.10876 (Advanced Quantum Technologies, 2019)", note: "Opened 12 Dec 2026. Proposes expressibility and entangling capability as descriptors for comparing circuit ansätze.", href: "https://arxiv.org/abs/1905.10876" },
+    { label: "J. Romero, R. Babbush, J. R. McClean, C. Hempel, P. Love and A. Aspuru-Guzik, “Strategies for quantum computing molecular energies using the unitary coupled cluster ansatz”, arXiv:1701.02691", note: "Opened 12 Dec 2026. Ways to shorten UCC circuits and an analytic gradient that cuts sampling cost by orders of magnitude.", href: "https://arxiv.org/abs/1701.02691" },
     { label: "A. Kandala et al., hardware-efficient VQE (2017)", note: "", href: "/research/kandala-hardware-efficient-vqe-2017" },
-    { label: "H. R. Grimsley et al., “An adaptive variational algorithm for exact molecular simulations on a quantum computer” (2019)", note: "ADAPT-VQE. Cited from memory." },
-    { label: "S. Sim, P. D. Johnson and A. Aspuru-Guzik, “Expressibility and entangling capability of parameterized quantum circuits” (2019)", note: "Cited from memory." },
-    { label: "J. Romero et al., “Strategies for quantum computing molecular energies using the unitary coupled cluster ansatz” (2018)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Counts recomputed on 8 December 2026." },
   ],
 };

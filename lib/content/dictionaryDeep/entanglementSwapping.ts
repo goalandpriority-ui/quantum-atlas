@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const entanglementSwapping: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Entangling particles that never met",
@@ -42,9 +42,9 @@ export const entanglementSwapping: Partial<DictionaryTerm> = {
     {
       h: "Experiments",
       list: [
-        "First demonstration with photons: J.-W. Pan, D. Bouwmeester, H. Weinfurter and A. Zeilinger (1998), using two pairs from parametric down-conversion and a partial Bell measurement (cited from memory).",
-        "Loophole-free Bell test (Delft, 2015) used entanglement swapping between two electron spins 1.3 km apart, heralded by a photon measurement in the middle (cited from memory).",
-        "A three-node network in Delft (2021) used swapping between NV-centre nodes to entangle the two outer nodes (cited from memory).",
+        "First demonstration with photons: J.-W. Pan, D. Bouwmeester, H. Weinfurter and A. Zeilinger (1998), using two photon pairs from one crystal and a Bell measurement on one photon from each pair.",
+        "Loophole-free Bell test (Delft, 2015) used an event-ready scheme, the swapping-based idea that Żukowski and colleagues described in 1993, to entangle two electron spins in laboratories 1,280 m apart.",
+        "A three-node network in Delft (2021) performed entanglement swapping through the middle diamond-qubit node to entangle the two outer nodes, without post-selection.",
       ],
     },
     {
@@ -109,9 +109,9 @@ export const entanglementSwapping: Partial<DictionaryTerm> = {
     { label: "Protocol: quantum teleportation", href: "/algorithms/quantum-teleportation-protocol" },
   ],
   sources: [
-    { label: "M. Żukowski, A. Zeilinger, M. A. Horne and A. K. Ekert, “Event-ready-detectors Bell experiment via entanglement swapping” (1993)", note: "Proposal. Cited from memory." },
-    { label: "J.-W. Pan, D. Bouwmeester, H. Weinfurter and A. Zeilinger, “Experimental entanglement swapping” (1998)", note: "Cited from memory." },
-    { label: "M. Pompili et al., “Realization of a multinode quantum network of remote solid-state qubits” (2021)", note: "Delft three-node network. Cited from memory." },
+    { label: "Royal Swedish Academy of Sciences, “Scientific background on the Nobel Prize in Physics 2022”", note: "Opened 12 Dec 2026. Żukowski, Zeilinger, Horne and Ekert coined “entanglement swapping” in 1993 (Phys. Rev. Lett. 71, 4287); Pan, Bouwmeester, Weinfurter and Zeilinger first demonstrated it in 1998 (Phys. Rev. Lett. 80, 3891) with two photon pairs and a Bell measurement on photons 2 and 3.", href: "https://www.nobelprize.org/uploads/2022/10/advanced-physicsprize2022.pdf" },
+    { label: "B. Hensen et al., “Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km”, arXiv:1508.05949 (Nature 526, 2015)", note: "Opened 11 Dec 2026. Closes the detection and locality loopholes, with the two laboratories on the Delft University of Technology campus 1,280 m apart, and measures S = 2.42 ± 0.20 against the local bound S ≤ 2.", href: "https://arxiv.org/abs/1508.05949" },
+    { label: "M. Pompili, S. L. N. Hermans, S. Baier et al., “Realization of a multinode quantum network of remote solid-state qubits”, arXiv:2102.04471 (Science, 2021)", note: "Opened 12 Dec 2026. A three-node network of diamond qubits; entanglement swapping through the middle node and three-node multipartite states without post-selection.", href: "https://arxiv.org/abs/2102.04471" },
     { label: "S. Wehner, D. Elkouss and R. Hanson, “Quantum internet: A vision for the road ahead” (2018)", note: "", href: "/research/wehner-quantum-internet-vision-2018" },
     { label: "QuantumAtlas worked-example check", note: "Werner-state numbers recomputed in NumPy on 8 December 2026." },
   ],

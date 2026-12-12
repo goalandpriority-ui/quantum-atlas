@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed in Python on 8 Dec 2026. Counts in the examples are illustrative.
 export const bb84Protocol: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The first quantum key distribution protocol",
@@ -35,7 +35,7 @@ export const bb84Protocol: Partial<DictionaryTerm> = {
         head: ["Issue", "What goes wrong", "Standard fix"],
         rows: [
           ["Weak laser pulses instead of single photons", "Some pulses contain two or more photons; Eve can split one off and keep it (photon-number splitting)", "Decoy states: vary the pulse intensity to bound how much multi-photon pulses contribute"],
-          ["Detector side channels", "Bright-light blinding and timing attacks have controlled real detectors (cited from memory)", "Measurement-device-independent QKD, careful monitoring"],
+          ["Detector side channels", "Tailored bright light has remotely controlled the detectors of commercial systems (Lydersen et al., 2010)", "Measurement-device-independent QKD, careful monitoring"],
           ["Finite key length", "Q is estimated from a limited sample, so a statistical margin must be added", "Finite-key security proofs; larger blocks"],
           ["Loss", "Rates fall exponentially with fibre length", "Trusted nodes, satellite links, and in future quantum repeaters"],
         ],
@@ -99,10 +99,11 @@ export const bb84Protocol: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum key distribution", href: "/dictionary/quantum-key-distribution" },
   ],
   sources: [
+    { label: "H.-K. Lo, H. F. Chau and M. Ardehali, “Efficient quantum key distribution scheme and proof of its unconditional security”, arXiv:quant-ph/0011056", note: "Opened 12 Dec 2026. Unequal basis probabilities roughly double BB84's efficiency, with error rates estimated separately per basis.", href: "https://arxiv.org/abs/quant-ph/0011056" },
+    { label: "L. Lydersen, C. Wiechers, C. Wittmann, D. Elser, J. Skaar and V. Makarov, “Hacking commercial quantum cryptography systems by tailored bright illumination”, arXiv:1008.4593 (Nature Photonics, 2010)", note: "Opened 12 Dec 2026. The detectors of two commercial QKD systems were fully remote-controlled with bright light, allowing the key to be taken without a trace.", href: "https://arxiv.org/abs/1008.4593" },
     { label: "C. H. Bennett and G. Brassard, “Quantum cryptography: public key distribution and coin tossing” (1984)", note: "", href: "/research/bennett-brassard-bb84-1984" },
     { label: "P. W. Shor and J. Preskill, “Simple proof of security of the BB84 quantum key distribution protocol” (2000)", note: "", href: "/research/shor-preskill-bb84-security-proof-2000" },
     { label: "H.-K. Lo, X. Ma and K. Chen, “Decoy state quantum key distribution” (2005)", note: "", href: "/research/lo-ma-chen-decoy-state-qkd-2005" },
-    { label: "H.-K. Lo, H. F. Chau and M. Ardehali, “Efficient quantum key distribution scheme and a proof of its unconditional security” (2005)", note: "Biased basis choice. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Key fractions, Poisson probabilities and error bars recomputed in Python on 8 December 2026." },
   ],
 };

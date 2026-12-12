@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const hybridQuantumClassical: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Every quantum computation is partly classical",
@@ -36,7 +36,7 @@ export const hybridQuantumClassical: Partial<DictionaryTerm> = {
     {
       h: "Sample-based methods",
       p: [
-        "A recent strand of hybrid work uses the quantum computer to produce samples (bitstrings) that identify an important subspace, and a classical supercomputer then diagonalises the Hamiltonian restricted to that subspace. IBM and collaborators reported chemistry calculations of this kind in 2024–2025 (cited from memory). The quantum device need not be error-free, because the classical step checks and refines what the samples suggest; whether this gives advantage over purely classical methods is still being tested.",
+        "A recent strand of hybrid work uses the quantum computer to produce samples (bitstrings) that identify an important subspace, and a classical supercomputer then diagonalises the Hamiltonian restricted to that subspace. Robledo-Moreno and colleagues reported chemistry calculations of this kind in 2024, pairing an IBM Heron processor with the Fugaku supercomputer and circuits of up to 77 qubits. The quantum device need not be error-free, because the classical step checks and refines what the samples suggest; whether this gives advantage over purely classical methods is still being tested.",
       ],
     },
   ],
@@ -86,9 +86,9 @@ export const hybridQuantumClassical: Partial<DictionaryTerm> = {
     { label: "Dictionary: variational quantum algorithm", href: "/dictionary/variational-quantum-algorithm" },
   ],
   sources: [
+    { label: "J. Robledo-Moreno, M. Motta, H. Haas et al., “Chemistry beyond the scale of exact diagonalization on a quantum-centric supercomputer”, arXiv:2405.05068", note: "Opened 12 Dec 2026. A Heron processor with the Fugaku supercomputer; quantum samples give ground-state energy upper bounds for N₂ and iron-sulfur clusters, with circuits up to 77 qubits.", href: "https://arxiv.org/abs/2405.05068" },
     { label: "A. Peruzzo et al. (2014)", note: "First VQE, a hybrid loop.", href: "/research/peruzzo-variational-eigensolver-2014" },
     { label: "Google Quantum AI, “Quantum error correction below the surface code threshold” (2024)", note: "Cycle time and real-time decoding.", href: "/research/google-below-threshold-2024" },
-    { label: "J. Robledo-Moreno et al., chemistry beyond exact diagonalisation with a quantum-centric supercomputer (2024–2025)", note: "Sample-based diagonalisation. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

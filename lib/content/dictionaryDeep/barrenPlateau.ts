@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const barrenPlateau: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A landscape too flat to navigate",
@@ -27,7 +27,7 @@ export const barrenPlateau: Partial<DictionaryTerm> = {
           ["Hardware noise", "Each noisy layer shrinks all expectation values towards zero", "Fewer layers, lower noise; mitigation does not remove it"],
           ["Encoding of data", "Some feature maps concentrate states", "Choose encodings carefully"],
         ],
-        caption: "Global versus local costs: Cerezo et al. (2021). Noise-induced plateaus: Wang et al. (2021). Both cited from memory.",
+        caption: "Global versus local costs: Cerezo et al. (2021). Noise-induced plateaus: Wang et al. (2021).",
       },
     },
     {
@@ -43,7 +43,7 @@ export const barrenPlateau: Partial<DictionaryTerm> = {
     {
       h: "A deeper worry",
       p: [
-        "Recent work suggests a trade-off: the structures that provably avoid barren plateaus (small effective subspaces, low entanglement, local observables on shallow circuits) often also allow efficient classical simulation of the cost function (cited from memory of Cerezo et al., 2023 preprint). If true in general, variational algorithms would need a carefully chosen middle ground, or a warm start that the classical computer cannot reproduce, to offer an advantage. The question is still open.",
+        "Recent work suggests a trade-off: the structures that provably avoid barren plateaus tend to confine the problem to small subspaces, and Cerezo and colleagues argue in a 2023 preprint that many such cost functions may then be simulated classically once some data has been gathered from the quantum device. If true in general, variational algorithms would need a carefully chosen middle ground, or a warm start that the classical computer cannot reproduce, to offer an advantage. The question is still open.",
       ],
     },
   ],
@@ -100,10 +100,10 @@ export const barrenPlateau: Partial<DictionaryTerm> = {
     { label: "Dictionary: ansatz", href: "/dictionary/ansatz" },
   ],
   sources: [
+    { label: "M. Cerezo, A. Sone, T. Volkoff, L. Cincio and P. J. Coles, “Cost function dependent barren plateaus in shallow parametrized quantum circuits”, arXiv:2001.00550 (Nature Communications, 2021)", note: "Opened 12 Dec 2026. Global cost functions give exponentially vanishing gradients even for shallow circuits; local costs give at worst polynomially vanishing gradients at O(log n) depth.", href: "https://arxiv.org/abs/2001.00550" },
+    { label: "S. Wang, E. Fontana, M. Cerezo, K. Sharma, A. Sone, L. Cincio and P. J. Coles, “Noise-induced barren plateaus in variational quantum algorithms”, arXiv:2007.14384 (Nature Communications, 2021)", note: "Opened 12 Dec 2026. Under local Pauli noise the gradient vanishes exponentially in n when ansatz depth grows linearly with n.", href: "https://arxiv.org/abs/2007.14384" },
+    { label: "M. Cerezo, M. Larocca, D. García-Martín et al., “Does provable absence of barren plateaus imply classical simulability?”, arXiv:2312.09121 (preprint)", note: "Opened 12 Dec 2026. Argues that the structure used to avoid barren plateaus tends to confine the problem to small subspaces, so many such losses may be classically simulable once data is gathered from a quantum device; lists caveats.", href: "https://arxiv.org/abs/2312.09121" },
     { label: "J. R. McClean et al., “Barren plateaus in quantum neural network training landscapes” (2018)", note: "", href: "/research/mcclean-barren-plateaus-2018" },
-    { label: "M. Cerezo et al., “Cost function dependent barren plateaus in shallow parametrized quantum circuits” (2021)", note: "Cited from memory." },
-    { label: "S. Wang et al., “Noise-induced barren plateaus in variational quantum algorithms” (2021)", note: "Cited from memory." },
-    { label: "M. Cerezo et al., “Does provable absence of barren plateaus imply classical simulability?” (2023 preprint)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

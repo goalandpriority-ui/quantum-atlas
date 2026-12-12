@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const decoder: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The job",
@@ -86,12 +86,14 @@ export const decoder: Partial<DictionaryTerm> = {
     { label: "Dictionary: surface code", href: "/dictionary/surface-code" },
   ],
   sources: [
+    { label: "N. Delfosse and N. H. Nickerson, “Almost-linear time decoding algorithm for topological codes”, arXiv:1709.06218 (Quantum 5, 595, 2021)", note: "Opened 12 Dec 2026. Near-linear worst-case complexity; optimal for errors up to (d−1)/2 and erasures up to d−1; about 9.9% threshold for the 2D toric code with perfect measurements.", href: "https://arxiv.org/abs/1709.06218" },
+    { label: "O. Higgott, “PyMatching: a Python package for decoding quantum codes with minimum-weight perfect matching”, arXiv:2105.13082", note: "Opened 12 Dec 2026. Open-source matching decoder with a faster local-matching variant.", href: "https://arxiv.org/abs/2105.13082" },
+    { label: "O. Higgott and C. Gidney, “Sparse Blossom: correcting a million errors per core second with minimum-weight matching”, arXiv:2303.15933", note: "Opened 12 Dec 2026. Under one microsecond per syndrome round on one core for distance-17 surface code circuits at 0.1% noise; released in PyMatching version 2.", href: "https://arxiv.org/abs/2303.15933" },
+    { label: "P. Panteleev and G. Kalachev, “Degenerate quantum LDPC codes with good finite length performance”, arXiv:1904.02703 (Quantum, 2021)", note: "Opened 12 Dec 2026. OSD-like post-processing improves belief propagation on many quantum LDPC codes by orders of magnitude.", href: "https://arxiv.org/abs/1904.02703" },
+    { label: "J. Roffe, D. R. White, S. Burton and E. T. Campbell, “Decoding across the quantum LDPC code landscape”, arXiv:2005.07016 (Physical Review Research 2, 043423, 2020)", note: "Opened 12 Dec 2026. BP+OSD as a general decoder for hypergraph-product codes; toric-code threshold 9.9 ± 0.2%.", href: "https://arxiv.org/abs/2005.07016" },
+    { label: "B. M. Terhal, “Quantum error correction for quantum memories”, arXiv:1302.3428 (Reviews of Modern Physics 87, 307, 2015)", note: "Opened 12 Dec 2026. Review of stabilizer codes, fault tolerance, the surface code and the complexity of decoding.", href: "https://arxiv.org/abs/1302.3428" },
     { label: "E. Dennis, A. Kitaev, A. Landahl and J. Preskill (2002)", note: "Matching decoders for topological codes.", href: "/research/dennis-topological-quantum-memory-2002" },
-    { label: "N. Delfosse and N. H. Nickerson, “Almost-linear time decoding algorithm for topological codes” (2021)", note: "Union-find. Cited from memory." },
-    { label: "O. Higgott, “PyMatching” (2022) and O. Higgott and C. Gidney, “Sparse Blossom” (2023)", note: "Fast matching software. Cited from memory." },
-    { label: "P. Panteleev and G. Kalachev; J. Roffe et al., BP+OSD decoding (2019–2020)", note: "Cited from memory." },
     { label: "J. Bausch et al., “Learning high-accuracy error decoding for quantum processors” (2024)", note: "AlphaQubit.", href: "/research/bausch-alphaqubit-decoder-2024" },
-    { label: "B. M. Terhal, “Quantum error correction for quantum memories,” Reviews of Modern Physics 87 (2015)", note: "Backlog problem. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Syndromes recomputed in NumPy on 8 December 2026." },
   ],
 };

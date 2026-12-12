@@ -1,8 +1,8 @@
 import type { DictionaryTerm } from "../dictionary";
 
-// Numbers recomputed with NumPy on 8 Dec 2026 (constants from memory).
+// Numbers recomputed with NumPy on 8 Dec 2026 (physical constants from CODATA).
 export const dilutionRefrigerator: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "How it reaches millikelvin",
@@ -16,13 +16,13 @@ export const dilutionRefrigerator: Partial<DictionaryTerm> = {
       table: {
         head: ["Stage", "Typical temperature", "What happens there"],
         rows: [
-          ["First pulse-tube stage", "about 50 K", "Radiation shield; heat sinking of cables"],
-          ["Second pulse-tube stage", "about 4 K", "Amplifiers such as HEMTs; first big attenuators"],
-          ["Still", "about 0.7–0.9 K", "Helium-3 is evaporated and pumped away"],
+          ["First pulse-tube stage", "tens of kelvin (35 K in one measured system)", "Radiation shield; heat sinking of cables"],
+          ["Second pulse-tube stage", "about 3–4 K", "Amplifiers such as HEMTs; first big attenuators"],
+          ["Still", "about 0.9 K", "Helium-3 is evaporated and pumped away"],
           ["Cold plate", "about 0.1 K", "More attenuation and filtering"],
-          ["Mixing chamber", "about 10 mK", "Qubit chip, quantum-limited amplifiers, shielding"],
+          ["Mixing chamber", "below 10 mK", "Qubit chip, quantum-limited amplifiers, shielding"],
         ],
-        caption: "Typical values cited from memory; vary by model.",
+        caption: "Values follow one measured system (Bluefors XLD400 in Krinner et al., 2019): 35 K, 2.85 K, 882 mK, 82 mK and 6 mK. They vary by model.",
       },
     },
     {
@@ -37,7 +37,7 @@ export const dilutionRefrigerator: Partial<DictionaryTerm> = {
     {
       h: "The scaling problem",
       list: [
-        "Cooling power at the mixing chamber is tiny, typically tens of microwatts at 20 mK and around a milliwatt at 100 mK (cited from memory).",
+        "Cooling power at the mixing chamber is tiny: in one measured system, about 19 µW at 20 mK and about 540 µW at 100 mK (Krinner et al., 2019).",
         "Every coaxial line carries heat down, and current machines use several lines per qubit; a million-qubit machine cannot be wired that way.",
         "Proposed answers include multiplexed control, cryogenic CMOS electronics at 4 K, superconducting flex cables, and linking several refrigerators.",
         "Helium-3 is scarce, and cooldown and warm-up cycles take days, which affects how quickly hardware can be iterated.",
@@ -89,8 +89,9 @@ export const dilutionRefrigerator: Partial<DictionaryTerm> = {
     { label: "Hardware: device pages", href: "/hardware" },
   ],
   sources: [
-    { label: "F. Pobell, Matter and Methods at Low Temperatures (Springer, 3rd ed. 2007)", note: "Dilution refrigeration principles. Cited from memory." },
-    { label: "S. Krinner et al., “Engineering cryogenic setups for 100-qubit scale superconducting circuit systems,” EPJ Quantum Technology 6 (2019)", note: "Wiring and heat loads. Cited from memory." },
+    { label: "S. Krinner, S. Storz, P. Kurpiers et al., “Engineering cryogenic setups for 100-qubit scale superconducting circuit systems”, arXiv:1806.07862 (EPJ Quantum Technology 6, 2, 2019)", note: "Opened 12 Dec 2026. Table 1 (Bluefors XLD400): stages at 35 K, 2.85 K, 882 mK (still), 82 mK (cold plate), 6 mK (mixing chamber); mixing-chamber cooling power 19 µW at 20 mK and about 540 µW at 100 mK in the authors' measurement.", href: "https://arxiv.org/abs/1806.07862" },
+    { label: "NIST, CODATA internationally recommended 2022 values of the fundamental physical constants (wallet card)", note: "Opened 11 Dec 2026. Planck constant h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ and Boltzmann constant k = 1.380 649 × 10⁻²³ J K⁻¹, both exact defining constants of the SI; Bohr magneton μB = 9.274 010 0657 × 10⁻²⁴ J T⁻¹.", href: "https://pml.nist.gov/cuu/pdf/wallet_2022.pdf" },
+    { label: "S. Krinner, S. Storz, P. Kurpiers et al., “Engineering cryogenic setups for 100-qubit scale superconducting circuit systems”, arXiv:1806.07862 (EPJ Quantum Technology 6, 2, 2019)", note: "Opened 12 Dec 2026. Table 1 (Bluefors XLD400): stages at 35 K, 2.85 K, 882 mK (still), 82 mK (cold plate), 6 mK (mixing chamber); mixing-chamber cooling power 19 µW at 20 mK and about 540 µW at 100 mK in the authors' measurement.", href: "https://arxiv.org/abs/1806.07862" },
     { label: "QuantumAtlas worked-example check", note: "Thermal photon numbers recomputed in NumPy on 8 December 2026." },
   ],
 };
