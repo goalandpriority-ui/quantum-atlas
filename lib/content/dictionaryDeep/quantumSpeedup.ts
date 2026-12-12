@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumSpeedup: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "What is being compared",
@@ -77,9 +77,9 @@ export const quantumSpeedup: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum advantage", href: "/dictionary/quantum-advantage" },
   ],
   sources: [
-    { label: "R. Babbush et al., “Focus beyond quadratic speedups for error-corrected quantum advantage,” PRX Quantum 2 (2021)", note: "Cited from memory." },
-    { label: "E. Tang, “A quantum-inspired classical algorithm for recommendation systems” (2018/2019)", note: "Cited from memory." },
-    { label: "A. Montanaro, “Quantum algorithms: an overview,” npj Quantum Information 2 (2016)", note: "Survey of speedups. Cited from memory." },
+    { label: "R. Babbush, J. McClean, M. Newman, C. Gidney, S. Boixo and H. Neven, “Focus beyond quadratic speedups for error-corrected quantum advantage”, arXiv:2011.04149 (PRX Quantum 2, 010103)", note: "Opened 12 Dec 2026. Concludes that quadratic speedups are unlikely to give advantage on early fault-tolerant machines, even if the surface-code gate rate improves by more than an order of magnitude; quartic speedups look much more practical.", href: "https://arxiv.org/abs/2011.04149" },
+    { label: "E. Tang, “A quantum-inspired classical algorithm for recommendation systems”, arXiv:1807.04271 (2018)", note: "Opened 12 Dec 2026. A classical algorithm with ℓ²-norm sampling access matches the quantum recommendation algorithm of Kerenidis and Prakash up to polynomial factors, so that algorithm gives no exponential speedup.", href: "https://arxiv.org/abs/1807.04271" },
+    { label: "A. Montanaro, “Quantum algorithms: an overview”, arXiv:1511.04206 (npj Quantum Information 2, 15023)", note: "Opened 12 Dec 2026. Survey of known quantum algorithms and their applications: cryptography, search and optimisation, simulation of quantum systems and linear equations.", href: "https://arxiv.org/abs/1511.04206" },
     { label: "QuantumAtlas worked-example check", note: "All numbers recomputed in Python on 8 December 2026." },
   ],
 };

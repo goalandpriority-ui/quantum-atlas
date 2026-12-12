@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const deutschJozsaAlgorithm: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A promise problem answered with one query",
@@ -39,8 +39,8 @@ export const deutschJozsaAlgorithm: Partial<DictionaryTerm> = {
     {
       h: "What it led to",
       list: [
-        "Bernstein–Vazirani (1993): same circuit, finds a hidden bit string s from f(x) = s·x mod 2 in one query instead of n.",
-        "Simon's algorithm (1994): an exponential separation that holds even against randomised classical algorithms, and the direct inspiration for Shor's algorithm.",
+        "Bernstein–Vazirani: same circuit, finds a hidden bit string s from f(x) = s·x mod 2 in one query instead of n.",
+        "Simon's algorithm: an exponential separation that holds even against randomised classical algorithms; Shor wrote that it inspired his factoring algorithm.",
         "Phase kickback and the Hadamard–oracle–Hadamard sandwich reappear in Grover's algorithm, phase estimation and many oracle problems.",
       ],
     },
@@ -92,9 +92,10 @@ export const deutschJozsaAlgorithm: Partial<DictionaryTerm> = {
     { label: "Dictionary: phase kickback", href: "/dictionary/phase-kickback" },
   ],
   sources: [
+    { label: "R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, “Quantum algorithms revisited”, arXiv:quant-ph/9708016", note: "Opened 12 Dec 2026. Section 2: Deutsch's problem is solved with one evaluation when the target starts in |0⟩ − |1⟩, because each |x⟩ picks up a phase (−1)^f(x) that is “kicked back”; Section 3 gives the one-evaluation Deutsch–Jozsa algorithm; Sections 5–6 cast phase estimation with the quantum Fourier transform as the core of order finding in Shor's algorithm.", href: "https://arxiv.org/abs/quant-ph/9708016" },
+    { label: "E. Bernstein and U. Vazirani, “Quantum complexity theory”, SIAM Journal on Computing 26(5), 1411–1473 (1997), record on ResearchGate", note: "Opened 12 Dec 2026. Studies quantum computation from a complexity-theory viewpoint, builds an efficient universal quantum Turing machine, and gives the first formal evidence that quantum Turing machines violate the modern Church–Turing thesis.", href: "https://www.researchgate.net/publication/2441438_Quantum_Complexity_Theory" },
+    { label: "P. W. Shor, “Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer”, arXiv:quant-ph/9508027", note: "Opened 12 Dec 2026. Efficient quantum algorithms for factoring and discrete logarithms; a preliminary version appeared at FOCS in November 1994, and Shor writes that Simon's algorithm inspired the work.", href: "https://arxiv.org/abs/quant-ph/9508027" },
     { label: "D. Deutsch and R. Jozsa, “Rapid solution of problems by quantum computation” (1992)", note: "", href: "/research/deutsch-jozsa-rapid-solution-1992" },
-    { label: "R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, “Quantum algorithms revisited” (1998)", note: "The one-query version with the ancilla in |−⟩. Cited from memory." },
-    { label: "E. Bernstein and U. Vazirani, “Quantum complexity theory” (1993)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Output state and classical error probabilities recomputed in NumPy on 8 December 2026." },
   ],
 };

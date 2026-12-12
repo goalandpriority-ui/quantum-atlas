@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumOracle: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A black box with quantum inputs",
@@ -31,7 +31,7 @@ export const quantumOracle: Partial<DictionaryTerm> = {
     {
       h: "Query lower bounds",
       p: [
-        "Oracles also make it possible to prove limits. Bennett, Bernstein, Brassard and Vazirani showed in 1997 that any quantum algorithm needs on the order of √N queries to find one marked item among N, so Grover's algorithm is optimal and quantum computers cannot solve unstructured search exponentially faster. The polynomial and adversary methods give similar lower bounds for many other problems.",
+        "Oracles also make it possible to prove limits. Bennett, Bernstein, Brassard and Vazirani showed in 1997 that, relative to a random oracle, a quantum algorithm needs on the order of √N steps to find one marked item among N, so Grover's algorithm is optimal and quantum computers cannot solve unstructured search exponentially faster. The polynomial method of Beals, Buhrman, Cleve, Mosca and de Wolf gives lower bounds for many other problems.",
       ],
     },
   ],
@@ -82,9 +82,10 @@ export const quantumOracle: Partial<DictionaryTerm> = {
     { label: "Dictionary: phase kickback", href: "/dictionary/phase-kickback" },
   ],
   sources: [
-    { label: "E. Bernstein and U. Vazirani, “Quantum complexity theory” (1993/1997)", note: "Cited from memory." },
-    { label: "C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, “Strengths and weaknesses of quantum computing,” SIAM Journal on Computing 26 (1997)", note: "√N lower bound. Cited from memory." },
-    { label: "R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf, “Quantum lower bounds by polynomials” (1998)", note: "Cited from memory." },
+    { label: "E. Bernstein and U. Vazirani, “Quantum complexity theory”, SIAM Journal on Computing 26(5), 1411–1473 (1997), record on ResearchGate", note: "Opened 12 Dec 2026. Studies quantum computation from a complexity-theory viewpoint, builds an efficient universal quantum Turing machine, and gives the first formal evidence that quantum Turing machines violate the modern Church–Turing thesis.", href: "https://www.researchgate.net/publication/2441438_Quantum_Complexity_Theory" },
+    { label: "C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, “Strengths and weaknesses of quantum computing”, arXiv:quant-ph/9701001 (DOI 10.1137/S0097539796300933, 1997)", note: "Opened 12 Dec 2026. Theorem 3.5: relative to a random oracle, NP is not contained in quantum time o(2^(n/2)), so searching N = 2ⁿ possibilities needs on the order of √N steps; the authors note the bound is tight because of Grover's algorithm.", href: "https://arxiv.org/abs/quant-ph/9701001" },
+    { label: "R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf, “Quantum lower bounds by polynomials”, arXiv:quant-ph/9802049 (1998)", note: "Opened 12 Dec 2026. Polynomial method: for total Boolean functions a bounded-error quantum algorithm with T queries implies a deterministic classical one with O(T⁶) queries, so exponential query speedups need a promise on the input.", href: "https://arxiv.org/abs/quant-ph/9802049" },
+    { label: "IBM Quantum Learning, Fundamentals of quantum algorithms, “Deutsch–Jozsa algorithm”", note: "Opened 11 Dec 2026. Gives H⊗ⁿ|x⟩ as a normalised sum of (−1)^(x·y)|y⟩, and solves the Bernstein–Vazirani problem (find s from f(x) = s·x) with one query, where classical algorithms need n.", href: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm" },
     { label: "QuantumAtlas worked-example check", note: "States recomputed in NumPy on 8 December 2026." },
   ],
 };

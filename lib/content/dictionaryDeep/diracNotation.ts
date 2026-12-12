@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const diracNotation: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The pieces",
@@ -136,8 +136,9 @@ export const diracNotation: Partial<DictionaryTerm> = {
     { label: "Dictionary: tensor product", href: "/dictionary/tensor-product" },
   ],
   sources: [
-    { label: "P. A. M. Dirac, “A new notation for quantum mechanics,” Mathematical Proceedings of the Cambridge Philosophical Society 35 (1939)", note: "Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, chapter 2", note: "Cited from memory." },
+    { label: "P. A. M. Dirac, “A new notation for quantum mechanics”, Mathematical Proceedings of the Cambridge Philosophical Society 35(3), 416–418 (1939)", note: "Opened 12 Dec 2026. Bibliographic record checked: the paper that introduced bra and ket notation.", href: "https://centre.santafe.edu/thermocomp/A_new_notation_for_quantum_mechanics" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
     { label: "QuantumAtlas worked-example check", note: "All products recomputed in NumPy on 8 December 2026." },
   ],
 };

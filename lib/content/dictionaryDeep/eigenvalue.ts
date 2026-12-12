@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const eigenvalue: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The numbers a matrix keeps",
@@ -40,7 +40,7 @@ export const eigenvalue: Partial<DictionaryTerm> = {
     {
       h: "Eigenvalues and computational cost",
       p: [
-        "Finding all eigenvalues of a dense N × N matrix takes on the order of N³ operations. For n qubits, N = 2ⁿ, so the cost is about 8ⁿ. At 20 qubits that is around 10¹⁸ operations and the matrix alone, stored as double-precision complex numbers, needs 16 TiB. This is why exact diagonalisation stops being practical in the low twenties of qubits for general Hamiltonians, and why ground-state energies of large systems are an obvious target for quantum algorithms. Classical methods that exploit structure (sparse matrices, symmetries, tensor networks, Lanczos iteration for only the lowest eigenvalue) go much further when the structure allows it.",
+        "Finding all eigenvalues of a dense N × N matrix takes on the order of N³ operations; in LAPACK the first step alone, reducing a symmetric matrix to tridiagonal form, costs about (4/3)N³. For n qubits, N = 2ⁿ, so the cost is about 8ⁿ. At 20 qubits that is around 10¹⁸ operations and the matrix alone, stored as double-precision complex numbers, needs 16 TiB. This is why exact diagonalisation stops being practical in the low twenties of qubits for general Hamiltonians, and why ground-state energies of large systems are an obvious target for quantum algorithms. Classical methods that exploit structure (sparse matrices, symmetries, tensor networks, Lanczos iteration for only the lowest eigenvalue) go much further when the structure allows it.",
         "The gap between the lowest two eigenvalues of a Hamiltonian also sets the speed of adiabatic algorithms. A path through a small gap must be traversed slowly, with run time growing roughly as one over the minimum gap squared.",
       ],
     },
@@ -103,7 +103,7 @@ export const eigenvalue: Partial<DictionaryTerm> = {
     { label: "Dictionary: eigenstate", href: "/dictionary/eigenstate" },
   ],
   sources: [
-    { label: "G. H. Golub and C. F. Van Loan, Matrix Computations", note: "Standard reference for the cost of eigenvalue algorithms. Cited from memory." },
+    { label: "LAPACK Users' Guide, “Eigenvalue Problems” (section 3.4.3)", note: "Opened 12 Dec 2026. Reducing a dense symmetric matrix to tridiagonal form with xSYTRD costs (4/3)n³ + O(n²) flops; eigenvalues of the tridiagonal matrix alone then cost O(n²) more.", href: "https://netlib.org/lapack/lug/node70.html" },
     { label: "A. Y. Kitaev, “Quantum measurements and the Abelian stabilizer problem” (1995)", note: "Phase estimation.", href: "/research/kitaev-abelian-stabilizer-phase-estimation-1995" },
     { label: "D. Aharonov et al., “Adiabatic quantum computation is equivalent to standard quantum computation” (2007)", note: "Gap and run time in adiabatic computing.", href: "/research/aharonov-adiabatic-equivalent-circuit-2007" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },

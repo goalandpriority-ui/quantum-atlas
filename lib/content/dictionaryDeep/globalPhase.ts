@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const globalPhase: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Definition",
@@ -110,8 +110,9 @@ export const globalPhase: Partial<DictionaryTerm> = {
     { label: "Dictionary: phase kickback", href: "/dictionary/phase-kickback" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 2.2.7", note: "Cited from memory." },
-    { label: "A. Barenco et al., “Elementary gates for quantum computation” (1995)", note: "Controlled gates and phase corrections. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Quantum circuits, “Limitations on quantum information”", note: "Opened 11 Dec 2026. States that differ by a global phase are equivalent, while relative phase matters; the no-cloning theorem; non-orthogonal states cannot be discriminated perfectly, and a CNOT copies standard basis states.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information" },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 11 Dec 2026. One-qubit gates together with the two-qubit XOR (CNOT) can build any unitary on any number of qubits; the paper counts the gates needed for Toffoli-type and other controlled gates.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "IBM Quantum Documentation, Qiskit API, “QuantumCircuit”", note: "Opened 12 Dec 2026. The circuit object has a global_phase attribute, “the global phase of the current circuit scope in radians”, which can be set directly and matters when the circuit is later used as a controlled gate.", href: "https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit" },
     { label: "QuantumAtlas worked-example check", note: "Matrices recomputed in NumPy on 8 December 2026." },
   ],
 };

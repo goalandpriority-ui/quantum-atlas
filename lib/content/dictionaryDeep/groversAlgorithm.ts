@@ -2,13 +2,13 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed in Python on 8 Dec 2026.
 export const groversAlgorithm: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Search with a square-root number of checks",
       p: [
         "Grover's algorithm finds an input that passes a test, among N possible inputs, using about (π/4)√N calls to the test instead of the roughly N/2 a classical search needs on average. Lov Grover published it in 1996. The test, called the oracle, can be any yes/no check that can be written as a reversible circuit: “is this key the right one?”, “does this assignment satisfy every clause?”, “is this the item with this label?”.",
-        "The speedup is quadratic, not exponential, and it is provably the best possible for unstructured search: Bennett, Bernstein, Brassard and Vazirani showed that no quantum algorithm can do it in fewer than order √N oracle calls (cited from memory). That single fact shapes most practical judgements about Grover's algorithm, including its effect on cryptography.",
+        "The speedup is quadratic, not exponential, and it is provably the best possible for unstructured search: Bennett, Bernstein, Brassard and Vazirani showed that, relative to a random oracle, no quantum algorithm can do it in fewer than order √N oracle calls. That single fact shapes most practical judgements about Grover's algorithm, including its effect on cryptography.",
         "The QuantumAtlas algorithm page, lesson and labs cover the circuit and the N = 4 case. This entry uses N = 32, looks at what happens when you run too many iterations or do not know how many answers there are, and explains why the square-root speedup shrinks in practice.",
       ],
       formula: [
@@ -93,9 +93,9 @@ export const groversAlgorithm: Partial<DictionaryTerm> = {
     { label: "Quadratic speedup break-even calculator", href: "/calculators/quadratic-speedup-breakeven-calculator" },
   ],
   sources: [
+    { label: "C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, “Strengths and weaknesses of quantum computing”, arXiv:quant-ph/9701001 (DOI 10.1137/S0097539796300933, 1997)", note: "Opened 12 Dec 2026. Theorem 3.5: relative to a random oracle, NP is not contained in quantum time o(2^(n/2)), so searching N = 2ⁿ possibilities needs on the order of √N steps; the authors note the bound is tight because of Grover's algorithm.", href: "https://arxiv.org/abs/quant-ph/9701001" },
     { label: "L. K. Grover, “A fast quantum mechanical algorithm for database search” (1996)", note: "", href: "/research/grover-database-search-1996" },
     { label: "G. Brassard, P. Høyer, M. Mosca and A. Tapp, “Quantum amplitude amplification and estimation” (2002)", note: "", href: "/research/brassard-amplitude-amplification-estimation-2002" },
-    { label: "C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, “Strengths and weaknesses of quantum computing” (1997)", note: "The √N lower bound. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Angles and probabilities recomputed in Python on 8 December 2026." },
   ],
 };

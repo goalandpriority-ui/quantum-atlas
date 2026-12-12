@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const bqp: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Definition",
@@ -78,10 +78,10 @@ export const bqp: Partial<DictionaryTerm> = {
     { label: "Algorithm: Shor's algorithm", href: "/algorithms/shors-algorithm" },
   ],
   sources: [
-    { label: "E. Bernstein and U. Vazirani, “Quantum complexity theory,” SIAM Journal on Computing 26 (1997)", note: "Definition of BQP. Cited from memory." },
-    { label: "L. Adleman, J. DeMarrais and M.-D. Huang, “Quantum computability” (1997)", note: "BQP ⊆ PP. Cited from memory." },
-    { label: "R. Raz and A. Tal, “Oracle separation of BQP and PH” (2018)", note: "Cited from memory." },
-    { label: "S. Aaronson, “BQP and the polynomial hierarchy” (2010)", note: "Cited from memory." },
+    { label: "J. Watrous, “Quantum computational complexity”, arXiv:0804.3401 (2008)", note: "Opened 12 Dec 2026. Section IV.1 defines BQP by circuits that accept yes-instances with probability at least 2/3 and no-instances with probability at most 1/3; Section IV.3 shows BPP ⊆ BQP; Section IV.5 gives BQP ⊆ PP, first proved by Adleman, DeMarrais and Huang and also argued by Fortnow and Rogers.", href: "https://arxiv.org/abs/0804.3401" },
+    { label: "E. Bernstein and U. Vazirani, “Quantum complexity theory”, SIAM Journal on Computing 26(5), 1411–1473 (1997), record on ResearchGate", note: "Opened 12 Dec 2026. Studies quantum computation from a complexity-theory viewpoint, builds an efficient universal quantum Turing machine, and gives the first formal evidence that quantum Turing machines violate the modern Church–Turing thesis.", href: "https://www.researchgate.net/publication/2441438_Quantum_Complexity_Theory" },
+    { label: "R. Raz and A. Tal, “Oracle separation of BQP and PH”, ECCC report TR18-107 (2018)", note: "Opened 12 Dec 2026. Constructs an oracle relative to which BQP is not contained in the polynomial hierarchy PH.", href: "https://eccc.weizmann.ac.il/report/2018/107/" },
+    { label: "S. Aaronson, “BQP and the polynomial hierarchy”, arXiv:0910.4698 (2009)", note: "Opened 12 Dec 2026. Gives an oracle relation problem in BQP but not in PH, and shows that an oracle decision problem separating them would follow from a generalized Linial–Nisan conjecture.", href: "https://arxiv.org/abs/0910.4698" },
     { label: "QuantumAtlas worked-example check", note: "Binomial error probabilities recomputed in Python on 8 December 2026." },
   ],
 };

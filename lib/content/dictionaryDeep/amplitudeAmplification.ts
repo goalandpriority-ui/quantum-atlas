@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const amplitudeAmplification: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Boosting a small success probability",
@@ -94,9 +94,10 @@ export const amplitudeAmplification: Partial<DictionaryTerm> = {
     { label: "Algorithm: quantum amplitude estimation", href: "/algorithms/quantum-amplitude-estimation" },
   ],
   sources: [
-    { label: "G. Brassard, P. Høyer, M. Mosca and A. Tapp, “Quantum amplitude amplification and estimation” (2000/2002)", note: "Cited from memory." },
-    { label: "L. K. Grover, “A fast quantum mechanical algorithm for database search” (1996)", note: "Cited from memory." },
-    { label: "T. J. Yoder, G. H. Low and I. L. Chuang, “Fixed-point quantum search with an optimal number of queries” (2014)", note: "Cited from memory." },
+    { label: "G. Brassard, P. Høyer, M. Mosca and A. Tapp, “Quantum amplitude amplification and estimation”, arXiv:quant-ph/0005055 (2000)", note: "Opened 12 Dec 2026. If an algorithm succeeds with probability a, amplitude amplification finds a good outcome with about 1/√a uses of the algorithm and its inverse, against about 1/a repetitions classically; also gives amplitude estimation and quantum counting.", href: "https://arxiv.org/abs/quant-ph/0005055" },
+    { label: "L. K. Grover, “A fast quantum mechanical algorithm for database search”, arXiv:quant-ph/9605043 (1996)", note: "Opened 11 Dec 2026. Finds a marked item among N in about √N steps by adjusting phases so that correct answers add and wrong ones cancel.", href: "https://arxiv.org/abs/quant-ph/9605043" },
+    { label: "T. J. Yoder, G. H. Low and I. L. Chuang, “Fixed-point quantum search with an optimal number of queries”, arXiv:1409.3305 (Physical Review Letters 113, 210501, 2014)", note: "Opened 12 Dec 2026. Describes the ‘soufflé problem’ of ordinary amplitude amplification (too few rounds undercook, too many overcook), and gives a fixed-point method that keeps the quadratic speedup: L = O(log(2/δ)/√λ) queries.", href: "https://arxiv.org/abs/1409.3305" },
+    { label: "M. Boyer, G. Brassard, P. Høyer and A. Tapp, “Tight bounds on quantum searching”, arXiv:quant-ph/9605034", note: "Opened 12 Dec 2026. Gives a search algorithm that works even when the number of solutions is not known in advance.", href: "https://arxiv.org/abs/quant-ph/9605034" },
     { label: "QuantumAtlas worked-example check", note: "All probabilities recomputed in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumVolume: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A whole-system benchmark in one number",
@@ -82,8 +82,8 @@ export const quantumVolume: Partial<DictionaryTerm> = {
     { label: "Dictionary: algorithmic qubits", href: "/dictionary/algorithmic-qubits" },
   ],
   sources: [
-    { label: "A. W. Cross, L. S. Bishop, S. Sheldon, P. D. Nation and J. M. Gambetta, “Validating quantum computers using randomized model circuits” (2019)", note: "Definition and pass criterion.", href: "/research/cross-quantum-volume-2019" },
-    { label: "S. Aaronson and L. Chen, “Complexity-theoretic foundations of quantum supremacy experiments” (2017)", note: "Heavy output generation. Cited from memory." },
+    { label: "A. W. Cross, L. S. Bishop, S. Sheldon, P. D. Nation and J. M. Gambetta, “Validating quantum computers using randomized model circuits”, arXiv:1811.12926 (Physical Review A 100, 032328, 2019)", note: "Opened 12 Dec 2026. Defines quantum volume from the largest random circuit of equal width and depth that succeeds (Eq. 7: log₂ V_Q = argmax_m min(m, d(m))), where success means a heavy-output probability above 2/3 with confidence.", href: "https://arxiv.org/abs/1811.12926" },
+    { label: "S. Aaronson and L. Chen, “Complexity-theoretic foundations of quantum supremacy experiments”, arXiv:1612.05903 (2016)", note: "Opened 12 Dec 2026. Section 3.3 defines Heavy Output Generation (HOG): output strings at least 2/3 of which have more than the median probability in the circuit's output distribution.", href: "https://arxiv.org/abs/1612.05903" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

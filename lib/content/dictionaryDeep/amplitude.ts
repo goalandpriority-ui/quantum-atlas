@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const amplitude: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The number behind every probability",
@@ -118,9 +118,9 @@ export const amplitude: Partial<DictionaryTerm> = {
     { label: "Dictionary: Born rule", href: "/dictionary/born-rule" },
   ],
   sources: [
-    { label: "M. Born, “Zur Quantenmechanik der Stoßvorgänge” (1926)", note: "Origin of the probability rule. Cited from memory." },
-    { label: "R. P. Feynman, The Feynman Lectures on Physics, Vol. III, chapter 1", note: "The two-slit argument for adding amplitudes. Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000)", note: "Textbook treatment of states and measurement. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "A. Neumaier, “The Born rule – 100 years ago and today”, arXiv:2502.08545", note: "Opened 11 Dec 2026. Born's two 1926 papers on scattering introduced the probabilistic interpretation, first tied to collision processes rather than to measurement.", href: "https://arxiv.org/abs/2502.08545" },
+    { label: "IBM Quantum Learning, Fundamentals of quantum algorithms, “Deutsch–Jozsa algorithm”", note: "Opened 11 Dec 2026. Gives H⊗ⁿ|x⟩ as a normalised sum of (−1)^(x·y)|y⟩, and solves the Bernstein–Vazirani problem (find s from f(x) = s·x) with one query, where classical algorithms need n.", href: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

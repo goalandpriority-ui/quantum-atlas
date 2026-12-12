@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const faultTolerance: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Error correction is not enough on its own",
@@ -24,7 +24,7 @@ export const faultTolerance: Partial<DictionaryTerm> = {
     {
       h: "How resource estimates are built",
       p: [
-        "A fault-tolerant resource estimate starts from the algorithm's logical qubit count and T-count, picks a code distance high enough that the total logical error stays within budget, adds magic-state factories sized to supply T gates fast enough, and adds routing space. The result is a physical qubit count and a run time. Estimates for breaking RSA-2048 have fallen over the years as algorithms and layouts improved: a widely cited 2019 estimate by Gidney and Ekerå came to about 20 million noisy qubits running for about 8 hours, and later work by Gidney has argued for under a million under different assumptions. These are estimates under stated assumptions, cited from memory, not measurements.",
+        "A fault-tolerant resource estimate starts from the algorithm's logical qubit count and T-count, picks a code distance high enough that the total logical error stays within budget, adds magic-state factories sized to supply T gates fast enough, and adds routing space. The result is a physical qubit count and a run time. Estimates for breaking RSA-2048 have fallen over the years as algorithms and layouts improved: a widely cited 2019 estimate by Gidney and Ekerå came to about 20 million noisy qubits running for about 8 hours, and Gidney's 2025 estimate came to under a million noisy qubits running for under a week, with the same hardware assumptions of a 0.1% gate error and a 1 µs cycle. These are estimates under stated assumptions, not measurements.",
       ],
     },
   ],
@@ -72,11 +72,11 @@ export const faultTolerance: Partial<DictionaryTerm> = {
     { label: "Dictionary: threshold theorem", href: "/dictionary/threshold-theorem" },
   ],
   sources: [
-    { label: "P. W. Shor, “Fault-tolerant quantum computation” (1996)", note: "First fault-tolerant constructions. Cited from memory." },
+    { label: "P. W. Shor, “Fault-tolerant quantum computation”, arXiv:quant-ph/9605011 (1996)", note: "Opened 12 Dec 2026. Uses quantum error-correcting codes during the computation itself, so that a circuit of t gates tolerates errors of order 1/(log t)^c per gate instead of 1/t.", href: "https://arxiv.org/abs/quant-ph/9605011" },
+    { label: "C. Gidney and M. Ekerå, “How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits”, arXiv:1905.09749 (Quantum 5, 433, 2021)", note: "Opened 12 Dec 2026. Assumes a 0.1% physical gate error, a 1 µs surface-code cycle, a 10 µs reaction time and nearest-neighbour qubits on a planar grid.", href: "https://arxiv.org/abs/1905.09749" },
+    { label: "C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits”, arXiv:2505.15917 (2025)", note: "Opened 12 Dec 2026. Estimates less than a week with less than a million noisy qubits, under the same assumptions as 2019: 0.1% gate error, 1 µs cycle, 10 µs reaction time, nearest-neighbour grid.", href: "https://arxiv.org/abs/2505.15917" },
     { label: "B. Eastin and E. Knill, “Restrictions on transversal encoded quantum gate sets” (2009)", note: "No universal transversal set.", href: "/research/eastin-knill-transversal-gates-2009" },
     { label: "S. Bravyi and A. Kitaev, “Universal quantum computation with ideal Clifford gates and noisy ancillas” (2005)", note: "Magic states.", href: "/research/bravyi-kitaev-magic-states-2005" },
-    { label: "C. Gidney and M. Ekerå, “How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits” (2019/2021)", note: "Cited from memory." },
-    { label: "C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits” (2025)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Error-propagation steps checked in NumPy on 8 December 2026." },
   ],
 };

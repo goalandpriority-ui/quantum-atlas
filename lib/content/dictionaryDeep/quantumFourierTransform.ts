@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumFourierTransform: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A Fourier transform on amplitudes",
@@ -40,7 +40,7 @@ export const quantumFourierTransform: Partial<DictionaryTerm> = {
     {
       h: "The approximate QFT",
       p: [
-        "Most of the controlled rotations in a large QFT are tiny. A rotation between qubits 20 places apart changes a phase by 2π/2²¹, far smaller than the error of any physical gate. Coppersmith's approximate QFT drops every rotation below a cutoff, keeping only those between qubits fewer than m places apart. The gate count becomes roughly n·m instead of n²/2, and the error, which grows roughly like n·2^(−m), stays small for a cutoff of a few times log₂ n (cited from memory). In fault-tolerant machines the saving matters doubly, because each small rotation must itself be built from many T gates.",
+        "Most of the controlled rotations in a large QFT are tiny. A rotation between qubits 20 places apart changes a phase by 2π/2²¹, far smaller than the error of any physical gate. Coppersmith's approximate QFT drops every rotation below a cutoff, keeping only those between qubits fewer than m places apart. The gate count becomes roughly n·m instead of n²/2, and Coppersmith bounds the phase error by 2πn·2^(−m), so a cutoff a little above log₂ n keeps it small. In fault-tolerant machines the saving matters doubly, because each small rotation must itself be built from many T gates.",
       ],
     },
   ],
@@ -92,9 +92,9 @@ export const quantumFourierTransform: Partial<DictionaryTerm> = {
     { label: "Dictionary: Shor's algorithm", href: "/dictionary/shors-algorithm" },
   ],
   sources: [
-    { label: "D. Coppersmith, “An approximate Fourier transform useful in quantum factoring,” IBM research report (1994)", note: "Cited from memory." },
+    { label: "D. Coppersmith, “An approximate Fourier transform useful in quantum factoring”, arXiv:quant-ph/0201067 (IBM research report, 1994)", note: "Opened 12 Dec 2026. Deletes the two-bit interactions between bits m or more places apart; this needs about L·m two-bit operations, with phase error at most 2πL·2^(−m).", href: "https://arxiv.org/abs/quant-ph/0201067" },
+    { label: "IBM Quantum Learning, Computer science module, “Quantum Fourier transform”", note: "Opened 12 Dec 2026. Defines the QFT and builds its circuit recursively from Hadamards and controlled phase gates, with a final set of SWAPs to restore the qubit order.", href: "https://quantum.cloud.ibm.com/learning/en/modules/computer-science/qft" },
     { label: "P. W. Shor (1997)", note: "Use of the QFT for period finding.", href: "/research/shor-prime-factorization-1997" },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), chapter 5", note: "Product form and circuit. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Amplitudes, phases and gate counts recomputed in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const stabilizerCode: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A code defined by its checks",
@@ -107,10 +107,10 @@ export const stabilizerCode: Partial<DictionaryTerm> = {
     { label: "Dictionary: code distance", href: "/dictionary/code-distance" },
   ],
   sources: [
+    { label: "R. Laflamme, C. Miquel, J. P. Paz and W. H. Zurek, “Perfect quantum error correcting code”, arXiv:quant-ph/9602019 (1996)", note: "Opened 12 Dec 2026. Encodes one qubit in five, the minimal number needed to protect against any error on a single qubit.", href: "https://arxiv.org/abs/quant-ph/9602019" },
     { label: "D. Gottesman, “Stabilizer codes and quantum error correction,” PhD thesis (1997)", note: "The stabilizer formalism.", href: "/research/gottesman-stabilizer-codes-thesis-1997" },
     { label: "A. R. Calderbank and P. W. Shor, “Good quantum error-correcting codes exist” (1996)", note: "CSS construction.", href: "/research/calderbank-shor-good-codes-exist-1996" },
     { label: "A. M. Steane, “Error correcting codes in quantum theory” (1996)", note: "The Steane code.", href: "/research/steane-error-correcting-codes-1996" },
-    { label: "R. Laflamme, C. Miquel, J. P. Paz and W. H. Zurek, “Perfect quantum error correcting code” (1996)", note: "The five-qubit code. Cited from memory." },
     { label: "S. Bravyi et al., “High-threshold and low-overhead fault-tolerant quantum memory” (2024)", note: "The gross code.", href: "/research/bravyi-high-threshold-low-overhead-memory-2024" },
     { label: "QuantumAtlas worked-example check", note: "Counts and commutation checks recomputed in NumPy on 8 December 2026." },
   ],
