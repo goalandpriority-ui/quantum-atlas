@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const transmon: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Two energies decide everything",
@@ -91,9 +91,9 @@ export const transmon: Partial<DictionaryTerm> = {
     { label: "Dictionary: leakage error", href: "/dictionary/leakage-error" },
   ],
   sources: [
+    { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits”, arXiv:0901.0534 (Physical Review Letters 103, 110501, 2009)", note: "Opened 12 Dec 2026. DRAG: a second control proportional to the time derivative of the first cancels leakage to the third level, cutting the gate error by about an order of magnitude.", href: "https://arxiv.org/abs/0901.0534" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
     { label: "J. Koch et al., “Charge-insensitive qubit design derived from the Cooper pair box,” Physical Review A 76 (2007)", note: "The transmon and its formulas.", href: "/research/koch-transmon-charge-insensitive-qubit-2007" },
-    { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits” (2009)", note: "DRAG. Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits” (2019)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "All numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

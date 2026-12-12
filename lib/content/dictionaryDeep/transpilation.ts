@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Identities checked with NumPy on 8 Dec 2026.
 export const transpilation: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "From the circuit you wrote to the circuit that runs",
@@ -22,7 +22,7 @@ export const transpilation: Partial<DictionaryTerm> = {
           ["Optimisation", "Cancel and merge gates, resynthesise blocks", "Two adjacent CNOTs on the same pair cancel; Rz(a)Rz(b) = Rz(a + b)"],
           ["Scheduling", "Assign start times, insert delays or dynamical decoupling on idle qubits", "Echo pulses during long idles"],
         ],
-        caption: "Qiskit exposes these as optimisation levels 0–3 with increasing effort (cited from memory; check current documentation).",
+        caption: "Qiskit runs these as six stages (init, layout, routing, translation, optimization, scheduling) and offers optimisation levels 0–3, where higher levels give more optimised circuits at the cost of longer compile times.",
       },
     },
     {
@@ -32,7 +32,7 @@ export const transpilation: Partial<DictionaryTerm> = {
       ],
       formula: [
         "Rz(π/2) · √X · Rz(π/2) = e^(−iπ/4) H",
-        "Clifford+T approximation of Rz to accuracy ε:  T-count ≈ 3 log₂(1/ε)  (Ross–Selinger, cited from memory)",
+        "Clifford+T approximation of Rz to accuracy ε:  T-count ≈ 3 log₂(1/ε)  (Ross–Selinger, typical case)",
       ],
     },
     {
@@ -91,10 +91,11 @@ export const transpilation: Partial<DictionaryTerm> = {
     { label: "Dictionary: universal gate set", href: "/dictionary/universal-gate-set" },
   ],
   sources: [
-    { label: "Qiskit documentation, transpiler", note: "Not opened for this page; check the current documentation." },
-    { label: "G. Li, Y. Ding and Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices” (2019)", note: "SABRE. Cited from memory." },
-    { label: "D. C. McKay et al., “Efficient Z gates for quantum computing” (2017)", note: "Virtual Z gates. Cited from memory." },
-    { label: "N. J. Ross and P. Selinger, “Optimal ancilla-free Clifford+T approximation of z-rotations” (2016)", note: "Cited from memory." },
+    { label: "IBM Quantum documentation, “Transpiler stages”", note: "Opened 12 Dec 2026. The six stages are init, layout, routing, translation, optimization and scheduling.", href: "https://quantum.cloud.ibm.com/docs/guides/transpiler-stages" },
+    { label: "IBM Quantum documentation, “Set transpiler optimization level”", note: "Opened 12 Dec 2026. optimization_level takes 0 to 3; higher levels give more optimised circuits at the cost of longer compile times (0: no optimisation; 3: more layout and routing effort plus two-qubit block resynthesis).", href: "https://quantum.cloud.ibm.com/docs/guides/set-optimization" },
+    { label: "G. Li, Y. Ding and Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices”, arXiv:1809.02573 (2019)", note: "Opened 12 Dec 2026. SABRE: a SWAP-based bidirectional heuristic search, with a reverse traversal of the circuit to choose the initial mapping and a decay effect that trades depth against gate count.", href: "https://arxiv.org/abs/1809.02573" },
+    { label: "D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, “Efficient Z-gates for quantum computing”, arXiv:1612.00858 (Physical Review A 96, 022330, 2017)", note: "Opened 11 Dec 2026. On superconducting qubits, zero-duration virtual Z gates set by the microwave drive phase, combined with two X(π/2) pulses, give any single-qubit gate.", href: "https://arxiv.org/abs/1612.00858" },
+    { label: "N. J. Ross and P. Selinger, “Optimal ancilla-free Clifford+T approximation of z-rotations”, arXiv:1403.2975 (2014)", note: "Opened 11 Dec 2026. In the typical case the approximating circuits have T-count 3·log₂(1/ε) + O(log(log(1/ε))).", href: "https://arxiv.org/abs/1403.2975" },
     { label: "QuantumAtlas worked-example check", note: "Matrix identity checked in NumPy on 8 December 2026." },
   ],
 };

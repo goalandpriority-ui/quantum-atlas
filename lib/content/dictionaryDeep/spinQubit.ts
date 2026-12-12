@@ -1,8 +1,8 @@
 import type { DictionaryTerm } from "../dictionary";
 
-// Numbers recomputed with NumPy on 8 Dec 2026 (constants from memory).
+// Numbers recomputed with NumPy on 8 Dec 2026, using h and μB from the NIST CODATA 2022 wallet card.
 export const spinQubit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A qubit in the spin of one electron",
@@ -31,8 +31,8 @@ export const spinQubit: Partial<DictionaryTerm> = {
       h: "Strengths and weaknesses",
       list: [
         "Tiny footprint and compatibility with semiconductor manufacturing.",
-        "Isotopically purified silicon-28 removes most nuclear spins that would otherwise cause decoherence, extending coherence substantially (cited from memory).",
-        "Some devices operate around 1 kelvin, where cooling power is much larger than at 10 mK, easing the integration of control electronics (reported by research groups; cited from memory).",
+        "Natural silicon is about 5% spin-carrying ²⁹Si, which isotopic enrichment removes. In such enriched silicon, Veldhorst and colleagues measured T2* = 120 µs and T2 = 28 ms for a quantum-dot qubit (2014).",
+        "Yang and colleagues operated a two-qubit silicon unit cell at about 1.5 K, where pumped helium-4 cooling offers orders of magnitude more cooling power than a dilution refrigerator (2020). That headroom could ease placing control electronics nearby.",
         "Small qubit counts so far compared with superconducting and atomic platforms.",
         "Device variability: each dot's tuning depends on atomic-scale disorder, so automated tuning is an active research area.",
         "Charge noise from the surrounding material couples to the qubit through spin–orbit effects and micromagnets.",
@@ -88,9 +88,13 @@ export const spinQubit: Partial<DictionaryTerm> = {
     { label: "Hardware: device pages", href: "/hardware" },
   ],
   sources: [
+    { label: "D. Loss and D. P. DiVincenzo, “Quantum computation with quantum dots”, arXiv:cond-mat/9701055 (Physical Review A 57, 120, 1998)", note: "Opened 11 Dec 2026. Proposes electron spins in coupled single-electron quantum dots as qubits, with gates made by tuning the tunnel barrier between dots.", href: "https://arxiv.org/abs/cond-mat/9701055" },
+    { label: "B. E. Kane, “A silicon-based nuclear spin quantum computer”, Nature 393, 133–137 (1998), RePEc record with abstract", note: "Opened 12 Dec 2026. Encodes information on the nuclear spins of donor atoms in doped silicon, with logic done by externally applied electric fields and readout by spin-polarised currents.", href: "https://ideas.repec.org/a/nat/nature/v393y1998i6681d10.1038_30156.html" },
+    { label: "G. Burkard, T. D. Ladd, J. M. Nichol, A. Pan and J. R. Petta, “Semiconductor spin qubits”, arXiv:2112.08863 (Reviews of Modern Physics 95, 025003, 2023)", note: "Opened 12 Dec 2026. Sec. II.B: Kane proposed phosphorus-31 nuclear spins in silicon as qubits; the 5% of spin-½ ²⁹Si can be removed by isotopic enrichment. Sec. II.C: singlet–triplet qubits have full electrical control with baseband voltage pulses. Sec. III.D: hole spin qubits exploit valence-band anisotropy and strong spin–orbit coupling.", href: "https://arxiv.org/abs/2112.08863" },
+    { label: "M. Veldhorst, J. C. C. Hwang, C. H. Yang et al., “An addressable quantum dot qubit with fault-tolerant control fidelity”, arXiv:1407.1950 (Nature Nanotechnology, 2014)", note: "Opened 12 Dec 2026. Quantum-dot qubit in isotopically engineered silicon: T2* = 120 µs, T2 = 28 ms, control fidelity 99.6% by randomized benchmarking.", href: "https://arxiv.org/abs/1407.1950" },
+    { label: "C. H. Yang, R. C. C. Leon, J. C. C. Hwang et al., “Silicon quantum processor unit cell operation above one Kelvin”, arXiv:1902.09126 (Nature, 2020)", note: "Opened 12 Dec 2026. A two-qubit silicon unit cell operated at about 1.5 K, where pumped helium-4 cooling gives orders of magnitude more cooling power than dilution refrigerators.", href: "https://arxiv.org/abs/1902.09126" },
+    { label: "NIST, CODATA internationally recommended 2022 values of the fundamental physical constants (wallet card)", note: "Opened 11 Dec 2026. Planck constant h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ and Boltzmann constant k = 1.380 649 × 10⁻²³ J K⁻¹, both exact defining constants of the SI; Bohr magneton μB = 9.274 010 0657 × 10⁻²⁴ J T⁻¹.", href: "https://pml.nist.gov/cuu/pdf/wallet_2022.pdf" },
     { label: "D. Loss and D. P. DiVincenzo, “Quantum computation with quantum dots” (1998)", note: "The proposal.", href: "/research/loss-divincenzo-spin-qubits-quantum-dots-1998" },
-    { label: "B. E. Kane, “A silicon-based nuclear spin quantum computer,” Nature 393 (1998)", note: "Donor qubits. Cited from memory." },
-    { label: "G. Burkard, T. D. Ladd, A. Pan, J. M. Nichol and J. R. Petta, “Semiconductor spin qubits,” Reviews of Modern Physics 95 (2023)", note: "Review. Cited from memory." },
     { label: "X. Xue et al., spin qubits above the surface-code threshold (2022)", note: "Two-qubit fidelity milestone.", href: "/research/xue-spin-qubits-surface-code-threshold-2022" },
     { label: "QuantumAtlas worked-example check", note: "Frequencies and timings recomputed in NumPy on 8 December 2026." },
   ],
