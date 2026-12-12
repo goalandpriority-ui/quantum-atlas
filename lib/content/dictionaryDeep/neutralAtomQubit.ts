@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const neutralAtomQubit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Atoms in tweezers of light",
@@ -42,7 +42,7 @@ export const neutralAtomQubit: Partial<DictionaryTerm> = {
   workedExamples: [
     {
       title: "Blockade radius",
-      setup: "Rubidium in a high Rydberg state with C₆/h ≈ 860 GHz·µm⁶ (cited from memory, state-dependent) and Rabi frequency Ω/2π = 2 MHz.",
+      setup: "Rubidium in a high Rydberg state with C₆/h ≈ 860 GHz·µm⁶ (state-dependent; close to the 862.69 GHz·µm⁶ calculated for the ⁸⁷Rb 70S pair state) and Rabi frequency Ω/2π = 2 MHz.",
       steps: [
         "R_b = (C₆/hΩ)^(1/6) = (860 × 10⁹ / 2 × 10⁶)^(1/6) µm",
         "= (4.3 × 10⁵)^(1/6) ≈ 8.7 µm",
@@ -90,6 +90,7 @@ export const neutralAtomQubit: Partial<DictionaryTerm> = {
     { label: "Dictionary: Rydberg state", href: "/dictionary/rydberg-state" },
   ],
   sources: [
+    { label: "W.-X. Li, J.-L. Wu, S.-L. Su and J. Qian, “High-tolerance antiblockade SWAP gates using optimal pulse drivings”, arXiv:2309.06013", note: "Opened 12 Dec 2026. Figure 1 caption: for the ⁸⁷Rb pair state |70S₁/₂; 70S₁/₂⟩, C₆/2π = 862.69 GHz·µm⁶, calculated with the ARC library.", href: "https://arxiv.org/abs/2309.06013" },
     { label: "D. Jaksch et al., “Fast quantum gates for neutral atoms” (2000)", note: "Rydberg blockade gates.", href: "/research/jaksch-fast-gates-neutral-atoms-2000" },
     { label: "M. Endres et al., “Atom-by-atom assembly of defect-free one-dimensional cold atom arrays” (2016)", note: "Rearrangement.", href: "/research/endres-atom-by-atom-assembly-2016" },
     { label: "S. Ebadi et al., 256-atom programmable simulator (2021)", note: "Array size.", href: "/research/ebadi-256-atom-quantum-simulator-2021" },

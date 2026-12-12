@@ -1,8 +1,8 @@
 import type { DictionaryTerm } from "../dictionary";
 
-// Numbers recomputed with NumPy on 8 Dec 2026 (NV constants from memory).
+// Numbers recomputed with NumPy on 8 Dec 2026. NV constants from Doherty et al. (2013), opened 12 Dec 2026; γ = g·μB/h with CODATA constants.
 export const nitrogenVacancyCenter: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "A defect that behaves like a trapped atom",
@@ -20,7 +20,7 @@ export const nitrogenVacancyCenter: Partial<DictionaryTerm> = {
       h: "Main uses",
       list: [
         "Sensing: magnetic fields shift the m_s = ±1 levels, so measuring the resonance frequencies measures the field. Because the NV is atom-sized, it can image fields at nanometre scale, for example from magnetic materials, currents in chips or, in research, single molecules near a diamond surface.",
-        "Quantum networks: NV centres can emit photons entangled with their spin. In 2015 the Delft group used NV centres 1.3 km apart for one of the first loophole-free Bell tests, and later built small multi-node networks (cited from memory).",
+        "Quantum networks: NV centres can emit photons entangled with their spin. In 2015 the Delft group used NV centres in two laboratories 1,280 m apart for one of the first loophole-free Bell tests, and in 2021 it built a three-node network of diamond qubits.",
         "Small quantum registers: nearby carbon-13 nuclear spins can be controlled through the electron spin and serve as long-lived memory qubits.",
         "Temperature, strain and electric-field sensing, through the dependence of D on these quantities.",
       ],
@@ -79,9 +79,11 @@ export const nitrogenVacancyCenter: Partial<DictionaryTerm> = {
     { label: "Dictionary: Bell inequality (the 2015 Delft test)", href: "/dictionary/bell-inequality" },
   ],
   sources: [
-    { label: "M. W. Doherty et al., “The nitrogen-vacancy colour centre in diamond,” Physics Reports 528 (2013)", note: "D ≈ 2.87 GHz, optical cycle. Cited from memory." },
-    { label: "B. Hensen et al., “Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres,” Nature 526 (2015)", note: "Cited from memory." },
-    { label: "C. L. Degen, F. Reinhard and P. Cappellaro, “Quantum sensing,” Reviews of Modern Physics 89 (2017)", note: "Cited from memory." },
-    { label: "QuantumAtlas worked-example check", note: "Arithmetic recomputed in Python on 8 December 2026." },
+    { label: "M. W. Doherty, N. B. Manson, P. Delaney, F. Jelezko, J. Wrachtrup and L. C. L. Hollenberg, “The nitrogen-vacancy colour centre in diamond”, arXiv:1302.3288 (Physics Reports 528, 2013)", note: "Opened 12 Dec 2026. Ground-state zero-field splitting D ≈ 2.87 GHz at room temperature, electron g-factor about 2.0028, zero-phonon line at 637 nm.", href: "https://arxiv.org/abs/1302.3288" },
+    { label: "B. Hensen et al., “Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km”, arXiv:1508.05949 (Nature 526, 2015)", note: "Opened 11 Dec 2026. Closes the detection and locality loopholes, with the two laboratories on the Delft University of Technology campus 1,280 m apart, and measures S = 2.42 ± 0.20 against the local bound S ≤ 2.", href: "https://arxiv.org/abs/1508.05949" },
+    { label: "M. Pompili, S. L. N. Hermans, S. Baier et al., “Realization of a multinode quantum network of remote solid-state qubits”, arXiv:2102.04471 (Science, 2021)", note: "Opened 12 Dec 2026. A three-node network of diamond qubits; entanglement swapping through the middle node and three-node multipartite states without post-selection.", href: "https://arxiv.org/abs/2102.04471" },
+    { label: "C. L. Degen, F. Reinhard and P. Cappellaro, “Quantum sensing”, arXiv:1611.02427 (Reviews of Modern Physics 89, 035002, 2017)", note: "Opened 12 Dec 2026. Review of quantum sensing, including NV-centre magnetometry.", href: "https://arxiv.org/abs/1611.02427" },
+    { label: "NIST, CODATA internationally recommended 2022 values of the fundamental physical constants (wallet card)", note: "Opened 11 Dec 2026. Planck constant h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ and Boltzmann constant k = 1.380 649 × 10⁻²³ J K⁻¹, both exact defining constants of the SI; Bohr magneton μB = 9.274 010 0657 × 10⁻²⁴ J T⁻¹.", href: "https://pml.nist.gov/cuu/pdf/wallet_2022.pdf" },
+    { label: "QuantumAtlas worked-example check", note: "Arithmetic recomputed in Python on 8 December 2026; γ = g·μB/h = 2.0028 × 13.996 GHz/T ≈ 28.0 GHz/T, rechecked on 12 December 2026." },
   ],
 };

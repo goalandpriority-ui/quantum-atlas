@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026 (exact state-vector simulation, grid search over the two angles).
 export const qaoa: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Alternating layers for optimisation",
@@ -24,9 +24,9 @@ export const qaoa: Partial<DictionaryTerm> = {
         head: ["Result", "Statement"],
         rows: [
           ["Rings (2-regular graphs), p = 1", "Each edge is cut with probability 3/4 at the best angles, so the ratio is at least 0.75"],
-          ["3-regular graphs, p = 1", "Ratio at least about 0.692 for every such graph (Farhi et al. 2014, cited from memory)"],
+          ["3-regular graphs, p = 1", "Ratio at least 0.6924 for every such graph (Farhi et al. 2014)"],
           ["Classical comparison", "The Goemans–Williamson algorithm guarantees about 0.878 on every graph, beating low-depth QAOA"],
-          ["Locality limit", "At fixed p, each edge's expectation depends only on nodes within distance p, which limits low-depth QAOA on some graph families (cited from memory)"],
+          ["Locality limit", "At fixed p, each edge's expectation depends only on nodes within distance p, which limits low-depth QAOA on some graph families (Farhi et al. 2014; Bravyi et al. 2020)"],
           ["Large p", "Performance improves with p, but parameter optimisation and noise become harder"],
         ],
       },
@@ -89,9 +89,9 @@ export const qaoa: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum annealing", href: "/dictionary/quantum-annealing" },
   ],
   sources: [
+    { label: "M. X. Goemans and D. P. Williamson, “Improved Approximation Algorithms for Maximum Cut and Satisfiability Problems Using Semidefinite Programming”, Journal of the ACM 42, 1115–1145 (1995)", note: "Opened 12 Dec 2026. Bibliographic details from David P. Williamson's publication page.", href: "http://www.davidpwilliamson.net/work/publication/goemans-w-95-b/" },
+    { label: "S. Bravyi, A. Kliesch, R. Koenig and E. Tang, “Obstacles to State Preparation and Variational Optimization from Symmetry Protection”, arXiv:1910.08980 (Physical Review Letters 125, 260505, 2020)", note: "Opened 12 Dec 2026. Gives the Goemans–Williamson ratio as approximately 0.878 on an arbitrary graph, and shows that on some graph instances it beats QAOA at any constant depth.", href: "https://arxiv.org/abs/1910.08980" },
     { label: "E. Farhi, J. Goldstone and S. Gutmann, “A quantum approximate optimization algorithm” (2014)", note: "", href: "/research/farhi-qaoa-2014" },
-    { label: "M. X. Goemans and D. P. Williamson, semidefinite-programming MaxCut algorithm (1995)", note: "Cited from memory." },
-    { label: "S. Bravyi, A. Kliesch, R. Koenig and E. Tang, “Obstacles to variational quantum optimization from symmetry protection” (2020)", note: "Locality limits of low-depth QAOA. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Exact state-vector simulation in NumPy on 8 December 2026." },
   ],
 };

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const photonicQubit: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Encoding a qubit in light",
@@ -29,7 +29,7 @@ export const photonicQubit: Partial<DictionaryTerm> = {
     {
       h: "Loss is the main error",
       p: [
-        "A lost photon is the dominant error in photonic systems. Every component (sources, waveguides, switches, fibre, detectors) loses some fraction of the light, and multi-photon operations multiply these losses. Telecom fibre at 1,550 nm loses about 0.2 dB per kilometre (cited from memory), so direct transmission over hundreds of kilometres becomes impractically weak, and losses cannot be fixed by amplifying the signal because of the no-cloning theorem. Quantum repeaters and error-correcting codes designed for loss are the proposed answers.",
+        "A lost photon is the dominant error in photonic systems. Every component (sources, waveguides, switches, fibre, detectors) loses some fraction of the light, and multi-photon operations multiply these losses. Even a current low-loss telecom fibre is specified at up to 0.18 dB per kilometre at 1,550 nm, so direct transmission over hundreds of kilometres becomes impractically weak, and losses cannot be fixed by amplifying the signal because of the no-cloning theorem. Quantum repeaters and error-correcting codes designed for loss are the proposed answers.",
       ],
       formula: [
         "transmission  T = 10^(−loss in dB / 10)",
@@ -99,11 +99,11 @@ export const photonicQubit: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum repeater", href: "/dictionary/quantum-repeater" },
   ],
   sources: [
+    { label: "Corning, SMF-28 Ultra optical fiber, product information sheet PI-1424 (July 2025)", note: "Opened 12 Dec 2026. Maximum attenuation 0.18 dB/km at 1,550 nm.", href: "https://www.corning.com/media/worldwide/coc/documents/Fiber/product-information-sheets/PI-1424-AEN.pdf" },
     { label: "E. Knill, R. Laflamme and G. J. Milburn, “A scheme for efficient quantum computation with linear optics” (2001)", note: "KLM.", href: "/research/knill-laflamme-milburn-linear-optics-2001" },
     { label: "S. Bartolucci et al., “Fusion-based quantum computation” (2023)", note: "Fusion networks.", href: "/research/bartolucci-fusion-based-quantum-computation-2023" },
     { label: "H.-S. Zhong et al., Jiuzhang (2020)", note: "Boson sampling claim.", href: "/research/zhong-jiuzhang-photonic-advantage-2020" },
     { label: "L. S. Madsen et al., Borealis (2022)", note: "Gaussian boson sampling claim.", href: "/research/madsen-borealis-photonic-advantage-2022" },
-    { label: "Typical telecom fibre attenuation (about 0.2 dB/km at 1,550 nm)", note: "Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Loss figures recomputed in NumPy on 8 December 2026." },
   ],
 };
