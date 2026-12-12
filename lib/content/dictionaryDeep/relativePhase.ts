@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const relativePhase: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Definition",
@@ -109,8 +109,9 @@ export const relativePhase: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum interference", href: "/dictionary/quantum-interference" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, sections 1.2 and 2.2.7", note: "Global versus relative phase. Cited from memory." },
-    { label: "N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields” (1950)", note: "Ramsey interferometry. Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Quantum circuits, “Limitations on quantum information”", note: "Opened 11 Dec 2026. States that differ by a global phase are equivalent, while relative phase matters; the no-cloning theorem; non-orthogonal states cannot be discriminated perfectly, and a CNOT copies standard basis states.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "The Nobel Prize in Physics 1989, summary page (nobelprize.org)", note: "Opened 12 Dec 2026. Norman F. Ramsey received half the prize “for the invention of the separated oscillatory fields method and its use in the hydrogen maser and other atomic clocks”.", href: "https://www.nobelprize.org/prizes/physics/1989/summary/" },
     { label: "QuantumAtlas worked-example check", note: "Probabilities recomputed in NumPy on 8 December 2026." },
   ],
 };

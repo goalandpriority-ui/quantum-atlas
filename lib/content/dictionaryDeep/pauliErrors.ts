@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const pauliErrors: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The standard vocabulary of qubit errors",
@@ -106,8 +106,8 @@ export const pauliErrors: Partial<DictionaryTerm> = {
     { label: "Dictionary: stabilizer code", href: "/dictionary/stabilizer-code" },
   ],
   sources: [
+    { label: "J. J. Wallman and J. Emerson, “Noise tailoring for scalable quantum computation via randomized compiling”, arXiv:1512.01098 (Physical Review A 94, 052325, 2016)", note: "Opened 11 Dec 2026. Inserting random single-qubit gates that cancel logically turns coherent errors into stochastic Pauli errors and sharply lowers worst-case error.", href: "https://arxiv.org/abs/1512.01098" },
     { label: "D. Gottesman, “Stabilizer codes and quantum error correction” (PhD thesis, 1997)", note: "", href: "/research/gottesman-stabilizer-codes-thesis-1997" },
-    { label: "J. J. Wallman and J. Emerson, “Noise tailoring for scalable quantum computation via randomized compiling” (2016)", note: "Cited from memory." },
     { label: "Twirled amplitude-damping formula", note: "Standard result, recomputed numerically for γ = 0.01 rather than taken from a source." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026. Experimental values in the examples are illustrative.
 export const quantumStateFidelity: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "One number for “how close”",
@@ -99,10 +99,9 @@ export const quantumStateFidelity: Partial<DictionaryTerm> = {
     { label: "Dictionary: GHZ state", href: "/dictionary/ghz-state" },
   ],
   sources: [
-    { label: "A. Uhlmann, “The ‘transition probability’ in the state space of a *-algebra” (1976)", note: "Cited from memory." },
-    { label: "R. Jozsa, “Fidelity for mixed quantum states” (1994)", note: "Cited from memory." },
-    { label: "S. T. Flammia and Y.-K. Liu, “Direct fidelity estimation from few Pauli measurements” (2011)", note: "Cited from memory." },
-    { label: "C. A. Fuchs and J. van de Graaf, “Cryptographic distinguishability measures for quantum-mechanical states” (1999)", note: "The trace-distance bounds. Cited from memory." },
+    { label: "J. L. Dodd and M. A. Nielsen, “A simple operational interpretation of the fidelity”, arXiv:quant-ph/0111053 (Physical Review A 66, 044301)", note: "Opened 12 Dec 2026. Uses the fidelity F(ρ, σ) = tr√(√ρ σ √ρ) (the square-root convention) and relies on Uhlmann's theorem, citing A. Uhlmann (Reports on Mathematical Physics 9, 273, 1976) and R. Jozsa (Journal of Modern Optics 41, 2315, 1994).", href: "https://www.arxiv.org/abs/quant-ph/0111053" },
+    { label: "C. A. Fuchs and J. van de Graaf, “Cryptographic distinguishability measures for quantum-mechanical states”, arXiv:quant-ph/9712042 (1997)", note: "Opened 12 Dec 2026. Theorem 1 (Eq. 46) bounds the trace distance K by the root fidelity B: 1 − B ≤ K ≤ √(1 − B²). Writing F = B² gives the squared-form bounds used here (QuantumAtlas conversion).", href: "https://arxiv.org/abs/quant-ph/9712042" },
+    { label: "S. T. Flammia and Y.-K. Liu, “Direct fidelity estimation from few Pauli measurements”, arXiv:1104.4695 (Physical Review Letters 106, 230501, 2011)", note: "Opened 12 Dec 2026. Estimates the fidelity of a prepared state to a pure target from a small, importance-weighted sample of Pauli expectation values, without full tomography.", href: "https://arxiv.org/abs/1104.4695" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

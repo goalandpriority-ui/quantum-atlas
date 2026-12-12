@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const quantumAdvantage: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "One phrase, several meanings",
@@ -26,7 +26,7 @@ export const quantumAdvantage: Partial<DictionaryTerm> = {
     {
       h: "The classical target moves",
       p: [
-        "Advantage is always relative to classical methods, which improve. IBM's 2023 kicked-Ising experiment was reproduced within weeks by tensor-network and other methods (see the Tindall et al. research page). D-Wave's 2025 dynamics claim drew classical simulations soon after (cited from memory). Ewin Tang's 2019 quantum-inspired recommendation algorithm removed an expected exponential speedup in machine learning (see the research page). A credible advantage claim needs a fair effort at the strongest classical competitors, ideally by people outside the team making the claim.",
+        "Advantage is always relative to classical methods, which improve. IBM's 2023 kicked-Ising experiment was reproduced within weeks by tensor-network and other methods (see the Tindall et al. research page). D-Wave's 2025 dynamics claim drew classical tensor-network simulations soon after (Tindall et al., 2025). Ewin Tang's 2019 quantum-inspired recommendation algorithm removed an expected exponential speedup in machine learning (see the research page). A credible advantage claim needs a fair effort at the strongest classical competitors, ideally by people outside the team making the claim.",
       ],
     },
     {
@@ -93,6 +93,7 @@ export const quantumAdvantage: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum speedup", href: "/dictionary/quantum-speedup" },
   ],
   sources: [
+    { label: "J. Tindall et al., “Dynamics of disordered quantum systems using flexible tensor network methods”, arXiv:2503.05693 (2025)", note: "Opened 12 Dec 2026. Simulates the annealing dynamics of Ising spin glasses studied on D-Wave's Advantage2 system, which had been claimed to be beyond classical computation, reaching high accuracy with modest resources.", href: "https://arxiv.org/abs/2503.05693" },
     { label: "R. Babbush et al., “Focus beyond quadratic speedups for error-corrected quantum advantage” (2021)", note: "", href: "/research/babbush-beyond-quadratic-speedups-2021" },
     { label: "Y. Kim et al., “Evidence for the utility of quantum computing before fault tolerance” (2023)", note: "", href: "/research/kim-utility-before-fault-tolerance-2023" },
     { label: "J. Tindall et al. (2024)", note: "Classical reproduction of the 2023 experiment.", href: "/research/tindall-tensor-network-eagle-kicked-ising-2024" },

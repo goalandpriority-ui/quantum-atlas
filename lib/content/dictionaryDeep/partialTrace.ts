@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const partialTrace: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Describing a part when you cannot see the whole",
@@ -103,8 +103,9 @@ export const partialTrace: Partial<DictionaryTerm> = {
     { label: "Dictionary: density matrix", href: "/dictionary/density-matrix" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 2.4.3", note: "Reduced density operators. Cited from memory." },
-    { label: "W. H. Zurek, “Decoherence, einselection, and the quantum origins of the classical,” Reviews of Modern Physics (2003)", note: "Decoherence as tracing out an environment. Cited from memory." },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Multiple systems”", note: "Opened 12 Dec 2026. Defines the reduced state of a subsystem through the partial trace, and shows that for each of the four Bell states the reduced state of either qubit is the completely mixed state I/2.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/multiple-systems" },
+    { label: "W. H. Zurek, “Decoherence, einselection, and the quantum origins of the classical”, arXiv:quant-ph/0105127 (Reviews of Modern Physics 75, 715, 2003)", note: "Opened 11 Dec 2026. The environment monitors certain observables of a system and destroys interference between their pointer states (einselection); in a measurement this turns system–apparatus entanglement into classical correlation.", href: "https://arxiv.org/abs/quant-ph/0105127" },
+    { label: "IBM Quantum Documentation, “Bit ordering in the Qiskit SDK”", note: "Opened 11 Dec 2026. By default Qiskit uses little-endian ordering: in a bit string bit 0 is the rightmost bit and bit n−1 the leftmost; in an integer bit 0 is the least significant bit; in circuit diagrams qubit 0 is the top wire. The page notes this can confuse readers who expect the leftmost bit to be bit 0.", href: "https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],
 };

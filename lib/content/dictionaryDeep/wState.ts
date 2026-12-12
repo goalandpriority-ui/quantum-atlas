@@ -2,12 +2,12 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const wState: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Definition",
       p: [
-        "The W state of n qubits is an equal superposition of all the basis states with exactly one qubit in |1⟩. For three qubits it is (|001⟩ + |010⟩ + |100⟩)/√3. Measuring all qubits always finds exactly one 1, at a random position. It is named after Wolfgang Dür, who with Guifré Vidal and Ignacio Cirac showed in 2000 that it is a fundamentally different kind of three-qubit entanglement from the GHZ state.",
+        "The W state of n qubits is an equal superposition of all the basis states with exactly one qubit in |1⟩. For three qubits it is (|001⟩ + |010⟩ + |100⟩)/√3. Measuring all qubits always finds exactly one 1, at a random position. Wolfgang Dür, Guifré Vidal and Ignacio Cirac showed in 2000 that it is a fundamentally different kind of three-qubit entanglement from the GHZ state.",
       ],
       formula: [
         "|Wₙ⟩ = (|10…0⟩ + |01…0⟩ + … + |00…1⟩)/√n",
@@ -114,8 +114,9 @@ export const wState: Partial<DictionaryTerm> = {
     { label: "Dictionary: GHZ state", href: "/dictionary/ghz-state" },
   ],
   sources: [
-    { label: "W. Dür, G. Vidal and J. I. Cirac, “Three qubits can be entangled in two inequivalent ways,” Physical Review A 62 (2000)", note: "Cited from memory." },
-    { label: "W. K. Wootters (1998)", note: "Concurrence. Cited from memory." },
+    { label: "W. Dür, G. Vidal and J. I. Cirac, “Three qubits can be entangled in two inequivalent ways”, arXiv:quant-ph/0005115 (Physical Review A 62, 062314, 2000)", note: "Opened 12 Dec 2026. Pure three-qubit states have two inequivalent kinds of genuine three-party entanglement, represented by the GHZ and W states (neither can be turned into the other by local operations, even with some probability). The W state keeps maximal two-qubit entanglement when any one qubit is traced out.", href: "https://arxiv.org/abs/quant-ph/0005115" },
+    { label: "W. K. Wootters, “Entanglement of formation of an arbitrary state of two qubits”, arXiv:quant-ph/9709029 (Physical Review Letters 80, 2245, 1998)", note: "Opened 11 Dec 2026. Defines the concurrence C(ψ) = |⟨ψ|ψ̃⟩| for pure states and C(ρ) = max{0, λ₁ − λ₂ − λ₃ − λ₄} for mixed states, from 0 for product states to 1 for the singlet. For a pure state it equals 2|ad − bc| (QuantumAtlas derivation, checked in NumPy).", href: "https://arxiv.org/abs/quant-ph/9709029" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
     { label: "QuantumAtlas worked-example check", note: "Reduced states and concurrence recomputed in NumPy on 8 December 2026." },
   ],
 };

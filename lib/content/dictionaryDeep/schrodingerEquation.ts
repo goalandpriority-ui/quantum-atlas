@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy (CODATA constants) on 8 Dec 2026.
 export const schrodingerEquation: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The rule for how quantum states change",
@@ -41,7 +41,7 @@ export const schrodingerEquation: Partial<DictionaryTerm> = {
     {
       h: "On a quantum computer",
       p: [
-        "A quantum computer obeys the Schrödinger equation natively, which was Feynman's original reason for proposing one. To simulate another system, it must implement e^(−iHt/ħ) for that system's Hamiltonian, using Trotter steps, qubitization or other Hamiltonian-simulation methods. The cost grows polynomially with system size and time for local Hamiltonians (Lloyd, 1996), whereas the classical state vector grows exponentially.",
+        "A quantum computer obeys the Schrödinger equation natively, and Feynman conjectured in 1982 that this would let it simulate other quantum systems more efficiently than a classical computer can. To simulate another system, it must implement e^(−iHt/ħ) for that system's Hamiltonian, using Trotter steps, qubitization or other Hamiltonian-simulation methods. The cost grows polynomially with system size and time for local Hamiltonians (Lloyd, 1996), whereas the classical state vector grows exponentially.",
       ],
     },
   ],
@@ -91,9 +91,10 @@ export const schrodingerEquation: Partial<DictionaryTerm> = {
     { label: "Dictionary: unitary operator", href: "/dictionary/unitary-operator" },
   ],
   sources: [
-    { label: "E. Schrödinger, “Quantisierung als Eigenwertproblem,” Annalen der Physik (1926)", note: "Cited from memory." },
+    { label: "E. Schrödinger, “Quantisierung als Eigenwertproblem” (1926), scan at the Internet Archive", note: "Opened 12 Dec 2026. Item record lists the title, the author and the date 21 April 1926; the scan comes from Annalen der Physik volume 79.", href: "https://archive.org/details/quantisierung-als-eigenwertproblem" },
+    { label: "S. Lloyd, “Universal quantum simulators”, Science 273, 1073 (1996) (PDF copy on an MIT course page)", note: "Opened 12 Dec 2026. Recalls Feynman's 1982 conjecture that quantum computers could simulate other quantum systems more efficiently than classical ones, and shows that a local Hamiltonian can be simulated by evolving it locally over small time slices, with a number of steps that grows polynomially (proportional to the number of variables).", href: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf" },
+    { label: "G. H. Low and I. L. Chuang, “Hamiltonian simulation by qubitization”, arXiv:1610.06546 (Quantum 3, 163, 2019)", note: "Opened 11 Dec 2026. Approximates e^(−iHt) with a query complexity the authors show is optimal in all parameters, using at most two extra ancilla qubits.", href: "https://arxiv.org/abs/1610.06546" },
     { label: "R. P. Feynman, “Simulating physics with computers” (1982)", note: "", href: "/research/feynman-simulating-physics-1982" },
-    { label: "S. Lloyd, “Universal quantum simulators” (1996)", note: "", href: "/research/lloyd-universal-quantum-simulators-1996" },
     { label: "SciPy physical constants (CODATA)", note: "Constants used in the worked examples.", href: "https://docs.scipy.org/doc/scipy/reference/constants.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 8 December 2026." },
   ],

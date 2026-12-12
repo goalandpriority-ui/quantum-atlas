@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const syndromeMeasurement: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Measuring a parity without measuring the data",
@@ -81,9 +81,10 @@ export const syndromeMeasurement: Partial<DictionaryTerm> = {
     { label: "Dictionary: decoder", href: "/dictionary/decoder" },
   ],
   sources: [
+    { label: "R. Chao and B. W. Reichardt, “Quantum error correction with only two extra qubits”, arXiv:1705.02329 (Physical Review Letters 121, 050502, 2018)", note: "Opened 12 Dec 2026. Adds ‘flag’ qubits that catch faults which could spread into correlated data errors, giving fault-tolerant error correction for distance-three codes with only two ancillas.", href: "https://arxiv.org/abs/1705.02329" },
+    { label: "IBM Quantum Learning, Foundations of quantum error correction, “Repetition codes”", note: "Opened 12 Dec 2026. The 3-bit repetition code maps α|0⟩ + β|1⟩ to α|000⟩ + β|111⟩; ancilla parity checks locate a single bit flip without collapsing the state; it does not protect against phase flips, and a Hadamard-basis version protects against phase flips instead; combining them gives Shor's 9-qubit code.", href: "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes" },
     { label: "A. G. Fowler et al. (2012)", note: "Syndrome circuits and hook errors in the surface code.", href: "/research/fowler-surface-codes-2012" },
     { label: "E. Dennis et al. (2002)", note: "Space-time decoding of repeated measurements.", href: "/research/dennis-topological-quantum-memory-2002" },
-    { label: "R. Chao and B. W. Reichardt, “Quantum error correction with only two extra qubits” (2018)", note: "Flag qubits. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Circuit outputs and rates recomputed in NumPy on 8 December 2026." },
   ],
 };

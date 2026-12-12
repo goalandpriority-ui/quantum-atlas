@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const codeDistance: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Definition",
@@ -92,9 +92,10 @@ export const codeDistance: Partial<DictionaryTerm> = {
     { label: "Dictionary: logical error rate", href: "/dictionary/logical-error-rate" },
   ],
   sources: [
+    { label: "D. Gottesman, “Stabilizer codes and quantum error correction”, arXiv:quant-ph/9705052 (1997)", note: "Opened 12 Dec 2026. Introduces stabilizer codes; Section 2.3 states that correcting t errors needs distance at least 2t + 1, detecting s errors needs distance s + 1, and correcting r errors at known locations needs distance r + 1.", href: "https://arxiv.org/abs/quant-ph/9705052" },
+    { label: "M. Grassl, T. Beth and T. Pellizzari, “Codes for the quantum erasure channel”, arXiv:quant-ph/9610042 (Physical Review A 56, 33, 1997)", note: "Opened 12 Dec 2026. Four qubits are necessary and sufficient to encode one qubit and correct one erasure; a code correcting t errors corrects 2t erasures (Section III.A).", href: "https://arxiv.org/abs/quant-ph/9610042" },
     { label: "D. Gottesman, PhD thesis (1997)", note: "Distance of stabilizer codes.", href: "/research/gottesman-stabilizer-codes-thesis-1997" },
     { label: "A. G. Fowler et al. (2012)", note: "Distance scaling in the surface code.", href: "/research/fowler-surface-codes-2012" },
-    { label: "M. Grassl, M. Beth and T. Pellizzari, “Codes for the quantum erasure channel” (1997)", note: "d − 1 erasures. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Checked in NumPy on 8 December 2026." },
   ],
 };

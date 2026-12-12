@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed in Python on 8 Dec 2026.
 export const shorsAlgorithm: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Factoring by finding a period",
@@ -35,7 +35,7 @@ export const shorsAlgorithm: Partial<DictionaryTerm> = {
         rows: [
           ["Gidney and Ekerå (2019)", "RSA-2048", "About 20 million noisy qubits, about 8 hours (see research page)"],
           ["Gidney (2025)", "RSA-2048", "Fewer than 1 million noisy qubits, under a week, assuming 0.1% gate error and a 1 µs cycle (see research page)"],
-          ["Largest honest demonstrations", "Small numbers such as 15 and 21", "Often simplified circuits that use knowledge of the answer; not evidence of scalable factoring (cited from memory)"],
+          ["Largest honest demonstrations", "Small numbers such as 15 and 21", "Often compiled with knowledge of the answer, so not evidence of scalable factoring (Smolin, Smith and Vargo)"],
         ],
         caption: "Resource estimates assume error-corrected machines that do not exist yet. They are not forecasts of when such machines will be built.",
       },
@@ -97,10 +97,10 @@ export const shorsAlgorithm: Partial<DictionaryTerm> = {
     { label: "RSA break resource estimator", href: "/calculators/rsa-break-resource-estimator" },
   ],
   sources: [
+    { label: "J. A. Smolin, G. Smith and A. Vargo, “Pretending to factor large numbers on a quantum computer”, arXiv:1301.7007 (published in Nature as “Oversimplifying quantum factoring”, 2013)", note: "Opened 12 Dec 2026. Earlier experiments factored 15 and 21; the authors show that compiling the circuit with knowledge of the answer lets even very large numbers be ‘factored’ trivially, and that all previous experiments benefited from this to varying degrees.", href: "https://arxiv.org/abs/1301.7007" },
     { label: "P. W. Shor, “Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer” (1997)", note: "", href: "/research/shor-prime-factorization-1997" },
     { label: "C. Gidney and M. Ekerå (2019)", note: "", href: "/research/gidney-ekera-rsa-20-million-qubits-2019" },
     { label: "C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits” (2025)", note: "", href: "/research/gidney-rsa-million-qubits-2025" },
-    { label: "J. A. Smolin, G. Smith and A. Vargo, “Oversimplifying quantum factoring,” Nature (2013)", note: "On simplified demonstrations. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Orders, gcds, continued fraction and the 54/71 count recomputed in Python on 8 December 2026." },
   ],
 };

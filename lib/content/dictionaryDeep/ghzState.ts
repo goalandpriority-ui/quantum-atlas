@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const ghzState: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "Definition",
@@ -17,13 +17,13 @@ export const ghzState: Partial<DictionaryTerm> = {
     {
       h: "Preparation",
       p: [
-        "Apply H to the first qubit, then CNOTs from it (or along a chain) to every other qubit. A linear chain needs n − 1 CNOTs in depth n − 1; a tree-shaped fan-out reaches depth about log₂ n when connectivity allows. Because it is so simple to write down and so sensitive to errors, GHZ preparation is a standard benchmark of multi-qubit control. Large GHZ states have been reported on trapped-ion, neutral-atom and superconducting platforms; check each group's reported fidelity, since a fidelity above ½ is the usual test that the state is genuinely n-qubit entangled.",
+        "Apply H to the first qubit, then CNOTs from it (or along a chain) to every other qubit. A linear chain needs n − 1 CNOTs in depth n − 1; a tree-shaped fan-out reaches depth about log₂ n when connectivity allows. Because it is so simple to write down and so sensitive to errors, GHZ preparation is a standard benchmark of multi-qubit control. When a group reports a large GHZ state, check the reported fidelity: a fidelity above ½ is the usual test that the state is genuinely n-qubit entangled.",
       ],
     },
     {
       h: "Bell's theorem without inequalities",
       p: [
-        "For three qubits, GHZ found a contradiction with local hidden variables that needs no statistics. The GHZ state has XXX = +1, while XYY, YXY and YYX each equal −1. If each qubit carried predetermined values x_i, y_i = ±1, multiplying the last three equations would give x₁x₂x₃·(y₁y₂y₃)² = −1, so x₁x₂x₃ = −1, contradicting XXX = +1. A single run in the XXX setting is enough, in principle, to rule out local hidden variables. This is known as the GHZ or Mermin argument.",
+        "For three qubits, GHZ found a contradiction with local hidden variables that needs no statistics. The GHZ state has XXX = +1, while XYY, YXY and YYX each equal −1. If each qubit carried predetermined values x_i, y_i = ±1, multiplying the last three equations would give x₁x₂x₃·(y₁y₂y₃)² = −1, so x₁x₂x₃ = −1, contradicting XXX = +1. A single run in the XXX setting is enough, in principle, to rule out local hidden variables. This is known as the GHZ argument.",
       ],
     },
     {
@@ -48,7 +48,7 @@ export const ghzState: Partial<DictionaryTerm> = {
       result: "Two CNOTs, depth 3. Measurements give only 000 or 111.",
     },
     {
-      title: "The Mermin values",
+      title: "The four parity values",
       setup: "Compute ⟨XXX⟩, ⟨XYY⟩, ⟨YXY⟩, ⟨YYX⟩ for the 3-qubit GHZ state.",
       steps: [
         "⟨XXX⟩ = +1",
@@ -111,9 +111,9 @@ export const ghzState: Partial<DictionaryTerm> = {
     { label: "Dictionary: Bell inequality", href: "/dictionary/bell-inequality" },
   ],
   sources: [
-    { label: "D. M. Greenberger, M. A. Horne and A. Zeilinger, “Going beyond Bell's theorem” (1989)", note: "Cited from memory." },
-    { label: "N. D. Mermin, “Quantum mysteries revisited,” American Journal of Physics 58 (1990)", note: "The XXX/XYY argument. Cited from memory." },
-    { label: "O. Gühne and G. Tóth, “Entanglement detection,” Physics Reports 474 (2009)", note: "Fidelity > ½ witness. Cited from memory." },
+    { label: "D. M. Greenberger, M. A. Horne and A. Zeilinger, “Going beyond Bell's theorem”, arXiv:0712.0921 (posted 2007)", note: "Opened 12 Dec 2026. Shows that for three or more entangled particles, deterministic local models fail even for outcomes that quantum mechanics predicts with certainty, without inequalities.", href: "https://arxiv.org/abs/0712.0921" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
+    { label: "O. Gühne and G. Tóth, “Entanglement detection”, arXiv:0811.2803 (Physics Reports 474, 1, 2009)", note: "Opened 12 Dec 2026. Section 2.5.1 (Eqs. 28–29): the projector witness W = α·1 − |ψ⟩⟨ψ| detects entanglement when α is the largest squared Schmidt coefficient. For the GHZ state α = ½, so fidelity above ½ certifies entanglement (QuantumAtlas evaluation).", href: "https://arxiv.org/abs/0811.2803" },
     { label: "QuantumAtlas worked-example check", note: "Expectation values and the reduced state recomputed in NumPy on 8 December 2026." },
   ],
 };

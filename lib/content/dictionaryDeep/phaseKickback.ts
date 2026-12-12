@@ -2,7 +2,7 @@ import type { DictionaryTerm } from "../dictionary";
 
 // Numbers recomputed with NumPy on 8 Dec 2026.
 export const phaseKickback: Partial<DictionaryTerm> = {
-  lastUpdated: "December 8, 2026",
+  lastUpdated: "December 12, 2026",
   article: [
     {
       h: "The effect",
@@ -90,8 +90,9 @@ export const phaseKickback: Partial<DictionaryTerm> = {
     { label: "Dictionary: quantum oracle", href: "/dictionary/quantum-oracle" },
   ],
   sources: [
-    { label: "R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, “Quantum algorithms revisited,” Proceedings of the Royal Society A 454 (1998)", note: "Phase kickback as a unifying idea. Cited from memory." },
-    { label: "D. Deutsch and R. Jozsa, “Rapid solution of problems by quantum computation” (1992)", note: "Cited from memory." },
+    { label: "R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, “Quantum algorithms revisited”, arXiv:quant-ph/9708016", note: "Opened 12 Dec 2026. Section 2: Deutsch's problem is solved with one evaluation when the target starts in |0⟩ − |1⟩, because each |x⟩ picks up a phase (−1)^f(x) that is “kicked back”; Section 3 gives the one-evaluation Deutsch–Jozsa algorithm; Sections 5–6 cast phase estimation with the quantum Fourier transform as the core of order finding in Shor's algorithm.", href: "https://arxiv.org/abs/quant-ph/9708016" },
+    { label: "D. Deutsch and R. Jozsa, “Rapid solution of problems by quantum computation”, Proceedings of the Royal Society A 439, 553–558 (1992), record on SciSpace", note: "Opened 12 Dec 2026. Abstract: a class of problems that quantum computation solves with certainty in exponentially less time than any classical deterministic computation.", href: "https://scispace.com/papers/rapid-solution-of-problems-by-quantum-computation-4ewbks2qie" },
+    { label: "IBM Quantum Learning, Fundamentals of quantum algorithms, “Phase-estimation procedure”", note: "Opened 11 Dec 2026. For a unitary U with eigenvector |ψ⟩ and eigenvalue e^(2πiθ), phase kickback and an inverse quantum Fourier transform estimate θ; the best m-bit approximation is found with probability at least 4/π².", href: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure" },
     { label: "QuantumAtlas worked-example check", note: "States and probabilities recomputed in NumPy on 8 December 2026." },
   ],
 };
