@@ -34,7 +34,7 @@ export const quantumContextuality: DictionaryTerm = {
     "Contextuality versus entanglement: Peres–Mermin works even on product states, so contextuality does not need entanglement.",
     "Contextual versus classical simulability: stabilizer circuits on qubits can still be contextual and yet efficiently simulable, so contextuality alone is necessary for some advantage results but not sufficient in every model.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Requires", value: "Dimension ≥ 3 (Kochen–Specker)" },
     { label: "Peres–Mermin", value: "9 observables, 6 contexts, two qubits" },
@@ -46,7 +46,7 @@ export const quantumContextuality: DictionaryTerm = {
       h: "The Peres–Mermin square",
       p: [
         "Arrange nine two-qubit Pauli observables in a 3 × 3 grid so that the three in each row commute and the three in each column commute. With the rows XI, IX, XX / IY, YI, YY / XY, YX, ZZ, the product of each row is +I and the products of the columns are +I, +I and −I. Each observable has values ±1. Suppose a pre-assigned value v(·) existed for each of the nine, independent of whether it is measured as part of its row or its column. Multiplying all row products gives +1; multiplying all column products gives −1. But both are the product of the same nine numbers, each used once. The contradiction shows that no non-contextual assignment exists, for any state of the two qubits.",
-        "Experiments with trapped ions, photons and superconducting qubits have measured the six products and found the quantum values within statistical error, confirming the contradiction in practice (experimental details cited from memory).",
+        "Experiments have measured the six products and found values above the non-contextual bound: with trapped ions, ⟨χ⟩ between 5.23 and 5.46 against a bound of 4 across ten different states (Kirchmair et al., 2009), and in later tests with photons (Budroni et al. review).",
       ],
       formula: [
         "rows:     (XI)(IX)(XX) = +I,  (IY)(YI)(YY) = +I,  (XY)(YX)(ZZ) = +I",
@@ -71,7 +71,7 @@ export const quantumContextuality: DictionaryTerm = {
           ["KCBS (2008)", "One qutrit, 5 projectors", "Inequality 2 vs √5"],
           ["Howard et al. (2014)", "Odd-dimensional qudits", "Contextuality needed for magic-state universality"],
         ],
-        caption: "Dates and counts cited from memory.",
+        caption: "Dates and counts from the papers listed below; KCBS is stated in the original paper as a sum of five probabilities, at most 2 classically and √5 quantum mechanically.",
       },
     },
   ],
@@ -125,9 +125,11 @@ export const quantumContextuality: DictionaryTerm = {
     { label: "Dictionary: magic state distillation", href: "/dictionary/magic-state-distillation" },
   ],
   sources: [
-    { label: "N. D. Mermin, “Simple unified form for the major no-hidden-variables theorems”, Physical Review Letters 65 (1990); A. Peres, Physics Letters A 151 (1990)", note: "The Peres–Mermin square. Cited from memory." },
-    { label: "A. A. Klyachko, M. A. Can, S. Binicioğlu and A. S. Shumovsky, Physical Review Letters 101 (2008)", note: "KCBS inequality. Cited from memory." },
-    { label: "M. Howard, J. Wallman, V. Veitch and J. Emerson, “Contextuality supplies the ‘magic’ for quantum computation”, Nature 510 (2014)", note: "Cited from memory." },
+    { label: "N. D. Mermin, “Simple unified form for the major no-hidden-variables theorems”, Physical Review Letters 65, 3373 (1990)", note: "Opened 13 Dec 2026. Abstract page: two examples that simplify the Kochen–Specker theorem with far fewer observables and no complicated geometry.", href: "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.65.3373" },
+    { label: "A. A. Klyachko, M. A. Can, S. Binicioğlu and A. S. Shumovsky, “A simple test for hidden variables in spin-1 system”, arXiv:0706.0126 (Physical Review Letters 101, 020403, 2008)", note: "Opened 13 Dec 2026. Five observables on a pentagram of orthogonal directions in a spin-1 system: the sum of five projector probabilities is at most 2 for hidden-variable models, and reaches √5 ≈ 2.236 quantum mechanically.", href: "https://arxiv.org/abs/0706.0126" },
+    { label: "M. Howard, J. Wallman, V. Veitch and J. Emerson, “Contextuality supplies the magic for quantum computation”, arXiv:1401.4174 (Nature 510, 351, 2014)", note: "Opened 13 Dec 2026. For qudits of odd prime dimension, contextuality with respect to stabilizer measurements is a necessary resource for universal quantum computation by magic-state distillation.", href: "https://arxiv.org/abs/1401.4174" },
+    { label: "G. Kirchmair, F. Zähringer, R. Gerritsma et al., “State-independent experimental test of quantum contextuality”, arXiv:0904.1655 (Nature, DOI 10.1038/nature08172)", note: "Opened 13 Dec 2026. Trapped-ion test of the Peres–Mermin square: measured the six row and column products, with ⟨χ⟩ from 5.23 to 5.46 across ten states against the non-contextual bound 4.", href: "https://arxiv.org/abs/0904.1655" },
+    { label: "C. Budroni, A. Cabello, O. Gühne, M. Kleinmann and J.-Å. Larsson, “Kochen–Specker contextuality”, arXiv:2102.13036 (Reviews of Modern Physics, DOI 10.1103/RevModPhys.94.045007)", note: "Opened 13 Dec 2026. Review: there is no Kochen–Specker set for d = 2 because explicit non-contextual assignments exist for all qubit projectors; the KCBS inequality has non-contextual bound −3 and quantum value 5 − 4√5; describes Peres–Mermin tests with trapped ions and with photons.", href: "https://arxiv.org/abs/2102.13036" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

@@ -7,7 +7,7 @@ export const qubitRouting: DictionaryTerm = {
   shortDefinition: "The compiler step that makes every two-qubit gate act on physically connected qubits, by inserting SWAP gates (or using bridge gates) to move logical qubits around a device with limited connectivity; it often adds more two-qubit gates than any other compilation step.",
   category: "Gates & Circuits",
   definition: "Algorithms are written as if any qubit can interact with any other. Most hardware does not allow that: superconducting chips couple each qubit to two to four neighbours, and many other platforms have their own restrictions. Before a circuit runs, the compiler must first choose an initial placement (layout) of logical qubits onto physical ones and then, whenever a gate needs two qubits that are not neighbours, bring them together. The usual tool is the SWAP gate, which exchanges the states of two neighbouring qubits at the cost of three CNOTs. Finding the cheapest sequence of SWAPs is a hard combinatorial problem, so practical routers use heuristics that look a few gates ahead. Routing overhead is a major reason why the same algorithm can have very different success rates on devices with similar gate fidelities.",
-  technicalDefinition: "Given a coupling graph G of physical qubits and a circuit of two-qubit gates, routing finds a sequence of layouts π_t (bijections from logical to physical qubits) and SWAPs on edges of G such that each gate acts on adjacent physical qubits under the current layout. Minimising the number of SWAPs is NP-hard in general (cited from memory); widely used heuristics such as SABRE score candidate SWAPs by the summed distances of the next layer of gates plus a look-ahead window (cited from memory). Alternatives to SWAP include the bridge gate (a CNOT between qubits at distance 2 using 4 CNOTs and leaving the layout unchanged), swap networks for all-to-all interaction patterns (n(n − 1)/2 interaction-plus-SWAP blocks on a line, which visit every pair once), shuttling in trapped-ion and neutral-atom systems, and teleportation-based routing. The final layout differs from the initial one; the compiler records the permutation so that measurement results can be relabelled.",
+  technicalDefinition: "Given a coupling graph G of physical qubits and a circuit of two-qubit gates, routing finds a sequence of layouts π_t (bijections from logical to physical qubits) and SWAPs on edges of G such that each gate acts on adjacent physical qubits under the current layout. Qubit routing is NP-hard, even on a line of qubits (Ito et al.); widely used heuristics such as SABRE score candidate SWAPs by the summed distances of the front layer of gates plus a weighted look-ahead set (Li, Ding and Xie). Alternatives to SWAP include the bridge gate (a CNOT between qubits at distance 2 using 4 CNOTs and leaving the layout unchanged), swap networks for all-to-all interaction patterns (n(n − 1)/2 interaction-plus-SWAP blocks on a line, which visit every pair once), shuttling in trapped-ion and neutral-atom systems, and teleportation-based routing. The final layout differs from the initial one; the compiler records the permutation so that measurement results can be relabelled.",
   analogy: "Seating guests at a long table for a dinner where specific pairs must talk. Guests can only talk to their immediate neighbours, so the host keeps asking adjacent guests to swap seats. A good host plans the swaps so that upcoming conversations need as few moves as possible.",
   useCases: [
     "Compiling circuits onto superconducting chips with sparse coupling maps",
@@ -36,12 +36,12 @@ export const qubitRouting: DictionaryTerm = {
     "Heuristic routing versus swap networks: heuristics adapt to any circuit; swap networks are fixed patterns that are optimal for circuits where every pair interacts.",
     "Routing on a grid versus heavy-hex lattices: heavy-hex devices have fewer couplings per qubit (2 or 3) to limit crosstalk, so routing generally needs more SWAPs than on a square grid with 4.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "SWAP cost", value: "3 CNOTs" },
     { label: "Bridge CNOT (distance 2)", value: "4 CNOTs, layout unchanged" },
     { label: "Reverse n qubits on a line", value: "n(n − 1)/2 SWAPs" },
-    { label: "Optimal routing", value: "NP-hard in general (cited from memory)" },
+    { label: "Optimal routing", value: "NP-hard, even on a line (Ito et al.)" },
   ],
   article: [
     {
@@ -64,7 +64,7 @@ export const qubitRouting: DictionaryTerm = {
           ["All-to-all (no routing)", "28 × 2 = 56 CNOTs", "0.755"],
           ["Line, swap network (3 CNOTs per ZZ + SWAP block)", "28 × 3 = 84 CNOTs", "0.656"],
         ],
-        caption: "One QAOA layer with an R_ZZ on every pair; the 3-CNOT figure for a combined ZZ-plus-SWAP block is cited from memory.",
+        caption: "One QAOA layer with an R_ZZ on every pair; a combined ZZ-plus-SWAP block is a two-qubit gate, so it needs at most 3 CNOTs (Shende, Markov and Bullock; Kivlichan et al.).",
       },
     },
   ],
@@ -127,8 +127,10 @@ export const qubitRouting: DictionaryTerm = {
     { label: "Dictionary: SWAP gate", href: "/dictionary/swap-gate" },
   ],
   sources: [
-    { label: "G. Li, Y. Ding and Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices” (SABRE), ASPLOS 2019", note: "Cited from memory." },
-    { label: "I. D. Kivlichan et al., “Quantum simulation of electronic structure with linear depth and connectivity”, Physical Review Letters 120 (2018)", note: "Cited from memory (swap networks)." },
+    { label: "G. Li, Y. Ding and Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices” (SABRE), arXiv:1809.02573", note: "Opened 13 Dec 2026. The heuristic cost sums the distances of the front-layer gates and adds a weighted, normalised sum over an extended look-ahead set, with a decay factor.", href: "https://arxiv.org/abs/1809.02573" },
+    { label: "T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi and Y. Okamoto, “Algorithmic theory of qubit routing”, arXiv:2305.02059", note: "Opened 13 Dec 2026. Proves that qubit routing is NP-hard, even on linear nearest-neighbour architectures.", href: "https://arxiv.org/abs/2305.02059" },
+    { label: "I. D. Kivlichan, J. McClean, N. Wiebe et al., “Quantum simulation of electronic structure with linear depth and connectivity”, arXiv:1711.04789 (DOI 10.1103/PhysRevLett.120.110501)", note: "Opened 13 Dec 2026. Fermionic swap networks: N(N − 1)/2 combined interaction-plus-swap gates on a line give one Trotter step in depth N; each such gate needs at most three CNOT or CZ gates.", href: "https://arxiv.org/abs/1711.04789" },
+    { label: "V. V. Shende, I. L. Markov and S. S. Bullock, “Minimal universal two-qubit quantum circuits”, arXiv:quant-ph/0308033 (DOI 10.1103/PhysRevA.69.062321)", note: "Opened 13 Dec 2026. Fifteen rotations and three CNOTs suffice for any two-qubit operator, and almost all two-qubit operators need at least three CNOTs.", href: "https://arxiv.org/abs/quant-ph/0308033" },
     { label: "QuantumAtlas worked-example check", note: "Bridge-gate identity, SWAP counts and fidelity products computed in NumPy on 9 December 2026." },
   ],
 };

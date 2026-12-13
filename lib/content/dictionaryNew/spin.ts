@@ -34,7 +34,7 @@ export const spin: DictionaryTerm = {
     "Spin qubit versus transmon: a spin qubit stores information in the spin of an electron or nucleus; a transmon stores it in the lowest two levels of a superconducting circuit. Spin qubits are tiny and potentially compatible with chip fabrication; transmons are larger and currently more mature.",
     "Spin-½ versus higher spin: spin-½ has two levels and is a qubit; spin-1 has three and is a qutrit; nuclei with larger spin provide qudits.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Spin-½ operators", value: "S = (ħ/2)σ" },
     { label: "Levels", value: "2s + 1" },
@@ -46,7 +46,7 @@ export const spin: DictionaryTerm = {
       h: "Spin as a qubit",
       p: [
         "A spin-½ particle is the cleanest physical qubit there is: its state space is exactly two-dimensional, with no extra levels to leak into. The Pauli matrices are, up to a factor ħ/2, the spin operators, and the Bloch sphere is literally the set of directions the spin can point. A magnetic field along z sets the qubit frequency; an oscillating field at that frequency rotates the spin (electron spin resonance), which is a single-qubit gate. Two spins interact through the exchange interaction J S₁·S₂, whose eigenstates are the singlet and the triplet, and pulsing J on and off gives a two-qubit gate.",
-        "Silicon spin qubits use electrons trapped in quantum dots a few tens of nanometres across, in fields of order 0.1 to 1 T. Silicon can be enriched in the isotope ²⁸Si, which has no nuclear spin, removing a major source of magnetic noise. NV centres in diamond use an electron spin-1 system whose levels are split by about 2.87 GHz even at zero field (cited from memory) and can be read out optically at room temperature.",
+        "Silicon spin qubits use electrons trapped in quantum dots a few tens of nanometres across, in fields of order 0.1 to 1 T. Silicon can be enriched in the isotope ²⁸Si, which has no nuclear spin, removing a major source of magnetic noise. NV centres in diamond use an electron spin-1 system whose levels are split by about 2.87 GHz at zero field and room temperature (Doherty et al.) and can be read out optically at room temperature.",
       ],
       formula: [
         "S = (ħ/2)σ,   [S_x, S_y] = iħ S_z",
@@ -96,7 +96,7 @@ export const spin: DictionaryTerm = {
         "On its own, −|ψ⟩ is the same physical state as |ψ⟩",
         "In an interferometer where only one path is rotated, the −1 flips the interference pattern",
       ],
-      result: "Spin-½ states need two full turns to return exactly. Neutron interferometry experiments in 1975 observed this sign change directly (cited from memory). In quantum circuits the same effect appears as the difference between controlled-R(2π), which is a controlled −1, and the identity.",
+      result: "Spin-½ states need two full turns to return exactly. Neutron interferometry in 1975 observed this sign change directly (Werner, Colella, Overhauser and Eagen). In quantum circuits the same effect appears as the difference between controlled-R(2π), which is a controlled −1, and the identity.",
     },
     {
       title: "Singlet and triplet energies under exchange",
@@ -125,9 +125,9 @@ export const spin: DictionaryTerm = {
     { label: "Dictionary: nitrogen-vacancy center", href: "/dictionary/nitrogen-vacancy-center" },
   ],
   sources: [
-    { label: "CODATA 2018 recommended values (NIST)", note: "Bohr magneton 5.7883818060 × 10⁻⁵ eV/T, electron g-factor 2.00231930436, Planck constant. Cited from memory, not opened." },
-    { label: "G. E. Uhlenbeck and S. Goudsmit, Naturwissenschaften 13 (1925)", note: "Proposal of electron spin. Cited from memory." },
-    { label: "H. Rauch et al., Physics Letters A 54 (1975); S. A. Werner et al., Physical Review Letters 35 (1975)", note: "4π symmetry of spinors by neutron interferometry. Cited from memory." },
+    { label: "NIST, CODATA recommended values of the fundamental constants (2022 adjustment), full table", note: "Opened 13 Dec 2026. Bohr magneton 5.7883817982 × 10⁻⁵ eV/T; electron g factor −2.00231930436092; Planck constant 6.62607015 × 10⁻³⁴ J/Hz (exact).", href: "https://physics.nist.gov/cuu/Constants/Table/allascii.txt" },
+    { label: "S. A. Werner, R. Colella, A. W. Overhauser and C. F. Eagen, “Observation of the phase shift of a neutron due to precession in a magnetic field”, Physical Review Letters 35, 1053 (1975)", note: "Opened 13 Dec 2026. Abstract page: neutron interferometry shows the sign change of a fermion wave function when its spin precesses through 2π.", href: "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.35.1053" },
+    { label: "M. W. Doherty, N. B. Manson, P. Delaney, F. Jelezko, J. Wrachtrup and L. C. L. Hollenberg, “The nitrogen-vacancy colour centre in diamond”, arXiv:1302.3288", note: "Opened 13 Dec 2026. The ground-state zero-field splitting is about 2.87 GHz at room temperature, and the ground-state spin is read out optically at room temperature.", href: "https://arxiv.org/abs/1302.3288" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

@@ -26,7 +26,7 @@ export const quantumNonlocality: DictionaryTerm = {
   misconceptions: [
     "Nonlocality does not allow faster-than-light communication. The no-signalling principle holds exactly in quantum mechanics.",
     "Every entangled state is not Bell-nonlocal. Some mixed entangled states have local models for all projective measurements.",
-    "A larger violation does not always mean more entanglement. For the CGLMP inequality with three-level systems, the largest violation comes from a state that is not maximally entangled, and Eberhard-type tests work best with partly entangled pairs (cited from memory).",
+    "A larger violation does not always mean more entanglement. For the CGLMP inequality with three-level systems, a larger violation is found for a state that is not maximally entangled (Acín, Durt, Gisin and Latorre), and in higher dimensions the optimal tests generally involve partly entangled states (Brunner et al. review).",
   ],
   comparison: [
     "Nonlocality versus entanglement: entanglement is a property of a state; nonlocality is a property of the statistics produced by measuring it. Nonlocality implies entanglement, not the reverse.",
@@ -34,7 +34,7 @@ export const quantumNonlocality: DictionaryTerm = {
     "Quantum versus no-signalling correlations: a hypothetical PR box would win the CHSH game every time without allowing signalling; quantum mechanics stops at 85.4%. Why nature stops there is an open foundations question.",
     "Device-dependent versus device-independent protocols: ordinary QKD trusts the devices' description; device-independent QKD trusts only the observed Bell violation.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Test", value: "Violation of a Bell inequality" },
     { label: "CHSH game win rate", value: "Classical 0.75, quantum 0.854, PR box 1" },
@@ -64,7 +64,7 @@ export const quantumNonlocality: DictionaryTerm = {
     {
       h: "From violation to certified randomness",
       p: [
-        "If the observed CHSH value is S > 2, the outcomes cannot have been fixed in advance by anything an adversary knows, as long as the devices cannot signal. A commonly used bound gives the minimum guaranteed randomness per output bit as H_min ≥ 1 − log₂(1 + √(2 − S²/4)) (Pironio et al., 2010; formula cited from memory). At S = 2.5 this is about 0.27 bits per round; at S = 2.7 about 0.49; at the maximum 2√2 a full bit. Randomness beacons built on loophole-free Bell tests have been demonstrated using such bounds.",
+        "If the observed CHSH value is S > 2, the outcomes cannot have been fixed in advance by anything an adversary knows, as long as the devices cannot signal. A commonly used bound gives the minimum guaranteed randomness per output bit as H_min ≥ 1 − log₂(1 + √(2 − S²/4)) (Pironio et al., 2010, Appendix A.1). At S = 2.5 this is about 0.27 bits per round; at S = 2.7 about 0.49; at the maximum 2√2 a full bit. Randomness beacons built on loophole-free Bell tests have been demonstrated using such bounds.",
       ],
     },
   ],
@@ -117,9 +117,9 @@ export const quantumNonlocality: DictionaryTerm = {
     { label: "Dictionary: Bell inequality", href: "/dictionary/bell-inequality" },
   ],
   sources: [
-    { label: "N. Brunner, D. Cavalcanti, S. Pironio, V. Scarani and S. Wehner, “Bell nonlocality”, Reviews of Modern Physics 86 (2014)", note: "Review. Cited from memory." },
-    { label: "N. D. Mermin, “Extreme quantum entanglement in a superposition of macroscopically distinct states”, Physical Review Letters 65 (1990)", note: "Cited from memory." },
-    { label: "S. Pironio et al., “Random numbers certified by Bell's theorem”, Nature 464 (2010)", note: "Cited from memory." },
+    { label: "N. Brunner, D. Cavalcanti, S. Pironio, V. Scarani and S. Wehner, “Bell nonlocality”, arXiv:1303.2849 (Reviews of Modern Physics 86, 419, 2014)", note: "Opened 13 Dec 2026. Review: the singlet reaches CHSH 2√2; the three-party Mermin inequality has local bound 2 and GHZ correlations reach the algebraic bound 4; the GHZ paradox gives a contradiction without an inequality; in higher dimensions optimal tests involve partly entangled states.", href: "https://arxiv.org/abs/1303.2849" },
+    { label: "S. Pironio, A. Acín, S. Massar et al., “Random numbers certified by Bell's theorem”, arXiv:0911.3427 (Nature, DOI 10.1038/nature09008)", note: "Opened 13 Dec 2026. Appendix A.1: the min-entropy per output is at least 1 − log₂(1 + √(2 − I²/4)) for CHSH value I, zero at I = 2.", href: "https://arxiv.org/abs/0911.3427" },
+    { label: "A. Acín, T. Durt, N. Gisin and J. I. Latorre, “Quantum non-locality in two three-level systems”, arXiv:quant-ph/0111143", note: "Opened 13 Dec 2026. For the CGLMP inequality, a larger violation (stronger resistance to noise) is found for a non-maximally entangled state than for the maximally entangled one.", href: "https://arxiv.org/abs/quant-ph/0111143" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

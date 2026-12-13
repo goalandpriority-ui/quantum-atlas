@@ -7,7 +7,7 @@ export const kochenSpeckerTheorem: DictionaryTerm = {
   shortDefinition: "A 1967 theorem showing that, in any quantum system of dimension 3 or more, it is impossible to assign definite yes/no values to all projective measurements in a way that is independent of context and respects quantum rules for compatible measurements.",
   category: "Core Principles",
   definition: "The Kochen–Specker theorem is a no-go result about hidden variables. It asks whether every quantum measurement could secretly have a predetermined answer, with the answer to each question the same no matter which other compatible questions are asked alongside it. For a qutrit or anything larger, the answer is no. The proof is a geometric puzzle: choose a finite set of directions in three-dimensional space, group them into orthogonal triples, and require exactly one direction in each triple to be marked “yes”. Kochen and Specker found a set of directions for which this is impossible. The theorem is the founding result of quantum contextuality.",
-  technicalDefinition: "Let H have dimension d ≥ 3. A Kochen–Specker colouring is a function v from a set S of unit vectors (rays) to {0, 1} such that for every orthonormal basis B ⊆ S, Σ_{u∈B} v(u) = 1, and v(u) = v(u′) = 1 is impossible for orthogonal u, u′. The theorem states that there exist finite sets S for which no such colouring exists. Kochen and Specker's original set in ℝ³ had 117 vectors; later constructions include Peres's 33 vectors and Conway–Kochen's 31 vectors in d = 3, and Cabello, Estebaranz and García-Alcaine's 18 vectors forming 9 bases in d = 4, with a simple parity proof. Gleason's theorem (1957) implies the same conclusion for the full continuum of rays, but non-constructively. In d = 2 colourings always exist, and Bell (1966) gave an explicit non-contextual hidden-variable model for a qubit.",
+  technicalDefinition: "Let H have dimension d ≥ 3. A Kochen–Specker colouring is a function v from a set S of unit vectors (rays) to {0, 1} such that for every orthonormal basis B ⊆ S, Σ_{u∈B} v(u) = 1, and v(u) = v(u′) = 1 is impossible for orthogonal u, u′. The theorem states that there exist finite sets S for which no such colouring exists. Kochen and Specker's original set in ℝ³ had 117 vectors; later constructions include Peres's 33 vectors in d = 3, and Cabello, Estebaranz and García-Alcaine's 18 vectors forming 9 bases in d = 4, with a simple parity proof. Gleason's theorem (1957) implies the same conclusion for the full continuum of rays, but non-constructively. In d = 2 colourings always exist: there is no Kochen–Specker set, and explicit non-contextual value assignments exist for all qubit projectors.",
   analogy: "Picture a set of light switches wired into overlapping groups of three, with the rule that in every group exactly one switch is on. For some wirings you can set the switches to obey the rule; for the Kochen–Specker wiring you cannot, however long you try. Quantum mechanics behaves as if the switches are only set when you look at one group, and then always obeys the rule.",
   useCases: [
     "Ruling out non-contextual hidden-variable theories",
@@ -34,11 +34,11 @@ export const kochenSpeckerTheorem: DictionaryTerm = {
     "Original 117-vector proof versus 18-vector parity proof: both show impossibility; the 18-vector proof in d = 4 is short enough to check by counting.",
     "Kochen–Specker sets versus contextuality inequalities: KS sets show logical impossibility; inequalities such as KCBS give a numerical bound that experiments can violate with noisy data.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Dimension", value: "Holds for d ≥ 3, fails for d = 2" },
     { label: "Original proof", value: "117 vectors in ℝ³ (1967)" },
-    { label: "Smallest known in d = 3", value: "31 vectors (Conway–Kochen)" },
+    { label: "Peres set in d = 3", value: "33 vectors" },
     { label: "Parity proof", value: "18 vectors, 9 bases in d = 4" },
   ],
   article: [
@@ -52,7 +52,7 @@ export const kochenSpeckerTheorem: DictionaryTerm = {
     {
       h: "The 18-vector parity proof",
       p: [
-        "In four dimensions, Cabello, Estebaranz and García-Alcaine found 18 vectors arranged in 9 orthonormal bases of 4 vectors each, such that every vector appears in exactly two bases. A valid colouring needs exactly one 1 in each basis, so the total count of 1s, summed basis by basis, is 9. But each vector marked 1 is counted twice, once for each basis it belongs to, so the same total must be even. Nine is odd, so no colouring exists. The argument needs nothing beyond counting once the vectors are given (the specific vectors are cited from memory and not reproduced here).",
+        "In four dimensions, Cabello, Estebaranz and García-Alcaine found 18 vectors arranged in 9 orthonormal bases of 4 vectors each, such that every vector appears in exactly two bases. A valid colouring needs exactly one 1 in each basis, so the total count of 1s, summed basis by basis, is 9. But each vector marked 1 is counted twice, once for each basis it belongs to, so the same total must be even. Nine is odd, so no colouring exists. The argument needs nothing beyond counting once the vectors are given (the 18 vectors are listed in Cabello, Estebaranz and García-Alcaine's paper).",
       ],
       formula: [
         "Σ_{u ∈ B} v(u) = 1  for every basis B",
@@ -68,10 +68,9 @@ export const kochenSpeckerTheorem: DictionaryTerm = {
         rows: [
           ["Kochen–Specker (1967)", "3", "117", "Not reproduced here"],
           ["Peres (1991)", "3", "33", "Not reproduced here"],
-          ["Conway–Kochen", "3", "31", "Not reproduced here"],
           ["Cabello–Estebaranz–García-Alcaine (1996)", "4", "18", "9"],
         ],
-        caption: "Counts cited from memory, not opened. In d = 3 many proofs use incomplete bases (pairs and triples of orthogonal vectors).",
+        caption: "Counts from the Stanford Encyclopedia of Philosophy entry and Cabello et al. In d = 3 many proofs use incomplete bases (pairs and triples of orthogonal vectors).",
       },
     },
   ],
@@ -99,7 +98,7 @@ export const kochenSpeckerTheorem: DictionaryTerm = {
     },
     {
       title: "A consistent qubit model",
-      setup: "Bell (1966) showed that a qubit admits a non-contextual hidden-variable model. A simple model of that kind: the hidden variable is a unit vector λ, chosen uniformly at random; a measurement along direction n gives +1 if (λ + m)·n > 0, where m is the state's Bloch vector.",
+      setup: "A qubit admits a non-contextual hidden-variable model, because no Kochen–Specker set exists in d = 2. A simple model of that kind: the hidden variable is a unit vector λ, chosen uniformly at random; a measurement along direction n gives +1 if (λ + m)·n > 0, where m is the state's Bloch vector.",
       steps: [
         "Each measurement direction n gets a definite answer that depends only on n, λ and the state",
         "For uniform λ, the projection λ·n is uniform on [−1, 1], so P(+1) = P(λ·n > −m·n) = (1 + m·n)/2, the quantum prediction (a 400,000-sample simulation agrees to three decimals)",
@@ -123,9 +122,9 @@ export const kochenSpeckerTheorem: DictionaryTerm = {
     { label: "Dictionary: orthonormal basis", href: "/dictionary/orthonormal-basis" },
   ],
   sources: [
-    { label: "S. Kochen and E. P. Specker, “The problem of hidden variables in quantum mechanics”, Journal of Mathematics and Mechanics 17 (1967)", note: "Cited from memory." },
-    { label: "A. Cabello, J. M. Estebaranz and G. García-Alcaine, “Bell–Kochen–Specker theorem: a proof with 18 vectors”, Physics Letters A 212 (1996)", note: "Cited from memory." },
-    { label: "J. S. Bell, “On the problem of hidden variables in quantum mechanics”, Reviews of Modern Physics 38 (1966)", note: "Qubit hidden-variable model. Cited from memory." },
+    { label: "C. Held, “The Kochen–Specker theorem”, Stanford Encyclopedia of Philosophy", note: "Opened 13 Dec 2026. The original Kochen–Specker proof (1967) uses 117 observables in three dimensions; Peres's uses 33; Cabello, Estebaranz and García-Alcaine (1996) use 18 rays in four dimensions arranged in 9 bases, each ray appearing twice; the theorem is stated for dimension 3 and above.", href: "https://plato.stanford.edu/entries/kochen-specker/" },
+    { label: "A. Cabello, J. M. Estebaranz and G. García-Alcaine, “Bell–Kochen–Specker theorem: a proof with 18 vectors”, arXiv:quant-ph/9706009 (DOI 10.1016/0375-9601(96)00134-X)", note: "Opened 13 Dec 2026. A state-independent proof of the theorem with 18 four-dimensional vectors, a record at the time.", href: "https://arxiv.org/abs/quant-ph/9706009" },
+    { label: "C. Budroni, A. Cabello, O. Gühne, M. Kleinmann and J.-Å. Larsson, “Kochen–Specker contextuality”, arXiv:2102.13036 (Reviews of Modern Physics, DOI 10.1103/RevModPhys.94.045007)", note: "Opened 13 Dec 2026. Review: there is no Kochen–Specker set for d = 2 because explicit non-contextual assignments exist for all qubit projectors; the KCBS inequality has non-contextual bound −3 and quantum value 5 − 4√5; describes Peres–Mermin tests with trapped ions and with photons.", href: "https://arxiv.org/abs/2102.13036" },
     { label: "QuantumAtlas worked-example check", note: "Peres–Mermin products recomputed in NumPy on 9 December 2026." },
   ],
 };
