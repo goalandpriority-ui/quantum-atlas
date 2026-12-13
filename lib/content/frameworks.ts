@@ -676,57 +676,72 @@ print(circ.get_commands())`,
     maker: "NVIDIA",
     language: "Python and C++",
     ownLanguage: false,
-    license: "The cudaq package on PyPI gives no licence field; check NVIDIA’s repository for the terms",
+    license: "Open source under the Apache License 2.0, per its PyPI page and GitHub repository",
     difficulty: "Moderate",
-    tagline: "A kernel-based platform for fast GPU simulation and hybrid quantum-classical programs.",
+    tagline: "A kernel-based platform for hybrid quantum-classical programs, with simulators that range from a laptop CPU to many GPUs.",
     overview: [
-      "CUDA-Q is NVIDIA’s platform for programming quantum kernels in Python or C++ and running them on GPU-accelerated simulators or on quantum processors. A kernel is a function marked as quantum code, which the toolchain compiles.",
-      "Its selling point is simulation speed and tight coupling of quantum kernels with classical GPU code, which matters for larger simulations and for research on hybrid workflows.",
+      "CUDA-Q is NVIDIA’s platform for programming quantum computers alongside GPUs and CPUs. You write quantum kernels, functions marked with @cudaq.kernel in Python or written in C++, and run them on one of many targets: CPU simulators, GPU simulators built on NVIDIA libraries, or quantum computers from companies such as IonQ, Quantinuum, IQM, Pasqal and QuEra, as well as cloud services such as Amazon Braket.",
+      "Its distinctive strengths are simulation and integration. The same kernel can run on a CPU state vector simulator, a single GPU, many GPUs, a tensor network simulator, a density matrix simulator for noise or a stabilizer simulator that handles hundreds of qubits, chosen with one line of code. That makes it a natural choice for research that needs large or many simulations, and for hybrid programs that mix quantum kernels with GPU computing.",
+      "A GPU is optional. The Python package installs with pip on Linux and on macOS with Apple silicon, and without a GPU it falls back to a CPU simulator, which is how every example on this page was run. The platform is changing quickly, and version 0.17.0 warns that its sample and observe functions will change in a future release, so the in-depth guide below explains what already behaves differently from older tutorials.",
     ],
     philosophy: [
-      "Quantum programs are kernels, compiled functions, not circuit objects.",
-      "The target, simulator or hardware, is set separately from the program.",
-      "GPUs are first-class for both simulation and classical processing.",
+      "Quantum programs are compiled kernels written in a subset of Python or C++, not circuit objects built step by step.",
+      "Where a kernel runs, its target, is chosen separately, so the same code moves between simulators and hardware.",
+      "Different questions need different execution functions: sample for counts, observe for expectation values and run for per-shot results.",
+      "GPUs are first-class, both for simulating quantum circuits and for the classical side of hybrid programs.",
     ],
     concepts: [
-      { term: "Kernel", text: "A function marked with @cudaq.kernel that holds quantum operations." },
-      { term: "Target", text: "Chooses where a kernel runs, such as a CPU simulator or a GPU simulator." },
-      { term: "sample and observe", text: "Functions that return measurement counts or expectation values." },
-      { term: "Qubit containers", text: "cudaq.qubit for one qubit and cudaq.qvector for a register." },
+      { term: "Kernel", text: "A function decorated with @cudaq.kernel whose body holds quantum operations. It is compiled, so it may use only the supported subset of Python." },
+      { term: "qubit and qvector", text: "cudaq.qubit() allocates one qubit and cudaq.qvector(n) a register of n qubits inside a kernel." },
+      { term: "Target", text: "Where a kernel runs, set with cudaq.set_target. Without a GPU the default is qpp-cpu; with one it is nvidia." },
+      { term: "sample", text: "Runs a kernel many times, 1,000 by default, and returns measurement counts." },
+      { term: "observe", text: "Returns the expectation value of an operator such as spin.z(0). It is exact by default, and the kernel must have no measurements." },
+      { term: "run", text: "Returns one result per shot, 100 by default, from a kernel with a return value. It is the way to use measurement results inside a kernel." },
+      { term: "NoiseModel", text: "Attaches noise channels to gates for noisy simulation, for example on the density-matrix-cpu target." },
     ],
     strengths: [
-      "GPU-accelerated simulation for larger circuits",
-      "Python and C++ with the same model",
-      "Kernels compile, so loops and structure are efficient",
-      "Designed for hybrid quantum-classical workflows",
-      "Supports multiple simulation backends",
+      "A wide range of simulators, from qpp-cpu to multi-GPU state vectors, tensor networks and stabilizer simulators",
+      "GPU acceleration that NVIDIA reports as more than 35 times faster than its CPU simulator on a 25-qubit example",
+      "The same kernel model in Python and C++",
+      "Kernels with loops, conditions, adjoints and controlled versions of other kernels",
+      "A long list of hardware and cloud targets selected with one line",
+      "Open source under the Apache License 2.0",
     ],
     weaknesses: [
-      "Best speed needs NVIDIA GPUs",
-      "Kernel code supports only a subset of Python",
-      "Smaller community than Qiskit",
-      "Hardware targets depend on the provider integrations available",
+      "The fastest simulators need NVIDIA GPUs on Linux",
+      "Kernel code supports only a subset of Python, which surprises newcomers",
+      "Behaviour is changing between releases: sample no longer accepts kernels that branch on measurements, and observe rejects kernels with measurements",
+      "In 0.17.0, indexing a state vector and converting it to NumPy give amplitudes in different orders",
+      "The documentation sometimes lags behind the code",
     ],
     ecosystem: [
-      "State-vector and other simulators on CPU and GPU",
-      "Integrations with some hardware providers",
-      "Libraries for algorithms and applications",
-      "C++ toolchain with nvq++",
+      "CPU simulators: qpp-cpu, density-matrix-cpu, stim and orca-photonics",
+      "GPU simulators: nvidia with fp32 or fp64 and the mgpu and mqpu options, tensornet, tensornet-mps and custabilizer",
+      "Hardware targets for ion trap, superconducting, neutral atom and photonic systems",
+      "Cloud targets: Amazon Braket, Scaleway QaaS and qBraid",
+      "CUDA-Q Logical, in preview, and a package for error-correction models",
+      "The nvq++ compiler for C++ kernels",
     ],
-    hardware: "CUDA-Q lets you pick a target for simulation or for supported hardware providers. The list of targets changes between releases, so check NVIDIA’s documentation.",
-    bestFor: ["Fast simulation of larger circuits", "Hybrid GPU workflows", "C++ and high-performance computing teams", "Benchmarking simulators"],
-    notFor: ["Learners without a need for GPU simulation", "Projects centred on one hardware vendor’s own SDK"],
+    hardware: "The CUDA-Q backends page lists IonQ and Quantinuum (ion traps), Anyon Technologies, IQM, OQC and TII (superconducting), Infleqtion, Pasqal and QuEra Computing (neutral atoms), ORCA Computing (photonics), Quantum Machines (control systems) and the Amazon Braket, Scaleway and qBraid cloud services. Each needs its own account and credentials, and running on hardware usually costs money.",
+    bestFor: ["Large or many circuit simulations on NVIDIA GPUs", "Hybrid quantum-classical research", "Noise and error-correction studies with density matrix and stabilizer simulators", "C++ and high-performance computing teams", "Trying one program on many hardware providers"],
+    notFor: ["Learners who want a circuit-object style like Qiskit or Cirq", "Projects that need Windows support", "Code that must stay stable across releases without testing"],
     pitfalls: [
-      "Kernel code is compiled and uses only supported Python features, so ordinary Python may not work inside it.",
-      "A GPU target needs a compatible NVIDIA GPU and drivers.",
-      "Docs for different releases differ, so check the release you use.",
-      "Measurement in kernels uses functions such as mz, not circuit-level measure calls.",
+      "Ordinary Python inside a kernel can fail, because kernels support only a subset of the language. Lists, for example, cannot grow with append.",
+      "Passing a kernel that contains mz to observe raises an error in 0.17.0. Keep a measurement-free version for observe.",
+      "sample rejects kernels that branch on measurement results in 0.17.0. Use run, with a return value, for those.",
+      "run defaults to 100 shots and sample to 1,000, so counts from the two are not directly comparable unless you set shots_count.",
+      "Indexing a state with state[i] and converting it with numpy.array put the amplitudes in different orders in 0.17.0. Use state.amplitude with explicit bit values.",
+      "DepolarizationChannel is a one-qubit channel; attaching it to a two-qubit gate raises a dimension error. Use Depolarization2 for two-qubit noise.",
+      "Without a GPU, set_target(\"nvidia\") raises an error, and the default qpp-cpu simulator slows down quickly beyond about 20 qubits.",
+      "Environment variables for the GPU simulator must be set before importing cudaq.",
     ],
     path: [
-      "Install the cudaq package and run the Bell kernel.",
-      "Set a different simulator target.",
-      "Use observe to compute an expectation value.",
-      "Scale up a circuit on a GPU target.",
+      "Install the cudaq package, run the Bell kernel and print cudaq.get_target().name.",
+      "Write a kernel with an argument and a loop, such as a GHZ state of n qubits.",
+      "Use observe with a spin operator, then build a small variational loop with SciPy.",
+      "Use run for per-shot results and mid-circuit measurement with feedback.",
+      "Add a NoiseModel on density-matrix-cpu, then try stim for large Clifford circuits.",
+      "Move to a GPU target, choosing fp32 or fp64 explicitly.",
     ],
     install: "pip install cudaq",
     bell: `import cudaq
@@ -735,15 +750,16 @@ print(circ.get_commands())`,
 def bell():
     q = cudaq.qvector(2)
     h(q[0])
-    x.ctrl(q[0], q[1])      # CNOT
+    x.ctrl(q[0], q[1])      # CNOT: control q[0], target q[1]
     mz(q)
 
-print(cudaq.sample(bell))   # about half '00' and half '11'`,
-    bellNote: "Run on 11 December 2026 with cudaq 0.17.0 on a CPU-only machine; it printed { 00:477 11:523 }. That release also warned that sample and observe will change in a future release, so check NVIDIA’s migration notes for your version.",
-    extraTitle: "Choosing a GPU simulator",
+cudaq.set_random_seed(13)
+print(cudaq.sample(bell))   # 1000 shots by default`,
+    bellNote: "Run on 13 December 2026 with cudaq 0.17.0 on Python 3.13, on a Linux machine with no GPU, so the target was qpp-cpu. With seed 13 it printed { 00:479 11:521 }. Import also printed a warning that sample and observe will change in a future release.",
+    extraTitle: "200 qubits on the stabilizer simulator",
     extra: `import cudaq
 
-cudaq.set_target("nvidia")   # GPU state-vector simulator; needs an NVIDIA GPU
+cudaq.set_target("stim")    # stabilizer simulator, runs on a CPU
 
 @cudaq.kernel
 def ghz(n: int):
@@ -753,18 +769,29 @@ def ghz(n: int):
         x.ctrl(q[i], q[i + 1])
     mz(q)
 
-print(cudaq.sample(ghz, 20))`,
-    extraNote: "Target names change between releases, and the GPU target requires suitable hardware. Check the current target list before relying on this.",
+cudaq.set_random_seed(13)
+counts = cudaq.sample(ghz, 200, shots_count=100)
+for bits, n in counts.items():
+    print(bits[:8] + "...", len(bits), n)`,
+    extraNote: "A state vector for 200 qubits is far beyond any computer, but a GHZ circuit uses only H and CNOT gates, which the stim target simulates efficiently on a CPU. Our run on 13 December 2026 printed 46 strings of all ones and 54 of all zeros, each 200 bits long. Circuits with T gates or arbitrary rotations need a different target.",
     cheat: { create: "q = cudaq.qvector(2)", h: "h(q[0])", cx: "x.ctrl(q[0], q[1])", measure: "mz(q)", run: "cudaq.sample(kernel)" },
     scores: { beginner: 1, qml: 1, ibmHw: 0, googleHw: 0, multiHw: 1, gpuSim: 3, compile: 1, ft: 0, control: 2 },
     faq: [
-      { q: "Do I need a GPU?", a: "No for CPU simulators, but GPU targets are where it is fastest." },
-      { q: "Is CUDA-Q a quantum computer?", a: "No. It is a software platform. It simulates quantum circuits and can send them to hardware." },
-      { q: "Can I write C++?", a: "Yes. C++ and Python are both supported." },
+      { q: "Do I need a GPU?", a: "No. The PyPI page says CUDA-Q does not require a GPU, and without one it uses the qpp-cpu simulator. GPU targets are needed for the fastest and largest state vector simulations." },
+      { q: "Does it run on Windows or a Mac?", a: "The PyPI page lists Linux on x86_64 and aarch64, and macOS on Apple silicon with CPU-only simulation. It does not mention Windows." },
+      { q: "What is the difference between sample, observe and run?", a: "sample returns counts of measured bit strings, observe returns an expectation value, exact by default, and run returns one result per shot from a kernel that returns a value." },
+      { q: "Is CUDA-Q a quantum computer?", a: "No. It is a software platform that simulates quantum circuits and can send them to quantum computers made by other companies." },
+      { q: "Why does an older tutorial fail?", a: "Recent versions changed behaviour. In 0.17.0, sample rejects kernels that branch on measurements and observe rejects kernels with measurements, and import warns that more changes are coming." },
+      { q: "Can I write C++?", a: "Yes. Kernels can be written in C++ and compiled with nvq++, with the same programming model as Python." },
     ],
     sources: [
-      { label: "NVIDIA CUDA-Q documentation", href: "https://nvidia.github.io/cuda-quantum/latest/using/examples/introduction.html" },
-      { label: "CUDA-Q repository", href: "https://github.com/NVIDIA/cuda-quantum" },
+      { label: "cudaq on PyPI", href: "https://pypi.org/project/cudaq/" },
+      { label: "NVIDIA/cuda-quantum on GitHub", href: "https://github.com/NVIDIA/cuda-quantum" },
+      { label: "CUDA-Q documentation, Running your first CUDA-Q program", href: "https://nvidia.github.io/cuda-quantum/latest/using/basics/run_kernel.html" },
+      { label: "CUDA-Q documentation, Circuit simulation backends", href: "https://nvidia.github.io/cuda-quantum/latest/using/backends/simulators.html" },
+      { label: "CUDA-Q documentation, CUDA-Q backends", href: "https://nvidia.github.io/cuda-quantum/latest/using/backends/backends.html" },
+      { label: "CUDA-Q documentation, Noisy simulation example", href: "https://nvidia.github.io/cuda-quantum/latest/examples/python/noisy_simulations.html" },
+      { label: "CUDA-Q specification, Quantum kernels", href: "https://nvidia.github.io/cuda-quantum/latest/specification/cudaq/kernels.html" },
     ],
     learn: [{ label: "Quantum simulation deep dive", href: "/learn/quantum-simulation-deep-dive" }, { label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" }, { label: "Memory cost of simulation", href: "/vqe-qaoa-playground/do-variational-algorithms-beat-classical-computers" }],
   },
