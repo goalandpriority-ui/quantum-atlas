@@ -258,14 +258,14 @@ print(noisy.run(circuit, repetitions=1000).histogram(key="m"))
     ownLanguage: false,
     license: "Open source (Apache-2.0, per its package metadata on PyPI)",
     difficulty: "Moderate",
-    tagline: "A differentiable-programming framework for quantum machine learning and variational algorithms.",
+    tagline: "A Python library that makes quantum circuits differentiable, built for variational algorithms, quantum machine learning and general quantum programming.",
     overview: [
       "PennyLane treats a quantum circuit as a function you can differentiate. You write a circuit inside a decorated Python function, called a QNode, and PennyLane can compute gradients of its output, which makes it the natural tool for training circuits.",
-      "It is hardware-agnostic by design. The same QNode can run on its own simulators or, through plugins, on devices from several providers, and it connects to PyTorch, TensorFlow and JAX.",
+      "It reaches other simulators and hardware through plugins, including ones for Qiskit, Cirq and Amazon Braket, and it works with NumPy, PyTorch and JAX. Its documentation says TensorFlow support has not been maintained since version 0.44.",
     ],
     philosophy: [
       "A circuit plus its measurement is a QNode, a function that returns numbers.",
-      "Gradients are a core feature, using methods such as the parameter-shift rule.",
+      "Gradients are a core feature, with methods from backpropagation on simulators to the parameter-shift rule on hardware.",
       "The device is a parameter, so changing hardware means changing one line.",
     ],
     concepts: [
@@ -276,31 +276,31 @@ print(noisy.run(circuit, repetitions=1000).histogram(key="m"))
     ],
     strengths: [
       "Automatic differentiation of quantum circuits",
-      "Integration with PyTorch, TensorFlow and JAX",
+      "Works with PyTorch and JAX, plus its own NumPy interface and optimisers",
       "One code base for many devices through plugins",
-      "A large library of ready-made templates for variational circuits",
-      "Strong tutorial and demo collection",
+      "Ready-made templates such as StronglyEntanglingLayers for variational circuits",
+      "Fast C++ and GPU simulators in the Lightning family",
     ],
     weaknesses: [
-      "Less natural for plain circuit building and compilation",
+      "Noise channels and mid-circuit measurements need the right device or spare wires",
       "Hardware access depends on plugins and accounts",
-      "Smaller community than Qiskit for general questions",
+      "Gradients taken through samples are wrong without any error, as its own documentation warns",
       "The QNode style needs getting used to",
     ],
     ecosystem: [
-      "Lightning: faster simulators, including GPU versions",
+      "Lightning: lightning.qubit in C++, plus GPU, Kokkos and tensor-network simulators",
       "Plugins for Qiskit, Cirq and Amazon Braket",
-      "Catalyst: just-in-time compilation for hybrid programs",
-      "A demos library with worked examples",
+      "Catalyst: experimental just-in-time compilation through qp.qjit",
+      "Importers for Qiskit circuits and OpenQASM 2 and 3 programs",
     ],
-    hardware: "Hardware is reached through plugins, so the list depends on which plugins and accounts you set up. Check PennyLane’s plugin directory for what is current.",
+    hardware: "Hardware is reached through plugins: qiskit.remote wraps any IBM Qiskit backend, and braket.aws.qubit runs on Amazon Braket QPUs and managed simulators. Each needs an account with that provider.",
     bestFor: ["Quantum machine learning", "Variational algorithms such as VQE and QAOA", "Hardware-agnostic research code", "Teaching optimisation of quantum circuits"],
     notFor: ["Low-level circuit compilation work", "Projects that only need one vendor’s toolchain"],
     pitfalls: [
       "Parameters that should be trained need to be created with requires_grad=True through PennyLane’s own NumPy.",
       "The QNode must return measurement results. Printing inside it does not give you output.",
-      "Wire labels and wire order matter when you combine circuits.",
-      "Device names changed over versions. Copy them from current docs.",
+      "Probability vectors put the first wire on the left, the opposite of Qiskit, so reverse bit strings when you compare the two.",
+      "Set shots on the QNode with set_shots. Setting them on the device prints a deprecation warning in version 0.45.1.",
     ],
     path: [
       "Install pennylane and run the Bell QNode below.",
@@ -309,43 +309,45 @@ print(noisy.run(circuit, repetitions=1000).histogram(key="m"))
       "Connect a PyTorch or JAX model.",
     ],
     install: "pip install pennylane",
-    bell: `import pennylane as qml
+    bell: `import pennylane as qp
 
-dev = qml.device("default.qubit", wires=2)
+dev = qp.device("default.qubit", wires=2)
 
-@qml.qnode(dev)
+@qp.qnode(dev)
 def bell():
-    qml.Hadamard(wires=0)
-    qml.CNOT(wires=[0, 1])
-    return qml.probs(wires=[0, 1])
+    qp.Hadamard(wires=0)
+    qp.CNOT(wires=[0, 1])
+    return qp.probs(wires=[0, 1])
 
 print(bell())     # [0.5, 0. , 0. , 0.5]`,
-    bellNote: "PennyLane returns exact probabilities by default. Run on 11 December 2026 with pennylane 0.45.1; it printed [0.5 0. 0. 0.5].",
+    bellNote: "PennyLane returns exact probabilities by default. Run on 13 December 2026 with pennylane 0.45.1; it printed [0.5 0. 0. 0.5].",
     extraTitle: "A gradient of a circuit",
-    extra: `import pennylane as qml
+    extra: `import pennylane as qp
 from pennylane import numpy as np
 
-dev = qml.device("default.qubit", wires=1)
+dev = qp.device("default.qubit", wires=1)
 
-@qml.qnode(dev)
+@qp.qnode(dev)
 def circuit(theta):
-    qml.RX(theta, wires=0)
-    return qml.expval(qml.PauliZ(0))
+    qp.RX(theta, wires=0)
+    return qp.expval(qp.PauliZ(0))
 
 theta = np.array(0.3, requires_grad=True)
 print(circuit(theta))              # cos(0.3)  = 0.9553
-print(qml.grad(circuit)(theta))    # -sin(0.3) = -0.2955`,
+print(qp.grad(circuit)(theta))    # -sin(0.3) = -0.2955`,
     extraNote: "The exact answers are cos θ and −sin θ, which you can check by hand. The VQE and QAOA Playground on this site uses the same parameter-shift idea.",
-    cheat: { create: "dev = qml.device(\"default.qubit\", wires=2)", h: "qml.Hadamard(wires=0)", cx: "qml.CNOT(wires=[0, 1])", measure: "return qml.probs(wires=[0, 1])", run: "call the @qml.qnode function" },
+    cheat: { create: "dev = qp.device(\"default.qubit\", wires=2)", h: "qp.Hadamard(wires=0)", cx: "qp.CNOT(wires=[0, 1])", measure: "return qp.probs(wires=[0, 1])", run: "call the @qp.qnode function" },
     scores: { beginner: 2, qml: 3, ibmHw: 2, googleHw: 1, multiHw: 3, gpuSim: 2, compile: 1, ft: 1, control: 2 },
     faq: [
       { q: "Do I need PyTorch to use PennyLane?", a: "No. PennyLane has its own NumPy-based interface and optimisers. The ML integrations are optional." },
-      { q: "Can PennyLane run on real hardware?", a: "Yes, through plugins and the provider’s account. Availability depends on the provider." },
-      { q: "Is PennyLane only for machine learning?", a: "No, but differentiation is its main strength, so it is best for variational methods." },
+      { q: "Can PennyLane run on real hardware?", a: "Yes, through plugins such as the Qiskit plugin for IBM backends and the Amazon Braket plugin, with an account at that provider." },
+      { q: "Is PennyLane only for machine learning?", a: "No. In 2026 its team changed the recommended import from qml to qp to stress that it is for general quantum programming. Code that uses qml still works." },
     ],
     sources: [
-      { label: "PennyLane documentation", href: "https://docs.pennylane.ai" },
-      { label: "PennyLane repository", href: "https://github.com/PennyLaneAI/pennylane" },
+      { label: "PennyLane documentation, Quantum circuits", href: "https://docs.pennylane.ai/en/stable/introduction/circuits.html" },
+      { label: "PennyLane documentation, Gradients and training", href: "https://docs.pennylane.ai/en/stable/introduction/interfaces.html" },
+      { label: "PennyLane blog, import pennylane as qp", href: "https://pennylane.ai/blog/2026/03/import-pennylane-as-qp-growing-beyond-just-qml/" },
+      { label: "PennyLane on PyPI", href: "https://pypi.org/project/PennyLane/" },
     ],
     learn: [{ label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" }, { label: "Circuit Converter", href: "/quantum-circuit-converter" }, { label: "Algorithm: VQE", href: "/algorithms/vqe" }],
   },
