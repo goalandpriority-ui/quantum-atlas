@@ -36,7 +36,7 @@ export const phaseFlipCode: DictionaryTerm = {
     "Three-qubit versus five-qubit repetition: five qubits correct two phase flips; at p = 1% the logical rate falls from 3.0 × 10⁻⁴ to 9.9 × 10⁻⁶.",
     "Phase-flip code versus decoherence-free subspaces: a DFS hides from correlated (collective) dephasing without measurement; the phase-flip code handles independent dephasing by measuring syndromes.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Codewords", value: "|0̄⟩ = |+++⟩, |1̄⟩ = |−−−⟩" },
     { label: "Stabilizers", value: "X₁X₂, X₂X₃" },
@@ -141,8 +141,8 @@ export const phaseFlipCode: DictionaryTerm = {
     { label: "Dictionary: cat qubit", href: "/dictionary/cat-qubit" },
   ],
   sources: [
-    { label: "P. W. Shor, “Scheme for reducing decoherence in quantum computer memory”, Physical Review A 52 (1995)", note: "Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 10.1.2", note: "Cited from memory." },
+    { label: "IBM Quantum Learning, Foundations of quantum error correction, “Repetition codes”", note: "Opened 12 Dec 2026. The 3-bit repetition code maps α|0⟩ + β|1⟩ to α|000⟩ + β|111⟩; ancilla parity checks locate a single bit flip without collapsing the state; it does not protect against phase flips, and a Hadamard-basis version protects against phase flips instead; combining them gives Shor's 9-qubit code.", href: "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes" },
+    { label: "IBM Quantum Learning, Foundations of quantum error correction, “The 9-qubit Shor code”", note: "Opened 13 Dec 2026. The Shor code applies the phase-flip version of the 3-bit repetition code as the outer code and the ordinary bit-flip repetition code to each of its three qubits as the inner code, and corrects any Pauli error on a single qubit.", href: "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code" },
     { label: "QuantumAtlas worked-example check", note: "Encoder, error action and logical error rates computed in NumPy on 9 December 2026." },
   ],
 };

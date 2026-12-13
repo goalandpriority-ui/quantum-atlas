@@ -34,7 +34,7 @@ export const purification: DictionaryTerm = {
     "Purification versus ensemble decomposition: an ensemble lists pure states and probabilities; a purification hides the list inside entanglement. Measuring the reference in different bases produces the different ensembles.",
     "Minimal versus larger purifications: the minimal reference has dimension rank(ρ); larger references work too and are related to the minimal one by an isometry.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Standard construction", value: "|ψ⟩ = Σ √p_k |k⟩_A |k⟩_R" },
     { label: "Reference size", value: "At least rank(ρ_A)" },
@@ -118,8 +118,8 @@ export const purification: DictionaryTerm = {
     { label: "Dictionary: quantum state fidelity", href: "/dictionary/quantum-state-fidelity" },
   ],
   sources: [
-    { label: "A. Uhlmann, “The ‘transition probability’ in the state space of a *-algebra”, Reports on Mathematical Physics 9 (1976)", note: "Fidelity via purifications. Cited from memory." },
-    { label: "L. P. Hughston, R. Jozsa and W. K. Wootters, Physics Letters A 183 (1993)", note: "Ensembles and purifications. Cited from memory." },
+    { label: "J. L. Dodd and M. A. Nielsen, “A simple operational interpretation of the fidelity”, arXiv:quant-ph/0111053 (Physical Review A 66, 044301)", note: "Opened 12 Dec 2026. Uses the fidelity F(ρ, σ) = tr√(√ρ σ √ρ) (the square-root convention) and relies on Uhlmann's theorem, citing A. Uhlmann (Reports on Mathematical Physics 9, 273, 1976) and R. Jozsa (Journal of Modern Optics 41, 2315, 1994).", href: "https://www.arxiv.org/abs/quant-ph/0111053" },
+    { label: "K. A. Kirkpatrick, “The Schrödinger–HJW theorem”, arXiv:quant-ph/0305068", note: "Opened 13 Dec 2026. Any two ensembles giving the same density matrix are related by a unitary on an ancilla that purifies it; the result goes back to Schrödinger (1936) and was rediscovered by Hughston, Jozsa and Wootters (1993).", href: "https://arxiv.org/abs/quant-ph/0305068" },
     { label: "P. W. Shor and J. Preskill, “Simple proof of security of the BB84 quantum key distribution protocol” (2000)", note: "", href: "/research/shor-preskill-bb84-security-proof-2000" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],

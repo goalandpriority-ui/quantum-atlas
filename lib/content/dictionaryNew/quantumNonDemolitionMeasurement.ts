@@ -34,7 +34,7 @@ export const quantumNonDemolitionMeasurement: DictionaryTerm = {
     "QND-ness versus readout fidelity: fidelity asks “was the reported answer right?”; QND-ness asks “is the qubit still in that state afterwards?”. Both matter for error correction, which reuses measured qubits.",
     "QND for a stabilizer versus for a qubit: syndrome extraction is QND for the stabilizer (it can be repeated) but does not measure individual data qubits, so the encoded information survives.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Defining property", value: "Repeating the measurement gives the same result" },
     { label: "Sufficient condition", value: "[H_int, A] = 0" },
@@ -121,8 +121,7 @@ export const quantumNonDemolitionMeasurement: DictionaryTerm = {
     { label: "Dictionary: readout error", href: "/dictionary/readout-error" },
   ],
   sources: [
-    { label: "V. B. Braginsky, Y. I. Vorontsov and K. S. Thorne, “Quantum nondemolition measurements”, Science 209 (1980)", note: "Origin of the concept, for gravitational-wave detectors. Cited from memory." },
-    { label: "S. Gleyzes et al., “Quantum jumps of light recording the birth and death of a photon in a cavity”, Nature 446 (2007)", note: "QND photon counting. Cited from memory." },
+    { label: "S. Gleyzes, S. Kuhr, C. Guerlin et al. (incl. S. Haroche), “Quantum jumps of light recording the birth and death of a photon in a cavity”, arXiv:quant-ph/0612031 (Nature, DOI 10.1038/nature05589)", note: "Opened 13 Dec 2026. Atoms crossing a superconducting cavity read out whether a photon is present without absorbing it, so the same photon is detected again and again and its arrival and loss appear as quantum jumps.", href: "https://arxiv.org/abs/quant-ph/0612031" },
     { label: "A. G. Fowler et al., “Surface codes: Towards practical large-scale quantum computation” (2012)", note: "", href: "/research/fowler-surface-codes-2012" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],

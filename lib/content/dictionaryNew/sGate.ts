@@ -35,7 +35,7 @@ export const sGate: DictionaryTerm = {
     "Physical versus virtual S: on superconducting and many ion systems, Z-axis rotations are implemented by shifting the phase of later pulses, so S takes zero time and has essentially no error.",
     "S versus √X (SX): √X is a quarter turn about X; it is a physical pulse on most hardware, whereas S is usually virtual. Both are Clifford gates, related exactly by H · S · H = √X (checked numerically).",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Matrix", value: "diag(1, i)" },
     { label: "Powers", value: "S² = Z, S⁴ = I, T² = S" },
@@ -140,8 +140,8 @@ export const sGate: DictionaryTerm = {
     { label: "Lesson: quantum gates", href: "/learn/quantum-gates" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 4.2", note: "Cited from memory." },
-    { label: "D. C. McKay et al., “Efficient Z gates for quantum computing”, Physical Review A 96 (2017)", note: "Cited from memory. Virtual Z gates." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
+    { label: "D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, “Efficient Z-gates for quantum computing”, arXiv:1612.00858 (Physical Review A 96, 022330, 2017)", note: "Opened 11 Dec 2026. On superconducting qubits, zero-duration virtual Z gates set by the microwave drive phase, combined with two X(π/2) pulses, give any single-qubit gate.", href: "https://arxiv.org/abs/1612.00858" },
     { label: "QuantumAtlas worked-example check", note: "Matrices and identities checked in NumPy on 9 December 2026." },
   ],
 };

@@ -35,7 +35,7 @@ export const qubitReset: DictionaryTerm = {
     "Reset versus initialisation by optical pumping: atoms and ions are reset by optical pumping, which scatters photons until the atom lands in a dark state; superconducting qubits have no equivalent and rely on resonators or measurement.",
     "Reset versus erasure of a classical bit: both remove one bit of entropy at most and are subject to Landauer's bound; quantum reset also destroys any entanglement the qubit had.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Ideal channel", value: "ρ ↦ |0⟩⟨0|" },
     { label: "Passive reset", value: "Wait about 5–7 T1, limited by thermal population" },
@@ -128,8 +128,9 @@ export const qubitReset: DictionaryTerm = {
     { label: "Dictionary: amplitude damping", href: "/dictionary/amplitude-damping" },
   ],
   sources: [
-    { label: "R. Landauer, “Irreversibility and heat generation in the computing process”, IBM Journal of Research and Development 5 (1961)", note: "Cited from memory." },
-    { label: "P. Magnard et al., “Fast and unconditional all-microwave reset of a superconducting qubit”, Physical Review Letters 121 (2018)", note: "Cited from memory; the numbers in the driven-reset example are illustrative, not taken from this paper." },
+    { label: "P. Magnard, P. Kurpiers, B. Royer et al., “Fast and unconditional all-microwave reset of a superconducting qubit”, arXiv:1801.07689 (Physical Review Letters 121, 060502, 2018)", note: "Opened 13 Dec 2026. A microwave drive couples the transmon's |f,0⟩ and |g,1⟩ states so the excitation leaks out through a resonator; reset takes about 500 ns and leaves about 0.2% residual excitation, without feedback. The driven-reset worked example on this page is a QuantumAtlas illustration, not this device.", href: "https://arxiv.org/abs/1801.07689" },
+    { label: "A. Bérut, A. Petrosyan and S. Ciliberto, “Information and thermodynamics: experimental verification of Landauer's erasure principle”, arXiv:1503.06537 (DOI 10.1088/1742-5468/2015/06/P06015)", note: "Opened 13 Dec 2026. Section 1 states Landauer's bound: a logically irreversible operation dissipates at least k_B T ln 2 per bit; the experiment erases a bit stored by a colloidal particle in a double-well optical trap.", href: "https://arxiv.org/abs/1503.06537" },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
     { label: "QuantumAtlas worked-example check", note: "Thermal populations, waiting times, repetition rates and residuals computed in NumPy on 9 December 2026." },
   ],
 };

@@ -35,7 +35,7 @@ export const pauliFrame: DictionaryTerm = {
     "Pauli frame versus Clifford frame: a Clifford frame tracks a whole Clifford correction; it can absorb more but needs n² bits and more complex updates.",
     "Pauli frame versus post-selection: post-selection discards runs with unwanted outcomes; the frame keeps every run and corrects its interpretation.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Storage", value: "2 bits per qubit (x and z)" },
     { label: "H rule", value: "Swap x and z" },
@@ -129,8 +129,7 @@ export const pauliFrame: DictionaryTerm = {
     { label: "Dictionary: classical feed-forward", href: "/dictionary/classical-feedforward" },
   ],
   sources: [
-    { label: "E. Knill, “Quantum computing with realistically noisy devices”, Nature 434 (2005)", note: "Cited from memory; an early use of Pauli frames in fault-tolerance schemes." },
-    { label: "A. G. Fowler, M. Mariantoni, J. M. Martinis and A. N. Cleland, “Surface codes: towards practical large-scale quantum computation”, Physical Review A 86 (2012)", note: "Cited from memory." },
+    { label: "A. G. Fowler, M. Mariantoni, J. M. Martinis and A. N. Cleland, “Surface codes: towards practical large-scale quantum computation”, arXiv:1208.0928 (2012)", note: "Opened 13 Dec 2026. Section V handles a detected phase flip in software by recording which qubit it hit and flipping the signs of later measurements, instead of applying a correcting gate; Section IX does logical X and Z entirely in the classical control software.", href: "https://arxiv.org/abs/1208.0928" },
     { label: "QuantumAtlas worked-example check", note: "Conjugation rules and frame updates checked against matrices in NumPy on 9 December 2026." },
   ],
 };
