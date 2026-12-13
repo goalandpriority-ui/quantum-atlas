@@ -6,7 +6,7 @@ export const adiabaticTheorem: DictionaryTerm = {
   term: "Adiabatic Theorem",
   shortDefinition: "The result that a quantum system starting in an eigenstate of a slowly changing Hamiltonian stays in the corresponding instantaneous eigenstate, provided the change is slow compared with the energy gap to other levels.",
   category: "Core Principles",
-  definition: "If you change the conditions acting on a quantum system slowly enough, the system follows along. A spin aligned with a magnetic field stays aligned if the field turns slowly; an atom in its ground state stays in the ground state if a laser is ramped up gently. The adiabatic theorem, proved by Born and Fock in 1928, makes this precise: what counts as slow is set by the energy gap between the level the system is in and its neighbours. Fast changes cause transitions; slow ones do not. The theorem underlies adiabatic quantum computing and quantum annealing, adiabatic state transfer techniques in atomic physics, and robust pulse methods such as adiabatic rapid passage.",
+  definition: "If you change the conditions acting on a quantum system slowly enough, the system follows along. A spin aligned with a magnetic field stays aligned if the field turns slowly; an atom in its ground state stays in the ground state if a laser is ramped up gently. The adiabatic theorem, stated by Born and Fock in 1928 for discrete spectra and proved in general by Kato in 1950, makes this precise: what counts as slow is set by the energy gap between the level the system is in and its neighbours. Fast changes cause transitions; slow ones do not. The theorem underlies adiabatic quantum computing and quantum annealing, adiabatic state transfer techniques in atomic physics, and robust pulse methods such as adiabatic rapid passage.",
   technicalDefinition: "Let H(s) depend smoothly on s = t/T ∈ [0, 1] with a non-degenerate instantaneous eigenstate |n(s)⟩ separated from the rest of the spectrum by a gap g(s) > 0. If the system starts in |n(0)⟩, then at s = 1 it is in |n(1)⟩ (up to a dynamical phase and a geometric Berry phase) with error that vanishes as T → ∞. A common sufficient condition (ħ = 1) is T ≫ max_s |⟨m(s)|∂_s H|n(s)⟩| / g(s)² for all m ≠ n; rigorous versions give error bounds of order ‖∂_s H‖/(T g_min²) plus higher-derivative terms. The Landau–Zener formula is the exactly solvable benchmark: for H = (vt/2)Z + (Δ/2)X swept linearly from t = −∞ to +∞, the probability of a diabatic transition is P = exp(−πΔ²/(2v)).",
   analogy: "Carry a full cup of tea across a room. Walk slowly and the surface stays level and nothing spills; walk fast and the tea sloshes over. How slow is slow enough depends on how easily the tea sloshes. In the quantum version, the energy gap plays the role of the tea's stiffness: a large gap tolerates faster movement.",
   useCases: [
@@ -34,7 +34,7 @@ export const adiabaticTheorem: DictionaryTerm = {
     "Adiabatic passage versus resonant π pulse: a π pulse needs the right area; an adiabatic sweep through resonance inverts the population for a wide range of amplitudes and detunings.",
     "Adiabatic theorem versus shortcuts to adiabaticity: counter-diabatic driving adds extra terms that cancel transitions, allowing faster evolution with the same end result.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Proved by", value: "M. Born and V. Fock (1928)" },
     { label: "Rough condition", value: "T ≫ |⟨m|∂_sH|n⟩| / g_min²" },
@@ -127,9 +127,9 @@ export const adiabaticTheorem: DictionaryTerm = {
     { label: "Dictionary: ground state", href: "/dictionary/ground-state" },
   ],
   sources: [
-    { label: "M. Born and V. Fock, “Beweis des Adiabatensatzes”, Zeitschrift für Physik 51 (1928)", note: "Cited from memory." },
-    { label: "C. Zener, “Non-adiabatic crossing of energy levels”, Proceedings of the Royal Society A 137 (1932)", note: "Cited from memory." },
-    { label: "T. Albash and D. A. Lidar, “Adiabatic quantum computation”, Reviews of Modern Physics 90 (2018)", note: "Cited from memory; also listed in the adiabatic lesson's sources." },
+    { label: "T. Albash and D. A. Lidar, “Adiabatic quantum computation”, arXiv:1611.04471 (2018)", note: "Opened 13 Dec 2026. Section II: the modern adiabatic approximation was put forth by Born and Fock in 1928 for discrete spectra, and Kato (1950) arguably proved the first quantum adiabatic theorem; the folklore condition is that the run time be large compared with the inverse square of the minimum gap, while rigorous general bounds scale at worst as 1/Δ³.", href: "https://arxiv.org/abs/1611.04471" },
+    { label: "S. N. Shevchenko, S. Ashhab and F. Nori, “Landau–Zener–Stückelberg interferometry”, arXiv:0911.1917 (2010)", note: "Opened 13 Dec 2026. Section II.B, Eqs. (17)–(20): for H = −(Δ/2)σx − (vt/2)σz swept through the crossing, the Landau–Zener transition probability is exp(−2πδ) with δ = Δ²/(4v), the same as exp(−πΔ²/(2v)).", href: "https://arxiv.org/abs/0911.1917" },
+    { label: "D. Aharonov, W. van Dam, J. Kempe, Z. Landau, S. Lloyd and O. Regev, “Adiabatic quantum computation is equivalent to standard quantum computation”, arXiv:quant-ph/0405098 (2004)", note: "Opened 11 Dec 2026. Shows that the adiabatic model and the standard circuit model are polynomially equivalent.", href: "https://arxiv.org/abs/quant-ph/0405098" },
     { label: "QuantumAtlas simulation", note: "Landau–Zener sweeps simulated with piecewise-exact propagation in NumPy on 9 December 2026." },
   ],
 };

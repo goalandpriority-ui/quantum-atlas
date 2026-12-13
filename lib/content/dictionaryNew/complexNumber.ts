@@ -26,9 +26,9 @@ export const complexNumber: DictionaryTerm = {
   misconceptions: [
     "“Imaginary” does not mean unreal or unphysical. The imaginary part is as much a part of the number as the real part, and measurable effects depend on it.",
     "The probability of an outcome is not the square of the amplitude, z², but the squared modulus, |z|² = z* z. For complex z these differ.",
-    "Quantum mechanics could not simply drop the imaginary parts. Experiments reported in 2022 tested and ruled out formulations based only on real numbers in a network setting (cited from memory).",
+    "Quantum mechanics could not simply drop the imaginary parts. Experiments reported in 2022 tested and ruled out formulations based only on real numbers in a network setting.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Defining rule", value: "i² = −1" },
     { label: "Polar form", value: "z = r e^(iφ)" },
@@ -129,8 +129,9 @@ export const complexNumber: DictionaryTerm = {
     { label: "Dictionary: relative phase", href: "/dictionary/relative-phase" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), chapter 2", note: "Cited from memory." },
-    { label: "M.-O. Renou et al., “Quantum theory based on real numbers can be experimentally falsified,” Nature (2021), and the 2022 experiments testing it", note: "Cited from memory." },
+    { label: "M.-O. Renou, D. Trillo, M. Weilenmann et al., “Quantum theory based on real numbers can be experimentally falsified”, arXiv:2101.10873 (DOI 10.1038/s41586-021-04160-4)", note: "Opened 13 Dec 2026. Real and complex quantum theory make different predictions in network scenarios, and the paper proposes a Bell-like experiment that could rule out the real version.", href: "https://arxiv.org/abs/2101.10873" },
+    { label: "M.-C. Chen, C. Wang, F.-M. Liu et al., “Ruling out real-valued standard formalism of quantum theory”, arXiv:2103.08123 (Physical Review Letters 128, 040403, 2022)", note: "Opened 13 Dec 2026. An entanglement-swapping experiment with superconducting qubits beat the real-number bound by 43 standard deviations, disproving the real-number formulation.", href: "https://arxiv.org/abs/2103.08123" },
+    { label: "S. Axler, Linear Algebra Done Right, fourth edition (Springer, 2024; open access)", note: "Opened 12 Dec 2026. The book's site describes it as open access under a Creative Commons licence and says its treatment of inner product spaces leads to the finite-dimensional spectral theorem and its consequences, such as the singular value decomposition.", href: "https://linear.axler.net/" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

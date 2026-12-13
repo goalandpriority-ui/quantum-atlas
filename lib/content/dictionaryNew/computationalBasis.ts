@@ -34,7 +34,7 @@ export const computationalBasis: DictionaryTerm = {
       "Bit string versus integer label: |101⟩ and |5⟩ name the same state only under a stated ordering convention; under the reversed convention |101⟩ is still 5, but |110⟩ would become 3 instead of 6.",
       "Basis states versus product states: every computational-basis state is a product state, but most product states, such as |+⟩|0⟩, are superpositions in the computational basis."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "States for n qubits", value: "2ⁿ bit strings" },
     { label: "Operators diagonal in it", value: "Z on any qubit, and products of Z" },
@@ -58,7 +58,7 @@ export const computationalBasis: DictionaryTerm = {
     {
       h: "Ordering conventions",
       p: [
-        "Writing a multi-qubit state as a vector needs an order for the 2ⁿ basis states, which means deciding which qubit is the most significant bit. Textbooks usually put qubit 0 on the left. Qiskit puts qubit 0 on the right, so its bit strings read “backwards” compared with most papers (cited from memory; check the SDK documentation). Cirq and PennyLane follow the textbook order by default (cited from memory). The physics does not change, but a misread ordering silently swaps qubits in every result, and it is the most common cause of “my circuit gives the wrong answer” for beginners.",
+        "Writing a multi-qubit state as a vector needs an order for the 2ⁿ basis states, which means deciding which qubit is the most significant bit. Textbooks usually put qubit 0 on the left. Qiskit puts qubit 0 on the right, so its bit strings read “backwards” compared with most papers. The physics does not change, but a misread ordering silently swaps qubits in every result, and it is the most common cause of “my circuit gives the wrong answer” for beginners.",
       ],
     },
     {
@@ -120,8 +120,8 @@ export const computationalBasis: DictionaryTerm = {
     { label: "Dictionary: orthonormal basis", href: "/dictionary/orthonormal-basis" },
   ],
   sources: [
-    { label: "Qiskit, Cirq and PennyLane documentation on qubit ordering", note: "Not opened for this page; conventions cited from memory. Check the current documentation." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), chapter 4", note: "Cited from memory." },
+    { label: "IBM Quantum Documentation, “Bit ordering in the Qiskit SDK”", note: "Opened 11 Dec 2026. By default Qiskit uses little-endian ordering: in a bit string bit 0 is the rightmost bit and bit n−1 the leftmost; in an integer bit 0 is the least significant bit; in circuit diagrams qubit 0 is the top wire. The page notes this can confuse readers who expect the leftmost bit to be bit 0.", href: "https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in Python on 9 December 2026." },
   ],
 };

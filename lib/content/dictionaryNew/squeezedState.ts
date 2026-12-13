@@ -35,7 +35,7 @@ export const squeezedState: DictionaryTerm = {
     "Optical squeezing versus spin squeezing: the same idea applied to collective spin components of many atoms, used in atomic clocks and magnetometers.",
     "Quadrature squeezing versus amplitude (number) squeezing: quadrature squeezing reduces noise in x or p; amplitude squeezing reduces photon-number fluctuations below the Poisson level, trading off phase noise instead.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Variances (vacuum = ½)", value: "V_x = ½e^{−2r}, V_p = ½e^{2r}" },
     { label: "In dB", value: "−10 log₁₀(e^{−2r}) = 8.69 r" },
@@ -143,8 +143,9 @@ export const squeezedState: DictionaryTerm = {
     { label: "Dictionary: EPR paradox", href: "/dictionary/epr-paradox" },
   ],
   sources: [
-    { label: "D. F. Walls, “Squeezed states of light”, Nature 306 (1983)", note: "Cited from memory." },
-    { label: "C. M. Caves, “Quantum-mechanical noise in an interferometer”, Physical Review D 23 (1981)", note: "Cited from memory. Source of the squeezed-vacuum interferometer idea." },
+    { label: "U. L. Andersen, T. Gehring, C. Marquardt and G. Leuchs, “30 years of squeezed light generation”, arXiv:1511.03250 (DOI 10.1088/0031-8949/91/5/053001)", note: "Opened 13 Dec 2026. Review of the main experimental platforms for quadrature-squeezed light, from the first experiment in 1985 to application-oriented setups.", href: "https://arxiv.org/abs/1511.03250" },
+    { label: "H. Vahlbruch, M. Mehmet, K. Danzmann and R. Schnabel, “Detection of 15 dB squeezed states of light and their application for the absolute calibration of photoelectric quantum efficiency”, arXiv:2411.07379 (Physical Review Letters, DOI 10.1103/PhysRevLett.117.110801)", note: "Opened 13 Dec 2026. Reports direct measurement of 15 dB squeezed vacuum at 1064 nm and uses it to calibrate a photodiode's quantum efficiency at 99.5%.", href: "https://arxiv.org/abs/2411.07379" },
+    { label: "The LIGO Scientific Collaboration, “A gravitational wave observatory operating beyond the quantum shot-noise limit: Squeezed light in application”, arXiv:1109.2295 (DOI 10.1038/nphys2083)", note: "Opened 13 Dec 2026. Squeezed light was injected into the GEO600 detector, which then ran at its best sensitivity so far, showing squeezed light as a working tool for gravitational-wave astronomy.", href: "https://arxiv.org/abs/1109.2295" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

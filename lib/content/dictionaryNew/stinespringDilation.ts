@@ -34,7 +34,7 @@ export const stinespringDilation: DictionaryTerm = {
     "Stinespring dilation versus Naimark dilation: Naimark realises a POVM as a projective measurement on a larger system; Stinespring realises a channel as a unitary on a larger system. Both are ways of adding an ancilla to make things ideal.",
     "Channel versus complementary channel: the channel is what the receiver gets; the complementary channel is what the environment gets. If the complementary channel is nearly useless, the main channel keeps quantum information well.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Form", value: "E(ρ) = Tr_E[U(ρ ⊗ |0⟩⟨0|)U†]" },
     { label: "Isometry from Kraus", value: "V = Σ K_i ⊗ |i⟩_E" },
@@ -128,8 +128,8 @@ export const stinespringDilation: DictionaryTerm = {
     { label: "Dictionary: ancilla qubit", href: "/dictionary/ancilla-qubit" },
   ],
   sources: [
-    { label: "W. F. Stinespring, “Positive functions on C*-algebras”, Proceedings of the AMS 6 (1955)", note: "Dilation theorem. Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 8.2", note: "Environment model of quantum operations. Cited from memory." },
+    { label: "D. Kretschmann, D. Schlingemann and R. F. Werner, “The information-disturbance tradeoff and the continuity of Stinespring's representation”, arXiv:quant-ph/0605009 (2006)", note: "Opened 13 Dec 2026. The abstract calls Stinespring's dilation theorem the basic structure theorem for quantum channels: any channel arises from a unitary evolution on a larger system. The paper proves that channels close in cb-norm have unitary dilations close in operator norm.", href: "https://arxiv.org/abs/quant-ph/0605009" },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

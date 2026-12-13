@@ -35,12 +35,12 @@ export const virtualZGate: DictionaryTerm = {
     "Rz versus √X in a native set: Rz is virtual; √X is a real pulse with real error, so compilers count √X and two-qubit gates as the costs.",
     "Virtual Z versus Z errors from crosstalk: intended phases are free; unintended ones from ZZ coupling or drift must be calibrated or echoed away.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Duration", value: "0 ns" },
     { label: "Error", value: "Essentially zero (bookkeeping)" },
     { label: "Identity", value: "R_x(θ) R_z(λ) = R_z(λ) R_{−λ}(θ)" },
-    { label: "Described for transmons", value: "McKay et al., 2017 (cited from memory)" },
+    { label: "Described for transmons", value: "McKay et al., 2017" },
   ],
   article: [
     {
@@ -129,7 +129,7 @@ export const virtualZGate: DictionaryTerm = {
     { label: "Dictionary: Euler-angle decomposition", href: "/dictionary/euler-angle-decomposition" },
   ],
   sources: [
-    { label: "D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, “Efficient Z gates for quantum computing”, Physical Review A 96 (2017)", note: "Cited from memory." },
+    { label: "D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, “Efficient Z-gates for quantum computing”, arXiv:1612.00858 (Physical Review A 96, 022330, 2017)", note: "Opened 11 Dec 2026. On superconducting qubits, zero-duration virtual Z gates set by the microwave drive phase, combined with two X(π/2) pulses, give any single-qubit gate.", href: "https://arxiv.org/abs/1612.00858" },
     { label: "QuantumAtlas worked-example check", note: "Rotation identities and the compiled sequence checked in NumPy on 9 December 2026; durations are illustrative." },
   ],
 };
