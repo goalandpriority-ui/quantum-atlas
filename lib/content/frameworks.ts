@@ -467,23 +467,24 @@ operation Main() : Result {
     tagline: "A cloud service and SDK that gives access to several hardware providers from one AWS account.",
     overview: [
       "Amazon Braket is AWS’s managed quantum service, and the Braket SDK is its Python library. You build a circuit locally, then submit it as a task to a simulator or to a quantum device that AWS makes available from a provider.",
-      "It is less a place to learn quantum computing than a place to run experiments across vendors with the billing, security and storage of an AWS account.",
+      "The SDK and its local simulators are free and run on your own machine without an AWS account. What Braket adds is access: managed simulators for larger circuits, and quantum computers from AQT, IonQ, IQM, QuEra and Rigetti, all billed to one AWS account with its access controls, spending limits and storage. It is less a place to learn quantum computing than a place to run experiments across vendors.",
     ],
     philosophy: [
       "A circuit is a program you submit as a task to a device identified by an ARN.",
-      "Results are stored in your own S3 bucket.",
+      "Results of cloud tasks are written to Amazon S3, so a task can be recovered from its ARN after your session ends.",
       "You pay per task and per shot for hardware, and per minute for managed simulators.",
     ],
     concepts: [
       { term: "Device and ARN", text: "Each simulator or QPU has an Amazon Resource Name used to select it." },
       { term: "Task", text: "A submitted circuit with a shot count. Its result is saved to S3." },
-      { term: "Local simulator", text: "Runs on your machine for free, which is the right place to test first." },
-      { term: "Hybrid Jobs", text: "A way to run a classical-plus-quantum workload in AWS." },
+      { term: "Local simulator", text: "Runs in your own Python session with no AWS account: braket_sv without noise, braket_dm with noise. The right place to test first." },
+      { term: "Program set", text: "Up to 100 circuits or parameter sets in one task, for one task fee. Its shots are a total shared between the programs." },
+      { term: "Hybrid Jobs", text: "Runs a classical-plus-quantum loop on an AWS instance, with priority in the device queue." },
     ],
     strengths: [
       "Several hardware providers behind one SDK",
       "Managed simulators and local simulators",
-      "Integrates with AWS security, billing and storage",
+      "Integrates with AWS security, billing and storage, including per-device spending limits",
       "Supports both gate-based and analog devices",
       "Plugins connect it to PennyLane and Qiskit",
     ],
@@ -491,26 +492,32 @@ operation Main() : Result {
       "Needs an AWS account, and hardware costs money",
       "More of an access layer than a learning environment",
       "Device availability varies by region and over time",
-      "Fewer beginner tutorials than Qiskit",
+      "The local simulators take no random seed, so sampled results cannot be reproduced exactly",
     ],
     ecosystem: [
       "Braket SDK for circuits and tasks",
       "PennyLane plugin for Braket devices",
       "Qiskit provider for Braket",
       "Hybrid Jobs for iterative algorithms",
+      "Program sets and run_batch for many circuits",
+      "A local emulator that checks verbatim circuits against a device’s calibration data",
     ],
-    hardware: "AWS’s documentation at the time of review listed gate-based devices from AQT (IBEX-Q1), IonQ (Forte-1 and Forte-Enterprise-1), IQM (Garnet and Emerald) and Rigetti (Ankaa-3 and Cepheus-1-108Q), the analog device QuEra Aquila, and the managed simulators SV1 and DM1. Devices change, so check the current list.",
+    hardware: "AWS’s devices page, read on 13 December 2026, listed gate-based devices from AQT (IBEX-Q1), IonQ (Forte-1 and Forte-Enterprise-1), IQM (Garnet and Emerald) and Rigetti (Ankaa-3 and Cepheus-1-108Q), the analog device QuEra Aquila, and the managed simulators SV1 (up to 34 qubits) and DM1 (up to 17). The pricing page charged 30 cents per task plus a per-shot price from 0.0425 cents on Rigetti Cepheus to 8 cents on IonQ Forte, so one 1,000-shot task costs about 73 cents on the first and 80.30 dollars on the second. Devices and prices change, so check both pages.",
     bestFor: ["Trying several hardware technologies from one place", "Teams already on AWS", "Enterprise pilots needing security and billing controls", "Analog and neutral-atom experiments"],
     notFor: ["Learning the basics without spending money", "Work that is tied to a single vendor’s tools"],
     pitfalls: [
       "Hardware tasks cost money per task and per shot. Test on the local simulator first.",
       "Devices are available only in certain regions and sometimes only in time windows.",
-      "Results are written to S3, so the bucket must exist and be accessible.",
-      "Circuits may need to use a device’s supported gates.",
+      "A cloud device runs 1,000 shots if you do not say otherwise. Pass shots explicitly.",
+      "A program set’s shots are a total divided between its programs, and must divide evenly.",
+      "Qubit 0 is the leftmost bit, the opposite of Qiskit, and only qubits the circuit uses are measured.",
+      "The local simulator does not compute adjoint gradients. Our request came back as a plain expectation value, with parser warnings and no error.",
+      "Inside a verbatim box, use the device’s native gates. IonQ accepts verbatim only for the whole circuit.",
     ],
     path: [
       "Install amazon-braket-sdk and run the Bell circuit on the local simulator.",
-      "Create an AWS account and an S3 bucket.",
+      "Add a noise model and run on the braket_dm simulator.",
+      "Enable Braket in an AWS account and set a spending limit.",
       "Run on the managed simulator SV1.",
       "Submit a small task to a QPU after reading the pricing.",
     ],
@@ -522,25 +529,33 @@ circuit = Circuit().h(0).cnot(0, 1)
 device = LocalSimulator()
 result = device.run(circuit, shots=1000).result()
 print(result.measurement_counts)   # about half '00' and half '11'`,
-    bellNote: "Braket measures all qubits when you request shots. Run on 11 December 2026 with amazon-braket-sdk 1.128.2; it returned 522 results of 00 and 478 of 11.",
-    extraTitle: "Choosing a managed device",
-    extra: `from braket.aws import AwsDevice
+    bellNote: "Braket measures every qubit the circuit uses when you request shots. Run on 13 December 2026 with amazon-braket-sdk 1.128.2, it returned 499 results of 00 and 501 of 11. The local simulator has no seed, so your counts will differ.",
+    extraTitle: "A noise model on the free density matrix simulator",
+    extra: `from braket.circuits import Circuit, Gate, noises
+from braket.circuits.noise_model import GateCriteria, NoiseModel
+from braket.devices import LocalSimulator
 
-# SV1, the managed state-vector simulator
-sv1 = AwsDevice("arn:aws:braket:::device/quantum-simulator/amazon/sv1")
-# task = sv1.run(circuit, shots=1000)   # costs money; needs an AWS account and S3 bucket
-print(sv1.name)`,
-    extraNote: "Device ARNs are case sensitive and listed in AWS’s documentation. The run line is commented out because it incurs charges.",
+bell = Circuit().h(0).cnot(0, 1)
+model = NoiseModel().add_noise(noises.TwoQubitDepolarizing(0.1), GateCriteria(Gate.CNot))
+noisy = model.apply(bell).probability()
+
+device = LocalSimulator("braket_dm")       # the density matrix simulator
+print(device.run(noisy, shots=0).result().values[0])`,
+    extraNote: "The noise model adds two-qubit depolarising noise after every CNOT. Run on 13 December 2026, it printed probabilities of 0.4733 for 00 and 11 and 0.0267 for each mismatch, where the noise-free circuit gives 0.5 and 0. The state vector simulator refuses noisy circuits.",
     cheat: { create: "Circuit()", h: "c.h(0)", cx: "c.cnot(0, 1)", measure: "implicit when shots are set", run: "LocalSimulator().run(c, shots=1000)" },
     scores: { beginner: 2, qml: 1, ibmHw: 0, googleHw: 0, multiHw: 3, gpuSim: 1, compile: 1, ft: 0, control: 1 },
     faq: [
-      { q: "Is Braket free?", a: "The SDK and local simulators are free. Managed simulators and hardware tasks are charged, so read the current pricing page." },
-      { q: "Does Braket have IBM or Google devices?", a: "Not in the device list reviewed here. Use Qiskit or Cirq for those." },
+      { q: "Is Braket free?", a: "The SDK and local simulators are free and need no AWS account. Managed simulators are billed per minute and hardware per task and per shot. The pricing page lists one hour of managed simulation a month free for the first twelve months." },
+      { q: "Does Braket have IBM or Google devices?", a: "Not on the devices page we read on 13 December 2026. Use Qiskit or Cirq for those." },
+      { q: "How do I stop a mistake from costing a lot?", a: "Set a spending limit on the device, which makes Braket reject any task whose estimated cost exceeds what is left, and test every circuit on the local simulator first." },
       { q: "Can I use PennyLane with Braket?", a: "Yes, through the Braket plugin for PennyLane." },
     ],
     sources: [
       { label: "Amazon Braket supported regions and devices", href: "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html" },
-      { label: "Amazon Braket SDK repository", href: "https://github.com/amazon-braket/amazon-braket-sdk-python" },
+      { label: "Amazon Braket pricing", href: "https://aws.amazon.com/braket/pricing/" },
+      { label: "Testing a quantum task with the local simulator", href: "https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html" },
+      { label: "Cost tracking and saving", href: "https://docs.aws.amazon.com/braket/latest/developerguide/braket-pricing.html" },
+      { label: "amazon-braket-sdk on PyPI", href: "https://pypi.org/project/amazon-braket-sdk" },
     ],
     learn: [{ label: "Circuit Converter", href: "/quantum-circuit-converter" }, { label: "Quantum hardware", href: "/hardware" }, { label: "Companies", href: "/companies" }],
   },
