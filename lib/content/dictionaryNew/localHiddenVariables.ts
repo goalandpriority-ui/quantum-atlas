@@ -34,7 +34,7 @@ export const localHiddenVariables: DictionaryTerm = {
     "Deterministic versus stochastic LHV: allowing randomness in each local response does not help, because any stochastic local model is a mixture of deterministic ones.",
     "LHV bound versus quantum bound versus no-signalling bound: for CHSH these are 2, 2√2 ≈ 2.83 and 4.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Factorisation", value: "P(a,b|x,y) = ∫ ρ(λ) P(a|x,λ) P(b|y,λ) dλ" },
     { label: "CHSH bound", value: "|S| ≤ 2" },
@@ -58,8 +58,8 @@ export const localHiddenVariables: DictionaryTerm = {
     {
       h: "Loopholes and how they were closed",
       p: [
-        "Real experiments add assumptions. If detectors miss many particles, an LHV model can arrange for the “inconvenient” particles to go undetected (detection loophole). If the settings are chosen early enough for a signal to travel between the stations, a local model can use that signal (locality loophole). If the settings are correlated with the hidden variables, everything breaks (freedom-of-choice loophole). In 2015, groups in Delft (electron spins in diamond), Vienna and Boulder (entangled photons) reported Bell violations with detection and locality loopholes closed at the same time (cited from memory). Later experiments used cosmic sources and human choices to push the freedom-of-choice assumption further back in time.",
-        "Closing the detection loophole for maximally entangled states with the CH/Eberhard approach needs overall efficiency above 2(√2 − 1) ≈ 82.8%; Eberhard showed that partly entangled states lower the requirement towards 2/3 (cited from memory).",
+        "Real experiments add assumptions. If detectors miss many particles, an LHV model can arrange for the “inconvenient” particles to go undetected (detection loophole). If the settings are chosen early enough for a signal to travel between the stations, a local model can use that signal (locality loophole). If the settings are correlated with the hidden variables, everything breaks (freedom-of-choice loophole). In 2015, groups in Delft (electron spins in diamond), Vienna and Boulder (entangled photons) reported Bell violations with detection and locality loopholes closed at the same time (Hensen et al.; Giustina et al.; Shalm et al.). Later experiments used cosmic sources and human choices to push the freedom-of-choice assumption further back in time.",
+        "Closing the detection loophole for maximally entangled states with the CH/Eberhard approach needs overall efficiency above 2(√2 − 1) ≈ 82.8%, and Eberhard showed that this efficiency requirement is tied to the background level, so both must be controlled together.",
       ],
     },
     {
@@ -102,7 +102,7 @@ export const localHiddenVariables: DictionaryTerm = {
       steps: [
         "Threshold: η > 2/(1 + √2) = 2(√2 − 1)",
         "Numerically: 0.8284",
-        "With partly entangled states the threshold can approach 2/3 (Eberhard 1993, cited from memory)",
+        "Eberhard (1993): counters need not exceed this 82.8% if the signal-to-noise ratio is very high",
       ],
       result: "Photon experiments needed superconducting detectors with efficiencies above about 90% to close this loophole, which became available only in the 2010s.",
     },
@@ -122,9 +122,11 @@ export const localHiddenVariables: DictionaryTerm = {
     { label: "Lesson: quantum interpretations", href: "/learn/quantum-interpretations" },
   ],
   sources: [
-    { label: "J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, Physical Review Letters 23 (1969)", note: "CHSH inequality. Cited from memory." },
-    { label: "B. Hensen et al., Nature 526 (2015); M. Giustina et al. and L. K. Shalm et al., Physical Review Letters 115 (2015)", note: "Loophole-free Bell tests. Cited from memory." },
-    { label: "P. H. Eberhard, Physical Review A 47 (1993)", note: "Detection-efficiency threshold. Cited from memory." },
+    { label: "J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, “Proposed experiment to test local hidden-variable theories”, Physical Review Letters 23, 880 (1969)", note: "Opened 13 Dec 2026. Abstract page: generalises Bell's theorem to experiments that can be carried out, proposing a photon-polarisation test.", href: "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.23.880" },
+    { label: "B. Hensen et al., “Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km”, arXiv:1508.05949 (Nature 526, 2015)", note: "Opened 11 Dec 2026. Closes the detection and locality loopholes, with the two laboratories on the Delft University of Technology campus 1,280 m apart, and measures S = 2.42 ± 0.20 against the local bound S ≤ 2.", href: "https://arxiv.org/abs/1508.05949" },
+    { label: "M. Giustina et al., “Significant-loophole-free test of Bell's theorem with entangled photons”, arXiv:1511.03190 (Physical Review Letters 115, 250401, 2015)", note: "Opened 11 Dec 2026. A Bell test that closes the most significant loopholes at the same time; the setup was in a sub-basement of the Hofburg in Vienna.", href: "https://arxiv.org/abs/1511.03190" },
+    { label: "L. K. Shalm et al., “A strong loophole-free test of local realism”, arXiv:1511.03189 (Physical Review Letters 115, 250402, 2015)", note: "Opened 11 Dec 2026. All relevant events are spacelike separated (locality loophole) and high-efficiency detectors remove the need for fair sampling (detection loophole); the lead affiliation is NIST in Boulder, Colorado.", href: "https://arxiv.org/abs/1511.03189" },
+    { label: "P. H. Eberhard, “Background level and counter efficiencies required for a loophole-free Einstein–Podolsky–Rosen experiment”, Physical Review A 47, R747 (1993)", note: "Opened 13 Dec 2026. Abstract page: background level and counter efficiency requirements are linked; counters need not exceed 82.8% efficiency if the signal-to-noise ratio is very high.", href: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.47.R747" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

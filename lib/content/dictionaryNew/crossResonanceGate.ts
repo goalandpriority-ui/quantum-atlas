@@ -7,7 +7,7 @@ export const crossResonanceGate: DictionaryTerm = {
   shortDefinition: "An all-microwave two-qubit gate for fixed-frequency superconducting qubits: driving the control qubit at the target qubit's frequency produces a ZX interaction that, after echoing and single-qubit corrections, gives a CNOT.",
   category: "Gates & Circuits",
   definition: "Fixed-frequency transmons are attractive because they cannot be tuned, which removes a source of noise, but it also means you cannot bring two of them into resonance to make them interact. The cross-resonance (CR) gate gets round this with a microwave trick. Two qubits are weakly coupled through a fixed capacitor or bus. A drive applied to the control qubit at the target qubit's frequency makes the target rotate, and the direction of that rotation depends on whether the control is in |0⟩ or |1⟩. That conditional rotation is a ZX interaction, which is equivalent to a CNOT up to single-qubit gates. Proposed by Paraoanu and by Rigetti and Devoret in the 2000s and developed at IBM, it was the native two-qubit gate on IBM's fixed-frequency processors for many years, before tunable-coupler CZ gates appeared on newer chips.",
-  technicalDefinition: "For two transmons with exchange coupling J, detuning Δ = ω_c − ω_t and anharmonicities α, driving the control at ω_t with amplitude Ω gives, after block-diagonalisation, an effective Hamiltonian H_CR = (ω_ZX/2) Z⊗X + (ω_IX/2) I⊗X + (ω_ZI/2) Z⊗I + smaller IY, ZY, ZZ terms. To lowest order (cited from memory), ω_ZX ≈ −J Ω α_c / (Δ(Δ + α_c)), so the useful rate grows with drive and coupling and depends strongly on detuning. A CNOT follows from exp(+i(π/4)Z⊗X): CNOT = e^{iπ/4} (R_z-type rotation on control)(R_x-type rotation on target) exp(iπ/4 ZX), which is exact (checked numerically). The echoed CR sequence CR(+) · X_c · CR(−) · X_c cancels the IX and ZI terms and keeps ZX.",
+  technicalDefinition: "For two transmons with exchange coupling J, detuning Δ = ω_c − ω_t and anharmonicities α, driving the control at ω_t with amplitude Ω gives, after block-diagonalisation, an effective Hamiltonian H_CR = (ω_ZX/2) Z⊗X + (ω_IX/2) I⊗X + (ω_ZI/2) Z⊗I + smaller IY, ZY, ZZ terms. To lowest order (Magesan and Gambetta, Eq. 4.26), ω_ZX ≈ −J Ω α_c / (Δ(Δ + α_c)), so the useful rate grows with drive and coupling and depends strongly on detuning. A CNOT follows from exp(+i(π/4)Z⊗X): CNOT = e^{iπ/4} (R_z-type rotation on control)(R_x-type rotation on target) exp(iπ/4 ZX), which is exact (checked numerically). The echoed CR sequence CR(+) · X_c · CR(−) · X_c cancels the IX and ZI terms and keeps ZX.",
   analogy: "Picture two tuning forks of slightly different pitch joined by a thin wire. Hitting the first fork with a hammer at the second fork's pitch makes the second one ring. If the first fork's state flips the phase of what it passes along, the second fork rings one way or the other depending on the first. The CR gate is that conditional ringing.",
   useCases: [
     "Native two-qubit gate on fixed-frequency transmon processors",
@@ -34,7 +34,7 @@ export const crossResonanceGate: DictionaryTerm = {
     "CR versus Mølmer–Sørensen: both are microwave/laser-driven, CNOT-equivalent interactions; MS uses shared motion in ions, CR uses a fixed capacitive coupling.",
     "CR versus ECR gate: the echoed cross-resonance (ECR) gate is the CR sequence with echo pulses packaged as a native gate.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Mechanism", value: "Drive control at target frequency → Z⊗X" },
     { label: "Target rotation", value: "Direction depends on control state" },
@@ -50,7 +50,7 @@ export const crossResonanceGate: DictionaryTerm = {
       ],
       formula: [
         "H_CR ≈ (ω_ZX/2) Z⊗X + (ω_IX/2) I⊗X + (ω_ZI/2) Z⊗I",
-        "ω_ZX ≈ −J Ω α / (Δ(Δ + α))  (lowest order, cited from memory)",
+        "ω_ZX ≈ −J Ω α / (Δ(Δ + α))  (lowest order, Magesan and Gambetta)",
         "CNOT = e^{iπ/4} R_z(π/2)_c R_x(π/2)_t exp(iπ/4 Z⊗X)",
         "Echo:  CR(+) · X_c · CR(−) · X_c = exp(−i ω_ZX t Z⊗X)",
       ],
@@ -126,10 +126,10 @@ export const crossResonanceGate: DictionaryTerm = {
     { label: "Dictionary: pulse-level control", href: "/dictionary/pulse-level-control" },
   ],
   sources: [
-    { label: "C. Rigetti and M. Devoret, “Fully microwave-tunable universal gates in superconducting qubits with linear couplings and fixed transition frequencies”, Physical Review B 81 (2010)", note: "Cited from memory." },
-    { label: "J. M. Chow et al., “Simple all-microwave entangling gate for fixed-frequency superconducting qubits”, Physical Review Letters 107 (2011)", note: "Cited from memory." },
-    { label: "S. Sheldon et al., “Procedure for systematically tuning up cross-talk in the cross-resonance gate”, Physical Review A 93 (2016)", note: "Cited from memory." },
-    { label: "E. Magesan and J. M. Gambetta, “Effective Hamiltonian models of the cross-resonance gate”, Physical Review A 101 (2020)", note: "Cited from memory. Source of the lowest-order rate formula used above." },
+    { label: "C. Rigetti and M. Devoret, “Fully microwave-tunable universal gates in superconducting qubits with linear couplings and fixed transition frequencies”, Physical Review B 81, 134507 (2010)", note: "Opened 13 Dec 2026. Abstract page: driving the control qubit at the target's frequency switches on an effective coupling; the effect grows linearly in drive amplitude over detuning.", href: "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.81.134507" },
+    { label: "J. M. Chow, A. D. Córcoles, J. M. Gambetta et al., “A simple all-microwave entangling gate for fixed-frequency superconducting qubits”, arXiv:1106.0553 (Physical Review Letters 107, 080502, 2011)", note: "Opened 13 Dec 2026. First cross-resonance demonstration: concurrence up to 0.88 and gate fidelity 81% by process tomography.", href: "https://arxiv.org/abs/1106.0553" },
+    { label: "S. Sheldon, E. Magesan, J. M. Chow and J. M. Gambetta, “Procedure for systematically tuning up cross-talk in the cross-resonance gate”, arXiv:1603.04821 (DOI 10.1103/PhysRevA.93.060302)", note: "Opened 13 Dec 2026. Measuring the full cross-resonance Hamiltonian and adding a cancellation tone on the target raised interleaved benchmarking fidelities above 99%.", href: "https://arxiv.org/abs/1603.04821" },
+    { label: "E. Magesan and J. M. Gambetta, “Effective Hamiltonian models of the cross-resonance gate”, arXiv:1804.04073 (Physical Review A 101, 052308, 2020)", note: "Opened 13 Dec 2026. Eq. (4.26): to lowest order the ZX/2 coefficient is −(JΩ/Δ)·δ₁/(δ₁ + Δ), with δ₁ the control transmon's anharmonicity.", href: "https://arxiv.org/abs/1804.04073" },
     { label: "QuantumAtlas worked-example check", note: "Matrix identities and echo computed in NumPy on 9 December 2026." },
   ],
 };

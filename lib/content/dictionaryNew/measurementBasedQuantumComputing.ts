@@ -7,7 +7,7 @@ export const measurementBasedQuantumComputing: DictionaryTerm = {
   shortDefinition: "A model of quantum computation in which a large entangled resource state (usually a cluster state) is prepared first, and the computation is then carried out entirely by single-qubit measurements whose bases depend on earlier outcomes.",
   category: "Gates & Circuits",
   definition: "In the usual circuit model, a computation is a sequence of gates. Measurement-based quantum computing (MBQC), introduced by Raussendorf and Briegel in 2001 as the “one-way quantum computer”, works differently. All the entanglement is created at the start, in a lattice of qubits called a cluster state. After that, only single-qubit measurements are performed. Choosing the measurement angle on each qubit chooses the gate, and later measurement bases are adjusted using earlier outcomes (feed-forward) to correct the randomness of measurement. MBQC is exactly as powerful as the circuit model, but it suits hardware where entangling gates are probabilistic or where qubits fly past, such as photons. Photonic companies build their architectures around measurement-based or fusion-based variants.",
-  technicalDefinition: "Start from a graph state |G⟩ built by CZ gates on |+⟩ qubits along the edges of a 2D lattice. Measuring qubit j in the basis {(|0⟩ ± e^{iθ_j}|1⟩)/√2} with outcome m_j teleports the logical state to the neighbouring qubit while applying X^{m_j} H R_z(−θ_j) (checked numerically for a two-qubit link). A chain of such measurements implements any single-qubit unitary (four measurements suffice for an arbitrary rotation, cited from memory), and the 2D lattice supplies entangling gates. Because outcomes are random, later angles must be adapted: θ_j → (−1)^{s_j} θ_j, where s_j is a parity of earlier outcomes. Pauli-basis measurements (θ = 0, π/2) need no adaptation and can be done in parallel at the start, which corresponds to the Clifford part of a circuit. MBQC with cluster states is universal; with suitable error-correcting structures (e.g. the Raussendorf–Harrington–Goyal lattice) it is fault-tolerant.",
+  technicalDefinition: "Start from a graph state |G⟩ built by CZ gates on |+⟩ qubits along the edges of a 2D lattice. Measuring qubit j in the basis {(|0⟩ ± e^{iθ_j}|1⟩)/√2} with outcome m_j teleports the logical state to the neighbouring qubit while applying X^{m_j} H R_z(−θ_j) (checked numerically for a two-qubit link). A chain of such measurements implements any single-qubit unitary (an arbitrary rotation uses a chain of 5 qubits, Raussendorf, Browne and Briegel), and the 2D lattice supplies entangling gates. Because outcomes are random, later angles must be adapted: θ_j → (−1)^{s_j} θ_j, where s_j is a parity of earlier outcomes. Pauli-basis measurements (θ = 0, π/2) need no adaptation and can be done in parallel at the start, which corresponds to the Clifford part of a circuit. MBQC with cluster states is universal; with suitable error-correcting structures (e.g. the Raussendorf–Harrington–Goyal lattice) it is fault-tolerant.",
   analogy: "Think of a block of marble with a statue hidden inside. All the material is there from the start; the sculptor's choices of where to chip away decide which statue emerges. In MBQC the cluster state is the marble and each measurement is a chip, chosen in light of the previous ones.",
   useCases: [
     "Photonic quantum computing (fusion-based and cluster-state architectures)",
@@ -34,7 +34,7 @@ export const measurementBasedQuantumComputing: DictionaryTerm = {
     "MBQC versus teleportation-based gates: both move information through entanglement by measurement; MBQC uses a large pre-built lattice instead of separate Bell pairs per gate.",
     "Clifford versus non-Clifford measurements: Pauli measurements need no adaptation and can be done in one parallel round; non-Pauli angles create time ordering through feed-forward.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Introduced", value: "R. Raussendorf and H. J. Briegel, 2001" },
     { label: "Resource", value: "2D cluster state (graph state on a lattice)" },
@@ -60,8 +60,8 @@ export const measurementBasedQuantumComputing: DictionaryTerm = {
         head: ["Operation", "Cluster qubits consumed", "Adaptive?"],
         rows: [
           ["Single-qubit Pauli/Clifford step", "1 per step", "No"],
-          ["Arbitrary single-qubit rotation", "4 measured + 1 output (cited from memory)", "Yes"],
-          ["CNOT on a 2D cluster", "About 15 in the original scheme (cited from memory)", "No (Clifford)"],
+          ["Arbitrary single-qubit rotation", "Chain of 5 (4 measured, 1 output)", "Yes"],
+          ["CNOT on a 2D cluster", "15 in the original scheme", "No (Clifford)"],
         ],
       },
     },
@@ -133,9 +133,9 @@ export const measurementBasedQuantumComputing: DictionaryTerm = {
     { label: "Dictionary: photonic qubit", href: "/dictionary/photonic-qubit" },
   ],
   sources: [
-    { label: "R. Raussendorf and H. J. Briegel, “A one-way quantum computer”, Physical Review Letters 86 (2001)", note: "Cited from memory." },
-    { label: "R. Raussendorf, D. E. Browne and H. J. Briegel, “Measurement-based quantum computation on cluster states”, Physical Review A 68 (2003)", note: "Cited from memory. Resource counts for rotations and CNOT." },
-    { label: "S. Bartolucci et al., “Fusion-based quantum computation”, Nature Communications 14 (2023)", note: "Cited from memory." },
+    { label: "R. Raussendorf and H. J. Briegel, “Quantum computing via measurements only” (published as “A one-way quantum computer”), arXiv:quant-ph/0010033", note: "Opened 13 Dec 2026. The cluster state, prepared at the start, is a universal resource: information is written, processed and read out by one-qubit measurements only.", href: "https://arxiv.org/abs/quant-ph/0010033" },
+    { label: "R. Raussendorf, D. E. Browne and H. J. Briegel, “Measurement-based quantum computation on cluster states”, arXiv:quant-ph/0301052 (DOI 10.1103/PhysRevA.68.022312)", note: "Opened 13 Dec 2026. An arbitrary SU(2) rotation is realised on a chain of 5 qubits, and a CNOT on a cluster of 15 qubits (Fig. 2).", href: "https://arxiv.org/abs/quant-ph/0301052" },
+    { label: "S. Bartolucci, P. Birchall, H. Bombin et al., “Fusion-based quantum computation”, arXiv:2101.09310", note: "Opened 13 Dec 2026. Universal computation by entangling fusion measurements on small resource states; the ballistic scheme tolerates 10.4% photon loss per fusion.", href: "https://arxiv.org/abs/2101.09310" },
     { label: "QuantumAtlas worked-example check", note: "One-step teleportation identity checked in NumPy on 9 December 2026." },
   ],
 };
