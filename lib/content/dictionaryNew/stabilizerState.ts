@@ -7,7 +7,7 @@ export const stabilizerState: DictionaryTerm = {
   shortDefinition: "An n-qubit state that is the unique +1 eigenstate of n independent, commuting Pauli operators; equivalently, any state reachable from |0…0⟩ by Clifford gates. Bell, GHZ, graph and code states are all stabilizer states.",
   category: "Gates & Circuits",
   definition: "Most quantum states need 2ⁿ complex numbers to write down. Stabilizer states are a special family that can be described much more compactly: instead of listing amplitudes, you list n Pauli operators (strings of I, X, Y and Z) that leave the state unchanged. The Bell state (|00⟩ + |11⟩)/√2, for example, is fixed by XX and ZZ, and by nothing else that would single out a different state. Stabilizer states are exactly the states that Clifford circuits produce from |0…0⟩. They include many of the most important entangled states, the code states of most quantum error-correcting codes, and the resource states for measurement-based computing. Because they are so structured, quantum circuits that only use them can be simulated efficiently on a classical computer; universal computing needs something extra, such as magic states.",
-  technicalDefinition: "A stabilizer group S is an abelian subgroup of the n-qubit Pauli group that does not contain −I. If S has n independent generators g₁ … g_n, there is a unique state |ψ⟩ with g_i|ψ⟩ = |ψ⟩ for all i; such states are the stabilizer states. Equivalently, |ψ⟩ = C|0…0⟩ for some Clifford C. Every stabilizer state has amplitudes of equal magnitude on an affine subspace of {0,1}ⁿ of size 2^k, with phases in {±1, ±i} given by a quadratic form; it is local-Clifford equivalent to a graph state. The number of n-qubit stabilizer states is 2ⁿ Π_{k=1}^{n} (2^k + 1) (Aaronson and Gottesman, 2004, cited from memory): 6, 60, 1,080 for n = 1, 2, 3. Measuring a Pauli P on a stabilizer state gives a deterministic outcome if ±P ∈ S, and 50/50 outcomes otherwise. Entanglement entropies across any cut are integers (in bits).",
+  technicalDefinition: "A stabilizer group S is an abelian subgroup of the n-qubit Pauli group that does not contain −I. If S has n independent generators g₁ … g_n, there is a unique state |ψ⟩ with g_i|ψ⟩ = |ψ⟩ for all i; such states are the stabilizer states. Equivalently, |ψ⟩ = C|0…0⟩ for some Clifford C. Every stabilizer state has amplitudes of equal magnitude on an affine subspace of {0,1}ⁿ of size 2^k, with phases in {±1, ±i} given by a quadratic form; it is local-Clifford equivalent to a graph state. The number of n-qubit stabilizer states is 2ⁿ Π_{k=1}^{n} (2^k + 1) (Aaronson and Gottesman, 2004, Proposition 2): 6, 60, 1,080 for n = 1, 2, 3. Measuring a Pauli P on a stabilizer state gives a deterministic outcome if ±P ∈ S, and 50/50 outcomes otherwise. Entanglement entropies across any cut are integers (in bits).",
   analogy: "A stabilizer state is like a crossword puzzle defined by its clues rather than by its filled-in grid. A handful of clues (the stabilizers) pins down the whole grid, and checking any clue against the grid gives a clear yes or a coin flip, never a vague partial answer.",
   useCases: [
     "Describing code states of stabilizer error-correcting codes",
@@ -36,7 +36,7 @@ export const stabilizerState: DictionaryTerm = {
     "Stabilizer description versus state vector: n generators of 2n bits each, against 2ⁿ complex amplitudes.",
     "Stabilizer states versus Gaussian states: both are efficiently describable families closed under a restricted set of operations (Clifford gates for qubits, linear optics and squeezing for modes), and both need an extra non-free resource for universality.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Defined by", value: "n commuting, independent Pauli stabilizers" },
     { label: "Counts", value: "6 (1 qubit), 60 (2), 1,080 (3)" },
@@ -143,8 +143,8 @@ export const stabilizerState: DictionaryTerm = {
     { label: "Dictionary: graph state", href: "/dictionary/graph-state" },
   ],
   sources: [
-    { label: "D. Gottesman, “Stabilizer codes and quantum error correction”, PhD thesis, Caltech (1997)", note: "Cited from memory." },
-    { label: "S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits”, Physical Review A 70 (2004)", note: "Cited from memory." },
+    { label: "D. Gottesman, “Stabilizer codes and quantum error correction”, arXiv:quant-ph/9705052 (1997)", note: "Opened 12 Dec 2026. Introduces stabilizer codes; Section 2.3 states that correcting t errors needs distance at least 2t + 1, detecting s errors needs distance s + 1, and correcting r errors at known locations needs distance r + 1.", href: "https://arxiv.org/abs/quant-ph/9705052" },
+    { label: "S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits”, arXiv:quant-ph/0406196 (Physical Review A 70, 052328, 2004)", note: "Opened 13 Dec 2026. Section II, Proposition 2 gives the number of pure n-qubit stabilizer states as a product formula, equal to 2ⁿ Π_{k=1}^{n}(2ᵏ + 1) after reindexing; the paper also gives a tableau simulation without Gaussian elimination.", href: "https://arxiv.org/abs/quant-ph/0406196" },
     { label: "QuantumAtlas worked-example check", note: "Expectation values, counts and entropies computed in NumPy on 9 December 2026." },
   ],
 };

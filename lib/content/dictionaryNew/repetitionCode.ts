@@ -7,7 +7,7 @@ export const repetitionCode: DictionaryTerm = {
   shortDefinition: "The simplest error-correcting code: store a bit (or one basis of a qubit) as d copies and decode by majority vote; it corrects up to (d − 1)/2 errors of one type and is used both as a teaching tool and as a real memory for qubits with strongly biased noise.",
   category: "Error Correction",
   definition: "Say something three times and a listener who mishears once still gets it right. The repetition code formalises that: encode 0 as 00…0 and 1 as 11…1 with d copies, and take the majority. In the quantum version, |0⟩ and |1⟩ become |0…0⟩ and |1…1⟩, and instead of reading the copies (which would destroy superpositions) the code measures neighbouring parities, Z_iZ_{i+1}. A flip shows up as a pair of failed parities around it. The quantum repetition code protects against one type of error only (bit flips, or phase flips in the rotated basis), so it cannot store a general qubit against general noise. Even so, it is important: it is the backbone of the bit-flip, phase-flip and Shor codes; repetition-code experiments were the first to show logical errors falling exponentially with code size; and for cat qubits and other hardware where one error type is very rare, a repetition code against the other type is a serious architecture.",
-  technicalDefinition: "The distance-d quantum repetition code against X errors has stabilizers Z_iZ_{i+1} (i = 1 … d − 1), codewords |0…0⟩ and |1…1⟩, logical X̄ = X^⊗d and Z̄ = Z_1 (any single Z). It is a [[d, 1, d]] code against X errors and [[d, 1, 1]] against Z errors. With independent flips at rate p and perfect parity measurements, majority decoding fails with probability P_L = Σ_{k ≥ (d+1)/2} C(d, k) p^k (1 − p)^{d−k}, which decreases with d whenever p < 1/2 (the code-capacity threshold). When parity measurements are themselves faulty, the syndrome must be repeated about d times and decoded in space-time (for example by matching), and the threshold drops to a few percent (cited from memory). Logical failure for small p scales as C(d, (d+1)/2) p^{(d+1)/2}.",
+  technicalDefinition: "The distance-d quantum repetition code against X errors has stabilizers Z_iZ_{i+1} (i = 1 … d − 1), codewords |0…0⟩ and |1…1⟩, logical X̄ = X^⊗d and Z̄ = Z_1 (any single Z). It is a [[d, 1, d]] code against X errors and [[d, 1, 1]] against Z errors. With independent flips at rate p and perfect parity measurements, majority decoding fails with probability P_L = Σ_{k ≥ (d+1)/2} C(d, k) p^k (1 − p)^{d−k}, which decreases with d whenever p < 1/2 (the code-capacity threshold). When parity measurements are themselves faulty, the syndrome is measured over many rounds and decoded in space and time; Google's 2021 experiment ran 50 rounds and cut the logical error per round by more than 100 times going from 5 to 21 qubits. Logical failure for small p scales as C(d, (d+1)/2) p^{(d+1)/2}.",
   analogy: "A courier carrying the same message in five envelopes. If a thief swaps a few envelopes, the recipient trusts the version in the majority. But if the danger is ink fading equally in all envelopes (the other error type), copying does not help at all.",
   useCases: [
     "Teaching syndromes, decoding and thresholds",
@@ -35,7 +35,7 @@ export const repetitionCode: DictionaryTerm = {
     "Repetition code versus classical repetition: the classical version reads the bits; the quantum version reads only parities to preserve superpositions.",
     "Repetition code versus cat qubit: a cat qubit suppresses bit flips physically; a repetition code of cat qubits handles the remaining phase flips.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Parameters (against one error type)", value: "[[d, 1, d]]" },
     { label: "Checks", value: "Neighbouring parities Z_iZ_{i+1}" },
@@ -128,8 +128,8 @@ export const repetitionCode: DictionaryTerm = {
     { label: "Dictionary: decoder", href: "/dictionary/decoder" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 10.1", note: "Cited from memory." },
-    { label: "Google Quantum AI, “Exponential suppression of bit or phase errors with cyclic error correction”, Nature 595 (2021)", note: "Cited from memory; no numbers from this paper are used here." },
+    { label: "Z. Chen, K. J. Satzinger, J. Atalaya et al. (Google Quantum AI), “Exponential suppression of bit or phase flip errors with repetitive error correction”, arXiv:2102.06132 (Nature, DOI 10.1038/s41586-021-03588-y)", note: "Opened 13 Dec 2026. Repetition codes of 5 to 21 superconducting qubits; going from 5 to 21 qubits cuts the logical error per round by more than 100 times, stable over 50 rounds.", href: "https://arxiv.org/abs/2102.06132" },
+    { label: "IBM Quantum Learning, Foundations of quantum error correction, “Repetition codes”", note: "Opened 12 Dec 2026. The 3-bit repetition code maps α|0⟩ + β|1⟩ to α|000⟩ + β|111⟩; ancilla parity checks locate a single bit flip without collapsing the state; it does not protect against phase flips, and a Hadamard-basis version protects against phase flips instead; combining them gives Shor's 9-qubit code.", href: "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes" },
     { label: "QuantumAtlas worked-example check", note: "Binomial failure probabilities computed in NumPy on 9 December 2026." },
   ],
 };

@@ -36,7 +36,7 @@ export const rotatingWaveApproximation: DictionaryTerm = {
     "RWA versus the lab frame in simulators: pulse-level simulators often work in the rotating frame with the RWA for speed, and switch to the lab frame only when drive strengths or detunings approach the qubit frequency.",
     "RWA versus dispersive approximation: when a qubit and resonator are far detuned, a further approximation on top of the RWA gives a dispersive shift χ that is used for qubit readout.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Validity", value: "Ω, g, |Δ| ≪ ω₀" },
     { label: "RWA Hamiltonian", value: "(Δ/2)Z + (Ω/2)(cos φ X + sin φ Y)" },
@@ -127,9 +127,9 @@ export const rotatingWaveApproximation: DictionaryTerm = {
     { label: "Dictionary: pulse-level control", href: "/dictionary/pulse-level-control" },
   ],
   sources: [
-    { label: "F. Bloch and A. Siegert, “Magnetic resonance for nonrotating fields”, Physical Review 57 (1940)", note: "Cited from memory." },
-    { label: "E. T. Jaynes and F. W. Cummings, “Comparison of quantum and semiclassical radiation theories”, Proceedings of the IEEE 51 (1963)", note: "Cited from memory." },
-    { label: "D. C. McKay et al., “Efficient Z gates for quantum computing”, Physical Review A 96 (2017)", note: "Cited from memory." },
+    { label: "A. Blais, A. L. Grimsmo, S. M. Girvin and A. Wallraff, “Circuit quantum electrodynamics”, arXiv:2005.12667 (2020)", note: "Opened 13 Dec 2026. Section III.A, Eqs. (30)–(34): when the coupling is much smaller than the qubit and resonator frequencies, the rotating-wave approximation drops the counter-rotating terms and the two-level truncation gives the Jaynes–Cummings Hamiltonian.", href: "https://arxiv.org/abs/2005.12667" },
+    { label: "P. Forn-Díaz, J. Lisenfeld, D. Marcos et al., “Observation of the Bloch–Siegert shift in a qubit-oscillator system in the ultrastrong coupling regime”, arXiv:1005.1559 (DOI 10.1103/PhysRevLett.105.237001)", note: "Opened 13 Dec 2026. With a coupling of about 0.82 GHz, counter-rotating terms must be added to the Jaynes–Cummings model, and a 50 MHz Bloch–Siegert shift is measured.", href: "https://arxiv.org/abs/1005.1559" },
+    { label: "D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, “Efficient Z-gates for quantum computing”, arXiv:1612.00858 (Physical Review A 96, 022330, 2017)", note: "Opened 11 Dec 2026. On superconducting qubits, zero-duration virtual Z gates set by the microwave drive phase, combined with two X(π/2) pulses, give any single-qubit gate.", href: "https://arxiv.org/abs/1612.00858" },
     { label: "QuantumAtlas worked-example check", note: "Floquet resonance scan computed in NumPy on 9 December 2026." },
   ],
 };

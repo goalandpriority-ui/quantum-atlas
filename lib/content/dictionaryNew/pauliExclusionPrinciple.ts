@@ -34,7 +34,7 @@ export const pauliExclusionPrinciple: DictionaryTerm = {
     "Antisymmetric wave function versus occupation-number picture: the first writes a function of all particle coordinates with a minus sign under exchange; the second lists which spin-orbitals are occupied, with exclusion built in as n ∈ {0, 1}. Quantum chemistry on qubits uses the second.",
     "Pauli exclusion versus Pauli matrices: different things named after the same physicist. The matrices describe spin-½ operators; the principle describes identical fermions.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Statement", value: "At most one identical fermion per quantum state" },
     { label: "Origin", value: "Antisymmetric many-fermion wave function" },
@@ -58,7 +58,7 @@ export const pauliExclusionPrinciple: DictionaryTerm = {
     {
       h: "Why chemistry fits onto qubits",
       p: [
-        "Because each spin-orbital is either empty or occupied, a register of M qubits has exactly the right number of basis states, 2^M, to store every occupation pattern of M spin-orbitals. The Jordan–Wigner and Bravyi–Kitaev transformations write the fermionic operators as Pauli strings, with extra Z operators to keep track of the antisymmetry signs. A water molecule in the minimal STO-3G basis has 7 spatial orbitals, 14 spin-orbitals and 10 electrons, so it needs 14 qubits before symmetry reductions (count cited from memory for the basis; arithmetic checked below).",
+        "Because each spin-orbital is either empty or occupied, a register of M qubits has exactly the right number of basis states, 2^M, to store every occupation pattern of M spin-orbitals. The Jordan–Wigner and Bravyi–Kitaev transformations write the fermionic operators as Pauli strings, with extra Z operators to keep track of the antisymmetry signs. A water molecule in the minimal STO-3G basis has 7 spatial orbitals, 14 spin-orbitals and 10 electrons, so it needs 14 qubits before symmetry reductions (QuantumAtlas count: as in McArdle et al.'s lithium example, a minimal basis gives oxygen 1s, 2s and three 2p orbitals and each hydrogen one 1s; arithmetic checked below).",
         "The exclusion principle also limits which states are physical. With N electrons fixed, only C(M, N) of the 2^M qubit basis states are relevant, and good ansatz circuits are designed to stay inside that particle-number sector.",
       ],
     },
@@ -134,8 +134,8 @@ export const pauliExclusionPrinciple: DictionaryTerm = {
     { label: "Dictionary: spin qubit", href: "/dictionary/spin-qubit" },
   ],
   sources: [
-    { label: "W. Pauli, “Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren”, Zeitschrift für Physik 31 (1925)", note: "Cited from memory." },
-    { label: "N. W. Ashcroft and N. D. Mermin, Solid State Physics (1976)", note: "Free-electron density of copper, 8.47 × 10²⁸ m⁻³. Cited from memory." },
+    { label: "The Nobel Prize in Physics 1945, Wolfgang Pauli, facts page, nobelprize.org", note: "Opened 13 Dec 2026. Pauli received the 1945 prize “for the discovery of the Exclusion Principle, also called the Pauli Principle”.", href: "https://www.nobelprize.org/prizes/physics/1945/pauli/facts/" },
+    { label: "S. McArdle, S. Endo, A. Aspuru-Guzik, S. C. Benjamin and X. Yuan, “Quantum computational chemistry”, arXiv:1808.10402 (Reviews of Modern Physics 92, 015003, 2020)", note: "Opened 13 Dec 2026. Section III.D.1: STO-nG sets are minimal bases holding only the orbitals needed for the Hartree–Fock state, for lithium {1s, 2s, 2px, 2py, 2pz}; Table I: second-quantised encoding uses one qubit per spin-orbital.", href: "https://arxiv.org/abs/1808.10402" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

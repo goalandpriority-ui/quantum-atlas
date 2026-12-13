@@ -34,7 +34,7 @@ export const spinEcho: DictionaryTerm = {
     "Spin echo versus error correction: echoes suppress slow, correlated noise without extra qubits; error correction handles arbitrary errors but needs redundancy.",
     "Spin echo versus composite pulses: echoes fix errors from free evolution; composite pulses fix errors in the pulses themselves.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Sequence", value: "π/2 — τ — π — τ — π/2" },
     { label: "Cancels", value: "Frequency offsets constant during the run" },
@@ -126,9 +126,9 @@ export const spinEcho: DictionaryTerm = {
     { label: "Dictionary: coherence time", href: "/dictionary/coherence-time" },
   ],
   sources: [
-    { label: "E. L. Hahn, “Spin echoes”, Physical Review 80 (1950)", note: "Cited from memory." },
-    { label: "H. Y. Carr and E. M. Purcell (1954); S. Meiboom and D. Gill (1958): the CPMG sequence", note: "Cited from memory." },
-    { label: "L. Viola, E. Knill and S. Lloyd, “Dynamical decoupling of open quantum systems”, Physical Review Letters 82 (1999)", note: "Cited from memory." },
+    { label: "E. L. Hahn, “Spin echoes”, Physical Review 80, 580 (1950)", note: "Opened 12 Dec 2026. Abstract page: pulses applied to spins produce spontaneous echo signals at times set by the pulse sequence.", href: "https://journals.aps.org/pr/abstract/10.1103/PhysRev.80.580" },
+    { label: "A. M. Souza, G. A. Álvarez and D. Suter, “Robust dynamical decoupling”, arXiv:1110.6334 (DOI 10.1098/rsta.2011.0355)", note: "Opened 13 Dec 2026. Section III: CPMG protects states along its pulse axis but pulse errors build up quickly for perpendicular states, while XY-4 cancels pulse errors partly for any initial state; Section IV: UDD uses uneven spacings, and the 20-pulse KDD cycle performed best.", href: "https://arxiv.org/abs/1110.6334" },
+    { label: "L. Viola, E. Knill and S. Lloyd, “Dynamical decoupling of open quantum systems”, arXiv:quant-ph/9809071 (DOI 10.1103/PhysRevLett.82.2417)", note: "Opened 13 Dec 2026. Proposes a dynamical method that filters out unwanted system–environment interactions, even when they are not fully known.", href: "https://arxiv.org/abs/quant-ph/9809071" },
     { label: "QuantumAtlas simulation", note: "Ornstein–Uhlenbeck noise simulation (20,000 runs, ideal pulses) and other numbers computed in NumPy on 9 December 2026. This is a simulation, not hardware data." },
   ],
 };

@@ -34,7 +34,7 @@ export const noSignallingTheorem: DictionaryTerm = {
     "Quantum versus PR-box correlations: both are no-signalling; quantum correlations reach CHSH = 2√2 ≈ 2.83, PR boxes reach 4.",
     "Teleportation versus signalling: teleportation moves a qubit but needs two classical bits sent at light speed or slower; before they arrive, Bob's qubit is maximally mixed.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Statement", value: "Tr_A[(E_A ⊗ I)(ρ_AB)] = ρ_B for any channel E_A" },
     { label: "Quantum CHSH bound", value: "2√2 ≈ 2.83 (Tsirelson)" },
@@ -128,9 +128,8 @@ export const noSignallingTheorem: DictionaryTerm = {
     { label: "Lesson: entanglement", href: "/learn/entanglement" },
   ],
   sources: [
-    { label: "G. C. Ghirardi, A. Rimini and T. Weber, “A general argument against superluminal transmission through the quantum mechanical measurement process”, Lettere al Nuovo Cimento 27 (1980)", note: "Cited from memory." },
-    { label: "S. Popescu and D. Rohrlich, “Quantum nonlocality as an axiom”, Foundations of Physics 24 (1994)", note: "Cited from memory." },
-    { label: "B. S. Tsirelson, “Quantum generalizations of Bell's inequality”, Letters in Mathematical Physics 4 (1980)", note: "Cited from memory." },
+    { label: "N. Brunner, D. Cavalcanti, S. Pironio, V. Scarani and S. Wehner, “Bell nonlocality”, arXiv:1303.2849 (Reviews of Modern Physics 86, 419, 2014)", note: "Opened 13 Dec 2026. Section II.A.1: no-signalling means one party cannot signal to the other by choice of input; Section II.B.3: every quantum behaviour satisfies the no-signalling constraints; Section I.A: the singlet reaches the CHSH value 2√2 (Tsirelson's bound); Section II.C.2: the Popescu–Rohrlich box reaches 4 while still being no-signalling.", href: "https://arxiv.org/abs/1303.2849" },
+    { label: "S. Popescu and D. Rohrlich, “Nonlocality as an axiom for quantum theory”, arXiv:quant-ph/9508009 (1995)", note: "Opened 13 Dec 2026. Shows that correlations respecting relativistic causality can violate the CHSH inequality more strongly than quantum correlations do.", href: "https://arxiv.org/abs/quant-ph/9508009" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
