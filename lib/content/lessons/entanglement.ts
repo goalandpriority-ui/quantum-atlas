@@ -21,7 +21,7 @@ export const entanglementLesson: Lesson = {
     "Why measuring one half of an entangled pair gives correlated results in every basis, yet cannot send a message.",
     "What the Einstein–Podolsky–Rosen argument claimed, and what Bell’s theorem changed.",
     "The CHSH inequality: why local models obey S ≤ 2 and quantum mechanics reaches 2√2.",
-    "What the experiments by Clauser, Aspect, Zeilinger and the Delft group established, with numbers.",
+    "What the experiments by Clauser, Aspect, Zeilinger and the 2015 loophole-free test by Hensen, Hanson and colleagues established, with numbers.",
     "How entanglement is quantified and how it is used as a resource.",
   ],
   prerequisites: [
@@ -35,7 +35,7 @@ export const entanglementLesson: Lesson = {
   ],
   checkedOn: "December 2, 2026",
   refsNote:
-    "The explanations and calculations are written for this site, and the CHSH values, entropies and gate identities were checked by direct computation. I opened the Nobel Prize 2022 press release, the arXiv abstract of the Delft loophole-free Bell test, and the Stanford Encyclopedia entry on the EPR argument. Bell’s 1964 paper and the CHSH paper were not opened; the statements about them are the standard ones. Foundations of quantum mechanics is a field with open interpretive questions, and this page stays with experimentally settled facts.",
+    "The explanations and calculations are written for this site, and the CHSH values, entropies and gate identities were checked by direct computation. Each reference below was opened on 13 December 2026, and the note on each says what was checked there. Bell's 1964 paper and the CHSH paper are not listed because they were not opened; the statements about them on this page are the standard textbook forms and are not quoted from them. Foundations of quantum mechanics is a field with open interpretive questions, and this page stays with experimentally settled facts.",
   sections: [
     {
       id: "definition",
@@ -160,9 +160,9 @@ export const entanglementLesson: Lesson = {
           "Zeilinger’s group used entangled states in a long series of experiments, including demonstrations of quantum teleportation."
         ),
         p("Early experiments had loopholes: ways a local theory could, in principle, still explain the data. The detection loophole arises when too many particles go undetected, so that the detected ones could be an unrepresentative sample. The locality loophole arises when the two measurement choices are not separated far enough, or fast enough, to rule out any influence between them."),
-        p("In 2015 a team in Delft, led by Ronald Hanson, closed both at once. They entangled the electron spins of two nitrogen-vacancy centres in diamond located 1.3 km apart, using an event-ready scheme so that every counted trial had a confirmed entangled pair, with efficient spin readout and fast random choice of the measurement setting. Their abstract reports S = 2.42 ± 0.20 from 245 trials, against the local-realist bound of 2, with p = 0.039."),
+        p("In 2015 a team including B. Hensen and R. Hanson closed both at once. They entangled two electron spins located 1.3 km apart, using an event-ready scheme so that every counted trial had a confirmed entangled pair, with efficient spin readout and fast random choice of the measurement setting. Their abstract reports S = 2.42 ± 0.20 from 245 trials, against the local-realist bound of 2, with p = 0.039."),
         example(
-          "Reading the Delft numbers",
+          "Reading the 2015 numbers",
           "The measured S is 2.42 with a statistical uncertainty of 0.20. The local bound is 2, so the excess is 0.42, about 2.1 standard deviations.",
           "That is a modest statistical significance, which the paper reports as a p-value of 0.039: if a local model were true, such a result would occur about 3.9% of the time.",
           "The value is below the ideal 2.83 because real entanglement is imperfect (the fidelity of the shared state is below 1) and only 245 trials were collected.",
@@ -309,7 +309,7 @@ export const entanglementLesson: Lesson = {
           ["Which gate sequence turns |00⟩ into Ψ⁻?", "H on qubit 1, CNOT (1 → 2) to get Φ⁺, then X and Z on one qubit, giving (|01⟩ − |10⟩)/√2 up to a global phase."],
           ["Show that the CHSH value is 0 for local pre-assigned values A = 1, A′ = 1, B = 1, B′ = −1.", "S = A(B + B′) + A′(B − B′) = 1·0 + 1·2 = 2. Hence |S| = 2, never more."],
           ["Compute S with a = 0°, a′ = 90°, b = 45°, b′ = −45° for Φ⁺ using E = cos(difference).", "E(a,b) = cos 45° , E(a,b′) = cos 45° , E(a′,b) = cos 45° , E(a′,b′) = cos 135° = −cos 45°. S = 4 cos 45° = 2√2 ≈ 2.83."],
-          ["A Delft-type experiment reports S = 2.42 ± 0.20. By how many standard deviations does it exceed 2?", "(2.42 − 2)/0.20 = 2.1 standard deviations."],
+          ["A loophole-free experiment reports S = 2.42 ± 0.20. By how many standard deviations does it exceed 2?", "(2.42 − 2)/0.20 = 2.1 standard deviations."],
           ["What is the entropy of entanglement of cos θ|00⟩ + sin θ|11⟩ for θ = π/4 and θ = 0?", "1 bit for θ = π/4 (a Bell state) and 0 for θ = 0 (a product state)."],
           ["Why can Alice not use a Bell pair to send Bob a message by choosing her measurement basis?", "Bob’s reduced state is I/2 in every case, so his statistics do not depend on her choice."],
           ["Why can single-qubit gates never create entanglement?", "They act on one qubit at a time, so a product state stays a product state. An entangling operation needs a two-qubit gate."],
@@ -319,12 +319,12 @@ export const entanglementLesson: Lesson = {
     },
   ],
   refs: [
-    { title: "The Nobel Prize in Physics 2022: Press release", url: "https://nobelprize.org/prizes/physics/2022/press-release/", publisher: "The Royal Swedish Academy of Sciences, October 4, 2022", note: "Laureates, citation and the roles of Clauser, Aspect and Zeilinger." },
-    { title: "Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km", url: "https://arxiv.org/abs/1508.05949", publisher: "arXiv:1508.05949, Hensen et al. (Hanson group, Delft); published in Nature, 2015", note: "S = 2.42 ± 0.20, 245 trials, p = 0.039, 1.3 km." },
-    { title: "The Einstein-Podolsky-Rosen Argument in Quantum Theory", url: "https://plato.stanford.edu/archives/sum2015/entries/qt-epr/", publisher: "Stanford Encyclopedia of Philosophy", note: "EPR argument, Bell’s theorem and the caveat about assumptions beyond locality." },
-    { title: "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?", url: "https://doi.org/10.1103/PhysRev.47.777", publisher: "Physical Review 47, 777 (1935), A. Einstein, B. Podolsky, N. Rosen", note: "Publication details confirmed via the Stanford entry; the paper itself was not opened." },
-    { title: "Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states", url: "https://link.aps.org/doi/10.1103/PhysRevLett.69.2881", publisher: "Physical Review Letters, C. H. Bennett and S. J. Wiesner, 1992", note: "Superdense coding. Not re-read here." },
-    { title: "Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels", url: "https://link.aps.org/doi/10.1103/PhysRevLett.70.1895", publisher: "Physical Review Letters, C. H. Bennett et al., 1993", note: "Teleportation. Not re-read here." },
-    { title: "Physics 219 Quantum Computation: lecture notes", url: "https://preskill.caltech.edu/ph219/", publisher: "John Preskill, Caltech", note: "Free notes on entanglement, Bell inequalities and the Schmidt decomposition." },
+    { title: "The Nobel Prize in Physics 2022: Press release", url: "https://nobelprize.org/prizes/physics/2022/press-release/", publisher: "The Royal Swedish Academy of Sciences, 4 October 2022", note: "Opened 13 December 2026. Checked the date, the laureates (Aspect, Clauser, Zeilinger), the citation 'for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science', Clauser turning Bell's ideas into a practical experiment, Aspect closing an important loophole by switching settings after the pair left the source, and Zeilinger's group demonstrating teleportation." },
+    { title: "Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km", url: "https://arxiv.org/abs/1508.05949", publisher: "B. Hensen, H. Bernien, A. E. Dréau, … R. Hanson, arXiv:1508.05949; Nature (DOI 10.1038/nature15759)", note: "Opened 13 December 2026 (abstract page). Checked: event-ready scheme entangling distant electron spins; 1.3 km separation; efficient spin readout avoiding the fair-sampling assumption; fast random basis selection; S = 2.42 ± 0.20 against the local-realist bound of 2; 245 trials; p = 0.039." },
+    { title: "The Einstein-Podolsky-Rosen Argument in Quantum Theory", url: "https://plato.stanford.edu/archives/sum2015/entries/qt-epr/", publisher: "Arthur Fine, Stanford Encyclopedia of Philosophy (Summer 2015 archive)", note: "Opened 13 December 2026. Checked the EPR argument and its completeness criterion, Bell's 1964 use of the spin version to derive inequalities violated by quantum theory, and the caution that several assumptions besides locality enter any derivation of Bell inequalities." },
+    { title: "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?", url: "https://doi.org/10.1103/PhysRev.47.777", publisher: "A. Einstein, B. Podolsky, N. Rosen, Physical Review 47, 777 (1935)", note: "Opened 13 December 2026 (publisher's abstract page). Checked the received date of March 1935, the criterion that a quantity is real if it can be predicted with certainty without disturbing the system, and the conclusion that the wave-function description is not complete. Title and authors confirmed via the Stanford entry." },
+    { title: "Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states", url: "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.69.2881", publisher: "C. H. Bennett and S. J. Wiesner, Physical Review Letters 69, 2881 (1992)", note: "Opened 13 December 2026 (abstract page). Checked superdense coding: one-particle operations on one member of an EPR pair allow two bits to be encoded reliably in one spin-1/2 particle." },
+    { title: "Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels", url: "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895", publisher: "C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres, W. K. Wootters, Physical Review Letters 70, 1895 (1993)", note: "Opened 13 December 2026 (abstract page). Checked: a prearranged EPR pair plus the classical result of a joint measurement lets Bob make an exact replica of an unknown state, which Alice's measurement destroys." },
+    { title: "Physics 219 Quantum Computation: lecture notes", url: "https://preskill.caltech.edu/ph219/", publisher: "John Preskill, Caltech", note: "Opened 13 December 2026 (course page). Checked that free typeset chapters are linked, including Chapter 4, Quantum Entanglement (marked incomplete), and Chapters 2 and 3 on states, measurement and evolution. Offered as further reading; no specific statement on this page is taken from it." },
   ],
 };

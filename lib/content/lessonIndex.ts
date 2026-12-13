@@ -30,6 +30,14 @@ import { cnotControlledLesson } from "./lessons/cnot-and-controlled-gates";
 import { toffoliFredkinLesson } from "./lessons/toffoli-and-fredkin-gates";
 import { cliffordGroupLesson } from "./lessons/the-clifford-group";
 import { bellChshLesson } from "./lessons/bell-states-and-the-chsh-test";
+import { swapIswapLesson } from "./lessons/swap-and-iswap";
+import { universalGateSetsLesson } from "./lessons/universal-gate-sets";
+import { ghzWLesson } from "./lessons/ghz-and-w-states";
+import { interferenceCircuitsLesson } from "./lessons/interference-in-circuits";
+import { phaseKickbackLesson } from "./lessons/phase-kickback";
+import { circuitIdentitiesLesson } from "./lessons/circuit-identities-and-simplification";
+import { gateDecompositionLesson } from "./lessons/gate-decomposition";
+import { solovayKitaevLesson } from "./lessons/the-solovay-kitaev-idea";
 import type { Metadata } from "next";
 import type { Lesson } from "./lessonTypes";
 import { complexNumbersLesson } from "./lessons/complex-numbers-and-the-unit-circle";
@@ -227,6 +235,14 @@ export const lessons: Record<string, Lesson> = {
   "toffoli-and-fredkin-gates": toffoliFredkinLesson,
   "the-clifford-group": cliffordGroupLesson,
   "bell-states-and-the-chsh-test": bellChshLesson,
+  "swap-and-iswap": swapIswapLesson,
+  "universal-gate-sets": universalGateSetsLesson,
+  "ghz-and-w-states": ghzWLesson,
+  "interference-in-circuits": interferenceCircuitsLesson,
+  "phase-kickback": phaseKickbackLesson,
+  "circuit-identities-and-simplification": circuitIdentitiesLesson,
+  "gate-decomposition": gateDecompositionLesson,
+  "the-solovay-kitaev-idea": solovayKitaevLesson,
 };
 
 function clip(text: string, max = 155): string {

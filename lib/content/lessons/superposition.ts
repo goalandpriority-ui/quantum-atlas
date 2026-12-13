@@ -35,7 +35,7 @@ export const superpositionLesson: Lesson = {
   ],
   checkedOn: "December 2, 2026",
   refsNote:
-    "The explanations and calculations are written for this site, and every numerical example was checked by direct computation. I opened the Aaronson/Quanta column and the Stanford Encyclopedia entry on EPR; the Grover and Nielsen–Chuang entries were checked for title and authorship only, and I did not re-read their full texts. Interpretations of quantum mechanics are mentioned but not argued, because experiments do not currently decide between them.",
+    "The explanations and calculations are written for this site, and every numerical example was checked by direct computation. Each reference below was opened on 13 December 2026, and the note on each says what was checked there. Interpretations of quantum mechanics are mentioned but not argued, because experiments do not currently decide between them.",
   sections: [
     {
       id: "definition",
@@ -344,10 +344,10 @@ export const superpositionLesson: Lesson = {
     },
   ],
   refs: [
-    { title: "What Makes Quantum Computing So Hard to Explain?", url: "https://quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608", publisher: "Quanta Magazine, Scott Aaronson, June 8, 2021", note: "Amplitudes are not probabilities; interference is the resource." },
-    { title: "The Einstein-Podolsky-Rosen Argument in Quantum Theory", url: "https://plato.stanford.edu/archives/sum2015/entries/qt-epr/", publisher: "Stanford Encyclopedia of Philosophy", note: "Background on entanglement and measurement; opened for the EPR citation details." },
-    { title: "A fast quantum mechanical algorithm for database search", url: "https://arxiv.org/abs/quant-ph/9605043", publisher: "arXiv, L. K. Grover", note: "The algorithm used in the worked example. Title and author checked; full text not re-read." },
-    { title: "Physics 219 Quantum Computation: lecture notes", url: "https://preskill.caltech.edu/ph219/", publisher: "John Preskill, Caltech", note: "Free notes covering states, measurement and the density matrix." },
-    { title: "Meet Willow, our state-of-the-art quantum chip", url: "https://blog.google/technology/research/google-willow-quantum-chip/", publisher: "Google, December 2024", note: "Context on keeping superpositions coherent in hardware." },
+    { title: "What Makes Quantum Computing So Hard to Explain?", url: "https://quantamagazine.org/why-is-quantum-computing-so-hard-to-explain-20210608", publisher: "Scott Aaronson, Quanta Magazine, 8 June 2021", note: "Opened 13 December 2026. Checked: each possibility has a complex number called an amplitude; amplitudes are not probabilities and follow different rules; positive and negative contributions can interfere destructively and cancel; algorithms aim to choreograph constructive and destructive interference so the right answer is seen with high probability." },
+    { title: "The Einstein-Podolsky-Rosen Argument in Quantum Theory", url: "https://plato.stanford.edu/archives/sum2015/entries/qt-epr/", publisher: "Arthur Fine, Stanford Encyclopedia of Philosophy (Summer 2015 archive)", note: "Opened 13 December 2026. Checked the publication details of the 1935 EPR paper (Physical Review 47, 777–780) and the entry's account of the EPR argument and Bell's theorem, used here as background on entanglement and measurement." },
+    { title: "A fast quantum mechanical algorithm for database search", url: "https://arxiv.org/abs/quant-ph/9605043", publisher: "L. K. Grover, arXiv:quant-ph/9605043", note: "Opened 13 December 2026 (abstract page). Checked the claim that an item in an unsorted list of N entries can be found in O(√N) steps. The four-item worked example on this page was computed here." },
+    { title: "Physics 219 Quantum Computation: lecture notes", url: "https://preskill.caltech.edu/ph219/", publisher: "John Preskill, Caltech", note: "Opened 13 December 2026 (course page). Checked that free typeset chapters are linked, including Chapter 2 (States and Ensembles) and Chapter 3 (Measurement and Evolution). Offered as further reading; no specific statement on this page is taken from it." },
+    { title: "Meet Willow, our state-of-the-art quantum chip", url: "https://blog.google/technology/research/google-willow-quantum-chip/", publisher: "Hartmut Neven, Google, 9 December 2024", note: "Opened 13 December 2026. Checked: 105 qubits; errors halved at each step from 3×3 to 5×5 to 7×7 encoded grids, described as below threshold; T1 times approaching 100 µs. Context on keeping superpositions coherent in hardware; the figures are Google's." },
   ],
 };
