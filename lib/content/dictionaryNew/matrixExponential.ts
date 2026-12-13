@@ -34,7 +34,7 @@ export const matrixExponential: DictionaryTerm = {
       "Trotter versus higher-order formulas: the first-order split has error proportional to t²/r; the symmetric second-order split has error proportional to t³/r², at the cost of slightly more gates per step. Higher orders reduce error further with growing gate counts.",
       "Exponential of a Hermitian versus anti-Hermitian generator: e^(−iHt) is unitary; e^(−Ht) (imaginary time) is not, and is used in classical algorithms and some quantum heuristics to drive states towards the ground state."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Series", value: "e^A = I + A + A²/2! + A³/3! + …" },
     { label: "Pauli rotation", value: "e^(−iθP/2) = cos(θ/2) I − i sin(θ/2) P" },
@@ -144,8 +144,9 @@ export const matrixExponential: DictionaryTerm = {
     { label: "Dictionary: commutator", href: "/dictionary/commutator" },
   ],
   sources: [
-    { label: "C. Moler and C. Van Loan, “Nineteen dubious ways to compute the exponential of a matrix, twenty-five years later” (2003)", note: "Cited from memory." },
-    { label: "S. Lloyd, “Universal quantum simulators,” Science (1996)", note: "Product formulas for simulation. Cited from memory." },
+    { label: "A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, “A theory of Trotter error”, arXiv:1912.08854 (Physical Review X 11, 011020, 2021)", note: "Opened 12 Dec 2026. Develops Trotter error bounds that use the commutativity of the summands, rather than truncating the Baker–Campbell–Hausdorff expansion, and so gets tighter bounds when terms nearly commute.", href: "https://arxiv.org/abs/1912.08854" },
+    { label: "S. Lloyd, “Universal quantum simulators”, Science 273, 1073 (1996) (PDF copy on an MIT course page)", note: "Opened 12 Dec 2026. Recalls Feynman's 1982 conjecture that quantum computers could simulate other quantum systems more efficiently than classical ones, and shows that a local Hamiltonian can be simulated by evolving it locally over small time slices, with a number of steps that grows polynomially (proportional to the number of variables).", href: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf" },
+    { label: "SciPy reference documentation, scipy.linalg.expm", note: "Opened 12 Dec 2026. The routine is a Padé approximation whose order is chosen from the input; it cites A. H. Al-Mohy and N. J. Higham, “A new scaling and squaring algorithm for the matrix exponential”, SIAM Journal on Matrix Analysis and Applications 31(3), 970–989 (2009).", href: "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.expm.html" },
     { label: "QuantumAtlas worked-example check", note: "Exponentials and Trotter errors recomputed in NumPy on 9 December 2026." },
   ],
 };

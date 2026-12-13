@@ -34,7 +34,7 @@ export const hermitianOperator: DictionaryTerm = {
       "Hermitian versus positive: a Hermitian matrix can have negative eigenvalues (Z has −1); a positive semidefinite matrix, such as a density matrix, is Hermitian with all eigenvalues at least zero.",
       "Hermitian versus anti-Hermitian: anti-Hermitian matrices satisfy A† = −A and have purely imaginary eigenvalues; multiplying one by i makes it Hermitian. Commutators of observables are anti-Hermitian."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Definition", value: "A = A†, i.e. A_ij = A_ji*" },
     { label: "Eigenvalues", value: "Always real" },
@@ -137,8 +137,8 @@ export const hermitianOperator: DictionaryTerm = {
     { label: "Dictionary: Pauli gates", href: "/dictionary/pauli-gates" },
   ],
   sources: [
-    { label: "J. von Neumann, Mathematical Foundations of Quantum Mechanics (1932)", note: "Self-adjoint operators as observables. Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 2.1.6", note: "Cited from memory." },
+    { label: "R. de Wolf, “Quantum Computing: Lecture Notes”, arXiv:1907.09415", note: "Opened 12 Dec 2026. Section 1.2.2: an observable M = Σ λᵢPᵢ is a Hermitian matrix; outcome λᵢ has probability ‖Pᵢ|φ⟩‖², and the expected value is Tr(M|φ⟩⟨φ|).", href: "https://arxiv.org/abs/1907.09415" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

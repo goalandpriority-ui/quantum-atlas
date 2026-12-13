@@ -34,7 +34,7 @@ export const projector: DictionaryTerm = {
       "Projective measurement versus POVM: a projective measurement uses orthogonal projectors that add to the identity; a POVM uses positive operators that add to the identity and may overlap. Every POVM can be realised as a projective measurement on a larger system.",
       "Projecting versus post-selecting: projecting describes what happens in one run given an outcome; post-selecting means discarding runs with other outcomes, which costs repetitions in proportion to 1/P(outcome)."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Defining rules", value: "P² = P and P† = P" },
     { label: "Eigenvalues", value: "0 and 1" },
@@ -134,7 +134,8 @@ export const projector: DictionaryTerm = {
     { label: "Dictionary: syndrome measurement", href: "/dictionary/syndrome-measurement" },
   ],
   sources: [
-    { label: "J. von Neumann, Mathematical Foundations of Quantum Mechanics (1932)", note: "Projective measurement postulate. Cited from memory." },
+    { label: "R. de Wolf, “Quantum Computing: Lecture Notes”, arXiv:1907.09415", note: "Opened 12 Dec 2026. Section 1.2.2: an observable M = Σ λᵢPᵢ is a Hermitian matrix; outcome λᵢ has probability ‖Pᵢ|φ⟩‖², and the expected value is Tr(M|φ⟩⟨φ|).", href: "https://arxiv.org/abs/1907.09415" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Single systems, “Quantum information”", note: "Opened 11 Dec 2026. Defines a qubit as a system whose classical states are 0 and 1, quantum state vectors as unit vectors with complex entries, the Born rule (probability = absolute value squared) for standard basis measurements, unitary operations, and the matrices of X, Y, Z, H, S and T. Shows that H tells |+⟩ and |−⟩ apart.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" },
     { label: "D. Gottesman, “Stabilizer codes and quantum error correction” (1997)", note: "", href: "/research/gottesman-stabilizer-codes-thesis-1997" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],

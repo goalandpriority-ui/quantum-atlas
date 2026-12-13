@@ -34,7 +34,7 @@ export const commutator: DictionaryTerm = {
       "Commutator versus uncertainty: the commutator is an operator; the Robertson bound uses its expectation value in a particular state, so the same pair of observables can have a tight bound in one state and a trivial one in another.",
       "Exact versus split evolution: when [A, B] = 0, e^(−i(A+B)t) splits exactly; when not, the commutator sets the leading error of the split, which is the basis of Trotter error estimates."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 12, 2026",
   keyFacts: [
     { label: "Definition", value: "[A, B] = AB − BA" },
     { label: "Pauli rule", value: "[X, Y] = 2iZ and cyclic" },
@@ -132,8 +132,8 @@ export const commutator: DictionaryTerm = {
     { label: "Dictionary: uncertainty principle", href: "/dictionary/uncertainty-principle" },
   ],
   sources: [
-    { label: "H. P. Robertson, “The uncertainty principle,” Physical Review (1929)", note: "Cited from memory." },
-    { label: "A. M. Childs et al., “Theory of Trotter error with commutator scaling” (2021)", note: "Cited from memory." },
+    { label: "P. J. Coles, M. Berta, M. Tomamichel and S. Wehner, “Entropic uncertainty relations and their applications”, arXiv:1511.04857 (Reviews of Modern Physics 89, 015002, 2017)", note: "Opened 12 Dec 2026. Reviews Heisenberg's 1927 argument, notes that Kennard (1927) gave the first rigorous position–momentum relation, states Robertson's 1929 relation (Eq. 2) and the Maassen–Uffink 1988 entropic relation H(X) + H(Z) ≥ log(1/c) (Eq. 31).", href: "https://arxiv.org/abs/1511.04857" },
+    { label: "A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, “A theory of Trotter error”, arXiv:1912.08854 (Physical Review X 11, 011020, 2021)", note: "Opened 12 Dec 2026. Develops Trotter error bounds that use the commutativity of the summands, rather than truncating the Baker–Campbell–Hausdorff expansion, and so gets tighter bounds when terms nearly commute.", href: "https://arxiv.org/abs/1912.08854" },
     { label: "QuantumAtlas worked-example check", note: "Commutators recomputed in NumPy on 9 December 2026." },
   ],
 };
