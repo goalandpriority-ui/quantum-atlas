@@ -34,7 +34,7 @@ export const entanglementWitness: DictionaryTerm = {
     "Witness versus Bell test: both are linear in the state, but a Bell test makes no assumptions about the devices, so it detects fewer states and needs stronger correlations.",
     "Witness versus PPT criterion: the positive-partial-transpose test needs the full density matrix and decides entanglement exactly for two qubits; a witness can be measured directly but decides it only for the states it is designed for.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Defining property", value: "Tr(Wσ) ≥ 0 for all separable σ" },
     { label: "Bell-state fidelity witness", value: "W = ½I − |Φ⁺⟩⟨Φ⁺|" },
@@ -58,7 +58,7 @@ export const entanglementWitness: DictionaryTerm = {
     {
       h: "Witnesses for many qubits",
       p: [
-        "For an n-qubit GHZ state, fidelity can be estimated from the populations of |00…0⟩ and |11…1⟩ plus a set of parity measurements, about n + 1 settings in total, instead of 3ⁿ for tomography. Experiments that report “genuine n-qubit entanglement” in GHZ states on superconducting or trapped-ion processors usually do so by showing F > ½ with some number of standard deviations to spare. For graph and cluster states, witnesses built from the stabilizers need only two measurement settings, regardless of size (Tóth and Gühne, cited from memory).",
+        "For an n-qubit GHZ state, fidelity can be estimated from the populations of |00…0⟩ and |11…1⟩ plus a set of parity measurements, about n + 1 settings in total, instead of 3ⁿ for tomography. Experiments that report “genuine n-qubit entanglement” in GHZ states on superconducting or trapped-ion processors usually do so by showing F > ½ with some number of standard deviations to spare. For graph and cluster states, witnesses built from the stabilizers need only two measurement settings, regardless of size (Tóth and Gühne, 2005).",
       ],
     },
     {
@@ -71,7 +71,7 @@ export const entanglementWitness: DictionaryTerm = {
           ["10-qubit GHZ", "about 11", "59,049"],
           ["n-qubit linear cluster", "2", "3ⁿ"],
         ],
-        caption: "GHZ counts follow the population-plus-parity method; cluster-state count from stabilizer witnesses. Indicative, cited from memory.",
+        caption: "GHZ counts follow the population-plus-parity method; cluster-state count from the two-setting stabilizer witnesses of Tóth and Gühne.",
       },
     },
   ],
@@ -134,9 +134,10 @@ export const entanglementWitness: DictionaryTerm = {
     { label: "Dictionary: GHZ state", href: "/dictionary/ghz-state" },
   ],
   sources: [
-    { label: "M. Horodecki, P. Horodecki and R. Horodecki, “Separability of mixed states: necessary and sufficient conditions”, Physics Letters A 223 (1996)", note: "Witness existence. Cited from memory." },
-    { label: "B. M. Terhal, “Bell inequalities and the separability criterion”, Physics Letters A 271 (2000)", note: "Term “entanglement witness”. Cited from memory." },
-    { label: "O. Gühne and G. Tóth, “Entanglement detection”, Physics Reports 474 (2009)", note: "Review, including stabilizer witnesses. Cited from memory." },
+    { label: "M. Horodecki, P. Horodecki and R. Horodecki, “Separability of mixed states: necessary and sufficient conditions”, arXiv:quant-ph/9605038 (Physics Letters A, 1996)", note: "Opened 13 Dec 2026. Gives necessary and sufficient conditions for separability; for 2×2 and 2×3 systems a state is separable exactly when its partial transpose is positive.", href: "https://arxiv.org/abs/quant-ph/9605038" },
+    { label: "B. M. Terhal, “Bell inequalities and the separability criterion”, arXiv:quant-ph/9911057 (DOI 10.1016/S0375-9601(00)00401-1)", note: "Opened 13 Dec 2026. Shows that a Bell-inequality violation can be written formally as a witness for entanglement, and compares the two criteria.", href: "https://arxiv.org/abs/quant-ph/9911057" },
+    { label: "O. Gühne and G. Tóth, “Entanglement detection”, arXiv:0811.2803 (DOI 10.1016/j.physrep.2009.02.004)", note: "Opened 13 Dec 2026. Review of entanglement detection methods, with entanglement witnesses as the main focus, and of experiments that used them.", href: "https://arxiv.org/abs/0811.2803" },
+    { label: "G. Tóth and O. Gühne, “Detecting genuine multipartite entanglement with two local measurements”, arXiv:quant-ph/0405165 (Physical Review Letters 94, 060501, 2005)", note: "Opened 13 Dec 2026. Stabilizer-based witnesses detect genuine multipartite entanglement in states close to GHZ, cluster and graph states with only two local measurement settings, independent of the number of qubits.", href: "https://arxiv.org/abs/quant-ph/0405165" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

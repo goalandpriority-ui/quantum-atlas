@@ -7,7 +7,7 @@ export const quantumSteering: DictionaryTerm = {
   shortDefinition: "The ability of one party, by choosing a measurement on her half of an entangled state, to prepare different ensembles of states for a distant party in a way that no local hidden-state model can explain; it sits between entanglement and Bell nonlocality.",
   category: "Core Principles",
   definition: "Steering is the effect Schrödinger described in 1935 in response to the EPR paper: by measuring her particle in different ways, Alice can “steer” Bob's particle into different sets of states. If they share a Bell pair and Alice measures in the Z basis, Bob's qubit ends up in |0⟩ or |1⟩; if she measures in the X basis, it ends up in |+⟩ or |−⟩. Bob's average state is the same either way, so no message is sent, but once Alice reveals her results, Bob can check that his states match. A steering test asks whether this could be faked by Bob's particle having had some definite state all along, chosen from a hidden list. When it cannot, the state is steerable. Steering tests trust Bob's measuring device but not Alice's, which fits many practical settings.",
-  technicalDefinition: "An assemblage {σ_{a|x}} (Bob's unnormalised conditional states for Alice's outcome a of measurement x) admits a local hidden-state (LHS) model if σ_{a|x} = ∫ dλ ρ(λ) P(a | x, λ) σ_λ for some states σ_λ and response functions P(a | x, λ). A state is steerable from Alice to Bob if some measurements give an assemblage with no LHS model (Wiseman, Jones and Doherty, 2007). For the two-qubit Werner family p|Ψ⁻⟩⟨Ψ⁻| + (1 − p)I/4 with projective measurements: entangled for p > 1/3, steerable for p > 1/2, CHSH-violating for p > 1/√2 (the exact Bell-locality threshold lies near 0.68–0.70 and is cited from memory). Linear steering inequalities with n measurement settings take the form (1/n) Σ_k ⟨A_k σ_k⟩ ≤ 1/√n for LHS models. Steering can be one-way: some states are steerable from A to B but not from B to A.",
+  technicalDefinition: "An assemblage {σ_{a|x}} (Bob's unnormalised conditional states for Alice's outcome a of measurement x) admits a local hidden-state (LHS) model if σ_{a|x} = ∫ dλ ρ(λ) P(a | x, λ) σ_λ for some states σ_λ and response functions P(a | x, λ). A state is steerable from Alice to Bob if some measurements give an assemblage with no LHS model (Wiseman, Jones and Doherty, 2007). For the two-qubit Werner family p|Ψ⁻⟩⟨Ψ⁻| + (1 − p)I/4 with projective measurements: entangled for p > 1/3, steerable for p > 1/2, CHSH-violating for p > 1/√2 (local models for all projective measurements are known up to p ≈ 0.683 (Hirsch et al.), so the Bell-locality threshold lies between 0.683 and 1/√2). Linear steering inequalities with n measurement settings take the form (1/n) Σ_k ⟨A_k σ_k⟩ ≤ C_n for LHS models, with C₂ = 1/√2 and C₃ = 1/√3 for the square and octahedron settings (Saunders et al.). Steering can be one-way: some states are steerable from A to B but not from B to A.",
   analogy: "Imagine Alice holds a remote that sets which deck of cards Bob is dealt from, one deck of red cards and black cards, another of hearts and spades. Bob just sees a random card each time and cannot tell which deck is in use. Afterwards Alice tells him which card each was, and they match perfectly in both decks. Steering is the proof that Bob's cards were not all secretly chosen from one fixed deck in advance.",
   useCases: [
     "One-sided device-independent quantum key distribution",
@@ -34,11 +34,11 @@ export const quantumSteering: DictionaryTerm = {
     "Steering versus EPR paradox: steering is the modern, quantitative version of what EPR and Schrödinger discussed; Reid's continuous-variable EPR criterion is a steering test.",
     "Steering versus remote state preparation: remote state preparation uses steering plus classical communication to deliberately prepare chosen states at Bob's location.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Trust model", value: "Bob's device trusted, Alice's not" },
     { label: "Werner thresholds", value: "Entangled > 1/3, steerable > 1/2, CHSH > 1/√2" },
-    { label: "Linear inequality (n settings)", value: "(1/n)Σ⟨A_k σ_k⟩ ≤ 1/√n" },
+    { label: "Linear inequality (n settings)", value: "(1/n)Σ⟨A_k σ_k⟩ ≤ C_n; C₃ = 1/√3" },
     { label: "Origin", value: "Schrödinger (1935), formalised in 2007" },
   ],
   article: [
@@ -52,7 +52,7 @@ export const quantumSteering: DictionaryTerm = {
         "σ_{a|x} = Tr_A[(M_{a|x} ⊗ I) ρ_AB]",
         "LHS model:  σ_{a|x} = ∫ dλ ρ(λ) P(a | x, λ) σ_λ",
         "Σ_a σ_{a|x} = ρ_B  for every x   (no signalling)",
-        "linear steering, n settings:  (1/n) Σ_k ⟨A_k σ_k⟩ ≤ 1/√n",
+        "linear steering, n settings:  (1/n) Σ_k ⟨A_k σ_k⟩ ≤ C_n,  C₂ = 1/√2,  C₃ = 1/√3",
       ],
     },
     {
@@ -102,7 +102,7 @@ export const quantumSteering: DictionaryTerm = {
       setup: "For the Werner family with parameter p, compare the thresholds for entanglement (p > 1/3), steering with many projective measurements (p > 1/2) and CHSH violation (p > 1/√2).",
       steps: [
         "Entanglement: partial transpose has a negative eigenvalue when p > 1/3",
-        "Steering: the linear inequality with n settings gives p > 1/√n; with all projective measurements the exact threshold is ½ (cited from memory)",
+        "Steering: the linear inequality gives p > C_n (1/√2 with two settings, 1/√3 with three); with all projective measurements the threshold is ½ (Wiseman, Jones and Doherty)",
         "CHSH: 2√2 p > 2 needs p > 0.7071",
       ],
       result: "Between p = 1/3 and p = 1/2 the state is entangled but not steerable; between 1/2 and about 0.7 it is steerable but does not violate CHSH. Each step up the hierarchy needs a purer state and buys a weaker trust assumption.",
@@ -123,9 +123,10 @@ export const quantumSteering: DictionaryTerm = {
     { label: "Dictionary: quantum nonlocality", href: "/dictionary/quantum-nonlocality" },
   ],
   sources: [
-    { label: "E. Schrödinger, “Discussion of probability relations between separated systems”, Proc. Cambridge Phil. Soc. 31 (1935)", note: "Cited from memory." },
-    { label: "H. M. Wiseman, S. J. Jones and A. C. Doherty, “Steering, entanglement, nonlocality, and the Einstein–Podolsky–Rosen paradox”, Physical Review Letters 98 (2007)", note: "Cited from memory." },
-    { label: "D. J. Saunders, S. J. Jones, H. M. Wiseman and G. J. Pryde, “Experimental EPR-steering using Bell-local states”, Nature Physics 6 (2010)", note: "Linear steering inequalities. Cited from memory." },
+    { label: "E. Schrödinger, “Discussion of probability relations between separated systems”, Mathematical Proceedings of the Cambridge Philosophical Society 31, 555–563 (1935)", note: "Opened 13 Dec 2026. Publisher's page: probability relations between two separated systems whose joint state is known, where measuring one system determines the other's observables.", href: "https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/discussion-of-probability-relations-between-separated-systems/C1C71E1AA5BA56EBE6588AAACB9A222D" },
+    { label: "H. M. Wiseman, S. J. Jones and A. C. Doherty, “Steering, entanglement, nonlocality, and the Einstein–Podolsky–Rosen paradox”, arXiv:quant-ph/0612147", note: "Opened 13 Dec 2026. Two-qubit Werner states are entangled for η > 1/3, steerable with projective measurements for η > 1/2, and violate a Bell inequality for η > 1/√2.", href: "https://arxiv.org/abs/quant-ph/0612147" },
+    { label: "D. J. Saunders, S. J. Jones, H. M. Wiseman and G. J. Pryde, “Experimental EPR-steering using Bell-local states”, arXiv:0909.0805", note: "Opened 13 Dec 2026. Linear steering inequality S_n = (1/n) Σ⟨A_k σ_k⟩ ≤ C_n, with C₂ = 1/√2 and C₃ = 1/√3 for the square and octahedron settings; experiments with up to six settings.", href: "https://arxiv.org/abs/0909.0805" },
+    { label: "F. Hirsch, M. T. Quintino, T. Vértesi, M. Navascués and N. Brunner, “Better local hidden variable models for two-qubit Werner states and an upper bound on the Grothendieck constant K_G(3)”, arXiv:1609.06114 (Quantum, DOI 10.22331/q-2017-04-25-3)", note: "Opened 13 Dec 2026. Werner-state correlations from arbitrary projective measurements are local for visibility up to about 0.6829.", href: "https://arxiv.org/abs/1609.06114" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
