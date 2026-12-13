@@ -34,7 +34,7 @@ export const vonNeumannEntropy: DictionaryTerm = {
     "Entanglement entropy versus concurrence: for two qubits in a pure state both measure entanglement and each determines the other. Concurrence extends neatly to mixed two-qubit states; entanglement entropy does not, without an extra optimisation.",
     "Thermodynamic versus von Neumann entropy: for a thermal state, the thermodynamic entropy is k_B ln 2 times S. For a non-equilibrium state, S remains defined while thermodynamic entropy in the usual sense may not be.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Formula", value: "S(ρ) = −Σ λ_i log₂ λ_i" },
     { label: "Range", value: "0 to log₂ d bits" },
@@ -133,9 +133,9 @@ export const vonNeumannEntropy: DictionaryTerm = {
     { label: "Dictionary: partial trace", href: "/dictionary/partial-trace" },
   ],
   sources: [
-    { label: "J. von Neumann, Mathematical Foundations of Quantum Mechanics (1932)", note: "Definition of the entropy. Cited from memory." },
-    { label: "B. Schumacher, “Quantum coding”, Physical Review A 51 (1995)", note: "Quantum data compression. Cited from memory." },
-    { label: "M. Horodecki, J. Oppenheim and A. Winter, “Partial quantum information”, Nature 436 (2005)", note: "State merging and negative conditional entropy. Cited from memory." },
+    { label: "E. Witten, “A mini-introduction to information theory”, arXiv:1805.11965 (DOI 10.1007/s40766-020-00004-5)", note: "Opened 13 Dec 2026. Short introduction to classical Shannon entropy and quantum von Neumann entropy, with relative entropy, conditional entropy and mutual information.", href: "https://arxiv.org/abs/1805.11965" },
+    { label: "M. Horodecki, J. Oppenheim and A. Winter, “Quantum information can be negative”, arXiv:quant-ph/0505062 (Nature, DOI 10.1038/nature03909)", note: "Opened 13 Dec 2026. The quantum communication needed to merge a shared state onto one party equals the conditional entropy, which can be negative; a negative value leaves the parties with entanglement for later use (quantum state merging).", href: "https://arxiv.org/abs/quant-ph/0505062" },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Density matrix basics”", note: "Opened 11 Dec 2026. Diagonal entries are the probabilities of a standard basis measurement; off-diagonal entries describe superposition and relative phase; pure states are ρ = |ψ⟩⟨ψ|.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

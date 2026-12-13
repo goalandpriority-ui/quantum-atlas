@@ -7,7 +7,7 @@ export const circuitCutting: DictionaryTerm = {
   shortDefinition: "Splitting a quantum circuit that is too large for one device into smaller pieces that run separately, then recombining their measurement results classically to recover the original expectation values, at a cost in shots that grows exponentially with the number of cuts.",
   category: "Gates & Circuits",
   definition: "If a circuit needs 100 qubits and a processor has 50, one option is circuit cutting (also called circuit knitting). The circuit is cut at a few places: either through a wire (a qubit's timeline) or through a two-qubit gate. Each piece then runs on its own, with the cut replaced by measurements on one side and state preparations on the other, in several variations. A classical post-processing step weights and combines the results from all variations to reproduce what the full circuit would have given. The method is exact in expectation, but each cut multiplies the number of shots needed for a given precision, so it is only practical when the circuit can be split with a handful of cuts. It is used to run larger experiments on today's devices and to link small processors before quantum interconnects are available.",
-  technicalDefinition: "A wire cut uses the identity ρ = ½ Σ_{P∈{I,X,Y,Z}} Tr(Pρ) P: the upstream piece measures in the X, Y and Z bases, and the downstream piece is run with the corresponding eigenstates prepared, with signs from the eigenvalues; this basic scheme has sampling overhead γ² = 16 per cut, reducible with classical communication or better decompositions (cited from memory). A gate cut writes a non-local gate as a quasi-probability mixture of local operations, Σ_i c_i (A_i ⊗ B_i), with γ = Σ|c_i|; for CZ (or any CNOT-class gate) γ = 3 is achievable, giving overhead 9 per cut (Mitarai and Fujii, cited from memory). For k cuts the overhead multiplies to roughly γ^{2k}. Because some coefficients are negative, results are combined as a quasi-probability estimator, whose variance is what the overhead measures. Cutting preserves exact expectation values but not individual output samples.",
+  technicalDefinition: "A wire cut uses the identity ρ = ½ Σ_{P∈{I,X,Y,Z}} Tr(Pρ) P: the upstream piece measures in the X, Y and Z bases, and the downstream piece is run with the corresponding eigenstates prepared, with signs from the eigenvalues; this basic scheme has eight terms of weight ½, so γ = 4 and the sampling overhead is γ² = 16 per cut (QuantumAtlas count from the identity). A gate cut writes a non-local gate as a quasi-probability mixture of local operations, Σ_i c_i (A_i ⊗ B_i), with γ = Σ|c_i|; for CZ (or any CNOT-class gate) γ = 3 is achievable, giving overhead 9 per cut, in line with Mitarai and Fujii's O(9ᵏ/ε²) for k cuts. For k cuts the overhead multiplies to roughly γ^{2k}. Because some coefficients are negative, results are combined as a quasi-probability estimator, whose variance is what the overhead measures. Cutting preserves exact expectation values but not individual output samples.",
   analogy: "A jigsaw puzzle too big for your table can be assembled in sections, as long as you note how the edges should match. Every cut edge means more checking at the end, and with many cuts the checking takes longer than the puzzle.",
   useCases: [
     "Running circuits larger than one processor by splitting them",
@@ -35,11 +35,11 @@ export const circuitCutting: DictionaryTerm = {
     "Circuit cutting versus error mitigation: both use quasi-probability estimators and pay in shots; mitigation fights noise, cutting fights size.",
     "Circuit cutting versus tensor-network simulation: tensor networks contract the whole circuit classically; cutting runs the pieces on quantum hardware and contracts only the cut indices.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Wire-cut identity", value: "ρ = ½ Σ_P Tr(Pρ) P" },
     { label: "Basic wire-cut overhead", value: "16× shots per cut" },
-    { label: "CZ gate-cut overhead", value: "9× shots per cut (cited from memory)" },
+    { label: "CZ gate-cut overhead", value: "9× shots per cut (Mitarai and Fujii)" },
     { label: "k cuts", value: "Overhead multiplies, ≈ γ^{2k}" },
   ],
   article: [
@@ -137,8 +137,8 @@ export const circuitCutting: DictionaryTerm = {
     { label: "Dictionary: hybrid quantum–classical", href: "/dictionary/hybrid-quantum-classical" },
   ],
   sources: [
-    { label: "T. Peng, A. W. Harrow, M. Ozols and X. Wu, “Simulating large quantum circuits on a small quantum computer”, Physical Review Letters 125 (2020)", note: "Cited from memory (wire cutting)." },
-    { label: "K. Mitarai and K. Fujii, “Constructing a virtual two-qubit gate by sampling single-qubit operations”, New Journal of Physics 23 (2021)", note: "Cited from memory (gate cutting)." },
+    { label: "T. Peng, A. W. Harrow, M. Ozols and X. Wu, “Simulating large quantum circuits on a small quantum computer”, arXiv:1904.00102 (Physical Review Letters 125, 150504, 2020)", note: "Opened 13 Dec 2026. Circuits that split into clusters of at most d qubits linked by K qubits of communication can be run on a d-qubit machine in time about 2^O(K); used to estimate the BeH₂ energy on half the usual qubits.", href: "https://arxiv.org/abs/1904.00102" },
+    { label: "K. Mitarai and K. Fujii, “Constructing a virtual two-qubit gate by sampling single-qubit operations”, arXiv:1909.07534 (New Journal of Physics, DOI 10.1088/1367-2630/abd7bc)", note: "Opened 13 Dec 2026. Decomposes a two-qubit gate into single-qubit measurements and π/2 rotations sampled from a quasi-probability distribution, with sampling cost about O(9ᵏ/ε²) for k cuts.", href: "https://arxiv.org/abs/1909.07534" },
     { label: "QuantumAtlas worked-example check", note: "Wire-cut identity and reconstruction computed in NumPy on 9 December 2026." },
   ],
 };

@@ -7,7 +7,7 @@ export const controlledUnitary: DictionaryTerm = {
   shortDefinition: "A gate that applies a unitary U to target qubits only when a control qubit is |1⟩, and does nothing when it is |0⟩; on superpositions it creates entanglement or phase kickback, and it is the engine of phase estimation, the Hadamard test and many oracles.",
   category: "Gates & Circuits",
   definition: "Controlled-NOT and controlled-Z are special cases of a general pattern: take any gate U and make it conditional on a control qubit. On a classical-looking input the meaning is simple: control 0 leaves the target alone, control 1 applies U. When the control is in superposition the gate does something with no classical analogue. If the target is an eigenstate of U with eigenvalue e^{iφ}, the target is untouched and the phase φ jumps onto the control instead (phase kickback). That is how phase estimation reads out eigenvalues, how Shor's algorithm finds periods, and how the Hadamard test measures ⟨ψ|U|ψ⟩. Building controlled-U from a hardware's native gates is a standard compilation task, and its cost (usually two CNOTs or more per controlled single-qubit gate) is a key factor in algorithm resource counts.",
-  technicalDefinition: "For a control qubit and an m-qubit unitary U, C(U) = |0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ U. Any single-qubit U can be written U = e^{iα} A X B X C with ABC = I (Barenco et al., 1995, cited from memory), giving C(U) = (P(α) ⊗ A) CNOT (I ⊗ B) CNOT (I ⊗ C), where P(α) = diag(1, e^{iα}) acts on the control. For rotations the construction simplifies: C(R_y(θ)) = (I ⊗ R_y(θ/2)) CNOT (I ⊗ R_y(−θ/2)) CNOT. The global phase of U becomes a relative phase: C(e^{iα} I) = P(α) ⊗ I, so controlled versions of gates that differ only by global phase are different gates. If U|u⟩ = e^{iφ}|u⟩, then C(U)(|+⟩|u⟩) = ((|0⟩ + e^{iφ}|1⟩)/√2)|u⟩, which is phase kickback.",
+  technicalDefinition: "For a control qubit and an m-qubit unitary U, C(U) = |0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ U. Any single-qubit U can be written U = e^{iα} A X B X C with ABC = I (Barenco et al., 1995, Lemmas 4.3 and 5.1), giving C(U) = (P(α) ⊗ A) CNOT (I ⊗ B) CNOT (I ⊗ C), where P(α) = diag(1, e^{iα}) acts on the control. For rotations the construction simplifies: C(R_y(θ)) = (I ⊗ R_y(θ/2)) CNOT (I ⊗ R_y(−θ/2)) CNOT. The global phase of U becomes a relative phase: C(e^{iα} I) = P(α) ⊗ I, so controlled versions of gates that differ only by global phase are different gates. If U|u⟩ = e^{iφ}|u⟩, then C(U)(|+⟩|u⟩) = ((|0⟩ + e^{iφ}|1⟩)/√2)|u⟩, which is phase kickback.",
   analogy: "Think of a light switch wired to a dimmer: when the switch is off nothing happens, and when it is on the dimmer setting U is applied. The quantum twist is that the switch can be halfway between on and off, and then the dimmer's setting can leave a mark on the switch itself.",
   useCases: [
     "Quantum phase estimation and Shor's algorithm (controlled-U^{2^k})",
@@ -35,7 +35,7 @@ export const controlledUnitary: DictionaryTerm = {
     "Controlled-U versus multi-controlled U: more controls require decomposition into Toffolis or ancilla-based ladders, with costs growing in the number of controls.",
     "Controlled-U versus the Hadamard test: the Hadamard test is a circuit built around one controlled-U, used to estimate Re⟨ψ|U|ψ⟩ from the control's statistics.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "|0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ U" },
     { label: "Single-qubit U", value: "At most 2 CNOTs + single-qubit gates" },
@@ -65,7 +65,7 @@ export const controlledUnitary: DictionaryTerm = {
           ["Controlled-Z", "1", "CNOT with Hadamards on the target"],
           ["Controlled-R_y(θ), controlled-phase", "2", "Checked here for θ = 1.0"],
           ["General controlled single-qubit U", "2", "ABC construction"],
-          ["Controlled-SWAP (Fredkin)", "8 with the standard Toffoli circuit", "Cited from memory; see the Fredkin entry"],
+          ["Controlled-SWAP (Fredkin)", "8 with the standard Toffoli circuit", "6 CNOTs for Toffoli (Shende and Markov) plus 2; see the Fredkin entry"],
         ],
       },
     },
@@ -129,8 +129,9 @@ export const controlledUnitary: DictionaryTerm = {
     { label: "Dictionary: ancilla qubit", href: "/dictionary/ancilla-qubit" },
   ],
   sources: [
-    { label: "A. Barenco et al., “Elementary gates for quantum computation”, Physical Review A 52 (1995)", note: "Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, sections 4.3 and 5.2", note: "Cited from memory." },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 13 Dec 2026. Lemma 4.3: for W in SU(2) there are A, B, C in SU(2) with ABC = I and A·X·B·X·C = W; Lemma 5.1 uses this to build a controlled-W from two CNOTs, and Corollary 5.3 handles a general U(2) gate with at most four one-qubit gates and two CNOTs.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "V. V. Shende and I. L. Markov, “On the CNOT-cost of TOFFOLI gates”, arXiv:0803.2316 (2008)", note: "Opened 11 Dec 2026. Proves the standard six-CNOT Toffoli decomposition is CNOT-optimal, and that the n-qubit Toffoli needs at least 2n CNOTs.", href: "https://arxiv.org/abs/0803.2316" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Multiple systems, “Quantum information”", note: "Opened 11 Dec 2026. Tensor products of state vectors; any state that is not a product state is entangled; the four Bell states, GHZ and W states; partial measurement and the collapse of the remaining state; the controlled-NOT, SWAP and Toffoli operations.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information" },
     { label: "QuantumAtlas worked-example check", note: "Matrix identities and kickback probabilities computed in NumPy on 9 December 2026." },
   ],
 };

@@ -34,7 +34,7 @@ export const weakMeasurement: DictionaryTerm = {
     "Weak measurement versus QND measurement: QND is about not disturbing the measured observable on repetition; weakness is about how much information a single run takes. A measurement can be both, as in dispersive qubit readout.",
     "Weak value versus expectation value: the expectation value ⟨ψ|A|ψ⟩ uses no post-selection and always lies within the eigenvalue range; the weak value uses post-selection and can be anywhere, even complex.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Idea", value: "Small information gain, small disturbance per run" },
     { label: "Kraus form", value: "M_r close to a multiple of I" },
@@ -58,7 +58,7 @@ export const weakMeasurement: DictionaryTerm = {
     {
       h: "Continuous readout of superconducting qubits",
       p: [
-        "Dispersive readout of a transmon sends microwaves through a resonator whose frequency depends slightly on the qubit state. The outgoing signal is amplified and recorded continuously. Over a few hundred nanoseconds, the integrated signal separates into two clusters, one per qubit state. Viewed over short windows, each slice of the signal is a weak measurement. Experiments from about 2012 onwards used near-quantum-limited amplifiers to reconstruct individual quantum trajectories of a qubit as it was gradually measured, and to stabilise Rabi oscillations by feedback (cited from memory: Murch, Weber and Siddiqi; Vijay et al.).",
+        "Dispersive readout of a transmon sends microwaves through a resonator whose frequency depends slightly on the qubit state. The outgoing signal is amplified and recorded continuously. Over a few hundred nanoseconds, the integrated signal separates into two clusters, one per qubit state. Viewed over short windows, each slice of the signal is a weak measurement. Experiments in 2012 and 2013 used near-quantum-limited amplifiers to stabilise a qubit's Rabi oscillations by feedback (Vijay et al.) and to track individual quantum trajectories of a qubit as it was gradually measured (Murch et al.).",
       ],
     },
     {
@@ -117,8 +117,9 @@ export const weakMeasurement: DictionaryTerm = {
     { label: "Dictionary: POVM", href: "/dictionary/povm" },
   ],
   sources: [
-    { label: "Y. Aharonov, D. Z. Albert and L. Vaidman, “How the result of a measurement of a component of the spin of a spin-½ particle can turn out to be 100”, Physical Review Letters 60 (1988)", note: "Weak values. Cited from memory." },
-    { label: "K. W. Murch, S. J. Weber, C. Macklin and I. Siddiqi, “Observing single quantum trajectories of a superconducting quantum bit”, Nature 502 (2013)", note: "Cited from memory." },
+    { label: "K. W. Murch, S. J. Weber, C. Macklin and I. Siddiqi, “Observing single quantum trajectories of a superconducting quantum bit”, arXiv:1305.7270 (Nature, DOI 10.1038/nature12539)", note: "Opened 13 Dec 2026. Weak monitoring of a cavity with a near-quantum-limited parametric amplifier tracks a superconducting qubit's individual quantum trajectory, checked by tomography.", href: "https://arxiv.org/abs/1305.7270" },
+    { label: "R. Vijay, C. Macklin, D. H. Slichter et al., “Quantum feedback control of a superconducting qubit: Persistent Rabi oscillations”, arXiv:1205.5591 (Nature, DOI 10.1038/nature11505)", note: "Opened 13 Dec 2026. The output of weak measurement through a near-noiseless amplifier is fed back to keep the phase of a qubit's Rabi oscillations stable indefinitely.", href: "https://arxiv.org/abs/1205.5591" },
+    { label: "J. Dressel, M. Malik, F. M. Miatto, A. N. Jordan and R. W. Boyd, “Colloquium: Understanding quantum weak values: basics and applications”, arXiv:1305.7154 (Reviews of Modern Physics, DOI 10.1103/RevModPhys.86.307)", note: "Opened 13 Dec 2026. Introduces weak values through measurable quantities and covers their uses in amplifying small signals and in direct state determination.", href: "https://arxiv.org/abs/1305.7154" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

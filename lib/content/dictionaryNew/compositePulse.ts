@@ -7,7 +7,7 @@ export const compositePulse: DictionaryTerm = {
   shortDefinition: "A sequence of several rotations, with chosen angles and phases, that together perform a target gate while cancelling the effect of a systematic error such as a wrong pulse amplitude or a frequency offset; BB1 and CORPSE are well-known examples.",
   category: "Gates & Circuits",
   definition: "A single π pulse is only as good as its calibration. If the drive is 5% too strong, the qubit rotates by 1.05π and the gate is wrong. Nuclear magnetic resonance spectroscopists faced this problem decades before quantum computing and found an elegant answer: replace one pulse by a short sequence of pulses about different axes, chosen so that the errors of the individual pulses cancel. The sequence does the same ideal rotation, but its sensitivity to the error is pushed to second, third or higher order. BB1 cancels amplitude (pulse-length) errors; CORPSE cancels frequency offsets; others handle both. Composite pulses are used in trapped-ion and NMR experiments, in spin qubits and in robust state preparation. The price is time: the sequence is several times longer than the plain pulse, so it only pays off when the systematic error is larger than the extra decoherence.",
-  technicalDefinition: "For an amplitude error ε, every pulse rotates by θ(1 + ε) about its intended axis. BB1(θ) (Wimperis, 1994, cited from memory) appends π_φ₁ 2π_φ₂ π_φ₁ to θ₀ with φ₁ = arccos(−θ/4π) and φ₂ = 3φ₁; the error in the overall rotation is then O(ε³), giving infidelity O(ε⁶). CORPSE (Cummins and Jones, cited from memory) implements θ as three pulses θ₁ = 2π + θ/2 − arcsin(sin(θ/2)/2) along x, θ₂ = 2π − 2 arcsin(sin(θ/2)/2) along −x, and θ₃ = θ/2 − arcsin(sin(θ/2)/2) along x; for θ = π these are 420°, 300° and 60°, and the first-order sensitivity to a detuning f = δ/Ω vanishes. Composite pulses correct systematic errors (constant over the sequence), not random ones, and pulses that correct one error type can worsen another. Gate fidelity, not just state fidelity, should be checked, because some sequences only correct particular input states.",
+  technicalDefinition: "For an amplitude error ε, every pulse rotates by θ(1 + ε) about its intended axis. BB1(θ) (Wimperis, as set out by Cummins, Llewellyn and Jones, 2003) appends π_φ₁ 2π_φ₂ π_φ₁ to θ₀ with φ₁ = arccos(−θ/4π) and φ₂ = 3φ₁; the error in the overall rotation is then O(ε³), giving infidelity O(ε⁶). CORPSE (Cummins, Llewellyn and Jones, 2003, Table I) implements θ as three pulses θ₁ = 2π + θ/2 − arcsin(sin(θ/2)/2) along x, θ₂ = 2π − 2 arcsin(sin(θ/2)/2) along −x, and θ₃ = θ/2 − arcsin(sin(θ/2)/2) along x; for θ = π these are 420°, 300° and 60°, and the first-order sensitivity to a detuning f = δ/Ω vanishes. Composite pulses correct systematic errors (constant over the sequence), not random ones, and pulses that correct one error type can worsen another. Gate fidelity, not just state fidelity, should be checked, because some sequences only correct particular input states.",
   analogy: "A golfer who always slices to the right can still land the ball on target by aiming left and then taking a second, compensating shot. Composite pulses aim several 'shots' in different directions so that a consistent bias cancels out.",
   useCases: [
     "Robust single-qubit gates in trapped-ion and NMR systems",
@@ -35,7 +35,7 @@ export const compositePulse: DictionaryTerm = {
     "Composite pulses versus dynamical decoupling: both use sequences of rotations; DD protects an idle qubit from noise, composite pulses make a gate robust to control errors.",
     "BB1 versus CORPSE: BB1 targets amplitude error and is 5 times longer for a π pulse; CORPSE targets detuning and is about 4.3 times longer.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "BB1 phases for θ = π", value: "φ₁ = arccos(−1/4) ≈ 104.5°, φ₂ = 3φ₁" },
     { label: "CORPSE for θ = π", value: "420°ₓ 300°₋ₓ 60°ₓ" },
@@ -131,9 +131,7 @@ export const compositePulse: DictionaryTerm = {
     { label: "Dictionary: pulse-level control", href: "/dictionary/pulse-level-control" },
   ],
   sources: [
-    { label: "S. Wimperis, “Broadband, narrowband, and passband composite pulses for use in advanced NMR experiments”, Journal of Magnetic Resonance A 109 (1994)", note: "Cited from memory (BB1)." },
-    { label: "H. K. Cummins, G. Llewellyn and J. A. Jones, “Tackling systematic errors in quantum logic gates with composite rotations”, Physical Review A 67 (2003)", note: "Cited from memory (CORPSE)." },
-    { label: "M. H. Levitt, “Composite pulses”, Progress in NMR Spectroscopy 18 (1986)", note: "Cited from memory." },
+    { label: "H. K. Cummins, G. Llewellyn and J. A. Jones, “Tackling systematic errors in quantum logic gates with composite rotations”, arXiv:quant-ph/0208092 (DOI 10.1103/PhysRevA.67.042308)", note: "Opened 13 Dec 2026. Section V, Eqs. (24)–(25): Wimperis's BB1 corrects pulse-length errors with 180°_φ₁ 360°_φ₂ 180°_φ₁, φ₂ = 3φ₁ and φ₁ = arccos(−θ/4π), removing error terms below sixth order; Section III: CORPSE (for 180°, pulses of 420°, 300° and 60°) removes the first-order off-resonance error.", href: "https://arxiv.org/abs/quant-ph/0208092" },
     { label: "QuantumAtlas worked-example check", note: "Gate fidelities of plain, BB1 and CORPSE pulses computed in NumPy on 9 December 2026." },
   ],
 };

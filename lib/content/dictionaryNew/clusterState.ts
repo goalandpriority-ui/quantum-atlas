@@ -6,7 +6,7 @@ export const clusterState: DictionaryTerm = {
   term: "Cluster State",
   shortDefinition: "A highly entangled multi-qubit state made by preparing qubits in |+⟩ on a lattice and applying CZ between every pair of neighbours; a 2D cluster state is a universal resource for measurement-based quantum computing.",
   category: "Gates & Circuits",
-  definition: "A cluster state is a graph state whose graph is a regular lattice: a line, a square grid or a 3D cubic lattice. It is easy to describe and to make in principle. Put every qubit in |+⟩ and apply a CZ gate along every edge. Since all CZ gates commute, they can be applied in any order, even all at once. The result is entangled in a robust way: measuring one qubit in the Z basis cuts it out of the lattice but leaves the rest still entangled. Briegel and Raussendorf introduced cluster states in 2001 and showed that the 2D version, combined with single-qubit measurements, can run any quantum computation. 3D cluster states additionally support topological error correction. Cluster states have been made with photons, trapped ions, superconducting qubits and continuous-variable optical modes, where very large ones have been reported (cited from memory).",
+  definition: "A cluster state is a graph state whose graph is a regular lattice: a line, a square grid or a 3D cubic lattice. It is easy to describe and to make in principle. Put every qubit in |+⟩ and apply a CZ gate along every edge. Since all CZ gates commute, they can be applied in any order, even all at once. The result is entangled in a robust way: measuring one qubit in the Z basis cuts it out of the lattice but leaves the rest still entangled. Briegel and Raussendorf introduced cluster states in 2001 and showed that the 2D version, combined with single-qubit measurements, can run any quantum computation. 3D cluster states additionally support topological error correction. Cluster states have been made on several platforms; in continuous-variable optics, a time-multiplexed two-dimensional cluster state supporting about 5,000 operation steps on 5 inputs was reported in 2019 (Asavanant et al.).",
   technicalDefinition: "For a lattice graph G = (V, E), |C⟩ = Π_{(a,b)∈E} CZ_ab |+⟩^{⊗|V|}. It is the unique joint +1 eigenstate of the stabilizers K_a = X_a Π_{b∈N(a)} Z_b for every vertex a, where N(a) is the set of neighbours. For a bipartition A|B, the entanglement entropy equals the rank over GF(2) of the adjacency submatrix connecting A and B, so it is at most the number of edges cut. A 1D cluster has entropy 1 bit across any single cut in the middle and is efficiently simulable as a matrix-product state; 2D clusters have entropy growing with the boundary length and are universal for MBQC. Measuring a qubit in Z removes it (up to local Z corrections on its neighbours); measuring in Y or X changes the graph by local complementation-type rules.",
   analogy: "Picture a fishing net where every knot is a qubit and every string is a CZ bond. Cutting one knot (a Z measurement) leaves a hole but the net still holds together. Pulling on the net in clever ways at chosen knots (measurements at chosen angles) is how a computation is done.",
   useCases: [
@@ -35,7 +35,7 @@ export const clusterState: DictionaryTerm = {
     "Qubit versus continuous-variable clusters: CV clusters are made from squeezed light modes and beam splitters; finite squeezing limits their quality.",
     "1D versus 2D clusters: 1D clusters can only implement single-qubit gates; 2D clusters are universal resources.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Recipe", value: "|+⟩ on every site, CZ on every edge" },
     { label: "Stabilizers", value: "K_a = X_a Π_{neighbours} Z_b" },
@@ -136,9 +136,10 @@ export const clusterState: DictionaryTerm = {
     { label: "Dictionary: GHZ state", href: "/dictionary/ghz-state" },
   ],
   sources: [
-    { label: "H. J. Briegel and R. Raussendorf, “Persistent entanglement in arrays of interacting particles”, Physical Review Letters 86 (2001)", note: "Cited from memory." },
-    { label: "M. Hein, J. Eisert and H. J. Briegel, “Multiparty entanglement in graph states”, Physical Review A 69 (2004)", note: "Cited from memory." },
-    { label: "R. Raussendorf, J. Harrington and K. Goyal, “A fault-tolerant one-way quantum computer”, Annals of Physics 321 (2006)", note: "Cited from memory." },
+    { label: "H. J. Briegel and R. Raussendorf, “Persistent entanglement in arrays of interacting particles”, arXiv:quant-ph/0004051 (Physical Review Letters 86, 910, 2001)", note: "Opened 13 Dec 2026. Introduces the states produced in qubit arrays by Ising-type interactions (cluster states): they have high Schmidt measure, and about N/2 qubits must be measured to disentangle them.", href: "https://arxiv.org/abs/quant-ph/0004051" },
+    { label: "R. Raussendorf, J. Harrington and K. Goyal, “A fault-tolerant one-way quantum computer”, arXiv:quant-ph/0510135 (Annals of Physics, DOI 10.1016/j.aop.2006.01.012)", note: "Opened 13 Dec 2026. A fault-tolerant scheme on a 3D cluster state with an error threshold of 1.4% for local depolarizing error, and 0.11% per source when preparation, gate, storage and measurement errors are all included.", href: "https://arxiv.org/abs/quant-ph/0510135" },
+    { label: "W. Asavanant, Y. Shiozawa, S. Yokoyama et al., “Generation of time-domain-multiplexed two-dimensional cluster state”, arXiv:1903.03918 (Science 366, 373, 2019)", note: "Opened 13 Dec 2026. Builds a two-dimensional continuous-variable cluster state of optical modes by time-domain multiplexing, supporting about 5,000 operation steps on 5 inputs.", href: "https://arxiv.org/abs/1903.03918" },
+    { label: "M. Hein, J. Eisert and H. J. Briegel, “Multi-party entanglement in graph states”, arXiv:quant-ph/0307130 (Physical Review A 69, 062311, 2004)", note: "Opened 13 Dec 2026. Graph states have qubits on vertices and Ising interactions on edges; bounds their entanglement with the Schmidt measure and gives rules for local Pauli measurements and local-unitary equivalence.", href: "https://arxiv.org/abs/quant-ph/0307130" },
     { label: "QuantumAtlas worked-example check", note: "Stabilizers and entropies computed in NumPy on 9 December 2026." },
   ],
 };
