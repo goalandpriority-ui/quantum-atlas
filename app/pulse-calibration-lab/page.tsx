@@ -186,7 +186,7 @@ export default function Page() {
           <li><Link href="/dictionary/randomized-benchmarking" className="text-quantum hover:underline">Dictionary: randomized benchmarking</Link></li>
           <li><Link href="/research/koch-transmon-charge-insensitive-qubit-2007" className="text-quantum hover:underline">Research: Koch et al., the transmon</Link></li>
           <li><Link href="/research/divincenzo-physical-implementation-2000" className="text-quantum hover:underline">Research: DiVincenzo, 2000</Link></li>
-          <li><Link href="/quantum-noise-lab/measuring-t1-and-t2-experiments" className="text-quantum hover:underline">Measuring T1 and T2 in experiments</Link></li>
+          <li><Link href="/quantum-noise-lab#measuring-t1-and-t2-experiments" className="text-quantum hover:underline">Measuring T1 and T2 in experiments</Link></li>
           <li><Link href="/decoherence-t1-t2-lab" className="text-quantum hover:underline">Decoherence T1 and T2 Lab</Link></li>
           <li><Link href="/transmon-lab" className="text-quantum hover:underline">Transmon Qubit Lab</Link></li>
           <li><Link href="/spin-qubit-lab" className="text-quantum hover:underline">Spin Qubit Lab</Link></li>

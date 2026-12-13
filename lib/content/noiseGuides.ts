@@ -1,4 +1,6 @@
-export const NOISE_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const NOISE_REVIEWED = "13 December 2026";
 
 export type NSection = {
   h: string;
@@ -7,6 +9,7 @@ export type NSection = {
   formula?: string[];
   callout?: string;
   table?: "decay" | "limits" | "experiments" | "channels" | "budget" | "coherence";
+  code?: { title: string; code: string; note?: string }[];
 };
 
 export type NoiseGuide = {
@@ -20,12 +23,17 @@ export type NoiseGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "M. Nielsen and I. Chuang, Quantum Computation and Quantum Information, chapter 8", note: "Quantum operations, Kraus operators and the standard noise channels used in this lab." },
-  { label: "J. Preskill, “Quantum computing in the NISQ era and beyond” (2018)", note: "The paper that named the noisy intermediate-scale era.", href: "/research/preskill-nisq-era-2018" },
-  { label: "P. Krantz et al., “A quantum engineer’s guide to superconducting qubits” (2019)", note: "A practical account of T1, T2, Ramsey, echo and Rabi experiments." },
-  { label: "Dictionary: T1 and T2 times", note: "A short definition on this site.", href: "/dictionary/t1-t2-times" },
-  { label: "Coherence and gate error calculator", note: "A calculator on this site that links coherence times to gate errors.", href: "/calculators/coherence-gate-error-calculator" },
+export const references: Reference[] = [
+  { label: "P. Krantz, M. Kjaergaard, F. Yan, T. P. Orlando, S. Gustavsson and W. D. Oliver, A Quantum Engineer’s Guide to Superconducting Qubits, arXiv:1904.06560", url: "https://arxiv.org/abs/1904.06560", note: "Definitions of T1, T2 and Tφ, the relation Γ2 = Γ1/2 + Γφ, Ramsey, Hahn echo and CPMG experiments, the Bloch–Redfield assumptions and the measured example values quoted on this page." },
+  { label: "J. Preskill, Quantum Computing in the NISQ era and beyond, Quantum 2, 79 (2018), arXiv:1801.00862", url: "https://arxiv.org/abs/1801.00862", note: "The paper that introduced the term NISQ and the 50 to 100 qubit scale." },
+  { label: "K. Temme, S. Bravyi and J. M. Gambetta, Error mitigation for short-depth quantum circuits, arXiv:1612.02058", url: "https://arxiv.org/abs/1612.02058", note: "Zero-noise extrapolation and probabilistic error cancellation." },
+  { label: "Y. Quek, D. Stilck França, S. Khatri, J. J. Meyer and J. Eisert, Exponentially tighter bounds on limitations of quantum error mitigation, arXiv:2210.11505", url: "https://arxiv.org/abs/2210.11505v3", note: "Worst-case sample costs of error mitigation." },
+  { label: "L. Viola, E. Knill and S. Lloyd, Dynamical Decoupling of Open Quantum Systems, arXiv:quant-ph/9809071", url: "https://arxiv.org/abs/quant-ph/9809071", note: "The paper that introduced dynamical decoupling against decoherence." },
+  { label: "D. Aharonov and M. Ben-Or, Fault-Tolerant Quantum Computation With Constant Error Rate, arXiv:quant-ph/9906129", url: "https://arxiv.org/abs/quant-ph/9906129", note: "A proof of the threshold theorem for quantum computation." },
+  { label: "IBM Quantum Learning, Channel representations", url: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels", note: "The Kraus representation and its completeness condition, with dephasing and completely depolarizing examples." },
+  { label: "Qiskit Aer documentation, thermal_relaxation_error", url: "https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.noise.thermal_relaxation_error.html", note: "Aer’s T1 and T2 noise and its requirement that T2 ≤ 2·T1." },
+  { label: "Qiskit Aer documentation, depolarizing_error", url: "https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.noise.depolarizing_error.html", note: "Aer’s definition of the depolarizing channel and its parameter λ." },
+  { label: "Qiskit Aer documentation, amplitude_damping_error", url: "https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.noise.amplitude_damping_error.html", note: "Kraus operators of (generalised) amplitude damping." },
 ];
 
 export const guides: NoiseGuide[] = [
@@ -121,7 +129,7 @@ export const guides: NoiseGuide[] = [
     faq: [
       { q: "Why is T2* different from T2?", a: "T2* includes slow drifts that can be undone by an echo. T2 is measured with the echo and is usually longer." },
       { q: "Does dephasing destroy entanglement?", a: "Yes. Entangled states rely on phase relations, so dephasing weakens correlations in the superposition basis." },
-      { q: "Is long T2 or long T1 more important?", a: "Both matter. Algorithms need coherent superpositions, so T2 usually limits depth first." },
+      { q: "Is long T2 or long T1 more important?", a: "Both matter. Algorithms need coherent superpositions, and T2 can never exceed 2·T1, so the phase is lost at least as fast as the energy." },
     ],
     related: ["t1-energy-relaxation", "measuring-t1-and-t2-experiments"],
   },
@@ -150,7 +158,7 @@ export const guides: NoiseGuide[] = [
       },
       {
         h: "Fitting",
-        p: ["The lab fits by trying a grid of about 600 trial decay times and keeping the one with the smallest sum of squared differences. Real labs use nonlinear least-squares fits with more parameters, including offsets and amplitude, because real readout is imperfect. This lab’s data are ideal, so the simple fit is enough."],
+        p: ["The lab fits by trying a grid of about 600 trial decay times and keeping the one with the smallest sum of squared differences. This lab’s data are ideal, so a fit with one parameter is enough. Real readout is imperfect, so a fit of real data also needs an amplitude and an offset; the guide on checking the formulas in Python shows the difference on simulated data with readout errors."],
         callout: "The Rabi curve here is a simple decaying cosine, used as a model. Real Rabi decay can have a different shape.",
       },
     ],
@@ -224,7 +232,7 @@ export const guides: NoiseGuide[] = [
     faq: [
       { q: "Is error rate the same as infidelity?", a: "Closely related, but definitions differ. Check how a paper defines it before comparing numbers." },
       { q: "Why does fidelity stop at 50 percent?", a: "A fully mixed qubit has 50 percent overlap with any pure state, so that is the floor in this model." },
-      { q: "Are two-qubit gates worse?", a: "Usually yes. Their errors are typically larger than single-qubit errors, and they limit most circuits." },
+      { q: "Are two-qubit gates worse?", a: "On many devices they are, so check a device’s published error rate for each type of gate rather than using one number for all of them." },
     ],
     related: ["noise-channels-and-kraus-operators", "how-noise-limits-circuit-depth"],
   },
@@ -254,7 +262,7 @@ export const guides: NoiseGuide[] = [
       },
       {
         h: "The NISQ idea",
-        p: ["John Preskill coined NISQ, for noisy intermediate-scale quantum, to describe machines with tens to hundreds of qubits and no error correction. Their useful circuit depth is limited by exactly the two budgets above. The Research page summarises the paper."],
+        p: ["John Preskill introduced the term NISQ, for noisy intermediate-scale quantum, in a 2018 paper whose abstract speaks of quantum computers with 50 to 100 qubits and warns that noise in quantum gates will limit the size of quantum circuits that can be executed reliably. That limit is set by exactly the two budgets above. The Research page summarises the paper."],
       },
     ],
     tryIt: [{ label: "Gate budget tab: change T2 and gate time", href: "/quantum-noise-lab" }, { label: "Dictionary: NISQ", href: "/dictionary/nisq" }, { label: "Research: Preskill 2018", href: "/research/preskill-nisq-era-2018" }],
@@ -299,6 +307,226 @@ export const guides: NoiseGuide[] = [
       { q: "What is dynamical decoupling?", a: "A sequence of pulses that refocuses slow noise, a generalisation of the spin echo." },
     ],
     related: ["how-noise-limits-circuit-depth", "what-is-decoherence"],
+  },
+  {
+    slug: "check-the-formulas-in-python",
+    title: "Check the noise formulas yourself in Python",
+    minutes: 10,
+    summary: "Four short programs that test the formulas of this page against independent code: Kraus operators, Qiskit Aer's noise functions and a curve fit with imperfect readout.",
+    sections: [
+      {
+        h: "Why check with other code",
+        p: [
+          "The lab computes everything with its own TypeScript functions. A good habit with any simulation, including this one, is to reproduce a few numbers with code written separately, so that a mistake in one place shows up as a disagreement. The four programs below do that for the main formulas of this page. Each was run for this page on 13 December 2026 with Python 3.13, NumPy, SciPy 1.18.1, Qiskit and Qiskit Aer 0.18.4, and the output quoted under each one is the output we got. They need no account and no quantum hardware.",
+          "The first program checks the claim made in the guide on noise channels: that amplitude damping followed by phase damping reproduces the T1 and T2 formulas exactly. The second asks Qiskit Aer, a widely used simulator, to build the same T1 and T2 noise and compares its numbers with the exponential laws. The third checks the depolarizing gate budget, and the fourth shows why fitting real data needs more parameters than the lab's ideal fit.",
+        ],
+      },
+      {
+        h: "Kraus operators against the Bloch formulas",
+        p: [
+          "Take T1 = 100 and T2 = 150 in any time unit, and a waiting time t = 40. The amplitude damping channel with strength γ = 1 − e^(−t/T1) handles energy loss. The pure dephasing time follows from 1/T2 = 1/(2·T1) + 1/Tφ, which gives Tφ = 600 here, and a phase damping channel with strength λ = 1 − e^(−2t/Tφ) supplies that extra dephasing. Applying both channels to the state |+⟩, whose Bloch vector points along x, should leave x = e^(−t/T2) and z = 1 − e^(−t/T1) in this lab's convention, where |0⟩ is at the top.",
+          "The program applies the Kraus operators to the density matrix directly and prints both sets of numbers. They agree to six decimal places: x = 0.765928 and z = 0.32968. It also checks that the Kraus operators of amplitude damping satisfy the completeness condition, the sum of K†K equal to the identity, which is what guarantees that probabilities still add up to one.",
+        ],
+        code: [
+          {
+            title: "Amplitude and phase damping reproduce T1 and T2",
+            code: `import numpy as np
+
+T1, T2, t = 100.0, 150.0, 40.0
+gamma = 1 - np.exp(-t / T1)                       # amplitude damping strength
+Tphi = 1 / (1 / T2 - 1 / (2 * T1))                # pure dephasing time
+lam = 1 - np.exp(-2 * t / Tphi)                   # phase damping strength
+
+AD = [np.array([[1, 0], [0, np.sqrt(1 - gamma)]]), np.array([[0, np.sqrt(gamma)], [0, 0]])]
+PD = [np.array([[1, 0], [0, np.sqrt(1 - lam)]]), np.array([[0, 0], [0, np.sqrt(lam)]])]
+
+def apply(kraus, rho):
+    return sum(K @ rho @ K.conj().T for K in kraus)
+
+def bloch(rho):
+    return 2 * rho[0, 1].real, 2 * rho[1, 0].imag, (rho[0, 0] - rho[1, 1]).real
+
+plus = np.array([[0.5, 0.5], [0.5, 0.5]], dtype=complex)    # |+>, Bloch vector (1, 0, 0)
+rho = apply(PD, apply(AD, plus))
+x, _, z = bloch(rho)
+
+print("Kraus:   x =", round(x, 6), " z =", round(z, 6))
+print("Formula: x =", round(np.exp(-t / T2), 6), " z =", round(1 - np.exp(-t / T1), 6))
+print("Kraus completeness:", np.allclose(sum(K.conj().T @ K for K in AD), np.eye(2)))
+print("Tphi =", round(Tphi, 1))`,
+            note: "Our run printed x = 0.765928 and z = 0.32968 from the Kraus operators and from the formulas, then True for completeness and Tφ = 600.0.",
+          },
+        ],
+      },
+      {
+        h: "The same noise in Qiskit Aer",
+        p: [
+          "Qiskit Aer has a ready-made function, thermal_relaxation_error, that takes T1, T2 and a duration. Its documentation states that for the parameters to be valid, T1 and T2 must satisfy T2 ≤ 2·T1, and that invalid parameters raise a NoiseError. That is the same limit this lab enforces by clamping T2.",
+          "Applying Aer's error to the state |1⟩ for times of 50, 100 and 300 left a probability of 0.6065, 0.3679 and 0.0498 of still reading 1, exactly e^(−t/T1) to four places. Applied to |+⟩ for t = 40, the coherence, twice the size of the off-diagonal element of the density matrix, was 0.765928, the same value as our own Kraus calculation. Asking for T1 = 100 and T2 = 250 failed with the message that T2 is greater than 2·T1. Two independent implementations, ours and Aer's, therefore agree on both the formulas and the limit.",
+        ],
+        code: [
+          {
+            title: "Qiskit Aer's thermal relaxation error",
+            code: `import numpy as np
+from qiskit.quantum_info import DensityMatrix
+from qiskit_aer.noise import thermal_relaxation_error
+from qiskit_aer.noise.noiseerror import NoiseError
+
+T1, T2 = 100.0, 150.0
+one = DensityMatrix.from_label("1")
+for t in (50.0, 100.0, 300.0):
+    err = thermal_relaxation_error(T1, T2, t)
+    p1 = one.evolve(err).probabilities()[1]
+    print(t, round(p1, 4), round(np.exp(-t / T1), 4))
+
+plus = DensityMatrix.from_label("+")
+rho = plus.evolve(thermal_relaxation_error(T1, T2, 40.0)).data
+print("coherence", round(2 * abs(rho[0, 1]), 6), round(np.exp(-40.0 / T2), 6))
+
+try:
+    thermal_relaxation_error(100.0, 250.0, 10.0)   # T2 > 2*T1
+except NoiseError as e:
+    print("NoiseError:", e)`,
+            note: "Our run printed 50.0 0.6065 0.6065, 100.0 0.3679 0.3679 and 300.0 0.0498 0.0498, then coherence 0.765928 0.765928, then the NoiseError for T2 greater than 2·T1.",
+          },
+        ],
+      },
+      {
+        h: "The depolarizing gate budget",
+        p: [
+          "The guide on gate errors uses a depolarizing model in which each gate, with probability p, applies a random X, Y or Z error. That shortens the Bloch vector by the factor 1 − 4p/3 per gate. Qiskit Aer describes its depolarizing error differently, as E(ρ) = (1 − λ)ρ + λ·Tr[ρ]·I/2 for one qubit, so to compare the two, its parameter has to be set to λ = 4p/3. Mixing up the two conventions is a common source of factor-of-4/3 disagreements between papers and simulators, so it is worth knowing which one a tool uses.",
+          "With p = 0.01, applying Aer's error repeatedly to |0⟩ gave a Bloch length of 0.986667 after one gate, 0.874389 after ten and 0.51112 after fifty, matching (1 − 4p/3)^n to six places. Counting gates until the fidelity (1 + length)/2 drops below 90 percent gave 17: after 16 gates the fidelity is still at least 90 percent, which is the number the lab's budget table reports, and the 17th takes it below.",
+        ],
+        code: [
+          {
+            title: "Depolarizing noise, gate by gate",
+            code: `import numpy as np
+from qiskit.quantum_info import DensityMatrix
+from qiskit_aer.noise import depolarizing_error
+
+p = 0.01                                  # chance of a random X, Y or Z per gate
+err = depolarizing_error(4 * p / 3, 1)    # Qiskit Aer's parameter is lambda = 4p/3
+
+rho = DensityMatrix.from_label("0")
+for n in range(1, 51):
+    rho = rho.evolve(err)
+    if n in (1, 10, 50):
+        z = (rho.data[0, 0] - rho.data[1, 1]).real
+        print(n, round(z, 6), round((1 - 4 * p / 3) ** n, 6))
+
+# Gates until the fidelity (1 + length) / 2 falls below 90 percent
+length, n = 1.0, 0
+while (1 + length) / 2 >= 0.9:
+    length *= 1 - 4 * p / 3
+    n += 1
+print("fidelity below 0.9 after", n, "gates")`,
+            note: "Our run printed 1 0.986667 0.986667, 10 0.874389 0.874389 and 50 0.51112 0.51112, then that the fidelity falls below 0.9 after 17 gates.",
+          },
+        ],
+      },
+      {
+        h: "Fitting T1 when readout is imperfect",
+        p: [
+          "The lab fits ideal data with a single parameter, the decay time. Real readout misreads some results, so the measured curve does not start at 1 or end at 0. The fourth program simulates a T1 experiment with a true T1 of 100, 40 waiting times and 500 shots each, and a readout that reports 1 for a qubit in 0 three percent of the time and 0 for a qubit in 1 six percent of the time. It then fits the data twice, once with only the decay time and once with an amplitude and an offset as well.",
+          "In our run with seed 7, the one-parameter fit gave 103.5, while the three-parameter fit gave 101.4 with a standard error of 2.5, and found an amplitude of 0.908 and an offset of 0.03, close to the 0.91 and 0.03 that the readout errors imply. The extra parameters absorb the readout errors instead of pushing them into the decay time. That is why fits of real data usually include them, and why a decay time quoted without its fitting model is hard to compare.",
+        ],
+        code: [
+          {
+            title: "A T1 fit with readout errors",
+            code: `import numpy as np
+from scipy.optimize import curve_fit
+
+rng = np.random.default_rng(7)
+T1_true = 100.0
+waits = np.linspace(0, 400, 40)
+p1 = np.exp(-waits / T1_true)
+
+# Readout that misreads 0 as 1 with 3% chance and 1 as 0 with 6% chance
+def read(p, shots):
+    seen = p * (1 - 0.06) + (1 - p) * 0.03
+    return rng.binomial(shots, seen) / shots
+
+data = read(p1, 500)
+
+def simple(t, T1):
+    return np.exp(-t / T1)
+
+def full(t, A, T1, B):
+    return A * np.exp(-t / T1) + B
+
+(T_simple,), _ = curve_fit(simple, waits, data, p0=[50])
+(A, T_full, B), cov = curve_fit(full, waits, data, p0=[1, 50, 0])
+print("one-parameter fit:", round(T_simple, 1))
+print("three-parameter fit:", round(T_full, 1), "+/-", round(np.sqrt(cov[1, 1]), 1))
+print("A, B:", round(A, 3), round(B, 3))`,
+            note: "Our run printed one-parameter fit: 103.5, three-parameter fit: 101.4 +/- 2.5 and A, B: 0.908 0.03. Other seeds give slightly different numbers.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Do I need Qiskit for these checks?", a: "Only for the second and third programs. The first and fourth use NumPy and SciPy alone." },
+      { q: "Why does Aer's depolarizing parameter differ from p?", a: "Aer defines depolarizing noise as a mix with the fully mixed state, with weight λ. Random X, Y or Z errors with total probability p give the same channel when λ = 4p/3." },
+      { q: "Is a three-parameter fit always better?", a: "It is more honest about imperfect readout, but it needs enough data at long waiting times to pin down the offset. With too few points the parameters trade off against each other." },
+    ],
+    tryIt: [{ label: "Qiskit framework guide", href: "/frameworks/qiskit" }],
+    related: ["noise-channels-and-kraus-operators", "gate-errors-and-the-depolarizing-model"],
+  },
+  {
+    slug: "what-experiments-and-papers-report",
+    title: "What experiments and papers report about noise",
+    minutes: 9,
+    summary: "Measured T1 and T2 values from a published review, the assumptions behind the simple decay laws, and what the research literature says about mitigation and correction.",
+    sections: [
+      {
+        h: "Measured values in one published example",
+        p: [
+          "This lab deliberately uses arbitrary time units, because device numbers change quickly. It still helps to see one real example. The review by Krantz and colleagues, A Quantum Engineer's Guide to Superconducting Qubits, shows in its Figure 5 measurements on one transmon qubit. The decay of energy gave T1 = 85 microseconds. A Ramsey experiment gave T2*, quoted as 95 microseconds in the figure caption and 98 microseconds in the text, and a Hahn echo gave 120 microseconds. These are values for that device in that experiment, not typical values for any technology.",
+          "Those numbers illustrate several points made in this lab's guides. The echo time is longer than the Ramsey time, because the echo cancels slow drifts. Both are below 2·T1, which is 170 microseconds here, so there is some pure dephasing. And all three are measured in the four standard experiments described in the guide on measurements. The same review says that a fluxonium qubit can be engineered to achieve a T1 of a millisecond, a reminder that values depend strongly on the type of qubit.",
+        ],
+      },
+      {
+        h: "T2 star and the echo",
+        p: [
+          "Krantz and colleagues explain that the star in T2* indicates that the Ramsey experiment is sensitive to inhomogeneous broadening, that is, to slow, quasi-static noise that shifts the qubit frequency differently from one run to the next. The Hahn echo adds a π pulse in the middle of the waiting period, which refocuses that quasi-static dephasing, so the echo time is less sensitive to it.",
+          "Going further, dynamical decoupling sequences such as CPMG apply many equally spaced π pulses within the waiting time. The review reports an experiment in which increasing the number of CPMG pulses continues to increase the effective T2 towards the 2·T1 limit. Viola, Knill and Lloyd introduced dynamical decoupling as a general method against decoherence in open quantum systems in a 1999 paper. This lab's echo experiment is the simplest member of this family.",
+        ],
+      },
+      {
+        h: "When the simple decay laws apply",
+        p: [
+          "The exponential laws used in this lab come from a model in which noise sources are weakly coupled to the qubit and have short correlation times compared with its dynamics. The Krantz review states these assumptions for the Bloch–Redfield picture and notes that writing the T2 rate as the sum Γ1/2 + Γφ presumes that the individual decay functions are exponential, which happens for Lorentzian noise spectra.",
+          "Real devices also suffer from 1/f noise, whose strength grows towards low frequencies, and the review notes that 1/f noise generally does not fall within the Bloch–Redfield description. Its decays need not be exponential, so a single T2 number may not describe them well. This is one reason the lab describes itself as an ideal model and quotes no device numbers.",
+        ],
+        formula: ["Γ1 = 1/T1", "Γ2 = 1/T2 = Γ1/2 + Γφ", "valid when the decays are exponential"],
+      },
+      {
+        h: "The noisy intermediate-scale era",
+        p: [
+          "John Preskill introduced the term NISQ, for noisy intermediate-scale quantum, in a 2018 paper published in the journal Quantum. Its abstract says that quantum computers with 50 to 100 qubits may be able to perform tasks which surpass the capabilities of today's classical digital computers, but that noise in quantum gates will limit the size of quantum circuits that can be executed reliably. The two budgets in this lab, gate error and coherence time, are two ways of making that limit concrete for one qubit.",
+        ],
+      },
+      {
+        h: "Mitigation and its limits",
+        p: [
+          "Temme, Bravyi and Gambetta presented two error mitigation schemes for short-depth circuits in a 2017 paper in Physical Review Letters. The first extrapolates results to the zero-noise limit, using a method due to Richardson that cancels powers of the noise. The second cancels errors by resampling randomized circuits according to a quasi-probability distribution. Neither needs extra qubits, which is what makes mitigation attractive on today's machines.",
+          "Mitigation has a price that grows with the circuit. Quek, Stilck França, Khatri, Meyer and Eisert showed that, in the worst case, a superpolynomial number of samples is needed to estimate noiseless expectation values even at shallow circuit depths. This is the precise sense in which this lab's guide says that the cost of mitigation grows quickly as circuits get larger.",
+        ],
+      },
+      {
+        h: "Correction and the threshold",
+        p: [
+          "The reason error correction can beat noise at all is the threshold theorem. Aharonov and Ben-Or showed that quantum computation can be made robust against errors and inaccuracies when the error rate is below a constant threshold. Above that threshold, adding more qubits makes things worse; below it, adding more qubits makes the logical error rate smaller. That is why the gate error rates in this lab's budget table matter so much: they decide whether a device is on the right side of the threshold for a given code.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Are 85 and 120 microseconds typical values?", a: "They are the values for one transmon in one published experiment. Devices of the same type can differ widely, and the numbers change as devices improve." },
+      { q: "Why can the caption and the text of a paper disagree?", a: "Small inconsistencies like 95 and 98 microseconds happen in published papers. We quote both rather than choose one." },
+      { q: "Does 1/f noise mean T2 is meaningless?", a: "No, but it means a single exponential may not describe the decay well, so the fitting model should be stated with the number." },
+    ],
+    tryIt: [{ label: "Dictionary: dynamical decoupling", href: "/dictionary/dynamical-decoupling" }, { label: "Dictionary: threshold theorem", href: "/dictionary/threshold-theorem" }],
+    related: ["measuring-t1-and-t2-experiments", "fighting-noise-mitigation-and-correction"],
   },
 ];
 

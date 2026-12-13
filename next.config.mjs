@@ -11,6 +11,8 @@ const nextConfig = {
       { source: "/industry-readiness/:slug", destination: "/industry-readiness", permanent: true },
       { source: "/pop-culture/:slug", destination: "/pop-culture", permanent: true },
       { source: "/frameworks/compare/:pair", destination: "/frameworks/compare", permanent: true },
+      // Lab guides merged into their lab pages (each guide keeps an #anchor).
+      { source: "/quantum-noise-lab/:slug", destination: "/quantum-noise-lab", permanent: true },
     ];
   },
 };

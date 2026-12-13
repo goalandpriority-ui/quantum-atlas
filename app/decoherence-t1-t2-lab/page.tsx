@@ -112,13 +112,13 @@ export default function Page() {
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Related on QuantumAtlas</h2>
         <ul className="grid sm:grid-cols-2 gap-2 text-sm">
           <li><Link href="/quantum-noise-lab" className="text-quantum hover:underline">Quantum Noise Lab</Link></li>
-          <li><Link href="/quantum-noise-lab/measuring-t1-and-t2-experiments" className="text-quantum hover:underline">Noise Lab: measuring T1 and T2</Link></li>
+          <li><Link href="/quantum-noise-lab#measuring-t1-and-t2-experiments" className="text-quantum hover:underline">Noise Lab: measuring T1 and T2</Link></li>
           <li><Link href="/quantum-channels-lab" className="text-quantum hover:underline">Quantum Channels Lab</Link></li>
           <li><Link href="/density-matrix-lab" className="text-quantum hover:underline">Density Matrix Lab</Link></li>
           <li><Link href="/dictionary/t1-t2-times" className="text-quantum hover:underline">Dictionary: T1 and T2 times</Link></li>
           <li><Link href="/dictionary/decoherence" className="text-quantum hover:underline">Dictionary: Decoherence</Link></li>
           <li><Link href="/dictionary/gate-fidelity" className="text-quantum hover:underline">Dictionary: Gate fidelity</Link></li>
-          <li><Link href="/quantum-noise-lab/what-is-decoherence" className="text-quantum hover:underline">Noise Lab: what is decoherence</Link></li>
+          <li><Link href="/quantum-noise-lab#what-is-decoherence" className="text-quantum hover:underline">Noise Lab: what is decoherence</Link></li>
         </ul>
       </section>
 
