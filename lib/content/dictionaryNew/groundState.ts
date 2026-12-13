@@ -7,7 +7,7 @@ export const groundState: DictionaryTerm = {
   shortDefinition: "The lowest-energy eigenstate of a Hamiltonian; finding it is the central task of quantum chemistry, condensed-matter physics and many quantum algorithms, and it is what a system relaxes to at zero temperature.",
   category: "Core Principles",
   definition: "Every quantum system has a Hamiltonian, and the Hamiltonian has a lowest energy. The state with that energy is the ground state. For a qubit, it is usually |0⟩. For a molecule, its energy decides bond lengths and reaction rates. For a magnet, its structure decides whether the material is ordered. Computing ground states is easy for small systems and exponentially hard in general, because the state space grows as 2ⁿ for n qubits. This is why ground-state problems are among the main expected applications of quantum computers, through methods such as quantum phase estimation, the variational quantum eigensolver and adiabatic state preparation. The size of the energy gap to the first excited state is almost as important as the ground state itself.",
-  technicalDefinition: "For a Hermitian Hamiltonian H with spectrum E₀ ≤ E₁ ≤ …, the ground-state energy is E₀ = min_{|ψ⟩} ⟨ψ|H|ψ⟩ (the variational or Rayleigh–Ritz principle) and the ground state |ψ₀⟩ is the minimising eigenvector. If several eigenvectors share E₀, the ground space is degenerate. The spectral gap is Δ = E₁ − E₀ (computed above the ground space if degenerate). For any trial state, ⟨ψ|H|ψ⟩ ≥ E₀, which gives rigorous upper bounds. Deciding whether the ground energy of a k-local Hamiltonian is below a threshold is QMA-complete (Kitaev, 2002, cited from memory), so no efficient quantum algorithm is expected for all cases; useful algorithms need a good initial state or a promised gap.",
+  technicalDefinition: "For a Hermitian Hamiltonian H with spectrum E₀ ≤ E₁ ≤ …, the ground-state energy is E₀ = min_{|ψ⟩} ⟨ψ|H|ψ⟩ (the variational or Rayleigh–Ritz principle) and the ground state |ψ₀⟩ is the minimising eigenvector. If several eigenvectors share E₀, the ground space is degenerate. The spectral gap is Δ = E₁ − E₀ (computed above the ground space if degenerate). For any trial state, ⟨ψ|H|ψ⟩ ≥ E₀, which gives rigorous upper bounds. Deciding whether the ground energy of a k-local Hamiltonian is below a threshold is QMA-complete (Kempe, Kitaev and Regev, 2004), so no efficient quantum algorithm is expected for all cases; useful algorithms need a good initial state or a promised gap.",
   analogy: "Imagine a ball in a hilly landscape that loses energy to friction. It eventually comes to rest at the bottom of the deepest valley. The ground state is that resting place. The catch for quantum systems is that the landscape has 2ⁿ dimensions, and the ball can be spread over many valleys at once.",
   useCases: [
     "Quantum chemistry: molecular energies, bond lengths and reaction barriers",
@@ -35,7 +35,7 @@ export const groundState: DictionaryTerm = {
     "Ground state of the qubit versus ground state of the problem: a physical qubit's |0⟩ is its own ground state; a problem Hamiltonian's ground state is something the algorithm must prepare.",
     "Ground state versus steady state of a noisy device: a quantum computer that is left idle relaxes towards its own qubits' ground states (all |0⟩), not towards the ground state of the problem Hamiltonian it is meant to solve.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "Eigenvector with the lowest eigenvalue E₀ of H" },
     { label: "Variational bound", value: "⟨ψ|H|ψ⟩ ≥ E₀ for every normalised |ψ⟩" },
@@ -129,8 +129,8 @@ export const groundState: DictionaryTerm = {
     { label: "Dictionary: quantum annealing", href: "/dictionary/quantum-annealing" },
   ],
   sources: [
-    { label: "A. Yu. Kitaev, A. H. Shen and M. N. Vyalyi, Classical and Quantum Computation, AMS (2002)", note: "Cited from memory. QMA-completeness of the local Hamiltonian problem." },
-    { label: "A. Peruzzo et al., “A variational eigenvalue solver on a photonic quantum processor”, Nature Communications 5 (2014)", note: "Cited from memory." },
+    { label: "J. Kempe, A. Kitaev and O. Regev, “The complexity of the local Hamiltonian problem”, arXiv:quant-ph/0406180 (2004)", note: "Opened 13 Dec 2026. The k-local Hamiltonian problem is a natural complete problem for QMA; it was known to be QMA-complete for k ≥ 3, and this paper proves the 2-local case QMA-complete.", href: "https://arxiv.org/abs/quant-ph/0406180" },
+    { label: "A. Peruzzo, J. McClean, P. Shadbolt et al., “A variational eigenvalue solver on a photonic quantum processor”, arXiv:1304.3061 (Nature Communications 5, 4213, 2014)", note: "Opened 13 Dec 2026. Pairs a quantum processor with classical optimisation of an ansatz to find ground-state energies with low coherence needs, computing the ground-state energy of HeH⁺.", href: "https://arxiv.org/abs/1304.3061" },
     { label: "QuantumAtlas worked-example check", note: "Exact diagonalisation and numbers computed in NumPy on 9 December 2026." },
   ],
 };

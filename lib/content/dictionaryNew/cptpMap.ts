@@ -34,7 +34,7 @@ export const cptpMap: DictionaryTerm = {
     "CPTP versus unitary: unitaries are the CPTP maps that are also invertible by another CPTP map. Every other CPTP map loses information irreversibly.",
     "CPTP versus Hermiticity-preserving: some numerical methods produce maps that keep matrices Hermitian but are not CP. These must be projected back onto the CPTP set before being used as noise models.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "CP test", value: "Choi matrix J(E) ≥ 0" },
     { label: "TP test", value: "Tr_out J(E) = I, or Σ K_i†K_i = I" },
@@ -107,7 +107,7 @@ export const cptpMap: DictionaryTerm = {
         "Its Choi matrix is I ⊗ I − 2|Φ⁺⟩⟨Φ⁺|",
         "Normalised by ½, the eigenvalues are 0.5, 0.5, 0.5 and −0.5",
       ],
-      result: "The map is positive but not CP, so no device can flip an unknown qubit state perfectly. The best physical approximation reaches only fidelity 2/3, the same as measuring and re-preparing (cited from memory: Bužek, Hillery and Werner, 1999).",
+      result: "The map is positive but not CP, so no device can flip an unknown qubit state perfectly. The best physical approximation reaches only fidelity 2/3, the same as measuring and re-preparing (Bužek, Hillery and Werner, 1999).",
     },
   ],
   practice: [
@@ -125,8 +125,9 @@ export const cptpMap: DictionaryTerm = {
     { label: "Dictionary: partial trace", href: "/dictionary/partial-trace" },
   ],
   sources: [
-    { label: "M.-D. Choi, “Completely positive linear maps on complex matrices”, Linear Algebra and its Applications 10 (1975)", note: "Choi matrix test. Cited from memory." },
-    { label: "A. Peres, “Separability criterion for density matrices”, Physical Review Letters 77 (1996)", note: "Partial transpose test. Cited from memory." },
+    { label: "M. Jiang, S. Luo and S. Fu, “Channel-state duality”, Physical Review A 87, 022310 (2013), accepted manuscript", note: "Opened 13 Dec 2026. Defines the Choi operator Σᵢⱼ eᵢⱼ ⊗ X(eᵢⱼ) of a linear map, states that the map is completely positive if and only if this operator is positive, which yields the Kraus form Σ Xⱼ A Xⱼ†, and contrasts it with Jamiołkowski's original correspondence, related by a partial transpose.", href: "https://link.aps.org/accepted/10.1103/PhysRevA.87.022310" },
+    { label: "A. Peres, “Separability criterion for density matrices”, arXiv:quant-ph/9604005 (DOI 10.1103/PhysRevLett.77.1413)", note: "Opened 13 Dec 2026. A necessary condition for a two-part state to be separable is that its partial transpose has no negative eigenvalues.", href: "https://arxiv.org/abs/quant-ph/9604005" },
+    { label: "V. Bužek, M. Hillery and R. F. Werner, “Optimal manipulations with qubits: Universal-NOT gate”, arXiv:quant-ph/9901053 (1999)", note: "Opened 13 Dec 2026. A perfect NOT of an unknown qubit is impossible; the best universal NOT can be built by estimating the state and preparing its complement, with fidelity (N + 1)/(N + 2) for N input copies, which is 2/3 for one copy.", href: "https://arxiv.org/abs/quant-ph/9901053" },
     { label: "K. Temme, S. Bravyi and J. M. Gambetta, “Error mitigation for short-depth quantum circuits” (2017)", note: "", href: "/research/temme-error-mitigation-short-depth-2017" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],

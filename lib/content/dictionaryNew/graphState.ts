@@ -7,7 +7,7 @@ export const graphState: DictionaryTerm = {
   shortDefinition: "A multi-qubit entangled state defined by a mathematical graph: each vertex is a qubit prepared in |+⟩ and each edge is a CZ gate; graph states include Bell, GHZ and cluster states and are a convenient language for stabilizer entanglement.",
   category: "Gates & Circuits",
   definition: "Draw any graph: dots connected by lines. Put a qubit in |+⟩ on every dot and apply a CZ along every line. The result is a graph state. This simple recipe captures a huge family of entangled states. Two vertices joined by an edge give a Bell pair (up to a Hadamard); a star graph gives a GHZ state; a grid gives a cluster state. The graph also tells you the state's stabilizers and its entanglement across any cut. Different graphs can describe states that are equivalent under single-qubit operations, related by a graph operation called local complementation. Graph states are used in measurement-based computing, quantum networks, error-correcting codes and multipartite entanglement theory.",
-  technicalDefinition: "For a simple graph G = (V, E) with adjacency matrix Γ, |G⟩ = Π_{(a,b)∈E} CZ_ab |+⟩^{⊗n}. Equivalently, |G⟩ = 2^{−n/2} Σ_x (−1)^{x^T Γ_upper x}|x⟩, and |G⟩ is the unique state with K_a|G⟩ = |G⟩ for K_a = X_a Π_{b∈N(a)} Z_b. Every stabilizer state is equivalent to some graph state under local Clifford gates (Van den Nest, Dehaene and De Moor, 2004, cited from memory). Two graph states are equivalent under local Clifford operations if and only if their graphs are related by a sequence of local complementations (complementing the subgraph induced on a vertex's neighbourhood). The entanglement entropy across a bipartition A|B equals the GF(2) rank of the off-diagonal block Γ_AB. There are 2^{n(n−1)/2} labelled graphs on n vertices.",
+  technicalDefinition: "For a simple graph G = (V, E) with adjacency matrix Γ, |G⟩ = Π_{(a,b)∈E} CZ_ab |+⟩^{⊗n}. Equivalently, |G⟩ = 2^{−n/2} Σ_x (−1)^{x^T Γ_upper x}|x⟩, and |G⟩ is the unique state with K_a|G⟩ = |G⟩ for K_a = X_a Π_{b∈N(a)} Z_b. Every stabilizer state is equivalent to some graph state under local Clifford gates (Hein et al., 2006, Proposition 4). Two graph states are equivalent under local Clifford operations if and only if their graphs are related by a sequence of local complementations (complementing the subgraph induced on a vertex's neighbourhood). The entanglement entropy across a bipartition A|B equals the GF(2) rank of the off-diagonal block Γ_AB. There are 2^{n(n−1)/2} labelled graphs on n vertices.",
   analogy: "Think of a party where each guest (qubit) arrives alone and calm (|+⟩), and every handshake (edge) creates a lasting link. The guest list and the handshake pattern fully describe the party. Two different handshake patterns can still describe parties that feel the same once each guest rearranges their own outfit, which is local equivalence.",
   useCases: [
     "Resource states for measurement-based quantum computing",
@@ -36,7 +36,7 @@ export const graphState: DictionaryTerm = {
     "Graph states versus Dicke states: Dicke states are permutation-symmetric and not stabilizer states; graph states are stabilizer states with symmetry only if the graph has it.",
     "Graph states versus tensor-network states: graph states have a fixed amplitude magnitude and only ±1 signs; matrix-product and PEPS states allow general amplitudes and include graph states as special cases.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Recipe", value: "|+⟩ on vertices, CZ on edges" },
     { label: "Stabilizers", value: "K_a = X_a Π_{b∈N(a)} Z_b" },
@@ -144,8 +144,9 @@ export const graphState: DictionaryTerm = {
     { label: "Dictionary: W state", href: "/dictionary/w-state" },
   ],
   sources: [
-    { label: "M. Hein, J. Eisert and H. J. Briegel, “Multiparty entanglement in graph states”, Physical Review A 69 (2004)", note: "Cited from memory." },
-    { label: "M. Van den Nest, J. Dehaene and B. De Moor, “Graphical description of the action of local Clifford transformations on graph states”, Physical Review A 69 (2004)", note: "Cited from memory." },
+    { label: "M. Hein, W. Dür, J. Eisert, R. Raussendorf, M. Van den Nest and H.-J. Briegel, “Entanglement in graph states and its applications”, arXiv:quant-ph/0602096 (2006)", note: "Opened 13 Dec 2026. Section 2.2.2: every stabilizer state is equivalent to a graph state under local Clifford gates (Proposition 4), and two graph states are local-Clifford equivalent exactly when their graphs are related by a sequence of local complementations (Proposition 5).", href: "https://arxiv.org/abs/quant-ph/0602096" },
+    { label: "M. Hein, J. Eisert and H. J. Briegel, “Multi-party entanglement in graph states”, arXiv:quant-ph/0307130 (Physical Review A 69, 062311, 2004)", note: "Opened 13 Dec 2026. Graph states have qubits on vertices and Ising interactions on edges; bounds their entanglement with the Schmidt measure and gives rules for local Pauli measurements and local-unitary equivalence.", href: "https://arxiv.org/abs/quant-ph/0307130" },
+    { label: "M. Van den Nest, J. Dehaene and B. De Moor, “Graphical description of the action of local Clifford transformations on graph states”, arXiv:quant-ph/0308151 (DOI 10.1103/PhysRevA.69.022316)", note: "Opened 13 Dec 2026. Translates local Clifford operations on graph states into rules on graphs; one basic rule, applied repeatedly, generates the whole local-Clifford orbit.", href: "https://arxiv.org/abs/quant-ph/0308151" },
     { label: "QuantumAtlas worked-example check", note: "Fidelities, entropies and amplitudes computed in NumPy on 9 December 2026." },
   ],
 };

@@ -34,7 +34,7 @@ export const depolarizingChannel: DictionaryTerm = {
     "Depolarizing versus a general Pauli channel: a Pauli channel has separate probabilities p_X, p_Y, p_Z; depolarizing sets them all equal. Biased-noise codes exploit unequal ones.",
     "Single-qubit versus two-qubit depolarizing: the two-qubit channel mixes towards I/4 and includes 15 non-identity Pauli errors, not just products of single-qubit ones.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Map", value: "D(ρ) = (1 − λ)ρ + λ I/d" },
     { label: "Qubit Pauli form", value: "p_X = p_Y = p_Z = λ/4" },
@@ -134,9 +134,9 @@ export const depolarizingChannel: DictionaryTerm = {
     { label: "Dictionary: quantum error mitigation", href: "/dictionary/quantum-error-mitigation" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 8.3 (depolarizing channel)", note: "Cited from memory." },
-    { label: "C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, “Mixed-state entanglement and quantum error correction”, Physical Review A 54 (1996)", note: "Cited from memory. Source of the hashing-bound idea." },
-    { label: "J. J. Wallman and J. Emerson, “Noise tailoring for scalable quantum computation via randomized compiling”, Physical Review A 94 (2016)", note: "Cited from memory." },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
+    { label: "C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, “Mixed state entanglement and quantum error correction”, arXiv:quant-ph/9604024 (DOI 10.1103/PhysRevA.54.3824)", note: "Opened 13 Dec 2026. Links entanglement purification and quantum codes, gives hashing-based codes with rate 1 − S where S is the error entropy, and presents a simple 5-qubit single-error-correcting code.", href: "https://arxiv.org/abs/quant-ph/9604024" },
+    { label: "J. J. Wallman and J. Emerson, “Noise tailoring for scalable quantum computation via randomized compiling”, arXiv:1512.01098 (Physical Review A 94, 052325, 2016)", note: "Opened 11 Dec 2026. Inserting random single-qubit gates that cancel logically turns coherent errors into stochastic Pauli errors and sharply lowers worst-case error.", href: "https://arxiv.org/abs/1512.01098" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

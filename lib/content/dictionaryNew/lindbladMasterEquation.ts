@@ -36,7 +36,7 @@ export const lindbladMasterEquation: DictionaryTerm = {
     "Lindblad versus Redfield equation: the Redfield equation is derived from a weak system–bath coupling and can violate positivity; applying the secular approximation brings it to Lindblad form.",
     "Lindblad versus Bloch–Redfield in simulators: many open-source simulators accept collapse operators in Lindblad form; their rates are usually taken directly from measured T1 and T2 values.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Equation", value: "ρ̇ = −i[H, ρ] + Σ (LρL† − ½{L†L, ρ})" },
     { label: "Energy relaxation", value: "L = √γ₁ σ⁻,  T1 = 1/γ₁" },
@@ -131,9 +131,8 @@ export const lindbladMasterEquation: DictionaryTerm = {
     { label: "Lesson: density matrices and mixed states", href: "/learn/density-matrices-mixed-states" },
   ],
   sources: [
-    { label: "G. Lindblad, “On the generators of quantum dynamical semigroups”, Communications in Mathematical Physics 48 (1976)", note: "Cited from memory." },
-    { label: "V. Gorini, A. Kossakowski and E. C. G. Sudarshan, “Completely positive dynamical semigroups of N-level systems”, Journal of Mathematical Physics 17 (1976)", note: "Cited from memory." },
-    { label: "H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems, Oxford University Press (2002)", note: "Cited from memory." },
+    { label: "D. Manzano, “A short introduction to the Lindblad master equation”, arXiv:1906.04478 (DOI 10.1063/1.5115323)", note: "Opened 13 Dec 2026. Self-contained introduction to the Lindblad (GKSL) master equation, the most general generator of Markovian quantum dynamics, with its derivation and ways to solve it.", href: "https://arxiv.org/abs/1906.04478" },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
     { label: "QuantumAtlas worked-example check", note: "Master equation integrated with RK4 in NumPy on 9 December 2026." },
   ],
 };

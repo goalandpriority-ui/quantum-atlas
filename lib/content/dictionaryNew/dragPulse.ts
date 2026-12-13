@@ -35,9 +35,9 @@ export const dragPulse: DictionaryTerm = {
     "DRAG versus optimal control: DRAG is a one-parameter analytic correction; optimal control can shape the pulse with many parameters and handle more effects, at the price of harder calibration.",
     "DRAG versus composite pulses: composite pulses cancel amplitude or detuning errors with sequences; DRAG cancels a specific unwanted transition within one pulse.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
-    { label: "Introduced", value: "Motzoi, Gambetta, Rebentrost and Wilhelm, 2009 (cited from memory)" },
+    { label: "Introduced", value: "Motzoi, Gambetta, Rebentrost and Wilhelm, 2009" },
     { label: "Extra quadrature", value: "Ω_y = −β Ω̇_x / α" },
     { label: "Problem solved", value: "Leakage to |2⟩ and Stark-shift phase error" },
     { label: "Typical transmon α/2π", value: "−200 to −350 MHz" },
@@ -127,8 +127,8 @@ export const dragPulse: DictionaryTerm = {
     { label: "Dictionary: pulse-level control", href: "/dictionary/pulse-level-control" },
   ],
   sources: [
-    { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits”, Physical Review Letters 103 (2009)", note: "Cited from memory." },
-    { label: "J. M. Gambetta, F. Motzoi, S. T. Merkel and F. K. Wilhelm, “Analytic control methods for high-fidelity unitary operations in a weakly nonlinear oscillator”, Physical Review A 83 (2011)", note: "Cited from memory." },
+    { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits”, arXiv:0901.0534 (Physical Review Letters 103, 110501, 2009)", note: "Opened 12 Dec 2026. DRAG: a second control proportional to the time derivative of the first cancels leakage to the third level, cutting the gate error by about an order of magnitude.", href: "https://arxiv.org/abs/0901.0534" },
+    { label: "J. M. Gambetta, F. Motzoi, S. T. Merkel and F. K. Wilhelm, “Analytic control methods for high-fidelity unitary operations in a weakly nonlinear oscillator”, arXiv:1011.1949 (DOI 10.1103/PhysRevA.83.012308)", note: "Opened 13 Dec 2026. Derives families of pulse shapes that suppress leakage out of the qubit subspace, extending DRAG to oscillators with more than one leakage transition.", href: "https://arxiv.org/abs/1011.1949" },
     { label: "QuantumAtlas simulation", note: "Three-level transmon model with Gaussian and DRAG pulses, integrated in NumPy on 9 December 2026. A simulation without decoherence, not device data." },
   ],
 };
