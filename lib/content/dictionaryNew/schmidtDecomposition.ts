@@ -34,7 +34,7 @@ export const schmidtDecomposition: DictionaryTerm = {
     "Schmidt rank versus tensor rank: for two parties they coincide with the matrix rank of C. For three or more parties the tensor rank is defined differently and is much harder to compute.",
     "Product state versus entangled state: Schmidt rank 1 means product; rank 2 or more means entangled. This test is exact for pure states.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Form", value: "|ψ⟩ = Σ λ_k |a_k⟩|b_k⟩" },
     { label: "How to compute", value: "Singular values of the coefficient matrix C" },
@@ -138,8 +138,8 @@ export const schmidtDecomposition: DictionaryTerm = {
     { label: "Dictionary: entanglement", href: "/dictionary/entanglement" },
   ],
   sources: [
-    { label: "E. Schmidt, “Zur Theorie der linearen und nichtlinearen Integralgleichungen”, Mathematische Annalen 63 (1907)", note: "Original decomposition, for integral operators. Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 2.5", note: "Schmidt decomposition and purifications. Cited from memory." },
+    { label: "O. Gühne and G. Tóth, “Entanglement detection”, arXiv:0811.2803 (Physics Reports 474, 1, 2009)", note: "Opened 13 Dec 2026. Section 2.1, Lemma 2, Eq. (3): any bipartite pure state is Σ λₖ |αₖβₖ⟩ with orthonormal local bases and positive coefficients, which are the square roots of the eigenvalues of CC†; the number of terms is the Schmidt rank, and product states have Schmidt rank one.", href: "https://arxiv.org/abs/0811.2803" },
+    { label: "K. A. Kirkpatrick, “The Schrödinger–HJW theorem”, arXiv:quant-ph/0305068", note: "Opened 13 Dec 2026. Any two ensembles giving the same density matrix are related by a unitary on an ancilla that purifies it; the result goes back to Schrödinger (1936) and was rediscovered by Hughston, Jozsa and Wootters (1993).", href: "https://arxiv.org/abs/quant-ph/0305068" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

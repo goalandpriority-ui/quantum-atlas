@@ -34,7 +34,7 @@ export const quantumCoherence: DictionaryTerm = {
     "l₁ versus relative-entropy measure: C_l1 is easy to read from the matrix; C_re has an operational meaning as the distillable coherence (number of maximally coherent qubits per copy).",
     "Coherence time versus coherence: T2 measures how fast the off-diagonal elements decay; coherence measures how big they are at one moment.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Where it lives", value: "Off-diagonal elements of ρ in a chosen basis" },
     { label: "l₁ measure", value: "C_l1 = Σ_{i≠j} |ρ_ij|" },
@@ -141,8 +141,8 @@ export const quantumCoherence: DictionaryTerm = {
     { label: "Dictionary: superposition", href: "/dictionary/superposition" },
   ],
   sources: [
-    { label: "T. Baumgratz, M. Cramer and M. B. Plenio, “Quantifying coherence”, Physical Review Letters 113 (2014)", note: "Cited from memory." },
-    { label: "A. Streltsov, G. Adesso and M. B. Plenio, “Colloquium: Quantum coherence as a resource”, Reviews of Modern Physics 89 (2017)", note: "Cited from memory." },
+    { label: "T. Baumgratz, M. Cramer and M. B. Plenio, “Quantifying coherence”, arXiv:1311.0275 (Physical Review Letters 113, 140401, 2014)", note: "Opened 13 Dec 2026. Incoherent states are the density matrices diagonal in a fixed basis (Eq. 3); the l1-norm of coherence is the sum of the moduli of the off-diagonal entries and the relative entropy of coherence is S(ρ_diag) − S(ρ) (Eqs. 1, 2, 8, 9).", href: "https://arxiv.org/abs/1311.0275" },
+    { label: "A. Streltsov, G. Adesso and M. B. Plenio, “Colloquium: Quantum coherence as a resource”, arXiv:1609.02439 (Reviews of Modern Physics 89, 041003, 2017)", note: "Opened 13 Dec 2026. Review of how coherence is characterised, quantified, manipulated and used as a resource, and of its links to entanglement.", href: "https://arxiv.org/abs/1609.02439" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

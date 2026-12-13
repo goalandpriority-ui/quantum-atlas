@@ -34,7 +34,7 @@ export const quantumHarmonicOscillator: DictionaryTerm = {
     "Quantum versus classical oscillator: same frequency and trajectories (for coherent states), but quantised energy and zero-point fluctuations.",
     "Oscillator versus qubit as memory: an oscillator has infinitely many levels, so one mode can encode a protected qubit (bosonic codes) with a single dominant error type, photon loss.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Energy levels", value: "E_n = ħω(n + ½)" },
     { label: "Zero-point spread", value: "x₀ = √(ħ / 2mω)" },
@@ -146,8 +146,7 @@ export const quantumHarmonicOscillator: DictionaryTerm = {
     { label: "Dictionary: GKP qubit", href: "/dictionary/gkp-qubit" },
   ],
   sources: [
-    { label: "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, section 2.3", note: "Cited from memory." },
-    { label: "D. Leibfried, R. Blatt, C. Monroe and D. Wineland, “Quantum dynamics of single trapped ions”, Reviews of Modern Physics 75 (2003)", note: "Cited from memory." },
+    { label: "D. Leibfried, R. Blatt, C. Monroe and D. Wineland, “Quantum dynamics of single trapped ions”, Reviews of Modern Physics 75, 281 (2003), NIST copy", note: "Opened 13 Dec 2026. Sec. III.B.1 defines the Lamb–Dicke parameter η = k x₀ with x₀ = √(ħ/2mν), the ground-state extent of the ion's motion; Sec. III.B.3 states the Lamb–Dicke condition that η times the rms of (a + a†) stays much less than 1.", href: "https://www.nist.gov/document/rmp1pdf" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026 with CODATA constants." },
   ],
 };

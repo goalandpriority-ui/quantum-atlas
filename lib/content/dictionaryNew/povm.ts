@@ -34,7 +34,7 @@ export const povm: DictionaryTerm = {
     "Minimum-error versus unambiguous discrimination: the minimum-error POVM always guesses and is sometimes wrong (Helstrom bound); the unambiguous POVM is never wrong but sometimes answers “don't know”.",
     "Informationally complete versus not: an informationally complete POVM has elements that span all operators (at least d² of them), so its statistics determine ρ; a projective measurement in one basis does not.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Rules", value: "E_k ≥ 0 and Σ E_k = I" },
     { label: "Probabilities", value: "p_k = Tr(E_k ρ)" },
@@ -135,8 +135,7 @@ export const povm: DictionaryTerm = {
     { label: "Dictionary: trace distance", href: "/dictionary/trace-distance" },
   ],
   sources: [
-    { label: "A. Peres, Quantum Theory: Concepts and Methods (1993)", note: "POVMs, Naimark extension, unambiguous discrimination. Cited from memory." },
-    { label: "I. D. Ivanovic (1987), D. Dieks (1988), A. Peres (1988)", note: "Unambiguous discrimination bound 1 − |⟨ψ|φ⟩|. Cited from memory." },
+    { label: "A. Chefles, “Quantum state discrimination”, arXiv:quant-ph/0010114 (Contemporary Physics, DOI 10.1080/00107510010002599)", note: "Opened 13 Dec 2026. Section II.C: by Naimark's theorem any POVM can be realised with an ancilla, a unitary and a projective measurement; Section III.A: two equally likely pure states can be told apart unambiguously with probability at most 1 − |⟨ψ₁|ψ₂⟩| (Ivanovic, Dieks and Peres).", href: "https://arxiv.org/abs/quant-ph/0010114" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

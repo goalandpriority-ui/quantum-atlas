@@ -34,7 +34,7 @@ export const pauliTransferMatrix: DictionaryTerm = {
     "PTM versus chi (process) matrix: the chi matrix expands the channel as Σ χ_mn P_m ρ P_n and is complex; the PTM acts on expectation values and is real.",
     "Single-qubit PTM versus Bloch-vector map: for one qubit, the lower-right 3 × 3 block of the PTM is the matrix M and the lower-left column is the shift c in the Bloch-vector map r → Mr + c.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Entries", value: "R_ij = Tr(P_i E(P_j))/2ⁿ, real" },
     { label: "Size", value: "4 × 4 for one qubit, 16 × 16 for two" },
@@ -126,8 +126,9 @@ export const pauliTransferMatrix: DictionaryTerm = {
     { label: "Dictionary: gate fidelity", href: "/dictionary/gate-fidelity" },
   ],
   sources: [
-    { label: "S. T. Merkel et al., “Self-consistent quantum process tomography”, Physical Review A 87 (2013)", note: "Gate set tomography using PTMs. Cited from memory." },
-    { label: "M. A. Nielsen, Physics Letters A 303 (2002)", note: "Average gate fidelity from process fidelity. Cited from memory." },
+    { label: "S. T. Merkel, J. M. Gambetta, J. A. Smolin et al., “Self-consistent quantum process tomography”, arXiv:1211.0322 (Physical Review A 87, 062119, 2013)", note: "Opened 13 Dec 2026. Standard process tomography is badly biased when the preparation and measurement gates are themselves faulty; the paper reconstructs a whole library of gates self-consistently, a precursor of gate set tomography.", href: "https://arxiv.org/abs/1211.0322" },
+    { label: "M. A. Nielsen, “A simple formula for the average gate fidelity of a quantum dynamical operation”, arXiv:quant-ph/0205035 (Physics Letters A 303, 249, 2002)", note: "Opened 12 Dec 2026. Eq. (3), due to the Horodeckis: F_avg = (d·F_e + 1)/(d + 1).", href: "https://arxiv.org/abs/quant-ph/0205035" },
+    { label: "R. Blume-Kohout, J. K. Gamble, E. Nielsen et al., “Demonstration of qubit operations below a rigorous fault tolerance threshold with gate set tomography”, arXiv:1605.07674 (Nature Communications 8, 14485, 2017)", note: "Opened 12 Dec 2026. Gate set tomography on a trapped-ion qubit; diamond-norm error ≤ 6.7×10⁻⁴ with over 95% confidence.", href: "https://arxiv.org/abs/1605.07674" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
