@@ -7,7 +7,7 @@ export const steaneCode: DictionaryTerm = {
   shortDefinition: "A seven-qubit code (Andrew Steane, 1996) built from the classical [7, 4] Hamming code; it corrects any single-qubit error, and every Clifford gate (H, S, CNOT) can be applied transversally, one physical gate per qubit, which made it the workhorse of early fault-tolerance theory.",
   category: "Error Correction",
   definition: "The Steane code takes a famous classical code, the Hamming code that corrects one flipped bit in seven, and uses it twice: once in the usual basis to catch bit flips and once in the Hadamard-rotated basis to catch phase flips. The result stores one logical qubit in seven physical qubits with distance 3. Its standout property is that many logical gates are trivial to apply. Applying a Hadamard to every one of the seven qubits performs a logical Hadamard; applying CNOTs pairwise between two code blocks performs a logical CNOT; S on every qubit gives a logical S†. Because each physical gate touches only one qubit per block, a single fault cannot spread into two errors in the same block. This 'transversal' structure is what fault tolerance needs, and it made the Steane code the standard example in the threshold proofs of the late 1990s. It is also the smallest member of the two-dimensional colour codes.",
-  technicalDefinition: "The Steane code is the [[7, 1, 3]] CSS code built with C₁ = C₂ = the [7, 4, 3] Hamming code, whose dual [7, 3, 4] code is contained in it. With the Hamming parity-check matrix H (rows 0001111, 0110011, 1010101), the stabilizers are three X-type and three Z-type generators with the supports of the rows of H. |0̄⟩ is the uniform superposition of the 8 even-weight Hamming codewords (the dual code), each with amplitude 1/√8; |1̄⟩ is the uniform superposition of the 8 odd-weight codewords. Logical operators X̄ = X^⊗7 and Z̄ = Z^⊗7, with weight-3 representatives. Transversal gates: H^⊗7 = H̄, S^⊗7 = S̄† (equivalently (S†)^⊗7 = S̄), CNOT^⊗7 between blocks = CNOT̄. T^⊗7 is not a logical gate: it takes states out of the code space, consistent with the Eastin–Knill theorem that no code has a universal transversal gate set (cited from memory).",
+  technicalDefinition: "The Steane code is the [[7, 1, 3]] CSS code built with C₁ = C₂ = the [7, 4, 3] Hamming code, whose dual [7, 3, 4] code is contained in it. With the Hamming parity-check matrix H (rows 0001111, 0110011, 1010101), the stabilizers are three X-type and three Z-type generators with the supports of the rows of H. |0̄⟩ is the uniform superposition of the 8 even-weight Hamming codewords (the dual code), each with amplitude 1/√8; |1̄⟩ is the uniform superposition of the 8 odd-weight codewords. Logical operators X̄ = X^⊗7 and Z̄ = Z^⊗7, with weight-3 representatives. Transversal gates: H^⊗7 = H̄, S^⊗7 = S̄† (equivalently (S†)^⊗7 = S̄), CNOT^⊗7 between blocks = CNOT̄. T^⊗7 is not a logical gate: it takes states out of the code space, consistent with the Eastin–Knill theorem that no code has a universal transversal gate set (Eastin and Knill).",
   analogy: "A seven-seat committee where each member's vote can be checked by three overlapping sub-committees. Any single dishonest member is identified by which sub-committees report trouble, and the arrangement works the same whether the trouble is a changed vote (bit flip) or a changed sign on the vote (phase flip).",
   useCases: [
     "Textbook model of fault-tolerant computation with transversal gates",
@@ -35,7 +35,7 @@ export const steaneCode: DictionaryTerm = {
     "Steane versus surface code: the Steane code has transversal Cliffords but does not scale its distance without concatenation; the surface code scales on a 2D grid but needs lattice surgery for logical gates.",
     "Steane versus colour codes: the Steane code is the distance-3 triangular colour code; larger colour codes keep its transversal Clifford gates.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Parameters", value: "[[7, 1, 3]]" },
     { label: "Built from", value: "[7, 4, 3] Hamming code (twice)" },
@@ -62,7 +62,7 @@ export const steaneCode: DictionaryTerm = {
         rows: [
           ["One ancilla per check (not fault tolerant as is)", "24 (6 checks × weight 4)", "6"],
           ["Steane-style: two encoded ancilla blocks", "14 transversal CNOTs (+ ancilla preparation)", "14"],
-          ["Flag qubits (cited from memory)", "About 24 plus flag CNOTs", "2 or more"],
+          ["Flag qubits (Chao and Reichardt)", "About 24 plus flag CNOTs", "2 or more"],
         ],
       },
     },
@@ -125,8 +125,10 @@ export const steaneCode: DictionaryTerm = {
     { label: "Dictionary: fault tolerance", href: "/dictionary/fault-tolerance" },
   ],
   sources: [
-    { label: "A. M. Steane, “Error correcting codes in quantum theory”, Physical Review Letters 77 (1996)", note: "Cited from memory." },
-    { label: "B. Eastin and E. Knill, “Restrictions on transversal encoded quantum gate sets”, Physical Review Letters 102 (2009)", note: "Cited from memory." },
+    { label: "A. M. Steane, “Error correcting codes in quantum theory”, Physical Review Letters 77, 793 (1996), author's copy", note: "Opened 13 Dec 2026. Builds code states from the [7, 3, 4] simplex code and its dual, the [7, 4, 3] Hamming code; the general error-correcting construction is given in later work.", href: "https://users.physics.ox.ac.uk/~Steane/qec/Steane_PRL95.pdf" },
+    { label: "A. M. Steane, “Multiple particle interference and quantum error correction”, arXiv:quant-ph/9601029 (DOI 10.1098/rspa.1996.0136)", note: "Opened 13 Dec 2026. Uses classical error-correcting codes to build quantum codes that recover from arbitrary decoherence of x qubits, at rates between 1 − 2H(2x/n) and 1 − 2H(x/n).", href: "https://arxiv.org/abs/quant-ph/9601029" },
+    { label: "B. Eastin and E. Knill, “Restrictions on transversal encoded quantum gate sets”, arXiv:0811.4262 (DOI 10.1103/PhysRevLett.102.110502)", note: "Opened 13 Dec 2026. A code that can detect any error on a single subsystem cannot have a universal set of transversal encoded gates.", href: "https://arxiv.org/abs/0811.4262" },
+    { label: "R. Chao and B. W. Reichardt, “Quantum error correction with only two extra qubits”, arXiv:1705.02329 (DOI 10.1103/PhysRevLett.121.050502)", note: "Opened 13 Dec 2026. Flag-based syndrome extraction with only two ancilla qubits, applied to the [[7, 1, 3]] and [[15, 7, 3]] Hamming codes.", href: "https://arxiv.org/abs/1705.02329" },
     { label: "QuantumAtlas worked-example check", note: "Code space, transversal gate actions and codeword supports computed in NumPy on 9 December 2026." },
   ],
 };

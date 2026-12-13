@@ -34,7 +34,7 @@ export const quantumZenoEffect: DictionaryTerm = {
     "Zeno effect versus error correction: error correction measures stabilizers and then corrects detected errors; Zeno protection measures and relies on the error probability per interval being quadratically small, without corrections.",
     "Quantum Zeno versus classical watched-pot: classical watching does not change a classical system; quantum measurement changes the state, which is what produces the effect.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Short-time survival", value: "P(t) ≈ 1 − (t/τ_Z)²" },
     { label: "Zeno time", value: "τ_Z = ħ/ΔH" },
@@ -58,7 +58,7 @@ export const quantumZenoEffect: DictionaryTerm = {
     {
       h: "Experiments and uses",
       p: [
-        "The first clear demonstration is usually credited to Itano, Heinzen, Bollinger and Wineland in 1990. A radio-frequency drive transferred beryllium ions between two levels over 256 ms, and short laser pulses repeatedly measured which level the ions were in. With more pulses during the drive, fewer ions made the transition, close to the predicted cos^(2N) law (details cited from memory). Later experiments with atoms in optical lattices observed both the Zeno and anti-Zeno effects on tunnelling decay.",
+        "The first clear demonstration is usually credited to Itano, Heinzen, Bollinger and Wineland in 1990. A radio-frequency drive transferred beryllium ions, held in a Penning trap, between two ground-state hyperfine levels, and short laser pulses applied during the drive repeatedly measured which level the ions were in. With more pulses, fewer ions made the transition, in good agreement with calculations. Later experiments with atoms in optical lattices observed both the Zeno and anti-Zeno effects on tunnelling decay.",
         "In quantum computing the idea appears in a quieter form. Measuring the stabilizers of a code frequently suppresses slow, coherent drifts out of the code space, because each round converts a small rotation into a small probability of a detectable error. Proposals for protecting qubits against leakage and for engineering constrained many-body dynamics also rely on Zeno-type confinement, achieved by strong measurement or by strong engineered dissipation.",
       ],
     },
@@ -123,9 +123,8 @@ export const quantumZenoEffect: DictionaryTerm = {
     { label: "Dictionary: leakage error", href: "/dictionary/leakage-error" },
   ],
   sources: [
-    { label: "B. Misra and E. C. G. Sudarshan, “The Zeno's paradox in quantum theory”, Journal of Mathematical Physics 18 (1977)", note: "Cited from memory." },
-    { label: "W. M. Itano, D. J. Heinzen, J. J. Bollinger and D. J. Wineland, “Quantum Zeno effect”, Physical Review A 41 (1990)", note: "Trapped-ion demonstration. Cited from memory." },
-    { label: "M. C. Fischer, B. Gutiérrez-Medina and M. G. Raizen, “Observation of the quantum Zeno and anti-Zeno effects in an unstable system”, Physical Review Letters 87 (2001)", note: "Cited from memory." },
+    { label: "W. M. Itano, D. J. Heinzen, J. J. Bollinger and D. J. Wineland, “Quantum Zeno effect”, Physical Review A 41, 2295 (1990)", note: "Opened 13 Dec 2026. Abstract page: an rf transition between two ground-state hyperfine levels of Be⁺ ions in a Penning trap was inhibited by light pulses applied during the drive, in good agreement with calculations.", href: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.41.2295" },
+    { label: "M. C. Fischer, B. Gutiérrez-Medina and M. G. Raizen, “Observation of the quantum Zeno and anti-Zeno effects in an unstable system”, arXiv:quant-ph/0104035 (Physical Review Letters 87, 040402, 2001)", note: "Opened 13 Dec 2026. Cold sodium atoms tunnelling out of an accelerated optical lattice: frequent measurement during the early non-exponential decay slowed it (Zeno) or sped it up (anti-Zeno).", href: "https://arxiv.org/abs/quant-ph/0104035" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
