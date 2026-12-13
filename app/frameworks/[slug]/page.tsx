@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { frameworks, pairs, CRITERIA, FRAMEWORKS_REVIEWED } from "@/lib/content/frameworks";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { frameworkGuides } from "@/lib/content/frameworkGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return frameworks.map((f) => ({ slug: f.slug })); }
@@ -33,6 +35,7 @@ export default function Page({ params }: { params: { slug: string } }) {
   const idx = frameworks.indexOf(f);
   const prev = frameworks[(idx - 1 + frameworks.length) % frameworks.length];
   const next = frameworks[(idx + 1) % frameworks.length];
+  const guide = frameworkGuides[f.slug];
   const myPairs = pairs.filter((p) => p.a === f.slug || p.b === f.slug);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -110,6 +113,25 @@ export default function Page({ params }: { params: { slug: string } }) {
           <tr key={c.id} className="border-t border-line"><td className="py-1.5 pr-3 text-xs text-ink">{c.label}</td><td className="py-1.5 w-32"><div className="h-2 rounded bg-quantum-50"><div className="h-2 rounded bg-quantum" style={{ width: `${(f.scores[c.id] / 3) * 100}%` }} /></div></td><td className="py-1.5 pl-3 font-mono text-xs text-ink-muted">{f.scores[c.id]}</td></tr>
         ))}</tbody></table>
       </section>
+
+      {guide && (
+        <section className="mb-8 border-t border-line pt-8">
+          <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The full {f.short} guide</h2>
+          <p className="text-xs text-ink-soft mb-6">Every example below was run for this page on {guide.testedOn} with {guide.tested}. Each documentation page cited was opened and read.</p>
+          <nav className="mb-8 rounded-xl border border-line bg-surface p-4">
+            <p className="text-xs font-semibold text-ink mb-2">On this page</p>
+            <ol className="list-decimal pl-5 space-y-1 text-sm">{guide.sections.map((s) => <li key={s.id}><a href={`#${s.id}`} className="text-quantum hover:underline">{s.heading}</a></li>)}</ol>
+          </nav>
+          {guide.sections.map((s) => (
+            <section key={s.id} id={s.id} className="mb-10 scroll-mt-24">
+              <h3 className="font-serif text-xl font-semibold text-ink mb-3">{s.heading}</h3>
+              {s.paragraphs.map((p, i) => <p key={i} className="text-sm text-ink-muted leading-relaxed mb-3">{p}</p>)}
+              {s.code?.map((c) => <Code key={c.title} title={c.title} code={c.code} note={c.note} />)}
+            </section>
+          ))}
+          <ReferenceList refs={guide.refs} />
+        </section>
+      )}
 
       {myPairs.length > 0 && (
         <section className="mb-8">
