@@ -34,7 +34,7 @@ export const choiMatrix: DictionaryTerm = {
     "Choi state versus ordinary state: the normalised Choi state of a channel is a genuine bipartite density matrix, but with the extra constraint that its reduced state on the input side is I/d.",
     "Choi versus Jamiołkowski isomorphism: Jamiołkowski's original version uses a partial transpose and gives a related matrix; in quantum information “Choi matrix” almost always means the form above.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "J = (id ⊗ E)(|Ω⟩⟨Ω|)" },
     { label: "CP test", value: "J ≥ 0" },
@@ -135,8 +135,8 @@ export const choiMatrix: DictionaryTerm = {
     { label: "Dictionary: Kraus operators", href: "/dictionary/kraus-operators" },
   ],
   sources: [
-    { label: "M.-D. Choi, Linear Algebra and its Applications 10 (1975)", note: "Choi's theorem. Cited from memory." },
-    { label: "A. Jamiołkowski, “Linear transformations which preserve trace and positive semidefiniteness of operators”, Reports on Mathematical Physics 3 (1972)", note: "Cited from memory." },
+    { label: "M. Jiang, S. Luo and S. Fu, “Channel-state duality”, Physical Review A 87, 022310 (2013), accepted manuscript", note: "Opened 13 Dec 2026. Defines the Choi operator Σᵢⱼ eᵢⱼ ⊗ X(eᵢⱼ) of a linear map, states that the map is completely positive if and only if this operator is positive, which yields the Kraus form Σ Xⱼ A Xⱼ†, and contrasts it with Jamiołkowski's original correspondence, related by a partial transpose.", href: "https://link.aps.org/accepted/10.1103/PhysRevA.87.022310" },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

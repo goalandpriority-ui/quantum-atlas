@@ -34,7 +34,7 @@ export const coherentState: DictionaryTerm = {
     "Coherent versus thermal light: both have random photon numbers, but thermal light has a Bose–Einstein distribution with larger fluctuations (variance n̄² + n̄ versus n̄) and no fixed phase.",
     "Coherent state versus cat state: a cat state is a superposition of two coherent states, which is highly non-classical even though each component is not.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "a|α⟩ = α|α⟩" },
     { label: "Photon statistics", value: "Poisson, mean |α|², variance |α|²" },
@@ -144,8 +144,7 @@ export const coherentState: DictionaryTerm = {
     { label: "Dictionary: quantum key distribution", href: "/dictionary/quantum-key-distribution" },
   ],
   sources: [
-    { label: "R. J. Glauber, “Coherent and incoherent states of the radiation field”, Physical Review 131 (1963)", note: "Cited from memory." },
-    { label: "H.-K. Lo, X. Ma and K. Chen, “Decoy state quantum key distribution”, Physical Review Letters 94 (2005)", note: "Cited from memory." },
+    { label: "H.-K. Lo, X. Ma and K. Chen, “Decoy state quantum key distribution”, arXiv:quant-ph/0411004 (Physical Review Letters 94, 230504, 2005)", note: "Opened 13 Dec 2026. Proposes decoy states to detect eavesdropping in practical QKD with essentially the same hardware, arguing that many earlier long-distance experiments were not fully secure because of real-world source imperfections.", href: "https://arxiv.org/abs/quant-ph/0411004" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

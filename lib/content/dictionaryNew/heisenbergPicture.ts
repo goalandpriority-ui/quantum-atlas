@@ -35,7 +35,7 @@ export const heisenbergPicture: DictionaryTerm = {
     "Heisenberg picture versus the Heisenberg uncertainty principle: same person, unrelated ideas.",
     "Heisenberg picture versus Pauli frame tracking: in error-corrected hardware, Pauli corrections are not applied physically but tracked in software and pushed through later Clifford gates, which is Heisenberg-picture bookkeeping in real time.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Operator evolution", value: "A_H(t) = U(t)† A U(t)" },
     { label: "Equation of motion", value: "dA_H/dt = (i/ħ)[H, A_H]" },
@@ -138,8 +138,7 @@ export const heisenbergPicture: DictionaryTerm = {
     { label: "Dictionary: commutator", href: "/dictionary/commutator" },
   ],
   sources: [
-    { label: "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, section 2.2", note: "Cited from memory." },
-    { label: "D. Gottesman, “The Heisenberg representation of quantum computers”, arXiv:quant-ph/9807006 (1998)", note: "Cited from memory." },
+    { label: "D. Gottesman, “The Heisenberg representation of quantum computers”, arXiv:quant-ph/9807006 (1998)", note: "Opened 13 Dec 2026. Describes quantum computation by how operators evolve rather than states; for stabilizer operations this gives an efficient classical description (the Gottesman–Knill theorem).", href: "https://arxiv.org/abs/quant-ph/9807006" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

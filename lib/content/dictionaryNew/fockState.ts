@@ -34,7 +34,7 @@ export const fockState: DictionaryTerm = {
     "Single-photon versus heralded source: a heralded source (from pair generation) gives |1⟩ conditioned on detecting a partner photon, with a small multiphoton contamination.",
     "Photon Fock states versus atomic number states: the same mathematics describes a fixed number of phonons in an ion trap or quanta in a superconducting cavity.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "a†a|n⟩ = n|n⟩" },
     { label: "Quadrature variance", value: "(2n + 1)/2 (vacuum = ½)" },
@@ -147,8 +147,7 @@ export const fockState: DictionaryTerm = {
     { label: "Dictionary: boson", href: "/dictionary/boson" },
   ],
   sources: [
-    { label: "V. A. Fock, “Konfigurationsraum und zweite Quantelung”, Zeitschrift für Physik 75 (1932)", note: "Cited from memory." },
-    { label: "R. Loudon, The Quantum Theory of Light, 3rd edition, Oxford University Press (2000)", note: "Cited from memory." },
+    { label: "F. Bouchard, A. Sit, Y. Zhang et al., “Two-photon interference: the Hong–Ou–Mandel effect”, arXiv:2006.09335 (Reports on Progress in Physics, DOI 10.1088/1361-6633/abcd7a)", note: "Opened 13 Dec 2026. Credits Hong, Ou and Mandel with the two-photon interference at a beam splitter; for identical photons the terms with photons leaving by opposite ports cancel, so the coincidence rate dips to zero when they arrive together (Sec. I.B, Fig. 2); generalisations of this interference underlie boson sampling (Sec. VII.B).", href: "https://arxiv.org/abs/2006.09335" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

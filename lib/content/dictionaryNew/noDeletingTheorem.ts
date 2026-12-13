@@ -34,7 +34,7 @@ export const noDeletingTheorem: DictionaryTerm = {
     "Quantum versus classical deletion: two copies of an unknown classical bit can be reduced to one with a reversible operation (CNOT the copy against the original); this works because classical states are orthogonal.",
     "No-deleting versus Landauer's principle: no-deleting is a statement about unitary dynamics; Landauer's principle says that erasing information into a thermal environment costs at least kT ln 2 of heat per bit.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Authors", value: "A. K. Pati and S. L. Braunstein, Nature 404 (2000)" },
     { label: "Key step", value: "⟨A_ψ|A_φ⟩ = ⟨ψ|φ⟩: the ancilla keeps a copy" },
@@ -134,8 +134,8 @@ export const noDeletingTheorem: DictionaryTerm = {
     { label: "Dictionary: Stinespring dilation", href: "/dictionary/stinespring-dilation" },
   ],
   sources: [
-    { label: "A. K. Pati and S. L. Braunstein, “Impossibility of deleting an unknown quantum state”, Nature 404 (2000)", note: "Cited from memory." },
-    { label: "R. Landauer, “Irreversibility and heat generation in the computing process”, IBM Journal of Research and Development 5 (1961)", note: "Cited from memory." },
+    { label: "A. K. Pati and S. L. Braunstein, “Impossibility of deleting an unknown quantum state”, arXiv:quant-ph/9911090 (Nature 404, 164, 2000)", note: "Opened 11 Dec 2026. Linearity forbids deleting one of two copies of an arbitrary unknown state against a blank.", href: "https://arxiv.org/abs/quant-ph/9911090" },
+    { label: "A. Bérut, A. Petrosyan and S. Ciliberto, “Information and thermodynamics: experimental verification of Landauer's erasure principle”, arXiv:1503.06537 (DOI 10.1088/1742-5468/2015/06/P06015)", note: "Opened 13 Dec 2026. Section 1 states Landauer's bound: a logically irreversible operation dissipates at least k_B T ln 2 per bit; the experiment erases a bit stored by a colloidal particle in a double-well optical trap.", href: "https://arxiv.org/abs/1503.06537" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

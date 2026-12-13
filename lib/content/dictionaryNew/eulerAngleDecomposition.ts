@@ -35,7 +35,7 @@ export const eulerAngleDecomposition: DictionaryTerm = {
     "Exact Euler synthesis versus Clifford+T approximation: Euler gives exact continuous angles; fault-tolerant machines must approximate them with discrete gates (Solovay–Kitaev, gridsynth).",
     "Euler angles versus quaternions: quaternions avoid gimbal lock and compose by simple multiplication, which is why simulation code often stores rotations that way and converts to Euler angles only for hardware.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Form", value: "U = e^{iα} R_z(β) R_y(γ) R_z(δ)" },
     { label: "Polar angle", value: "γ = 2 arctan(|U₁₀| / |U₀₀|)" },
@@ -142,8 +142,8 @@ export const eulerAngleDecomposition: DictionaryTerm = {
     { label: "Dictionary: transpilation", href: "/dictionary/transpilation" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Theorem 4.1 (Z–Y decomposition)", note: "Cited from memory." },
-    { label: "D. C. McKay et al., “Efficient Z gates for quantum computing”, Physical Review A 96 (2017)", note: "Cited from memory. Virtual Z and two-pulse single-qubit gates." },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 13 Dec 2026. Section 4, Lemma 4.1: every 2 × 2 unitary is a phase times Rz(α)·Ry(θ)·Rz(β) for real angles.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, “Efficient Z-gates for quantum computing”, arXiv:1612.00858 (Physical Review A 96, 022330, 2017)", note: "Opened 11 Dec 2026. On superconducting qubits, zero-duration virtual Z gates set by the microwave drive phase, combined with two X(π/2) pulses, give any single-qubit gate.", href: "https://arxiv.org/abs/1612.00858" },
     { label: "QuantumAtlas worked-example check", note: "Angles and merged rotations computed in NumPy on 9 December 2026." },
   ],
 };

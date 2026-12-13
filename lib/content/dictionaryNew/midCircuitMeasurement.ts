@@ -35,7 +35,7 @@ export const midCircuitMeasurement: DictionaryTerm = {
     "Mid-circuit measurement versus weak measurement: mid-circuit measurements are usually strong projective measurements; weak measurements extract partial information with little disturbance.",
     "Mid-circuit measurement versus leakage detection: a leakage check asks whether the qubit left the {|0⟩, |1⟩} subspace, not which basis state it is in, and is used to trigger a reset.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Key uses", value: "Error correction, teleportation, qubit reuse" },
     { label: "Main risks", value: "Spectator dephasing, crosstalk, latency" },
@@ -139,8 +139,8 @@ export const midCircuitMeasurement: DictionaryTerm = {
     { label: "Dictionary: syndrome measurement", href: "/dictionary/syndrome-measurement" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 4.4 (deferred measurement)", note: "Cited from memory." },
-    { label: "A. D. Córcoles et al., “Exploiting dynamic quantum circuits in a quantum algorithm with superconducting qubits”, Physical Review Letters 127 (2021)", note: "Cited from memory." },
+    { label: "R. de Wolf, “Quantum Computing: Lecture Notes”, arXiv:1907.09415", note: "Opened 13 Dec 2026. Chapter 2, Exercise 6: intermediate measurements in a circuit can be avoided by using one extra qubit for each postponed measurement (the deferred-measurement idea).", href: "https://arxiv.org/abs/1907.09415" },
+    { label: "A. D. Córcoles, M. Takita, K. Inoue et al., “Exploiting dynamic quantum circuits in a quantum algorithm with superconducting qubits”, arXiv:2102.01682 (Physical Review Letters 127, 100501, 2021)", note: "Opened 13 Dec 2026. Runs circuits that measure qubits mid-computation and act on the results before the circuit ends, demonstrating an adaptive version of quantum phase estimation on superconducting hardware.", href: "https://arxiv.org/abs/2102.01682" },
     { label: "QuantumAtlas worked-example check", note: "Error-budget numbers computed in NumPy on 9 December 2026; the device numbers are illustrative." },
   ],
 };

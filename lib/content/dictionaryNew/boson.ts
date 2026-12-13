@@ -35,7 +35,7 @@ export const boson: DictionaryTerm = {
     "Thermal versus coherent light: both are bosonic. Thermal light has Bose–Einstein photon-number fluctuations; laser light has Poisson statistics.",
     "Elementary versus composite bosons: photons and gluons are elementary; atoms such as ⁸⁷Rb are composite bosons and behave as bosons only as long as their internal structure is not probed.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Spin", value: "Integer" },
     { label: "Commutation", value: "[a_p, a_q†] = δ_pq" },
@@ -126,8 +126,8 @@ export const boson: DictionaryTerm = {
     { label: "Dictionary: GKP qubit", href: "/dictionary/gkp-qubit" },
   ],
   sources: [
-    { label: "C. K. Hong, Z. Y. Ou and L. Mandel, “Measurement of subpicosecond time intervals between two photons by interference”, Physical Review Letters 59 (1987)", note: "Cited from memory." },
-    { label: "S. Aaronson and A. Arkhipov, “The computational complexity of linear optics” (2011)", note: "Boson sampling and permanents. Cited from memory." },
+    { label: "F. Bouchard, A. Sit, Y. Zhang et al., “Two-photon interference: the Hong–Ou–Mandel effect”, arXiv:2006.09335 (Reports on Progress in Physics, DOI 10.1088/1361-6633/abcd7a)", note: "Opened 13 Dec 2026. Credits Hong, Ou and Mandel with the two-photon interference at a beam splitter; for identical photons the terms with photons leaving by opposite ports cancel, so the coincidence rate dips to zero when they arrive together (Sec. I.B, Fig. 2); generalisations of this interference underlie boson sampling (Sec. VII.B).", href: "https://arxiv.org/abs/2006.09335" },
+    { label: "S. Aaronson and A. Arkhipov, “The computational complexity of linear optics”, arXiv:1011.3245 (2010)", note: "Opened 13 Dec 2026. Identical photons sent through a linear-optical network and counted at the outputs; efficient classical sampling from that distribution would collapse the polynomial hierarchy, and the matrix permanent is central to the argument.", href: "https://arxiv.org/abs/1011.3245" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

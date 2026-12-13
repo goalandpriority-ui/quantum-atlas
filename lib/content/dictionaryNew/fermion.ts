@@ -34,7 +34,7 @@ export const fermion: DictionaryTerm = {
     "Free versus interacting fermions: non-interacting fermion problems reduce to diagonalising an n × n matrix and are easy classically; interacting ones, such as strongly correlated molecules, are where quantum computers are expected to help.",
     "Fermions versus anyons: in two dimensions, exchange can produce any phase (anyons) or even a unitary matrix (non-Abelian anyons). Majorana-based topological qubits rely on the latter.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Spin", value: "Half-integer" },
     { label: "Exchange sign", value: "−1" },
@@ -134,8 +134,8 @@ export const fermion: DictionaryTerm = {
     { label: "Dictionary: topological qubit", href: "/dictionary/topological-qubit" },
   ],
   sources: [
-    { label: "P. Jordan and E. Wigner, “Über das Paulische Äquivalenzverbot”, Zeitschrift für Physik 47 (1928)", note: "Cited from memory." },
-    { label: "S. B. Bravyi and A. Y. Kitaev, “Fermionic quantum computation”, Annals of Physics 298 (2002)", note: "Cited from memory." },
+    { label: "S. Bravyi and A. Kitaev, “Fermionic quantum computation”, arXiv:quant-ph/0003137 (Annals of Physics, DOI 10.1006/aphy.2002.6254)", note: "Opened 13 Dec 2026. Simulating a fermionic gate on m modes with qubit gates costs O(m) in the straightforward encoding; other encodings cut this to O(log m) or a constant.", href: "https://arxiv.org/abs/quant-ph/0003137" },
+    { label: "J. T. Seeley, M. J. Richard and P. J. Love, “The Bravyi–Kitaev transformation for quantum computation of electronic structure”, arXiv:1208.5986 (Journal of Chemical Physics, DOI 10.1063/1.4768229)", note: "Opened 13 Dec 2026. Jordan–Wigner needs O(n) qubit operations per fermionic operation and Bravyi–Kitaev O(log n); worked example: molecular hydrogen in a minimal basis.", href: "https://arxiv.org/abs/1208.5986" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
