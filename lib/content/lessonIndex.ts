@@ -21,6 +21,15 @@ import { chemistryLesson } from "./lessons/quantum-chemistry-introduction";
 import { qaoaLesson } from "./lessons/qaoa-quantum-approximate-optimization";
 import { vqeLesson } from "./lessons/variational-quantum-eigensolver";
 import { qpeLesson } from "./lessons/quantum-phase-estimation";
+import { pauliGatesLesson } from "./lessons/pauli-gates";
+import { hadamardGateLesson } from "./lessons/the-hadamard-gate";
+import { phaseGatesLesson } from "./lessons/phase-gates-s-and-t";
+import { rotationGatesLesson } from "./lessons/rotation-gates";
+import { otherBasesLesson } from "./lessons/measurement-in-other-bases";
+import { cnotControlledLesson } from "./lessons/cnot-and-controlled-gates";
+import { toffoliFredkinLesson } from "./lessons/toffoli-and-fredkin-gates";
+import { cliffordGroupLesson } from "./lessons/the-clifford-group";
+import { bellChshLesson } from "./lessons/bell-states-and-the-chsh-test";
 import type { Metadata } from "next";
 import type { Lesson } from "./lessonTypes";
 import { complexNumbersLesson } from "./lessons/complex-numbers-and-the-unit-circle";
@@ -209,6 +218,15 @@ export const lessons: Record<string, Lesson> = {
   "cost-of-a-quantum-computer": costQcLesson,
   "why-we-need-quantum-computers": whyNeedQcLesson,
   "how-a-quantum-computer-works": howQcWorksLesson,
+  "pauli-gates": pauliGatesLesson,
+  "the-hadamard-gate": hadamardGateLesson,
+  "phase-gates-s-and-t": phaseGatesLesson,
+  "rotation-gates": rotationGatesLesson,
+  "measurement-in-other-bases": otherBasesLesson,
+  "cnot-and-controlled-gates": cnotControlledLesson,
+  "toffoli-and-fredkin-gates": toffoliFredkinLesson,
+  "the-clifford-group": cliffordGroupLesson,
+  "bell-states-and-the-chsh-test": bellChshLesson,
 };
 
 function clip(text: string, max = 155): string {
