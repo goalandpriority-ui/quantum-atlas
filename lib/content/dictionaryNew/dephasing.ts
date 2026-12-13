@@ -35,7 +35,7 @@ export const dephasing: DictionaryTerm = {
     "Dephasing versus measurement: a measurement in the Z basis that nobody reads out has exactly the effect of full dephasing (p = ½).",
     "Dephasing versus leakage: dephasing stays inside the qubit subspace; leakage moves population to levels outside it, such as the second excited state of a transmon, and needs different correction.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Channel", value: "E(ρ) = (1 − p)ρ + p ZρZ" },
     { label: "Effect", value: "ρ₀₁ → (1 − 2p)ρ₀₁; populations unchanged" },
@@ -132,9 +132,9 @@ export const dephasing: DictionaryTerm = {
     { label: "Spin Qubit Lab", href: "/spin-qubit-lab" },
   ],
   sources: [
-    { label: "E. L. Hahn, “Spin echoes”, Physical Review 80 (1950)", note: "Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 8.3 (phase damping)", note: "Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits”, Applied Physics Reviews 6 (2019)", note: "Cited from memory." },
+    { label: "E. L. Hahn, “Spin echoes”, Physical Review 80, 580 (1950)", note: "Opened 12 Dec 2026. Abstract page: pulses applied to spins produce spontaneous echo signals at times set by the pulse sequence.", href: "https://journals.aps.org/pr/abstract/10.1103/PhysRev.80.580" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026, including a 10⁶-sample Monte Carlo check." },
   ],
 };

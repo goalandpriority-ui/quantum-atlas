@@ -7,7 +7,7 @@ export const fiveQubitCode: DictionaryTerm = {
   shortDefinition: "The smallest quantum code that can correct an arbitrary error on any single qubit: five physical qubits encode one logical qubit, with four stabilizers that are cyclic shifts of XZZXI. It is a [[5, 1, 3]] 'perfect' code, but not a CSS code.",
   category: "Error Correction",
   definition: "How few qubits are needed to protect one qubit against any single-qubit error? Each of the n qubits can suffer an X, Y or Z error, giving 3n possible errors plus 'no error', and the syndrome must tell them apart. With n − 1 checks there are 2^{n−1} syndromes, so 2^{n−1} ≥ 3n + 1, which first holds at n = 5. In 1996 two groups (Laflamme, Miquel, Paz and Zurek; and Bennett, DiVincenzo, Smolin and Wootters) found a code that meets this bound exactly. Its four checks mix X and Z on the same check, so it cannot be split into separate bit-flip and phase-flip parts the way CSS codes can. That compactness comes at a price: syndrome circuits need both controlled-X and controlled-Z interactions, and its logical gates are harder to implement fault tolerantly than in the Steane code. It remains the standard example of a perfect code and has been demonstrated on NMR, ion and superconducting devices.",
-  technicalDefinition: "Stabilizer generators: g₁ = XZZXI, g₂ = IXZZX, g₃ = XIXZZ, g₄ = ZXIXZ; the fifth cyclic shift ZZXIX equals g₁g₂g₃g₄, so the code is invariant under cyclic permutation of qubits. Logical operators X̄ = XXXXX and Z̄ = ZZZZZ, with minimum-weight representatives of weight 3, giving distance 3. The 15 single-qubit Pauli errors have 15 distinct non-zero syndromes, saturating the quantum Hamming bound 2^{n−k} ≥ 1 + 3n; the code is non-degenerate at weight 1. It is not CSS: no choice of generators separates into pure X and pure Z checks. It has a transversal logical gate of order 3 that permutes X̄, Ȳ, Z̄ (cited from memory), but no transversal Hadamard or CNOT.",
+  technicalDefinition: "Stabilizer generators: g₁ = XZZXI, g₂ = IXZZX, g₃ = XIXZZ, g₄ = ZXIXZ; the fifth cyclic shift ZZXIX equals g₁g₂g₃g₄, so the code is invariant under cyclic permutation of qubits. Logical operators X̄ = XXXXX and Z̄ = ZZZZZ, with minimum-weight representatives of weight 3, giving distance 3. The 15 single-qubit Pauli errors have 15 distinct non-zero syndromes, saturating the quantum Hamming bound 2^{n−k} ≥ 1 + 3n; the code is non-degenerate at weight 1. It is not CSS: no choice of generators separates into pure X and pure Z checks. Its generators mix X and Z in the same operator, so unlike the Steane code it is not a CSS code.",
   analogy: "A five-member team where each of four referees watches four players with different rules (some check for fouls, some for offside). Every possible single offence by a single player produces a unique pattern of referee whistles, with no pattern wasted. It is efficient, but the referees' rules are complicated.",
   useCases: [
     "Smallest possible single-error-correcting quantum memory",
@@ -35,7 +35,7 @@ export const fiveQubitCode: DictionaryTerm = {
     "Five-qubit code versus surface code: the five-qubit code is a fixed small code; the surface code grows in distance on a grid.",
     "Five-qubit code versus four-qubit [[4, 2, 2]] code: the four-qubit code only detects single errors; five qubits are needed to correct them.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Parameters", value: "[[5, 1, 3]]" },
     { label: "Stabilizers", value: "Cyclic shifts of XZZXI" },
@@ -143,8 +143,8 @@ export const fiveQubitCode: DictionaryTerm = {
     { label: "Dictionary: Steane code", href: "/dictionary/steane-code" },
   ],
   sources: [
-    { label: "R. Laflamme, C. Miquel, J. P. Paz and W. H. Zurek, “Perfect quantum error correcting code”, Physical Review Letters 77 (1996)", note: "Cited from memory." },
-    { label: "C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, “Mixed-state entanglement and quantum error correction”, Physical Review A 54 (1996)", note: "Cited from memory." },
+    { label: "R. Laflamme, C. Miquel, J. P. Paz and W. H. Zurek, “Perfect quantum error correcting code”, arXiv:quant-ph/9602019 (1996)", note: "Opened 12 Dec 2026. Encodes one qubit in five, the minimal number needed to protect against any error on a single qubit.", href: "https://arxiv.org/abs/quant-ph/9602019" },
+    { label: "C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, “Mixed state entanglement and quantum error correction”, arXiv:quant-ph/9604024 (DOI 10.1103/PhysRevA.54.3824)", note: "Opened 13 Dec 2026. Links entanglement purification and quantum codes, gives hashing-based codes with rate 1 − S where S is the error entropy, and presents a simple 5-qubit single-error-correcting code.", href: "https://arxiv.org/abs/quant-ph/9604024" },
     { label: "QuantumAtlas worked-example check", note: "Generator product, syndromes and brute-force distance computed in NumPy on 9 December 2026." },
   ],
 };

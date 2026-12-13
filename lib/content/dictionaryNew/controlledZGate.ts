@@ -35,7 +35,7 @@ export const controlledZGate: DictionaryTerm = {
     "CZ versus ZZ interaction: CZ is what a ZZ interaction produces after the right time plus single-qubit Z corrections; unwanted always-on ZZ is a crosstalk error.",
     "CZ versus Rydberg CZ fidelity limits: in neutral-atom hardware the main CZ errors come from Rydberg-state decay and laser noise, whereas in superconducting hardware they come from leakage to |20⟩ and coupler noise.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Matrix", value: "diag(1, 1, 1, −1)" },
     { label: "Symmetric", value: "Same gate whichever qubit is the control" },
@@ -47,7 +47,7 @@ export const controlledZGate: DictionaryTerm = {
       h: "A phase that creates entanglement",
       p: [
         "CZ only puts a minus sign on |11⟩. On |+⟩|+⟩ = ½(|00⟩ + |01⟩ + |10⟩ + |11⟩) it gives ½(|00⟩ + |01⟩ + |10⟩ − |11⟩), which cannot be written as a product: its Schmidt coefficients are both 1/√2, so it is maximally entangled. This is the two-qubit graph state. Chaining CZs along a line or a grid of |+⟩ qubits gives cluster states, the resource for measurement-based quantum computing.",
-        "Physically, a CZ is a conditional phase. In transmons, a flux pulse brings |11⟩ close to |20⟩; the population goes round a closed loop and returns to |11⟩ with a phase of π, while the other states pick up only single-qubit phases that are removed by virtual Z gates. In neutral atoms, a Rydberg blockade stops both atoms from being excited at once, which again leaves a phase only on |11⟩. The common thread is an energy shift that depends on both qubits.",
+        "Physically, a CZ is a conditional phase. In transmons, a flux pulse brings |11⟩ close to a state with two excitations in one transmon (|20⟩ or |02⟩, depending on labelling); the population goes round a closed loop and returns to |11⟩ with a phase of π, while the other states pick up only single-qubit phases that are removed by virtual Z gates. In neutral atoms, a Rydberg blockade stops both atoms from being excited at once, so one input state misses the phase the others pick up, which is a CZ up to single-qubit relabelling. The common thread is an energy shift that depends on both qubits.",
       ],
       formula: [
         "CZ = diag(1, 1, 1, −1) = (I + Z₁ + Z₂ − Z₁Z₂)/2",
@@ -137,9 +137,9 @@ export const controlledZGate: DictionaryTerm = {
     { label: "Lesson: quantum gates", href: "/learn/quantum-gates" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 4.3", note: "Cited from memory." },
-    { label: "L. DiCarlo et al., “Demonstration of two-qubit algorithms with a superconducting quantum processor”, Nature 460 (2009)", note: "Cited from memory. Conditional-phase gate via |11⟩–|20⟩." },
-    { label: "D. Jaksch et al., “Fast quantum gates for neutral atoms”, Physical Review Letters 85 (2000)", note: "Cited from memory. Rydberg-blockade CZ." },
+    { label: "L. DiCarlo, J. M. Chow, J. M. Gambetta et al., “Demonstration of two-qubit algorithms with a superconducting quantum processor”, arXiv:0903.2030 (Nature, DOI 10.1038/nature08121)", note: "Opened 13 Dec 2026. The conditional-phase gate uses a flux pulse that takes the pair adiabatically close to the avoided crossing between |1,1⟩ and |0,2⟩ and back, so |1,1⟩ picks up an extra phase of an odd multiple of π (main text p. 2, Fig. 2).", href: "https://arxiv.org/abs/0903.2030" },
+    { label: "M. Saffman, T. G. Walker and K. Mølmer, “Quantum information with Rydberg atoms”, arXiv:0909.4777 (Reviews of Modern Physics 82, 2313, 2010)", note: "Opened 13 Dec 2026. Section I.A, Fig. 2: the blockade controlled-phase gate is a π pulse on the control atom, a 2π pulse on the target and a π pulse on the control; when the control is excited, the blockade stops the target's 2π rotation and the phase it would pick up.", href: "https://arxiv.org/abs/0909.4777" },
+    { label: "D. Jaksch, J. I. Cirac, P. Zoller, S. L. Rolston, R. Côté and M. D. Lukin, “Fast quantum gates for neutral atoms”, arXiv:quant-ph/0004038 (DOI 10.1103/PhysRevLett.85.2208)", note: "Opened 13 Dec 2026. Proposes fast two-qubit gates for neutral atoms using the strong dipole–dipole interaction of atoms excited to Rydberg states.", href: "https://arxiv.org/abs/quant-ph/0004038" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

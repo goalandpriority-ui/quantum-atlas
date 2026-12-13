@@ -34,9 +34,9 @@ export const gateTeleportation: DictionaryTerm = {
     "Gate teleportation versus measurement-based computing: MBQC can be seen as a long chain of small gate teleportations through a cluster state.",
     "Gottesman–Chuang CNOT teleportation versus a direct CNOT: the teleported version needs a 4-qubit resource and Pauli corrections, but lets two distant modules share a CNOT without a direct link.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
-    { label: "Proposed by", value: "Gottesman and Chuang, 1999 (cited from memory)" },
+    { label: "Proposed by", value: "Gottesman and Chuang, 1999" },
     { label: "Correction rule", value: "U P U† for Pauli P" },
     { label: "T-gate injection", value: "1 magic state, 1 CNOT, 1 measurement, S half the time" },
     { label: "Works best for", value: "Clifford hierarchy level 3 (T, CCZ, Toffoli)" },
@@ -129,8 +129,9 @@ export const gateTeleportation: DictionaryTerm = {
     { label: "Dictionary: T gate", href: "/dictionary/t-gate" },
   ],
   sources: [
-    { label: "D. Gottesman and I. L. Chuang, “Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations”, Nature 402 (1999)", note: "Cited from memory." },
-    { label: "X. Zhou, D. W. Leung and I. L. Chuang, “Methodology for quantum logic gate construction”, Physical Review A 62 (2000)", note: "Cited from memory." },
+    { label: "D. Gottesman and I. L. Chuang, “Quantum teleportation is a universal computational primitive”, arXiv:quant-ph/9908010 (Nature 402, 390–393, 1999)", note: "Opened 13 Dec 2026. Teleporting qubits through special entangled states performs useful gates, so a quantum computer can be built from single-qubit operations, Bell measurements and GHZ states; gives constructions for fault-tolerant gates.", href: "https://arxiv.org/abs/quant-ph/9908010" },
+    { label: "X. Zhou, D. W. Leung and I. L. Chuang, “Methodology for quantum logic gate constructions”, arXiv:quant-ph/0002039 (DOI 10.1103/PhysRevA.62.052316)", note: "Opened 13 Dec 2026. A teleportation-based building block gives a systematic way to construct encoded gates such as the π/8 and Toffoli gates.", href: "https://arxiv.org/abs/quant-ph/0002039" },
+    { label: "IBM Quantum Learning, Basics of quantum information: Entanglement in action, “Quantum teleportation”", note: "Opened 11 Dec 2026. Teleportation uses one e-bit (a shared Bell pair) and two bits of classical communication, and the e-bit is used up.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation" },
     { label: "QuantumAtlas worked-example check", note: "Injection circuits for T and √T simulated in NumPy on 9 December 2026." },
   ],
 };
