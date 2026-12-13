@@ -34,7 +34,7 @@ export const entanglementEntropy: DictionaryTerm = {
     "Area law versus volume law: area-law states can be stored efficiently as matrix product states with bounded bond dimension; volume-law states need bond dimension exponential in the cut size.",
     "Entanglement entropy versus concurrence: concurrence is specific to two qubits and works for mixed states; entanglement entropy works for any split of any pure state.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "S_A = −Tr ρ_A log₂ ρ_A, pure global state" },
     { label: "Maximum (qubits)", value: "min(n_A, n_B) bits" },
@@ -58,7 +58,7 @@ export const entanglementEntropy: DictionaryTerm = {
     {
       h: "Measuring it in the lab",
       p: [
-        "Von Neumann entropy needs the full spectrum of ρ_A, which needs tomography of region A. The Rényi-2 entropy needs only Tr ρ_A², the purity, and can be measured by preparing two copies of the state and interfering them, or by applying random single-qubit rotations and analysing bit-string correlations. Experiments with cold atoms in optical lattices (two-copy interference) and trapped ions (randomized measurements) have measured Rényi entropies of subsystems and watched them grow after a quench (cited from memory). Because S₂ ≤ S₁, a measured S₂ is a lower bound on the von Neumann entanglement entropy.",
+        "Von Neumann entropy needs the full spectrum of ρ_A, which needs tomography of region A. The Rényi-2 entropy needs only Tr ρ_A², the purity, and can be measured by preparing two copies of the state and interfering them, or by applying random single-qubit rotations and analysing bit-string correlations. Experiments with cold atoms in optical lattices (two-copy interference) and trapped ions (randomized measurements) have measured Rényi entropies of subsystems (Islam et al., 2015; Brydges et al.). Because S₂ ≤ S₁, a measured S₂ is a lower bound on the von Neumann entanglement entropy.",
       ],
     },
     {
@@ -125,9 +125,10 @@ export const entanglementEntropy: DictionaryTerm = {
     { label: "Dictionary: W state", href: "/dictionary/w-state" },
   ],
   sources: [
-    { label: "D. N. Page, “Average entropy of a subsystem”, Physical Review Letters 71 (1993)", note: "Cited from memory." },
-    { label: "M. B. Hastings, “An area law for one-dimensional quantum systems”, J. Stat. Mech. (2007)", note: "Cited from memory." },
-    { label: "R. Islam et al., “Measuring entanglement entropy in a quantum many-body system”, Nature 528 (2015)", note: "Two-copy measurement with cold atoms. Cited from memory." },
+    { label: "D. N. Page, “Average entropy of a subsystem”, arXiv:gr-qc/9305007 (Physical Review Letters, DOI 10.1103/PhysRevLett.71.1291)", note: "Opened 13 Dec 2026. For a random pure state of dimension mn, the average entropy of the smaller subsystem is approximately ln m − m/(2n) for 1 ≪ m ≤ n.", href: "https://arxiv.org/abs/gr-qc/9305007" },
+    { label: "M. B. Hastings, “An area law for one dimensional quantum systems”, arXiv:0705.2024 (J. Stat. Mech. P08024, 2007)", note: "Opened 13 Dec 2026. Proves that ground states of gapped, local one-dimensional systems obey an area law and can be approximated by matrix product states.", href: "https://arxiv.org/abs/0705.2024" },
+    { label: "R. Islam, R. Ma, P. M. Preiss, M. E. Tai, A. Lukin, M. Rispoli and M. Greiner, “Measuring entanglement entropy through the interference of quantum many-body twins”, arXiv:1509.01160 (Nature 528, 77, 2015)", note: "Opened 13 Dec 2026. Interferes two identical copies of a many-body state of ultracold atoms in an optical lattice to measure purity, Rényi entanglement entropy and mutual information.", href: "https://arxiv.org/abs/1509.01160" },
+    { label: "T. Brydges, A. Elben, P. Jurcevic et al., “Probing entanglement entropy via randomized measurements”, arXiv:1806.05747 (Science, DOI 10.1126/science.aau4963)", note: "Opened 13 Dec 2026. Measures the entropy of different parts of a quantum system from statistical correlations between randomised measurements, an approach usable for up to several tens of qubits.", href: "https://arxiv.org/abs/1806.05747" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

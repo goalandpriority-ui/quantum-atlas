@@ -34,7 +34,7 @@ export const eprParadox: DictionaryTerm = {
     "EPR paradox versus EPR steering: the paradox is the argument; steering is its modern, quantitative version, with inequalities that certify the effect from data.",
     "Correlation versus causation: EPR correlations are not caused by one measurement acting on the other; no-signalling holds, and the order of distant measurements does not matter.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Paper", value: "Einstein, Podolsky and Rosen, Physical Review 47 (1935)" },
     { label: "Key assumption", value: "Locality plus a criterion of reality" },
@@ -57,7 +57,7 @@ export const eprParadox: DictionaryTerm = {
     {
       h: "From paradox to experiment",
       p: [
-        "Bell's 1964 paper took EPR's assumptions seriously and asked what correlations a local hidden-variable completion could produce. The answer is bounded by Bell inequalities, and the singlet violates them. Experiments by Freedman and Clauser (1972), Aspect and colleagues (1982) and many others found violations, and in 2015 three groups closed the main loopholes simultaneously. The EPR premise, that local elements of reality underlie the correlations, is therefore not tenable. What remains true from EPR is the observation that started it all: entangled systems have correlations in several incompatible bases at once.",
+        "Bell's 1964 paper took EPR's assumptions seriously and asked what correlations a local hidden-variable completion could produce. The answer is bounded by Bell inequalities, and the singlet violates them. Experiments by Freedman and Clauser (1972), Aspect and colleagues and many others found violations, and in 2015 three groups closed the main loopholes simultaneously. The EPR premise, that local elements of reality underlie the correlations, is therefore not tenable. What remains true from EPR is the observation that started it all: entangled systems have correlations in several incompatible bases at once.",
         "Today EPR-type correlations are a resource. Continuous-variable experiments with two-mode squeezed light demonstrate the original position–momentum version directly. Quantum key distribution protocols such as E91 use the singlet's anticorrelations, and steering-based protocols trust one party's device but not the other's.",
       ],
     },
@@ -96,7 +96,7 @@ export const eprParadox: DictionaryTerm = {
         "Inferred variances: Δ²_inf(x₂) = Δ²_inf(p₂) = 1/cosh 2 = 0.266",
         "Product: 0.266² = 0.0707, well below the Reid bound of 1",
       ],
-      result: "Alice can predict both of Bob's conjugate quadratures far better than Heisenberg's limit would allow for a single system. This is the original EPR paradox, realised in optics labs since Ou, Pereira, Kimble and Peng in 1992 (cited from memory).",
+      result: "Alice can predict both of Bob's conjugate quadratures far better than Heisenberg's limit would allow for a single system. This is the original EPR paradox, realised in optics labs since the first continuous-variable test by Ou et al. in 1992 (Reid et al. review).",
     },
     {
       title: "No signal in the correlations",
@@ -124,9 +124,12 @@ export const eprParadox: DictionaryTerm = {
     { label: "Lesson: quantum interpretations", href: "/learn/quantum-interpretations" },
   ],
   sources: [
-    { label: "A. Einstein, B. Podolsky and N. Rosen, “Can quantum-mechanical description of physical reality be considered complete?”, Physical Review 47 (1935)", note: "Cited from memory." },
-    { label: "J. S. Bell, “On the Einstein Podolsky Rosen paradox”, Physics 1 (1964)", note: "Cited from memory." },
-    { label: "M. D. Reid, “Demonstration of the Einstein–Podolsky–Rosen paradox using nondegenerate parametric amplification”, Physical Review A 40 (1989)", note: "Cited from memory." },
+    { label: "A. Einstein, B. Podolsky and N. Rosen, “Can quantum-mechanical description of physical reality be considered complete?”, Physical Review 47, 777 (1935)", note: "Opened 13 Dec 2026. Abstract page: from a criterion of reality and predictions about one system made by measuring another it interacted with, concludes that the wave-function description is not complete.", href: "https://journals.aps.org/pr/abstract/10.1103/PhysRev.47.777" },
+    { label: "M. D. Reid, P. D. Drummond, E. G. Cavalcanti et al., “The Einstein-Podolsky-Rosen paradox: from concepts to applications”, arXiv:0806.0270 (Reviews of Modern Physics, DOI 10.1103/RevModPhys.81.1727)", note: "Opened 13 Dec 2026. Review covering Bohm's 1951 spin version, Bell's 1964 theorem, Reid's 1989 inferred-variance criterion (product below 1) and the first continuous-variable EPR test by Ou et al. in 1992.", href: "https://arxiv.org/abs/0806.0270" },
+    { label: "Nobel Prize in Physics 2022, popular information", note: "Opened 13 Dec 2026. States that in 1972 John Clauser, with doctoral student Stuart Freedman, showed a result violating a Bell inequality, and describes Alain Aspect's later experiments.", href: "https://www.nobelprize.org/prizes/physics/2022/popular-information/" },
+    { label: "B. Hensen et al., “Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km”, arXiv:1508.05949 (Nature, 2015)", note: "Opened 11 Dec 2026. Closes the detection and locality loopholes and measures S = 2.42 ± 0.20 against the local bound S ≤ 2 over 245 trials.", href: "https://arxiv.org/abs/1508.05949" },
+    { label: "M. Giustina et al., “Significant-loophole-free test of Bell's theorem with entangled photons”, arXiv:1511.03190 (Physical Review Letters 115, 250401, 2015)", note: "Opened 11 Dec 2026. A Bell test that closes the most significant loopholes at the same time; the setup was in a sub-basement of the Hofburg in Vienna.", href: "https://arxiv.org/abs/1511.03190" },
+    { label: "L. K. Shalm et al., “A strong loophole-free test of local realism”, arXiv:1511.03189 (Physical Review Letters 115, 250402, 2015)", note: "Opened 11 Dec 2026. All relevant events are spacelike separated (locality loophole) and high-efficiency detectors remove the need for fair sampling (detection loophole); the lead affiliation is NIST in Boulder, Colorado.", href: "https://arxiv.org/abs/1511.03189" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

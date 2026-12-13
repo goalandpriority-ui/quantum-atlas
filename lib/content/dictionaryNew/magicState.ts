@@ -7,7 +7,7 @@ export const magicState: DictionaryTerm = {
   shortDefinition: "A quantum state that cannot be made with Clifford gates and Pauli measurements alone, and that, when consumed by gate teleportation, lets a Clifford-only machine perform a non-Clifford gate such as T; magic states are the fuel of fault-tolerant universal quantum computing.",
   category: "Gates & Circuits",
   definition: "Error-correcting codes such as the surface code make Clifford gates (H, S, CNOT) relatively easy to protect, but Clifford circuits alone can be simulated efficiently on a classical computer, so they are not enough for quantum advantage. The missing ingredient can be supplied as a state rather than a gate. A magic state, such as |A⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2, is prepared, often noisily, purified by distillation, and then consumed to apply a T gate through a short injection circuit. The name, from Bravyi and Kitaev's 2005 paper, refers to the fact that these states, together with Clifford operations, unlock universal computation. Geometrically, single-qubit magic states sit outside the octahedron formed by the six stabilizer states on the Bloch sphere. How much 'magic' a state contains can be quantified, and it is a central resource in theories of quantum advantage.",
-  technicalDefinition: "Single-qubit stabilizer states are the six Pauli eigenstates; their convex hull is the octahedron |x| + |y| + |z| ≤ 1 in the Bloch ball, and every state inside it is a mixture of stabilizer states. States outside it are magic. Standard choices (Bravyi and Kitaev, 2005, cited from memory) are the H-type state cos(π/8)|0⟩ + sin(π/8)|1⟩, Clifford-equivalent to |A⟩ = T|+⟩ with Bloch vector (1, 1, 0)/√2, and the T-type state with Bloch vector (1, 1, 1)/√3. Multi-qubit magic states include |CCZ⟩ = CCZ|+++⟩, which supplies a Toffoli-class gate in one injection. Measures of magic include stabilizer fidelity (maximum overlap with a stabilizer state), robustness of magic, mana (negativity of the discrete Wigner function, for odd dimensions) and stabilizer Rényi entropies. Stabilizer operations cannot increase these measures, which formalises the idea of magic as a resource.",
+  technicalDefinition: "Single-qubit stabilizer states are the six Pauli eigenstates; their convex hull is the octahedron |x| + |y| + |z| ≤ 1 in the Bloch ball, and every state inside it is a mixture of stabilizer states. States outside it are magic. Standard choices (Bravyi and Kitaev, 2005) are the H-type state cos(π/8)|0⟩ + sin(π/8)|1⟩, Clifford-equivalent to |A⟩ = T|+⟩ with Bloch vector (1, 1, 0)/√2, and the T-type state with Bloch vector (1, 1, 1)/√3. Multi-qubit magic states include |CCZ⟩ = CCZ|+++⟩, which supplies a Toffoli-class gate in one injection. Measures of magic include stabilizer fidelity (maximum overlap with a stabilizer state), robustness of magic, mana (negativity of the discrete Wigner function, for odd dimensions) and stabilizer Rényi entropies. Stabilizer operations cannot increase these measures, which formalises the idea of magic as a resource.",
   analogy: "Think of a kitchen that can only fry, boil and chop (Clifford operations). Those skills alone cannot make a cake. A cake mix bought in (a magic state) makes the cake possible with the same skills. The mix has to be good quality, which is what distillation ensures.",
   useCases: [
     "Implementing T gates fault-tolerantly by injection",
@@ -36,9 +36,9 @@ export const magicState: DictionaryTerm = {
     "Magic versus coherence: coherence depends on a chosen basis; magic is defined relative to the whole set of stabilizer states and survives any change of Pauli basis.",
     "Magic-state injection versus code switching or transversal non-Clifford gates: some codes (such as 3D colour codes) allow a transversal T gate, avoiding magic states at the cost of other gates becoming hard.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
-    { label: "Named by", value: "Bravyi and Kitaev, 2005 (cited from memory)" },
+    { label: "Named by", value: "Bravyi and Kitaev, 2005" },
     { label: "|A⟩ = T|+⟩ Bloch vector", value: "(0.707, 0.707, 0)" },
     { label: "Stabilizer octahedron", value: "|x| + |y| + |z| ≤ 1" },
     { label: "Max stabilizer fidelity of |A⟩", value: "cos²(π/8) = 0.854" },
@@ -130,8 +130,8 @@ export const magicState: DictionaryTerm = {
     { label: "Dictionary: Clifford group", href: "/dictionary/clifford-group" },
   ],
   sources: [
-    { label: "S. Bravyi and A. Kitaev, “Universal quantum computation with ideal Clifford gates and noisy ancillas”, Physical Review A 71 (2005)", note: "Cited from memory." },
-    { label: "V. Veitch, S. A. H. Mousavian, D. Gottesman and J. Emerson, “The resource theory of stabilizer quantum computation”, New Journal of Physics 16 (2014)", note: "Cited from memory." },
+    { label: "S. Bravyi and A. Kitaev, “Universal quantum computation with ideal Clifford gates and noisy ancillas”, arXiv:quant-ph/0403025 (Physical Review A 71, 022316, 2005)", note: "Opened 13 Dec 2026. Defines |H⟩ = cos(π/8)|0⟩ + sin(π/8)|1⟩ and |T⟩ with Bloch vector (1,1,1)/√3, names them magic states, and gives distillation thresholds near 0.927 and 0.910 in fidelity, with output errors about 35ε³ and 5ε².", href: "https://arxiv.org/abs/quant-ph/0403025" },
+    { label: "V. Veitch, S. A. H. Mousavian, D. Gottesman and J. Emerson, “The resource theory of stabilizer computation”, arXiv:1307.7171 (New Journal of Physics 16, 013009, 2014)", note: "Opened 13 Dec 2026. Treats magic as a resource, defines two measures of it, and uses them to bound the efficiency of magic-state distillation.", href: "https://arxiv.org/abs/1307.7171" },
     { label: "QuantumAtlas worked-example check", note: "Fidelities, Bloch vectors and noise thresholds computed in NumPy on 9 December 2026." },
   ],
 };

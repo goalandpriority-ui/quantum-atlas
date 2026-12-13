@@ -34,7 +34,7 @@ export const kakDecomposition: DictionaryTerm = {
     "CNOT count versus √iSWAP count: in √iSWAP units, almost all two-qubit gates need at most three, and many common ones two.",
     "KAK versus general n-qubit synthesis: for three or more qubits there is no comparably simple canonical form, and optimal synthesis is much harder.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Form", value: "(A₁⊗A₂) exp(i(c₁XX + c₂YY + c₃ZZ)) (B₁⊗B₂)" },
     { label: "CNOT, CZ", value: "(π/4, 0, 0)" },
@@ -141,10 +141,12 @@ export const kakDecomposition: DictionaryTerm = {
     { label: "Dictionary: iSWAP gate", href: "/dictionary/iswap-gate" },
   ],
   sources: [
-    { label: "N. Khaneja and S. J. Glaser, “Cartan decomposition of SU(2ⁿ) and control of spin systems”, Chemical Physics 267 (2001)", note: "Cited from memory." },
-    { label: "B. Kraus and J. I. Cirac, “Optimal creation of entanglement using a two-qubit gate”, Physical Review A 63 (2001)", note: "Cited from memory." },
-    { label: "Yu. Makhlin, “Nonlocal properties of two-qubit gates and mixed states”, Quantum Information Processing 1 (2002)", note: "Cited from memory." },
-    { label: "V. V. Shende, I. L. Markov and S. S. Bullock, “Minimal universal two-qubit controlled-NOT-based circuits”, Physical Review A 69 (2004)", note: "Cited from memory." },
+    { label: "N. Khaneja and S. J. Glaser, “Cartan decomposition of SU(2ⁿ), constructive controllability of spin systems and universal quantum computing”, arXiv:quant-ph/0010100", note: "Opened 13 Dec 2026. Builds any n-qubit unitary from one- and two-qubit operations by repeated Cartan decompositions of SU(2ⁿ).", href: "https://arxiv.org/abs/quant-ph/0010100" },
+    { label: "B. Kraus and J. I. Cirac, “Optimal creation of entanglement using a two-qubit gate”, arXiv:quant-ph/0011050 (DOI 10.1103/PhysRevA.63.062309)", note: "Opened 13 Dec 2026. Decomposes any two-qubit gate into local unitaries around a nonlocal core with three parameters, taken in the range π/4 ≥ α_x ≥ α_y ≥ α_z ≥ 0.", href: "https://arxiv.org/abs/quant-ph/0011050" },
+    { label: "Yu. Makhlin, “Nonlocal properties of two-qubit gates and mixed states and optimization of quantum computations”, arXiv:quant-ph/0002045 (DOI 10.1023/A:1022144002391)", note: "Opened 13 Dec 2026. Gives a complete set of 3 real polynomial invariants of two-qubit gates under single-qubit operations.", href: "https://arxiv.org/abs/quant-ph/0002045" },
+    { label: "J. Zhang, J. Vala, S. Sastry and K. B. Whaley, “Geometric theory of nonlocal two-qubit operations”, arXiv:quant-ph/0209120 (DOI 10.1103/PhysRevA.67.042313)", note: "Opened 13 Dec 2026. Shows that local equivalence classes of two-qubit gates correspond one-to-one to points in a tetrahedron, and derives the local invariants.", href: "https://arxiv.org/abs/quant-ph/0209120" },
+    { label: "V. V. Shende, I. L. Markov and S. S. Bullock, “Minimal universal two-qubit quantum circuits”, arXiv:quant-ph/0308033 (DOI 10.1103/PhysRevA.69.062321)", note: "Opened 13 Dec 2026. Fifteen rotations and three CNOTs suffice for any two-qubit operator, and almost all two-qubit operators need at least three CNOTs.", href: "https://arxiv.org/abs/quant-ph/0308033" },
+    { label: "G. Vidal and C. M. Dawson, “A universal quantum circuit for two-qubit transformations with three CNOT gates”, arXiv:quant-ph/0307177", note: "Opened 13 Dec 2026. Theorem 2: a two-qubit gate can be done with two CNOTs if and only if the third canonical coefficient is zero.", href: "https://arxiv.org/abs/quant-ph/0307177" },
     { label: "QuantumAtlas worked-example check", note: "Makhlin invariants computed in NumPy on 9 December 2026." },
   ],
 };
