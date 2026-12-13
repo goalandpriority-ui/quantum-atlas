@@ -1,6 +1,7 @@
 import type { FrameworkGuide } from "@/lib/content/frameworkGuides/types";
 import { cirqGuide } from "@/lib/content/frameworkGuides/cirq";
 import { pennylaneGuide } from "@/lib/content/frameworkGuides/pennylane";
+import { qsharpGuide } from "@/lib/content/frameworkGuides/qsharp";
 import { qiskitGuide } from "@/lib/content/frameworkGuides/qiskit";
 
 // In-depth guides, keyed by framework slug. A framework without an entry
@@ -9,4 +10,5 @@ export const frameworkGuides: Record<string, FrameworkGuide> = {
   qiskit: qiskitGuide,
   cirq: cirqGuide,
   pennylane: pennylaneGuide,
+  "q-sharp": qsharpGuide,
 };
