@@ -34,7 +34,7 @@ export const amplitudeDamping: DictionaryTerm = {
     "Zero-temperature versus generalised amplitude damping: at finite temperature the qubit relaxes to a thermal state with a small excited population, not to |0⟩.",
     "T1 versus T2: amplitude damping alone gives T2 = 2T1, because the coherence factor is √(1 − γ) = e^{−t/(2T1)}.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Kraus operators", value: "K₀ = diag(1, √(1−γ)), K₁ = √γ |0⟩⟨1|" },
     { label: "Population", value: "ρ₁₁ → (1 − γ)ρ₁₁" },
@@ -148,8 +148,8 @@ export const amplitudeDamping: DictionaryTerm = {
     { label: "Photonic Lab", href: "/photonic-lab" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 8.3 (amplitude damping)", note: "Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits”, Applied Physics Reviews 6 (2019)", note: "Cited from memory." },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

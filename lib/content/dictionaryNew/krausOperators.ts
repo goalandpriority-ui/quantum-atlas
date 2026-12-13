@@ -34,7 +34,7 @@ export const krausOperators: DictionaryTerm = {
     "Kraus form versus Lindblad equation: the Lindblad master equation describes continuous-time noise with jump operators; integrating it over a time step gives a channel, which can then be written with Kraus operators.",
     "Kraus form versus Pauli transfer matrix: the PTM is a real matrix acting on Pauli expectation values; it is convenient for composing channels and for Pauli-based benchmarking.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Channel", value: "E(ρ) = Σ K_i ρ K_i†" },
     { label: "Trace preservation", value: "Σ K_i†K_i = I" },
@@ -133,8 +133,8 @@ export const krausOperators: DictionaryTerm = {
     { label: "Dictionary: T1 and T2 times", href: "/dictionary/t1-t2-times" },
   ],
   sources: [
-    { label: "K. Kraus, States, Effects, and Operations (1983)", note: "Operator-sum representation. Cited from memory." },
-    { label: "M.-D. Choi, “Completely positive linear maps on complex matrices”, Linear Algebra and its Applications 10 (1975)", note: "Kraus form exists exactly for completely positive maps. Cited from memory." },
+    { label: "M. Jiang, S. Luo and S. Fu, “Channel-state duality”, Physical Review A 87, 022310 (2013), accepted manuscript", note: "Opened 13 Dec 2026. Defines the Choi operator Σᵢⱼ eᵢⱼ ⊗ X(eᵢⱼ) of a linear map, states that the map is completely positive if and only if this operator is positive, which yields the Kraus form Σ Xⱼ A Xⱼ†, and contrasts it with Jamiołkowski's original correspondence, related by a partial transpose.", href: "https://link.aps.org/accepted/10.1103/PhysRevA.87.022310" },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

@@ -34,7 +34,7 @@ export const mixedState: DictionaryTerm = {
     "Mixed state versus classical probability distribution: a diagonal density matrix behaves like a classical distribution; off-diagonal entries (coherences) have no classical counterpart.",
     "Slightly mixed versus maximally mixed: a state with purity 0.99 is close to pure and still useful; I/d gives uniformly random results in every basis and carries no information.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Test", value: "Tr(ρ²) < 1" },
     { label: "Most mixed state", value: "I/d, purity 1/d" },
@@ -129,8 +129,8 @@ export const mixedState: DictionaryTerm = {
     { label: "Dictionary: decoherence", href: "/dictionary/decoherence" },
   ],
   sources: [
-    { label: "L. P. Hughston, R. Jozsa and W. K. Wootters, “A complete classification of quantum ensembles having a given density matrix”, Physics Letters A 183 (1993)", note: "Ensembles giving the same density matrix. Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), section 2.4", note: "Density operators and mixed states. Cited from memory." },
+    { label: "K. A. Kirkpatrick, “The Schrödinger–HJW theorem”, arXiv:quant-ph/0305068", note: "Opened 13 Dec 2026. Any two ensembles giving the same density matrix are related by a unitary on an ancilla that purifies it; the result goes back to Schrödinger (1936) and was rediscovered by Hughston, Jozsa and Wootters (1993).", href: "https://arxiv.org/abs/quant-ph/0305068" },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Density matrix basics”", note: "Opened 11 Dec 2026. Diagonal entries are the probabilities of a standard basis measurement; off-diagonal entries describe superposition and relative phase; pure states are ρ = |ψ⟩⟨ψ|.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026. The thermal-state figure uses illustrative device values." },
   ],
 };
