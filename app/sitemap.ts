@@ -15,7 +15,6 @@ import { guides as blochGuides } from "@/lib/content/blochGuides";
 import { guides as shorGuides } from "@/lib/content/shorGuides";
 import { guides as bb84Guides } from "@/lib/content/bb84Guides";
 import { guides as ecGuides } from "@/lib/content/errorCorrectionGuides";
-import { guides as teleportGuides } from "@/lib/content/teleportGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { guides as variationalGuides } from "@/lib/content/variationalGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
@@ -75,7 +74,6 @@ import { guides as lab_shorResourceGuides } from "@/lib/content/shorResourceGuid
 import { guides as lab_spinGuides } from "@/lib/content/spinGuides";
 import { guides as lab_stabilizerGuides } from "@/lib/content/stabilizerGuides";
 import { guides as lab_surfaceGuides } from "@/lib/content/surfaceGuides";
-import { guides as lab_teleportGuides } from "@/lib/content/teleportGuides";
 import { guides as lab_tomoGuides } from "@/lib/content/tomoGuides";
 import { guides as lab_transmonGuides } from "@/lib/content/transmonGuides";
 import { guides as lab_trappedIonGuides } from "@/lib/content/trappedIonGuides";
@@ -120,7 +118,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/quantum-kernel-lab": lab_qkernelGuides,
   "/quantum-metrology-lab": lab_metrologyGuides,
   "/quantum-random-number-lab": lab_qrngGuides,
-  "/quantum-teleportation-lab": lab_teleportGuides,
   "/quantum-volume-lab": lab_qvGuides,
   "/quantum-walk-lab": lab_walkGuides,
   "/random-circuit-sampling-lab": lab_rcsGuides,
@@ -328,13 +325,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const teleportPages = teleportGuides.map((g) => ({
-    url: `${BASE_URL}/quantum-teleportation-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const converterPages = converterGuides.map((g) => ({
     url: `${BASE_URL}/quantum-circuit-converter/${g.slug}`,
     lastModified: now,
@@ -498,7 +488,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...shorPages,
     ...bb84Pages,
     ...ecPages,
-    ...teleportPages,
     ...converterPages,
     ...variationalPages,
     ...oraclePages,
