@@ -34,7 +34,7 @@ export const purity: DictionaryTerm = {
     "Purity versus linear entropy: they carry the same information. Linear entropy 1 − γ is zero for pure states and grows with mixing, which some authors find more natural.",
     "Global versus reduced purity: for a pure two-part state, the reduced purities of the two parts are always equal, and they measure entanglement. For a mixed global state they need not be equal.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Formula", value: "γ = Tr(ρ²) = Σ λ_i²" },
     { label: "Range", value: "1/d ≤ γ ≤ 1" },
@@ -59,7 +59,7 @@ export const purity: DictionaryTerm = {
     {
       h: "Purity in experiments",
       p: [
-        "For a few qubits, purity is computed directly from a tomographically reconstructed ρ. For larger systems, full tomography is too expensive, and experiments use randomized measurements: apply random single-qubit rotations, measure in the computational basis, and combine the bit-string statistics. The second-order Rényi entropy, and hence the purity, of subsystems can be read off this way. Trapped-ion experiments around 2019 used this method to watch entanglement grow in a chain of ions (cited from memory). The classical-shadow framework turns the same data into estimates of many properties at once.",
+        "For a few qubits, purity is computed directly from a tomographically reconstructed ρ. For larger systems, full tomography is too expensive, and experiments use randomized measurements: apply random single-qubit rotations, measure in the computational basis, and combine the bit-string statistics. The second-order Rényi entropy, and hence the purity, of subsystems can be read off this way. A 2019 trapped-ion experiment used this method to measure the entropy of different parts of a many-qubit state. The classical-shadow framework turns the same data into estimates of many properties at once.",
         "Purity is also a quick health check for simulations. If a noise model is applied and purity stays at exactly 1, the model has not actually included any non-unitary noise.",
       ],
     },
@@ -86,7 +86,7 @@ export const purity: DictionaryTerm = {
         "γ = 0.925² + 3 × 0.025² = 0.8556 + 0.0019 = 0.8575",
         "Each qubit alone: ρ_A = I/2 whatever the mixing, so γ_A = 0.5",
       ],
-      result: "The pair (0.8575) is purer than either of its parts (0.5). For every separable (unentangled) state the whole is at most as pure as each part, Tr(ρ_A²) ≥ Tr(ρ_AB²), a consequence of the Nielsen–Kempe majorization result (cited from memory). Since 0.5 < 0.8575, this noisy Bell pair is certainly entangled.",
+      result: "The pair (0.8575) is purer than either of its parts (0.5). For every separable (unentangled) state the whole is at most as pure as each part, Tr(ρ_A²) ≥ Tr(ρ_AB²), a consequence of the Nielsen–Kempe majorization result, because purity can only fall under majorization. Since 0.5 < 0.8575, this noisy Bell pair is certainly entangled.",
     },
     {
       title: "Estimating purity with a swap test",
@@ -126,8 +126,10 @@ export const purity: DictionaryTerm = {
     { label: "Dictionary: classical shadow", href: "/dictionary/classical-shadow" },
   ],
   sources: [
+    { label: "T. Brydges, A. Elben, P. Jurcevic et al., “Probing entanglement entropy via randomized measurements”, arXiv:1806.05747 (Science, DOI 10.1126/science.aau4963)", note: "Opened 13 Dec 2026. Measures the entropy of different parts of a quantum system from statistical correlations between randomised measurements, an approach usable for up to several tens of qubits.", href: "https://arxiv.org/abs/1806.05747" },
+    { label: "M. A. Nielsen and J. Kempe, “Separable states are more disordered globally than locally”, arXiv:quant-ph/0011117 (DOI 10.1103/PhysRevLett.86.5184)", note: "Opened 13 Dec 2026. For separable states the spectrum of the whole state is majorized by the spectrum of each part, a necessary condition for separability.", href: "https://arxiv.org/abs/quant-ph/0011117" },
+    { label: "IBM Quantum Learning, General formulation of quantum information: Density matrices, “Density matrix basics”", note: "Opened 11 Dec 2026. Diagonal entries are the probabilities of a standard basis measurement; off-diagonal entries describe superposition and relative phase; pure states are ρ = |ψ⟩⟨ψ|.", href: "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics" },
     { label: "H.-Y. Huang, R. Kueng and J. Preskill, “Predicting many properties of a quantum system from very few measurements” (2020)", note: "", href: "/research/huang-classical-shadows-2020" },
-    { label: "T. Brydges et al., “Probing Rényi entanglement entropy via randomized measurements”, Science (2019)", note: "Purity from randomized measurements on trapped ions. Cited from memory." },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

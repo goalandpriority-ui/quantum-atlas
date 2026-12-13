@@ -34,7 +34,7 @@ export const orthonormalBasis: DictionaryTerm = {
       "Product bases versus entangled bases: the computational basis of two qubits is made of product states; the Bell basis is made entirely of entangled states. Both are orthonormal and complete, and a unitary (CNOT then Hadamard) converts one into the other.",
       "Mutually unbiased versus merely different: two bases can differ without being unbiased. The Z basis and a basis tilted by 30° are different, but outcomes are far from random, so such a pair is useless for BB84-style security."
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Orthonormal", value: "⟨e_j|e_k⟩ = 1 if j = k, else 0" },
     { label: "Complete", value: "Σ |e_k⟩⟨e_k| = I" },
@@ -71,7 +71,7 @@ export const orthonormalBasis: DictionaryTerm = {
     {
       h: "Mutually unbiased bases",
       p: [
-        "Two orthonormal bases are mutually unbiased when every vector of one has the same overlap with every vector of the other: |⟨e_j|f_k⟩|² = 1/d. Then a state that is certain in one basis gives completely random results in the other. The Z, X and Y bases of a qubit are mutually unbiased in pairs. This property is the engine of BB84 quantum key distribution, which uses two of them, and of efficient state tomography, which uses all three. In dimension d there can be at most d + 1 mutually unbiased bases, and that maximum is reached when d is a prime power (cited from memory).",
+        "Two orthonormal bases are mutually unbiased when every vector of one has the same overlap with every vector of the other: |⟨e_j|f_k⟩|² = 1/d. Then a state that is certain in one basis gives completely random results in the other. The Z, X and Y bases of a qubit are mutually unbiased in pairs. This property is the engine of BB84 quantum key distribution, which uses two of them, and of efficient state tomography, which uses all three. In dimension d a complete set has d + 1 mutually unbiased bases; such sets are known when d is a prime power, but none is known for d = 6 (Durt et al., 2010).",
       ],
     },
     {"h": "Measuring in any basis on real hardware", "p": ["Hardware usually measures only in the computational basis. To measure in another orthonormal basis {|e_k⟩}, apply the unitary U† that maps each |e_k⟩ to the computational state |k⟩, then measure normally. The outcome k means “found in |e_k⟩”. For the X basis U† is a Hadamard; for the Y basis it is S† followed by a Hadamard; for the Bell basis it is a CNOT followed by a Hadamard on the first qubit.", "The rotation costs gates and therefore adds error, and a mistake in the rotation is indistinguishable from a different state. Measurement-basis rotations are often the last gates in a circuit, and their errors are included in what experiments report as readout or SPAM error."]},
@@ -135,8 +135,8 @@ export const orthonormalBasis: DictionaryTerm = {
     { label: "Dictionary: Bell state", href: "/dictionary/bell-state" },
   ],
   sources: [
-    { label: "W. K. Wootters and B. D. Fields, “Optimal state-determination by mutually unbiased measurements” (1989)", note: "Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (2000), chapter 2", note: "Cited from memory." },
+    { label: "T. Durt, B.-G. Englert, I. Bengtsson and K. Życzkowski, “On mutually unbiased bases”, arXiv:1004.3348 (DOI 10.1142/S0219749910006502)", note: "Opened 13 Dec 2026. Review: maximal sets of N + 1 mutually unbiased bases are known in prime-power dimensions, while none is known for composite dimensions such as 6, 10 and 12.", href: "https://arxiv.org/abs/1004.3348" },
+    { label: "S. Axler, Linear Algebra Done Right, fourth edition (Springer, 2024; open access)", note: "Opened 12 Dec 2026. The book's site describes it as open access under a Creative Commons licence and says its treatment of inner product spaces leads to the finite-dimensional spectral theorem and its consequences, such as the singular value decomposition.", href: "https://linear.axler.net/" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

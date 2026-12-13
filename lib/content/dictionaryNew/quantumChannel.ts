@@ -34,7 +34,7 @@ export const quantumChannel: DictionaryTerm = {
     "Unital versus non-unital: Pauli and depolarising channels are unital and send I/2 to itself; amplitude damping is non-unital and pushes every state towards |0⟩.",
     "Classical versus quantum channel: a classical channel is a matrix of transition probabilities; a quantum channel also acts on coherences and on entanglement with other systems.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "Completely positive, trace-preserving linear map" },
     { label: "Representations", value: "Kraus, Choi matrix, Stinespring, Pauli transfer matrix" },
@@ -126,9 +126,10 @@ export const quantumChannel: DictionaryTerm = {
     { label: "Dictionary: decoherence", href: "/dictionary/decoherence" },
   ],
   sources: [
-    { label: "W. F. Stinespring, “Positive functions on C*-algebras”, Proc. AMS 6 (1955)", note: "Dilation theorem. Cited from memory." },
-    { label: "M. Horodecki, P. W. Shor and M. B. Ruskai, “Entanglement breaking channels”, Rev. Math. Phys. 15 (2003)", note: "Cited from memory." },
-    { label: "M. A. Nielsen, “A simple formula for the average gate fidelity of a quantum dynamical operation”, Physics Letters A 303 (2002)", note: "F_avg = (dF_pro + 1)/(d + 1). Cited from memory." },
+    { label: "D. Kretschmann, D. Schlingemann and R. F. Werner, “The information-disturbance tradeoff and the continuity of Stinespring's representation”, arXiv:quant-ph/0605009 (2006)", note: "Opened 13 Dec 2026. The abstract calls Stinespring's dilation theorem the basic structure theorem for quantum channels: any channel arises from a unitary evolution on a larger system. The paper proves that channels close in cb-norm have unitary dilations close in operator norm.", href: "https://arxiv.org/abs/quant-ph/0605009" },
+    { label: "M. Horodecki, P. W. Shor and M. B. Ruskai, “General entanglement breaking channels”, arXiv:quant-ph/0302031 (Reviews in Mathematical Physics 15, 629, 2003)", note: "Opened 13 Dec 2026. Studies channels that leave any entangled input separable when applied to one half, with their canonical form and equivalent characterisations.", href: "https://arxiv.org/abs/quant-ph/0302031" },
+    { label: "M. A. Nielsen, “A simple formula for the average gate fidelity of a quantum dynamical operation”, arXiv:quant-ph/0205035 (Physics Letters A 303, 249, 2002)", note: "Opened 12 Dec 2026. Eq. (3), due to the Horodeckis: F_avg = (d·F_e + 1)/(d + 1).", href: "https://arxiv.org/abs/quant-ph/0205035" },
+    { label: "Y.-Z. You, PHYS 130B lecture notes, “Quantum channels” (section 6.3.3)", note: "Opened 13 Dec 2026. Every physical channel has a Kraus (operator-sum) form, with the completeness relation ensuring trace preservation; amplitude damping has two Kraus operators with decay probability γ = 1 − e^(−t/T₁); phase damping removes coherences and keeps populations; the depolarising channel replaces the state with the maximally mixed state with probability p.", href: "https://everettyou.github.io/teaching/PHYS130B/notes/ch6_quantum-foundations/6-3-3-quantum-channels.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

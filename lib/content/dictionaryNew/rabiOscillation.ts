@@ -35,7 +35,7 @@ export const rabiOscillation: DictionaryTerm = {
     "Rabi oscillations versus Rabi splitting: vacuum Rabi splitting is the energy splitting of a qubit strongly coupled to a cavity, related but not the same experiment.",
     "Rabi oscillation versus Rabi model: the Rabi model is the Hamiltonian of a two-level system coupled to a quantised oscillator, including terms the rotating-wave approximation drops; Rabi oscillations are the dynamics under a classical drive.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Resonant population", value: "P₁(t) = sin²(Ωt/2)" },
     { label: "Detuned", value: "P₁ = (Ω²/Ω′²) sin²(Ω′t/2), Ω′ = √(Ω² + Δ²)" },
@@ -54,19 +54,6 @@ export const rabiOscillation: DictionaryTerm = {
         "P₁(t) = (Ω²/(Ω² + Δ²)) sin²(√(Ω² + Δ²) t / 2)",
         "θ = ∫ Ω(t) dt  (pulse area)",
       ],
-    },
-    {
-      h: "Typical Rabi frequencies (order of magnitude)",
-      table: {
-        head: ["Platform", "Drive", "Typical π-pulse time"],
-        rows: [
-          ["Superconducting transmon", "Microwave, 4–8 GHz", "Tens of ns"],
-          ["Trapped ion", "Laser or microwave", "Microseconds"],
-          ["Electron spin qubit", "ESR or EDSR", "Tens of ns to µs"],
-          ["NMR nuclear spin", "Radio frequency", "Microseconds to ms"],
-        ],
-        caption: "Ranges given from general knowledge (cited from memory); they vary widely between labs.",
-      },
     },
   ],
   workedExamples: [
@@ -129,8 +116,8 @@ export const rabiOscillation: DictionaryTerm = {
     { label: "Dictionary: pulse-level control", href: "/dictionary/pulse-level-control" },
   ],
   sources: [
-    { label: "I. I. Rabi, “Space quantization in a gyrating magnetic field”, Physical Review 51 (1937)", note: "Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits”, Applied Physics Reviews 6 (2019)", note: "Cited from memory." },
+    { label: "D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, “Efficient Z-gates for quantum computing”, arXiv:1612.00858 (Physical Review A 96, 022330, 2017)", note: "Opened 11 Dec 2026. On superconducting qubits, zero-duration virtual Z gates set by the microwave drive phase, combined with two X(π/2) pulses, give any single-qubit gate.", href: "https://arxiv.org/abs/1612.00858" },
+    { label: "D. Leibfried, R. Blatt, C. Monroe and D. Wineland, “Quantum dynamics of single trapped ions”, Reviews of Modern Physics 75, 281 (2003), NIST copy", note: "Opened 13 Dec 2026. Sec. III.B.1 defines the Lamb–Dicke parameter η = k x₀ with x₀ = √(ħ/2mν), the ground-state extent of the ion's motion; Sec. III.B.3 states the Lamb–Dicke condition that η times the rms of (a + a†) stays much less than 1.", href: "https://www.nist.gov/document/rmp1pdf" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
