@@ -35,10 +35,10 @@ export const shorCode: DictionaryTerm = {
     "Shor code versus surface code: both have weight-limited checks, but the surface code's checks are all weight 4 and local on a grid, and its distance can grow.",
     "Shor code versus Bacon–Shor code: Bacon–Shor keeps Shor's layout but treats some degrees of freedom as gauge, so syndromes come from weight-2 measurements.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Parameters", value: "[[9, 1, 3]]" },
-    { label: "Proposed", value: "P. W. Shor, 1995 (cited from memory)" },
+    { label: "Proposed", value: "P. W. Shor, 1995" },
     { label: "Checks", value: "Six weight-2 Z checks, two weight-6 X checks" },
     { label: "Minimum-weight logicals", value: "X̄ = Z₁Z₄Z₇, Z̄ = X₁X₂X₃" },
   ],
@@ -127,7 +127,7 @@ export const shorCode: DictionaryTerm = {
     { label: "Dictionary: phase-flip code", href: "/dictionary/phase-flip-code" },
   ],
   sources: [
-    { label: "P. W. Shor, “Scheme for reducing decoherence in quantum computer memory”, Physical Review A 52 (1995)", note: "Cited from memory." },
+    { label: "P. W. Shor, “Scheme for reducing decoherence in quantum computer memory”, Physical Review A 52, R2493 (1995)", note: "Opened 13 Dec 2026. Abstract page: published 1 October 1995; reduces decoherence of stored qubits, assuming it acts independently on each qubit, with a quantum analogue of error-correcting codes.", href: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.52.R2493" },
     { label: "QuantumAtlas Quantum Error Correction Lab guide “Phase flips and the Shor code”", note: "Site's own simulation; gives the 117-of-324 two-qubit failure count not repeated here." },
     { label: "QuantumAtlas worked-example check", note: "Code space, failure probabilities and gate counts computed in NumPy on 9 December 2026." },
   ],

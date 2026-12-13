@@ -7,7 +7,7 @@ export const tCount: DictionaryTerm = {
   shortDefinition: "The number of T (and T†) gates in a Clifford+T circuit; because T gates are by far the most expensive operation on error-corrected hardware, T-count (and T-depth) is the main cost measure for fault-tolerant algorithms.",
   category: "Gates & Circuits",
   definition: "In a surface-code quantum computer, Clifford gates such as H, S and CNOT can be done with relatively cheap techniques. The T gate cannot: it needs a magic state, produced noisily and then purified in a distillation factory that may occupy many physical qubits and take many code cycles. That makes the number of T gates the dominant cost of most fault-tolerant algorithms. Resource estimates for factoring, chemistry and simulation therefore quote T-counts (often 10⁸ to 10¹⁰) along with logical qubit counts. Reducing T-count is an active area: better decompositions of Toffoli gates, rotation synthesis, phase-polynomial optimisation and ancilla-based tricks can cut T-counts by large factors.",
-  technicalDefinition: "For a circuit over {Clifford, T}, the T-count is the number of T and T† gates; T-depth is the number of layers containing T gates when commuting gates are parallelised. Exact results (cited from memory): the doubly controlled Z (CCZ) and Toffoli need T-count 7 without ancillas; with one ancilla and measurement-based uncomputation, a Toffoli costs 4 T gates; a logical AND whose uncomputation uses measurement costs 4 T gates and 0 T for uncomputation. Diagonal Clifford+T circuits correspond to phase polynomials: a circuit applies e^{i(π/4)f(x)} with f a sum of parities, and minimising T-count becomes a coding-theory problem. An arbitrary z-rotation at accuracy ε needs about 3 log₂(1/ε) T gates.",
+  technicalDefinition: "For a circuit over {Clifford, T}, the T-count is the number of T and T† gates; T-depth is the number of layers containing T gates when commuting gates are parallelised. Known results: conventional Toffoli circuits use 7 T gates, and a T-depth of 3 is achievable (Amy et al.); with Clifford operations and an ancilla, a Toffoli can be built from 4 T gates (Jones); a temporary logical AND costs 4 T gates to compute and 0 to uncompute (Gidney). Diagonal Clifford+T circuits correspond to phase polynomials: a circuit applies e^{i(π/4)f(x)} with f a sum of parities, and minimising T-count becomes a coding-theory problem. An arbitrary z-rotation at accuracy ε needs about 3 log₂(1/ε) T gates.",
   analogy: "Picture a factory where most parts are stamped out cheaply, but one special part must be hand-crafted and quality-checked. The price of the final product is set almost entirely by how many of those special parts it uses. T gates are the special parts.",
   useCases: [
     "Resource estimation for fault-tolerant algorithms",
@@ -34,7 +34,7 @@ export const tCount: DictionaryTerm = {
     "T-count versus Toffoli count: many estimates quote Toffoli or AND counts instead, converting at 4 or 7 T per Toffoli depending on the construction.",
     "Magic-state cost versus other non-Clifford resources: some architectures use CCZ factories directly or other non-Clifford gates; T-count is the most common common currency.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Toffoli / CCZ (no ancilla)", value: "7 T gates" },
     { label: "Toffoli with measurement-based uncompute", value: "4 T gates" },
@@ -55,14 +55,14 @@ export const tCount: DictionaryTerm = {
       ],
     },
     {
-      h: "Typical T costs (cited from memory unless computed)",
+      h: "Typical T costs",
       table: {
         head: ["Operation", "T-count", "Note"],
         rows: [
           ["T or T†", "1", "By definition"],
           ["S, H, CNOT", "0", "Clifford"],
           ["CCZ / Toffoli, no ancilla", "7", "Phase-polynomial identity checked here"],
-          ["Toffoli with ancilla and measurement uncompute", "4", "Cited from memory"],
+          ["Toffoli with ancilla (Jones)", "4", "Clifford operations plus four T"],
           ["z-rotation, ε = 10⁻⁶", "≈ 60", "3 log₂(1/ε) estimate"],
         ],
       },
@@ -120,13 +120,13 @@ export const tCount: DictionaryTerm = {
     },
     {
       "title": "T-count of a 32-bit adder",
-      "setup": "A ripple-carry adder for two n-bit numbers uses about 2n Toffoli gates (cited from memory for the Cuccaro design). Gidney's adder instead uses about n temporary logical-AND gates that cost 4 T to compute and 0 T to uncompute, because uncomputation is done with a measurement and a Clifford correction (also cited from memory). Compare the two for n = 32.",
+      "setup": "Gidney reports that an n-bit adder needed 8n + O(1) T gates before his work and 4n + O(1) after it, using temporary logical-AND gates that cost 4 T to compute and 0 T to uncompute. Compare the two for n = 32, ignoring the constant.",
       "steps": [
-        "Cuccaro: 2 × 32 = 64 Toffolis at 7 T each = 448 T",
-        "Gidney: about 32 ANDs at 4 T each = 128 T; the uncomputing half costs no T gates",
-        "Saving: 448 / 128 = 3.5×"
+        "Before: 8 × 32 = 256 T",
+        "Gidney: 4 × 32 = 128 T; the uncomputing half costs no T gates",
+        "Saving: 256 / 128 = 2×"
       ],
-      "result": "Arithmetic is cheap per operation but is repeated millions of times in algorithms such as Shor's. Factors of two to four per adder, found by smarter Toffoli constructions, change total resource estimates by the same factor."
+      "result": "Arithmetic is cheap per operation but is repeated millions of times in algorithms such as Shor's. A factor of two per adder, found by a smarter AND construction, changes total resource estimates by about the same factor."
     },
   ],
   practice: [
@@ -147,9 +147,9 @@ export const tCount: DictionaryTerm = {
     { label: "Dictionary: Toffoli gate", href: "/dictionary/toffoli-gate" },
   ],
   sources: [
-    { label: "M. Amy, D. Maslov, M. Mosca and M. Roetteler, “A meet-in-the-middle algorithm for fast synthesis of depth-optimal quantum circuits”, IEEE TCAD 32 (2013)", note: "Cited from memory. 7-T Toffoli." },
-    { label: "C. Jones, “Low-overhead constructions for the fault-tolerant Toffoli gate”, Physical Review A 87 (2013)", note: "Cited from memory. 4-T Toffoli with ancilla." },
-    { label: "C. Gidney, “Halving the cost of quantum addition”, Quantum 2 (2018)", note: "Cited from memory. Measurement-based uncomputation of AND." },
+    { label: "M. Amy, D. Maslov, M. Mosca and M. Roetteler, “A meet-in-the-middle algorithm for fast synthesis of depth-optimal quantum circuits”, arXiv:1206.0758", note: "Opened 13 Dec 2026. Gives a T-depth 3 Toffoli and notes that the Toffoli appears to need a minimum of 7 T gates; lists a Fredkin circuit with T-depth 4.", href: "https://arxiv.org/abs/1206.0758" },
+    { label: "C. Jones, “Novel constructions for the fault-tolerant Toffoli gate”, arXiv:1212.5069 (DOI 10.1103/PhysRevA.87.022328)", note: "Opened 13 Dec 2026. A Toffoli from Clifford operations and four T gates, against seven in conventional circuits; n controls need 4n T gates instead of 8n.", href: "https://arxiv.org/abs/1212.5069" },
+    { label: "C. Gidney, “Halving the cost of quantum addition”, arXiv:1709.06648 (Quantum, DOI 10.22331/q-2018-06-18-74)", note: "Opened 13 Dec 2026. A temporary logical-AND costs four T gates to compute and zero to uncompute, cutting an n-bit adder from 8n + O(1) to 4n + O(1) T gates.", href: "https://arxiv.org/abs/1709.06648" },
     { label: "QuantumAtlas worked-example check", note: "Phase polynomial and cost arithmetic checked in NumPy on 9 December 2026." },
   ],
 };

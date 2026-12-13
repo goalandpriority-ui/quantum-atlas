@@ -7,7 +7,7 @@ export const bosonicCode: DictionaryTerm = {
   shortDefinition: "A quantum error-correcting code that stores a logical qubit in a single harmonic oscillator, such as a microwave cavity or a mode of light, using its many energy levels as redundancy; cat, binomial and GKP codes are the main families.",
   category: "Error Correction",
   definition: "Ordinary codes spread one logical qubit over many physical qubits, each with its own wiring and control. A bosonic code instead uses one oscillator, which already has an infinite ladder of energy levels (photon numbers). The logical |0⟩ and |1⟩ are chosen as carefully designed combinations of those levels, so that the oscillator's most common error, usually losing a photon, moves the state to a place where it can be recognised and repaired without disturbing the stored information. Superconducting microwave cavities are a natural home: they can have lifetimes of milliseconds, far longer than transmons, and their dominant error is simple. Different choices give different trade-offs. Cat codes use superpositions of coherent states and make bit flips exponentially rare; binomial codes use a few Fock states to correct photon loss exactly to some order; GKP codes use grid-like states that correct small shifts in position and momentum. Bosonic codes are often used as the bottom layer of a larger architecture, with a qubit code on top.",
-  technicalDefinition: "A bosonic code is a two-dimensional subspace of an oscillator's Hilbert space, spanned by |0̄⟩ and |1̄⟩, chosen so that the Knill–Laflamme conditions ⟨ī|E_a† E_b|j̄⟩ = c_{ab} δ_{ij} hold for the relevant errors, typically powers of the annihilation operator a (photon loss), a† (gain) and the number operator n̂ (dephasing). Examples: the two-component cat code |±⟩ ∝ |α⟩ ± |−α⟩; four-component cat codes using photon-number parity mod 4; binomial codes such as the 'kitten' code |0̄⟩ = (|0⟩ + |4⟩)/√2, |1̄⟩ = |2⟩, which detects and corrects single photon loss because both codewords have mean photon number 2 and loss maps them to orthogonal odd-parity states; and GKP codes, superpositions of position eigenstates on a lattice with spacing 2√π. Error syndromes are typically photon-number parity or modular position/momentum, measured through a dispersively coupled ancilla qubit. Break-even, a logical lifetime longer than that of the best physical component in the system, has been reported for cat, binomial and GKP codes (cited from memory).",
+  technicalDefinition: "A bosonic code is a two-dimensional subspace of an oscillator's Hilbert space, spanned by |0̄⟩ and |1̄⟩, chosen so that the Knill–Laflamme conditions ⟨ī|E_a† E_b|j̄⟩ = c_{ab} δ_{ij} hold for the relevant errors, typically powers of the annihilation operator a (photon loss), a† (gain) and the number operator n̂ (dephasing). Examples: the two-component cat code |±⟩ ∝ |α⟩ ± |−α⟩; four-component cat codes using photon-number parity mod 4; binomial codes such as the 'kitten' code |0̄⟩ = (|0⟩ + |4⟩)/√2, |1̄⟩ = |2⟩, which detects and corrects single photon loss because both codewords have mean photon number 2 and loss maps them to orthogonal odd-parity states; and GKP codes, superpositions of position eigenstates on a lattice with spacing 2√π. Error syndromes are typically photon-number parity or modular position/momentum, measured through a dispersively coupled ancilla qubit. Break-even, a logical lifetime longer than that of the best physical component in the system, has been reported with a cat-state encoding (Ofek et al.), a photon-number encoding (Ni et al.) and a fully stabilised logical qubit in a cavity (Sivak et al.).",
   analogy: "Instead of writing a message on many cheap pieces of paper, you carve it into a single block of marble in a pattern designed so that the most common kind of chipping only ever knocks off a predictable piece, which you can then put back.",
   useCases: [
     "Hardware-efficient logical qubits in superconducting cavities",
@@ -35,7 +35,7 @@ export const bosonicCode: DictionaryTerm = {
     "Bosonic codes versus qubit codes: bosonic codes need fewer components and wires; qubit codes scale distance more simply by adding qubits.",
     "Bosonic codes versus Fock-state qubits: a plain |0⟩/|1⟩ Fock qubit in a cavity has no protection; bosonic codes use higher levels to detect and correct loss.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Physical system", value: "One harmonic oscillator (cavity or optical mode)" },
     { label: "Main families", value: "Cat, binomial, GKP" },
@@ -78,7 +78,7 @@ export const bosonicCode: DictionaryTerm = {
         "a|0̄⟩ = √2|3⟩ and a|1̄⟩ = √2|1⟩: equal norms (2) and zero overlap",
         "Both error states have odd parity, so a parity measurement flags the loss",
       ],
-      result: "All the conditions for correcting single photon loss hold, using only one oscillator and its first five levels. This code was used in early demonstrations of bosonic error correction (cited from memory).",
+      result: "All the conditions for correcting single photon loss hold, using only one oscillator and its first five levels. It is the smallest binomial code, and a binomial-code logical qubit was later run with repeated error correction and a universal gate set (Hu et al.).",
     },
     {
       title: "Encoding raises the error rate before it lowers it",
@@ -102,7 +102,7 @@ export const bosonicCode: DictionaryTerm = {
     },
     {
       title: "Why cat qubits favour repetition codes",
-      setup: "A cat qubit with |α|² = 8 has a bit-flip rate suppressed roughly as e^{−2|α|²} relative to a baseline (cited from memory), while its phase-flip rate grows about linearly with |α|². Compute the suppression factor.",
+      setup: "A cat qubit with |α|² = 8 has a bit-flip rate that falls exponentially as the cat grows while its phase-flip rate grows only linearly (Lescanne et al. measured this). Take the illustrative model e^{−2|α|²} for the bit-flip suppression. Compute the suppression factor.",
       steps: [
         "e^{−16} ≈ 1.1 × 10⁻⁷",
         "Doubling |α|² from 4 to 8 suppresses bit flips by a further factor e^{−8} ≈ 3.4 × 10⁻⁴, while roughly doubling phase flips",
@@ -127,9 +127,14 @@ export const bosonicCode: DictionaryTerm = {
     { label: "Dictionary: GKP qubit", href: "/dictionary/gkp-qubit" },
   ],
   sources: [
-    { label: "M. H. Michael et al., “New class of quantum error-correcting codes for a bosonic mode”, Physical Review X 6 (2016)", note: "Cited from memory (binomial codes)." },
-    { label: "D. Gottesman, A. Kitaev and J. Preskill, “Encoding a qubit in an oscillator”, Physical Review A 64 (2001)", note: "Cited from memory (GKP codes)." },
-    { label: "M. Mirrahimi et al., “Dynamically protected cat-qubits”, New Journal of Physics 16 (2014)", note: "Cited from memory." },
+    { label: "M. H. Michael, M. Silveri, R. T. Brierley et al., “New class of quantum error-correcting codes for a bosonic mode”, arXiv:1602.00008 (Physical Review X 6, 031006, 2016)", note: "Opened 13 Dec 2026. Binomial codes: superpositions of Fock states with binomial weights that exactly correct photon loss, gain and dephasing to a set order, detected through generalised parity measurements.", href: "https://arxiv.org/abs/1602.00008" },
+    { label: "D. Gottesman, A. Kitaev and J. Preskill, “Encoding a qubit in an oscillator”, arXiv:quant-ph/0008040 (DOI 10.1103/PhysRevA.64.012310)", note: "Opened 13 Dec 2026. Codes in an oscillator that protect against small shifts in position and momentum, with fault-tolerant gates from linear optics, squeezing and homodyne detection.", href: "https://arxiv.org/abs/quant-ph/0008040" },
+    { label: "M. Mirrahimi, Z. Leghtas, V. V. Albert et al., “Dynamically protected cat-qubits: a new paradigm for universal quantum computation”, arXiv:1312.2017 (DOI 10.1088/1367-2630/16/4/045014)", note: "Opened 13 Dec 2026. Two-photon driven dissipation stabilises two-component cat qubits; four-component cats with parity measurement protect against single photon loss.", href: "https://arxiv.org/abs/1312.2017" },
+    { label: "R. Lescanne, M. Villiers, T. Peronnin et al., “Exponential suppression of bit-flips in a qubit encoded in an oscillator”, arXiv:1907.11729 (Nature Physics, 2020)", note: "Opened 13 Dec 2026. Increasing the phase-space separation of the two cat states decreased the bit-flip rate exponentially while increasing the phase-flip rate only linearly.", href: "https://arxiv.org/abs/1907.11729" },
+    { label: "L. Hu, Y. Ma, W. Cai et al., “Demonstration of quantum error correction and universal gate set on a binomial bosonic logical qubit”, arXiv:1805.09072 (Nature Physics, DOI 10.1038/s41567-018-0414-3)", note: "Opened 13 Dec 2026. Encoding, repeated error correction and a universal gate set on a binomial-code logical qubit, which lived 2.8 times longer than an unprotected one.", href: "https://arxiv.org/abs/1805.09072" },
+    { label: "N. Ofek, A. Petrenko, R. Heeres et al., “Demonstrating quantum error correction that extends the lifetime of quantum information”, arXiv:1602.04768", note: "Opened 13 Dec 2026. A cat-state encoding in a resonator with real-time feedback reaches the break-even point: 320 µs, about 10% longer than the best physical element.", href: "https://arxiv.org/abs/1602.04768" },
+    { label: "Z. Ni, S. Li, X. Deng et al., “Beating the break-even point with a discrete-variable-encoded logical qubit”, arXiv:2211.09319 (DOI 10.1038/s41586-023-05784-4)", note: "Opened 13 Dec 2026. A photon-number encoding in a cavity, corrected repeatedly, lives about 16% longer than the best physical qubit in the system.", href: "https://arxiv.org/abs/2211.09319" },
+    { label: "V. V. Sivak, A. Eickbusch, B. Royer et al., “Real-time quantum error correction beyond break-even”, arXiv:2211.09116 (DOI 10.1038/s41586-023-05782-6)", note: "Opened 13 Dec 2026. A fully stabilised, error-corrected logical qubit with a coherence gain of 2.27 ± 0.07 over its best component.", href: "https://arxiv.org/abs/2211.09116" },
     { label: "QuantumAtlas worked-example check", note: "Kitten-code conditions and loss probabilities computed in NumPy on 9 December 2026." },
   ],
 };

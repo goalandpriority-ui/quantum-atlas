@@ -7,7 +7,7 @@ export const concatenatedCode: DictionaryTerm = {
   shortDefinition: "A code built by encoding each physical qubit of one code in another code (or the same code again), level after level; if one level squares the error rate, L levels drive it down doubly exponentially, which is how the first threshold theorems were proved.",
   category: "Error Correction",
   definition: "Suppose a code reduces an error rate p to about c·p². Encode every qubit of that code again in the same code, and the error falls to about c·(c·p²)², and so on. Each level multiplies the number of qubits by the code size (7 for the Steane code, 5 for the five-qubit code) but squares the error. As long as c·p < 1, the error vanishes extremely fast, which is the content of the threshold theorem in its original, concatenated form. Shor's nine-qubit code is itself a concatenation: a phase-flip code whose qubits are bit-flip codes. Today's leading architectures mostly use topological codes such as the surface code instead, but concatenation remains important: bosonic codes are concatenated with qubit codes, small codes are used as inner layers of qLDPC or surface codes, and concatenated schemes can be very efficient when physical errors are already low.",
-  technicalDefinition: "Given an outer code C_out = [[n₁, k₁, d₁]] and an inner code C_in = [[n₂, 1, d₂]], encoding each qubit of C_out in C_in gives an [[n₁n₂, k₁, ≥ d₁d₂]] code. Repeating the same [[n, 1, d]] code L times gives [[n^L, 1, d^L]]. With a distance-3 code and fault-tolerant gadgets, the logical error at level L obeys p_L ≈ p_th (p/p_th)^{2^L}, where p_th = 1/c is the threshold set by the number of fault locations in each gadget (Aharonov–Ben-Or, Knill–Laflamme–Zurek, Kitaev, 1996–1997; Aliferis–Gottesman–Preskill, 2006, cited from memory). Overhead to reach a target ε grows polylogarithmically: qubits scale as (log 1/ε)^{log₂ n}. Decoding is naturally hierarchical: each level's decoder passes corrected values (or soft information) to the level above.",
+  technicalDefinition: "Given an outer code C_out = [[n₁, k₁, d₁]] and an inner code C_in = [[n₂, 1, d₂]], encoding each qubit of C_out in C_in gives an [[n₁n₂, k₁, ≥ d₁d₂]] code. Repeating the same [[n, 1, d]] code L times gives [[n^L, 1, d^L]]. With a distance-3 code and fault-tolerant gadgets, the logical error at level L obeys p_L ≈ p_th (p/p_th)^{2^L}, where p_th = 1/c is the threshold set by the number of fault locations in each gadget (Aharonov and Ben-Or, 1996; Knill, Laflamme and Zurek, 1997; Aliferis, Gottesman and Preskill, 2005). Overhead to reach a target ε grows polylogarithmically: qubits scale as (log 1/ε)^{log₂ n}. Decoding is naturally hierarchical: each level's decoder passes corrected values (or soft information) to the level above.",
   analogy: "Packing fragile glass: wrap each glass in bubble wrap, put several wrapped glasses in a box with padding, then put several boxes in a crate with more padding. Each layer catches what the one inside missed, and the chance of a breakage reaching the glass drops sharply with each layer, but the shipment gets much bigger.",
   useCases: [
     "Original proofs of the threshold theorem",
@@ -35,19 +35,19 @@ export const concatenatedCode: DictionaryTerm = {
     "Same-code versus mixed concatenation: mixing codes (for example a bosonic inner code and a repetition outer code) lets each level target a different error.",
     "Hard versus soft decoding: passing only corrected bits between levels is simpler; passing probabilities raises performance noticeably.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Parameters (L levels of [[n,1,d]])", value: "[[n^L, 1, d^L]]" },
     { label: "Error recursion", value: "p_{L} ≈ p_th (p/p_th)^{2^L}" },
     { label: "Steane, 3 levels", value: "343 qubits, distance 27" },
-    { label: "Threshold proofs", value: "1996–1997 (several groups, cited from memory)" },
+    { label: "Threshold proofs", value: "1996–1997 (Aharonov and Ben-Or; Knill, Laflamme and Zurek)" },
   ],
   article: [
     {
       h: "Doubly exponential suppression",
       p: [
         "If one level turns error p into c·p², define p_th = 1/c. Then the error after one level is p_th (p/p_th)², after two levels p_th (p/p_th)⁴, and after L levels p_th (p/p_th)^{2^L}. The exponent doubles at every level, so once p is a fixed fraction below threshold the error falls unimaginably fast: with p/p_th = 0.1, four levels already give 10⁻¹⁸ relative to p_th. The qubit count, by contrast, grows only as n^L. That combination, doubly exponential suppression for exponential cost in L, means the overhead grows only polylogarithmically with the target accuracy.",
-        "The constant c is where the engineering lives. It counts how many ways two faults inside one level's gadgets (encoding, syndrome extraction, gates) can combine into a logical error. Careful gadget design, flag qubits and good ancilla preparation reduce c and raise the threshold. Early estimates for concatenated Steane codes gave thresholds around 10⁻⁵ to 10⁻⁴, far below what the surface code later offered (cited from memory).",
+        "The constant c is where the engineering lives. It counts how many ways two faults inside one level's gadgets (encoding, syndrome extraction, gates) can combine into a logical error. Careful gadget design, flag qubits and good ancilla preparation reduce c and raise the threshold. Rigorous lower bounds are small: 2.73 × 10⁻⁵ for concatenated distance-3 codes (Aliferis, Gottesman and Preskill) and 1.94 × 10⁻⁴ with the Bacon–Shor code (Aliferis and Cross), both for adversarial stochastic noise.",
       ],
       formula: [
         "p_{ℓ+1} = c p_ℓ²   ⇒   p_L = p_th (p/p_th)^{2^L},  p_th = 1/c",
@@ -128,9 +128,10 @@ export const concatenatedCode: DictionaryTerm = {
     { label: "Dictionary: Steane code", href: "/dictionary/steane-code" },
   ],
   sources: [
-    { label: "D. Aharonov and M. Ben-Or, “Fault-tolerant quantum computation with constant error”, Proceedings of STOC 1997", note: "Cited from memory." },
-    { label: "E. Knill, R. Laflamme and W. H. Zurek, “Resilient quantum computation”, Science 279 (1998)", note: "Cited from memory." },
-    { label: "P. Aliferis, D. Gottesman and J. Preskill, “Quantum accuracy threshold for concatenated distance-3 codes”, Quantum Information and Computation 6 (2006)", note: "Cited from memory." },
+    { label: "D. Aharonov and M. Ben-Or, “Fault-tolerant quantum computation with constant error”, arXiv:quant-ph/9611025", note: "Opened 13 Dec 2026. Fault-tolerant computation with a constant error threshold using concatenated codes, with polylogarithmic overhead; threshold about 10⁻⁶ for their code families.", href: "https://arxiv.org/abs/quant-ph/9611025" },
+    { label: "E. Knill, R. Laflamme and W. H. Zurek, “Resilient quantum computation: error models and thresholds”, arXiv:quant-ph/9702058 (DOI 10.1098/rspa.1998.0166)", note: "Opened 13 Dec 2026. Arbitrarily accurate computation is possible when the error per operation is below a threshold, by combining error correction, fault-tolerant recovery and concatenation.", href: "https://arxiv.org/abs/quant-ph/9702058" },
+    { label: "P. Aliferis, D. Gottesman and J. Preskill, “Quantum accuracy threshold for concatenated distance-3 codes”, arXiv:quant-ph/0504218", note: "Opened 13 Dec 2026. Threshold theorem for concatenated distance-3 codes, with a rigorous lower bound of 2.73 × 10⁻⁵ for adversarial independent stochastic noise.", href: "https://arxiv.org/abs/quant-ph/0504218" },
+    { label: "P. Aliferis and A. W. Cross, “Subsystem fault tolerance with the Bacon–Shor code”, arXiv:quant-ph/0610063 (Physical Review Letters 98, 220502, 2007)", note: "Opened 13 Dec 2026. Fault-tolerant error correction for the Bacon–Shor code needs no entangled ancillas and uses nearest-neighbour two-qubit measurements; proves a threshold lower bound of 1.94 × 10⁻⁴ for adversarial stochastic noise.", href: "https://arxiv.org/abs/quant-ph/0610063" },
     { label: "QuantumAtlas worked-example check", note: "Recursions, level counts and qubit numbers computed in NumPy on 9 December 2026." },
   ],
 };
