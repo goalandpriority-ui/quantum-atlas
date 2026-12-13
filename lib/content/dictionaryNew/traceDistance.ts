@@ -34,7 +34,7 @@ export const traceDistance: DictionaryTerm = {
     "Trace distance versus diamond norm: trace distance compares states; the diamond norm compares channels, by maximising the trace distance of their outputs over all inputs, including entangled ones.",
     "Quantum versus classical: for diagonal (commuting) states, trace distance is exactly the classical total variation distance between the two probability distributions.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Formula", value: "D = ½ Σ |eigenvalues of ρ − σ|" },
     { label: "Best guessing probability", value: "(1 + D)/2" },
@@ -125,8 +125,7 @@ export const traceDistance: DictionaryTerm = {
     { label: "Dictionary: density matrix", href: "/dictionary/density-matrix" },
   ],
   sources: [
-    { label: "C. W. Helstrom, Quantum Detection and Estimation Theory (1976)", note: "Optimal discrimination of two states. Cited from memory." },
-    { label: "C. A. Fuchs and J. van de Graaf, “Cryptographic distinguishability measures for quantum-mechanical states”, IEEE Trans. Inf. Theory 45 (1999)", note: "Inequalities linking trace distance and fidelity. Cited from memory." },
+    { label: "C. A. Fuchs and J. van de Graaf, “Cryptographic distinguishability measures for quantum-mechanical states”, arXiv:quant-ph/9712042 (1997)", note: "Opened 13 Dec 2026. Section 4.1, Proposition 1, Eq. (17): with equal priors the smallest error probability for telling ρ₀ from ρ₁ is ½ − ¼ Tr|ρ₀ − ρ₁|, a problem the paper credits to Helstrom; Theorem 1 bounds the trace distance by the fidelity.", href: "https://arxiv.org/abs/quant-ph/9712042" },
     { label: "P. W. Shor and J. Preskill, “Simple proof of security of the BB84 quantum key distribution protocol” (2000)", note: "", href: "/research/shor-preskill-bb84-security-proof-2000" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],

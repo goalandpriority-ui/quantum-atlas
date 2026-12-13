@@ -35,7 +35,7 @@ export const berryPhase: DictionaryTerm = {
     "Berry phase versus topological invariants: integrating Berry curvature over a closed surface gives an integer (Chern number), which classifies topological phases of matter.",
     "Berry phase versus Aharonov–Bohm phase: the Aharonov–Bohm phase of a charge taken around a magnetic flux is a special case of a geometric phase, fixed by the enclosed flux rather than the path's details.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Discovered", value: "M. V. Berry, 1984" },
     { label: "Formula", value: "γ = i ∮ ⟨n|∇_R n⟩ · dR" },
@@ -125,9 +125,8 @@ export const berryPhase: DictionaryTerm = {
     { label: "Dictionary: topological qubit", href: "/dictionary/topological-qubit" },
   ],
   sources: [
-    { label: "M. V. Berry, “Quantal phase factors accompanying adiabatic changes”, Proceedings of the Royal Society A 392 (1984)", note: "Cited from memory." },
-    { label: "Y. Aharonov and J. Anandan, “Phase change during a cyclic quantum evolution”, Physical Review Letters 58 (1987)", note: "Cited from memory." },
-    { label: "F. Wilczek and A. Zee, “Appearance of gauge structure in simple dynamical systems”, Physical Review Letters 52 (1984)", note: "Cited from memory." },
+    { label: "D. Xiao, M.-C. Chang and Q. Niu, “Berry phase effects on electronic properties”, arXiv:0907.2021 (Reviews of Modern Physics 82, 1959, 2010)", note: "Opened 13 Dec 2026. Section I credits Berry (1984), defines the Berry connection and the Berry phase as its loop integral (Eqs. 1.6, 1.10), shows the loop phase is gauge invariant and independent of the rate of change, likens it to the Aharonov–Bohm phase, and notes Wilczek and Zee (1984) found non-Abelian curvature for degenerate levels (Sec. I.C.2).", href: "https://arxiv.org/abs/0907.2021" },
+    { label: "P. Zanardi and M. Rasetti, “Holonomic quantum computation”, arXiv:quant-ph/9904011 (DOI 10.1016/S0375-9601(99)00803-8)", note: "Opened 13 Dec 2026. Proposes using non-Abelian holonomies, the generalised Berry phase of an n-fold degenerate eigenspace, to carry out quantum gates by adiabatic loops in control space.", href: "https://arxiv.org/abs/quant-ph/9904011" },
     { label: "QuantumAtlas worked-example check", note: "Discrete Berry phases computed in NumPy on 9 December 2026." },
   ],
 };

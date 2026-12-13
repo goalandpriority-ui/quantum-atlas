@@ -34,7 +34,7 @@ export const concurrence: DictionaryTerm = {
     "Concurrence versus fidelity: fidelity with a Bell state measures closeness to one target; concurrence measures entanglement whatever its form. A state can have low fidelity with Φ⁺ and concurrence near 1.",
     "Concurrence versus a witness: a witness only certifies entanglement; concurrence quantifies it but needs the full density matrix.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Pure state", value: "C = 2|ad − bc|" },
     { label: "Mixed state", value: "C = max(0, λ₁ − λ₂ − λ₃ − λ₄)" },
@@ -58,7 +58,7 @@ export const concurrence: DictionaryTerm = {
     {
       h: "Entanglement under noise",
       p: [
-        "Concurrence shows clearly how different noise processes affect entanglement. White noise mixed into a Bell pair lowers concurrence linearly and makes it vanish at mixing parameter p = 1/3, well before the state becomes fully mixed. Amplitude damping on one qubit of a Bell pair lowers concurrence as √(1 − γ), so entanglement survives for every γ < 1. Some combinations of local noise make concurrence reach zero at a finite time even though each qubit's coherence decays only exponentially. This “entanglement sudden death” was predicted by Yu and Eberly and later observed with photons (cited from memory).",
+        "Concurrence shows clearly how different noise processes affect entanglement. White noise mixed into a Bell pair lowers concurrence linearly and makes it vanish at mixing parameter p = 1/3, well before the state becomes fully mixed. Amplitude damping on one qubit of a Bell pair lowers concurrence as √(1 − γ), so entanglement survives for every γ < 1. Some combinations of local noise make concurrence reach zero at a finite time even though each qubit's coherence decays only exponentially. This “entanglement sudden death” is reviewed by Yu and Eberly, and Almeida and colleagues observed it in an all-optical experiment.",
       ],
     },
     {
@@ -146,8 +146,9 @@ export const concurrence: DictionaryTerm = {
     { label: "Dictionary: Schmidt decomposition", href: "/dictionary/schmidt-decomposition" },
   ],
   sources: [
-    { label: "W. K. Wootters, “Entanglement of formation of an arbitrary state of two qubits”, Physical Review Letters 80 (1998)", note: "Cited from memory." },
-    { label: "T. Yu and J. H. Eberly, “Sudden death of entanglement”, Science 323 (2009)", note: "Cited from memory." },
+    { label: "W. K. Wootters, “Entanglement of formation of an arbitrary state of two qubits”, arXiv:quant-ph/9709029 (Physical Review Letters 80, 2245, 1998)", note: "Opened 11 Dec 2026. Defines the concurrence C(ψ) = |⟨ψ|ψ̃⟩| for pure states and C(ρ) = max{0, λ₁ − λ₂ − λ₃ − λ₄} for mixed states, from 0 for product states to 1 for the singlet. For a pure state it equals 2|ad − bc| (QuantumAtlas derivation, checked in NumPy).", href: "https://arxiv.org/abs/quant-ph/9709029" },
+    { label: "T. Yu and J. H. Eberly, “Sudden death of entanglement”, arXiv:0910.1396 (Science, DOI 10.1126/science.1167343)", note: "Opened 13 Dec 2026. Review of early-stage disentanglement: environmental noise can destroy the entanglement of two qubits in finite time.", href: "https://arxiv.org/abs/0910.1396" },
+    { label: "M. P. Almeida, F. de Melo, M. Hor-Meyll et al., “Experimental observation of environment-induced sudden death of entanglement”, arXiv:quant-ph/0701184 (2007)", note: "Opened 13 Dec 2026. An all-optical experiment shows that while each system decays only asymptotically, the entanglement between them can disappear suddenly.", href: "https://arxiv.org/abs/quant-ph/0701184" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

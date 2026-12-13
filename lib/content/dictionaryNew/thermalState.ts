@@ -25,7 +25,7 @@ export const thermalState: DictionaryTerm = {
   ],
   misconceptions: [
     "A thermal state is not a superposition of energy levels. It is a classical mixture, diagonal in the energy basis.",
-    "Fridge temperature is not the qubit's temperature. Qubits often show an effective temperature of 40–80 mK even when the mixing chamber is near 10 mK, because of stray radiation and poor thermalisation.",
+    "Fridge temperature is not the qubit's temperature. One measured 3D transmon had an effective temperature of 35 mK, with its excited-state population levelling off near 0.1%, while dilution refrigerators run at about 10 to 20 mK.",
     "Higher temperature does not just add noise linearly; populations depend exponentially on hν/kT.",
   ],
   comparison: [
@@ -34,7 +34,7 @@ export const thermalState: DictionaryTerm = {
     "Thermal state versus steady state of a driven system: a driven, dissipative system can settle into a non-thermal steady state; only an undriven system in contact with a single bath relaxes to a Gibbs state.",
     "Thermal state versus pure thermal-looking states: a typical pure state of a large system can make small subsystems look thermal (eigenstate thermalisation), even though the whole is pure.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "ρ = e^{−H/kT} / Tr e^{−H/kT}" },
     { label: "Qubit excited population", value: "1 / (e^{hν/kT} + 1)" },
@@ -135,8 +135,8 @@ export const thermalState: DictionaryTerm = {
     { label: "Dictionary: NV centre", href: "/dictionary/nitrogen-vacancy-center" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, chapter 11 (entropy)", note: "Cited from memory." },
-    { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits”, Applied Physics Reviews 6 (2019)", note: "Cited from memory. Discusses effective qubit temperatures." },
+    { label: "X. Y. Jin, A. Kamal, A. P. Sears et al., “Thermal and residual excited-state population in a 3D transmon qubit”, arXiv:1412.2772 (Physical Review Letters 114, 240501, 2015)", note: "Opened 13 Dec 2026. The excited-state population follows a Maxwell–Boltzmann distribution between 35 and 150 mK and saturates at about 0.1% below 35 mK, giving an effective qubit temperature of 35 mK.", href: "https://arxiv.org/abs/1412.2772" },
+    { label: "P. Krantz, M. Kjaergaard, F. Yan et al., “A quantum engineer's guide to superconducting qubits”, arXiv:1904.06560 (Applied Physics Reviews 6, 2019)", note: "Opened 11 Dec 2026. Section III.B.2 defines Γ1 = 1/T1 and Γ2 = 1/T2 = Γ1/2 + Γφ, explains T2* from Ramsey experiments and T2E from the Hahn echo, and notes T2 can never exceed 2T1; Section III.D.2 covers CPMG sequences; qubits run at dilution-refrigerator temperatures of about 10–20 mK.", href: "https://arxiv.org/abs/1904.06560" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026 with CODATA values of h and k." },
   ],
 };

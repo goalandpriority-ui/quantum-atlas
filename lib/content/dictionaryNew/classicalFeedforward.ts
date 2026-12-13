@@ -36,7 +36,7 @@ export const classicalFeedforward: DictionaryTerm = {
     "Feed-forward versus feedback control: feedback in control engineering usually means continuously steering a system towards a target; quantum feed-forward usually means discrete, outcome-dependent gate choices inside a circuit.",
     "Real-time correction versus Pauli frame tracking: real-time correction applies the gate physically; frame tracking records it classically and is only possible for Pauli corrections in front of Clifford operations.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Classic example", value: "Teleportation: X^{m₂} Z^{m₁} on Bob's qubit" },
     { label: "Without it", value: "Teleportation fidelity drops to 0.5 on average" },
@@ -132,9 +132,10 @@ export const classicalFeedforward: DictionaryTerm = {
     { label: "Dictionary: mid-circuit measurement", href: "/dictionary/mid-circuit-measurement" },
   ],
   sources: [
-    { label: "C. H. Bennett et al., “Teleporting an unknown quantum state via dual classical and Einstein–Podolsky–Rosen channels”, Physical Review Letters 70 (1993)", note: "Cited from memory." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 4.4 (deferred measurement)", note: "Cited from memory." },
-    { label: "A. Paetznick and K. M. Svore, “Repeat-until-success: non-deterministic decomposition of single-qubit unitaries”, Quantum Information and Computation 14 (2014)", note: "Cited from memory." },
+    { label: "IBM Quantum Learning, Basics of quantum information: Entanglement in action, “Quantum teleportation”", note: "Opened 11 Dec 2026. Teleportation uses one e-bit (a shared Bell pair) and two bits of classical communication, and the e-bit is used up.", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation" },
+    { label: "R. de Wolf, “Quantum Computing: Lecture Notes”, arXiv:1907.09415", note: "Opened 13 Dec 2026. Chapter 2, Exercise 6: intermediate measurements in a circuit can be avoided by using one extra qubit for each postponed measurement (the deferred-measurement idea).", href: "https://arxiv.org/abs/1907.09415" },
+    { label: "A. Paetznick and K. M. Svore, “Repeat-until-success: non-deterministic decomposition of single-qubit unitaries”, arXiv:1311.1074 (2014)", note: "Opened 13 Dec 2026. Circuits that condition on measurement outcomes and repeat on failure approximate single-qubit unitaries with roughly three times fewer T gates than the state-of-the-art deterministic methods of the time.", href: "https://arxiv.org/abs/1311.1074" },
+    { label: "A. D. Córcoles, M. Takita, K. Inoue et al., “Exploiting dynamic quantum circuits in a quantum algorithm with superconducting qubits”, arXiv:2102.01682 (Physical Review Letters 127, 100501, 2021)", note: "Opened 13 Dec 2026. Runs circuits that measure qubits mid-computation and act on the results before the circuit ends, demonstrating an adaptive version of quantum phase estimation on superconducting hardware.", href: "https://arxiv.org/abs/2102.01682" },
     { label: "QuantumAtlas worked-example check", note: "Teleportation fidelities (Monte Carlo over 20,000 Haar-random states) and other numbers computed in NumPy on 9 December 2026." },
   ],
 };

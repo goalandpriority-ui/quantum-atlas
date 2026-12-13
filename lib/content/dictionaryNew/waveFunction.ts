@@ -34,7 +34,7 @@ export const waveFunction: DictionaryTerm = {
     "Wave function versus classical wave: a water wave's height is directly observable; a wave function's value is not. Only probabilities and expectation values from it are measured.",
     "Continuous versus discrete wave function: a particle on a line needs infinitely many amplitudes; n qubits need 2ⁿ. Both obey the same rules of normalisation, phase and interference.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Probability", value: "|ψ(x)|² dx" },
     { label: "Normalisation", value: "∫|ψ(x)|² dx = 1" },
@@ -124,8 +124,8 @@ export const waveFunction: DictionaryTerm = {
     { label: "Dictionary: Born rule", href: "/dictionary/born-rule" },
   ],
   sources: [
-    { label: "E. Schrödinger, “Quantisierung als Eigenwertproblem”, Annalen der Physik 79 (1926)", note: "Wave equation and wave functions. Cited from memory." },
-    { label: "M. Born, “Zur Quantenmechanik der Stoßvorgänge”, Zeitschrift für Physik 37 (1926)", note: "Probability interpretation. Cited from memory." },
+    { label: "E. Schrödinger, “Quantisierung als Eigenwertproblem” (1926), scan at the Internet Archive", note: "Opened 12 Dec 2026. Item record lists the title, the author and the date 21 April 1926; the scan comes from Annalen der Physik volume 79.", href: "https://archive.org/details/quantisierung-als-eigenwertproblem" },
+    { label: "The Nobel Prize in Physics 1954, Max Born, facts page, nobelprize.org", note: "Opened 13 Dec 2026. Born shared the 1954 prize “for his fundamental research in quantum mechanics, especially for his statistical interpretation of the wavefunction”.", href: "https://www.nobelprize.org/prizes/physics/1954/born/facts/" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026, using CODATA values for h, m_e and e." },
   ],
 };
