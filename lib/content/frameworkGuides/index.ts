@@ -1,0 +1,8 @@
+import type { FrameworkGuide } from "@/lib/content/frameworkGuides/types";
+import { qiskitGuide } from "@/lib/content/frameworkGuides/qiskit";
+
+// In-depth guides, keyed by framework slug. A framework without an entry
+// shows only its summary page.
+export const frameworkGuides: Record<string, FrameworkGuide> = {
+  qiskit: qiskitGuide,
+};
