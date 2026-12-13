@@ -35,7 +35,7 @@ export const quantumDiscord: DictionaryTerm = {
     "One-way versus two-way discord: D(A|B) uses measurements on B only; symmetric versions require the state to be classical on both sides to vanish.",
     "Discord versus negativity: negativity detects only entanglement and is zero for every separable state; discord can be positive on separable states and is much harder to compute.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Definition", value: "D(A|B) = I(A:B) − J(A|B)" },
     { label: "Zero discord", value: "Classical on the measured side" },
@@ -59,7 +59,7 @@ export const quantumDiscord: DictionaryTerm = {
     {
       h: "Why discord attracted interest",
       p: [
-        "In the DQC1 model (“one clean qubit”), a single pure qubit and many maximally mixed ones are used to estimate the normalised trace of a unitary, a task with no known efficient classical algorithm. The state during the computation has very little entanglement but non-zero discord, which suggested that discord might be the resource behind the speed-up (Datta, Shaji and Caves, 2008, cited from memory). Later work showed that almost all states have non-zero discord and that zero-discord states are a set of measure zero, so discord alone cannot be the full explanation. It remains a useful diagnostic and has operational meanings in specific protocols such as state merging and local broadcasting.",
+        "In the DQC1 model (“one clean qubit”), a single pure qubit and many maximally mixed ones are used to estimate the normalised trace of a unitary, a task with no known efficient classical algorithm. The state during the computation has very little entanglement but non-zero discord, which suggested that discord might be the resource behind the speed-up (Datta, Shaji and Caves). Later work showed that almost all states have non-zero discord and that zero-discord states are a set of measure zero, so discord alone cannot be the full explanation. It remains a useful diagnostic and has operational meanings in specific protocols such as state merging and local broadcasting.",
       ],
     },
     {
@@ -128,9 +128,9 @@ export const quantumDiscord: DictionaryTerm = {
     { label: "Dictionary: entanglement", href: "/dictionary/entanglement" },
   ],
   sources: [
-    { label: "H. Ollivier and W. H. Zurek, “Quantum discord: a measure of the quantumness of correlations”, Physical Review Letters 88 (2001)", note: "Cited from memory." },
-    { label: "L. Henderson and V. Vedral, “Classical, quantum and total correlations”, Journal of Physics A 34 (2001)", note: "Cited from memory." },
-    { label: "A. Datta, A. Shaji and C. M. Caves, “Quantum discord and the power of one qubit”, Physical Review Letters 100 (2008)", note: "Cited from memory." },
+    { label: "H. Ollivier and W. H. Zurek, “Introducing quantum discord”, arXiv:quant-ph/0105072 (DOI 10.1103/PhysRevLett.88.017901)", note: "Opened 13 Dec 2026. Defines discord as the gap between two classically equivalent expressions for mutual information, as a test of whether correlations are classical.", href: "https://arxiv.org/abs/quant-ph/0105072" },
+    { label: "L. Henderson and V. Vedral, “Classical, quantum and total correlations”, arXiv:quant-ph/0105028 (DOI 10.1088/0305-4470/34/35/315)", note: "Opened 13 Dec 2026. Introduces a measure of classical correlations to split total correlations into classical and quantum parts.", href: "https://arxiv.org/abs/quant-ph/0105028" },
+    { label: "A. Datta, A. Shaji and C. M. Caves, “Quantum discord and the power of one qubit”, arXiv:0709.0548", note: "Opened 13 Dec 2026. In DQC1 there is no entanglement between the control qubit and the mixed qubits, yet the discord across that split is non-zero for typical circuits.", href: "https://arxiv.org/abs/0709.0548" },
     { label: "QuantumAtlas worked-example check", note: "Discord values found by numerical minimisation over projective measurements in NumPy on 9 December 2026." },
   ],
 };

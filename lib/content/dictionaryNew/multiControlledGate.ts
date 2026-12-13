@@ -7,7 +7,7 @@ export const multiControlledGate: DictionaryTerm = {
   shortDefinition: "A gate that acts on a target only when several control qubits are all |1⟩ (or a chosen pattern of 0s and 1s); the Toffoli is the two-control case, and multi-controlled X and Z gates appear in Grover's algorithm, oracles and arithmetic.",
   category: "Gates & Circuits",
   definition: "Many algorithms need an action that happens only when a whole pattern of qubits matches: flip a phase when the register holds the marked item, or add a carry only when several bits are set. That is a multi-controlled gate. With two controls it is the Toffoli (for X) or CCZ (for Z). With n controls it is written C^n(U). Hardware does not provide these directly, so compilers break them into one- and two-qubit gates, and the cost depends strongly on whether spare qubits (ancillas) are available. Control conditions can also be on |0⟩ ('open controls'), which costs only a pair of X gates per open control. Because their cost grows with the number of controls, multi-controlled gates often dominate the gate count of search and arithmetic circuits on today's hardware.",
-  technicalDefinition: "C^n(U) = (I − Π) ⊗ I + Π ⊗ U, where Π = |1…1⟩⟨1…1| on the n controls. The multi-controlled Z, C^{n−1}(Z), is the diagonal gate that negates only |1…1⟩ and is symmetric in all n qubits: there is no distinguished target. Standard decompositions (Barenco et al., 1995, cited from memory): with n − 2 clean ancillas, C^n(X) uses 2n − 3 Toffolis; with one dirty (arbitrary-state) ancilla it can be done with O(n) Toffolis; without ancillas, O(n²) elementary gates, improved to O(n) by later constructions. Multi-controlled rotations follow from multi-controlled X: C^n(R_y(θ)) = (I ⊗ R_y(θ/2)) C^n(X) (I ⊗ R_y(−θ/2)) C^n(X). An open control on qubit j is implemented by X_j before and after the gate.",
+  technicalDefinition: "C^n(U) = (I − Π) ⊗ I + Π ⊗ U, where Π = |1…1⟩⟨1…1| on the n controls. The multi-controlled Z, C^{n−1}(Z), is the diagonal gate that negates only |1…1⟩ and is symmetric in all n qubits: there is no distinguished target. Standard decompositions: with n − 2 clean ancillas, C^n(X) uses a ladder of 2n − 3 Toffolis (n − 2 to compute, one onto the target, n − 2 to uncompute); with a single extra qubit in any state, O(n) Toffolis suffice (Barenco et al., 1995, Lemma 7.3); with no extra qubits, Θ(n²) elementary gates (Corollary 7.6). Multi-controlled rotations follow from multi-controlled X: C^n(R_y(θ)) = (I ⊗ R_y(θ/2)) C^n(X) (I ⊗ R_y(−θ/2)) C^n(X). An open control on qubit j is implemented by X_j before and after the gate.",
   analogy: "A bank vault that opens only when several managers turn their keys together. One key does nothing; every key must be turned. Hardware only offers two-key locks, so a many-key vault is built from a chain of two-key locks and some temporary boxes (ancillas) holding partial results.",
   useCases: [
     "Phase oracles and the diffusion operator in Grover search",
@@ -36,10 +36,10 @@ export const multiControlledGate: DictionaryTerm = {
     "Multi-controlled gates versus a uniformly controlled gate: a uniformly controlled gate applies a different U for every control pattern, and is used in state preparation.",
     "Relative-phase Toffolis versus exact Toffolis: relative-phase versions leave known phases on some basis states but use fewer CNOTs; inside a ladder that is later uncomputed, the phases cancel.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Two controls", value: "Toffoli (CCX) or CCZ" },
-    { label: "C^n(X) with n − 2 clean ancillas", value: "2n − 3 Toffolis (cited from memory)" },
+    { label: "C^n(X) with n − 2 clean ancillas", value: "2n − 3 Toffolis (compute, target, uncompute)" },
     { label: "Open control", value: "X before and after" },
     { label: "Symmetry", value: "C^{n−1}(Z) treats all n qubits equally" },
   ],
@@ -130,8 +130,8 @@ export const multiControlledGate: DictionaryTerm = {
     { label: "Learn: quantum gates", href: "/learn/quantum-gates" },
   ],
   sources: [
-    { label: "A. Barenco et al., “Elementary gates for quantum computation”, Physical Review A 52 (1995)", note: "Cited from memory." },
-    { label: "D. Maslov, “Advantages of using relative-phase Toffoli gates with an application to multiple control Toffoli optimization”, Physical Review A 93 (2016)", note: "Cited from memory." },
+    { label: "A. Barenco, C. H. Bennett, R. Cleve et al., “Elementary gates for quantum computation”, arXiv:quant-ph/9503016 (Physical Review A 52, 3457, 1995)", note: "Opened 13 Dec 2026. Section 7: Lemma 7.2 builds a multi-controlled NOT from 4(m − 2) Toffolis using extra bits that may start in any state and are restored; Lemma 7.3 needs one extra bit and 8(n − 5) Toffolis; Corollary 7.6 needs no extra bits and Θ(n²) basic operations.", href: "https://arxiv.org/abs/quant-ph/9503016" },
+    { label: "D. Maslov, “On the advantages of using relative phase Toffolis with an application to multiple control Toffoli optimization”, arXiv:1508.03273 (DOI 10.1103/PhysRevA.93.022311)", note: "Opened 13 Dec 2026. Replaces some Toffolis inside multi-controlled Toffoli circuits with relative-phase versions, reducing CNOT count, T count and ancillas.", href: "https://arxiv.org/abs/1508.03273" },
     { label: "QuantumAtlas worked-example check", note: "Matrix identities and success probabilities computed in NumPy on 9 December 2026." },
   ],
 };

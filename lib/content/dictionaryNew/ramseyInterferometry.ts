@@ -35,7 +35,7 @@ export const ramseyInterferometry: DictionaryTerm = {
     "Single-qubit Ramsey versus GHZ Ramsey: with an n-qubit GHZ state the phase grows n times faster, giving Heisenberg-limited sensitivity but n times faster dephasing.",
     "Ramsey versus Rabi spectroscopy linewidth: for the same total time, Ramsey's central fringe is narrower (about 1/(2T)) than the Rabi resonance, which is why clocks use separated pulses.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Sequence", value: "π/2 — free evolution T — π/2 — measure" },
     { label: "Signal", value: "P₀ = ½[1 + C(T) cos(ΔT)]" },
@@ -61,7 +61,7 @@ export const ramseyInterferometry: DictionaryTerm = {
       table: {
         head: ["Application", "What the phase encodes", "Free time"],
         rows: [
-          ["Caesium fountain clock", "Detuning from 9,192,631,770 Hz", "About 0.5–1 s (cited from memory)"],
+          ["Caesium fountain clock", "Detuning from 9,192,631,770 Hz", "About 0.5–1 s (NIST)"],
           ["Qubit frequency calibration", "Drive–qubit detuning", "Up to a few T2*"],
           ["NV magnetometry", "Zeeman shift from a magnetic field", "Up to T2* (µs)"],
           ["Optical lattice clock", "Laser detuning from an optical transition", "Up to seconds"],
@@ -131,9 +131,10 @@ export const ramseyInterferometry: DictionaryTerm = {
     { label: "Dictionary: quantum sensing", href: "/dictionary/quantum-sensing" },
   ],
   sources: [
-    { label: "N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields”, Physical Review 78 (1950)", note: "Cited from memory." },
-    { label: "BIPM, The International System of Units (SI brochure), definition of the second", note: "Cited from memory: Δν_Cs = 9,192,631,770 Hz." },
-    { label: "C. L. Degen, F. Reinhard and P. Cappellaro, “Quantum sensing”, Reviews of Modern Physics 89 (2017)", note: "Cited from memory." },
+    { label: "N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields”, Physical Review 78, 695 (1950)", note: "Opened 13 Dec 2026. Abstract page: oscillating fields at the entry and exit of the region give resonance lines about 0.6 times as wide as the single-field method and less sensitive to field inhomogeneity.", href: "https://journals.aps.org/pr/abstract/10.1103/PhysRev.78.695" },
+    { label: "BIPM, “SI base unit: second”", note: "Opened 13 Dec 2026. The second is defined by fixing the caesium-133 ground-state hyperfine frequency Δν_Cs at exactly 9 192 631 770 Hz.", href: "https://www.bipm.org/en/si-base-units/second" },
+    { label: "NIST, “Cesium fountain atomic clocks”", note: "Opened 13 Dec 2026. The round trip up and down through the microwave cavity takes about half a second, giving an observation time of about one second, limited by gravity.", href: "https://www.nist.gov/pml/time-and-frequency-division/time-realization/cesium-fountain-atomic-clocks" },
+    { label: "C. L. Degen, F. Reinhard and P. Cappellaro, “Quantum sensing”, arXiv:1611.02427 (Reviews of Modern Physics 89, 035002, 2017)", note: "Opened 13 Dec 2026. Review of quantum sensing principles and platforms, naming spin qubits, trapped ions and flux qubits as the most common.", href: "https://arxiv.org/abs/1611.02427" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

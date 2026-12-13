@@ -36,7 +36,7 @@ export const nativeGateSet: DictionaryTerm = {
     "Native set versus fault-tolerant gate set: physical native gates are continuous and calibrated; logical gate sets are discrete (Clifford + T) and built from codes.",
     "Hardware native set versus compiler basis: a compiler may expose a basis such as {Rz, √X, CX} even when the device's true pulse is an echoed cross-resonance gate; the last translation step happens in the control stack.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Usual structure", value: "Single-qubit rotations + one entangling gate" },
     { label: "CNOT cost", value: "1 CZ / CR / MS, or 2 √iSWAP" },
@@ -48,7 +48,7 @@ export const nativeGateSet: DictionaryTerm = {
       h: "Why native sets differ",
       p: [
         "Each platform builds its entangling gate from the interaction it has. Fixed-frequency transmons coupled by a capacitor have a weak always-on coupling that a cross-resonance drive turns into a ZX rotation. Tunable couplers or flux-tunable qubits can bring two levels into resonance briefly, which naturally gives CZ or iSWAP-family gates. Trapped ions share motional modes, so their natural gate is a spin–spin rotation like XX or ZZ. Rydberg atoms block double excitation, which gives a controlled-phase gate and, with more atoms in range, multi-controlled phases.",
-        "The KAK decomposition explains the translation costs. Gates in the same local-equivalence class as CNOT (CZ, CR, MS at the right angle) convert to CNOT with one gate. √iSWAP lies elsewhere in the Weyl chamber and needs two to make a CNOT, while three √iSWAPs are enough for any two-qubit gate (cited from memory). No single native gate is best for every circuit.",
+        "The KAK decomposition explains the translation costs. Gates in the same local-equivalence class as CNOT (CZ, CR, MS at the right angle) convert to CNOT with one gate. √iSWAP lies elsewhere in the Weyl chamber and needs two to make a CNOT, while three √iSWAPs are enough for any two-qubit gate (Huang et al.). No single native gate is best for every circuit.",
       ],
       formula: [
         "CNOT = (I ⊗ H) CZ (I ⊗ H)",
@@ -57,14 +57,15 @@ export const nativeGateSet: DictionaryTerm = {
       ],
     },
     {
-      h: "Typical native sets (vendor claims cited from memory, not opened)",
+      h: "Typical native sets (from vendor documentation)",
       table: {
-        head: ["Platform type", "Single-qubit", "Entangling"],
+        head: ["Platform", "Single-qubit", "Entangling"],
         rows: [
-          ["Fixed-frequency transmons (cross-resonance)", "Rz (virtual), √X, X", "ECR / CR-based CNOT"],
-          ["Tunable-coupler transmons", "Rz, √X or phased X", "CZ or √iSWAP-family"],
-          ["Trapped ions", "Arbitrary rotations", "MS (XX) or ZZ-type, often parameterised"],
-          ["Neutral atoms", "Global and local rotations", "Rydberg CZ, sometimes CCZ"],
+          ["IBM Eagle (superconducting)", "Rz (virtual), √X, X", "ECR"],
+          ["IBM Heron (superconducting)", "Rz (virtual), √X, X", "CZ"],
+          ["Google Sycamore (superconducting)", "Arbitrary PhasedXZ rotations", "√iSWAP and the Sycamore gate"],
+          ["IonQ Aria and Forte (trapped ions)", "GPi, GPi2", "MS (Aria) or ZZ (Forte)"],
+          ["Neutral atoms", "Single-qubit rotations", "Rydberg-blockade controlled phase"],
         ],
       },
     },
@@ -139,8 +140,13 @@ export const nativeGateSet: DictionaryTerm = {
     { label: "Dictionary: KAK decomposition", href: "/dictionary/kak-decomposition" },
   ],
   sources: [
-    { label: "Vendor documentation of native gate sets (IBM, Google, IonQ, Quantinuum, QuEra and others)", note: "Not opened for this entry; the table describes typical choices from memory and should be checked against current documentation." },
-    { label: "F. Vatan and C. Williams, “Optimal quantum circuits for general two-qubit gates”, Physical Review A 69 (2004)", note: "Cited from memory (three CNOTs suffice)." },
+    { label: "IBM Quantum documentation, “Native gates and operations”", note: "Opened 13 Dec 2026. Heron processors: CZ with RZ, SX, X; Eagle: ECR with RZ, SX, X; QPUs only run gates in their native set by default.", href: "https://docs.quantum.ibm.com/guides/native-gates" },
+    { label: "Google Quantum AI, Cirq documentation, “Devices”", note: "Opened 13 Dec 2026. Sycamore devices accept √iSWAP and the Sycamore gate (FSim(π/2, π/6)); Google devices support arbitrary one-qubit gates via PhasedXZ.", href: "https://quantumai.google/cirq/google/devices" },
+    { label: "IonQ documentation, “Getting started with native gates”", note: "Opened 13 Dec 2026. Native gates are GPi and GPi2 (single-qubit) and one entangling gate: MS on Aria systems, ZZ on Forte systems.", href: "https://docs.ionq.com/guides/getting-started-with-native-gates" },
+    { label: "M. Saffman, T. G. Walker and K. Mølmer, “Quantum information with Rydberg atoms”, arXiv:0909.4777 (Reviews of Modern Physics 82, 2313, 2010)", note: "Opened 13 Dec 2026. Section I.A, Fig. 2: the blockade controlled-phase gate is a π pulse on the control atom, a 2π pulse on the target and a π pulse on the control; when the control is excited, the blockade stops the target's 2π rotation and the phase it would pick up.", href: "https://arxiv.org/abs/0909.4777" },
+    { label: "D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, “Efficient Z-gates for quantum computing”, arXiv:1612.00858 (Physical Review A 96, 022330, 2017)", note: "Opened 11 Dec 2026. On superconducting qubits, zero-duration virtual Z gates set by the microwave drive phase, combined with two X(π/2) pulses, give any single-qubit gate.", href: "https://arxiv.org/abs/1612.00858" },
+    { label: "C. Huang, T. Wang, F. Wu et al., “Quantum instruction set design for performance”, arXiv:2105.06074", note: "Opened 13 Dec 2026. Every two-qubit unitary can be written with at most 3 √iSWAP gates and single-qubit gates; two √iSWAPs reach 79% of two-qubit gates (Haar measure), a region with CNOT at a vertex.", href: "https://arxiv.org/abs/2105.06074" },
+    { label: "F. Vatan and C. Williams, “Optimal quantum circuits for general two-qubit gates”, arXiv:quant-ph/0308006 (Physical Review A 69, 032315, 2004)", note: "Opened 13 Dec 2026. Any two-qubit gate needs at most 3 CNOTs and 15 one-qubit gates; purely real gates need at most 2 CNOTs and 12 one-qubit gates.", href: "https://arxiv.org/abs/quant-ph/0308006" },
     { label: "QuantumAtlas worked-example check", note: "Makhlin invariants and fidelity products computed in NumPy on 9 December 2026." },
   ],
 };

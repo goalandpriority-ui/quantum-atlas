@@ -7,7 +7,7 @@ export const colorCode: DictionaryTerm = {
   shortDefinition: "A family of topological CSS codes defined on lattices whose faces can be coloured with three colours so that neighbouring faces differ; each face carries both an X and a Z check, and in two dimensions the whole Clifford group is transversal. The Steane code is the smallest example.",
   category: "Error Correction",
   definition: "The surface code needs lattice surgery or other tricks to perform logical Clifford gates. Colour codes, introduced by Bombín and Martin-Delgado in 2006, trade some of the surface code's simplicity for much easier logical gates. Qubits sit on the vertices of a lattice, such as a hexagonal (6.6.6) or square-octagon (4.8.8) tiling, where the faces can be coloured red, green and blue with no two neighbours sharing a colour. Every face has an X check and a Z check acting on all qubits around it. Because the X and Z checks have the same supports, applying H, S or CNOT to every qubit performs the same gate on the logical qubit. Colour codes also use fewer data qubits than surface codes at the same distance. The costs are heavier checks (weight 6 or 8), more complex syndrome circuits and harder decoding, which historically gave lower thresholds.",
-  technicalDefinition: "A 2D colour code is defined on a 3-valent, 3-face-colourable lattice. For every face f, S_X(f) = Π_{v∈f} X_v and S_Z(f) = Π_{v∈f} Z_v. The triangular 6.6.6 code with distance d (odd) has n = (3d² + 1)/4 data qubits and (n − 1)/2 faces, each giving one X and one Z check, encoding one logical qubit; d = 3 gives the [[7, 1, 3]] Steane code. All 2D colour codes are self-dual CSS codes with transversal H and S (up to a known phase convention) and transversal CNOT, hence the full Clifford group transversal. 3D colour codes have a transversal T gate but not a transversal H (cited from memory), and code switching between 2D and 3D versions offers a route to universality without magic-state distillation. Colour codes are locally equivalent to copies of the surface code (Kubica, Yoshida and Pastawski, 2015, cited from memory).",
+  technicalDefinition: "A 2D colour code is defined on a 3-valent, 3-face-colourable lattice. For every face f, S_X(f) = Π_{v∈f} X_v and S_Z(f) = Π_{v∈f} Z_v. The triangular 6.6.6 code with distance d (odd) has n = (3d² + 1)/4 data qubits and (n − 1)/2 faces, each giving one X and one Z check, encoding one logical qubit; d = 3 gives the [[7, 1, 3]] Steane code. All 2D colour codes are self-dual CSS codes with transversal H and S (up to a known phase convention) and transversal CNOT, hence the full Clifford group transversal. 3D colour codes have a transversal T gate, with H done by code switching (Kubica and Beverland); code switching between 2D and 3D versions offers a route to universality without magic-state distillation. Colour codes are locally equivalent to copies of the surface code (Kubica, Yoshida and Pastawski, 2015).",
   analogy: "Picture a honeycomb where every cell is painted red, green or blue so that touching cells always differ. Each cell watches the six corners around it for two kinds of trouble. Because both alarms cover exactly the same corners, swapping the meaning of the alarms (a Hadamard on every corner) leaves the whole system's logic unchanged.",
   useCases: [
     "Logical qubits with transversal Clifford gates",
@@ -27,7 +27,7 @@ export const colorCode: DictionaryTerm = {
     "Fewer data qubits does not mean fewer total qubits in every layout. Weight-6 checks may need extra ancilla or flag qubits to measure fault tolerantly.",
     "Transversal Cliffords do not make colour codes universal. T still needs magic states or code switching.",
     "The colour code is not exotic. Its smallest member is the familiar Steane code.",
-    "Colour codes are not always worse than surface codes. Thresholds depend on decoders and circuits, and recent decoders have narrowed the gap (cited from memory).",
+    "Colour codes are not always worse than surface codes. Thresholds depend on the decoder and the syndrome-extraction circuit, so comparisons only hold for a stated noise model and decoder.",
   ],
   comparison: [
     "Colour code versus surface code: colour codes have transversal Clifford gates and fewer data qubits; surface codes have weight-4 checks, simpler decoding and higher circuit-level thresholds.",
@@ -35,9 +35,9 @@ export const colorCode: DictionaryTerm = {
     "6.6.6 versus 4.8.8 lattices: 6.6.6 has weight-6 checks only; 4.8.8 mixes weight-4 and weight-8 checks and has transversal S with a simpler phase convention.",
     "Colour code versus Steane code: the Steane code is the distance-3 triangular colour code; larger colour codes extend it to any odd distance.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
-    { label: "Introduced", value: "Bombín and Martin-Delgado, 2006 (cited from memory)" },
+    { label: "Introduced", value: "Bombín and Martin-Delgado, 2006" },
     { label: "Triangular 6.6.6 data qubits", value: "(3d² + 1)/4" },
     { label: "Check weight", value: "6 in the bulk, 4 on the boundary (6.6.6)" },
     { label: "Transversal (2D)", value: "H, S, CNOT: all Cliffords" },
@@ -127,8 +127,9 @@ export const colorCode: DictionaryTerm = {
     { label: "Dictionary: surface code", href: "/dictionary/surface-code" },
   ],
   sources: [
-    { label: "H. Bombín and M. A. Martin-Delgado, “Topological quantum distillation”, Physical Review Letters 97 (2006)", note: "Cited from memory." },
-    { label: "A. Kubica, B. Yoshida and F. Pastawski, “Unfolding the color code”, New Journal of Physics 17 (2015)", note: "Cited from memory." },
+    { label: "H. Bombín and M. A. Martin-Delgado, “Topological quantum distillation”, arXiv:quant-ph/0605138 (DOI 10.1103/PhysRevLett.97.180501)", note: "Opened 13 Dec 2026. Introduces “color codes” on lattices where three links meet at each site and plaquettes are 3-colourable, implementing the Clifford group bitwise on the physical qubits (the phase gate needs suitable plaquette sizes).", href: "https://arxiv.org/abs/quant-ph/0605138" },
+    { label: "A. Kubica, B. Yoshida and F. Pastawski, “Unfolding the color code”, arXiv:1503.02065 (DOI 10.1088/1367-2630/17/8/083026)", note: "Opened 13 Dec 2026. The d-dimensional colour code on a closed manifold is equivalent to multiple decoupled copies of the d-dimensional toric code, up to local unitaries and ancillas.", href: "https://arxiv.org/abs/1503.02065" },
+    { label: "A. Kubica and M. E. Beverland, “Universal transversal gates with color codes: a simplified approach”, arXiv:1410.0069 (DOI 10.1103/PhysRevA.91.032330)", note: "Opened 13 Dec 2026. 3D colour codes have a transversal phase gate R₃ = diag(1, e^{iπ/4}) (the T gate) and transversal CNOT; with H by code switching, {H, CNOT, R₃} is universal without state distillation.", href: "https://arxiv.org/abs/1410.0069" },
     { label: "QuantumAtlas worked-example check", note: "Qubit and gate counts computed from the lattice formulas in NumPy on 9 December 2026." },
   ],
 };
