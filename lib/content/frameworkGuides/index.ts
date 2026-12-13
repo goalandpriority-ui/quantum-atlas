@@ -4,6 +4,7 @@ import { pennylaneGuide } from "@/lib/content/frameworkGuides/pennylane";
 import { qsharpGuide } from "@/lib/content/frameworkGuides/qsharp";
 import { amazonBraketGuide } from "@/lib/content/frameworkGuides/amazonBraket";
 import { pytketGuide } from "@/lib/content/frameworkGuides/pytket";
+import { cudaqGuide } from "@/lib/content/frameworkGuides/cudaq";
 import { qiskitGuide } from "@/lib/content/frameworkGuides/qiskit";
 
 // In-depth guides, keyed by framework slug. A framework without an entry
@@ -15,4 +16,5 @@ export const frameworkGuides: Record<string, FrameworkGuide> = {
   "q-sharp": qsharpGuide,
   "amazon-braket": amazonBraketGuide,
   pytket: pytketGuide,
+  "cuda-q": cudaqGuide,
 };
