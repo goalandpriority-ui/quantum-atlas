@@ -35,9 +35,9 @@ export const cssCode: DictionaryTerm = {
     "Self-dual CSS codes (such as Steane) versus asymmetric CSS codes: self-dual codes use the same code for both error types and have transversal H; asymmetric codes can protect more against the commoner error, useful for biased noise.",
     "CSS versus subsystem codes: subsystem codes (such as Bacon–Shor) can also be CSS but add gauge degrees of freedom to simplify measurements.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
-    { label: "Named after", value: "Calderbank, Shor and Steane (1996, cited from memory)" },
+    { label: "Named after", value: "Calderbank, Shor and Steane (1996)" },
     { label: "Commutation condition", value: "H_X H_Zᵀ = 0 (mod 2)" },
     { label: "Logical qubits", value: "k = k₁ + k₂ − n" },
     { label: "Always transversal", value: "CNOT between two blocks" },
@@ -65,7 +65,7 @@ export const cssCode: DictionaryTerm = {
           ["Steane", "[[7, 1, 3]]", "[7, 4, 3] Hamming code, used twice"],
           ["Quantum Hamming", "[[15, 7, 3]]", "[15, 11, 3] Hamming code, used twice"],
           ["Rotated surface code", "[[d², 1, d]]", "Local checks on a grid (a hypergraph product of repetition codes, up to rotation)"],
-          ["Bivariate bicycle 'gross' code", "[[144, 12, 12]]", "Cyclic LDPC structure (cited from memory)"],
+          ["Bivariate bicycle 'gross' code", "[[144, 12, 12]]", "Bivariate bicycle CSS code (Bravyi et al.)"],
         ],
       },
     },
@@ -128,8 +128,9 @@ export const cssCode: DictionaryTerm = {
     { label: "Dictionary: Steane code", href: "/dictionary/steane-code" },
   ],
   sources: [
-    { label: "A. R. Calderbank and P. W. Shor, “Good quantum error-correcting codes exist”, Physical Review A 54 (1996)", note: "Cited from memory." },
-    { label: "A. M. Steane, “Multiple-particle interference and quantum error correction”, Proceedings of the Royal Society A 452 (1996)", note: "Cited from memory." },
+    { label: "A. R. Calderbank and P. W. Shor, “Good quantum error-correcting codes exist”, arXiv:quant-ph/9512032 (DOI 10.1103/PhysRevA.54.1098)", note: "Opened 13 Dec 2026. Builds quantum codes that recover from arbitrary errors on any t of n qubits, with asymptotic rate k/n = 1 − 2H(2t/n).", href: "https://arxiv.org/abs/quant-ph/9512032" },
+    { label: "A. M. Steane, “Multiple particle interference and quantum error correction”, arXiv:quant-ph/9601029 (DOI 10.1098/rspa.1996.0136)", note: "Opened 13 Dec 2026. Uses classical error-correcting codes to build quantum codes that recover from arbitrary decoherence of x qubits, at rates between 1 − 2H(2x/n) and 1 − 2H(x/n).", href: "https://arxiv.org/abs/quant-ph/9601029" },
+    { label: "S. Bravyi, A. W. Cross, J. M. Gambetta, D. Maslov, P. Rall and T. J. Yoder, “High-threshold and low-overhead fault-tolerant quantum memory”, arXiv:2308.07915 (Nature, DOI 10.1038/s41586-024-07107-7)", note: "Opened 13 Dec 2026. Bivariate bicycle codes are CSS codes with check matrices H_X = [A|B] and H_Z = [Bᵀ|Aᵀ]; the [[144, 12, 12]] code is named as the most promising for near-term demonstrations, with a 0.8% threshold.", href: "https://arxiv.org/abs/2308.07915" },
     { label: "QuantumAtlas worked-example check", note: "CSS conditions, logical counts and the 14-qubit transversal CNOT computed in NumPy on 9 December 2026." },
   ],
 };

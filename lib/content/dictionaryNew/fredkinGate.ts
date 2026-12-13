@@ -6,8 +6,8 @@ export const fredkinGate: DictionaryTerm = {
   term: "Fredkin Gate (Controlled-SWAP)",
   shortDefinition: "A three-qubit gate that swaps two target qubits if and only if the control qubit is 1; it is reversible, conserves the number of 1s, is universal for classical reversible logic, and is the core of the quantum swap test.",
   category: "Gates & Circuits",
-  definition: "The Fredkin gate, introduced by Edward Fredkin and Tommaso Toffoli in their 1982 work on conservative logic, is a controlled-SWAP. When the control is 0, the two targets pass through unchanged; when it is 1, they swap. Because it only rearranges bits, it never changes how many 1s there are, which made it a model for computing without losing information or energy. With some inputs fixed, it can compute AND, OR and NOT, so it is universal for reversible classical logic. In quantum computing it matters mainly through the swap test, a short circuit that estimates how similar two unknown quantum states are, used in quantum machine learning proposals, fingerprinting and some state-verification protocols.",
-  technicalDefinition: "On basis states, CSWAP|c, a, b⟩ = |c, a, b⟩ if c = 0 and |c, b, a⟩ if c = 1. As a matrix it is the 8 × 8 identity with the rows for |101⟩ and |110⟩ exchanged. It is self-inverse, conserves Hamming weight, and is not a Clifford gate. Decomposition: CSWAP = CNOT_{b→a} · Toffoli(c, a → b) · CNOT_{b→a} (up to the choice of which target is which), so its cost is one Toffoli plus two CNOTs: with the standard Toffoli circuit, 8 CNOTs and 7 T gates (cited from memory). In the swap test, an ancilla in |+⟩ controls a CSWAP of |ψ⟩ and |φ⟩, followed by H and a measurement: P(0) = (1 + |⟨ψ|φ⟩|²)/2.",
+  definition: "The Fredkin gate, credited to Edward Fredkin and Tommaso Toffoli's 1982 paper on conservative logic, is a controlled-SWAP. When the control is 0, the two targets pass through unchanged; when it is 1, they swap. Because it only rearranges bits, it never changes how many 1s there are, which made it a model for computing without losing information or energy. With some inputs fixed, it can compute AND, OR and NOT, so it is universal for reversible classical logic. In quantum computing it matters mainly through the swap test, a short circuit that estimates how similar two unknown quantum states are, used in quantum machine learning proposals, fingerprinting and some state-verification protocols.",
+  technicalDefinition: "On basis states, CSWAP|c, a, b⟩ = |c, a, b⟩ if c = 0 and |c, b, a⟩ if c = 1. As a matrix it is the 8 × 8 identity with the rows for |101⟩ and |110⟩ exchanged. It is self-inverse, conserves Hamming weight, and is not a Clifford gate. Decomposition: CSWAP = CNOT_{b→a} · Toffoli(c, a → b) · CNOT_{b→a} (up to the choice of which target is which), so its cost is one Toffoli plus two CNOTs: with the 6-CNOT Toffoli circuit (CNOT-optimal, Shende and Markov) and its 7 T gates (Amy et al.), 8 CNOTs and 7 T gates. In the swap test, an ancilla in |+⟩ controls a CSWAP of |ψ⟩ and |φ⟩, followed by H and a measurement: P(0) = (1 + |⟨ψ|φ⟩|²)/2.",
   analogy: "Think of a railway junction with two parallel tracks and a lever. With the lever down, both trains stay on their own tracks; with the lever up, they cross over and exchange tracks. No train is ever created or destroyed, only rerouted, which is why the number of trains (1s) is conserved.",
   useCases: [
     "Swap test: estimating overlaps between quantum states",
@@ -34,7 +34,7 @@ export const fredkinGate: DictionaryTerm = {
     "Swap test versus direct overlap estimation: the swap test needs both states at once and one ancilla; alternatives (destructive swap tests, classical shadows) can reduce depth or reuse measurements.",
     "Classical versus quantum use: classically Fredkin is a logic primitive; quantum mechanically its main role is in comparing states coherently.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Action", value: "|1, a, b⟩ → |1, b, a⟩; |0, a, b⟩ unchanged" },
     { label: "Decomposition", value: "CNOT · Toffoli · CNOT" },
@@ -137,9 +137,11 @@ export const fredkinGate: DictionaryTerm = {
     { label: "Dictionary: inner product", href: "/dictionary/inner-product" },
   ],
   sources: [
-    { label: "E. Fredkin and T. Toffoli, “Conservative logic”, International Journal of Theoretical Physics 21 (1982)", note: "Cited from memory." },
-    { label: "H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, “Quantum fingerprinting”, Physical Review Letters 87 (2001)", note: "Cited from memory. Swap test." },
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, section 4.3 (Toffoli decomposition)", note: "Cited from memory." },
+    { label: "E. Fredkin and T. Toffoli, “Conservative logic”, International Journal of Theoretical Physics 21, 219–253 (1982)", note: "Opened 13 Dec 2026. Publisher's page: a model of computation based on reversible dynamics and conservation of additive quantities, including a billiard-ball model.", href: "https://link.springer.com/article/10.1007/BF01857727" },
+    { label: "B. J. MacLennan, Lecture notes on unconventional computing, section II.C (University of Tennessee)", note: "Opened 13 Dec 2026. Shows the Fredkin gate (CSWAP) with credit to Fredkin and Toffoli (1982), and states that it is reversible, conservative and a universal Boolean primitive for conservative logic.", href: "https://web.eecs.utk.edu/~bmaclenn/Classes/494-594-UC-F14/handouts/LNUC-II.C.3-9.pdf" },
+    { label: "H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, “Quantum fingerprinting”, arXiv:quant-ph/0102001", note: "Opened 13 Dec 2026. The test (H ⊗ I)(c-SWAP)(H ⊗ I) on |0⟩|φ⟩|ψ⟩ gives outcome 1 with probability ½ − ½|⟨φ|ψ⟩|², which is the swap test.", href: "https://arxiv.org/abs/quant-ph/0102001" },
+    { label: "V. V. Shende and I. L. Markov, “On the CNOT-cost of TOFFOLI gates”, arXiv:0803.2316 (2008)", note: "Opened 11 Dec 2026. Proves the standard six-CNOT Toffoli decomposition is CNOT-optimal, and that the n-qubit Toffoli needs at least 2n CNOTs.", href: "https://arxiv.org/abs/0803.2316" },
+    { label: "M. Amy, D. Maslov, M. Mosca and M. Roetteler, “A meet-in-the-middle algorithm for fast synthesis of depth-optimal quantum circuits”, arXiv:1206.0758", note: "Opened 13 Dec 2026. Gives a T-depth 3 Toffoli and notes that the Toffoli appears to need a minimum of 7 T gates; lists a Fredkin circuit with T-depth 4.", href: "https://arxiv.org/abs/1206.0758" },
     { label: "QuantumAtlas worked-example check", note: "Decomposition and swap-test numbers checked in NumPy on 9 December 2026." },
   ],
 };

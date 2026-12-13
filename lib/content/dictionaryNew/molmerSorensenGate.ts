@@ -35,7 +35,7 @@ export const molmerSorensenGate: DictionaryTerm = {
     "MS versus iSWAP: MS's XX interaction does not conserve excitation number; iSWAP's XX + YY interaction does.",
     "MS gate versus light-shift (σ_z σ_z) gate: both are geometric phase gates on ions; the light-shift gate acts in the Z basis and is insensitive to some qubit-frequency errors but does not work for clock-state qubits.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Proposed", value: "K. Mølmer and A. Sørensen, 1999" },
     { label: "Gate", value: "MS(θ) = exp(−iθ X⊗X); θ = π/4 maximally entangling" },
@@ -99,7 +99,7 @@ export const molmerSorensenGate: DictionaryTerm = {
         "N = 3: populations of |000⟩ and |111⟩ total only 0.25",
         "N = 3 followed by a global X rotation (scanned numerically): GHZ population 1.000",
       ],
-      result: "The same global interaction makes GHZ states for any number of ions, with a simple extra rotation for odd N. Experiments with trapped ions have used this approach to make GHZ states of a dozen or more ions (cited from memory).",
+      result: "The same global interaction makes GHZ states for any number of ions, with a simple extra rotation for odd N. Experiments with trapped ions have used this approach to make GHZ states of up to 14 ions (Monz et al., 2011).",
     },
     {
       title: "From MS to CNOT",
@@ -129,9 +129,10 @@ export const molmerSorensenGate: DictionaryTerm = {
     { label: "Dictionary: GHZ state", href: "/dictionary/ghz-state" },
   ],
   sources: [
-    { label: "K. Mølmer and A. Sørensen, “Multiparticle entanglement of hot trapped ions”, Physical Review Letters 82 (1999)", note: "Cited from memory." },
-    { label: "A. Sørensen and K. Mølmer, “Quantum computation with ions in thermal motion”, Physical Review Letters 82 (1999)", note: "Cited from memory." },
-    { label: "J. I. Cirac and P. Zoller, “Quantum computations with cold trapped ions”, Physical Review Letters 74 (1995)", note: "Cited from memory." },
+    { label: "K. Mølmer and A. Sørensen, “Multiparticle entanglement of hot trapped ions”, arXiv:quant-ph/9810040 (DOI 10.1103/PhysRevLett.82.1835)", note: "Opened 13 Dec 2026. Proposes entangling trapped ions through their shared motion without needing that motion to be cooled or controlled, and without addressing individual ions.", href: "https://arxiv.org/abs/quant-ph/9810040" },
+    { label: "A. Sørensen and K. Mølmer, “Quantum computation with ions in thermal motion”, arXiv:quant-ph/9810039 (DOI 10.1103/PhysRevLett.82.1971)", note: "Opened 13 Dec 2026. Gates use virtual vibrational excitations whose paths interfere so that the gate does not depend on the vibrational quantum numbers.", href: "https://arxiv.org/abs/quant-ph/9810039" },
+    { label: "J. I. Cirac and P. Zoller, “Quantum computations with cold trapped ions”, Physical Review Letters 74, 4091 (1995)", note: "Opened 13 Dec 2026. Abstract page: gates between ions in a linear trap through their shared quantised motion, driven by laser beams.", href: "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.74.4091" },
+    { label: "T. Monz, P. Schindler, J. T. Barreiro et al., “14-qubit entanglement: creation and coherence”, arXiv:1009.6126 (DOI 10.1103/PhysRevLett.106.130506)", note: "Opened 13 Dec 2026. Creates GHZ states of up to 14 ions with a Mølmer–Sørensen interaction; the 14-qubit state has fidelity 50.8%.", href: "https://arxiv.org/abs/1009.6126" },
     { label: "QuantumAtlas worked-example check", note: "Gate actions, GHZ fidelities and invariants computed in NumPy on 9 December 2026." },
   ],
 };

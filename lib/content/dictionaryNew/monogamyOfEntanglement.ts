@@ -35,7 +35,7 @@ export const monogamyOfEntanglement: DictionaryTerm = {
     "Monogamy versus entanglement swapping: swapping does not violate monogamy; it consumes A–B and C–D entanglement to create A–D entanglement.",
     "Monogamy of entanglement versus monogamy of nonlocality: CHSH violations are also monogamous; if A and B violate CHSH, A and C cannot violate it with the same measurements on A.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "CKW inequality", value: "C²_AB + C²_AC ≤ 4 det ρ_A" },
     { label: "Three-tangle", value: "GHZ 1, W 0" },
@@ -58,7 +58,7 @@ export const monogamyOfEntanglement: DictionaryTerm = {
     {
       h: "Two ways to entangle three qubits",
       p: [
-        "The GHZ state (|000⟩ + |111⟩)/√2 and the W state (|001⟩ + |010⟩ + |100⟩)/√3 are the two inequivalent classes of genuine three-qubit entanglement: neither can be turned into the other with local operations and classical communication, even with some probability of failure (Dür, Vidal and Cirac, cited from memory). Monogamy explains the difference in numbers. In GHZ, each pair has zero concurrence; all entanglement is three-way. In W, each pair has concurrence 2/3, the three-tangle is zero, and the pairs use up the whole budget: (2/3)² + (2/3)² = 8/9 = 4 det ρ_A.",
+        "The GHZ state (|000⟩ + |111⟩)/√2 and the W state (|001⟩ + |010⟩ + |100⟩)/√3 are the two inequivalent classes of genuine three-qubit entanglement: neither can be turned into the other with local operations and classical communication, even with some probability of failure (Dür, Vidal and Cirac, 2000). Monogamy explains the difference in numbers. In GHZ, each pair has zero concurrence; all entanglement is three-way. In W, each pair has concurrence 2/3, the three-tangle is zero, and the pairs use up the whole budget: (2/3)² + (2/3)² = 8/9 = 4 det ρ_A.",
       ],
     },
     {
@@ -135,9 +135,9 @@ export const monogamyOfEntanglement: DictionaryTerm = {
     { label: "Dictionary: no-cloning theorem", href: "/dictionary/no-cloning-theorem" },
   ],
   sources: [
-    { label: "V. Coffman, J. Kundu and W. K. Wootters, “Distributed entanglement”, Physical Review A 61 (2000)", note: "CKW inequality and three-tangle. Cited from memory." },
-    { label: "T. J. Osborne and F. Verstraete, “General monogamy inequality for bipartite qubit entanglement”, Physical Review Letters 96 (2006)", note: "Cited from memory." },
-    { label: "W. Dür, G. Vidal and J. I. Cirac, “Three qubits can be entangled in two inequivalent ways”, Physical Review A 62 (2000)", note: "Cited from memory." },
+    { label: "V. Coffman, J. Kundu and W. K. Wootters, “Distributed entanglement”, arXiv:quant-ph/9907047 (DOI 10.1103/PhysRevA.61.052306)", note: "Opened 13 Dec 2026. Proves that for three qubits the tangle of A with B plus that of A with C cannot exceed the tangle of A with BC, and defines the permutation-invariant three-way tangle.", href: "https://arxiv.org/abs/quant-ph/9907047" },
+    { label: "T. J. Osborne and F. Verstraete, “General monogamy inequality for bipartite qubit entanglement”, arXiv:quant-ph/0502176 (DOI 10.1103/PhysRevLett.96.220503)", note: "Opened 13 Dec 2026. Proves the monogamy inequality conjectured by Coffman, Kundu and Wootters for any number of qubits.", href: "https://arxiv.org/abs/quant-ph/0502176" },
+    { label: "W. Dür, G. Vidal and J. I. Cirac, “Three qubits can be entangled in two inequivalent ways”, arXiv:quant-ph/0005115 (Physical Review A 62, 062314, 2000)", note: "Opened 13 Dec 2026. GHZ-class and W-class states cannot be turned into each other by local operations and classical communication, not even with a very small probability of success.", href: "https://arxiv.org/abs/quant-ph/0005115" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };
