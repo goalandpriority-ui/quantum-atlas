@@ -35,7 +35,7 @@ export const timeEvolutionOperator: DictionaryTerm = {
     "Trotter versus exact evolution: Trotter splits U into easy pieces at the cost of an error that shrinks as 1/n (first order) or faster for higher-order formulas.",
     "Time-evolution operator versus propagator in path integrals: the matrix elements ⟨x′|U(t)|x⟩ are the propagator of Feynman's path-integral formulation, the same object written in position space.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Time-independent H", value: "U(t) = e^{−iHt/ħ}" },
     { label: "Unitarity", value: "U†U = I, U(−t) = U(t)†" },
@@ -138,9 +138,9 @@ export const timeEvolutionOperator: DictionaryTerm = {
     { label: "Dictionary: Schrödinger equation", href: "/dictionary/schrodinger-equation" },
   ],
   sources: [
-    { label: "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, sections 2.2 and 4.7", note: "Cited from memory." },
-    { label: "S. Lloyd, “Universal quantum simulators”, Science 273 (1996)", note: "Cited from memory." },
-    { label: "A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, “Theory of Trotter error with commutator scaling”, Physical Review X 11 (2021)", note: "Cited from memory." },
+    { label: "A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, “A theory of Trotter error”, arXiv:1912.08854 (Physical Review X 11, 011020, 2021)", note: "Opened 12 Dec 2026. Develops Trotter error bounds that use the commutativity of the summands, rather than truncating the Baker–Campbell–Hausdorff expansion, and so gets tighter bounds when terms nearly commute.", href: "https://arxiv.org/abs/1912.08854" },
+    { label: "S. Lloyd, “Universal quantum simulators”, Science 273, 1073 (1996) (PDF copy on an MIT course page)", note: "Opened 12 Dec 2026. Recalls Feynman's 1982 conjecture that quantum computers could simulate other quantum systems more efficiently than classical ones, and shows that a local Hamiltonian can be simulated by evolving it locally over small time slices, with a number of steps that grows polynomially (proportional to the number of variables).", href: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf" },
+    { label: "SciPy reference documentation, scipy.linalg.expm", note: "Opened 12 Dec 2026. The routine is a Padé approximation whose order is chosen from the input; it cites A. H. Al-Mohy and N. J. Higham, “A new scaling and squaring algorithm for the matrix exponential”, SIAM Journal on Matrix Analysis and Applications 31(3), 970–989 (2009).", href: "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.expm.html" },
     { label: "QuantumAtlas worked-example check", note: "Numbers recomputed in NumPy on 9 December 2026." },
   ],
 };

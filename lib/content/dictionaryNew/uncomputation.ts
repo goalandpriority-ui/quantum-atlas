@@ -7,7 +7,7 @@ export const uncomputation: DictionaryTerm = {
   shortDefinition: "Running part of a quantum circuit in reverse to return ancilla (scratch) qubits to |0⟩ after their intermediate results have been used, so that they no longer carry information about the data and do not spoil interference.",
   category: "Gates & Circuits",
   definition: "Quantum subroutines often need scratch space: an oracle may compute several partial results before it can decide whether an input is marked. Once the final answer has been used, those partial results are still sitting in the ancilla qubits, and they are correlated with the input. A classical program would simply ignore them. A quantum program cannot, because the leftover correlations act like a measurement: they record which branch of the superposition the computation went through, and branches that leave different records can no longer interfere. Uncomputation fixes this by applying the inverse of the scratch computation, which resets the ancillas to |0⟩ in every branch at once. It roughly doubles the cost of the subroutine, and finding cheaper ways to uncompute, including measurement-based tricks, is an active part of quantum compilation.",
-  technicalDefinition: "Suppose V|x⟩|0⟩|0⟩ = |x⟩|g(x)⟩|f(x)⟩, where g(x) is garbage. For a superposition Σ α_x|x⟩, the reduced state of the x-register has coherences α_x α_y* ⟨g(y)|g(x)⟩, so interference between x and y is reduced by the overlap of their garbage states. Bennett's pattern applies V, uses f(x) (for example by copying it with CNOTs or kicking back a phase with Z), then applies V†, returning |x⟩|0⟩|0⟩ up to the intended effect. Measurement-based uncomputation measures a garbage qubit in the X basis instead of reversing its computation; the outcome reveals nothing about x, and the resulting phase error (−1)^{g(x)} is removed with a Clifford or diagonal correction. For a logical AND stored in an ancilla, the correction for outcome 1 is a CZ on the two inputs, so uncomputing the AND costs no T gates (Gidney, 2018, cited from memory).",
+  technicalDefinition: "Suppose V|x⟩|0⟩|0⟩ = |x⟩|g(x)⟩|f(x)⟩, where g(x) is garbage. For a superposition Σ α_x|x⟩, the reduced state of the x-register has coherences α_x α_y* ⟨g(y)|g(x)⟩, so interference between x and y is reduced by the overlap of their garbage states. Bennett's pattern applies V, uses f(x) (for example by copying it with CNOTs or kicking back a phase with Z), then applies V†, returning |x⟩|0⟩|0⟩ up to the intended effect. Measurement-based uncomputation measures a garbage qubit in the X basis instead of reversing its computation; the outcome reveals nothing about x, and the resulting phase error (−1)^{g(x)} is removed with a Clifford or diagonal correction. For a logical AND stored in an ancilla, Gidney's measure-and-fix-up step measures the ancilla in the X basis and fixes the phase with a CZ on the two inputs, so uncomputing the AND costs no T gates (Gidney, 2018, Fig. 3).",
   analogy: "After cooking, the kitchen has to be cleaned before the next dish. If you leave the dirty pans out, the next recipe still works, but anyone looking can tell what you cooked before. In a quantum circuit that 'anyone' is the rest of the universe, and the clue is enough to stop the superposition interfering.",
   useCases: [
     "Making phase oracles for Grover search and amplitude amplification",
@@ -35,7 +35,7 @@ export const uncomputation: DictionaryTerm = {
     "Uncomputing versus keeping garbage: keeping garbage is fine in a final measurement where no further interference is needed; it is fatal inside oracles and amplitude amplification.",
     "Bennett's method versus pebbling strategies: Bennett uncomputes everything at the end; pebbling uncomputes intermediate stages earlier to save qubits at the cost of extra recomputation.",
   ],
-  lastUpdated: "December 9, 2026",
+  lastUpdated: "December 13, 2026",
   keyFacts: [
     { label: "Pattern", value: "Compute, use, uncompute (V, ·, V†)" },
     { label: "Damage from garbage", value: "Coherence scaled by ⟨g(y)|g(x)⟩" },
@@ -116,8 +116,8 @@ export const uncomputation: DictionaryTerm = {
     { label: "Dictionary: reversible computing", href: "/dictionary/reversible-computing" },
   ],
   sources: [
-    { label: "C. H. Bennett, “Logical reversibility of computation”, IBM Journal of Research and Development 17 (1973)", note: "Cited from memory." },
-    { label: "C. Gidney, “Halving the cost of quantum addition”, Quantum 2 (2018)", note: "Cited from memory." },
+    { label: "C. H. Bennett, “Logical reversibility of computation”, IBM Journal of Research and Development 17, 525–532 (1973)", note: "Opened 12 Dec 2026. A reversible machine saves its intermediate results, copies the output, then retraces its steps backward to dispose of the intermediate results.", href: "https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html" },
+    { label: "C. Gidney, “Halving the cost of quantum addition”, arXiv:1709.06648 (Quantum 2, 74, 2018)", note: "Opened 13 Dec 2026. Fig. 3: a temporary logical-AND costs four T gates to compute, and its uncomputation is a measure-and-fix-up step (an X-basis measurement of the ancilla and a CZ fix-up on the two inputs) that needs only Clifford gates, so it uses no T gates.", href: "https://arxiv.org/abs/1709.06648" },
     { label: "QuantumAtlas worked-example check", note: "Interference probabilities, the uncleaned Grover run and the measurement-based AND uncomputation simulated in NumPy on 9 December 2026." },
   ],
 };
