@@ -18,6 +18,7 @@ const nextConfig = {
       { source: "/decoherence-t1-t2-lab/:slug", destination: "/decoherence-t1-t2-lab", permanent: true },
       { source: "/shors-algorithm-lab/:slug", destination: "/shors-algorithm-lab", permanent: true },
       { source: "/bell-inequality-lab/:slug", destination: "/bell-inequality-lab", permanent: true },
+      { source: "/e91-qkd-lab/:slug", destination: "/e91-qkd-lab", permanent: true },
       { source: "/quantum-error-correction-lab/:slug", destination: "/quantum-error-correction-lab", permanent: true },
       { source: "/bb84-quantum-key-lab/:slug", destination: "/bb84-quantum-key-lab", permanent: true },
     ];

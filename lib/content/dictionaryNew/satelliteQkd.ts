@@ -140,7 +140,7 @@ export const satelliteQkd: DictionaryTerm = {
   ],
   tryIt: [
     { label: "BB84 Quantum Key Lab", href: "/bb84-quantum-key-lab" },
-    { label: "E91 QKD Lab: practical E91 systems and loopholes", href: "/e91-qkd-lab/practical-e91-systems-and-loopholes" },
+    { label: "E91 QKD Lab: practical E91 systems and loopholes", href: "/e91-qkd-lab#practical-e91-systems-and-loopholes" },
     { label: "Dictionary: decoy state", href: "/dictionary/decoy-state" },
   ],
   sources: [

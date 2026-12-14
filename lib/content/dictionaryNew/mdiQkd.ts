@@ -140,7 +140,7 @@ export const mdiQkd: DictionaryTerm = {
     },
   ],
   tryIt: [
-    { label: "E91 QKD Lab: key rate and device independence", href: "/e91-qkd-lab/key-rate-and-device-independence" },
+    { label: "E91 QKD Lab: key rate and device independence", href: "/e91-qkd-lab#key-rate-and-device-independence" },
     { label: "Dictionary: decoy state", href: "/dictionary/decoy-state" },
     { label: "Dictionary: Bell state", href: "/dictionary/bell-state" },
   ],
