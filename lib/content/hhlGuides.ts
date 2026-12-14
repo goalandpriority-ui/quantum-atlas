@@ -373,7 +373,7 @@ export const guides: HHLGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Cost sketch tab: note what the HHL expression leaves out", href: "/hhl-linear-systems-lab" },
-      { label: "Bell Inequality Lab: statistics of a Bell test", href: "/bell-inequality-lab/statistics-of-a-bell-test" },
+      { label: "Bell Inequality Lab: statistics of a Bell test", href: "/bell-inequality-lab#statistics-of-a-bell-test" },
     ],
     faq: [
       { q: "Can a quantum computer store 2^n numbers in n qubits?", a: "It holds 2^n amplitudes, but reading them back out gives limited information. The storage is not equivalent to a classical memory of that size." },

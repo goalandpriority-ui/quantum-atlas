@@ -30,7 +30,6 @@ import { institutions } from "@/lib/content/institutions";
 import { allLabs } from "@/lib/content/labsRegistry";
 import { guides as lab_amplitudeGuides } from "@/lib/content/amplitudeGuides";
 import { guides as lab_annealingGuides } from "@/lib/content/annealingGuides";
-import { guides as lab_bellGuides } from "@/lib/content/bellGuides";
 import { guides as lab_blochGuides } from "@/lib/content/blochGuides";
 import { guides as lab_bosonGuides } from "@/lib/content/bosonGuides";
 import { guides as lab_channelsGuides } from "@/lib/content/channelsGuides";
@@ -75,7 +74,6 @@ import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
 const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/amplitude-estimation-lab": lab_amplitudeGuides,
-  "/bell-inequality-lab": lab_bellGuides,
   "/bloch-sphere": lab_blochGuides,
   "/boson-sampling-lab": lab_bosonGuides,
   "/compiler-lab": lab_compilerGuides,
