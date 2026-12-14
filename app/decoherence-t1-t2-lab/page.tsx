@@ -1,6 +1,8 @@
 import Link from "next/link";
 import DecoherenceLab from "@/components/DecoherenceLab";
 import { RelationTable, RamseyTable, BudgetTable, FitSpreadTable } from "@/components/DecoherenceTables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, DECO_REVIEWED } from "@/lib/content/decoherenceGuides";
 import { tPhi, idleFidelity, idleErrorApprox, idleTimeFor, t2Star } from "@/lib/quantum/decoherence";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,7 +10,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "Decoherence T1/T2 Lab: inversion recovery, Ramsey, echo and idle gate error",
   description:
-    "Simulate T1 inversion recovery, Ramsey fringes with detuning wander, Hahn echo and decay fits with shot noise, then turn T1 and T2 into an idle gate-error budget. Exact formulas checked against Kraus operators. 8 in-depth guides.",
+    "Simulate T1 inversion recovery, Ramsey fringes with detuning wander, Hahn echo and decay fits with shot noise, then turn T1 and T2 into an idle gate-error budget. Exact formulas checked against Kraus operators and Qiskit Aer. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/decoherence-t1-t2-lab" },
 };
 
@@ -20,8 +22,8 @@ const faq = [
   { q: "Why does an echo help?", a: "A π pulse in the middle undoes phase drift that is the same in both halves, so slow detuning noise cancels." },
   { q: "How accurate is a T1 fit?", a: "In the lab’s model, with 16 points up to four times T1, the spread of the fit is about 4.6 percent at 100 shots per point and 1.3 percent at 1,000." },
   { q: "How do T1 and T2 set a gate error?", a: "For short times the idle error is about t/(3 T2) + t/(6 T1). It is a floor, since real gates have other errors." },
-  { q: "Is the lab a model of a particular device?", a: "No. It uses an exponential relaxation model with one quasi-static Gaussian detuning wander. Real devices drift and show other decay shapes." },
-  { q: "Are the formulas checked?", a: "Yes. The idle fidelity and the transverse decay are checked against the damping Kraus operators, and the Ramsey envelope against a numerical Gaussian average." },
+  { q: "Is the lab a model of a particular device?", a: "No. It uses an exponential relaxation model with one quasi-static Gaussian detuning wander. Real devices drift: Klimov and co-authors report T1 changing by up to an order of magnitude in superconducting qubits." },
+  { q: "Are the formulas checked?", a: "Yes. The Python checks on this page compare the idle fidelity and the transverse decay with the damping Kraus operators and with Qiskit Aer, and the Ramsey envelope with a numerical Gaussian average." },
   { q: "How is this different from the Quantum Noise Lab?", a: "The Noise Lab explains the noise models. This lab concentrates on the experiments, fits, statistics and gate budgets." },
 ];
 
@@ -68,7 +70,7 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The idle fidelity and transverse decay agree with the damping Kraus operators to rounding error for three T1, T2 pairs.</li>
+            <li>The idle fidelity and transverse decay agree with the damping Kraus operators and with Qiskit Aer to rounding error, as the Python checks on this page show.</li>
             <li>The Ramsey envelope agrees with a numerical Gaussian average.</li>
             <li>The shot-noise spreads come from 200 repeated simulated experiments, not from theory.</li>
             <li>The decay model is exponential with one quasi-static detuning wander. No drift, no 1/f noise, no leakage, no readout error.</li>
@@ -77,23 +79,20 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6"><RelationTable /><RamseyTable /><BudgetTable /><FitSpreadTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/decoherence-t1-t2-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The T1 and T2 guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From the relation between T1, T2 and pure dephasing to the experiments that measure them, the statistics of a fit and the idle gate budget, then Python checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/decoherence-t1-t2-lab"
+          tables={{
+            relation: <RelationTable />,
+            ramsey: <RamseyTable />,
+            budget: <BudgetTable />,
+            fit: <FitSpreadTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -127,11 +126,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations and for exact theorem statements.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
                                                                                                   }
