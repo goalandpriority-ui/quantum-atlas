@@ -1,6 +1,8 @@
 import Link from "next/link";
 import BellLab from "@/components/BellLab";
 import { WorldsTable, VisibilityTable, EfficiencyTable } from "@/components/BellTables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, BELL_REVIEWED } from "@/lib/content/bellGuides";
 import { werner, bellState, chsh, IDEAL, gameWin, chshWithEfficiency, etaThreshold, sigmaS } from "@/lib/quantum/bell";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,21 +10,21 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "Bell Inequality Lab: CHSH, Tsirelson bound, detection efficiency and statistics",
   description:
-    "Explore the CHSH inequality: the local bound of 2, the quantum value 2√2, the PR box at 4, the CHSH game, detection efficiency and the statistics of a finite Bell test. Exact calculations and simulated experiments. 8 in-depth guides.",
+    "Explore the CHSH inequality: the local bound of 2, the quantum value 2√2, the PR box at 4, the CHSH game, detection efficiency and the statistics of a finite Bell test. Exact calculations and simulated experiments. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/bell-inequality-lab" },
 };
 
 const faq = [
   { q: "What is the CHSH inequality?", a: "For any local hidden-variable model, S = E(a0,b0) + E(a0,b1) + E(a1,b0) − E(a1,b1) lies between −2 and 2. Quantum states can reach 2√2." },
-  { q: "What is the Tsirelson bound?", a: "The largest CHSH value quantum mechanics allows, 2√2 ≈ 2.8284. As I recall it was proved by Tsirelson. The lab supports it with a numerical search but does not prove it." },
+  { q: "What is the Tsirelson bound?", a: "The largest CHSH value quantum mechanics allows, 2√2 ≈ 2.8284, named after Tsirelson (Cirel’son, Letters in Mathematical Physics, 1980). The lab supports it with a numerical search but does not prove it." },
   { q: "What angles reach 2√2?", a: "For the Bell state, Alice at 0 and 90 degrees and Bob at 45 and −45 degrees in the same plane." },
   { q: "What is the CHSH game?", a: "Two players answer bits to win when a XOR b equals x AND y. Local strategies win at most 75 percent. Quantum strategies reach cos²(π/8), about 85.36 percent." },
-  { q: "What is a PR box?", a: "A hypothetical no-signalling device with CHSH value 4. It is not known to exist and shows that no-signalling alone does not explain the quantum limit." },
+  { q: "What is a PR box?", a: "A hypothetical device described by Popescu and Rohrlich whose correlations reach the CHSH value 4 without allowing signalling. It shows that no-signalling alone does not explain the quantum limit of 2√2." },
   { q: "How much noise can a Bell state take?", a: "With white noise of weight v the best CHSH value is 2√2 v, so the violation needs v above 1/√2, about 0.7071." },
-  { q: "What is the detection loophole?", a: "If too many particles go undetected a local model can mimic the correlations. In the lab’s simple model, with missing clicks recorded as +1, the violation needs efficiency above about 82.84 percent." },
+  { q: "What is the detection loophole?", a: "If too many particles go undetected a local model can mimic the correlations. In the lab’s simple model, with missing clicks recorded as +1, the violation needs efficiency above 2√2 − 2, about 82.84 percent, the same threshold Larsson’s review of loopholes gives for the CHSH inequality." },
   { q: "How many rounds does a test need?", a: "About 73 per setting pair for a perfect state at five standard errors, 200 at weight 0.9 and thousands near the threshold. These are this page’s own calculations." },
   { q: "Does a violation allow faster-than-light messages?", a: "No. Quantum correlations satisfy no-signalling, so they cannot carry a message." },
-  { q: "Is the lab a loophole-free test?", a: "No. It computes exact values and simulates ideal experiments with one simple loss model." },
+  { q: "Is the lab a loophole-free test?", a: "No. It computes exact values and simulates ideal experiments with one simple loss model. A loophole-free test, such as the 2015 experiment by Hensen and colleagues with S = 2.42 ± 0.20, needs separated labs, fast setting choices and high detection efficiency." },
 ];
 
 export default function Page() {
@@ -70,32 +72,28 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>CHSH values are exact matrix calculations, checked against NumPy. The best value over all settings agrees with a numerical search.</li>
+            <li>CHSH values are exact matrix calculations, checked against NumPy and Qiskit in the Python checks guide. The best value over all settings agrees with a numerical search.</li>
             <li>The local bound is checked by enumerating all 16 deterministic strategies.</li>
-            <li>The sampler matches the standard-error formula: 1,500 repeats gave a spread of 0.063 against 0.0632 predicted.</li>
+            <li>The sampler matches the standard-error formula: 1,500 repeats gave a spread of 0.0624 against 0.0632 predicted.</li>
             <li>Detection loss uses one simple rule, so the 82.84 percent threshold applies to that rule only.</li>
             <li>Not a loophole-free test. No source, detector or timing model, and no PR box simulation.</li>
           </ul>
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6"><WorldsTable /><VisibilityTable /><EfficiencyTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/bell-inequality-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The Bell inequality guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From the setup of a Bell test to the CHSH bound, the quantum value, the CHSH game, the no-signalling box, loopholes and the statistics of a finite run, then Python checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/bell-inequality-lab"
+          tables={{
+            worlds: <WorldsTable />,
+            visibility: <VisibilityTable />,
+            efficiency: <EfficiencyTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -129,11 +127,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations and for exact theorem statements.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
       }
