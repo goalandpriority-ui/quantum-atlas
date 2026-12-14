@@ -38,7 +38,6 @@ import { guides as lab_channelsGuides } from "@/lib/content/channelsGuides";
 import { guides as lab_chemGuides } from "@/lib/content/chemGuides";
 import { guides as lab_compilerGuides } from "@/lib/content/compilerGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
-import { guides as lab_decoherenceGuides } from "@/lib/content/decoherenceGuides";
 import { guides as lab_densityGuides } from "@/lib/content/densityGuides";
 import { guides as lab_e91Guides } from "@/lib/content/e91Guides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
@@ -82,7 +81,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
   "/boson-sampling-lab": lab_bosonGuides,
   "/compiler-lab": lab_compilerGuides,
-  "/decoherence-t1-t2-lab": lab_decoherenceGuides,
   "/density-matrix-lab": lab_densityGuides,
   "/e91-qkd-lab": lab_e91Guides,
   "/entanglement-measures-lab": lab_entanglementGuides,
