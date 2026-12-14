@@ -12,7 +12,6 @@ import { people } from "@/lib/content/people";
 import { guides as groverGuides } from "@/lib/content/groverGuides";
 import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
-import { guides as shorGuides } from "@/lib/content/shorGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as qftGuides } from "@/lib/content/qftGuides";
@@ -63,7 +62,6 @@ import { guides as lab_qrngGuides } from "@/lib/content/qrngGuides";
 import { guides as lab_qvGuides } from "@/lib/content/qvGuides";
 import { guides as lab_rbGuides } from "@/lib/content/rbGuides";
 import { guides as lab_rcsGuides } from "@/lib/content/rcsGuides";
-import { guides as lab_shorGuides } from "@/lib/content/shorGuides";
 import { guides as lab_shorResourceGuides } from "@/lib/content/shorResourceGuides";
 import { guides as lab_spinGuides } from "@/lib/content/spinGuides";
 import { guides as lab_stabilizerGuides } from "@/lib/content/stabilizerGuides";
@@ -113,7 +111,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/random-circuit-sampling-lab": lab_rcsGuides,
   "/randomized-benchmarking-lab": lab_rbGuides,
   "/shor-resource-lab": lab_shorResourceGuides,
-  "/shors-algorithm-lab": lab_shorGuides,
   "/spin-qubit-lab": lab_spinGuides,
   "/stabilizer-formalism-lab": lab_stabilizerGuides,
   "/surface-code-lab": lab_surfaceGuides,
@@ -293,12 +290,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const shorPages = shorGuides.map((g) => ({
-    url: `${BASE_URL}/shors-algorithm-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
 
   const converterPages = converterGuides.map((g) => ({
     url: `${BASE_URL}/quantum-circuit-converter/${g.slug}`,
@@ -453,7 +444,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...groverPages,
     ...entanglePages,
     ...blochPages,
-    ...shorPages,
     ...converterPages,
     ...oraclePages,
     ...qftPages,

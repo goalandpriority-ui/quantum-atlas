@@ -1,6 +1,8 @@
 import Link from "next/link";
 import ShorLab from "@/components/ShorLab";
-import { Bases15Table, PowersTable, SuccessTable } from "@/components/ShorTables";
+import { Bases15Table, PowersTable, Peaks15Table, Cf21Table, SuccessTable, ShotsTable, CountingTable, ScaleTable } from "@/components/ShorTables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, SHOR_REVIEWED } from "@/lib/content/shorGuides";
 import { orderOf, reduce, baseSummary, outcomeStats, countingQubits, postProcess } from "@/lib/quantum/shor";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,20 +10,20 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "Shor’s Algorithm Simulator: Factor Numbers Step by Step",
   description:
-    "An interactive Shor’s algorithm lab. Factor small numbers, see the exact period-finding distribution, watch continued fractions recover the period, find which guesses work, and try toy RSA. With 8 in-depth guides.",
+    "An interactive Shor’s algorithm lab. Factor small numbers, see the exact period-finding distribution, watch continued fractions recover the period, find which guesses work, and try toy RSA. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/shors-algorithm-lab" },
 };
 
 const faq = [
   { q: "What does Shor’s algorithm do?", a: "It factors an integer N into primes by finding the period of the sequence a^x mod N. Only that period-finding step needs a quantum computer. The rest is ordinary arithmetic." },
   { q: "Does this lab run on a quantum computer?", a: "No. It simulates the quantum step exactly on a classical computer, which is possible only for small N (here up to 143)." },
-  { q: "Is the period-finding distribution exact or random?", a: "Exact. The probability of each outcome is computed from the formula and checked against a direct Fourier-transform calculation. Only the “Measure once” and “Run 100 shots” buttons use a seeded random generator." },
+  { q: "Is the period-finding distribution exact or random?", a: "Exact. The probability of each outcome is computed from the formula, and the Python checks on this page confirm it with a direct Fourier transform and a Qiskit run of the full N = 15 circuit. Only the “Measure once” and “Run 100 shots” buttons use a seeded random generator." },
   { q: "Why does the lab only offer odd numbers that are not prime powers?", a: "Even numbers and prime powers can be factored classically before Shor’s algorithm starts, so they are not interesting cases." },
   { q: "Why do some choices of a fail?", a: "If the period r is odd, or a^(r/2) ≡ −1 (mod N), both gcds are trivial. The Which a works? tab counts them." },
   { q: "How many counting qubits are used?", a: "By default t = ⌈log₂ N²⌉, the textbook choice, capped at 11 in the browser. The slider adds extra qubits." },
   { q: "Can this lab break real encryption?", a: "No. Real keys are thousands of bits long. The Real scale tab shows the published resource estimates for that size." },
   { q: "Are the RSA resource numbers certain?", a: "No. They are published estimates under stated assumptions about error rates and hardware speed, and they have changed a lot over time." },
-  { q: "Has Shor’s algorithm been run on real hardware?", a: "Small demonstrations such as factoring 15 have been reported. They do not show the scaling that matters. Check the original papers for what was implemented." },
+  { q: "Has Shor’s algorithm been run on real hardware?", a: "Vandersypen and co-authors factored 15 in 2001 with nuclear magnetic resonance, using seven nuclear spins as qubits. Smolin, Smith and Vargo showed that compiled demonstrations which use the answer say little, because the real measure of difficulty is the length of the period found." },
   { q: "Where can I build the circuit gate by gate?", a: "The Circuit Builder includes the quantum Fourier transform. A full modular-exponentiation circuit is too large for its 5-qubit limit." },
 ];
 
@@ -89,24 +91,24 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-2">Computed by the same code as the lab.</p>
-        <div className="grid lg:grid-cols-2 gap-6"><PowersTable /><Bases15Table /></div>
-        <SuccessTable />
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/shors-algorithm-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The Shor’s algorithm guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From the five steps to the quantum Fourier transform, continued fractions, failure rates, a worked example, RSA and the published resource estimates, then Python checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/shors-algorithm-lab"
+          tables={{
+            bases15: <Bases15Table />,
+            powers: <PowersTable />,
+            peaks15: <Peaks15Table />,
+            cf21: <Cf21Table />,
+            success: <SuccessTable />,
+            shots: <ShotsTable />,
+            counting: <CountingTable />,
+            scale: <ScaleTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -144,13 +146,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
         }
