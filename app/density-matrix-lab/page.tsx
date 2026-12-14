@@ -4,11 +4,13 @@ import { QubitTable, ReducedTable, DistanceTable, ChordTable, MeasureTable } fro
 import { guides, references, DENSITY_REVIEWED } from "@/lib/content/densityGuides";
 import { blochToRho, purity, entropy, fidelity, traceDistance, partialTrace, multiQubitState } from "@/lib/quantum/density";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Density Matrix Lab: mixed states, partial trace, fidelity and trace distance",
   description:
-    "Build qubit density matrices from the Bloch vector, compute purity and entropy, see why different mixtures give the same state, trace out qubits of GHZ and W states, and compare states by fidelity and trace distance. 8 in-depth guides.",
+    "Build qubit density matrices from the Bloch vector, compute purity and entropy, see why different mixtures give the same state, trace out qubits of GHZ and W states, and compare states by fidelity and trace distance. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/density-matrix-lab" },
 };
 
@@ -18,10 +20,10 @@ const faq = [
   { q: "What are purity and entropy?", a: "Purity is Tr ρ², equal to (1 + r²)/2 for a qubit with Bloch vector length r. The von Neumann entropy is −Tr ρ log ρ, and is 0 for pure states and 1 bit for a maximally mixed qubit." },
   { q: "Why do different mixtures give the same state?", a: "Because the density matrix holds everything measurable. Equal mixtures of |0⟩ and |1⟩, of |+⟩ and |−⟩, and of |+i⟩ and |−i⟩ all give I/2." },
   { q: "What is the partial trace?", a: "The operation that gives the state of part of a system by summing over the basis states of the rest. For a pure whole, a mixed part means entanglement." },
-  { q: "How do GHZ and W states differ under partial trace?", a: "For three qubits every one-qubit or two-qubit part of GHZ has purity 1/2, and of W has purity 5/9. Tracing one qubit out of GHZ leaves no entanglement, which is not true for W." },
-  { q: "What is fidelity?", a: "A measure of overlap, equal to (Tr √(√ρ σ √ρ))², with 1 for equal states. Some authors omit the square, so check which is used." },
+  { q: "How do GHZ and W states differ under partial trace?", a: "For three qubits every one-qubit or two-qubit part of GHZ has purity 1/2, and of W has purity 5/9. Dür, Vidal and Cirac describe the GHZ state as unentangled after one qubit is traced out, while W keeps maximal bipartite entanglement. The Peres partial-transpose test on this page confirms that the W pair is entangled." },
+  { q: "What is fidelity?", a: "A measure of overlap, equal to (Tr √(√ρ σ √ρ))², with 1 for equal states. This squared form is the Uhlmann–Jozsa fidelity. Fuchs and van de Graaf and some other authors use it without the square, so check which is used." },
   { q: "What is trace distance?", a: "Half the sum of the absolute eigenvalues of ρ − σ. It is the largest difference in outcome chances that any measurement can show." },
-  { q: "Are the numbers checked?", a: "Purity, entropy, fidelity, trace distance and partial traces are compared with NumPy and SciPy. The fidelity and trace distance inequality was tested on 2,000 random qubit pairs." },
+  { q: "Are the numbers checked?", a: "Yes. Five Python checks in the guide below recompute purity, entropy, ensembles, partial traces, fidelity, trace distance and measurement chances with NumPy and SciPy, and test the Fuchs–van de Graaf inequality on 2,000 random pairs in dimensions two and three." },
   { q: "How many qubits does the lab handle?", a: "Up to four in the subsystem tab, which means 16 by 16 matrices." },
 ];
 
@@ -71,8 +73,8 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>Eigenvalues come from a Jacobi routine on the real embedding of the Hermitian matrix. Purity, entropy, fidelity, trace distance and partial traces match NumPy and SciPy.</li>
-            <li>The fidelity and trace distance inequality was tested on 2,000 random qubit pairs without violation. That is numerical evidence, not a proof.</li>
+            <li>Eigenvalues come from a Jacobi routine on the real embedding of the Hermitian matrix. Purity, entropy, fidelity, trace distance and partial traces match the independent NumPy and SciPy checks in the guide below.</li>
+            <li>The inequality between fidelity and trace distance is proved by Fuchs and van de Graaf. The Python checks test it on 2,000 random pairs without violation, which shows that the code agrees with the theorem.</li>
             <li>The ensemble decompositions are checked by rebuilding ρ, with differences at the level of 10⁻¹⁶.</li>
             <li>It handles up to four qubits in the subsystem tab. No noise models and no tomography; those are later labs.</li>
             <li>Fidelity here is the squared form. Some sources use the unsquared form.</li>
@@ -80,23 +82,21 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6"><QubitTable /><ChordTable /><ReducedTable /><MeasureTable /><DistanceTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/density-matrix-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The density matrix guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From what a density matrix is and the Bloch ball to the ensemble ambiguity, partial traces of GHZ and W states, fidelity and trace distance, measurement and dephasing, and where density matrices are used, then code, independent Python checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/density-matrix-lab"
+          tables={{
+            qubit: <QubitTable />,
+            reduced: <ReducedTable />,
+            distance: <DistanceTable />,
+            chord: <ChordTable />,
+            measure: <MeasureTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -130,11 +130,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations and for the exact statements of the theorems.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
                                                                     }

@@ -34,7 +34,6 @@ import { guides as lab_channelsGuides } from "@/lib/content/channelsGuides";
 import { guides as lab_chemGuides } from "@/lib/content/chemGuides";
 import { guides as lab_compilerGuides } from "@/lib/content/compilerGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
-import { guides as lab_densityGuides } from "@/lib/content/densityGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_entanglementGuides } from "@/lib/content/entanglementGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
@@ -72,7 +71,6 @@ import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
   "/compiler-lab": lab_compilerGuides,
-  "/density-matrix-lab": lab_densityGuides,
   "/entanglement-measures-lab": lab_entanglementGuides,
   "/entanglement-visualizer": lab_entangleGuides,
   "/grover-attack-lab": lab_groverAttackGuides,
