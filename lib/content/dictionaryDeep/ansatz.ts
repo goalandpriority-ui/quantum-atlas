@@ -90,7 +90,7 @@ export const ansatz: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" },
-    { label: "Guide: choosing an ansatz", href: "/vqe-qaoa-playground/choosing-an-ansatz-expressibility-and-trainability" },
+    { label: "Guide: choosing an ansatz", href: "/vqe-qaoa-playground#choosing-an-ansatz-expressibility-and-trainability" },
     { label: "Quantum Chemistry Lab", href: "/quantum-chemistry-lab" },
     { label: "Dictionary: barren plateau", href: "/dictionary/barren-plateau" },
   ],

@@ -95,7 +95,7 @@ export const barrenPlateau: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" },
-    { label: "Guide: optimisers, local minima and shot noise", href: "/vqe-qaoa-playground/optimisers-local-minima-and-shot-noise" },
+    { label: "Guide: optimisers, local minima and shot noise", href: "/vqe-qaoa-playground#optimisers-local-minima-and-shot-noise" },
     { label: "Shot count calculator", href: "/calculators/shot-count-calculator" },
     { label: "Dictionary: ansatz", href: "/dictionary/ansatz" },
   ],
