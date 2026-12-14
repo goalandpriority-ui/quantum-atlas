@@ -39,7 +39,6 @@ import { guides as lab_entanglementGuides } from "@/lib/content/entanglementGuid
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
 import { guides as lab_groverAttackGuides } from "@/lib/content/groverAttackGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
-import { guides as lab_hhlGuides } from "@/lib/content/hhlGuides";
 import { guides as lab_isingGuides } from "@/lib/content/isingGuides";
 import { guides as lab_latticeGuides } from "@/lib/content/latticeGuides";
 import { guides as lab_maxcutGuides } from "@/lib/content/maxcutGuides";
@@ -76,7 +75,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/grover-attack-lab": lab_groverAttackGuides,
   "/grovers-builder": lab_groverGuides,
   "/hamiltonian-simulation-lab": lab_trotterGuides,
-  "/hhl-linear-systems-lab": lab_hhlGuides,
   "/ising-qubo-lab": lab_isingGuides,
   "/lattice-problems-lab": lab_latticeGuides,
   "/max-cut-lab": lab_maxcutGuides,

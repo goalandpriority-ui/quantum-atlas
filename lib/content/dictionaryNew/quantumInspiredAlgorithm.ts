@@ -150,7 +150,7 @@ export const quantumInspiredAlgorithm: DictionaryTerm = {
     },
   ],
   tryIt: [
-    { label: "HHL Linear Systems Lab: condition number and success probability", href: "/hhl-linear-systems-lab/condition-number-and-success-probability" },
+    { label: "HHL Linear Systems Lab: condition number and success probability", href: "/hhl-linear-systems-lab#condition-number-and-success-probability" },
     { label: "Dictionary: dequantization", href: "/dictionary/dequantization" },
     { label: "Quantum PCA (algorithm page)", href: "/algorithms/quantum-pca" },
   ],

@@ -22,6 +22,7 @@ const nextConfig = {
       { source: "/amplitude-estimation-lab/:slug", destination: "/amplitude-estimation-lab", permanent: true },
       { source: "/boson-sampling-lab/:slug", destination: "/boson-sampling-lab", permanent: true },
       { source: "/density-matrix-lab/:slug", destination: "/density-matrix-lab", permanent: true },
+      { source: "/hhl-linear-systems-lab/:slug", destination: "/hhl-linear-systems-lab", permanent: true },
       { source: "/quantum-error-correction-lab/:slug", destination: "/quantum-error-correction-lab", permanent: true },
       { source: "/bb84-quantum-key-lab/:slug", destination: "/bb84-quantum-key-lab", permanent: true },
     ];
