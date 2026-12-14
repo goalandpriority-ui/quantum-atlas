@@ -4,11 +4,13 @@ import { PeriodTable, BasesTable, ScalingTable, SweepTable } from "@/components/
 import { guides, references, SHOR_REVIEWED } from "@/lib/content/shorResourceGuides";
 import { order, baseStats, runStats, estimate, DEFAULT_RES, fmtBig, fmtTime, factorFromPeriod } from "@/lib/quantum/shorresource";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Shor Resource Lab: period finding, continued fractions and the cost of factoring",
   description:
-    "See the quantum step of Shor's algorithm on small numbers with its exact output distribution, recover the period with continued fractions, count which bases work, and scale the cost with a simple surface-code resource model. Honest about what a simple model can and cannot say about RSA-2048. 8 in-depth guides.",
+    "See the quantum step of Shor's algorithm on small numbers with its exact output distribution, recover the period with continued fractions, count which bases work, and scale the cost with a simple surface-code resource model. Honest about what a simple model can and cannot say about RSA-2048. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/shor-resource-lab" },
 };
 
@@ -18,11 +20,11 @@ const faq = [
   { q: "Why does the register need about twice as many qubits as N has bits?", a: "So that Q = 2^m is at least N squared, which makes the true fraction j/r the only candidate within reach of the measured y/Q." },
   { q: "How does a measurement give the period?", a: "The measured y is close to a multiple of Q/r. A continued-fraction expansion of y/Q yields j/r in lowest terms, and its denominator is the period when j and r share no factor." },
   { q: "Does it always work?", a: "No. The base can be unlucky, and the measurement can be unlucky. In the lab, one run for N = 15 and a = 7 recovers the period half the time." },
-  { q: "How many bases work?", a: "In the lab, 6 of 7 coprime bases for N = 15, 6 of 11 for N = 21 and 18 of 23 for N = 35. For odd N with two distinct prime factors I recall a proven bound of at least one half." },
+  { q: "How many bases work?", a: "In the lab, 6 of 7 coprime bases for N = 15, 6 of 11 for N = 21 and 18 of 23 for N = 35. Shor's paper proves that for odd N with k distinct prime factors at least 1 − 1/2^(k−1) of the bases work, so at least one half with two." },
   { q: "Why does the cost grow as the cube of the key length?", a: "The modular exponentiation uses about 2n controlled multiplications, each of about n additions of n bits." },
-  { q: "How many physical qubits does RSA-2048 need?", a: "As I recall, a 2019 estimate gave about 20 million and a 2025 estimate under a million. The lab's own simple model gives 13.8 million at an error rate of 1e-3." },
+  { q: "How many physical qubits does RSA-2048 need?", a: "Gidney and Ekerå estimated about 20 million noisy qubits in 2019, and Gidney fewer than a million in 2025, both at a 10^-3 error rate. The lab's own simple model gives 13.8 million at an error rate of 1e-3." },
   { q: "Why is error correction so costly?", a: "To make the whole run fail with low probability, each logical qubit needs a code of distance about 29 in the lab's model, which is 1,800 physical qubits." },
-  { q: "Has Shor's algorithm factored a large number?", a: "No. As far as I know, only tiny numbers have been factored on quantum hardware, some with shortcuts. Cited from memory." },
+  { q: "Has Shor's algorithm factored a large number?", a: "No. The experiments in the sources on this page factored 15 in 2001 and 21 in 2012, and the 2012 paper describes its circuit as compiled. A 2013 paper showed why compiled runs say little about the size of number a machine could factor." },
   { q: "Do bigger RSA keys protect against it?", a: "They raise the cost by a polynomial factor, about 8 in gates for a doubling in the lab's model. They do not change the picture." },
   { q: "Is the lab a forecast?", a: "No. It is a simple scaling model. Use the published estimates for actual figures." },
 ];
@@ -96,7 +98,7 @@ export default function Page() {
         The first tab runs the quantum step on numbers like 15, 21 and 35. It shows the exact probability of each measurement, the peaks near multiples of Q over r, and what continued fractions recover from them. The second tab tries every base for a given N and shows which ones give a factor. The last two tabs scale the cost: logical qubits, Toffoli gates, surface-code distance, physical qubits and run time, for key lengths up to 4,096 bits and error rates from one in a hundred to one in ten thousand.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        What it cannot do is predict. The resource model is mine, with a handful of assumptions you can see and change, and the published estimates it is compared with are cited from memory. This page differs from the RSA break resource estimator elsewhere on this site by showing the mechanism of the quantum step and by exposing every step of the model. For the published figures, use the papers.
+        What it cannot do is predict. The resource model is a simple one, with a handful of assumptions you can see and change, and the guide below compares it with the published estimates it borrows from, each linked to the paper. This page differs from the RSA break resource estimator elsewhere on this site by showing the mechanism of the quantum step and by exposing every step of the model. For the published figures, use the papers.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {SHOR_REVIEWED}. New to this? Open the first tab with N = 15 and a = 7, read the four peaks, and then open the Resources tab and read the line for 2,048 bits.</p>
 
@@ -120,9 +122,9 @@ export default function Page() {
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
             <li>The period distribution is the exact output of an ideal circuit. It was reproduced by an independent FFT calculation in Python for five cases.</li>
             <li>The base counts come from running every base with its true period, and match an independent script.</li>
-            <li>The resource model is my own. Its formula for the logical error rate, threshold and patch size are recalled from the surface-code literature and cited from memory.</li>
-            <li>The 0.3 n cubed Toffoli coefficient is recalled from a published design and is not a measurement.</li>
-            <li>The comparison with the 2019 and 2025 estimates is from memory. The lab does not reproduce either.</li>
+            <li>The resource model is the lab's own. Its patch size and threshold follow Gidney and Ekerå (2019), while its constant of 0.1 in the logical error rate is rounder than Fowler and co-workers' 0.03 with their 0.57 percent threshold. The guide shows what their constants change.</li>
+            <li>The 0.3 n cubed Toffoli count and 3n logical qubits are the leading terms in Gidney and Ekerå (2019). They are counts from a design, not measurements.</li>
+            <li>The lab does not reproduce the 2019 or 2025 estimates. The guide below sets its numbers beside theirs, with the papers linked.</li>
             <li>No noise model, no gate-level simulation, no parallel factories, no routing, no decoder, and no claim about when any machine will exist.</li>
           </ul>
         </div>
@@ -147,23 +149,15 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. The resource tables come from a simple model and should be read for scaling, not as forecasts.</p>
-        <div className="space-y-6"><PeriodTable /><BasesTable /><ScalingTable /><SweepTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/shor-resource-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The Shor resource guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From what Shor's algorithm asks of a quantum computer, through the classical half, the quantum step and continued fractions, the choice of base, the count of logical qubits and gates and the cost of error correction, to the published estimates and the small demonstrations, then code, independent Python checks and what the papers report. The tables are computed by the same code as the lab, and the resource tables should be read for scaling, not as forecasts.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/shor-resource-lab"
+          tables={{ period: <PeriodTable />, bases: <BasesTable />, scaling: <ScalingTable />, sweep: <SweepTable /> }}
+        />
       </section>
 
       <section className="mt-10">
@@ -197,11 +191,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
 }

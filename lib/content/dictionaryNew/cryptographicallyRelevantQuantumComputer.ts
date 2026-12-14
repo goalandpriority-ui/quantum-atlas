@@ -141,7 +141,7 @@ export const cryptographicallyRelevantQuantumComputer: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Shor Resource Lab", href: "/shor-resource-lab" },
-    { label: "Guide: what the published estimates say", href: "/shor-resource-lab/what-the-published-estimates-say-and-where-this-model-differs" },
+    { label: "Guide: what the published estimates say", href: "/shor-resource-lab#what-the-published-estimates-say-and-where-this-model-differs" },
     { label: "Post-Quantum Crypto Lab", href: "/post-quantum-crypto-lab" },
   ],
   sources: [

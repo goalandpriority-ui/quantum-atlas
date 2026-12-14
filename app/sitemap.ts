@@ -56,7 +56,6 @@ import { guides as lab_qrngGuides } from "@/lib/content/qrngGuides";
 import { guides as lab_qvGuides } from "@/lib/content/qvGuides";
 import { guides as lab_rbGuides } from "@/lib/content/rbGuides";
 import { guides as lab_rcsGuides } from "@/lib/content/rcsGuides";
-import { guides as lab_shorResourceGuides } from "@/lib/content/shorResourceGuides";
 import { guides as lab_spinGuides } from "@/lib/content/spinGuides";
 import { guides as lab_stabilizerGuides } from "@/lib/content/stabilizerGuides";
 import { guides as lab_surfaceGuides } from "@/lib/content/surfaceGuides";
@@ -98,7 +97,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/quantum-walk-lab": lab_walkGuides,
   "/random-circuit-sampling-lab": lab_rcsGuides,
   "/randomized-benchmarking-lab": lab_rbGuides,
-  "/shor-resource-lab": lab_shorResourceGuides,
   "/spin-qubit-lab": lab_spinGuides,
   "/stabilizer-formalism-lab": lab_stabilizerGuides,
   "/surface-code-lab": lab_surfaceGuides,
