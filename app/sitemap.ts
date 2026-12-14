@@ -17,7 +17,6 @@ import { guides as bb84Guides } from "@/lib/content/bb84Guides";
 import { guides as ecGuides } from "@/lib/content/errorCorrectionGuides";
 import { guides as teleportGuides } from "@/lib/content/teleportGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
-import { guides as noiseGuides } from "@/lib/content/noiseGuides";
 import { guides as variationalGuides } from "@/lib/content/variationalGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as qftGuides } from "@/lib/content/qftGuides";
@@ -60,7 +59,6 @@ import { guides as lab_maxcutGuides } from "@/lib/content/maxcutGuides";
 import { guides as lab_metrologyGuides } from "@/lib/content/metrologyGuides";
 import { guides as lab_migrationGuides } from "@/lib/content/migrationGuides";
 import { guides as lab_neutralAtomGuides } from "@/lib/content/neutralAtomGuides";
-import { guides as lab_noiseGuides } from "@/lib/content/noiseGuides";
 import { guides as lab_oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as lab_photonicGuides } from "@/lib/content/photonicGuides";
 import { guides as lab_portfolioGuides } from "@/lib/content/portfolioGuides";
@@ -121,7 +119,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/quantum-game-theory-lab": lab_gameGuides,
   "/quantum-kernel-lab": lab_qkernelGuides,
   "/quantum-metrology-lab": lab_metrologyGuides,
-  "/quantum-noise-lab": lab_noiseGuides,
   "/quantum-random-number-lab": lab_qrngGuides,
   "/quantum-teleportation-lab": lab_teleportGuides,
   "/quantum-volume-lab": lab_qvGuides,
@@ -345,13 +342,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const noisePages = noiseGuides.map((g) => ({
-    url: `${BASE_URL}/quantum-noise-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const walkPages = walkGuides.map((g) => ({
     url: `${BASE_URL}/quantum-walk-lab/${g.slug}`,
     lastModified: now,
@@ -510,7 +500,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ecPages,
     ...teleportPages,
     ...converterPages,
-    ...noisePages,
     ...variationalPages,
     ...oraclePages,
     ...qftPages,

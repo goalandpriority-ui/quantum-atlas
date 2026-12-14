@@ -105,7 +105,7 @@ export const guides: DecoGuide[] = [
     ],
     tryIt: [
       { label: "Lab, T2 tab: raise T2 above 2 T1 and see it capped", href: "/decoherence-t1-t2-lab" },
-      { label: "Quantum Noise Lab: T1 energy relaxation", href: "/quantum-noise-lab/t1-energy-relaxation" },
+      { label: "Quantum Noise Lab: T1 energy relaxation", href: "/quantum-noise-lab#t1-energy-relaxation" },
       { label: "Quantum Channels Lab: amplitude and phase damping", href: "/quantum-channels-lab/amplitude-and-phase-damping" },
     ],
     faq: [
@@ -155,7 +155,7 @@ export const guides: DecoGuide[] = [
     ],
     tryIt: [
       { label: "Lab, T1 tab: set 20 shots and press New run several times", href: "/decoherence-t1-t2-lab" },
-      { label: "Quantum Noise Lab: measuring T1 and T2", href: "/quantum-noise-lab/measuring-t1-and-t2-experiments" },
+      { label: "Quantum Noise Lab: measuring T1 and T2", href: "/quantum-noise-lab#measuring-t1-and-t2-experiments" },
     ],
     faq: [
       { q: "Why a π pulse first?", a: "It starts the qubit in the excited state so the decay is visible from the top." },
@@ -197,7 +197,7 @@ export const guides: DecoGuide[] = [
     ],
     tryIt: [
       { label: "Lab, T2 tab: raise the wander σ and watch the fringe fade sooner", href: "/decoherence-t1-t2-lab" },
-      { label: "Quantum Noise Lab: T2 and dephasing", href: "/quantum-noise-lab/t2-and-dephasing" },
+      { label: "Quantum Noise Lab: T2 and dephasing", href: "/quantum-noise-lab#t2-and-dephasing" },
     ],
     faq: [
       { q: "Why have a detuning on purpose?", a: "The oscillation makes the fringe easy to fit and shows the actual frequency of the qubit." },
@@ -333,7 +333,7 @@ export const guides: DecoGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Idle gate budget tab: set T1 = 100, T2 = 80, 50 ns", href: "/decoherence-t1-t2-lab" },
-      { label: "Quantum Noise Lab: gate errors and the depolarizing model", href: "/quantum-noise-lab/gate-errors-and-the-depolarizing-model" },
+      { label: "Quantum Noise Lab: gate errors and the depolarizing model", href: "/quantum-noise-lab#gate-errors-and-the-depolarizing-model" },
       { label: "Dictionary: Gate fidelity", href: "/dictionary/gate-fidelity" },
     ],
     faq: [

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import NoiseLab from "@/components/NoiseLab";
-import { DecayTable, LimitsTable, ChannelsTable, BudgetTable } from "@/components/NoiseTables";
+import { DecayTable, LimitsTable, ExperimentsTable, ChannelsTable, BudgetTable, CoherenceBudgetTable } from "@/components/NoiseTables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, NOISE_REVIEWED } from "@/lib/content/noiseGuides";
 import { gatesUntil, pureDephasingTime, relax, pZero, depolFidelityAfter } from "@/lib/quantum/noise";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,7 +10,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "Quantum Noise and Decoherence Lab: T1, T2, Noise Channels and Gate Budgets",
   description:
-    "Watch a qubit lose energy and phase, simulate T1, Ramsey, echo and Rabi experiments with shot noise, explore five noise channels on the Bloch sphere, and see how many gates a noisy qubit survives. With 8 in-depth guides.",
+    "Watch a qubit lose energy and phase, simulate T1, Ramsey, echo and Rabi experiments with shot noise, explore five noise channels on the Bloch sphere, and see how many gates a noisy qubit survives. With a full guide, Python checks and opened references.",
   alternates: { canonical: "/quantum-noise-lab" },
 };
 
@@ -22,7 +24,7 @@ const faq = [
   { q: "Is real noise depolarizing?", a: "Not exactly. Depolarizing noise is an idealised average. Real errors can be coherent or biased, so treat the gate budget as optimistic." },
   { q: "Does this lab cover multiple qubits?", a: "No. Everything here is for one qubit. Correlated noise between qubits is outside its scope." },
   { q: "How does this connect to error correction?", a: "Error correction is the defence against the errors shown here. Try the Quantum Error Correction Lab next." },
-  { q: "Can I use the numbers in a paper?", a: "Use the formulas, not the lab output, and check them against a textbook such as Nielsen and Chuang." },
+  { q: "Can I use the numbers in a paper?", a: "Use the formulas, not the lab output, and cite the original sources listed at the end of this page. The Python section shows how to check the formulas with independent code." },
 ];
 
 export default function Page() {
@@ -90,27 +92,24 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-2">Produced by the same functions as the lab.</p>
-        <DecayTable />
-        <LimitsTable />
-        <ChannelsTable />
-        <BudgetTable />
+      <section className="mt-12" id="guide">
+        <h2 className="font-serif text-3xl font-semibold text-ink mb-3">The guide to qubit noise</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Ten parts that explain what the lab shows, from what decoherence is to how T1 and T2 are measured, how noise is described mathematically, how it limits circuits and how it is fought. The last two parts check the formulas with independent Python code and compare them with published experiments and papers.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/quantum-noise-lab"
+          tables={{
+            decay: <DecayTable />,
+            limits: <LimitsTable />,
+            experiments: <ExperimentsTable />,
+            channels: <ChannelsTable />,
+            budget: <BudgetTable />,
+            coherence: <CoherenceBudgetTable />,
+          }}
+        />
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-noise-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Predict, then check</h2>
@@ -147,13 +146,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
         }

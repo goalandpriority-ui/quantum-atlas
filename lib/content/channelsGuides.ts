@@ -139,7 +139,7 @@ export const guides: ChannelsGuide[] = [
     tryIt: [
       { label: "Lab, Bloch ball tab: choose a channel and read the table of properties", href: "/quantum-channels-lab" },
       { label: "Density Matrix Lab", href: "/density-matrix-lab" },
-      { label: "Quantum Noise Lab: noise channels and Kraus operators", href: "/quantum-noise-lab/noise-channels-and-kraus-operators" },
+      { label: "Quantum Noise Lab: noise channels and Kraus operators", href: "/quantum-noise-lab#noise-channels-and-kraus-operators" },
     ],
     faq: [
       { q: "Is a measurement a channel?", a: "A measurement whose result is ignored is a channel. It turns a state into the diagonal mixture of the outcomes." },
@@ -190,7 +190,7 @@ export const guides: ChannelsGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Kraus and Choi tab: read the operators and the sum", href: "/quantum-channels-lab" },
-      { label: "Quantum Noise Lab: Kraus operators", href: "/quantum-noise-lab/noise-channels-and-kraus-operators" },
+      { label: "Quantum Noise Lab: Kraus operators", href: "/quantum-noise-lab#noise-channels-and-kraus-operators" },
     ],
     faq: [
       { q: "Why square roots of the chances?", a: "Because the operator appears twice in K ρ K†, once on each side, so its weight is squared." },
@@ -349,8 +349,8 @@ export const guides: ChannelsGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Repeated use tab: amplitude damping from |+⟩, γ = 0.1", href: "/quantum-channels-lab" },
-      { label: "Quantum Noise Lab: T1 energy relaxation", href: "/quantum-noise-lab/t1-energy-relaxation" },
-      { label: "Quantum Noise Lab: T2 and dephasing", href: "/quantum-noise-lab/t2-and-dephasing" },
+      { label: "Quantum Noise Lab: T1 energy relaxation", href: "/quantum-noise-lab#t1-energy-relaxation" },
+      { label: "Quantum Noise Lab: T2 and dephasing", href: "/quantum-noise-lab#t2-and-dephasing" },
     ],
     faq: [
       { q: "Why does z move toward +1?", a: "In this convention |0⟩ is the ground state at the north pole. Other texts flip the sign." },
@@ -454,7 +454,7 @@ export const guides: ChannelsGuide[] = [
     tryIt: [
       { label: "Lab, Bloch ball tab: read the average fidelity of each channel", href: "/quantum-channels-lab" },
       { label: "Dictionary: Gate fidelity", href: "/dictionary/gate-fidelity" },
-      { label: "Quantum Noise Lab: gate errors and the depolarizing model", href: "/quantum-noise-lab/gate-errors-and-the-depolarizing-model" },
+      { label: "Quantum Noise Lab: gate errors and the depolarizing model", href: "/quantum-noise-lab#gate-errors-and-the-depolarizing-model" },
     ],
     faq: [
       { q: "Why is average fidelity above the entanglement fidelity?", a: "Because F_avg = (2 F_e + 1)/3 adds a positive offset. They agree at 1." },

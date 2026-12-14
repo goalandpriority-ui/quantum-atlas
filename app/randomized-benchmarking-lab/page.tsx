@@ -189,7 +189,7 @@ export default function Page() {
           <li><Link href="/transmon-lab" className="text-quantum hover:underline">Transmon Qubit Lab</Link></li>
           <li><Link href="/spin-qubit-lab" className="text-quantum hover:underline">Spin Qubit Lab</Link></li>
           <li><Link href="/learn/quantum-error-correction" className="text-quantum hover:underline">Learn: quantum error correction</Link></li>
-          <li><Link href="/quantum-noise-lab/measuring-t1-and-t2-experiments" className="text-quantum hover:underline">Measuring T1 and T2 in experiments</Link></li>
+          <li><Link href="/quantum-noise-lab#measuring-t1-and-t2-experiments" className="text-quantum hover:underline">Measuring T1 and T2 in experiments</Link></li>
         </ul>
       </section>
 

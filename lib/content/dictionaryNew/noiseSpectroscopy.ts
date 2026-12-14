@@ -124,7 +124,7 @@ export const noiseSpectroscopy: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Decoherence T1/T2 Lab", href: "/decoherence-t1-t2-lab" },
-    { label: "Measuring T1 and T2 experiments (guide)", href: "/quantum-noise-lab/measuring-t1-and-t2-experiments" },
+    { label: "Measuring T1 and T2 experiments (guide)", href: "/quantum-noise-lab#measuring-t1-and-t2-experiments" },
     { label: "Quantum Noise Lab", href: "/quantum-noise-lab" },
   ],
   sources: [

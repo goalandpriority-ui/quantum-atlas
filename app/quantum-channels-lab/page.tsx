@@ -120,7 +120,7 @@ export default function Page() {
         <ul className="grid sm:grid-cols-2 gap-2 text-sm">
           <li><Link href="/density-matrix-lab" className="text-quantum hover:underline">Density Matrix Lab</Link></li>
           <li><Link href="/quantum-noise-lab" className="text-quantum hover:underline">Quantum Noise Lab</Link></li>
-          <li><Link href="/quantum-noise-lab/noise-channels-and-kraus-operators" className="text-quantum hover:underline">Noise Lab: Kraus operators</Link></li>
+          <li><Link href="/quantum-noise-lab#noise-channels-and-kraus-operators" className="text-quantum hover:underline">Noise Lab: Kraus operators</Link></li>
           <li><Link href="/dictionary/decoherence" className="text-quantum hover:underline">Dictionary: Decoherence</Link></li>
           <li><Link href="/dictionary/t1-t2-times" className="text-quantum hover:underline">Dictionary: T1 and T2 times</Link></li>
           <li><Link href="/dictionary/gate-fidelity" className="text-quantum hover:underline">Dictionary: Gate fidelity</Link></li>
