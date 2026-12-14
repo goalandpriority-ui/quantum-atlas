@@ -32,7 +32,7 @@ function Code({ title, code, note }: LabGuideCode) {
     <div className="mb-4">
       <p className="text-xs font-semibold text-ink mb-1">{title}</p>
       <pre className="rounded-lg bg-paper border border-line p-4 font-mono text-xs text-ink whitespace-pre overflow-x-auto leading-relaxed">{code}</pre>
-      {note && <p className="text-xs text-ink-soft mt-1 leading-relaxed">{note}</p>}
+      {note && <p className="text-xs text-ink-soft mt-1 leading-relaxed whitespace-pre-line">{note}</p>}
     </div>
   );
 }

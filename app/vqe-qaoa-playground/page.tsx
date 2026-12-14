@@ -1,6 +1,8 @@
 import Link from "next/link";
 import VariationalLab from "@/components/VariationalLab";
-import { QaoaTable, ParamsTable, MemoryTable } from "@/components/VariationalTables";
+import { QaoaTable, VqeTable, ParamsTable, MemoryTable } from "@/components/VariationalTables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, VARIATIONAL_REVIEWED } from "@/lib/content/variationalGuides";
 import { GRAPHS, maxCut, expectedCut, optimiseQaoa, exactGround, numParams } from "@/lib/quantum/variational";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,7 +10,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "VQE and QAOA Playground: Train a Quantum Circuit Yourself",
   description:
-    "Solve MaxCut with QAOA on seven small graphs and find ground-state energies with VQE on spin chains. Drag the angles, see the cost landscape, run the optimiser, and compare with exact answers. With 8 in-depth guides.",
+    "Solve MaxCut with QAOA on seven small graphs and find ground-state energies with VQE on spin chains. Drag the angles, see the cost landscape, run the optimiser, and compare with exact answers. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/vqe-qaoa-playground" },
 };
 
@@ -19,10 +21,11 @@ const faq = [
   { q: "What does the approximation ratio mean?", a: "The expected cut found by QAOA divided by the true maximum cut, which the lab finds by checking every colouring." },
   { q: "Why does the energy never go below the exact value?", a: "Because of the variational principle: no state has lower average energy than the ground state." },
   { q: "Why do different random starts give different answers?", a: "The cost landscape has several valleys and the optimiser stops in the one it starts near." },
-  { q: "Why is there no molecule in the lab?", a: "A molecular Hamiltonian needs coefficients from a chemistry package for a specific geometry and basis. This lab does not type such numbers from memory." },
-  { q: "Does this show a quantum advantage?", a: "No. Every problem here is trivial for a classical computer, and the lab makes no advantage claim." },
+  { q: "Why is there no molecule in the lab?", a: "A molecular Hamiltonian needs coefficients from a chemistry package for a specific geometry and basis, so the lab uses two spin chains whose exact energies can be checked directly. The first VQE experiment, by Peruzzo et al. in 2014, used the He–H+ molecule on a two-qubit photonic chip." },
+  { q: "Does this show a quantum advantage?", a: "No. Every problem here is trivial for a classical computer, and the lab makes no advantage claim. For MaxCut, the classical Goemans and Williamson algorithm guarantees 0.87856 of the best cut on every graph." },
   { q: "What is the parameter-shift rule?", a: "A way to get the exact gradient of a circuit’s cost from two extra runs per parameter. See the gradients guide." },
-  { q: "How should I cite results from this page?", a: "Cite the original papers listed under the sources, not the lab output." },
+  { q: "How should I cite results from this page?", a: "Cite the original papers listed under References, not the lab output. The Python part of the guide shows how to reproduce the lab’s numbers yourself." },
+  { q: "Does QAOA match the original paper’s numbers?", a: "For the hexagon, a six-node ring, the lab finds ratios of 0.750 at p = 1 and 0.833 at p = 2, the 3/4 and 5/6 that Farhi et al. report for rings." },
 ];
 
 export default function Page() {
@@ -90,25 +93,22 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-2">Produced by the same functions as the lab.</p>
-        <QaoaTable />
-        <ParamsTable />
-        <MemoryTable />
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/vqe-qaoa-playground/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12 scroll-mt-24">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide to variational quantum algorithms</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">
+          Read in order for a full course, or jump to a part. The tables are computed by the same code as the lab, the Python part repeats the main numbers with independent code, and the papers part gives what the original authors and later experiments report.
+        </p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/vqe-qaoa-playground"
+          tables={{
+            qaoa: <QaoaTable />,
+            vqe: <VqeTable />,
+            params: <ParamsTable />,
+            memory: <MemoryTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -146,13 +146,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
       }

@@ -793,7 +793,7 @@ for bits, n in counts.items():
       { label: "CUDA-Q documentation, Noisy simulation example", href: "https://nvidia.github.io/cuda-quantum/latest/examples/python/noisy_simulations.html" },
       { label: "CUDA-Q specification, Quantum kernels", href: "https://nvidia.github.io/cuda-quantum/latest/specification/cudaq/kernels.html" },
     ],
-    learn: [{ label: "Quantum simulation deep dive", href: "/learn/quantum-simulation-deep-dive" }, { label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" }, { label: "Memory cost of simulation", href: "/vqe-qaoa-playground/do-variational-algorithms-beat-classical-computers" }],
+    learn: [{ label: "Quantum simulation deep dive", href: "/learn/quantum-simulation-deep-dive" }, { label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" }, { label: "Memory cost of simulation", href: "/vqe-qaoa-playground#do-variational-algorithms-beat-classical-computers" }],
   },
 ];
 

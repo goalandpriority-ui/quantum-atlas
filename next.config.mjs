@@ -14,6 +14,7 @@ const nextConfig = {
       // Lab guides merged into their lab pages (each guide keeps an #anchor).
       { source: "/quantum-noise-lab/:slug", destination: "/quantum-noise-lab", permanent: true },
       { source: "/quantum-teleportation-lab/:slug", destination: "/quantum-teleportation-lab", permanent: true },
+      { source: "/vqe-qaoa-playground/:slug", destination: "/vqe-qaoa-playground", permanent: true },
     ];
   },
 };

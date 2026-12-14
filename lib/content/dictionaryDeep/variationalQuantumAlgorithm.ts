@@ -86,7 +86,7 @@ export const variationalQuantumAlgorithm: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "VQE and QAOA Playground", href: "/vqe-qaoa-playground" },
-    { label: "Guide: gradients and the parameter-shift rule", href: "/vqe-qaoa-playground/gradients-and-the-parameter-shift-rule" },
+    { label: "Guide: gradients and the parameter-shift rule", href: "/vqe-qaoa-playground#gradients-and-the-parameter-shift-rule" },
     { label: "Algorithm: VQE", href: "/algorithms/vqe" },
     { label: "Algorithm: QAOA", href: "/algorithms/qaoa" },
     { label: "Shot count calculator", href: "/calculators/shot-count-calculator" },

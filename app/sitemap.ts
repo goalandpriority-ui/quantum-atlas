@@ -16,7 +16,6 @@ import { guides as shorGuides } from "@/lib/content/shorGuides";
 import { guides as bb84Guides } from "@/lib/content/bb84Guides";
 import { guides as ecGuides } from "@/lib/content/errorCorrectionGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
-import { guides as variationalGuides } from "@/lib/content/variationalGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as qftGuides } from "@/lib/content/qftGuides";
 import { guides as walkGuides } from "@/lib/content/walkGuides";
@@ -78,7 +77,6 @@ import { guides as lab_tomoGuides } from "@/lib/content/tomoGuides";
 import { guides as lab_transmonGuides } from "@/lib/content/transmonGuides";
 import { guides as lab_trappedIonGuides } from "@/lib/content/trappedIonGuides";
 import { guides as lab_trotterGuides } from "@/lib/content/trotterGuides";
-import { guides as lab_variationalGuides } from "@/lib/content/variationalGuides";
 import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
@@ -130,7 +128,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/tomography-lab": lab_tomoGuides,
   "/transmon-lab": lab_transmonGuides,
   "/trapped-ion-lab": lab_trappedIonGuides,
-  "/vqe-qaoa-playground": lab_variationalGuides,
 };
 
 const BASE_URL = "https://quantumatlas.in";
@@ -353,13 +350,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const variationalPages = variationalGuides.map((g) => ({
-    url: `${BASE_URL}/vqe-qaoa-playground/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const peoplePages = people.map((p) => ({
     url: `${BASE_URL}/people/${p.slug}`,
     lastModified: now,
@@ -489,7 +479,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bb84Pages,
     ...ecPages,
     ...converterPages,
-    ...variationalPages,
     ...oraclePages,
     ...qftPages,
     ...walkPages,
