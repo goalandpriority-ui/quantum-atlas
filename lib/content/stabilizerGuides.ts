@@ -478,7 +478,7 @@ export const guides: StabGuide[] = [
     ],
     tryIt: [
       { label: "Surface Code Lab: checks, syndromes and the decoder", href: "/surface-code-lab" },
-      { label: "Error Correction Lab: stabilizer codes and syndromes", href: "/quantum-error-correction-lab/stabilizer-codes-and-syndromes" },
+      { label: "Error Correction Lab: stabilizer codes and syndromes", href: "/quantum-error-correction-lab#stabilizer-codes-and-syndromes" },
       { label: "Dictionary: Stabilizer code", href: "/dictionary/stabilizer-code" },
     ],
     faq: [

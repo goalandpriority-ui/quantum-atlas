@@ -13,7 +13,6 @@ import { guides as groverGuides } from "@/lib/content/groverGuides";
 import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
 import { guides as shorGuides } from "@/lib/content/shorGuides";
-import { guides as ecGuides } from "@/lib/content/errorCorrectionGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as qftGuides } from "@/lib/content/qftGuides";
@@ -44,7 +43,6 @@ import { guides as lab_densityGuides } from "@/lib/content/densityGuides";
 import { guides as lab_e91Guides } from "@/lib/content/e91Guides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_entanglementGuides } from "@/lib/content/entanglementGuides";
-import { guides as lab_errorCorrectionGuides } from "@/lib/content/errorCorrectionGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
 import { guides as lab_groverAttackGuides } from "@/lib/content/groverAttackGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
@@ -108,7 +106,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/quantum-channels-lab": lab_channelsGuides,
   "/quantum-chemistry-lab": lab_chemGuides,
   "/quantum-circuit-converter": lab_converterGuides,
-  "/quantum-error-correction-lab": lab_errorCorrectionGuides,
   "/quantum-game-theory-lab": lab_gameGuides,
   "/quantum-kernel-lab": lab_qkernelGuides,
   "/quantum-metrology-lab": lab_metrologyGuides,
@@ -305,13 +302,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const ecPages = ecGuides.map((g) => ({
-    url: `${BASE_URL}/quantum-error-correction-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const converterPages = converterGuides.map((g) => ({
     url: `${BASE_URL}/quantum-circuit-converter/${g.slug}`,
     lastModified: now,
@@ -466,7 +456,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entanglePages,
     ...blochPages,
     ...shorPages,
-    ...ecPages,
     ...converterPages,
     ...oraclePages,
     ...qftPages,

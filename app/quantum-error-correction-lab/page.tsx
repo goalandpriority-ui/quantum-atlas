@@ -1,6 +1,8 @@
 import Link from "next/link";
 import ErrorCorrectionLab from "@/components/ErrorCorrectionLab";
-import { Rep3SyndromeTable, CodesTable, CompareRatesTable } from "@/components/ErrorCorrectionTables";
+import { Rep3SyndromeTable, RepRatesTable, CodesTable, WeightTable, CompareRatesTable, SteaneSyndromeTable, StabilizerListTable } from "@/components/ErrorCorrectionTables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, EC_REVIEWED } from "@/lib/content/errorCorrectionGuides";
 import { analyze, codeById, logicalError, repLogical, pseudoThreshold } from "@/lib/quantum/ecc";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,7 +10,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "Quantum Error Correction Simulator: Repetition, Steane, Shor and 5-Qubit Codes",
   description:
-    "An interactive quantum error correction lab. Flip qubits, read the syndrome, watch the decoder fix errors, and compare the 3-qubit, 5-qubit, Steane and Shor codes with exact logical error rates. With 8 in-depth guides.",
+    "An interactive quantum error correction lab. Flip qubits, read the syndrome, watch the decoder fix errors, and compare the 3-qubit, 5-qubit, Steane and Shor codes with exact logical error rates. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/quantum-error-correction-lab" },
 };
 
@@ -16,12 +18,12 @@ const faq = [
   { q: "What is quantum error correction?", a: "A way to protect qubits by spreading one qubit’s information over several entangled qubits and measuring only parity checks, called the syndrome, so errors can be found and undone without reading the stored value." },
   { q: "Why can’t qubits just be copied for redundancy?", a: "The no-cloning theorem forbids copying an unknown quantum state. Error correction entangles the qubit with helpers instead of copying it." },
   { q: "What is a syndrome?", a: "The pattern of results from the parity checks. It identifies the error but reveals nothing about the encoded information." },
-  { q: "How exact are the results in this lab?", a: "Exact for the model. The lab decodes every one of the 4^n Pauli errors for each code and counts failures. Monte Carlo runs of 200,000 trials agree with the exact values within sampling error." },
+  { q: "How exact are the results in this lab?", a: "Exact for the model. The lab decodes every one of the 4^n Pauli errors for each code and counts failures. A separate Python decoder on this page reproduces the same failure counts." },
   { q: "What noise model is used?", a: "Each qubit independently suffers X, Y or Z with probability p/3 each. The repetition-code tabs use independent bit flips only." },
   { q: "Are the break-even values real thresholds?", a: "No. They assume perfect gates and perfect syndrome checks. Real thresholds are lower." },
   { q: "Which decoder does the lab use?", a: "A lookup table that picks the lowest-weight error for each syndrome, with ties broken by the first found." },
   { q: "Why does the 3-qubit repetition code ‘never’ beat no code?", a: "Under depolarizing noise it cannot see phase flips, so about two thirds of single-qubit errors are not fixed. It only helps against pure bit flips." },
-  { q: "Has error correction been shown in hardware?", a: "Yes. The Research section summarises experiments in which a logical qubit improved as the code grew larger. See the last guide." },
+  { q: "Has error correction been shown in hardware?", a: "Yes. Google Quantum AI and collaborators reported surface-code memories whose error per cycle fell by a factor of 2.14 for each step of two in code distance, reaching 0.143 percent at distance 7. The hardware guide on this page gives the details." },
   { q: "Where does this connect to Shor’s algorithm?", a: "The huge qubit counts needed to break RSA come from the overhead of error correction. See the Shor lab’s Real scale tab." },
 ];
 
@@ -86,24 +88,23 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-2">Computed by the same code as the lab.</p>
-        <div className="grid lg:grid-cols-2 gap-6"><Rep3SyndromeTable /><CodesTable /></div>
-        <CompareRatesTable />
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-error-correction-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The quantum error correction guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From the 3-qubit code to a below-threshold memory on real hardware, then what the papers report and Python scripts that recompute the numbers. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/quantum-error-correction-lab"
+          tables={{
+            rep3: <Rep3SyndromeTable />,
+            reprates: <RepRatesTable />,
+            codes: <CodesTable />,
+            weights: <WeightTable />,
+            compare: <CompareRatesTable />,
+            steane: <SteaneSyndromeTable />,
+            stabilizers: <StabilizerListTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -141,13 +142,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
           }

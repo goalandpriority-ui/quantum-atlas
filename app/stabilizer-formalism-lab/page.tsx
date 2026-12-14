@@ -141,7 +141,7 @@ export default function Page() {
           <li><Link href="/dictionary/bell-state" className="text-quantum hover:underline">Dictionary: Bell state</Link></li>
           <li><Link href="/research/gottesman-stabilizer-codes-thesis-1997" className="text-quantum hover:underline">Research: Gottesman, stabilizer codes</Link></li>
           <li><Link href="/people/daniel-gottesman" className="text-quantum hover:underline">People: Daniel Gottesman</Link></li>
-          <li><Link href="/quantum-error-correction-lab/stabilizer-codes-and-syndromes" className="text-quantum hover:underline">Error Correction Lab: stabilizer codes and syndromes</Link></li>
+          <li><Link href="/quantum-error-correction-lab#stabilizer-codes-and-syndromes" className="text-quantum hover:underline">Error Correction Lab: stabilizer codes and syndromes</Link></li>
           <li><Link href="/surface-code-lab" className="text-quantum hover:underline">Surface Code Lab</Link></li>
           <li><Link href="/entanglement-visualizer" className="text-quantum hover:underline">Entanglement Visualizer</Link></li>
           <li><Link href="/future/magic-states-non-clifford-future" className="text-quantum hover:underline">Future: Magic states and non-Clifford gates</Link></li>
