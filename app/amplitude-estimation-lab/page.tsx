@@ -1,6 +1,8 @@
 import Link from "next/link";
 import AmplitudeLab from "@/components/AmplitudeLab";
 import { GroverTable, GridTable, EstimateTable, CompareTable, CountTable } from "@/components/AmplitudeTables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, AMP_REVIEWED } from "@/lib/content/amplitudeGuides";
 import { bestIterations, successAfter, estimateDist, probWithinBound, groverCalls, typicalQaeError, typicalMcError, countingQubitsFor, estimateOf } from "@/lib/quantum/amplitude";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,7 +10,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "Amplitude Estimation and Quantum Counting Lab: exact simulator",
   description:
-    "Estimate an unknown amplitude with phase estimation on the Grover operator, see the exact outcome distribution and error bound, compare with classical sampling, and count marked items. 8 in-depth guides.",
+    "Estimate an unknown amplitude with phase estimation on the Grover operator, see the exact outcome distribution and error bound, compare with classical sampling, and count marked items. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/amplitude-estimation-lab" },
 };
 
@@ -92,29 +94,21 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <GroverTable />
-          <GridTable />
-          <EstimateTable />
-          <CompareTable />
-          <CountTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/amplitude-estimation-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The amplitude estimation guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From the Grover rotation to the estimation circuit, its outcome distribution and error bound, the measured speedup over sampling, quantum counting, applications and the variants without a counting register, then Python checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/amplitude-estimation-lab"
+          tables={{
+            grover: <GroverTable />,
+            grid: <GridTable />,
+            estimate: <EstimateTable />,
+            compare: <CompareTable />,
+            count: <CountTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -152,13 +146,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
             }
