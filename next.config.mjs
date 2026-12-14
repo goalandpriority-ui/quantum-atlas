@@ -20,6 +20,7 @@ const nextConfig = {
       { source: "/bell-inequality-lab/:slug", destination: "/bell-inequality-lab", permanent: true },
       { source: "/e91-qkd-lab/:slug", destination: "/e91-qkd-lab", permanent: true },
       { source: "/amplitude-estimation-lab/:slug", destination: "/amplitude-estimation-lab", permanent: true },
+      { source: "/boson-sampling-lab/:slug", destination: "/boson-sampling-lab", permanent: true },
       { source: "/quantum-error-correction-lab/:slug", destination: "/quantum-error-correction-lab", permanent: true },
       { source: "/bb84-quantum-key-lab/:slug", destination: "/bb84-quantum-key-lab", permanent: true },
     ];

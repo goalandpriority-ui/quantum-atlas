@@ -145,7 +145,7 @@ export const singlePhotonDetector: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Boson Sampling Lab", href: "/boson-sampling-lab" },
-    { label: "Guide: photon loss and imperfect sources", href: "/boson-sampling-lab/photon-loss-and-imperfect-sources" },
+    { label: "Guide: photon loss and imperfect sources", href: "/boson-sampling-lab#photon-loss-and-imperfect-sources" },
     { label: "Photonic Qubit Lab", href: "/photonic-lab" },
   ],
   sources: [

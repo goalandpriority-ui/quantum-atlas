@@ -123,8 +123,8 @@ export const spontaneousParametricDownConversion: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Boson Sampling Lab", href: "/boson-sampling-lab" },
-    { label: "Guide: photon loss and imperfect sources", href: "/boson-sampling-lab/photon-loss-and-imperfect-sources" },
-    { label: "Guide: Gaussian boson sampling and the experiments", href: "/boson-sampling-lab/gaussian-boson-sampling-and-the-experiments" },
+    { label: "Guide: photon loss and imperfect sources", href: "/boson-sampling-lab#photon-loss-and-imperfect-sources" },
+    { label: "Guide: Gaussian boson sampling and the experiments", href: "/boson-sampling-lab#gaussian-boson-sampling-and-the-experiments" },
   ],
   sources: [
     { label: "C. Couteau, “Spontaneous parametric down-conversion”, Contemporary Physics 59, 291 (2018)", note: "arXiv abstract page and PDF opened 9 December 2026. Source of history, phase matching, statistics, conversion fraction, BBO example and applications.", href: "https://arxiv.org/abs/1809.00127" },
