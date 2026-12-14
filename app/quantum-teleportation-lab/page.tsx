@@ -1,6 +1,8 @@
 import Link from "next/link";
 import TeleportLab from "@/components/TeleportLab";
-import { BellTable, OutcomesTable, SuperdenseTable, FidelityTable } from "@/components/TeleportTables";
+import { BellTable, OutcomesTable, SuperdenseTable, FidelityTable, ResourceTable } from "@/components/TeleportTables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, TELEPORT_REVIEWED } from "@/lib/content/teleportGuides";
 import { teleportAvgFormula, superdenseSuccess, message, teleport } from "@/lib/quantum/teleport";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,7 +10,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "Quantum Teleportation Simulator with Superdense Coding",
   description:
-    "An interactive quantum teleportation and superdense coding lab. Teleport a qubit step by step with exact amplitudes, see why no signal travels faster than light, test noisy entanglement, and send two bits in one qubit. With 8 in-depth guides.",
+    "An interactive quantum teleportation and superdense coding lab. Teleport a qubit step by step with exact amplitudes, see why no signal travels faster than light, test noisy entanglement, and send two bits in one qubit. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/quantum-teleportation-lab" },
 };
 
@@ -18,11 +20,11 @@ const faq = [
   { q: "Does teleportation copy the qubit?", a: "No. The no-cloning theorem forbids that. Alice’s measurement destroys her copy as Bob’s becomes valid." },
   { q: "Why are two classical bits needed?", a: "Alice has four possible measurement results, and Bob needs to know which of four corrections to apply." },
   { q: "What is superdense coding?", a: "A protocol that sends two classical bits by transmitting one qubit, when the sender and receiver already share an entangled pair." },
-  { q: "Is the lab’s simulation exact?", a: "Yes. It is a full three-qubit state-vector simulation. Checks include 100 percent fidelity after correction for 50 test messages and agreement with the closed-form fidelity (1 + v)/2 for noisy pairs." },
+  { q: "Is the lab’s simulation exact?", a: "Yes. It is a full three-qubit state-vector simulation. The Python part of the guide repeats its outcome table digit for digit with independent NumPy code and confirms the closed-form fidelity (1 + v)/2 for noisy pairs." },
   { q: "What does the visibility v mean?", a: "The share of the shared pair that is a perfect Bell pair, the rest being random noise. At v = 1 the pair is perfect." },
   { q: "What is the 2/3 benchmark?", a: "The best average fidelity for sending an unknown qubit by measuring it and transmitting classical data. Teleportation beats it when the pair’s visibility is above 1/3." },
   { q: "Can teleportation transport objects or people?", a: "No. Only the quantum state of a qubit is transferred, to a qubit that already exists at the destination." },
-  { q: "Where is teleportation used?", a: "In proposals for quantum networks, repeaters and some fault-tolerant gate designs. Experimental status changes, so check current sources." },
+  { q: "Where is teleportation used?", a: "In quantum network experiments, in repeater designs and in gate teleportation for fault-tolerant computers. It has been shown from the ground to a satellite over up to 1400 km and between non-neighbouring nodes of a three-node network." },
 ];
 
 export default function Page() {
@@ -88,24 +90,23 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-2">Computed by the same code as the lab.</p>
-        <div className="grid lg:grid-cols-2 gap-6"><OutcomesTable /><SuperdenseTable /></div>
-        <div className="grid lg:grid-cols-2 gap-6"><BellTable /><FidelityTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-teleportation-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12 scroll-mt-24">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide to teleportation and superdense coding</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">
+          Read in order for a full course, or jump to a part. The tables are computed by the same code as the lab, the Python part repeats the numbers with independent code, and the papers part gives what the original authors and later experiments report.
+        </p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/quantum-teleportation-lab"
+          tables={{
+            bell: <BellTable />,
+            outcomes: <OutcomesTable />,
+            superdense: <SuperdenseTable />,
+            fidelity: <FidelityTable />,
+            resources: <ResourceTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -143,13 +144,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
           }

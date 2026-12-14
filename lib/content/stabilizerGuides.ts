@@ -285,7 +285,7 @@ export const guides: StabGuide[] = [
     tryIt: [
       { label: "Lab, Circuit and tableau tab: GHZ preset, then Measure Z on 0, then Measure Z on 1", href: "/stabilizer-formalism-lab" },
       { label: "Lab, Cost tab: build a 200-qubit GHZ state and measure every qubit", href: "/stabilizer-formalism-lab" },
-      { label: "Teleportation Lab: Bell states and the Bell measurement", href: "/quantum-teleportation-lab/bell-states-and-the-bell-measurement" },
+      { label: "Teleportation Lab: Bell states and the Bell measurement", href: "/quantum-teleportation-lab#bell-states-and-the-bell-measurement" },
     ],
     faq: [
       { q: "Can I measure in any basis?", a: "Any Pauli basis. Measuring X, Y or Z on a qubit, or a product of Paulis, works the same way. Measurements in other bases fall outside the formalism." },
