@@ -13,7 +13,6 @@ import { guides as groverGuides } from "@/lib/content/groverGuides";
 import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
 import { guides as shorGuides } from "@/lib/content/shorGuides";
-import { guides as bb84Guides } from "@/lib/content/bb84Guides";
 import { guides as ecGuides } from "@/lib/content/errorCorrectionGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
@@ -33,7 +32,6 @@ import { institutions } from "@/lib/content/institutions";
 import { allLabs } from "@/lib/content/labsRegistry";
 import { guides as lab_amplitudeGuides } from "@/lib/content/amplitudeGuides";
 import { guides as lab_annealingGuides } from "@/lib/content/annealingGuides";
-import { guides as lab_bb84Guides } from "@/lib/content/bb84Guides";
 import { guides as lab_bellGuides } from "@/lib/content/bellGuides";
 import { guides as lab_blochGuides } from "@/lib/content/blochGuides";
 import { guides as lab_bosonGuides } from "@/lib/content/bosonGuides";
@@ -82,7 +80,6 @@ import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
 const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/amplitude-estimation-lab": lab_amplitudeGuides,
-  "/bb84-quantum-key-lab": lab_bb84Guides,
   "/bell-inequality-lab": lab_bellGuides,
   "/bloch-sphere": lab_blochGuides,
   "/boson-sampling-lab": lab_bosonGuides,
@@ -308,13 +305,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const bb84Pages = bb84Guides.map((g) => ({
-    url: `${BASE_URL}/bb84-quantum-key-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const ecPages = ecGuides.map((g) => ({
     url: `${BASE_URL}/quantum-error-correction-lab/${g.slug}`,
     lastModified: now,
@@ -476,7 +466,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entanglePages,
     ...blochPages,
     ...shorPages,
-    ...bb84Pages,
     ...ecPages,
     ...converterPages,
     ...oraclePages,

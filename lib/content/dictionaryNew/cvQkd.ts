@@ -144,7 +144,7 @@ export const cvQkd: DictionaryTerm = {
   tryIt: [
     { label: "Dictionary: coherent state", href: "/dictionary/coherent-state" },
     { label: "Dictionary: squeezed state", href: "/dictionary/squeezed-state" },
-    { label: "BB84 Quantum Key Lab: QKD versus post-quantum cryptography", href: "/bb84-quantum-key-lab/qkd-versus-post-quantum-cryptography" },
+    { label: "BB84 Quantum Key Lab: QKD versus post-quantum cryptography", href: "/bb84-quantum-key-lab#qkd-versus-post-quantum-cryptography" },
   ],
   sources: [
     {

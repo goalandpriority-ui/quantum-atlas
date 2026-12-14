@@ -1,6 +1,8 @@
 import Link from "next/link";
 import BB84Lab from "@/components/BB84Lab";
-import { QberTable, EvadeTable, OutcomesTable } from "@/components/BB84Tables";
+import { EncodingTable, OutcomesTable, QberTable, EvadeTable, RateTable, WorkedTable, BudgetTable } from "@/components/BB84Tables";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { guides, references, BB84_REVIEWED } from "@/lib/content/bb84Guides";
 import { expectedQber, evadeProb, keyFraction } from "@/lib/quantum/bb84";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
@@ -8,7 +10,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 export const metadata = {
   title: "BB84 Quantum Key Distribution Simulator: Alice, Bob and Eve",
   description:
-    "An interactive BB84 lab. Send photons, sift the key, add an eavesdropper and channel noise, watch the error rate rise, and see how much secret key survives. With 8 in-depth guides.",
+    "An interactive BB84 lab. Send photons, sift the key, add an eavesdropper and channel noise, watch the error rate rise, and see how much secret key survives. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/bb84-quantum-key-lab" },
 };
 
@@ -17,10 +19,12 @@ const faq = [
   { q: "How does BB84 detect an eavesdropper?", a: "Measuring a photon in the wrong basis disturbs it. An eavesdropper who intercepts every photon causes a 25 percent error rate in the sifted key, which Alice and Bob see when they compare a sample." },
   { q: "Why is only half of the key kept?", a: "Bob guesses the basis, so he is right half the time. The positions where the bases differ give random results and are discarded." },
   { q: "What is the 11 percent limit?", a: "For long keys, the secret fraction 1 − 2h(Q) reaches zero at an error rate near 11 percent. Above it, Alice and Bob abort." },
-  { q: "Is the simulation exact?", a: "The quantum part is modelled exactly: the same basis gives the bit, a different basis gives a fair coin. The random choices use a seeded generator, and the simulated error rates were checked against the closed-form values." },
+  { q: "Is the simulation exact?", a: "The quantum part is modelled exactly: the same basis gives the bit, a different basis gives a fair coin. The random choices use a seeded generator. The Python checks on this page simulate the same model and land within a fraction of a percentage point of the closed-form error rates." },
   { q: "Does the lab run real error correction?", a: "No. It uses the asymptotic key-fraction formula to give the final key length. It does not implement an error-correcting code or a hash function." },
   { q: "Can the lab tell me if a real QKD system is secure?", a: "No. It assumes ideal single photons and a simple attack. Real systems have extra weaknesses." },
   { q: "Is BB84 the same as post-quantum cryptography?", a: "No. BB84 uses quantum physics to distribute keys. Post-quantum cryptography is ordinary software based on maths believed to resist quantum computers." },
+  { q: "What error rate do real systems have?", a: "The review by Gisin and colleagues gives realistic error rates on the sifted key as a few percent, from technical imperfections and detector dark counts. At 2 percent, about 72 percent of the sifted key survives the asymptotic formula." },
+  { q: "Can real QKD hardware be attacked?", a: "Yes. In 2010, Lydersen and colleagues blinded the detectors of two commercial systems with bright light and controlled what Bob recorded. Measurement-device-independent QKD was proposed to remove such detector attacks." },
   { q: "Does the protocol need a secret to start?", a: "It needs an authenticated classical channel, which in practice means a small pre-shared secret or another authentication method." },
   { q: "Where do the photons go?", a: "About half are lost to sifting, some are used for the error estimate, and the rest shrinks further by error correction and privacy amplification." },
 ];
@@ -85,24 +89,23 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-2">Computed by the same code as the lab.</p>
-        <div className="grid lg:grid-cols-2 gap-6"><OutcomesTable /><QberTable /></div>
-        <EvadeTable />
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/bb84-quantum-key-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The BB84 guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Everything the lab simulates, explained step by step, then what the original papers and later reviews report, and Python scripts that recompute the numbers. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/bb84-quantum-key-lab"
+          tables={{
+            encoding: <EncodingTable />,
+            outcomes: <OutcomesTable />,
+            qber: <QberTable />,
+            evade: <EvadeTable />,
+            rate: <RateTable />,
+            worked: <WorkedTable />,
+            budget: <BudgetTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -140,13 +143,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
           }

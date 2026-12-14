@@ -138,7 +138,7 @@ export const quantumMoney: DictionaryTerm = {
     },
   ],
   tryIt: [
-    { label: "BB84 Quantum Key Lab: how Eve is caught", href: "/bb84-quantum-key-lab/how-eve-is-caught" },
+    { label: "BB84 Quantum Key Lab: how Eve is caught", href: "/bb84-quantum-key-lab#how-eve-is-caught" },
     { label: "Dictionary: no-cloning theorem", href: "/dictionary/no-cloning-theorem" },
     { label: "Bloch Sphere", href: "/bloch-sphere" },
   ],
