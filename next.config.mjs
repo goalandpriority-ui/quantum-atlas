@@ -16,6 +16,7 @@ const nextConfig = {
       { source: "/quantum-teleportation-lab/:slug", destination: "/quantum-teleportation-lab", permanent: true },
       { source: "/vqe-qaoa-playground/:slug", destination: "/vqe-qaoa-playground", permanent: true },
       { source: "/decoherence-t1-t2-lab/:slug", destination: "/decoherence-t1-t2-lab", permanent: true },
+      { source: "/shors-algorithm-lab/:slug", destination: "/shors-algorithm-lab", permanent: true },
       { source: "/quantum-error-correction-lab/:slug", destination: "/quantum-error-correction-lab", permanent: true },
       { source: "/bb84-quantum-key-lab/:slug", destination: "/bb84-quantum-key-lab", permanent: true },
     ];

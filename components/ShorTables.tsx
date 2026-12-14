@@ -130,7 +130,7 @@ export function CountingTable() {
 export function ScaleTable() {
   return (
     <>
-      <Wrap cap="Published resource estimates for RSA-2048, as summarised on this site's research pages.">
+      <Wrap cap="Published resource estimates, from the papers’ own text. Fowler et al. discuss a 2,000-bit number, the later papers 2048-bit RSA.">
         <thead><tr><th className={th}>Estimate</th><th className={th}>Physical qubits</th><th className={th}>Run time</th></tr></thead>
         <tbody>
           <tr className="border-t border-line"><td className="py-1.5 pr-3 text-ink-muted">Fowler et al. 2012</td><td className={td}>about 1 billion</td><td className={td}>about a day</td></tr>
