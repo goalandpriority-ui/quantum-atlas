@@ -147,7 +147,7 @@ export const decoyState: DictionaryTerm = {
   ],
   tryIt: [
     { label: "BB84 Quantum Key Lab", href: "/bb84-quantum-key-lab" },
-    { label: "Guide: BB84 in real systems", href: "/bb84-quantum-key-lab/bb84-in-real-systems" },
+    { label: "Guide: BB84 in real systems", href: "/bb84-quantum-key-lab#bb84-in-real-systems" },
     { label: "Dictionary: coherent state", href: "/dictionary/coherent-state" },
   ],
   sources: [

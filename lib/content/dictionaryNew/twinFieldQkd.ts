@@ -154,7 +154,7 @@ export const twinFieldQkd: DictionaryTerm = {
   tryIt: [
     { label: "Dictionary: MDI-QKD", href: "/dictionary/mdi-qkd" },
     { label: "Dictionary: quantum repeater", href: "/dictionary/quantum-repeater" },
-    { label: "BB84 Quantum Key Lab: BB84 in real systems", href: "/bb84-quantum-key-lab/bb84-in-real-systems" },
+    { label: "BB84 Quantum Key Lab: BB84 in real systems", href: "/bb84-quantum-key-lab#bb84-in-real-systems" },
   ],
   sources: [
     {
