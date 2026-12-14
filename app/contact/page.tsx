@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import { CONTACT_EMAIL, SITE_OWNER } from "@/lib/siteInfo";
+import { CONTACT_EMAIL, SITE_OWNER, SITE_OWNER_X, SITE_OWNER_X_HANDLE } from "@/lib/siteInfo";
 
 export const metadata = {
   title: "Contact QuantumAtlas: Corrections, Suggestions and Requests",
@@ -36,6 +36,13 @@ export default function ContactPage() {
         <p>
           The direct address is <a href={`mailto:${CONTACT_EMAIL}`} className="text-quantum hover:underline font-medium">{CONTACT_EMAIL}</a>.
           You can also use the message helper below, which prepares an email for you.
+        </p>
+
+        <h2>X (Twitter)</h2>
+        <p>
+          {SITE_OWNER} is on X at{" "}
+          <a href={SITE_OWNER_X} rel="noopener noreferrer me" target="_blank" className="text-quantum hover:underline font-medium">{SITE_OWNER_X_HANDLE}</a>.
+          Short questions and pointers to errors are welcome there too. For anything that needs a source or a longer explanation, email works best.
         </p>
       </div>
 
@@ -97,6 +104,7 @@ export default function ContactPage() {
           <Link href="/data-sources" className="text-quantum hover:underline">→ Data sources and methods</Link>
           <Link href="/faq" className="text-quantum hover:underline">→ FAQ</Link>
           <Link href="/privacy-policy" className="text-quantum hover:underline">→ Privacy policy</Link>
+          <a href={SITE_OWNER_X} rel="noopener noreferrer me" target="_blank" className="text-quantum hover:underline">→ {SITE_OWNER} on X ({SITE_OWNER_X_HANDLE})</a>
         </div>
       </div>
     </article>

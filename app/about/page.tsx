@@ -13,7 +13,7 @@ import { futureTopics } from "@/lib/content/future";
 import { calculators } from "@/lib/content/calculators";
 import { jobCountries } from "@/lib/content/jobCountries";
 import { tracks } from "@/lib/content/tracks";
-import { SITE_OWNER, CONTACT_EMAIL, POLICY_REVIEWED } from "@/lib/siteInfo";
+import { SITE_OWNER, SITE_OWNER_X, SITE_OWNER_X_HANDLE, SITE_NAME, SITE_URL, CONTACT_EMAIL, POLICY_REVIEWED } from "@/lib/siteInfo";
 
 export const metadata = {
   title: "About QuantumAtlas: An Independent Guide to Quantum Computing",
@@ -40,8 +40,23 @@ export default function AboutPage() {
     { n: tracks.length, l: "country learning tracks", href: "/tracks" },
   ];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: `${SITE_URL}/about`,
+    name: `About ${SITE_NAME}`,
+    mainEntity: {
+      "@type": "Person",
+      name: SITE_OWNER,
+      sameAs: [SITE_OWNER_X],
+      jobTitle: "Independent web developer",
+      worksFor: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    },
+  };
+
   return (
     <article className="max-w-content mx-auto px-6 py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">About</p>
       <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-5">About QuantumAtlas</h1>
       <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-10">
@@ -59,7 +74,8 @@ export default function AboutPage() {
 
         <h2>Who runs it</h2>
         <p>
-          QuantumAtlas is built and maintained by {SITE_OWNER}, an independent web developer. It is a one-person project, not a company or institution, and it has no hardware, research or commercial ties to the quantum companies it covers. You can reach the site at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          QuantumAtlas is built and maintained by {SITE_OWNER}, an independent web developer. It is a one-person project, not a company or institution, and it has no hardware, research or commercial ties to the quantum companies it covers. You can reach the site at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, or follow {SITE_OWNER} on X at{" "}
+          <a href={SITE_OWNER_X} rel="noopener noreferrer me" target="_blank">{SITE_OWNER_X_HANDLE}</a>.
         </p>
         <p>
           Because the field is highly technical, the site relies on published sources rather than personal authority. Claims are meant to trace back to papers, standards or official announcements, and our rules are on the <Link href="/editorial-policy">editorial policy</Link> page.
@@ -131,6 +147,7 @@ export default function AboutPage() {
           <Link href="/data-sources" className="text-quantum hover:underline">→ Data sources and methods</Link>
           <Link href="/contact" className="text-quantum hover:underline">→ Contact and corrections</Link>
           <Link href="/privacy-policy" className="text-quantum hover:underline">→ Privacy policy</Link>
+          <a href={SITE_OWNER_X} rel="noopener noreferrer me" target="_blank" className="text-quantum hover:underline">→ {SITE_OWNER} on X ({SITE_OWNER_X_HANDLE})</a>
         </div>
       </div>
     </article>
