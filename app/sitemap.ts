@@ -37,7 +37,6 @@ import { guides as lab_chemGuides } from "@/lib/content/chemGuides";
 import { guides as lab_compilerGuides } from "@/lib/content/compilerGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 import { guides as lab_densityGuides } from "@/lib/content/densityGuides";
-import { guides as lab_e91Guides } from "@/lib/content/e91Guides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_entanglementGuides } from "@/lib/content/entanglementGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
@@ -78,7 +77,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/boson-sampling-lab": lab_bosonGuides,
   "/compiler-lab": lab_compilerGuides,
   "/density-matrix-lab": lab_densityGuides,
-  "/e91-qkd-lab": lab_e91Guides,
   "/entanglement-measures-lab": lab_entanglementGuides,
   "/entanglement-visualizer": lab_entangleGuides,
   "/grover-attack-lab": lab_groverAttackGuides,

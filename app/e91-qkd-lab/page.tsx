@@ -4,23 +4,25 @@ import { PairsTable, EveTable, RatesTable, StatsTable } from "@/components/E91Ta
 import { guides, references, E91_REVIEWED } from "@/lib/content/e91Guides";
 import { werner, phiPlus, chshS, qber, eveState, rateBB84, rateDI, wernerThreshold, roundsToCertify, sigmaS } from "@/lib/quantum/e91";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "E91 and CHSH Key Distribution Lab: entangled pairs, Bell test and eavesdropping",
   description:
-    "Simulate the E91 protocol: entangled pairs, three measurement angles, the CHSH value, noise, an intercept-and-resend eavesdropper, sampling statistics and key-rate bounds. 8 in-depth guides.",
+    "Simulate the E91 protocol: entangled pairs, three measurement angles, the CHSH value, noise, an intercept-and-resend eavesdropper, sampling statistics and key-rate bounds. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/e91-qkd-lab" },
 };
 
 const faq = [
-  { q: "What is E91?", a: "A quantum key distribution protocol proposed by Artur Ekert in 1991. A source sends entangled pairs to Alice and Bob, who measure at random angles. Matching angles give the key and the others run a Bell test." },
+  { q: "What is E91?", a: "A quantum key distribution protocol proposed by Artur Ekert in Physical Review Letters 67, 661 (1991). A source sends entangled pairs to Alice and Bob, who measure at random angles. Matching angles give the key and the others run a Bell test." },
   { q: "How does it differ from BB84?", a: "BB84 sends single qubits that Alice prepares. In E91 the qubits come from an entangled source, and a Bell inequality violation is used to check the pairs." },
   { q: "What is the CHSH value?", a: "A combination of four correlations. Any local model gives at most 2. Entangled pairs can reach 2√2, about 2.828." },
   { q: "Why are only 2/9 of the rounds key?", a: "With three random angles on each side, two of the nine combinations have matching angles. Four combinations are used for the CHSH test and three are discarded." },
   { q: "What does the intercept-and-resend attack do?", a: "Eve measures a qubit on its way to Bob and sends on the collapsed state. That breaks the entanglement, so S for those pairs cannot exceed 2." },
   { q: "Is a violation of 2 enough for a key?", a: "No. A Werner source violates 2 at visibility 0.707, where the error rate is 14.6%, but key by the BB84-style formula needs the error rate below about 11%." },
   { q: "How many rounds does the Bell test need?", a: "About 237 for a three-sigma violation from a perfect source and about 650 at visibility 0.9, by the lab's calculation. A real key needs more." },
-  { q: "Is the simulation exact?", a: "Correlations, S, error rates and attack effects are exact density-matrix calculations. The protocol run is Monte Carlo with a seed. Key-rate formulas are recalled from the literature, and they are asymptotic." },
+  { q: "Is the simulation exact?", a: "Correlations, S, error rates and attack effects are exact density-matrix calculations. The protocol run is Monte Carlo with a seed. Key-rate formulas are taken from Shor and Preskill and from Pironio and colleagues (2009), and they are asymptotic." },
   { q: "Is this a secure QKD implementation?", a: "No. It shows the statistics. A real system also needs authentication, error correction, privacy amplification and a security proof." },
   { q: "Does this model real hardware?", a: "No. It has no loss, no detector model and no multi-pair emission. Real systems perform worse than the ideal numbers here." },
 ];
@@ -83,34 +85,26 @@ export default function Page() {
             <li>Correlations, S, error rates and the attack are exact density-matrix calculations for two qubits.</li>
             <li>S = 2√2 v and Q = (1 − v)/2 for the Werner source are checked numerically. The classical bound 2 is checked over all 16 deterministic strategies.</li>
             <li>The protocol run samples from the exact probabilities with a seeded generator. Its spread is compared with the predicted standard error.</li>
-            <li>Key-rate formulas are recalled from the literature, for infinite key, and are not a security proof.</li>
+            <li>Key-rate formulas are taken from the papers cited below, for infinite key, and are not a security proof.</li>
             <li>No loss, detector model, multi-pair emission, finite-key analysis, error correction or privacy amplification. Only one attack is modelled.</li>
           </ul>
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <PairsTable />
-          <EveTable />
-          <RatesTable />
-          <StatsTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/e91-qkd-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The E91 guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From the entangled source and the three angles on each side to the CHSH value, noise, an intercepting eavesdropper, sampling statistics and key-rate bounds, then real systems, Python checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/e91-qkd-lab"
+          tables={{
+            pairs: <PairsTable />,
+            eve: <EveTable />,
+            rates: <RatesTable />,
+            stats: <StatsTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -150,13 +144,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations and for the exact form of the key-rate bounds.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
                  }

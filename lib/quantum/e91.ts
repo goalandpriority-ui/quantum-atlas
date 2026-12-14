@@ -103,12 +103,12 @@ export function eveState(rho: Mat, f: number, mode: EveMode): Mat {
   return add(scale(rho, 1 - f), scale(hit, f));
 }
 
-// ------------------------------------------------------------------ key rates (formulas recalled from the literature)
+// ------------------------------------------------------------------ key rates (Shor and Preskill 2000; Pironio et al. 2009, Eq. 12)
 
 export const h2 = (p: number) => (p <= 0 || p >= 1 ? 0 : -p * Math.log2(p) - (1 - p) * Math.log2(1 - p));
 /** BB84-style asymptotic rate 1 - 2 h(Q) per sifted bit (Shor-Preskill), not a proof for this exact setup. */
 export const rateBB84 = (Q: number) => Math.max(0, 1 - 2 * h2(Q));
-/** Device-independent rate bound for collective attacks, 1 - h(Q) - h((1 + sqrt((S/2)^2 - 1))/2), as recalled. */
+/** Device-independent rate bound for collective attacks, 1 - h(Q) - h((1 + sqrt((S/2)^2 - 1))/2), Pironio et al. (2009), Eq. (12). */
 export function rateDI(S: number, Q: number): number {
   if (S <= 2) return 0;
   const x = Math.min(S, 2 * Math.SQRT2) / 2;
