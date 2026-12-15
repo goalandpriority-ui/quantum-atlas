@@ -57,7 +57,6 @@ import { guides as lab_surfaceGuides } from "@/lib/content/surfaceGuides";
 import { guides as lab_tomoGuides } from "@/lib/content/tomoGuides";
 import { guides as lab_transmonGuides } from "@/lib/content/transmonGuides";
 import { guides as lab_trappedIonGuides } from "@/lib/content/trappedIonGuides";
-import { guides as lab_trotterGuides } from "@/lib/content/trotterGuides";
 import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
@@ -65,7 +64,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
-  "/hamiltonian-simulation-lab": lab_trotterGuides,
   "/ising-qubo-lab": lab_isingGuides,
   "/lattice-problems-lab": lab_latticeGuides,
   "/max-cut-lab": lab_maxcutGuides,

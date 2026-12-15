@@ -4,16 +4,18 @@ import { ModelTable, OrderTable, ErrorTable, BoundTable, CostTable } from "@/com
 import { guides, references, TROTTER_REVIEWED } from "@/lib/content/trotterGuides";
 import { buildModel, opError, stepsForError, gateCountTFIM } from "@/lib/quantum/trotter";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Hamiltonian Simulation Lab: Trotter formulas, error and gate cost",
   description:
-    "Simulate small Ising and Heisenberg chains exactly, then compare first, second and fourth-order Trotter formulas: measured error, error scaling, commutator bound and CNOT cost. With 8 in-depth guides.",
+    "Simulate small Ising and Heisenberg chains exactly, then compare first, second and fourth-order Trotter formulas: measured error, error scaling, commutator bound and CNOT cost. The full guide, Python and Qiskit checks with their output, and the opened sources are on this page.",
   alternates: { canonical: "/hamiltonian-simulation-lab" },
 };
 
 const faq = [
-  { q: "What is Hamiltonian simulation?", a: "Building a quantum circuit that makes a system evolve under a given Hamiltonian, that is, that applies exp(−iHt). It is the task Feynman proposed quantum computers for." },
+  { q: "What is Hamiltonian simulation?", a: "Building a quantum circuit that makes a system evolve under a given Hamiltonian, that is, that applies exp(−iHt). Lloyd's 1996 paper describes it as the task Feynman proposed quantum computers for in 1982, and shows that it can be done efficiently for local systems." },
   { q: "What is a Trotter formula?", a: "A way to approximate exp(−i(A+B)t) by slicing the time into r steps and applying exp(−iAt/r) and exp(−iBt/r) one after the other in each step. The error shrinks as r grows." },
   { q: "Why is there an error at all?", a: "Because A and B do not commute. If they did, the product would equal the exponential of the sum exactly." },
   { q: "How does the error scale with the number of steps?", a: "For a formula of order p it shrinks like 1/r^p. The lab measures slopes of about −1, −2 and −4 on a log-log plot for first, second and fourth order." },
@@ -21,6 +23,7 @@ const faq = [
   { q: "When is a higher-order formula worth it?", a: "When the target error is tight. For a 3-qubit Ising chain the fourth-order formula needs about 11 times fewer CNOT gates than second order at a target of 1e-6, but costs more at a target of 0.1." },
   { q: "Why do two-site Heisenberg chains have no error?", a: "The XX, YY and ZZ groups commute on a single bond, so the product formula is exact." },
   { q: "Is the simulation exact?", a: "Yes. The lab uses full matrices for 2 to 4 qubits and computes the exact evolution to compare against. The only limit is double-precision rounding near 1e-14." },
+  { q: "Does Qiskit give the same errors?", a: "Yes. Qiskit's LieTrotter and SuzukiTrotter synthesis, given the same two groups, gives the same error as the lab on every case tested, and the unitaries agree to about 1e-13. Qiskit does not merge the half layers of neighbouring second-order steps, so its CNOT counts are higher than the lab's. The check guide below shows the scripts and their output." },
   { q: "Does the lab include hardware noise?", a: "No. It counts gates but does not model errors. See the Noise Lab for how errors accumulate." },
   { q: "What are the alternatives to Trotter?", a: "Methods such as qDRIFT, qubitization and quantum signal processing. Some have better dependence on accuracy, at the price of more complicated circuits." },
 ];
@@ -85,33 +88,16 @@ export default function Page() {
             <li>Errors are measured in the operator norm (worst case over all states) and as fidelity for the starting state you choose.</li>
             <li>Gate counts are this page’s own accounting for the transverse-field Ising chain, with merged layers. They are not compiled circuits and ignore hardware connectivity.</li>
             <li>There is no noise. Real gates add error, which shifts the best number of steps.</li>
+            <li>The numbers were checked outside the browser with Python, SciPy and Qiskit 2.6.3 on 15 December 2026. The scripts and their output are in the guide below.</li>
           </ul>
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <ModelTable />
-          <OrderTable />
-          <ErrorTable />
-          <BoundTable />
-          <CostTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/hamiltonian-simulation-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The Hamiltonian simulation guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Ten parts, from what Hamiltonian simulation is to the methods that go beyond Trotter. The tables are computed by the same code as the lab. The last two parts give the Python and Qiskit checks behind every number, with their output, and a summary of each source.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/hamiltonian-simulation-lab" tables={{ model: <ModelTable />, order: <OrderTable />, error: <ErrorTable />, bound: <BoundTable />, cost: <CostTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -151,10 +137,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
