@@ -142,7 +142,7 @@ export const beamSplitter: DictionaryTerm = {
   tryIt: [
     { label: "Photonic Qubit Lab", href: "/photonic-lab" },
     { label: "Guide: beam splitters and the Mach–Zehnder qubit", href: "/photonic-lab/beam-splitters-and-the-mach-zehnder-qubit" },
-    { label: "Guide: Hong-Ou-Mandel and bunching", href: "/boson-sampling-lab/hong-ou-mandel-and-bunching" },
+    { label: "Guide: Hong-Ou-Mandel and bunching", href: "/boson-sampling-lab#hong-ou-mandel-and-bunching" },
     { label: "Guide: the nonlinear sign gate and KLM", href: "/photonic-lab/the-nonlinear-sign-gate-and-klm" },
   ],
   sources: [

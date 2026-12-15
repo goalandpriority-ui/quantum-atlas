@@ -137,7 +137,7 @@ export const guides: QKGuide[] = [
     tryIt: [
       { label: "Lab, Feature map and kernel tab: move the reference point and read the similarity picture", href: "/quantum-kernel-lab" },
       { label: "Algorithms: quantum kernel estimation", href: "/algorithms/quantum-kernel-estimation" },
-      { label: "Density Matrix Lab: fidelity", href: "/density-matrix-lab/fidelity-and-trace-distance" },
+      { label: "Density Matrix Lab: fidelity", href: "/density-matrix-lab#fidelity-and-trace-distance" },
     ],
     faq: [
       { q: "Is the kernel the same as the fidelity of the states?", a: "For pure states, yes. The squared overlap is the fidelity." },

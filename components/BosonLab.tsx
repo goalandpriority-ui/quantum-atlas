@@ -143,7 +143,7 @@ function Loss() {
         </svg>
         <p className="text-xs text-ink-soft mt-1">Blue: chosen η. Grey: η = 0.5 (dotted), 0.8 (dashed), 0.95 (solid).</p>
       </div>
-      <p className="text-xs text-ink-soft">This is the loss of whole events only. It ignores dark counts, imperfect photon purity and the question of whether sampling with some photons lost can still be hard for classical computers. That is an active research question, which I describe in the guides as I recall it.</p>
+      <p className="text-xs text-ink-soft">This is the loss of whole events only. It ignores dark counts, imperfect photon purity and the question of whether sampling with some photons lost can still be hard for classical computers. That is an active research question, and the guide on photon loss below summarises what the papers in the references show.</p>
     </div>
   );
 }

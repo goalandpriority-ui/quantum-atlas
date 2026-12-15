@@ -4,11 +4,13 @@ import { RotationTable, QpeGridTable, QpeQubitsTable, GateCostTable, AqftTable, 
 import { guides, references, QFT_REVIEWED } from "@/lib/content/qftGuides";
 import { qpeClosed, qpeRequiredT, qftGateCount, recoverDenominator, periodicDist, bits } from "@/lib/quantum/qft";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "QFT and Phase Estimation Lab: quantum Fourier transform, step by step",
   description:
-    "Step through the quantum Fourier transform gate by gate, estimate a phase with counting qubits, and recover a period with continued fractions. Exact simulator, reference tables and 8 in-depth guides.",
+    "Step through the quantum Fourier transform gate by gate, estimate a phase with counting qubits, and recover a period with continued fractions. Exact simulator, reference tables and The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/qft-phase-estimation-lab" },
 };
 
@@ -17,10 +19,10 @@ const faq = [
   { q: "How many gates does the QFT need?", a: "On n qubits: n Hadamards, n(n−1)/2 controlled phase rotations and ⌊n/2⌋ swaps. That grows like n², while the classical fast Fourier transform on 2^n numbers needs about n·2^n operations." },
   { q: "Does the QFT speed up Fourier analysis of ordinary data?", a: "No. Loading N numbers into amplitudes costs about N operations, and a measurement returns one sample rather than all N outputs. The QFT pays off inside algorithms whose input state is cheap to prepare and where one sample of the output is enough." },
   { q: "What does quantum phase estimation do?", a: "Given a unitary U and an eigenvector of it, it reads the eigenvalue e^(2πiφ) as a binary fraction of φ, using counting qubits, controlled powers of U and an inverse QFT." },
-  { q: "What happens when the phase is not a binary fraction?", a: "The reading is random. The best outcome is one of the two grid points next to the true phase and has chance at least 4/π², about 40.5 percent. The chance of being within one grid step is at least 8/π², about 81.1 percent." },
-  { q: "How many counting qubits do I need?", a: "For n bits of accuracy with failure chance at most ε, the textbook rule is t = n + ⌈log₂(2 + 1/(2ε))⌉. Each extra qubit doubles the number of times U must be applied." },
+  { q: "What happens when the phase is not a binary fraction?", a: "The reading is random. The best outcome is one of the two grid points next to the true phase and has chance at least 4/π², about 40.5 percent, a bound proved by Cleve, Ekert, Macchiavello and Mosca. The chance of being within one grid step is at least 8/π², about 81.1 percent, which the Python checks on this page confirm on thousands of phases." },
+  { q: "How many counting qubits do I need?", a: "For n bits of accuracy with failure chance at most ε, the lab uses t = n + ⌈log₂(2 + 1/(2ε))⌉, which the third Python check on this page finds is enough in every case it tried, often with room to spare. Each extra qubit doubles the number of times U must be applied." },
   { q: "How does the QFT help find a period?", a: "A state with period r goes to peaks near multiples of N/r. A measurement gives m with m/N close to k/r, and continued fractions turn m/N into the period." },
-  { q: "What is the approximate QFT?", a: "A version that drops the smallest controlled rotations. It uses fewer gates and gives a state close to the exact result. The lab measures the fidelity for random states." },
+  { q: "What is the approximate QFT?", a: "A version that drops the smallest controlled rotations, introduced by Coppersmith in a 1994 IBM report. It uses fewer gates and gives a state close to the exact result. The lab measures the fidelity for random states." },
   { q: "Is the simulation exact?", a: "Yes. The lab simulates the full state vector with perfect gates, up to 5 qubits for the transform steps and 8 counting qubits for phase estimation. The random samples use a seeded generator, so they repeat." },
   { q: "Where does this appear in Shor’s algorithm?", a: "The QFT and the continued-fraction step are the period-finding core. See the Shor’s Algorithm Lab for the full factoring chain." },
 ];
@@ -37,7 +39,7 @@ export default function Page() {
     { q: "A state with period 4 on 6 qubits (N = 64). Where are the peaks after the QFT?", a: `At multiples of 64/4 = 16: ${peaks.map((x) => x.k).join(", ")}, each with chance ${(peaks[0].p * 100).toFixed(0)} percent.` },
     { q: "Phase estimation with t = 4 counting qubits and φ = 5/16. What do you read?", a: `φ is exactly a 4-bit fraction, so the reading is ${bits(5, 4)} with chance 100 percent.` },
     { q: "Phase estimation with t = 3 and φ = 1/3. What is the most likely reading?", a: `${bits(bi3, 3)}, which is ${bi3}/8 = ${(bi3 / 8).toFixed(3)}, with chance ${(q3[bi3] * 100).toFixed(1)} percent. The true phase 0.333 is not on the 1/8 grid.` },
-    { q: "How many counting qubits give 6 bits of accuracy with a 5 percent failure chance?", a: `t = 6 + ⌈log₂(2 + 10)⌉ = 6 + 4 = ${qpeRequiredT(6, 0.05)}. This page’s own arithmetic from the textbook rule.` },
+    { q: "How many counting qubits give 6 bits of accuracy with a 5 percent failure chance?", a: `t = 6 + ⌈log₂(2 + 10)⌉ = 6 + 4 = ${qpeRequiredT(6, 0.05)}. This page’s own arithmetic from the lab’s rule.` },
     { q: "You measure m = 171 on 8 qubits, expecting a period of at most 15. What does the continued fraction give?", a: `The last convergent of 171/256 with denominator at most 15 is ${rec ? `${rec.p}/${rec.q}` : "none"}, so the proposed period is ${rec ? rec.q : "none"}.` },
     { q: "How many gates does the exact QFT on 10 qubits use?", a: `${g10.h} Hadamards, ${g10.cp} controlled phases and ${g10.sw} swaps: ${g10.total} in all.` },
   ];
@@ -93,31 +95,15 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <BasisPhaseTable />
-          <RotationTable />
-          <QpeGridTable />
-          <QpeQubitsTable />
-          <PeriodTable />
-          <GateCostTable />
-          <AqftTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/qft-phase-estimation-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The QFT and phase estimation guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From what the quantum Fourier transform is and how its circuit is built, through the comparison with the classical FFT, phase estimation and its counting qubits, period finding with continued fractions and the approximate transform, to code, independent Python checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/qft-phase-estimation-lab"
+          tables={{ rotations: <RotationTable />, basis: <BasisPhaseTable />, qpegrid: <QpeGridTable />, qpequbits: <QpeQubitsTable />, cost: <GateCostTable />, aqft: <AqftTable />, period: <PeriodTable /> }}
+        />
       </section>
 
       <section className="mt-10">
@@ -157,13 +143,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
 }

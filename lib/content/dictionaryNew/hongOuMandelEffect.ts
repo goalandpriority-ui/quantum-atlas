@@ -135,7 +135,7 @@ export const hongOuMandelEffect: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Boson Sampling Lab", href: "/boson-sampling-lab" },
-    { label: "Guide: Hong–Ou–Mandel and bunching", href: "/boson-sampling-lab/hong-ou-mandel-and-bunching" },
+    { label: "Guide: Hong–Ou–Mandel and bunching", href: "/boson-sampling-lab#hong-ou-mandel-and-bunching" },
     { label: "Guide: photon interference and the controlled-Z gate", href: "/photonic-lab/photon-interference-and-the-controlled-z-gate" },
   ],
   sources: [

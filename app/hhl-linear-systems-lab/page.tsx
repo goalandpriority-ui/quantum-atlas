@@ -4,26 +4,28 @@ import { ClockTable, KappaTable, FourTable, ScalingTable } from "@/components/HH
 import { guides, references, HHL_REVIEWED } from "@/lib/content/hhlGuides";
 import { system2, system4, runHHL, exactSolution, ampRounds, kappa } from "@/lib/quantum/hhl";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "HHL Linear Systems Lab: phase estimation, condition number and success probability",
   description:
-    "Simulate the HHL quantum algorithm for linear systems on 2 by 2 and 4 by 4 matrices: exact phase estimation, the controlled rotation, fidelity with the classical solution, success probability, condition number and a cost sketch against classical solvers. 8 in-depth guides.",
+    "Simulate the HHL quantum algorithm for linear systems on 2 by 2 and 4 by 4 matrices: exact phase estimation, the controlled rotation, fidelity with the classical solution, success probability, condition number and a cost sketch against classical solvers. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/hhl-linear-systems-lab" },
 };
 
 const faq = [
   { q: "What does the HHL algorithm do?", a: "Given a Hermitian matrix A and a quantum state |b⟩, it prepares a state proportional to A⁻¹|b⟩, the solution of A x = b. It returns a quantum state, not the list of entries of x." },
-  { q: "Does HHL give an exponential speedup for linear systems?", a: "Under assumptions: a sparse, well-conditioned matrix, efficient preparation of |b⟩, and an answer that is a property of x and not the whole vector. As I recall, the circuit cost scales with log N, but loading and readout are separate costs." },
+  { q: "Does HHL give an exponential speedup for linear systems?", a: "Under assumptions: a sparse, well-conditioned matrix, efficient preparation of |b⟩, and an answer that is a property of x and not the whole vector. The original paper gives a running time of Õ(log(N) s² κ²/ε) for preparing the solution state, so the cost grows with log N, but loading and readout are separate costs." },
   { q: "What is the condition number and why does it matter?", a: "The ratio of the largest to the smallest eigenvalue. The rotation constant must be at most the smallest eigenvalue, so a large condition number lowers the success probability and raises the cost." },
   { q: "What is the clock register?", a: "A register of m qubits used by phase estimation to store an estimate of each eigenvalue on a grid of 2^m points. Eigenvalues between grid points are smeared, which creates error." },
   { q: "What is the success probability?", a: "The chance that the final measurement finds the ancilla in |1⟩ and the clock back at |0⟩. Only those runs hold the solution state." },
   { q: "How does amplitude amplification help?", a: "It boosts a low success probability P with about (π/4)/√P rounds of the circuit, at the cost of extra depth." },
   { q: "Can I read all entries of the solution?", a: "Not cheaply. Each entry has to be estimated from repeated runs, so reading all N takes at least of the order of N runs." },
-  { q: "Has HHL been run on real hardware?", a: "As I recall, only on very small systems such as 2 by 2, as proofs of concept. I do not quote specific results here." },
-  { q: "Is this lab a circuit simulation?", a: "No. It simulates the algorithm exactly in the eigenbasis of A with the exact phase-estimation amplitudes. It does not count gates or simulate noise." },
-  { q: "Were the numbers checked?", a: "Yes. The TypeScript engine was compared with an independently written NumPy implementation for the clock sweep, the condition-number sweep and the 4 by 4 case." },
-  { q: "What is the cost sketch?", a: "A table of scaling expressions with constants dropped, comparing dense elimination, conjugate gradient and the HHL expression as I recall them. They show which parameters matter, and they are not runtimes." },
+  { q: "Has HHL been run on real hardware?", a: "Only on very small systems. In 2013 groups ran 2 by 2 systems on four photonic qubits and on a nuclear magnetic resonance processor, as proofs of concept. The guide below gives the reported fidelities." },
+  { q: "Is this lab a circuit simulation?", a: "No. It simulates the algorithm exactly in the eigenbasis of A with the exact phase-estimation amplitudes. It does not count gates or simulate noise. A gate-by-gate Qiskit circuit in the Python checks gives the same output state." },
+  { q: "Were the numbers checked?", a: "Yes. Five Python checks in the guide below recompute the phase-estimation probabilities, build the circuit in Qiskit, and recompute the condition-number sweep, the classical solver counts, the cost sketch and the readout statistics." },
+  { q: "What is the cost sketch?", a: "A table of scaling expressions with constants dropped, comparing dense elimination, conjugate gradient as bounded in Shewchuk’s notes, and the running time from the original HHL paper. They show which parameters matter, and they are not runtimes." },
   { q: "Where does the original paper sit on this site?", a: "See the research page for Harrow, Hassidim and Lloyd, 2009, and the algorithm and learn pages linked below." },
 ];
 
@@ -98,12 +100,12 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The output state, fidelity and success probability are exact calculations in the eigenbasis, matching an independent NumPy implementation.</li>
-            <li>The classical solution is cross-checked by Gaussian elimination inside the lab's tests.</li>
+            <li>The output state, fidelity and success probability are exact calculations in the eigenbasis. An independent NumPy script and a gate-by-gate Qiskit circuit in the guide below give the same numbers.</li>
+            <li>The classical solution comes from the eigen-decomposition, and the Python checks compare it with NumPy's linear solver.</li>
             <li>Phase estimation uses the exact output amplitudes, not a rounding of each eigenvalue.</li>
             <li>No circuit decomposition, no gate counts, no noise, no Hamiltonian-simulation error and no cost for loading b.</li>
             <li>Only systems with positive eigenvalues, of size 2 and 4. Larger sizes and signed spectra are left to the guides.</li>
-            <li>The cost sketch evaluates scaling expressions as I recall them from the literature. They are not runtimes, and they come from memory, not from a fetched source.</li>
+            <li>The cost sketch evaluates scaling expressions taken from the HHL paper and Shewchuk's notes on conjugate gradient. They have constants dropped, so they are not runtimes.</li>
           </ul>
         </div>
       </section>
@@ -133,23 +135,20 @@ export default function Page() {
         <p className="text-sm text-ink-muted mt-3 leading-relaxed">If a claim does not answer all four, it is not yet a claim you can check. The guides on loading and readout and on classical solvers explain why each matters.</p>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6"><ClockTable /><KappaTable /><FourTable /><ScalingTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/hhl-linear-systems-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The HHL guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From what HHL solves and what it returns, through phase estimation, the condition number, loading and readout and the comparison with classical solvers, to the experiments and the claims around them, then code, independent Python checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/hhl-linear-systems-lab"
+          tables={{
+            clock: <ClockTable />,
+            kappa: <KappaTable />,
+            four: <FourTable />,
+            scaling: <ScalingTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -183,11 +182,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations and for exact theorem statements.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
     }

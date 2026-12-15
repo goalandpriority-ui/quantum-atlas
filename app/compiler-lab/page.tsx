@@ -4,27 +4,29 @@ import { GateTable, OptimizeTable, RouteTable, SuccessTable } from "@/components
 import { guides, references, QC_REVIEWED } from "@/lib/content/compilerGuides";
 import { benchmark, compile, successEstimate } from "@/lib/quantum/qc";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Compiler Lab: native gates, optimization, routing and success",
   description:
-    "Compile small circuits to the native gates rz, sx and cx, merge and cancel gates, route them onto a line, ring or star coupling map with SWAPs, search layouts, and see how gate counts turn into a success estimate. Every compiled circuit is checked against the original. Honest about what a five-qubit compiler can and cannot show. 8 in-depth guides.",
+    "Compile small circuits to the native gates rz, sx and cx, merge and cancel gates, route them onto a line, ring or star coupling map with SWAPs, search layouts, and see how gate counts turn into a success estimate. Every compiled circuit is checked against the original. Honest about what a five-qubit compiler can and cannot show. The full guide, Python and Qiskit checks and sources are on this page.",
   alternates: { canonical: "/compiler-lab" },
 };
 
 const faq = [
   { q: "What does a quantum compiler do?", a: "It rewrites a circuit written with convenient gates into the native gates of a device, keeps it within the device's connectivity, and tries to keep the number of noisy operations small. It must not change what the circuit computes." },
-  { q: "What is the native gate set in the lab?", a: "rz, sx and cx. Any one-qubit gate becomes at most five of the first two, and every multi-qubit gate becomes cx plus one-qubit gates. It is one common choice and not the only one." },
-  { q: "How much does a Toffoli gate cost?", a: "In the lab, 6 cx, 11 rz and 2 sx at level 0, with a depth of 14. The decomposition is the standard one, and I recall that 6 is the least number of cx for a Toffoli without extra qubits, which I did not verify." },
+  { q: "What is the native gate set in the lab?", a: "rz, sx and cx. Any one-qubit gate becomes at most five of the first two, and every multi-qubit gate becomes cx plus one-qubit gates. It is one choice among several: IBM's documentation lists CX, ECR or CZ as the two-qubit gate on different processor families." },
+  { q: "How much does a Toffoli gate cost?", a: "In the lab, 6 cx, 11 rz and 2 sx at level 0, with a depth of 14. Shende and Markov proved that 6 cx is the minimum for a Toffoli built from cx and one-qubit gates without extra qubits, and Qiskit also uses 6 in check 1 of the guide." },
   { q: "Why does a SWAP cost three cx?", a: "Three alternating cx gates exchange the values of two qubits, in the same way that three XOR steps swap two bits. The matrix equals the SWAP exactly in the lab's check." },
   { q: "What is a coupling map?", a: "The list of qubit pairs on which a two-qubit gate can act. The lab offers all-to-all, a line, a ring and a star." },
   { q: "How does the lab know the compiled circuit is correct?", a: "It builds the unitary matrix of both circuits and compares them, up to a global phase and, after routing, the final order of the qubits. The largest difference is about 10 to the minus 15." },
   { q: "What does optimization remove?", a: "Merging one-qubit gates removes one-qubit gates and depth, 51 to 32 on a random four-qubit circuit. Cancelling cx pairs helps after routing. On the unrouted benchmarks it removed no cx." },
   { q: "How much can the layout matter?", a: "For the random five-qubit circuit on a line, the identity layout needs 52 cx and a search of 20 layouts finds 22. For the QFT the gain is smaller, 59 to 53." },
-  { q: "How is the success estimate computed?", a: "As (1 − e1) to the number of sx gates times (1 − e2) to the number of cx gates, with rz free. It was within 0.003 of a density-matrix simulation at a 0.5 percent error and within 0.017 at 2 percent, for five four-qubit circuits." },
-  { q: "Is the router optimal?", a: "No. It is greedy, moving one qubit along a shortest path for each gate, and it does not look ahead. Its SWAP counts match an independent Python implementation of the same rule, which shows the code is right and not that the rule is good." },
+  { q: "How is the success estimate computed?", a: "As (1 − e1) to the number of sx gates times (1 − e2) to the number of cx gates, with rz free. In a density-matrix simulation with Pauli noise on five four-qubit circuits, it was below the simulated fidelity by at most 0.024 at a 0.5 percent two-qubit error and at most 0.069 at 2 percent." },
+  { q: "Is the router optimal?", a: "No. It is greedy, moving one qubit along a shortest path for each gate, and it does not look ahead. A separate Python router with the same rule agrees with it in 23 of 24 cases, the exception being a tie between two equal paths on a ring of four qubits. That shows the code follows the rule and not that the rule is good." },
   { q: "Does the lab simulate a real device?", a: "No. It has one error rate for every gate, no decoherence, no crosstalk, bidirectional couplings and at most five qubits." },
-  { q: "Is this how Qiskit or tket work?", a: "They use the same ideas at much larger scale with stronger methods. The lab is a small teaching version, and its counts are not their counts." },
+  { q: "Is this how Qiskit or tket work?", a: "They use the same ideas with stronger methods. SABRE, described by Li, Ding and Xie, looks ahead at upcoming gates, and tket's router is described by Cowtan and coauthors. On the lab's five-qubit circuits, Qiskit 2.6.3 at its highest level needs 28 cx for the QFT on a line against the lab's 53." },
 ];
 
 const terms: [string, string][] = [
@@ -49,7 +51,7 @@ const myths: [string, string][] = [
   ["The identity layout is neutral.", "It is one layout among 120 for five qubits, and for the random circuit on a line it is far from the best, 52 cx against 19."],
   ["The optimizer finds the cheapest circuit.", "The lab's optimizer is local. It found no cx to remove from the QFT or the Toffoli chain."],
   ["The success estimate is the chance of the right answer.", "It is the chance that no gate fails in an independent-error model, and some errors do not change the answer."],
-  ["The lab's counts are what Qiskit would give.", "They are the counts of a small greedy compiler and are not those of a production tool."],
+  ["The lab's counts are what Qiskit would give.", "They are not. On a line Qiskit at its highest level needs 28 cx for the five-qubit QFT and 13 for the random circuit, against 53 and 22 for the lab with 20 layouts."],
 ];
 
 const checks = [
@@ -121,11 +123,11 @@ export default function Page() {
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
             <li>Every compiled circuit matches the original to about 10 to the minus 15, up to a global phase and the final qubit order. The identities were also checked in NumPy, including 200 random one-qubit unitaries.</li>
-            <li>The router&apos;s SWAP counts match an independent Python implementation of the same greedy rule. That shows the code follows the rule and not that the rule is good.</li>
-            <li>The success estimate was within 0.003 of a density-matrix simulation at a 0.5 percent error and within 0.017 at 2 percent, on five four-qubit circuits with depolarizing noise.</li>
-            <li>The decompositions are standard ones and are not claimed to be the cheapest. Literature is cited from memory.</li>
+            <li>The router&apos;s SWAP counts match a separate Python router with the same greedy rule in 23 of 24 cases; the one difference comes from a tie between two equal paths.</li>
+            <li>The success estimate was below a density-matrix simulation with Pauli noise by at most 0.024 at a 0.5 percent error and 0.069 at 2 percent, on five four-qubit circuits.</li>
+            <li>The decompositions are standard ones. For the Toffoli and a general two-qubit gate the cx count is the proven minimum; the rest of the circuit is not claimed to be the cheapest.</li>
             <li>There are no per-qubit errors, no decoherence, no directional couplings, no other native gates and no more than five qubits.</li>
-            <li>No claim is made about any named compiler or device.</li>
+            <li>Qiskit 2.6.3 compiles the same circuits with fewer cx in almost every case, as the checks in the guide show.</li>
           </ul>
         </div>
       </section>
@@ -149,23 +151,15 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. Routing and success tables use five qubits, the benchmark seed 1, a two-qubit error of 1 percent and a one-qubit error of 0.03 percent.</p>
-        <div className="space-y-6"><GateTable /><OptimizeTable /><RouteTable /><SuccessTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/compiler-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The quantum compiler guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From what a compiler does, through native gates, peephole optimisation, routing, layout and the success estimate, to the limits of the lab, a NumPy script, checks in Python and Qiskit, and what the papers report. The tables are computed by the same code as the lab, with five qubits, the benchmark seed 1, a two-qubit error of 1 percent and a one-qubit error of 0.03 percent where they apply.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/compiler-lab"
+          tables={{ gates: <GateTable />, optimize: <OptimizeTable />, route: <RouteTable />, success: <SuccessTable /> }}
+        />
       </section>
 
       <section className="mt-10">
@@ -203,11 +197,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
 }

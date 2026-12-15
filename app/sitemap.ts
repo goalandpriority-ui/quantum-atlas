@@ -14,7 +14,6 @@ import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
-import { guides as qftGuides } from "@/lib/content/qftGuides";
 import { guides as walkGuides } from "@/lib/content/walkGuides";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
@@ -30,18 +29,12 @@ import { institutions } from "@/lib/content/institutions";
 import { allLabs } from "@/lib/content/labsRegistry";
 import { guides as lab_annealingGuides } from "@/lib/content/annealingGuides";
 import { guides as lab_blochGuides } from "@/lib/content/blochGuides";
-import { guides as lab_bosonGuides } from "@/lib/content/bosonGuides";
 import { guides as lab_channelsGuides } from "@/lib/content/channelsGuides";
 import { guides as lab_chemGuides } from "@/lib/content/chemGuides";
-import { guides as lab_compilerGuides } from "@/lib/content/compilerGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
-import { guides as lab_densityGuides } from "@/lib/content/densityGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
-import { guides as lab_entanglementGuides } from "@/lib/content/entanglementGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
-import { guides as lab_groverAttackGuides } from "@/lib/content/groverAttackGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
-import { guides as lab_hhlGuides } from "@/lib/content/hhlGuides";
 import { guides as lab_isingGuides } from "@/lib/content/isingGuides";
 import { guides as lab_latticeGuides } from "@/lib/content/latticeGuides";
 import { guides as lab_maxcutGuides } from "@/lib/content/maxcutGuides";
@@ -53,13 +46,11 @@ import { guides as lab_photonicGuides } from "@/lib/content/photonicGuides";
 import { guides as lab_portfolioGuides } from "@/lib/content/portfolioGuides";
 import { guides as lab_pqGuides } from "@/lib/content/pqGuides";
 import { guides as lab_pulseGuides } from "@/lib/content/pulseGuides";
-import { guides as lab_qftGuides } from "@/lib/content/qftGuides";
 import { guides as lab_qkernelGuides } from "@/lib/content/qkernelGuides";
 import { guides as lab_qrngGuides } from "@/lib/content/qrngGuides";
 import { guides as lab_qvGuides } from "@/lib/content/qvGuides";
 import { guides as lab_rbGuides } from "@/lib/content/rbGuides";
 import { guides as lab_rcsGuides } from "@/lib/content/rcsGuides";
-import { guides as lab_shorResourceGuides } from "@/lib/content/shorResourceGuides";
 import { guides as lab_spinGuides } from "@/lib/content/spinGuides";
 import { guides as lab_stabilizerGuides } from "@/lib/content/stabilizerGuides";
 import { guides as lab_surfaceGuides } from "@/lib/content/surfaceGuides";
@@ -72,15 +63,9 @@ import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
 const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
-  "/boson-sampling-lab": lab_bosonGuides,
-  "/compiler-lab": lab_compilerGuides,
-  "/density-matrix-lab": lab_densityGuides,
-  "/entanglement-measures-lab": lab_entanglementGuides,
   "/entanglement-visualizer": lab_entangleGuides,
-  "/grover-attack-lab": lab_groverAttackGuides,
   "/grovers-builder": lab_groverGuides,
   "/hamiltonian-simulation-lab": lab_trotterGuides,
-  "/hhl-linear-systems-lab": lab_hhlGuides,
   "/ising-qubo-lab": lab_isingGuides,
   "/lattice-problems-lab": lab_latticeGuides,
   "/max-cut-lab": lab_maxcutGuides,
@@ -91,7 +76,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/portfolio-optimization-lab": lab_portfolioGuides,
   "/post-quantum-crypto-lab": lab_pqGuides,
   "/pulse-calibration-lab": lab_pulseGuides,
-  "/qft-phase-estimation-lab": lab_qftGuides,
   "/quantum-annealing-lab": lab_annealingGuides,
   "/quantum-channels-lab": lab_channelsGuides,
   "/quantum-chemistry-lab": lab_chemGuides,
@@ -104,7 +88,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/quantum-walk-lab": lab_walkGuides,
   "/random-circuit-sampling-lab": lab_rcsGuides,
   "/randomized-benchmarking-lab": lab_rbGuides,
-  "/shor-resource-lab": lab_shorResourceGuides,
   "/spin-qubit-lab": lab_spinGuides,
   "/stabilizer-formalism-lab": lab_stabilizerGuides,
   "/surface-code-lab": lab_surfaceGuides,
@@ -299,13 +282,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const qftPages = qftGuides.map((g) => ({
-    url: `${BASE_URL}/qft-phase-estimation-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const oraclePages = oracleGuides.map((g) => ({
     url: `${BASE_URL}/oracle-algorithms-lab/${g.slug}`,
     lastModified: now,
@@ -440,7 +416,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blochPages,
     ...converterPages,
     ...oraclePages,
-    ...qftPages,
     ...walkPages,
     ...labPages,
     ...labGuidePages,

@@ -1,4 +1,6 @@
-export const QFT_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const QFT_REVIEWED = "14 December 2026";
 
 export type QSection = {
   h: string;
@@ -6,7 +8,7 @@ export type QSection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "rotations" | "basis" | "qpegrid" | "qpequbits" | "cost" | "aqft" | "period";
 };
 
@@ -21,14 +23,295 @@ export type QftGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "P. Shor, “Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer” (1994, journal version 1997)", note: "Uses the quantum Fourier transform to find a period, followed by continued fractions to read it.", href: "/research/shor-prime-factorization-1997" },
-  { label: "A. Kitaev, “Quantum measurements and the Abelian stabilizer problem” (1995)", note: "Phase estimation as a way to measure an eigenvalue of a unitary, in the form that led to the circuit used today.", href: "/research/kitaev-abelian-stabilizer-phase-estimation-1995" },
-  { label: "R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, “Quantum algorithms revisited” (1998)", note: "Presents phase estimation with the counting register and the inverse QFT, the layout this lab follows." },
-  { label: "D. Coppersmith, “An approximate Fourier transform useful in quantum factoring” (1994, IBM research report)", note: "Introduces dropping the smallest controlled rotations to cut the gate count." },
-  { label: "J. Cooley and J. Tukey, “An algorithm for the machine calculation of complex Fourier series” (1965)", note: "The classical fast Fourier transform that the QFT is compared with." },
-  { label: "M. Nielsen and I. Chuang, Quantum Computation and Quantum Information, chapter 5", note: "The standard textbook treatment of the QFT, phase estimation and order finding, including the counting-qubit rule used here." },
+export const references: Reference[] = [
+  { label: "P. W. Shor, “Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer”, arXiv:quant-ph/9508027 (submitted 31 August 1995)", url: "https://arxiv.org/abs/quant-ph/9508027", note: "Used for the choice of the register size q as the power of 2 with n² ≤ q < 2n², the statement that at most one fraction with denominator below n lies within 1/2q of the measured c/q, and the use of the continued fraction expansion, which finds all the best approximations, to recover it." },
+  { label: "A. Yu. Kitaev, “Quantum measurements and the Abelian Stabilizer Problem”, arXiv:quant-ph/9511026 (submitted 20 November 1995)", url: "https://arxiv.org/abs/quant-ph/9511026", note: "Used for the polynomial-time quantum algorithm for the Abelian stabilizer problem, which includes factoring and the discrete logarithm, built on a procedure for measuring an eigenvalue of a unitary operator, and for the remark that the method also gives a polynomial-time Fourier transform for any finite Abelian group." },
+  { label: "R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, “Quantum algorithms revisited”, arXiv:quant-ph/9708016", url: "https://ar5iv.labs.arxiv.org/html/quant-ph/9708016", note: "Used for the phase estimation network with controlled powers U^(2^k) followed by an inverse Fourier transform, the bound that the best m-bit estimate is obtained with probability at least 4/π² ≈ 0.405, the statement that the success probability can be raised to 1 − ε with m + O(log(1/ε)) qubits, and their note that the approach was motivated by Kitaev's 1995 method." },
+  { label: "D. Coppersmith, “An approximate Fourier transform useful in quantum factoring”, IBM Research Report RC 19642 (1994), arXiv:quant-ph/0201067", url: "https://ar5iv.labs.arxiv.org/html/quant-ph/0201067", note: "Used for the approximate transform that deletes the rotations between qubits m or more places apart, its count of about Lm two-bit operations against L(L − 1)/2, the phase error bound 2πL·2^(−m), and the example L = 500, m = 20, where the bound is about 3/1000 and each desirable final state loses less than one percent in the magnitude of its amplitude." },
+  { label: "A. Barenco, A. Ekert, K.-A. Suominen and P. Törmä, “Approximate Quantum Fourier Transform and Decoherence”, arXiv:quant-ph/9601018", url: "https://ar5iv.labs.arxiv.org/html/quant-ph/9601018", note: "Used for the operation counts L(L + 1)/2 for the full transform and L + (2L − m)(m − 1)/2 for the approximate one, the phase error bound 2πL/2^m, and the findings that extensive approximations can be made before accuracy suffers and that with decoherence the approximate transform can perform better than the full one." },
+  { label: "J. W. Cooley and J. W. Tukey, “An algorithm for the machine calculation of complex Fourier series”, Mathematics of Computation 19, 297–301 (1965)", url: "https://dx.doi.org/10.1090/s0025-5718-1965-0178586-1", note: "Used for the method whose number of operations is proportional to N log N rather than N², the count of fewer than 2N log₂N operations in the case they work out, and their credit to Good (1958)." },
+  { label: "R. B. Griffiths and C.-S. Niu, “Semiclassical Fourier transform for quantum computation”, arXiv:quant-ph/9511007 (submitted 7 November 1995), Physical Review Letters 76, 3228", url: "https://arxiv.org/abs/quant-ph/9511007", note: "Used for the result that the Fourier transform before a measurement can be done one qubit at a time, with each measurement result setting, through a classical signal, how the next qubit is measured." },
+  { label: "M. Dobšíček, G. Johansson, V. S. Shumeiko and G. Wendin, “Arbitrary accuracy iterative phase estimation algorithm as a two qubit benchmark”, arXiv:quant-ph/0610214, Physical Review A 76, 030306", url: "https://arxiv.org/abs/quant-ph/0610214", note: "Used for the iterative phase estimation with one ancillary qubit and classical feedback, proposed as a benchmark, whose smallest version needs two qubits, and for the report that about 7 bits of precision can be reached with fairly limited gate accuracy." },
+  { label: "Y. S. Weinstein, S. Lloyd and D. G. Cory, “Implementation of the Quantum Fourier Transform”, arXiv:quant-ph/9906059 (submitted 16 June 1999), Physical Review Letters 86, 1889", url: "https://arxiv.org/abs/quant-ph/9906059", note: "Used for the implementation of the transform on a three-qubit nuclear magnetic resonance quantum computer, evaluated with a fidelity measure and state tomography." },
+  { label: "K. Dorai and D. Suter, “Efficient implementations of the Quantum Fourier Transform: an experimental perspective”, arXiv:quant-ph/0211030 (submitted 6 November 2002)", url: "https://ar5iv.labs.arxiv.org/html/quant-ph/0211030", note: "Used for the serial decomposition into n Hadamard gates, n(n − 1)/2 controlled phase gates and n/2 swaps, and for the implementation on a two-qubit nuclear magnetic resonance processor." },
 ];
+
+const CHECK1 = `# Check 1: the QFT circuit built from H, controlled phase and swap gates equals the Fourier matrix
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Operator
+
+def qft_circuit(n):
+    # qubit n-1 is the most significant bit in Qiskit's little-endian order
+    qc = QuantumCircuit(n)
+    for i in range(n):
+        q = n - 1 - i
+        qc.h(q)
+        for k in range(2, n - i + 1):
+            qc.cp(2 * np.pi / 2 ** k, q - (k - 1), q)
+    for i in range(n // 2):
+        qc.swap(i, n - 1 - i)
+    return qc
+
+for n in range(1, 7):
+    N = 2 ** n
+    j, k = np.meshgrid(np.arange(N), np.arange(N))
+    F = np.exp(2j * np.pi * j * k / N) / np.sqrt(N)
+    qc = qft_circuit(n)
+    U = Operator(qc).data
+    ops = qc.count_ops()
+    print(f"n = {n}: largest gap {np.abs(U - F).max():.1e}, "
+          f"H {ops.get('h', 0)}, controlled phases {ops.get('cp', 0)} (n(n-1)/2 = {n*(n-1)//2}), swaps {ops.get('swap', 0)}")
+inv = qft_circuit(4).inverse()
+print("inverse circuit times circuit equals identity for n = 4:",
+      np.allclose(Operator(inv).data @ Operator(qft_circuit(4)).data, np.eye(16)))`;
+
+const CHECK2 = `# Check 2: the guarantees for phase estimation, over a fine grid of phases
+import numpy as np
+
+def probs(t, phi):
+    N = 2 ** t
+    m = np.arange(N)
+    d = phi - m / N
+    s = np.sin(np.pi * d)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        p = (np.sin(np.pi * N * d) / (N * s)) ** 2
+    p[np.abs(s) < 1e-12] = 1.0
+    return p
+
+def circ(phi, m, N):
+    d = abs(phi * N - m) % N
+    return min(d, N - d)
+
+print("4/pi^2 =", round(4 / np.pi ** 2, 4), " 8/pi^2 =", round(8 / np.pi ** 2, 4))
+print("Phases tried: every multiple of 1/8192, which includes every midpoint between grid points.")
+for t in range(1, 11):
+    N = 2 ** t
+    worst_best, worst_within = 1.0, 1.0
+    for phi in np.arange(2 ** 13) / 2 ** 13:
+        p = probs(t, phi)
+        near = [m for m in range(N) if circ(phi, m, N) <= 1 + 1e-9]
+        worst_best = min(worst_best, p.max())
+        worst_within = min(worst_within, p[near].sum())
+    print(f"t = {t:2d}: lowest chance of the best outcome {worst_best:.4f}, lowest chance within one step {worst_within:.4f}")`;
+
+const CHECK3 = `# Check 3: two counting rules for phase estimation, tested on the worst phase
+# The failure chance repeats when phi moves by one grid step 1/2^t, so one step is scanned.
+import math
+import numpy as np
+
+def fail(t, target):
+    N = 2 ** t
+    m = np.arange(N)
+    worst = 0.0
+    for f in np.arange(200) / 200:
+        phi = (f + 0.37) / N          # any starting point works because of the repetition
+        d = phi - m / N
+        s = np.sin(np.pi * d)
+        exact = np.abs(s) < 1e-12
+        s[exact] = 1.0
+        p = (np.sin(np.pi * N * d) / (N * s)) ** 2
+        p[exact] = 1.0
+        err = np.abs(d - np.round(d))   # circular distance in turns
+        worst = max(worst, p[err > target + 1e-12].sum())
+    return worst
+
+def t_lab(n, eps):    # the rule the lab uses
+    return n + math.ceil(math.log2(2 + 1 / (2 * eps)))
+
+def t_cleve(n, eps):  # Cleve, Ekert, Macchiavello and Mosca, appendix C
+    return n + math.ceil(math.log2(1 / (2 * eps) + 0.5))
+
+print("Lab rule, target: estimate within 1/2^n of phi")
+for n in (2, 4, 8):
+    for eps in (0.25, 0.1, 0.01):
+        t = t_lab(n, eps)
+        print(f"  n = {n}, eps = {eps}: t = {t}, worst failure chance {fail(t, 2.0 ** -n):.4f}")
+print("Cleve et al. rule, target: estimate within 1/2^(n+1) of phi")
+for n in (2, 4, 8):
+    for eps in (0.25, 0.1, 0.01):
+        t = t_cleve(n, eps)
+        print(f"  n = {n}, eps = {eps}: t = {t}, worst failure chance {fail(t, 2.0 ** -(n + 1)):.4f}")
+print("Smallest t that meets eps = 0.1 for n = 4 with the lab's target:",
+      next(t for t in range(4, 20) if fail(t, 2.0 ** -4) <= 0.1))`;
+
+const CHECK4 = `# Check 4: the approximate QFT, keeping only rotations R_k with k <= m
+import math
+import numpy as np
+
+def aqft_matrix(n, m):
+    # Exact product form: output qubit for bit j collects phases from bits up to m-1 places below it
+    N = 2 ** n
+    U = np.zeros((N, N), complex)
+    for x in range(N):
+        bits = [(x >> (n - 1 - i)) & 1 for i in range(n)]   # bits[0] is the most significant
+        amp = np.ones(1, complex)
+        for i in range(n - 1, -1, -1):        # output factors in the order the swaps leave them
+            ph = sum(bits[i + d] / 2 ** (d + 1) for d in range(0, min(m, n - i)))
+            amp = np.kron(amp, np.array([1, np.exp(2j * np.pi * ph)]) / np.sqrt(2))
+        U[:, x] = amp
+    return U
+
+def kept(n, m):
+    return (m - 1) * (2 * n - m) // 2
+
+n = 8
+F = aqft_matrix(n, n)
+N = 2 ** n
+j, k = np.meshgrid(np.arange(N), np.arange(N))
+print("full matrix equals the Fourier matrix:", np.allclose(F, np.exp(2j * np.pi * j * k / N) / np.sqrt(N)))
+rng = np.random.default_rng(2026)
+states = rng.normal(size=(200, N)) + 1j * rng.normal(size=(200, N))
+states /= np.linalg.norm(states, axis=1, keepdims=True)
+print("n = 8, 200 random states (the lab averages 6):")
+for m in (2, 3, 4, 5, 6, 8):
+    A = aqft_matrix(n, m)
+    fid = np.mean([abs(np.vdot(F @ s, A @ s)) ** 2 for s in states])
+    print(f"  m = {m}: rotations kept {kept(n, m)} of {kept(n, n)}, "
+          f"Barenco et al. count L + (2L - m)(m - 1)/2 = {n + (2 * n - m) * (m - 1) // 2}, average fidelity {fid:.4f}")
+
+print("Coppersmith's phase error bound 2*pi*L/2^m:")
+for L, m in ((500, 20), (8, 3), (8, 5), (2048, 22)):
+    print(f"  L = {L}, m = {m}: {2 * math.pi * L / 2 ** m:.4f} rad")
+
+def qpe_best(t, phi, m):
+    Nt = 2 ** t
+    reg = np.exp(2j * np.pi * phi * np.arange(Nt)) / np.sqrt(Nt)
+    out = aqft_matrix(t, m).conj().T @ reg
+    return np.abs(out) ** 2
+
+print("Phase estimation, t = 8, chance of the nearest outcome (exact inverse vs approximate inverse):")
+for phi in (0.3, 0.34, 0.123456):
+    exact = qpe_best(8, phi, 8)
+    b = int(exact.argmax())
+    row = ", ".join(f"m = {m}: {qpe_best(8, phi, m)[b]:.4f}" for m in (2, 3, 4, 5))
+    print(f"  phi = {phi}: exact {exact[b]:.4f}; {row}")`;
+
+const CHECK5 = `# Check 5: period finding and continued fractions, with Python's own Fraction class
+from fractions import Fraction
+from math import gcd
+import numpy as np
+
+def convergents(x):
+    out, a, b = [], x.numerator, x.denominator
+    h0, h1, k0, k1 = 0, 1, 1, 0
+    while b:
+        q = a // b
+        a, b = b, a - q * b
+        h0, h1 = h1, q * h1 + h0
+        k0, k1 = k1, q * k1 + k0
+        out.append(Fraction(h1, k1))
+    return out
+
+print("Convergents of 171/256:", [str(c) for c in convergents(Fraction(171, 256))])
+
+def dist(N, r):
+    x = np.arange(0, N, r)
+    k = np.arange(N)
+    amp = np.exp(2j * np.pi * np.outer(k, x) / N).sum(axis=1)
+    return np.abs(amp) ** 2 / (N * len(x))
+
+def decode(m, N, bound):
+    cs = [c for c in convergents(Fraction(m, N)) if c.denominator <= bound]
+    return cs[-1].denominator if cs else None
+
+N, B = 64, 30
+print(f"N = {N}, denominator bound {B}: chance that one reading gives r exactly")
+for r in (2, 4, 8, 3, 5, 6, 10):
+    p = dist(N, r)
+    s = sum(p[m] for m in range(N) if decode(m, N, B) == r)
+    phi = sum(1 for i in range(1, r + 1) if gcd(i, r) == 1)
+    print(f"  r = {r}: {s:.4f}" + (f"  (phi(r)/r = {phi / r:.4f})" if N % r == 0 else ""))
+
+# Shor's choice: N a power of two with M^2 <= N < 2 M^2.
+# Test: every reading m with |m/N - k/r| <= 1/(2N), k coprime to r, r < M, decodes to r.
+bad = tested = 0
+for M in range(5, 65):
+    t = (M * M - 1).bit_length()
+    N = 2 ** t
+    assert M * M <= N < 2 * M * M
+    for r in range(2, M):
+        for k in range(1, r):
+            if gcd(k, r) != 1:
+                continue
+            c = k * N // r
+            for m in (c - 1, c, c + 1, c + 2):
+                if 0 <= m < N and abs(Fraction(m, N) - Fraction(k, r)) <= Fraction(1, 2 * N):
+                    tested += 1
+                    if Fraction(k, r) not in convergents(Fraction(m, N)):
+                        bad += 1
+print(f"M from 5 to 64: {tested} readings within 1/(2N) of a reduced k/r, convergent missing in {bad}")
+
+# The same test with a register that is too small, N about M, shows why the size matters
+bad = tested = 0
+for M in range(5, 65):
+    N = 2 ** (M - 1).bit_length()
+    for r in range(2, M):
+        for k in range(1, r):
+            if gcd(k, r) != 1:
+                continue
+            c = k * N // r
+            for m in (c - 1, c, c + 1, c + 2):
+                if 0 <= m < N and abs(Fraction(m, N) - Fraction(k, r)) <= Fraction(1, 2 * N):
+                    tested += 1
+                    if decode(m, N, M - 1) != r:
+                        bad += 1
+print(f"Register with N just above M instead: {tested} such readings, wrong period in {bad}")
+
+print("Why r = 6 and r = 10 give zero above: the bound of 30 is too loose for N = 64.")
+print("  Reading 11 for r = 6 decodes to", decode(11, 64, 30), "with bound 30, and to", decode(11, 64, 6), "with bound 6")
+for r in (6, 10):
+    p = dist(64, r)
+    s = sum(p[m] for m in range(64) if decode(m, 64, r) == r)
+    print(f"  r = {r} with the bound set to r: {s:.4f}")`;
+
+const DEMO = `import numpy as np
+
+def qft_matrix(n):
+    N = 2 ** n
+    j, k = np.meshgrid(np.arange(N), np.arange(N))
+    return np.exp(2j * np.pi * j * k / N) / np.sqrt(N)
+
+def qpe_probs(t, phi):
+    N = 2 ** t
+    m = np.arange(N)
+    k = np.arange(N)
+    amps = np.exp(2j * np.pi * np.outer(m / N - phi, k)).sum(axis=1) / N
+    return np.abs(amps) ** 2
+
+F = qft_matrix(3)
+print("unitary:", np.allclose(F.conj().T @ F, np.eye(8)))
+print("F|0> is uniform:", np.allclose(F[:, 0], 1 / np.sqrt(8)))
+
+p = qpe_probs(5, 0.34)
+best = int(p.argmax())
+print("best outcome:", format(best, "05b"), best / 32, "chance", round(float(p[best]), 4))
+print("sum of chances:", round(float(p.sum()), 6))
+print("chance within one step:", round(float(p[10] + p[11]), 4))`;
+
+const QISKIT = `import warnings
+from math import pi
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import QFTGate
+from qiskit.quantum_info import Statevector
+t, phi = 5, 0.34
+qc = QuantumCircuit(t + 1)
+qc.x(t)
+for q in range(t):
+    qc.h(q)
+for q in range(t):
+    qc.cp(2 * pi * phi * (2 ** q), q, t)
+qc.append(QFTGate(t).inverse(), range(t))
+p = Statevector(qc).probabilities_dict(qargs=list(range(t)))
+best = max(p, key=p.get)
+print("best bit string:", best, int(best, 2) / 2 ** t, "chance", round(p[best], 4))
+N = 2 ** t
+m = np.arange(N); k = np.arange(N)
+cf = np.abs(np.exp(2j*np.pi*np.outer(m/N-phi,k)).sum(axis=1)/N)**2
+gap = max(abs(p.get(format(i, f"0{t}b"), 0) - cf[i]) for i in range(N))
+print("largest gap to closed form:", f"{gap:.1e}")
+print("within one step:", round(p[format(10,'05b')]+p[format(11,'05b')], 4))`;
 
 export const guides: QftGuide[] = [
   {
@@ -73,7 +356,7 @@ export const guides: QftGuide[] = [
         h: "Why it is a legal quantum operation",
         p: [
           "Quantum gates must be unitary: they preserve the total chance of 100 percent and can be undone. The Fourier matrix with the 1/√N factor is unitary. Its inverse is the same matrix with the sign of the exponent flipped, and the inverse is also a valid quantum operation. Phase estimation uses the inverse QFT, so both directions matter.",
-          "The lab checks this numerically on every state you build: the circuit result is compared with the formula above, and the largest difference is displayed. It stays below 1e-12 because the simulator is exact and the circuit really does equal the matrix.",
+          "The lab checks this numerically on every state you build: the circuit result is compared with the formula above, and the largest difference is displayed, reading below 1e-12 when the two agree. The first Python check on this page builds the same circuit in Qiskit and finds a largest gap to the matrix of 8 × 10⁻¹⁵ or less for 1 to 6 qubits.",
         ],
       },
       {
@@ -144,13 +427,13 @@ export const guides: QftGuide[] = [
       {
         h: "The inverse circuit",
         p: [
-          "To undo the transform, run the same gates in the opposite order with every rotation angle negated. The swaps come first, then for each qubit from the last to the first, the controlled rotations with negative angles, and then the Hadamard. The lab’s phase-estimation tab uses this circuit, and its tests confirm that applying the forward circuit and then the inverse returns the original state to numerical precision.",
+          "To undo the transform, run the same gates in the opposite order with every rotation angle negated. The swaps come first, then for each qubit from the last to the first, the controlled rotations with negative angles, and then the Hadamard. The lab’s phase-estimation tab uses this inverse circuit. The first Python check on this page builds the forward circuit in Qiskit, appends its inverse and confirms that the product is the identity for four qubits.",
         ],
       },
       {
         h: "Counting the gates",
         p: [
-          "Qubit 1 needs one Hadamard and n − 1 rotations, qubit 2 needs one Hadamard and n − 2, and so on. In total there are n Hadamards and n(n − 1)/2 controlled phases, plus ⌊n/2⌋ swaps. That is a number of gates that grows like n², where n is the number of qubits, which is the logarithm of the vector length N. The cost guide compares this with the classical fast Fourier transform.",
+          "Qubit 1 needs one Hadamard and n − 1 rotations, qubit 2 needs one Hadamard and n − 2, and so on. In total there are n Hadamards and n(n − 1)/2 controlled phases, plus ⌊n/2⌋ swaps. Dorai and Suter give the same count for this serial decomposition, and the first Python check counts the gates in its Qiskit circuit and finds exactly these numbers for 1 to 6 qubits. That is a number of gates that grows like n², where n is the number of qubits, which is the logarithm of the vector length N. The cost guide compares this with the classical fast Fourier transform.",
         ],
         callout: "The circuit is short because the Fourier output factorises into n single-qubit states. That structure, not any trick of simulation, is what makes the QFT cheap.",
       },
@@ -176,7 +459,7 @@ export const guides: QftGuide[] = [
       {
         h: "The classical side",
         p: [
-          "A naive Fourier transform of N numbers takes about N² multiplications, since each of the N outputs is a sum of N terms. The fast Fourier transform, published in its modern form by Cooley and Tukey in 1965, reduces this to about N log N by splitting the sum recursively into even and odd parts. It is one of the most heavily used algorithms in computing, and for the sizes people use in practice it is extremely fast.",
+          "A direct Fourier transform of N numbers takes about N² operations, since each of the N outputs is a sum of N terms. Cooley and Tukey, in their 1965 paper, give a method whose number of operations is proportional to N log N rather than N², fewer than 2N log₂N in the case they work out, by splitting the sum into smaller sums. They credit an earlier idea of Good, from 1958.",
           "With N = 2^n, the classical cost is about n·2^n arithmetic operations. For n = 30, which means about a billion numbers, that is around thirty billion operations. The count grows a little faster than the vector length itself.",
         ],
       },
@@ -190,7 +473,7 @@ export const guides: QftGuide[] = [
       {
         h: "The catch, part one: getting data in",
         p: [
-          "The classical FFT starts from a list of N numbers that already sits in memory. The QFT starts from a quantum state whose amplitudes are those numbers. Preparing a general state with N arbitrary amplitudes takes, in the worst case, a number of operations that grows with N, which cancels the advantage before the transform even starts. The QFT only pays off when the input state can be prepared cheaply, for example because it comes out of an earlier quantum step. In Shor’s algorithm, the input is a periodic state produced by modular exponentiation on a superposition, which is cheap relative to N.",
+          "The classical FFT starts from a list of N numbers that already sits in memory. The QFT starts from a quantum state whose amplitudes are those numbers. A general state with N arbitrary amplitudes is described by N numbers, so preparing any such state means feeding in all N of them, which is work that grows with N and cancels the advantage before the transform even starts. The QFT only pays off when the input state can be prepared cheaply, for example because it comes out of an earlier quantum step. In Shor’s algorithm, the input is a periodic state produced by modular exponentiation on a superposition, which is cheap relative to N.",
         ],
       },
       {
@@ -215,7 +498,7 @@ export const guides: QftGuide[] = [
       {
         h: "A fair way to say it",
         p: [
-          "It is accurate to say that the QFT circuit is exponentially smaller than the best known classical circuit for the same linear map on the same N amplitudes. It is not accurate to say that quantum computers compute Fourier transforms exponentially faster, without adding that the input and output conditions above are part of the claim. The honest summary is that the QFT is a subroutine whose advantage is real inside algorithms that are built to use it.",
+          "It is accurate to say that the QFT circuit has about n² gates, while the method of Cooley and Tukey needs about n·2^n operations for the same linear map on N = 2^n numbers. It is not accurate to say that quantum computers compute Fourier transforms exponentially faster, without adding that the input and output conditions above are part of the claim. The honest summary is that the QFT is a subroutine whose advantage is real inside algorithms that are built to use it.",
         ],
       },
     ],
@@ -226,7 +509,7 @@ export const guides: QftGuide[] = [
     faq: [
       { q: "Does the QFT make Fourier analysis of my data faster?", a: "Not for ordinary data. Loading N numbers into amplitudes costs about N operations and reading them back needs many repeated runs." },
       { q: "Where does the exponential gap come from?", a: "From the circuit: n² gates acting on 2^n amplitudes at once. The register is exponentially large in the number of qubits, while the gate count is not." },
-      { q: "Is the classical FFT optimal?", a: "It is the best widely used algorithm, at about N log N. A matching lower bound for general inputs is not something I can cite here." },
+      { q: "Is the classical FFT optimal?", a: "This page makes no claim about that. Cooley and Tukey's paper shows a count proportional to N log N, against N² for the direct sum, and that is the comparison used here." },
     ],
     related: ["what-is-the-quantum-fourier-transform", "approximate-qft-and-gate-counts", "period-finding-and-continued-fractions"],
   },
@@ -239,7 +522,7 @@ export const guides: QftGuide[] = [
       {
         h: "The problem",
         p: [
-          "A unitary operation U multiplies certain special states, its eigenvectors, by a pure phase. If |ψ⟩ is an eigenvector, then U|ψ⟩ = e^(2πiφ)|ψ⟩ for some φ between 0 and 1, which we measure in full turns. The task is to find φ. This is the basic measurement behind the algorithms that find eigenvalues, the quantum simulation of molecules, and the order finding at the centre of Shor’s algorithm.",
+          "A unitary operation U multiplies certain special states, its eigenvectors, by a pure phase. If |ψ⟩ is an eigenvector, then U|ψ⟩ = e^(2πiφ)|ψ⟩ for some φ between 0 and 1, which we measure in full turns. The task is to find φ. Kitaev’s 1995 paper built a polynomial-time algorithm for the Abelian stabilizer problem, which includes factoring and the discrete logarithm, on exactly this kind of eigenvalue measurement.",
           "You are allowed to apply U, and controlled versions of U, to the eigenvector as many times as you like. You are not allowed to read the phase directly, because a global phase on a state cannot be measured. The trick is to use the control qubit’s phase, which can be measured by interference.",
         ],
       },
@@ -268,7 +551,7 @@ export const guides: QftGuide[] = [
         h: "Reading the phase with the inverse QFT",
         p: [
           "Compare that state with the output of the QFT on a basis state |m⟩, which is (1/√N) Σ e^(2πi·m·k/N)|k⟩. If φ equals m/N exactly, the two states are identical. So the inverse QFT sends the counting register to |m⟩, and the measurement returns m with certainty. The inverse QFT is therefore a decoder for a phase pattern. The earlier guide on the transform showed that a basis state is encoded as a winding speed, and here we are decoding the winding speed.",
-          "Try it in the lab with Snap φ to a t-bit fraction. The chance of the best outcome becomes 100 percent, and the simulated and closed-form probabilities agree to better than 1e-9.",
+          "Try it in the lab with Snap φ to a t-bit fraction. The chance of the best outcome becomes 100 percent, and the lab prints the largest difference between its simulated and closed-form probabilities. The code guide below runs the same circuit in Qiskit and matches the closed form to 1.1 × 10⁻¹⁵.",
         ],
       },
       {
@@ -287,13 +570,13 @@ export const guides: QftGuide[] = [
           "Adding counting qubits shrinks the grid and, together with a few extra qubits, pushes the success chance as close to 1 as you like. The next guide gives the rule.",
         ],
         p: [
-          "These two bounds are textbook results. In the lab you can slide φ over its whole range and watch the readings stay above them. The test suite behind the lab does the same for many phases and every size of counting register from 1 to 8 qubits.",
+          "Cleve, Ekert, Macchiavello and Mosca prove the first bound, 4/π². The second is checked numerically on this page: the second Python check tries every phase that is a multiple of 1/8192, including every midpoint between grid points, for 1 to 10 counting qubits. The lowest chance of the best outcome is 0.4053 and the lowest chance within one step is 0.8106, never below either bound. In the lab you can slide φ over its whole range and watch the readings stay above them.",
         ],
       },
       {
         h: "What if the input is not an eigenvector?",
         p: [
-          "Any state can be written as a sum of eigenvectors of U. Run the circuit on such a sum, and the register returns one eigenphase, picked with probability equal to the squared weight of that eigenvector in the input. That is the Two eigenvectors option in the lab: the bar chart is a weighted mix of two single-phase patterns. The practical consequence is that to find a particular eigenvalue you need an input with a good overlap with its eigenvector, and finding such an input is its own hard problem in applications such as chemistry.",
+          "Any state can be written as a sum of eigenvectors of U. Run the circuit on such a sum, and the register returns one eigenphase, picked with probability equal to the squared weight of that eigenvector in the input. That is the Two eigenvectors option in the lab: the bar chart is a weighted mix of two single-phase patterns. The practical consequence is that to find a particular eigenvalue you need an input with a good overlap with its eigenvector, and finding such an input is a separate problem that phase estimation itself does not solve.",
         ],
         callout: "Phase estimation reads one eigenvalue of U per run. Which one you get is random, with chances set by the overlap of your input with each eigenvector.",
       },
@@ -304,7 +587,7 @@ export const guides: QftGuide[] = [
       { label: "Lesson: Quantum phase estimation", href: "/learn/quantum-phase-estimation" },
     ],
     faq: [
-      { q: "Who invented phase estimation?", a: "Alexei Kitaev described the measurement in 1995, and the version with a counting register and an inverse QFT is usually credited to the 1998 paper by Cleve, Ekert, Macchiavello and Mosca. Check the original sources for exact credit." },
+      { q: "Who invented phase estimation?", a: "Alexei Kitaev described the eigenvalue measurement in 1995. Cleve, Ekert, Macchiavello and Mosca present the version with a counting register and an inverse QFT, and write that their approach was motivated by Kitaev's method." },
       { q: "Why is the target register unchanged?", a: "Because it is an eigenvector. The gate multiplies it by a phase, and that phase is moved to the control by the way a controlled operation is defined." },
       { q: "Does the algorithm need to know φ?", a: "No. It outputs an estimate of φ. It needs only the ability to apply controlled powers of U to an input with overlap on the eigenvector." },
     ],
@@ -320,14 +603,14 @@ export const guides: QftGuide[] = [
         h: "Two knobs: accuracy and confidence",
         p: [
           "With t counting qubits, the grid of possible answers has spacing 1/2^t turns. Doubling the grid resolution costs one qubit. But because the true phase generally falls between grid points, the reading is random, and a tighter promise about how often the reading is good costs more qubits again.",
-          "The standard counting rule has two inputs. You choose n, the number of bits of φ you want correct, and ε, the largest chance of failing that you accept. Then the number of counting qubits that is enough is:",
+          "The lab uses a counting rule with two inputs. You choose n, the number of bits of φ you want correct, and ε, the largest chance of failing that you accept. Then the number of counting qubits it treats as enough is:",
         ],
         formula: ["t  =  n + ⌈ log₂( 2 + 1/(2ε) ) ⌉"],
       },
       {
         h: "Reading the rule",
         p: [
-          "The first term is the obvious one: n bits of answer need n counting qubits. The second term is the safety margin and depends only on ε, not on n. A failure chance of 25 percent needs 2 extra qubits, 10 percent needs 3, and 1 percent needs 6. The table below lists the values. Note that the rule is sufficient, not exact. For a particular phase a smaller register may do as well, and the lab’s Within one step number lets you test that on your own φ.",
+          "The first term is the obvious one: n bits of answer need n counting qubits. The second term is the safety margin and depends only on ε, not on n. A failure chance of 25 percent needs 2 extra qubits, 10 percent needs 3, and 1 percent needs 6. The table below lists the values. Cleve, Ekert, Macchiavello and Mosca show that the success chance can be raised to 1 − ε with m + O(log(1/ε)) counting qubits, and give an explicit rule of this kind in an appendix. The lab’s formula is its own version of the idea, so the third Python check tests it: for 2, 4 and 8 bits and ε of 0.25, 0.1 and 0.01, the worst failure chance over all phases, counting an estimate as good when it is within 1/2^n of φ, is at most 0.0504, 0.0253 and 0.0032. The rule is sufficient, not exact. For 4 bits and ε = 0.1 the check finds that 5 counting qubits already suffice, against 7 from the rule, and the lab’s Within one step number lets you test your own φ.",
         ],
         table: "qpequbits",
       },
@@ -335,8 +618,8 @@ export const guides: QftGuide[] = [
         h: "The real cost: applications of U",
         p: [
           "Counting qubit j controls U^(2^j). If you build U^(2^j) by applying U that many times, the total number of applications of U across the whole circuit is 1 + 2 + 4 + … + 2^(t−1) = 2^t − 1. So each extra counting qubit doubles the cost, and this exponential factor is the price of a precision that improves like 1/2^t.",
-          "This is a feature, not a flaw, because the precision gain is also exponential in t. Estimating a phase to precision 1/N takes about N applications of U. A classical sampling approach that averages repeated noisy measurements improves with the square root of the number of samples, so its cost to reach precision 1/N grows roughly like N². Phase estimation’s linear scaling in 1/precision is often called Heisenberg-type scaling, and it is why the method is attractive for simulation.",
-          "In some problems U^(2^j) can be built directly with fewer gates than 2^j repetitions of U. Modular exponentiation in Shor’s algorithm is such a case: repeated squaring gives U^(2^j) at the cost of one modular multiplication. The lab counts nothing here; it simulates exact, ideal gates.",
+          "This is a feature, not a flaw, because the precision gain is also exponential in t. Estimating a phase to precision 1/N takes about N applications of U. An approach that averages repeated independent readings reduces its error like one over the square root of the number of readings, so reaching precision 1/N that way takes about N² readings. That difference, a cost of about N against about N², is what the deep circuits buy.",
+          "In some problems U^(2^j) can be built directly with fewer gates than 2^j repetitions of U. Modular exponentiation in Shor’s algorithm is such a case: U^(2^j) is a multiplication by the number a^(2^j) mod M, which can be worked out in advance by repeated squaring, so each counting qubit needs one modular multiplication rather than 2^j of them. The Shor Resource Lab’s first Python check builds order finding this way. The lab counts nothing here; it simulates exact, ideal gates.",
         ],
       },
       {
@@ -349,14 +632,14 @@ export const guides: QftGuide[] = [
       {
         h: "Variants that save qubits",
         p: [
-          "One well-known variant uses a single counting qubit, measured and reused, with classical feedback that adjusts later rotations. It reads the phase one bit at a time and needs fewer qubits at the cost of more sequential steps. Several such iterative and semi-classical schemes exist, under different names in different papers, so check the specific source when you need one. The accuracy–cost relationship above still applies: more bits need deeper powers of U.",
+          "Griffiths and Niu showed in 1995 that the Fourier transform before the final measurement can be done semiclassically: each qubit is measured in turn, and its result sets, through a classical signal, how the next one is measured. Dobšíček, Johansson, Shumeiko and Wendin proposed an iterative phase estimation with one ancillary qubit and classical feedback as a benchmark. Its smallest version needs two qubits, and they report that about 7 bits of precision can be reached with fairly limited gate accuracy. These versions read the phase one bit at a time and trade qubits for sequential steps. The accuracy–cost relationship above still applies: more bits need deeper powers of U.",
         ],
         callout: "The qubit count is small. The depth is what grows: each extra bit of precision doubles the length of the longest controlled power of U.",
       },
       {
         h: "On real devices",
         p: [
-          "Long controlled powers of U mean deep circuits. Without error correction, noise accumulates over the circuit and wipes out the phase information, which is why phase estimation at useful precision is generally associated with fault-tolerant machines rather than today’s devices. The Noise Lab on this site shows how errors flatten the kind of interference patterns that phase estimation relies on.",
+          "Long controlled powers of U mean deep circuits. Without error correction, noise accumulates over the circuit and wipes out the phase information. The early hardware runs of the transform itself were small: Weinstein, Lloyd and Cory implemented it on a three-qubit nuclear magnetic resonance computer and checked the result with state tomography, and Dorai and Suter implemented it on a two-qubit nuclear magnetic resonance processor. The Noise Lab on this site shows how errors flatten the kind of interference patterns that phase estimation relies on.",
         ],
       },
     ],
@@ -366,7 +649,7 @@ export const guides: QftGuide[] = [
     ],
     faq: [
       { q: "Why does failure chance cost qubits?", a: "Because φ rarely sits exactly on the grid. Extra qubits make the grid finer than the accuracy you want, so the correct n bits are read with high probability even when the last bits are noisy." },
-      { q: "Is t = n + something always enough?", a: "The textbook rule says it is enough for the stated accuracy and failure chance. It may be more than you need for a particular phase." },
+      { q: "Is t = n + something always enough?", a: "The lab's rule passed the third Python check in every case it tried, for 2, 4 and 8 bits. It can be more than a phase needs: for 4 bits and a 10 percent failure chance, 5 counting qubits were already enough." },
       { q: "Can I get the precision without the deep circuits?", a: "Not by this method. The 1/N precision is paid for by running a power of U that is about N long, whether in one deep circuit or across several steps." },
     ],
     related: ["quantum-phase-estimation-explained", "period-finding-and-continued-fractions", "approximate-qft-and-gate-counts"],
@@ -389,6 +672,7 @@ export const guides: QftGuide[] = [
         p: [
           "Take N = 2^t. If r divides N, as it does for r = 2, 4 or 8, the output has exactly r peaks at the multiples k·N/r, each with chance 1/r. All other outputs have chance exactly zero. A measurement gives m = k·N/r for a random k from 0 to r − 1, so m/N = k/r. Reduce the fraction k/r to lowest terms. If k and r share no factor, the reduced denominator is r, and the period is found.",
           "The probability that k is coprime to r is φ(r)/r, where φ is Euler’s totient, the count of numbers below r that share no factor with it. For r = 8 that is 4/8 = 50 percent. The table lists the exact chances the lab computes for several values of r on a 6-qubit register, next to φ(r)/r for the cases where r divides 64.",
+          "Two rows read zero, r = 6 and r = 10. That is not a failure of the transform. The table uses a denominator bound of 30 on a register of only 64 points, far from Shor’s condition, which for a bound of 30 would need a register of at least 900. A reading of 11 for r = 6, the integer nearest 64/6 ≈ 10.67, has the convergents 0, 1/5, 1/6, 5/29 and 11/64, so with a bound of 30 it decodes to 29, and with a bound of 6 to the correct 6. With the bound set to r, the fifth Python check gives 28.2 percent for r = 6 and 30.0 percent for r = 10. The table keeps the bound of 30 to show what a loose bound does on a small register.",
         ],
         table: "period",
       },
@@ -396,7 +680,7 @@ export const guides: QftGuide[] = [
         h: "When r does not divide N",
         p: [
           "In real factoring runs r is not a power of two, so N/r is not a whole number and the peaks are blurred. The QFT output puts most of its probability on the integers closest to k·N/r, but spread across two neighbours. The reading m satisfies |m/N − k/r| ≤ 1/(2N) with a good probability, which the lab reports as the mass on the nearest integer to each multiple.",
-          "Shor’s analysis chooses N between M² and 2M², where M is the number being factored. Then 1/(2N) is less than 1/(2r²), because r is smaller than M. That inequality is the condition under which the fraction k/r is guaranteed to appear among the continued-fraction approximations of m/N, by a classical theorem of Legendre.",
+          "Shor’s paper chooses the register size, q in his notation and N here, as the power of 2 with M² ≤ N < 2M², where M is the number being factored. Then at most one fraction with a denominator below M lies within 1/(2N) of m/N, and the continued fraction expansion of m/N finds it, since the expansion finds all the best approximations. The fifth Python check tests this for every M from 5 to 64: of 26,506 readings that land within 1/(2N) of a reduced fraction k/r, none has k/r missing from its convergents. With a register only just larger than M, the same readings give the wrong period 23,966 times.",
         ],
       },
       {
@@ -448,13 +732,13 @@ export const guides: QftGuide[] = [
         h: "Where the gates are",
         p: [
           "The exact QFT on n qubits uses n(n − 1)/2 controlled phase rotations. Most of them are the long-range ones: qubit 1 is rotated by controls from every other qubit, so it receives the rotations R₂ up to R_n. The rotation R_k turns the phase by 2π/2^k, so the last rotation on a large register turns it by a very small angle.",
-          "That is a problem in practice for two reasons. The long-range gates link qubits that may be far apart on a chip, which is costly. And on a fault-tolerant machine, a rotation by a very small angle must be built from a limited gate set, which takes many gates for each rotation. Dropping the tiniest rotations is therefore attractive.",
+          "That matters in practice. The long-range gates link qubits that may be far apart on a chip, and every gate is one more chance for an error. Coppersmith counts about Lm two-bit operations for the approximation on L qubits, against L(L − 1)/2 for the full transform, so dropping the tiniest rotations is attractive when L is large.",
         ],
       },
       {
         h: "The approximation",
         p: [
-          "The approximate QFT keeps the Hadamards and the swaps but only the controlled rotations R_k with k at most some cutoff m. This idea is credited to Coppersmith in a 1994 report on quantum factoring. The number of controlled phases kept, for 2 ≤ m ≤ n, is m(m − 1)/2 + (n − m)(m − 1). For n = 8 and m = 3 that is 3 + 10 = 13, against 28 for the full circuit.",
+          "The approximate QFT keeps the Hadamards and the swaps but only the controlled rotations R_k with k at most some cutoff m. Coppersmith introduced it in an IBM research report, RC 19642, from 1994, later posted to arXiv. His version deletes every rotation between qubits m or more places apart, so m = 1 leaves only the Hadamards and m = n gives the full transform, the same convention as the lab’s cutoff. The number of controlled phases kept, for 2 ≤ m ≤ n, is m(m − 1)/2 + (n − m)(m − 1). For n = 8 and m = 3 that is 3 + 10 = 13, against 28 for the full circuit.",
           "The cutoff trades gates against accuracy. The accuracy is measured by fidelity: the squared overlap between the state the approximate circuit produces and the state the exact circuit produces, which is 100 percent when they are identical.",
         ],
         table: "aqft",
@@ -463,8 +747,8 @@ export const guides: QftGuide[] = [
         h: "Reading the fidelity table",
         p: [
           "The table is a measurement from this page’s own simulation. For each cutoff it averages the fidelity over six random input states on eight qubits. Random states are a hard, generic test: they have no structure for the transform to concentrate, so every rotation matters somewhere.",
-          "Three things stand out. First, a cutoff of R₂ alone, which keeps only the nearest-neighbour rotations, gives a low fidelity: the approximate circuit is far from the true transform on generic states. Second, the fidelity rises quickly as m grows, and by the middle values it is already close to 100 percent. Third, the full cutoff R₈ gives exactly 100 percent, as it must, because nothing has been dropped. The test suite behind the lab checks that average fidelity never falls as the cutoff rises, across the cutoffs it tries.",
-          "This is a sample, not a bound. A different set of input states gives different numbers, and structured inputs such as periodic states may behave better or worse. The literature reports that a cutoff growing slowly with n is enough for the accuracy that factoring needs, but I have not rederived that here, so treat the claim as one to check against the source.",
+          "Three things stand out. First, a cutoff of R₂ alone, which keeps only the nearest-neighbour rotations, gives a low fidelity: the approximate circuit is far from the true transform on generic states. Second, the fidelity rises quickly as m grows, and by the middle values it is already close to 100 percent. Third, the full cutoff R₈ gives exactly 100 percent, as it must, because nothing has been dropped. The fourth Python check repeats the measurement with 200 random states instead of six and gets 21.2, 72.8, 94.2, 99.0 and 99.9 percent for cutoffs 2 to 6, close to the lab’s six-state averages and rising in the same way.",
+          "This is a sample, not a bound. A different set of input states gives different numbers, and structured inputs such as periodic states may behave better or worse. Coppersmith bounds the phase error of the approximation by 2πL·2^(−m) and gives the example L = 500 and m = 20, where the bound is about 3/1000 and each desirable final state loses less than one percent in the magnitude of its amplitude. The bound is useful only when 2^m is far larger than L: for the lab’s 8 qubits and a cutoff of 3 it is 6.28 radians, a full turn, and says nothing. Barenco, Ekert, Suominen and Törmä find that extensive approximations can be made before accuracy suffers, and that with decoherence the approximate transform can perform better than the full one. In the fourth Python check, phase estimation with 8 counting qubits and φ = 0.34 reads the nearest outcome 99.5 percent of the time with the full inverse transform, 92.7 percent with a cutoff of 4 and 97.9 percent with a cutoff of 5.",
         ],
       },
       {
@@ -487,7 +771,7 @@ export const guides: QftGuide[] = [
       { label: "Circuit Builder example: Quantum Fourier Transform", href: "/circuit-builder/examples#quantum-fourier-transform" },
     ],
     faq: [
-      { q: "Who proposed the approximate QFT?", a: "It is credited to Don Coppersmith in a 1994 IBM report. Check the original for details." },
+      { q: "Who proposed the approximate QFT?", a: "Don Coppersmith, in IBM Research Report RC 19642 from 1994, posted to arXiv in 2002. Barenco, Ekert, Suominen and Törmä studied it further with decoherence." },
       { q: "Does dropping rotations change the algorithm’s answer?", a: "It changes the output state slightly. Whether the final answer is still found with high probability depends on the application." },
       { q: "Is the fidelity in the table a guarantee?", a: "No. It is an average over six random states from this page’s simulation." },
     ],
@@ -504,30 +788,7 @@ export const guides: QftGuide[] = [
         p: [
           "The cleanest check of the lab is a few lines of NumPy. The first function builds the QFT matrix straight from the definition. The second computes the phase-estimation outcome probabilities from the sum of phases that the controlled powers produce, and applies the inverse transform’s decoding by direct summation.",
         ],
-        code: `import numpy as np
-
-def qft_matrix(n):
-    N = 2 ** n
-    j, k = np.meshgrid(np.arange(N), np.arange(N))
-    return np.exp(2j * np.pi * j * k / N) / np.sqrt(N)
-
-def qpe_probs(t, phi):
-    N = 2 ** t
-    m = np.arange(N)
-    k = np.arange(N)
-    amps = np.exp(2j * np.pi * np.outer(m / N - phi, k)).sum(axis=1) / N
-    return np.abs(amps) ** 2
-
-F = qft_matrix(3)
-print("unitary:", np.allclose(F.conj().T @ F, np.eye(8)))
-print("F|0> is uniform:", np.allclose(F[:, 0], 1 / np.sqrt(8)))
-
-p = qpe_probs(5, 0.34)
-best = int(p.argmax())
-print("best outcome:", format(best, "05b"), best / 32, "chance", round(float(p[best]), 4))
-print("sum of chances:", round(float(p.sum()), 6))
-print("chance within one step:", round(float(p[10] + p[11]), 4))`,
-        callout: "This script was run before publishing. Output: unitary True; F|0> uniform True; best outcome 01011 = 0.34375 with chance 0.9536; chances sum to 1.0; chance within one step 0.9713. The lab shows the same 95.4 percent and 97.1 percent for t = 5 and φ = 0.34.",
+        code: [{ title: "The QFT matrix and phase estimation in NumPy", code: DEMO, note: "Output when run for this page on 14 December 2026:\nunitary: True\nF|0> is uniform: True\nbest outcome: 01011 0.34375 chance 0.9536\nsum of chances: 1.0\nchance within one step: 0.9713" }],
       },
       {
         h: "What the script shows",
@@ -537,34 +798,20 @@ print("chance within one step:", round(float(p[10] + p[11]), 4))`,
           "The probabilities add to 1, a cheap sanity check that catches many indexing mistakes.",
         ],
         p: [
-          "Matching the lab to a script written separately is a useful habit. The lab’s own tests compare its gate-level circuit with the closed form for every register size from 1 to 8 qubits, and the numbers above agree with the lab’s output to four decimal places.",
+          "Matching the lab to a script written separately is a useful habit. The lab prints the largest difference between its gate-level circuit and the closed form for the settings you choose, and the numbers above match the lab’s 95.4 and 97.1 percent for t = 5 and φ = 0.34.",
         ],
       },
       {
-        h: "A Qiskit outline",
+        h: "Phase estimation in Qiskit",
         p: [
-          "The outline below builds a phase estimation circuit for a phase gate with eigenphase 0.34, using five counting qubits. It has not been run for this page, so treat it as a starting point. Class names and helper functions in Qiskit change between versions: check the current documentation for how the QFT and the controlled phase gates are exposed in your installed release.",
+          "The script below builds the phase estimation circuit for a phase gate with eigenphase 0.34 and five counting qubits, uses Qiskit’s QFTGate for the inverse transform, and compares the state-vector probabilities with the closed form. It was run for this page with Qiskit 2.6.3. Class names change between Qiskit releases, so an older or newer version may need small changes.",
         ],
-        code: `# Not run. Check class names against your installed Qiskit version.
-from math import pi
-from qiskit import QuantumCircuit
-from qiskit.circuit.library import QFT
-
-t, phi = 5, 0.34
-qc = QuantumCircuit(t + 1, t)
-qc.x(t)                               # target in the eigenstate |1> of the phase gate
-for q in range(t):
-    qc.h(q)
-for q in range(t):
-    # Qiskit qubit 0 is the least significant, so qubit q controls U^(2^q)
-    qc.cp(2 * pi * phi * (2 ** q), q, t)
-qc.append(QFT(t, inverse=True, do_swaps=True).to_gate(), range(t))
-qc.measure(range(t), range(t))`,
+        code: [{ title: "Phase estimation in Qiskit, compared with the closed form", code: QISKIT, note: "Output when run for this page on 14 December 2026:\nbest bit string: 01011 0.34375 chance 0.9536\nlargest gap to closed form: 1.1e-15\nwithin one step: 0.9713" }],
       },
       {
         h: "Bit order: the usual source of wrong answers",
         p: [
-          "This lab and most textbooks put the most significant bit first. Qiskit does the opposite: qubit 0 is the least significant bit, and printed bit strings are read with qubit 0 on the right. That is why the outline above lets counting qubit q control U^(2^q), where the lab’s first qubit controls the largest power. If you build a circuit with the wrong convention, the controlled powers are attached to the wrong qubits, and the result is a distribution that looks scrambled rather than peaked.",
+          "This lab puts the most significant bit first. Qiskit does the opposite: qubit 0 is the least significant bit, and printed bit strings are read with qubit 0 on the right. That is why the script above lets counting qubit q control U^(2^q), where the lab’s first qubit controls the largest power. If you build a circuit with the wrong convention, the controlled powers are attached to the wrong qubits, and the result is a distribution that looks scrambled rather than peaked.",
         ],
         list: [
           "If the peak is in the wrong place, suspect the bit order first, then the swaps.",
@@ -588,9 +835,154 @@ qc.measure(range(t), range(t))`,
     ],
     faq: [
       { q: "Why compare with NumPy?", a: "Because NumPy gives the exact distribution in a few lines, so any difference with your circuit’s counts points to a mistake, not to randomness." },
-      { q: "Does the Qiskit code run as shown?", a: "It was not run for this page. Library details change between versions, so check the documentation of your installed release." },
+      { q: "Does the Qiskit code run as shown?", a: "Yes. It was run for this page with Python 3.13 and Qiskit 2.6.3, and its output is printed under it: the best reading 01011 with chance 0.9536 and a largest gap to the closed form of 1.1 × 10⁻¹⁵." },
       { q: "Why does Qiskit print bit strings backwards?", a: "Qiskit labels qubit 0 as the least significant bit and writes it on the right of the string." },
     ],
     related: ["quantum-phase-estimation-explained", "building-the-qft-circuit-step-by-step", "how-many-counting-qubits-for-phase-estimation"],
+  },
+  {
+    slug: "check-qft-in-python",
+    title: "Check the lab in Python",
+    summary: "Five scripts that test the lab from other directions: the QFT circuit built in Qiskit against the Fourier matrix, the two phase estimation bounds tried on thousands of phases, the lab's counting-qubit rule, the approximate QFT with 200 random states, and continued fractions under Shor's condition.",
+    minutes: 12,
+    sections: [
+      {
+        h: "What these checks are for",
+        p: [
+          "The lab computes its tables with its own TypeScript code. The scripts below test the same statements with code that shares nothing with the lab, and each tests a claim from a source as well. The output under each is what it printed when it was run for this page on 14 December 2026.",
+          "A check on examples shows that the code and the statement agree on those examples. Where a statement is a theorem, the proof is in the paper cited for it.",
+        ],
+      },
+      {
+        h: "Check 1: the circuit equals the Fourier matrix",
+        p: [
+          "The first script builds the QFT in Qiskit from Hadamards, controlled phase gates and swaps, in Qiskit's bit order, and compares the resulting unitary with the Fourier matrix written from its definition.",
+          "For 1 to 6 qubits the largest gap is between 8.7 × 10⁻¹⁷ and 8.0 × 10⁻¹⁵, which is rounding error. The gate counts are exactly n Hadamards, n(n − 1)/2 controlled phases and ⌊n/2⌋ swaps, the count Dorai and Suter give. The inverse circuit followed by the circuit is the identity for four qubits.",
+        ],
+        code: [{ title: "Check 1: the QFT circuit in Qiskit against the Fourier matrix", code: CHECK1, note: "Output when run for this page on 14 December 2026:\nn = 1: largest gap 8.7e-17, H 1, controlled phases 0 (n(n-1)/2 = 0), swaps 0\nn = 2: largest gap 2.7e-16, H 2, controlled phases 1 (n(n-1)/2 = 1), swaps 1\nn = 3: largest gap 1.4e-15, H 3, controlled phases 3 (n(n-1)/2 = 3), swaps 1\nn = 4: largest gap 3.8e-15, H 4, controlled phases 6 (n(n-1)/2 = 6), swaps 2\nn = 5: largest gap 5.6e-15, H 5, controlled phases 10 (n(n-1)/2 = 10), swaps 2\nn = 6: largest gap 8.0e-15, H 6, controlled phases 15 (n(n-1)/2 = 15), swaps 3\ninverse circuit times circuit equals identity for n = 4: True" }],
+      },
+      {
+        h: "Check 2: the two bounds for phase estimation",
+        p: [
+          "The second script computes the closed-form phase estimation probabilities for every phase that is a multiple of 1/8192, which includes every midpoint between grid points, and records the lowest chance of the best outcome and the lowest chance within one grid step.",
+          "For every size from 1 to 10 counting qubits, the lowest chance of the best outcome stays at or above 4/π² = 0.4053, the bound Cleve, Ekert, Macchiavello and Mosca prove, and the lowest chance within one step stays at or above 8/π² = 0.8106. Both approach their bounds from above as the register grows, reaching them to four decimals at 7 qubits.",
+        ],
+        code: [{ title: "Check 2: the 4/π² and 8/π² bounds over thousands of phases", code: CHECK2, note: "Output when run for this page on 14 December 2026:\n4/pi^2 = 0.4053  8/pi^2 = 0.8106\nPhases tried: every multiple of 1/8192, which includes every midpoint between grid points.\nt =  1: lowest chance of the best outcome 0.5000, lowest chance within one step 1.0000\nt =  2: lowest chance of the best outcome 0.4268, lowest chance within one step 0.8536\nt =  3: lowest chance of the best outcome 0.4105, lowest chance within one step 0.8211\nt =  4: lowest chance of the best outcome 0.4066, lowest chance within one step 0.8132\nt =  5: lowest chance of the best outcome 0.4056, lowest chance within one step 0.8112\nt =  6: lowest chance of the best outcome 0.4054, lowest chance within one step 0.8107\nt =  7: lowest chance of the best outcome 0.4053, lowest chance within one step 0.8106\nt =  8: lowest chance of the best outcome 0.4053, lowest chance within one step 0.8106\nt =  9: lowest chance of the best outcome 0.4053, lowest chance within one step 0.8106\nt = 10: lowest chance of the best outcome 0.4053, lowest chance within one step 0.8106" }],
+      },
+      {
+        h: "Check 3: the counting-qubit rule",
+        p: [
+          "The third script takes the lab's rule t = n + ⌈log₂(2 + 1/(2ε))⌉ and, for each choice of n and ε, finds the worst failure chance over a fine grid of phases. Because the failure chance repeats every grid step, one step of phases covers all of them.",
+          "Counted the lab's way, as an estimate more than 1/2^n from φ, the worst failure is 0.0504, 0.0253 and 0.0032 for ε of 0.25, 0.1 and 0.01, always well inside ε. With the stricter target of 1/2^(n+1) used in Cleve and co-workers' appendix, the same t values give at most 0.0994, 0.0504 and 0.0063, still inside ε. The rule is generous: for 4 bits and ε = 0.1, 5 qubits are already enough.",
+        ],
+        code: [{ title: "Check 3: the counting-qubit rule against the worst phase", code: CHECK3, note: "Output when run for this page on 14 December 2026:\nLab rule, target: estimate within 1/2^n of phi\n  n = 2, eps = 0.25: t = 4, worst failure chance 0.0395\n  n = 2, eps = 0.1: t = 5, worst failure chance 0.0199\n  n = 2, eps = 0.01: t = 8, worst failure chance 0.0025\n  n = 4, eps = 0.25: t = 6, worst failure chance 0.0497\n  n = 4, eps = 0.1: t = 7, worst failure chance 0.0250\n  n = 4, eps = 0.01: t = 10, worst failure chance 0.0031\n  n = 8, eps = 0.25: t = 10, worst failure chance 0.0504\n  n = 8, eps = 0.1: t = 11, worst failure chance 0.0253\n  n = 8, eps = 0.01: t = 14, worst failure chance 0.0032\nCleve et al. rule, target: estimate within 1/2^(n+1) of phi\n  n = 2, eps = 0.25: t = 4, worst failure chance 0.0941\n  n = 2, eps = 0.1: t = 5, worst failure chance 0.0478\n  n = 2, eps = 0.01: t = 8, worst failure chance 0.0060\n  n = 4, eps = 0.25: t = 6, worst failure chance 0.0990\n  n = 4, eps = 0.1: t = 7, worst failure chance 0.0502\n  n = 4, eps = 0.01: t = 10, worst failure chance 0.0063\n  n = 8, eps = 0.25: t = 10, worst failure chance 0.0994\n  n = 8, eps = 0.1: t = 11, worst failure chance 0.0504\n  n = 8, eps = 0.01: t = 14, worst failure chance 0.0063\nSmallest t that meets eps = 0.1 for n = 4 with the lab's target: 5" }],
+      },
+      {
+        h: "Check 4: the approximate QFT",
+        p: [
+          "The fourth script builds the approximate QFT as a matrix in product form, confirms that the full cutoff gives the Fourier matrix, and averages the fidelity over 200 random states on 8 qubits. It also evaluates Coppersmith's error bound and runs phase estimation with an approximate inverse transform.",
+          "The rotation counts kept, 7, 13, 18, 22, 25 and 28 of 28, match the lab, and adding the 8 Hadamards gives the operation counts in Barenco and co-workers' formula. The fidelities are within about one percentage point of the lab's six-state averages. Coppersmith's bound reproduces his example, 0.0030 radians for L = 500 and m = 20. For phase estimation the effect of the cutoff depends on the phase: at φ = 0.123456 cutoffs of 3 to 5 give the same 58.1 percent chance of the nearest reading as the full transform, while at φ = 0.34 a cutoff of 3 lowers it from 99.5 to 69.0 percent.",
+        ],
+        code: [{ title: "Check 4: the approximate QFT, its bound and its effect on phase estimation", code: CHECK4, note: "Output when run for this page on 14 December 2026:\nfull matrix equals the Fourier matrix: True\nn = 8, 200 random states (the lab averages 6):\n  m = 2: rotations kept 7 of 28, Barenco et al. count L + (2L - m)(m - 1)/2 = 15, average fidelity 0.2124\n  m = 3: rotations kept 13 of 28, Barenco et al. count L + (2L - m)(m - 1)/2 = 21, average fidelity 0.7276\n  m = 4: rotations kept 18 of 28, Barenco et al. count L + (2L - m)(m - 1)/2 = 26, average fidelity 0.9424\n  m = 5: rotations kept 22 of 28, Barenco et al. count L + (2L - m)(m - 1)/2 = 30, average fidelity 0.9902\n  m = 6: rotations kept 25 of 28, Barenco et al. count L + (2L - m)(m - 1)/2 = 33, average fidelity 0.9987\n  m = 8: rotations kept 28 of 28, Barenco et al. count L + (2L - m)(m - 1)/2 = 36, average fidelity 1.0000\nCoppersmith's phase error bound 2*pi*L/2^m:\n  L = 500, m = 20: 0.0030 rad\n  L = 8, m = 3: 6.2832 rad\n  L = 8, m = 5: 1.5708 rad\n  L = 2048, m = 22: 0.0031 rad\nPhase estimation, t = 8, chance of the nearest outcome (exact inverse vs approximate inverse):\n  phi = 0.3: exact 0.8751; m = 2: 0.3570, m = 3: 0.7093, m = 4: 0.8359, m = 5: 0.8705\n  phi = 0.34: exact 0.9947; m = 2: 0.1981, m = 3: 0.6904, m = 4: 0.9273, m = 5: 0.9793\n  phi = 0.123456: exact 0.5808; m = 2: 0.4977, m = 3: 0.5808, m = 4: 0.5808, m = 5: 0.5808" }],
+      },
+      {
+        h: "Check 5: continued fractions and the register size",
+        p: [
+          "The fifth script works through the continued fractions of 171/256, recomputes the lab's period table, and then tests Shor's condition on the register size for every M from 5 to 64.",
+          "The convergents are 0, 1, 2/3 and 171/256, as the period-finding guide says. The period table matches the lab exactly, including the zeros for r = 6 and r = 10, which come from the loose bound of 30 on a 64-point register. With the register size chosen as Shor does, every one of 26,506 readings that land within 1/(2N) of a reduced k/r finds k/r among its convergents. With a register just larger than M, 23,966 of the same readings give the wrong period.",
+        ],
+        code: [{ title: "Check 5: continued fractions and Shor's condition", code: CHECK5, note: "Output when run for this page on 14 December 2026:\nConvergents of 171/256: ['0', '1', '2/3', '171/256']\nN = 64, denominator bound 30: chance that one reading gives r exactly\n  r = 2: 0.5000  (phi(r)/r = 0.5000)\n  r = 4: 0.5000  (phi(r)/r = 0.5000)\n  r = 8: 0.5000  (phi(r)/r = 0.5000)\n  r = 3: 0.5611\n  r = 5: 0.5834\n  r = 6: 0.0000\n  r = 10: 0.0000\nM from 5 to 64: 26506 readings within 1/(2N) of a reduced k/r, convergent missing in 0\nRegister with N just above M instead: 26506 such readings, wrong period in 23966\nWhy r = 6 and r = 10 give zero above: the bound of 30 is too loose for N = 64.\n  Reading 11 for r = 6 decodes to 29 with bound 30, and to 6 with bound 6\n  r = 6 with the bound set to r: 0.2816\n  r = 10 with the bound set to r: 0.2998" }],
+      },
+      {
+        h: "What the checks do not show",
+        list: [
+          "They use small registers, where the exact probabilities can be computed directly.",
+          "None of them models noise or a real device.",
+          "Check 3 tests the lab's rule on a grid of phases and nine cases. It is not a proof for every n and ε.",
+          "Check 4's fidelities depend on the random states chosen. They illustrate the trend and are not a bound.",
+        ],
+      },
+    ],
+    tryIt: [
+      { label: "Lab: Fourier transform tab, compare the printed difference with check 1", href: "/qft-phase-estimation-lab" },
+      { label: "Lab: Period finding tab, r = 6 with the denominator bound at 6", href: "/qft-phase-estimation-lab" },
+      { label: "Guide: What the papers report", href: "#what-the-papers-report-on-qft" },
+    ],
+    faq: [
+      { q: "What do I need to run the scripts?", a: "Python 3 with NumPy for checks 2 to 5, and Qiskit for check 1. They were run with Python 3.13, NumPy 2.5 and Qiskit 2.6.3." },
+      { q: "Why try phases at multiples of 1/8192?", a: "Because the worst case for phase estimation is a phase exactly halfway between two grid points, and a grid of 1/8192 contains every such midpoint for up to 12 counting qubits." },
+      { q: "Does check 3 prove the lab's rule?", a: "No. It checks the worst case over a fine grid of phases for nine combinations of bits and failure chance. Cleve, Ekert, Macchiavello and Mosca give the proof for their own rule." },
+      { q: "Why do the fidelities in check 4 differ from the lab's table?", a: "The lab averages six random states and the check averages 200, so the numbers differ by up to about one percentage point. Both rise with the cutoff in the same way." },
+    ],
+    related: ["run-qft-and-phase-estimation-in-code", "how-many-counting-qubits-for-phase-estimation", "approximate-qft-and-gate-counts"],
+  },
+  {
+    slug: "what-the-papers-report-on-qft",
+    title: "What the papers report",
+    summary: "What each source on this page says, in a few lines: the classical FFT, Shor's use of the transform, Kitaev's eigenvalue measurement and Cleve and co-workers' phase estimation, the semiclassical and iterative versions, the approximate QFT, and the first hardware runs.",
+    minutes: 8,
+    sections: [
+      {
+        h: "The classical transform",
+        p: [
+          "Cooley and Tukey's 1965 paper gives a method for the discrete Fourier transform whose number of operations is proportional to N log N rather than the N² of the direct sum, with fewer than 2N log₂N operations in the case they work out. They credit an earlier idea of Good, from 1958. This is the classical method that the gate count of the QFT is compared with on this page.",
+        ],
+      },
+      {
+        h: "Period finding",
+        p: [
+          "Shor posted his factoring paper to arXiv in August 1995. It chooses a register size q, a power of 2 with n² ≤ q < 2n² for the number n being factored, and recovers the period from the measured c/q with a continued fraction expansion. Because q > n², at most one fraction with a denominator below n lies within 1/2q of c/q, and the expansion, which finds all the best approximations, finds it. The fifth Python check confirms this on every number from 5 to 64.",
+        ],
+      },
+      {
+        h: "Phase estimation",
+        p: [
+          "Kitaev's paper, submitted in November 1995, gives a polynomial-time quantum algorithm for the Abelian stabilizer problem, which includes factoring and the discrete logarithm. It is built on a procedure that measures an eigenvalue of a unitary operator, and Kitaev notes that it also gives a polynomial-time Fourier transform for any finite Abelian group.",
+          "Cleve, Ekert, Macchiavello and Mosca present phase estimation as a network of controlled powers U^(2^k) followed by an inverse Fourier transform. They prove that the best m-bit estimate is obtained with probability at least 4/π², about 0.405, and that the success probability can be raised to 1 − ε with m + O(log(1/ε)) qubits. They write that their approach was motivated by Kitaev's method.",
+        ],
+      },
+      {
+        h: "Fewer qubits: semiclassical and iterative versions",
+        p: [
+          "Griffiths and Niu showed in 1995 that the Fourier transform before a measurement can be done one qubit at a time: each qubit is measured, and the result sets, through a classical signal, how the next one is measured. The two-qubit gates of the transform become one-qubit gates under classical control.",
+          "Dobšíček, Johansson, Shumeiko and Wendin, in a paper submitted in 2006, proposed iterative phase estimation with one ancillary qubit and classical feedback as a benchmark for small processors. Its smallest version needs two qubits, which they discuss for a superconducting circuit, and they report that about 7 bits of precision can be reached with fairly limited gate accuracy.",
+        ],
+      },
+      {
+        h: "The approximate QFT",
+        p: [
+          "Coppersmith's 1994 IBM report deletes the rotations between qubits m or more places apart. On L qubits that leaves about Lm two-bit operations instead of L(L − 1)/2, and the phase error is at most 2πL·2^(−m). For L = 500 and m = 20 the bound is about 3/1000, and each desirable final state loses less than one percent in the magnitude of its amplitude.",
+          "Barenco, Ekert, Suominen and Törmä count L(L + 1)/2 operations for the full transform and L + (2L − m)(m − 1)/2 for the approximate one. They find that extensive approximations can be made before the accuracy of the approximate transform suffers, and that with decoherence it can perform better than the full transform.",
+        ],
+      },
+      {
+        h: "On hardware",
+        p: [
+          "Weinstein, Lloyd and Cory implemented the QFT on a three-qubit nuclear magnetic resonance quantum computer, submitted in 1999, and evaluated it with a fidelity measure and state tomography. Dorai and Suter, in 2002, implemented it on a two-qubit nuclear magnetic resonance processor and described the serial decomposition into n Hadamards, n(n − 1)/2 controlled phase gates and n/2 swaps, the same count as the lab and the first Python check.",
+        ],
+      },
+      {
+        h: "How to read these sources",
+        list: [
+          "Separate what is proved, such as the 4/π² bound, from what is a construction, such as the counting rules, and from what is measured, such as the hardware runs.",
+          "Check the convention for the cutoff of an approximate QFT. Coppersmith's and the lab's count the cutoff the same way, but other papers may not.",
+          "Check whether a qubit count includes the qubits that hold U's eigenvector. The counting rules on this page count only the counting register.",
+          "Check the bit order before comparing a circuit with a formula, since Qiskit puts the least significant qubit first.",
+        ],
+        callout: "The papers give the bounds and the constructions. This page adds exact simulations that show those bounds and constructions holding on small registers.",
+      },
+    ],
+    tryIt: [
+      { label: "Research: Kitaev, the Abelian stabilizer problem (1995)", href: "/research/kitaev-abelian-stabilizer-phase-estimation-1995" },
+      { label: "Research: Shor, prime factorization", href: "/research/shor-prime-factorization-1997" },
+      { label: "Guide: Check the lab in Python", href: "#check-qft-in-python" },
+    ],
+    faq: [
+      { q: "Did Shor use phase estimation?", a: "Shor's paper finds a period with a Fourier transform and continued fractions. Kitaev's 1995 paper reached factoring through an eigenvalue measurement, and Cleve, Ekert, Macchiavello and Mosca put both in the form of phase estimation." },
+      { q: "Is the 4/π² bound proved or measured?", a: "Proved, by Cleve, Ekert, Macchiavello and Mosca. The second Python check on this page also measures it on thousands of phases." },
+      { q: "Has the QFT been run on hardware?", a: "Yes, on small nuclear magnetic resonance machines: three qubits by Weinstein, Lloyd and Cory, and two qubits by Dorai and Suter." },
+      { q: "Is the approximate QFT always worse than the full one?", a: "Not with noise. Barenco and co-workers find that with decoherence the approximate transform can perform better than the full one." },
+    ],
+    related: ["what-is-the-quantum-fourier-transform", "quantum-phase-estimation-explained", "check-qft-in-python"],
   },
 ];

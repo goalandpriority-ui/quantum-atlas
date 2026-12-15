@@ -151,7 +151,7 @@ export const dequantization: DictionaryTerm = {
     },
   ],
   tryIt: [
-    { label: "HHL Linear Systems Lab: HHL versus classical solvers", href: "/hhl-linear-systems-lab/hhl-versus-classical-solvers" },
+    { label: "HHL Linear Systems Lab: HHL versus classical solvers", href: "/hhl-linear-systems-lab#hhl-versus-classical-solvers" },
     { label: "Quantum singular value transformation (algorithm page)", href: "/algorithms/quantum-singular-value-transformation" },
     { label: "Dictionary: quantum-inspired algorithm", href: "/dictionary/quantum-inspired-algorithm" },
   ],

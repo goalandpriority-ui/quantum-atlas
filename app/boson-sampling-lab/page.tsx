@@ -4,11 +4,13 @@ import { HomTable, AverageTable, CostTable, LossTable } from "@/components/Boson
 import { guides, references, BOSON_REVIEWED } from "@/lib/content/bosonGuides";
 import { haarUnitary, distribution, unitarityError, hom11, binom } from "@/lib/quantum/boson";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Boson Sampling Lab: photon interference, permanents, output distributions and loss",
   description:
-    "Explore boson sampling with exact calculations: Hong-Ou-Mandel interference, output distributions of random linear-optical networks computed with permanents, bosons against distinguishable particles, the exponential cost of the permanent, and photon loss. Honest about what small simulations cannot show. 8 in-depth guides.",
+    "Explore boson sampling with exact calculations: Hong-Ou-Mandel interference, output distributions of random linear-optical networks computed with permanents, bosons against distinguishable particles, the exponential cost of the permanent, and photon loss. Honest about what small simulations cannot show. The full guide, Python checks and sources are on this page.",
   alternates: { canonical: "/boson-sampling-lab" },
 };
 
@@ -17,13 +19,13 @@ const faq = [
   { q: "Why is it hard for classical computers?", a: "The permanent has no known efficient algorithm. The original paper argues that exact classical sampling would have unlikely consequences in complexity theory. The arguments about approximate sampling and about noisy experiments are weaker, and the matter is contested." },
   { q: "What is the Hong-Ou-Mandel effect?", a: "Two identical photons entering a 50:50 beam splitter on different inputs always leave in the same output. The probability of one in each output falls from one half for distinguishable photons to zero for identical ones." },
   { q: "What does the lab compute exactly?", a: "Every output probability of a random network for two to four photons in up to ten modes, with permanents, for identical bosons and for distinguishable particles. The totals are checked to equal one." },
-  { q: "How was the engine checked?", a: "The probabilities for the four-mode Fourier network match an independent NumPy script exactly. Ryser's formula matches the brute-force permanent to rounding for sizes up to 7. The collision-free averages match a closed form within sampling scatter." },
+  { q: "How was the engine checked?", a: "The probabilities for the four-mode Fourier network match an independent NumPy script exactly. Ryser's formula matches the brute-force permanent to rounding for sizes up to 7. The collision-free averages match a closed form within sampling scatter. Five Python checks in the guide below recompute these numbers independently." },
   { q: "Does the lab show a quantum advantage?", a: "No. Everything here is small enough to enumerate on a laptop. It shows the mathematics, not a speed claim." },
   { q: "How does the permanent cost grow?", a: "About n times 2 to the n operations with Ryser's formula. The table converts that into time on a made-up machine: about half a minute at 30 photons, half a day at 40 and a couple of years at 50." },
-  { q: "Is that the cost of simulating an experiment?", a: "No. A simulation draws samples and does not enumerate patterns, and there are classical algorithms that sample at a cost of order n 2^n per sample, as I recall. The table shows why enumeration fails, not what the best simulation costs." },
+  { q: "Is that the cost of simulating an experiment?", a: "No. A simulation draws samples and does not enumerate patterns. Clifford and Clifford give an exact classical sampler that takes O(n 2^n + mn²) time per sample, about the cost of two permanents. The table shows why enumeration fails, not what the best simulation costs." },
   { q: "What does photon loss do?", a: "If each photon survives with probability η, all n arrive with probability η^n, so the rate of complete events falls exponentially in n. Partial events and the effect of loss on hardness are more subtle, and the lab does not model them." },
   { q: "What is Gaussian boson sampling?", a: "A variant that uses squeezed light instead of single photons and replaces the permanent by a hafnian. The large published experiments use it. The lab does not implement it." },
-  { q: "Has anyone matched the experiments classically?", a: "The site's research pages list the photonic advantage experiments and a later classical algorithm. I did not verify the details in this session, so read the pages and papers for what each reports." },
+  { q: "Has anyone matched the experiments classically?", a: "A 2023 tensor-network algorithm by Oh and co-workers, in the sources below, reports simulating the Borealis and Jiuzhang experiments by exploiting their high photon loss, with samples that do better than the experiments on various benchmarks." },
   { q: "Can I enter my own network?", a: "Not in this version. The lab draws random networks and fixed examples. The last guide shows how to build any network in Python." },
 ];
 
@@ -145,23 +147,20 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((c) => <li key={c}>{c}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab. The table of averages takes a second to build.</p>
-        <div className="space-y-6"><HomTable /><AverageTable /><CostTable /><LossTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/boson-sampling-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The boson sampling guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From the task itself and Hong–Ou–Mandel interference to the permanent and its cost, the output distribution of a random network, loss and imperfect photons, verification and spoofing, and Gaussian boson sampling and the experiments, then Python code, independent checks and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/boson-sampling-lab"
+          tables={{
+            hom: <HomTable />,
+            avg: <AverageTable />,
+            cost: <CostTable />,
+            loss: <LossTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -195,11 +194,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
 }
