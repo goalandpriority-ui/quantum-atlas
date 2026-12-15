@@ -52,6 +52,7 @@ export default function PersonPage({ person }: { person: Person }) {
           {person.publications && <li><a href="#reading" className="text-quantum hover:underline">Key papers</a></li>}
           <li><a href="#legacy" className="text-quantum hover:underline">Legacy</a></li>
           <li><a href="#faq" className="text-quantum hover:underline">FAQ</a></li>
+          {person.sources && person.sources.length > 0 && <li><a href="#sources" className="text-quantum hover:underline">Sources</a></li>}
         </ul>
       </nav>
 
@@ -89,6 +90,40 @@ export default function PersonPage({ person }: { person: Person }) {
             {s.paras.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+            {s.worked && (
+              <div className="not-prose my-6 rounded-xl border border-quantum-100 bg-quantum-50 p-5">
+                <p className="font-mono text-xs uppercase tracking-widest text-quantum mb-2">Worked example</p>
+                <p className="font-semibold text-ink mb-3">{s.worked.title}</p>
+                <ol className="list-decimal pl-5 space-y-2 text-sm text-ink-muted leading-relaxed">
+                  {s.worked.steps.map((step, i) => (
+                    <li key={i}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            {s.table && (
+              <div className="not-prose my-6 overflow-x-auto">
+                <table className="w-full text-sm border border-line">
+                  <caption className="text-left text-xs text-ink-muted mb-2">{s.table.caption}</caption>
+                  <thead className="bg-surface">
+                    <tr>
+                      {s.table.head.map((h) => (
+                        <th key={h} className="text-left font-semibold text-ink px-3 py-2 border-b border-line">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((r, i) => (
+                      <tr key={i} className="border-b border-line">
+                        {r.map((c, j) => (
+                          <td key={j} className="px-3 py-2 text-ink-muted align-top">{c}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         ))}
       </section>
@@ -191,6 +226,20 @@ export default function PersonPage({ person }: { person: Person }) {
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {person.sources && person.sources.length > 0 && (
+        <section id="sources" className="max-w-2xl mt-10">
+          <h2 className="font-serif text-2xl font-semibold text-ink mb-3">Sources we checked</h2>
+          <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2">
+            {person.sources.map((src) => (
+              <li key={src.url}>
+                <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-quantum hover:underline">{src.title}</a>
+                <span className="block text-xs mt-0.5">{src.note}</span>
+              </li>
+            ))}
+          </ol>
         </section>
       )}
 

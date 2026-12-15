@@ -1,4 +1,10 @@
 import { morePeople } from "./peopleMore";
+import { profilePeople } from "./peopleProfiles";
+
+export type PersonTable = { caption: string; head: string[]; rows: string[][] };
+
+/** A source the writer actually opened, with a note on what was checked there. */
+export type PersonSource = { title: string; url: string; note: string };
 
 export type PersonEra = "foundations" | "algorithms" | "experiments" | "modern";
 
@@ -15,7 +21,14 @@ export type Person = {
   shortBio: string;
   whyTheyMatter: string;
   life: { year: string; event: string }[];
-  story: { heading: string; paras: string[] }[];
+  story: {
+    heading: string;
+    paras: string[];
+    /** Optional table of real numbers shown after the paragraphs. */
+    table?: PersonTable;
+    /** Optional worked example, step by step, shown after the paragraphs. */
+    worked?: { title: string; steps: string[] };
+  }[];
   keyContributions: { title: string; year: string; description: string }[];
   honors?: { year: string; name: string }[];
   publications?: { title: string; year: string; venue: string; url?: string }[];
@@ -26,6 +39,8 @@ export type Person = {
   related: { label: string; href: string }[];
   relatedPeople: string[];
   reviewed: string;
+  /** Pages opened while writing; shown as "Sources we checked". */
+  sources?: PersonSource[];
 };
 
 export const PEOPLE_REVIEWED = "November 2026";
@@ -792,7 +807,7 @@ const corePeople: Person[] = [
   },
 ];
 
-export const people: Person[] = [...corePeople, ...morePeople];
+export const people: Person[] = [...corePeople, ...morePeople, ...profilePeople];
 
 export function getPersonBySlug(slug: string) {
   return people.find((p) => p.slug === slug);
