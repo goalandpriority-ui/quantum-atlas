@@ -428,7 +428,7 @@ export const guides: PfGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Encoded on qubits tab, move the penalty across 0.003 at q = 3", href: "/portfolio-optimization-lab" },
-      { label: "Ising and QUBO Lab: precision and embedding", href: "/ising-qubo-lab/hardware-limits-precision-connectivity-and-embedding" },
+      { label: "Ising and QUBO Lab: precision and embedding", href: "/ising-qubo-lab#hardware-limits-precision-connectivity-and-embedding" },
       { label: "Guide: Weights on a grid and integer units", href: "/portfolio-optimization-lab/weights-on-a-grid-and-integer-units" },
     ],
     faq: [
