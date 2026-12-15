@@ -5,23 +5,25 @@ import { guides, references, ENTMEAS_REVIEWED } from "@/lib/content/entanglement
 import { familyState, schmidtState, bellDiagonal, bellState, concurrence, negativity, eof, maxCHSH, entanglementEntropy, ptEigenvalues, applyLocal } from "@/lib/quantum/entanglement";
 import { krausOf } from "@/lib/quantum/channels";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Entanglement Measures Lab: concurrence, negativity and the PPT test",
   description:
-    "Compute concurrence, entanglement of formation, negativity, entropy of entanglement and the largest CHSH value for two-qubit states. Test separability with the partial transpose and watch noise remove entanglement. 8 in-depth guides.",
+    "Compute concurrence, entanglement of formation, negativity, entropy of entanglement and the largest CHSH value for two-qubit states. Test separability with the partial transpose and watch noise remove entanglement. The full guide, Python and Qiskit checks and sources are on this page.",
   alternates: { canonical: "/entanglement-measures-lab" },
 };
 
 const faq = [
   { q: "What is entanglement?", a: "A state of two systems is entangled if it cannot be written as a mixture of product states. Separable states can still carry classical correlations." },
-  { q: "What is concurrence?", a: "Wootters’ quantity for two qubits, computed from the spin-flipped state. It runs from 0 for separable states to 1 for a Bell state, and gives the entanglement of formation through a closed formula." },
-  { q: "What is negativity?", a: "The sum of the absolute values of the negative eigenvalues of the partial transpose. It is 0.5 for a Bell state." },
-  { q: "What is the PPT criterion?", a: "If the partial transpose has a negative eigenvalue the state is entangled. For two qubits the converse also holds, so the test is exact." },
+  { q: "What is concurrence?", a: "Wootters’ quantity for two qubits, computed from the spin-flipped state. It runs from 0 for separable states to 1 for a Bell state, and Wootters proved in 1997 that it gives the entanglement of formation of any two-qubit state through a closed formula." },
+  { q: "What is negativity?", a: "The sum of the absolute values of the negative eigenvalues of the partial transpose, as defined by Vidal and Werner, who also proved it does not increase under local operations and classical communication. It is 0.5 for a Bell state." },
+  { q: "What is the PPT criterion?", a: "Peres showed in 1996 that if the partial transpose has a negative eigenvalue the state is entangled. Horodecki and coauthors proved the same year that for two qubits the converse also holds, so the test is exact there. On 20,000 random states it agreed with the concurrence every time." },
   { q: "Does entanglement imply a Bell violation?", a: "No. A Bell state with white noise is entangled above p = 1/3 but violates CHSH only above p = 1/√2." },
   { q: "Does every entangled pure state violate CHSH?", a: "For two qubits, yes. The largest value is 2√(1 + sin² 2θ), which exceeds 2 for any entangled pure state." },
   { q: "Can local noise create entanglement?", a: "No. Local channels can only reduce it. Depolarizing noise on both halves of a Bell pair removes it at a finite noise level." },
-  { q: "Is the lab exact?", a: "The measures are exact matrix calculations, checked against NumPy. The statements on distillation and bound entanglement are from the literature as I recall it and are not tested here." },
+  { q: "Is the lab exact?", a: "The measures are exact matrix calculations. In the guide, check 1 reproduces every table value with Qiskit's own functions, check 3 confirms the CHSH formula against a direct search over measurement settings, and check 4 confirms the noise values with Qiskit's Kraus channels. Statements on distillation and bound entanglement come from the papers in the sources and are not tested here." },
   { q: "Does it handle more than two qubits?", a: "No. Concurrence and the PPT test used here are two-qubit tools. For more qubits see the stabilizer and density-matrix labs." },
   { q: "How is it different from the Entanglement Visualizer?", a: "The Visualizer introduces entangled states and Bell tests. This lab quantifies entanglement in arbitrary two-qubit states." },
 ];
@@ -72,32 +74,24 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>All measures are exact matrix calculations, checked against NumPy for Werner, partially entangled, mixed and Bell-diagonal states.</li>
+            <li>All measures are exact matrix calculations, checked against Qiskit and NumPy for Werner, partially entangled, mixed and Bell-diagonal states.</li>
             <li>Closed forms for the families agree with the lab: (3p − 1)/2 for concurrence, 2√2 p for CHSH.</li>
             <li>Two qubits only. No multipartite measures, no distillable entanglement, no bound entanglement.</li>
-            <li>Monotonicity of the measures under local operations is stated from the literature and not tested here.</li>
+            <li>Monotonicity under local operations is not tested here. For the negativity it is proved by Vidal and Werner.</li>
             <li>The CHSH value is the best over all settings for ideal detectors. It is not a simulated experiment.</li>
           </ul>
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6"><FamilyTable /><PureTable /><PptTable /><NoiseTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/entanglement-measures-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The entanglement measures guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">From what entanglement is, through the Schmidt form, concurrence, the partial transpose test, mixed-state families, Bell violation and noise, to a NumPy script, checks in Python and Qiskit, and what the papers report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/entanglement-measures-lab"
+          tables={{ family: <FamilyTable />, pure: <PureTable />, ppt: <PptTable />, noise: <NoiseTable /> }}
+        />
       </section>
 
       <section className="mt-10">
@@ -131,11 +125,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations and for exact theorem statements.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
 }

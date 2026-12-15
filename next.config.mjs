@@ -26,6 +26,7 @@ const nextConfig = {
       { source: "/shor-resource-lab/:slug", destination: "/shor-resource-lab", permanent: true },
       { source: "/qft-phase-estimation-lab/:slug", destination: "/qft-phase-estimation-lab", permanent: true },
       { source: "/compiler-lab/:slug", destination: "/compiler-lab", permanent: true },
+      { source: "/entanglement-measures-lab/:slug", destination: "/entanglement-measures-lab", permanent: true },
       { source: "/quantum-error-correction-lab/:slug", destination: "/quantum-error-correction-lab", permanent: true },
       { source: "/bb84-quantum-key-lab/:slug", destination: "/bb84-quantum-key-lab", permanent: true },
     ];

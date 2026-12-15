@@ -467,7 +467,7 @@ export const guides: BellGuide[] = [
     ],
     tryIt: [
       { label: "Lab, State and settings tab: press Ideal angles, then lower the weight to 0.7", href: "/bell-inequality-lab" },
-      { label: "Entanglement Measures Lab: entanglement and Bell inequality violation", href: "/entanglement-measures-lab/entanglement-and-bell-inequality-violation" },
+      { label: "Entanglement Measures Lab: entanglement and Bell inequality violation", href: "/entanglement-measures-lab#entanglement-and-bell-inequality-violation" },
     ],
     faq: [
       { q: "Is 2√2 reached only by the Bell state?", a: "No. In the Python check, 200 random maximally entangled states, made by applying a random unitary to one qubit of the Bell state, all reach 2√2 with suitable settings, to within 3 × 10⁻¹⁵. A partially entangled state reaches less: cos θ|00⟩ + sin θ|11⟩ at θ = 30 degrees gives 2.6458." },

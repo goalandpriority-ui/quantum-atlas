@@ -33,7 +33,6 @@ import { guides as lab_channelsGuides } from "@/lib/content/channelsGuides";
 import { guides as lab_chemGuides } from "@/lib/content/chemGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
-import { guides as lab_entanglementGuides } from "@/lib/content/entanglementGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
 import { guides as lab_groverAttackGuides } from "@/lib/content/groverAttackGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
@@ -65,7 +64,6 @@ import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
 const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
-  "/entanglement-measures-lab": lab_entanglementGuides,
   "/entanglement-visualizer": lab_entangleGuides,
   "/grover-attack-lab": lab_groverAttackGuides,
   "/grovers-builder": lab_groverGuides,
