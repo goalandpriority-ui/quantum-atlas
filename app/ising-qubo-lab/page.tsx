@@ -4,11 +4,13 @@ import { ConvertTable, PartitionTable, PenaltyTable, HeuristicTable, trialRows }
 import { guides, references, ISING_REVIEWED } from "@/lib/content/isingGuides";
 import { groundQubo, groundIsing, quboToIsing, partitionIsing, minDifference, minPenalty, selectGround } from "@/lib/quantum/ising";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Ising and QUBO Lab: encode problems as energies, penalties, partitioning and local minima",
   description:
-    "Write optimisation problems the way quantum annealers and QAOA expect them: convert between QUBO and Ising forms, partition numbers, turn rules into penalty weights, and measure how greedy descent and simulated annealing cope with local minima. Every result is checked by trying all assignments. 8 in-depth guides.",
+    "Write optimisation problems the way quantum annealers and QAOA expect them: convert between QUBO and Ising forms, partition numbers, turn rules into penalty weights, and measure how greedy descent and simulated annealing cope with local minima. Every result is checked by trying all assignments. The full guide, Python and Qiskit checks with their output, and the opened sources are on this page.",
   alternates: { canonical: "/ising-qubo-lab" },
 };
 
@@ -24,7 +26,7 @@ const faq = [
   { q: "Does simulated annealing find the true minimum?", a: "On the lab's random problems of 6 to 16 spins it usually does with enough sweeps, and less often with few. It is a heuristic with no guarantee." },
   { q: "Does the lab show a quantum speed-up?", a: "No. It shows how problems are encoded and how classical heuristics behave on them. Any quantum claim needs a fair comparison on larger problems." },
   { q: "Why does number partitioning have couplings between all pairs?", a: "Because squaring the difference of the two sums produces a product for every pair of numbers. That density matters for hardware with limited connections." },
-  { q: "How were the results checked?", a: "Ground energies and local-minimum counts were compared with an independent NumPy enumeration on 80 random instances with exact agreement, and heuristic success rates with an independent annealer within sampling scatter." },
+  { q: "How were the results checked?", a: "On 15 December 2026 the lab's own functions were run outside the browser, every problem was rebuilt as a Qiskit Pauli operator with exactly the same energies, and the heuristic table was repeated with an independent NumPy annealer, which agreed within sampling scatter for 6 to 16 spins. The scripts and their output are in the guide below." },
 ];
 
 const terms: [string, string][] = [
@@ -99,7 +101,7 @@ export default function Page() {
         This lab works on the encoding itself. The first tab converts a small QUBO to an Ising model and checks the two energies on every assignment. The second writes number partitioning as an energy by squaring a difference. The third shows how a rule, such as choose exactly three items, is turned into a penalty, and finds the smallest weight that works. The fourth builds random problems and measures how often greedy descent and simulated annealing find the true minimum. All results are checked by trying every assignment, which is possible because the problems are small.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        What it does not do is claim an advantage for any quantum method. The sizes are tiny, the instances are chosen to teach, and a classical heuristic solves them in a blink. The lab is the groundwork that the other pages rely on: the Quantum Annealing Lab runs Ising problems through a simulated anneal, and the guides here explain what has to be true of an encoding before any such run means something. Where I cite the literature, I do so from memory and say so.
+        What it does not do is claim an advantage for any quantum method. The sizes are tiny, the instances are chosen to teach, and a classical heuristic solves them in a blink. The lab is the groundwork that the other pages rely on: the Quantum Annealing Lab runs Ising problems through a simulated anneal, and the guides here explain what has to be true of an encoding before any such run means something. The sources listed at the end were opened for this page, and each entry says how much of it was read.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {ISING_REVIEWED}. New to this? Open the second tab, choose the first set of numbers and read the lowest energy, then change the penalty weight in the third tab across the value 5 and watch the answer become legal.</p>
 
@@ -123,8 +125,8 @@ export default function Page() {
             <li>Energies, ground states and local-minimum counts come from trying all assignments, and agree with an independent NumPy enumeration.</li>
             <li>The conversion between forms is exact and is checked on every assignment of every problem shown.</li>
             <li>The penalty threshold is found by exhaustive search and agrees with the hand argument.</li>
-            <li>Heuristic success rates are averages over random instances with fixed seeds. An independent annealer agreed within sampling scatter for 6 to 12 spins.</li>
-            <li>Statements about the literature and about devices are cited from memory.</li>
+            <li>Heuristic success rates are averages over random instances with fixed seeds. An independent annealer agreed within sampling scatter for 6 to 16 spins.</li>
+            <li>Statements about the literature come from the opened sources listed below. The page gives no figures for any current device.</li>
             <li>No hardware model, no embedding, no noise, no quantum algorithm and no claim of advantage.</li>
           </ul>
         </div>
@@ -149,23 +151,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. The heuristic table is averaged over 20 random instances per size.</p>
-        <div className="space-y-6"><ConvertTable /><PartitionTable /><PenaltyTable /><HeuristicTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/ising-qubo-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The Ising and QUBO guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Ten parts, from what a QUBO is to the limits of hardware. The tables are computed by the same code as the lab. The last three parts give a NumPy script, the Python and Qiskit checks behind every number, with their output, and a summary of each source.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/ising-qubo-lab" tables={{ convert: <ConvertTable />, partition: <PartitionTable />, penalty: <PenaltyTable />, heuristic: <HeuristicTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -201,8 +191,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
