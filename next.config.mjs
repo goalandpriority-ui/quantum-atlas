@@ -28,6 +28,7 @@ const nextConfig = {
       { source: "/compiler-lab/:slug", destination: "/compiler-lab", permanent: true },
       { source: "/entanglement-measures-lab/:slug", destination: "/entanglement-measures-lab", permanent: true },
       { source: "/grover-attack-lab/:slug", destination: "/grover-attack-lab", permanent: true },
+      { source: "/hamiltonian-simulation-lab/:slug", destination: "/hamiltonian-simulation-lab", permanent: true },
       { source: "/quantum-error-correction-lab/:slug", destination: "/quantum-error-correction-lab", permanent: true },
       { source: "/bb84-quantum-key-lab/:slug", destination: "/bb84-quantum-key-lab", permanent: true },
     ];

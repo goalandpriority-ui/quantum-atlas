@@ -154,7 +154,7 @@ export const hamiltonianSimulation: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Hamiltonian Simulation Lab", href: "/hamiltonian-simulation-lab" },
-    { label: "Guide: beyond Trotter, other simulation methods", href: "/hamiltonian-simulation-lab/beyond-trotter-other-simulation-methods" },
+    { label: "Guide: beyond Trotter, other simulation methods", href: "/hamiltonian-simulation-lab#beyond-trotter-other-simulation-methods" },
     { label: "Trotter–Suzuki decomposition (algorithm page)", href: "/algorithms/trotter-suzuki-decomposition" },
   ],
   sources: [

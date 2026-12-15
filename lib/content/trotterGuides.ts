@@ -1,4 +1,6 @@
-export const TROTTER_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const TROTTER_REVIEWED = "15 December 2026";
 
 export type TSection = {
   h: string;
@@ -6,7 +8,7 @@ export type TSection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "model" | "order" | "error" | "bound" | "cost";
 };
 
@@ -21,15 +23,28 @@ export type TrotterGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "R. Feynman, “Simulating physics with computers” (1982)", note: "The proposal that a quantum system is best simulated by a quantum computer.", href: "/research/feynman-simulating-physics-1982" },
-  { label: "S. Lloyd, “Universal quantum simulators” (1996)", note: "Showed that a quantum computer can simulate local Hamiltonians efficiently, using the product-formula idea described here.", href: "/research/lloyd-universal-quantum-simulators-1996" },
-  { label: "M. Suzuki, work on fractal decompositions of exponential operators (early 1990s)", note: "The source of the higher-order product formulas, including the fourth-order one in this lab. Cited from memory." },
-  { label: "A. Childs, Y. Su, M. Tran, N. Wiebe and S. Zhu, “Theory of Trotter error with commutator scaling” (2021)", note: "Bounds on product-formula error in terms of commutators of the Hamiltonian’s terms. Cited from memory." },
-  { label: "E. Campbell, “Random compiler for fast Hamiltonian simulation” (2019)", note: "The qDRIFT method, which samples terms at random. Cited from memory." },
-  { label: "G. H. Low and I. Chuang, “Optimal Hamiltonian simulation by quantum signal processing” (2017)", note: "A method whose cost grows additively in time and in the log of the inverse error.", href: "/research/low-chuang-optimal-hamiltonian-simulation-2017" },
-  { label: "M. Nielsen and I. Chuang, Quantum Computation and Quantum Information, section 4.7", note: "The textbook treatment of Trotter formulas and simulation of quantum systems." },
+export const references: Reference[] = [
+  { label: "S. Lloyd, “Universal Quantum Simulators”, Science 273, 1073–1077 (23 August 1996)", url: "https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf", note: "Read as the copy posted on an MIT course page. Used for Feynman's 1982 conjecture as Lloyd states it, the claim that any local quantum system can be simulated, the product of short exponentials with commutator error terms that shrink with the number of slices, and the scaling: a number of steps proportional to N for N variables with a local Hamiltonian, against exponential in N classically. The equations in that copy are scanned, so no coefficient is quoted from it." },
+  { label: "H. F. Trotter, “On the product of semi-groups of operators”, Proceedings of the American Mathematical Society 10, 545–551 (1959)", url: "https://www.doi.org/10.1090/S0002-9939-1959-0108732-6", note: "Only the bibliographic page was opened. Cited as the paper the formula is named after, not for any statement in it." },
+  { label: "N. Hatano and M. Suzuki, “Finding exponential product formulas of higher orders”, arXiv:math-ph/0506007", url: "https://arxiv.org/pdf/math-ph/0506007", note: "Used for the review of the Suzuki–Trotter decomposition, the second-order correction (1/2)x²[A, B] of the plain product, the fourth-order formula S₂(sx)² S₂((1 − 4s)x) S₂(sx)² with 4s³ + (1 − 4s)³ = 0, and its reference list, which gives Suzuki's fractal decomposition papers as Phys. Lett. A 146, 319 (1990) and J. Math. Phys. 32, 400 (1991). Those two papers were not opened." },
+  { label: "D. W. Berry, G. Ahokas, R. Cleve and B. C. Sanders, “Efficient quantum algorithms for simulating sparse Hamiltonians”, arXiv:quant-ph/0508139", url: "https://ar5iv.labs.arxiv.org/html/quant-ph/0508139", note: "Used for the recursion S₂ₖ(λ) = [S₂ₖ₋₂(pₖλ)]² S₂ₖ₋₂((1 − 4pₖ)λ) [S₂ₖ₋₂(pₖλ)]² with pₖ = (4 − 4^(1/(2k−1)))⁻¹, the count of 2(m − 1)5^(k−1) + 1 exponentials per step of S₂ₖ for m terms, and the bound of 2m5^(2k)(mτ)^(1+1/2k)/ε^(1/2k) exponentials for the whole simulation." },
+  { label: "A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, “Theory of Trotter error with commutator scaling”, arXiv:1912.08854, Phys. Rev. X 11, 011020 (DOI 10.1103/PhysRevX.11.011020)", url: "https://arxiv.org/abs/1912.08854v2", note: "Used for the definition of S₂ and S₂ₖ with uₖ = 1/(4 − 4^(1/(2k−1))) (their Eq. 14), the statement that their bound depends on nested commutators of the summands, the remark that the analysis reproduces known tight bounds for first and second order, the O(‖[B, A]‖t²) error of the Lie–Trotter formula, and the statement that product formulas can nearly optimally simulate lattice systems with geometrically local interactions. The journal volume is taken from the DOI on the arXiv page." },
+  { label: "A. M. Childs, D. Maslov, Y. Nam, N. J. Ross and Y. Su, “Toward the first quantum simulation with quantum speedup”, arXiv:1711.10980", url: "https://ar5iv.arxiv.org/html/1711.10980", note: "Used for the benchmark: a Heisenberg chain with a random field along z, periodic boundary, h = 1, t = n and error 10⁻³; the result that segmented quantum signal processing beats product formulas with proven bounds by about an order of magnitude in CNOT count; that product formulas with error bounds found by simulation are cheaper still, by two to three orders of magnitude over the proven bounds, with fourth and sixth order best; and that the proven bounds are far from tight." },
+  { label: "E. Campbell, “A random compiler for fast Hamiltonian simulation”, arXiv:1811.08017", url: "https://ar5iv.arxiv.org/html/1811.08017", note: "Used for qDRIFT: H = Σ hⱼHⱼ, λ = Σ hⱼ, each gate exp(iτHⱼ) drawn with probability hⱼ/λ, τ = tλ/N, total error about 2λ²t²/N so N = 2λ²t²/ε, a gate count independent of the number of terms, and the remark that the cost grows like t² while higher-order Trotter grows roughly like t." },
+  { label: "G. H. Low and I. L. Chuang, “Optimal Hamiltonian simulation by quantum signal processing”, arXiv:1606.02685, DOI 10.1103/PhysRevLett.118.010501", url: "https://arxiv.org/abs/1606.02685", note: "Used for the query complexity O(td‖H‖max + log(1/ε)/log log(1/ε)) for a d-sparse Hamiltonian, which the abstract says matches lower bounds in all parameters." },
+  { label: "G. H. Low and I. L. Chuang, “Hamiltonian simulation by qubitization”, arXiv:1610.06546", url: "https://arxiv.org/pdf/1610.06546v2", note: "Used for H written as the projection of a unitary oracle, the linear combination of unitaries construction with total weight α, the O(αt + log(1/ε)/log log(1/ε)) query count, and the abstract's statement that only 2 additional ancilla qubits are needed." },
+  { label: "IBM Quantum documentation, qiskit.synthesis.SuzukiTrotter", url: "https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.SuzukiTrotter", note: "Used for the second-order form e^(B/2) e^A e^(B/2), the parameters order (must be even) and reps (the number of time steps), and the preserve_order option. The checks on this page ran Qiskit 2.6.3." },
+  { label: "R. P. Feynman, “Simulating physics with computers”, International Journal of Theoretical Physics (1982)", url: "/research/feynman-simulating-physics-1982", note: "Not opened for this page. The conjecture is quoted as Lloyd states it in his 1996 paper." },
 ];
+
+const CHECK_LAB = "// Run the lab's own TypeScript functions (transpiled) and print the values the guides quote.\nimport ts from \"typescript\";\nimport fs from \"fs\";\nconst src = fs.readFileSync(\"lib/quantum/trotter.ts\", \"utf8\");\nconst js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;\nfs.writeFileSync(\"./trotter.mjs\", js);\nconst L = await import(\"./trotter.mjs\");\nconst e = (x) => x.toExponential(3);\nconst m3 = L.buildModel(\"tfim\", 3);\nconst rs = [1, 2, 4, 8, 16, 32, 64, 128];\nconsole.log(\"Ising chain, 3 qubits, t = 1: operator-norm error\");\nconst curves = [1, 2, 4].map((o) => L.errorCurve(m3, 1, rs, o));\nrs.forEach((r, i) => console.log(`r=${r}`.padEnd(6), curves.map((c) => e(c[i])).join(\"  \")));\nconsole.log(\"lab slopes from r=4:\", [0, 1, 2].map((k) => L.slope(rs.slice(2), curves[k].slice(2), 1e-11).toFixed(3)).join(\" \"));\nconst fit = (a, b, k) => L.slope(rs.slice(a, b), curves[k].slice(a, b), 1e-11).toFixed(3);\nconsole.log(\"slopes: first r16-128\", fit(4, 8, 0), \" second r8-64\", fit(3, 7, 1), \" fourth r4-32\", fit(2, 6, 2));\nconst cn = L.opNorm(L.commutator(m3.groups[0].h, m3.groups[1].h));\nconsole.log(\"||[A,B]|| =\", cn.toFixed(6), \" 4*sqrt(2) =\", (4 * Math.SQRT2).toFixed(6));\nconsole.log(\"Bound table: t r bound actual ratio\");\nfor (const [t, r] of [[0.05, 1], [0.2, 2], [1, 1], [1, 400], [4, 400], [8, 50]]) {\n  const b = (t * t / (2 * r)) * cn, a = L.opError(m3, t, r, 1);\n  console.log(t, r, e(b), e(a), (a / b).toFixed(3));\n}\nconsole.log(\"Cost table (target: r/CNOT for orders 1,2,4)\");\nfor (const eps of [1e-1, 1e-2, 1e-3, 1e-4, 1e-6]) {\n  console.log(eps.toExponential(0), [1, 2, 4].map((o) => { const r = L.stepsForError(m3, 1, eps, o, 4096); return r ? `${r}/${L.gateCountTFIM(3, r, o).cnot}` : \"over 4096\"; }).join(\"  \"));\n}\nfor (const [id, n] of [[\"heisenberg\", 2], [\"heisenberg\", 3], [\"xxz\", 3]]) {\n  const m = L.buildModel(id, n, { delta: 0.5 });\n  console.log(id, n, \"r=8 errors:\", [1, 2, 4].map((o) => e(L.opError(m, 1, 8, o))).join(\" \"));\n}\nconst m4 = L.buildModel(\"tfim\", 4);\nconsole.log(\"Ising 4 qubits ||[A,B]|| =\", L.opNorm(L.commutator(m4.groups[0].h, m4.groups[1].h)).toFixed(6));\nconsole.log(\"p =\", (1 / (4 - Math.cbrt(4))).toFixed(6), \" 1-4p =\", (1 - 4 / (4 - Math.cbrt(4))).toFixed(6));";
+const CHECK_LAB_OUT = "Ising chain, 3 qubits, t = 1: operator-norm error\nr=1    1.438e+0  1.091e+0  2.234e-1\nr=2    6.165e-1  2.293e-1  3.885e-3\nr=4    2.867e-1  5.427e-2  2.903e-4\nr=8    1.398e-1  1.338e-2  1.896e-5\nr=16   6.926e-2  3.332e-3  1.198e-6\nr=32   3.450e-2  8.323e-4  7.505e-8\nr=64   1.722e-2  2.080e-4  4.694e-9\nr=128  8.602e-3  5.200e-5  2.934e-10\nlab slopes from r=4: -1.010 -2.005 -3.986\nslopes: first r16-128 -1.003  second r8-64 -2.002  fourth r4-32 -3.974\n||[A,B]|| = 5.656854  4*sqrt(2) = 5.656854\nBound table: t r bound actual ratio\n0.05 1 7.071e-3 7.058e-3 0.998\n0.2 2 5.657e-2 5.436e-2 0.961\n1 1 2.828e+0 1.438e+0 0.509\n1 400 7.071e-3 2.752e-3 0.389\n4 400 1.131e-1 5.927e-3 0.052\n8 50 3.620e+0 2.131e-1 0.059\nCost table (target: r/CNOT for orders 1,2,4)\n1e-1 12/48  3/16  2/44\n1e-2 111/444  10/44  2/44\n1e-3 1101/4404  30/124  3/64\n1e-4 over 4096  93/376  6/124\n1e-6 over 4096  924/3700  17/344\nheisenberg 2 r=8 errors: 1.964e-15 2.712e-15 4.549e-15\nheisenberg 3 r=8 errors: 1.518e-1 1.582e-2 2.712e-5\nxxz 3 r=8 errors: 1.678e-1 1.041e-2 1.665e-5\nIsing 4 qubits ||[A,B]|| = 8.944272\np = 0.414491  1-4p = -0.657963";
+const CHECK1 = "# Check 1: build the product formulas as Qiskit circuits (PauliEvolutionGate with\n# LieTrotter and SuzukiTrotter), compare their unitaries with exact evolution and\n# with an independent NumPy construction, and count the CNOT gates after transpiling.\nimport numpy as np, scipy.linalg as sla, qiskit\nfrom qiskit import QuantumCircuit, transpile\nfrom qiskit.circuit.library import PauliEvolutionGate\nfrom qiskit.quantum_info import SparsePauliOp, Operator\nfrom qiskit.synthesis import LieTrotter, SuzukiTrotter\n\ndef chain_terms(model, n, J=1.0, h=1.0, delta=0.5):\n    \"\"\"Groups of Pauli labels (qubit 0 leftmost, as in the lab) with coefficients.\"\"\"\n    lab = lambda d: \"\".join(d.get(q, \"I\") for q in range(n))\n    if model == \"tfim\":\n        return [[(lab({i: \"Z\", i + 1: \"Z\"}), -J) for i in range(n - 1)],\n                [(lab({i: \"X\"}), -h) for i in range(n)]]\n    c = {\"X\": J, \"Y\": J, \"Z\": J * (delta if model == \"xxz\" else 1.0)}\n    return [[(lab({i: a, i + 1: a}), c[a]) for i in range(n - 1)] for a in \"XYZ\"]\n\ndef to_op(terms):\n    # Qiskit labels are little-endian (rightmost character is qubit 0), so reverse.\n    return SparsePauliOp([l[::-1] for l, _ in terms], [c for _, c in terms])\n\ndef qiskit_U(groups, t, r, order):\n    H = sum((to_op(g) for g in groups[1:]), to_op(groups[0])).simplify()\n    terms = [to_op(g) for g in groups]\n    # Pass the groups as a list of operators so the synthesis keeps the lab's grouping.\n    synth = LieTrotter(reps=r) if order == 1 else SuzukiTrotter(order=order, reps=r)\n    qc = QuantumCircuit(H.num_qubits)\n    qc.append(PauliEvolutionGate(terms, time=t, synthesis=synth), range(H.num_qubits))\n    # decompose() applies the synthesis; Operator() of the bare gate would give the exact exponential.\n    return qc, Operator(qc.decompose()).data, H\n\ndef dense(groups):\n    return [to_op(g).to_matrix() for g in groups]\n\ndef numpy_U(mats, t, r, order):\n    tau = t / r\n    E = lambda M, s: sla.expm(-1j * M * s)\n    def s2(s):\n        U = np.eye(mats[0].shape[0], dtype=complex)\n        for M in mats: U = E(M, s / 2) @ U\n        for M in reversed(mats): U = E(M, s / 2) @ U\n        return U\n    if order == 1:\n        U = np.eye(mats[0].shape[0], dtype=complex)\n        for M in mats: U = E(M, tau) @ U\n        step = U\n    elif order == 2:\n        step = s2(tau)\n    else:\n        p = 1 / (4 - 4 ** (1 / 3)); a = s2(p * tau)\n        step = a @ a @ s2((1 - 4 * p) * tau) @ a @ a\n    return np.linalg.matrix_power(step, r)\n\nopn = lambda M: np.linalg.norm(M, 2)\nprint(\"qiskit\", qiskit.__version__)\nprint(\"model n order r | err(Qiskit) err(NumPy, A first) err(NumPy, B first) |Qiskit-NumPy|\")\nfor model, n in [(\"tfim\", 3), (\"tfim\", 4), (\"heisenberg\", 3), (\"xxz\", 3), (\"heisenberg\", 2)]:\n    g = chain_terms(model, n)\n    mats = dense(g)\n    for order in (1, 2, 4):\n        for r in (1, 8, 64):\n            qc, Uq, H = qiskit_U(g, 1.0, r, order)\n            Ue = sla.expm(-1j * H.to_matrix())\n            Un = numpy_U(mats, 1.0, r, order)\n            Ub = numpy_U(mats[::-1], 1.0, r, order)\n            print(f\"{model:10s} {n} {order} {r:3d} | {opn(Uq - Ue):.3e} {opn(Un - Ue):.3e} {opn(Ub - Ue):.3e} {opn(Uq - Un):.1e}\")\n\nprint(\"\\nCNOT counts after transpiling to cx, rz, rx, sx, Ising chain, t = 1\")\nfor n in (3, 4):\n    g = chain_terms(\"tfim\", n)\n    for order, r in [(1, 1), (1, 8), (2, 1), (2, 8), (4, 1), (4, 3)]:\n        qc, _, _ = qiskit_U(g, 1.0, r, order)\n        t0 = transpile(qc, basis_gates=[\"cx\", \"rz\", \"rx\", \"sx\", \"x\"], optimization_level=0)\n        t3 = transpile(qc, basis_gates=[\"cx\", \"rz\", \"rx\", \"sx\", \"x\"], optimization_level=3, seed_transpiler=1)\n        layersA = r if order == 1 else (r + 1 if order == 2 else 5 * r + 1)\n        print(f\"n={n} order={order} r={r}: cx level0={t0.count_ops().get('cx', 0)} level3={t3.count_ops().get('cx', 0)}  lab, layers merged: {2 * (n - 1) * layersA}\")";
+const CHECK1_OUT = "qiskit 2.6.3\nmodel n order r | err(Qiskit) err(NumPy, A first) err(NumPy, B first) |Qiskit-NumPy|\ntfim       3 1   1 | 1.438e+00 1.438e+00 1.438e+00 5.2e-16\ntfim       3 1   8 | 1.398e-01 1.398e-01 1.398e-01 2.2e-15\ntfim       3 1  64 | 1.722e-02 1.722e-02 1.722e-02 1.1e-14\ntfim       3 2   1 | 1.091e+00 1.091e+00 1.018e+00 6.6e-16\ntfim       3 2   8 | 1.338e-02 1.338e-02 1.105e-02 2.8e-15\ntfim       3 2  64 | 2.080e-04 2.080e-04 1.716e-04 1.7e-14\ntfim       3 4   1 | 2.234e-01 2.234e-01 2.111e-01 1.3e-15\ntfim       3 4   8 | 1.896e-05 1.896e-05 1.431e-05 6.2e-15\ntfim       3 4  64 | 4.694e-09 4.694e-09 3.559e-09 9.7e-14\ntfim       4 1   1 | 1.845e+00 1.845e+00 1.845e+00 8.6e-16\ntfim       4 1   8 | 1.741e-01 1.741e-01 1.741e-01 3.7e-15\ntfim       4 1  64 | 2.159e-02 2.159e-02 2.159e-02 2.3e-14\ntfim       4 2   1 | 1.534e+00 1.534e+00 1.387e+00 7.5e-16\ntfim       4 2   8 | 1.790e-02 1.790e-02 1.624e-02 5.3e-15\ntfim       4 2  64 | 2.778e-04 2.778e-04 2.519e-04 2.2e-14\ntfim       4 4   1 | 3.092e-01 3.092e-01 2.897e-01 1.7e-15\ntfim       4 4   8 | 3.235e-05 3.235e-05 2.808e-05 1.2e-14\ntfim       4 4  64 | 7.983e-09 7.983e-09 6.921e-09 1.1e-13\nheisenberg 3 1   1 | 1.758e+00 1.758e+00 1.758e+00 6.6e-16\nheisenberg 3 1   8 | 1.518e-01 1.518e-01 1.518e-01 2.8e-15\nheisenberg 3 1  64 | 1.831e-02 1.831e-02 1.831e-02 1.4e-14\nheisenberg 3 2   1 | 1.197e+00 1.197e+00 1.197e+00 4.5e-16\nheisenberg 3 2   8 | 1.582e-02 1.582e-02 1.582e-02 4.4e-15\nheisenberg 3 2  64 | 2.461e-04 2.461e-04 2.461e-04 5.1e-14\nheisenberg 3 4   1 | 2.842e-01 2.842e-01 2.842e-01 1.5e-15\nheisenberg 3 4   8 | 2.712e-05 2.712e-05 2.712e-05 1.1e-14\nheisenberg 3 4  64 | 6.825e-09 6.825e-09 6.825e-09 1.7e-13\nxxz        3 1   1 | 1.628e+00 1.628e+00 1.628e+00 6.4e-16\nxxz        3 1   8 | 1.678e-01 1.678e-01 1.678e-01 3.0e-15\nxxz        3 1  64 | 2.073e-02 2.073e-02 2.073e-02 9.2e-15\nxxz        3 2   1 | 9.147e-01 9.147e-01 8.825e-01 5.3e-16\nxxz        3 2   8 | 1.041e-02 1.041e-02 1.158e-02 4.9e-15\nxxz        3 2  64 | 1.617e-04 1.617e-04 1.805e-04 4.9e-14\nxxz        3 4   1 | 1.278e-01 1.278e-01 1.396e-01 1.4e-15\nxxz        3 4   8 | 1.665e-05 1.665e-05 1.055e-05 1.1e-14\nxxz        3 4  64 | 4.076e-09 4.076e-09 2.605e-09 1.4e-13\nheisenberg 2 1   1 | 3.403e-16 4.606e-16 4.242e-16 3.8e-16\nheisenberg 2 1   8 | 1.232e-15 1.024e-15 1.037e-15 7.6e-16\nheisenberg 2 1  64 | 6.048e-15 6.537e-15 3.385e-15 4.0e-15\nheisenberg 2 2   1 | 3.403e-16 5.973e-16 3.651e-16 4.1e-16\nheisenberg 2 2   8 | 1.734e-15 1.971e-15 2.059e-15 3.4e-16\nheisenberg 2 2  64 | 1.605e-14 1.675e-14 2.072e-14 3.1e-15\nheisenberg 2 4   1 | 4.074e-16 5.761e-16 6.006e-16 7.6e-16\nheisenberg 2 4   8 | 1.427e-15 3.802e-15 5.579e-15 2.4e-15\nheisenberg 2 4  64 | 4.064e-14 5.791e-14 6.542e-14 2.1e-14\n\nCNOT counts after transpiling to cx, rz, rx, sx, Ising chain, t = 1\nn=3 order=1 r=1: cx level0=4 level3=4  lab, layers merged: 4\nn=3 order=1 r=8: cx level0=32 level3=32  lab, layers merged: 32\nn=3 order=2 r=1: cx level0=8 level3=8  lab, layers merged: 8\nn=3 order=2 r=8: cx level0=64 level3=64  lab, layers merged: 36\nn=3 order=4 r=1: cx level0=40 level3=40  lab, layers merged: 24\nn=3 order=4 r=3: cx level0=120 level3=120  lab, layers merged: 64\nn=4 order=1 r=1: cx level0=6 level3=6  lab, layers merged: 6\nn=4 order=1 r=8: cx level0=48 level3=48  lab, layers merged: 48\nn=4 order=2 r=1: cx level0=12 level3=12  lab, layers merged: 12\nn=4 order=2 r=8: cx level0=96 level3=96  lab, layers merged: 54\nn=4 order=4 r=1: cx level0=60 level3=60  lab, layers merged: 36\nn=4 order=4 r=3: cx level0=180 level3=180  lab, layers merged: 96";
+const CHECK2 = "# Check 2: build the Ising-chain product formulas gate by gate, with neighbouring\n# half layers of ZZ merged, as the lab's gate count assumes. Compare each circuit's\n# unitary with the unmerged formula and count CNOT gates.\nimport numpy as np, scipy.linalg as sla\nfrom qiskit import QuantumCircuit\nfrom qiskit.quantum_info import Operator, SparsePauliOp\n\ndef H_groups(n, J=1.0, h=1.0):\n    # little-endian labels: character k from the right is qubit k\n    zz = SparsePauliOp([\"I\" * (n - i - 2) + \"ZZ\" + \"I\" * i for i in range(n - 1)], [-J] * (n - 1))\n    x = SparsePauliOp([\"I\" * (n - i - 1) + \"X\" + \"I\" * i for i in range(n)], [-h] * n)\n    return zz.to_matrix(), x.to_matrix()\n\ndef zz_layer(qc, n, J, s):\n    # exp(-i s (-J) Z_i Z_{i+1}) = exp(+i J s Z Z): CNOT, Rz(-2 J s) on the target, CNOT\n    for i in range(n - 1):\n        qc.cx(i, i + 1); qc.rz(-2 * J * s, i + 1); qc.cx(i, i + 1)\n\ndef x_layer(qc, n, h, s):\n    for i in range(n):\n        qc.rx(-2 * h * s, i)          # exp(-i s (-h) X) = Rx(-2 h s)\n\ndef merged_circuit(n, t, r, order, J=1.0, h=1.0):\n    \"\"\"Sequence of (kind, time) layers in circuit order, neighbouring ZZ layers merged.\"\"\"\n    tau = t / r\n    if order == 1:\n        seq = [(\"A\", tau), (\"B\", tau)] * r\n    else:\n        if order == 2:\n            steps = [tau] * r\n        else:\n            p = 1 / (4 - 4 ** (1 / 3))\n            steps = [s for _ in range(r) for s in (p * tau, p * tau, (1 - 4 * p) * tau, p * tau, p * tau)]\n        seq = []\n        for s in steps:\n            seq += [(\"A\", s / 2), (\"B\", s), (\"A\", s / 2)]\n    merged = []\n    for kind, s in seq:\n        if merged and merged[-1][0] == kind == \"A\":\n            merged[-1] = (\"A\", merged[-1][1] + s)\n        else:\n            merged.append((kind, s))\n    qc = QuantumCircuit(n)\n    for kind, s in merged:\n        (zz_layer if kind == \"A\" else x_layer)(qc, n, J if kind == \"A\" else h, s)\n    return qc, sum(1 for k, _ in merged if k == \"A\"), sum(1 for k, _ in merged if k == \"B\")\n\ndef formula(A, B, t, r, order):\n    E = lambda M, s: sla.expm(-1j * M * s)\n    S2 = lambda s: E(A, s / 2) @ E(B, s) @ E(A, s / 2)      # rightmost acts first\n    tau = t / r\n    if order == 1: step = E(B, tau) @ E(A, tau)\n    elif order == 2: step = S2(tau)\n    else:\n        p = 1 / (4 - 4 ** (1 / 3)); a = S2(p * tau)\n        step = a @ a @ S2((1 - 4 * p) * tau) @ a @ a\n    return np.linalg.matrix_power(step, r)\n\nprint(\"n order r | ZZ layers  X layers  CNOT  lab 2(n-1)x(layers)  ||circuit - formula||  ||circuit - exact||\")\nfor n in (3, 4):\n    A, B = H_groups(n)\n    Uex = sla.expm(-1j * (A + B))\n    for order, r in [(1, 8), (2, 1), (2, 8), (2, 30), (4, 1), (4, 3), (4, 17)]:\n        qc, la, lb = merged_circuit(n, 1.0, r, order)\n        U = Operator(qc).data\n        lab_layers = r if order == 1 else (r + 1 if order == 2 else 5 * r + 1)\n        print(f\"{n} {order} {r:3d} | {la:4d} {lb:4d} {qc.count_ops().get('cx', 0):6d} {2 * (n - 1) * lab_layers:6d}   \"\n              f\"{np.linalg.norm(U - formula(A, B, 1.0, r, order), 2):.1e}   {np.linalg.norm(U - Uex, 2):.3e}\")";
+const CHECK2_OUT = "n order r | ZZ layers  X layers  CNOT  lab 2(n-1)x(layers)  ||circuit - formula||  ||circuit - exact||\n3 1   8 |    8    8     32     32   2.2e-15   1.398e-01\n3 2   1 |    2    1      8      8   5.7e-16   1.091e+00\n3 2   8 |    9    8     36     36   2.5e-15   1.338e-02\n3 2  30 |   31   30    124    124   7.3e-15   9.470e-04\n3 4   1 |    6    5     24     24   1.3e-15   2.234e-01\n3 4   3 |   16   15     64     64   2.8e-15   8.763e-04\n3 4  17 |   86   85    344    344   5.1e-15   9.401e-07\n4 1   8 |    8    8     48     48   4.1e-15   1.741e-01\n4 2   1 |    2    1     12     12   9.3e-16   1.534e+00\n4 2   8 |    9    8     54     54   4.4e-15   1.790e-02\n4 2  30 |   31   30    186    186   1.0e-14   1.265e-03\n4 4   1 |    6    5     36     36   2.0e-15   3.092e-01\n4 4   3 |   16   15     96     96   3.5e-15   1.546e-03\n4 4  17 |   86   85    516    516   8.9e-15   1.600e-06";
+const CHECK3 = "# Check 3: (a) test the first-order bound t^2/(2r)\u00b7||[A,B]|| on many random (t, r)\n# for the Ising chain; (b) the effect of swapping the order of the groups;\n# (c) how the commutator norm and the error grow with chain length, n = 2 to 8.\nimport numpy as np, scipy.linalg as sla\nfrom functools import reduce\nI2 = np.eye(2); X = np.array([[0, 1], [1, 0]]); Z = np.diag([1.0, -1.0])\ndef op(n, d): return reduce(np.kron, [d.get(q, I2) for q in range(n)])\ndef tfim(n, J=1.0, h=1.0):\n    A = sum(-J * op(n, {i: Z, i + 1: Z}) for i in range(n - 1))\n    B = sum(-h * op(n, {i: X}) for i in range(n))\n    return A, B\nE = lambda M, s: sla.expm(-1j * M * s)\nnrm = lambda M: np.linalg.norm(M, 2)\ndef err(A, B, t, r, order):\n    tau = t / r\n    step = E(B, tau) @ E(A, tau) if order == 1 else E(A, tau / 2) @ E(B, tau) @ E(A, tau / 2)\n    return nrm(np.linalg.matrix_power(step, r) - E(A + B, t))\n\nrng = np.random.default_rng(2026)\nfor n in (3, 4, 5):\n    A, B = tfim(n); c = nrm(A @ B - B @ A)\n    worst = 0\n    for _ in range(300):\n        t = rng.uniform(0.01, 6); r = int(rng.integers(1, 200))\n        worst = max(worst, err(A, B, t, r, 1) / (t * t / (2 * r) * c))\n    print(f\"n={n}: ||[A,B]|| = {c:.4f}, largest actual/bound over 300 random (t, r): {worst:.4f}\")\n\nprint(\"\\nSwapping the order of the two groups (Ising, n = 3, t = 1): error with ZZ first / X first\")\nA, B = tfim(3)\nfor order in (1, 2):\n    for r in (1, 8, 64):\n        print(f\"order {order} r={r:3d}: {err(A, B, 1, r, order):.4e} / {err(B, A, 1, r, order):.4e}\")\n\nprint(\"\\nChain length: n, ||[A,B]||, ||[A,B]||/(n-1), first-order error and second-order error at t = 1, r = 8\")\nfor n in range(2, 9):\n    A, B = tfim(n); c = nrm(A @ B - B @ A)\n    print(f\"n={n}: {c:.4f}  {c / (n - 1):.4f}  {err(A, B, 1, 8, 1):.4e}  {err(A, B, 1, 8, 2):.4e}\")";
+const CHECK3_OUT = "n=3: ||[A,B]|| = 5.6569, largest actual/bound over 300 random (t, r): 0.9976\nn=4: ||[A,B]|| = 8.9443, largest actual/bound over 300 random (t, r): 0.9986\nn=5: ||[A,B]|| = 10.9282, largest actual/bound over 300 random (t, r): 0.9951\n\nSwapping the order of the two groups (Ising, n = 3, t = 1): error with ZZ first / X first\norder 1 r=  1: 1.4383e+00 / 1.4383e+00\norder 1 r=  8: 1.3980e-01 / 1.3980e-01\norder 1 r= 64: 1.7221e-02 / 1.7221e-02\norder 2 r=  1: 1.0912e+00 / 1.0181e+00\norder 2 r=  8: 1.3376e-02 / 1.1048e-02\norder 2 r= 64: 2.0802e-04 / 1.7160e-04\n\nChain length: n, ||[A,B]||, ||[A,B]||/(n-1), first-order error and second-order error at t = 1, r = 8\nn=2: 4.0000  4.0000  8.8707e-02  8.7883e-03\nn=3: 5.6569  2.8284  1.3980e-01  1.3376e-02\nn=4: 8.9443  2.9814  1.7408e-01  1.7895e-02\nn=5: 10.9282  2.7321  2.2281e-01  2.3905e-02\nn=6: 13.9758  2.7952  2.8360e-01  2.9226e-02\nn=7: 16.1094  2.6849  3.2304e-01  3.4606e-02\nn=8: 19.0351  2.7193  3.6335e-01  4.0015e-02";
 
 export const guides: TrotterGuide[] = [
   {
@@ -49,7 +64,7 @@ export const guides: TrotterGuide[] = [
       {
         h: "Why it matters",
         p: [
-          "Richard Feynman raised the idea in 1982: a classical computer storing a quantum state needs memory that doubles with every particle, but a quantum computer can hold it directly. Seth Lloyd showed in 1996 that for Hamiltonians built from local interactions, the circuit can be made efficient. This remains the cleanest example of a task where quantum computers are expected to have an advantage over classical ones, and it is the basis for proposals in chemistry and materials science.",
+          "Seth Lloyd's 1996 paper in Science starts from Feynman's 1982 conjecture that quantum computers might simulate other quantum systems more efficiently than classical computers, and shows that the conjecture holds for local quantum systems. Simulating N variables with a local Hamiltonian takes a number of steps proportional to N on a quantum computer, where Lloyd says a classical computer needs a number exponential in N. This remains the cleanest example of a task where quantum computers are expected to have an advantage over classical ones, and it is the basis for proposals in chemistry and materials science.",
           "The claim that the advantage will be practical is a separate matter. It depends on the exact molecule or material, on the size of the circuit after error correction, and on the quality of classical methods, which keep improving. See the hype-cycle pages on this site for a sober view. The lab here deals only with the mathematics of the circuit and its error.",
         ],
       },
@@ -71,7 +86,7 @@ export const guides: TrotterGuide[] = [
       {
         h: "What the lab does",
         p: [
-          "The lab simulates small chains of 2 to 4 spins exactly, with a full matrix, so it can compute the true evolution and the product-formula evolution side by side and measure the difference. This is only possible because the systems are small. For 40 spins the full matrix would have more entries than there are atoms in a grain of sand, which is the very reason a quantum computer is wanted.",
+          "The lab simulates small chains of 2 to 4 spins exactly, with a full matrix, so it can compute the true evolution and the product-formula evolution side by side and measure the difference. This is only possible because the systems are small. For 40 spins the full matrix would have 2^80, about 1.2 × 10^24, entries, which is the very reason a quantum computer is wanted.",
         ],
         callout: "Hamiltonian simulation is a circuit design problem with a measurable error. The lab measures that error exactly, on systems small enough to check.",
       },
@@ -84,7 +99,7 @@ export const guides: TrotterGuide[] = [
     faq: [
       { q: "Is Hamiltonian simulation the same as simulating a quantum computer on a classical one?", a: "No. It is the reverse: using a quantum circuit to imitate the time evolution of some other quantum system." },
       { q: "Why not just write the whole unitary as gates?", a: "For n spins the unitary has 2 to the power n rows, and a generic one needs exponentially many gates. Physical Hamiltonians have structure that allows a short circuit." },
-      { q: "Who first showed it is efficient?", a: "Lloyd, in 1996, for local Hamiltonians. Feynman had proposed the idea in 1982 without a method." },
+      { q: "Who first showed it is efficient?", a: "Lloyd, in a 1996 paper in Science, for local Hamiltonians. That paper credits Feynman with the 1982 conjecture." },
     ],
     related: ["trotter-formula-from-scratch", "simulating-ising-and-heisenberg-chains", "beyond-trotter-other-simulation-methods"],
   },
@@ -126,7 +141,7 @@ export const guides: TrotterGuide[] = [
       {
         h: "Checking the bound against the lab",
         p: [
-          "The table compares the bound with the actual first-order error for the 3-qubit transverse-field Ising chain, where ‖[A, B]‖ = 5.657. For a tiny evolution, t = 0.05 in one step, the ratio is 0.998, so the bound is essentially exact. For t = 1 and r = 400 the actual error is 0.39 of the bound. For t = 4 it is 0.05 of the bound.",
+          "The table compares the bound with the actual first-order error for the 3-qubit transverse-field Ising chain, where ‖[A, B]‖ = 5.657. For a tiny evolution, t = 0.05 in one step, the ratio is 0.998, so the bound is essentially exact. For t = 1 and r = 400 the actual error is 0.39 of the bound. For t = 4 it is 0.05 of the bound. Over 300 random choices of t and r on chains of 3, 4 and 5 spins, the actual error never went above 0.999 of the bound, as the check guide shows.",
         ],
         table: "bound",
       },
@@ -146,7 +161,7 @@ export const guides: TrotterGuide[] = [
     faq: [
       { q: "Why is the commutator what matters?", a: "If A and B commute the product formula is exact. The commutator measures exactly how far the two operators are from commuting." },
       { q: "Is the bound the real error?", a: "It is an upper bound. It is almost exact for very short evolutions and can be loose by a factor of 20 at long times." },
-      { q: "What is the name of the formula?", a: "The Lie–Trotter product formula, after Sophus Lie and Hale Trotter. The version for quantum simulation is credited to Lloyd (1996)." },
+      { q: "What is the name of the formula?", a: "It is usually called the Lie–Trotter formula. H. F. Trotter's 1959 paper on products of semigroups is the standard reference for the operator version, and Lloyd's 1996 paper applied the idea to quantum simulation." },
     ],
     related: ["what-is-hamiltonian-simulation", "second-and-fourth-order-formulas", "how-trotter-error-scales"],
   },
@@ -174,13 +189,14 @@ export const guides: TrotterGuide[] = [
       {
         h: "Suzuki’s recursion to higher order",
         p: [
-          "Masuo Suzuki found a way to build a formula of order 2k + 2 out of one of order 2k, by combining five copies with carefully chosen step sizes. For the fourth-order formula, take the second-order step S₂ and form:",
+          "Masuo Suzuki found, in papers of 1990 and 1991 that Hatano and Suzuki review, a way to build a formula of order 2k + 2 out of one of order 2k, by combining five copies with carefully chosen step sizes. For the fourth-order formula, take the second-order step S₂ and form:",
         ],
         formula: ["S₄(τ)  =  S₂(pτ) · S₂(pτ) · S₂((1 − 4p)τ) · S₂(pτ) · S₂(pτ),   p = 1 / (4 − 4^(1/3))"],
         list: [
           "The five step sizes sum to τ: four of size pτ ≈ 0.4145τ and one of size (1 − 4p)τ ≈ −0.6580τ.",
           "The middle factor has a negative step size. It runs that piece of the evolution backwards in time. On a quantum computer a backwards step costs the same as a forward one, because it is just the inverse circuit.",
-          "The choice of p makes the second-order error terms cancel, leaving an error of order τ⁵ per step and t⁵/r⁴ in total.",
+          "The choice of p makes the second-order error terms cancel, leaving an error of order τ⁵ per step and t⁵/r⁴ in total. Hatano and Suzuki write the condition as 4p³ + (1 − 4p)³ = 0, and its real solution is p = 1/(4 − 4^(1/3)).",
+          "The general rule, as Childs and coauthors write it, is S₂ₖ(t) = S₂ₖ₋₂(uₖt)² S₂ₖ₋₂((1 − 4uₖ)t) S₂ₖ₋₂(uₖt)² with uₖ = 1/(4 − 4^(1/(2k−1))). Berry, Ahokas, Cleve and Sanders count the exponentials after merging: 2(m − 1)5^(k−1) + 1 per step for m groups. For two groups and fourth order that is 11, exactly the 6 ZZ layers and 5 X layers of the lab's count for one step.",
         ],
       },
       {
@@ -241,7 +257,7 @@ export const guides: TrotterGuide[] = [
         h: "Where commutators enter",
         p: [
           "The constant C is built from commutators. For first order it is governed by ‖[A, B]‖. For second order it involves nested commutators such as [A, [A, B]] and [B, [A, B]], and for fourth order, commutators nested four deep. A Hamiltonian whose groups nearly commute has a small C, so the formula is accurate with few steps. A Hamiltonian with strongly non-commuting groups has a large C.",
-          "Recent theory, such as the commutator-scaling analysis by Childs and co-authors, shows that for local Hamiltonians the error depends on these nested commutators in a way that is much better than naive bounds suggest. This page cites that work from memory and does not reproduce it. The practical lesson is simple: the cost of a simulation is set by how badly the pieces fail to commute, not by how many there are.",
+          "The 2021 analysis by Childs, Su, Tran, Wiebe and Zhu gives, in their words, a new bound on the Trotter error that depends on nested commutators of the operator summands. It reproduces the known tight bounds for first and second order, and they state that product formulas can nearly optimally simulate lattice systems with geometrically local interactions. This page does not reproduce their proofs. The practical lesson is simple: the cost of a simulation is set by how badly the pieces fail to commute, not by how many there are.",
         ],
       },
       {
@@ -283,7 +299,7 @@ export const guides: TrotterGuide[] = [
           "Second order, r steps, with neighbouring half layers merged: r + 1 layers of ZZ and r layers of X.",
           "Fourth order, r steps, with merging: 5r + 1 layers of ZZ and 5r layers of X, because each step is five second-order steps.",
         ],
-        p: ["These counts are this page’s own accounting. A real compiler might find further savings, and hardware connectivity might add swap gates."],
+        p: ["These counts are this page’s own accounting. A circuit built gate by gate in Qiskit with the half layers merged has exactly these CNOT counts and the same unitary as the formula, to 10⁻¹⁴. Qiskit's own SuzukiTrotter synthesis does not merge the half layers, even after transpiling at the highest optimisation level, so it uses 64 CNOT gates where the merged circuit uses 36, for second order at r = 8 on 3 spins. Hardware connectivity might add swap gates."],
       },
       {
         h: "The result for a 3-qubit Ising chain",
@@ -362,6 +378,7 @@ export const guides: TrotterGuide[] = [
         h: "How the numbers scale with chain length",
         p: [
           "For a chain of n spins, the number of terms grows linearly with n, but the commutator between the ZZ group and the X group grows with the number of bonds that meet a field term, which is also linear in n. The lab stops at 4 spins because the exact matrix has 16 × 16 entries and the browser must exponentiate several of them for each point on a plot. For large chains the exact method fails, and the check has to come from smaller systems or from the theory.",
+          "Python can go a little further than the browser. For 2 to 8 spins at J = h = 1, the check guide finds ‖[A, B]‖ = 4.00, 5.66, 8.94, 10.93, 13.98, 16.11 and 19.04, about 2.7 per bond once the chain has a few bonds. The first-order error at t = 1 and r = 8 grows from 0.089 to 0.363 and the second-order error from 0.0088 to 0.040, close to linearly in the chain length.",
         ],
         callout: "The decomposition into groups is a design choice. Fewer groups and groups that nearly commute both reduce the Trotter error.",
       },
@@ -387,19 +404,19 @@ export const guides: TrotterGuide[] = [
       {
         h: "Why look further",
         p: [
-          "A product formula of order p needs a number of steps that grows like (1/ε)^(1/p) for target error ε. A fourth-order formula needs about the fourth root of the inverse error. That is a polynomial dependence on the accuracy. The methods below achieve a cost that grows only with the logarithm of the inverse error, which matters when the accuracy needed is high. The statements in this guide are results from the literature, written from memory with references listed, and it is worth reading the original papers for conditions and constants.",
+          "A product formula of order p needs a number of steps that grows like (1/ε)^(1/p) for target error ε. A fourth-order formula needs about the fourth root of the inverse error. That is a polynomial dependence on the accuracy. The methods below achieve a cost that grows only with the logarithm of the inverse error, which matters when the accuracy needed is high. The statements below come from the papers in the source list, which were opened for this page. The papers give the exact conditions and constants.",
         ],
       },
       {
         h: "Random sampling: qDRIFT",
         p: [
-          "Campbell’s qDRIFT method, from 2019, picks the terms of the Hamiltonian at random, with probabilities in proportion to their strengths, and applies a short evolution for each pick. It uses no extra qubits and the circuit is very simple. The error depends on the sum of the strengths of all the terms and not on how well they commute, which makes it attractive for Hamiltonians with a huge number of terms, such as those from chemistry. The price is that the error shrinks only like one over the number of steps, a slope of −1 like the first-order formula, so it is not suited to very high accuracy.",
+          "Campbell’s qDRIFT method writes H = Σ hⱼHⱼ with λ = Σ hⱼ, picks term j with probability hⱼ/λ, and applies a short evolution of fixed length τ = tλ/N for each pick. It uses no extra qubits and the circuit is very simple. The total error is about 2λ²t²/N, so N = 2λ²t²/ε gates are enough, and the paper stresses that this count does not depend on the number of terms. That makes it attractive for Hamiltonians with a huge number of terms, such as those from chemistry. The price is that the error shrinks only like one over the number of gates, a slope of −1 like the first-order formula, and the paper notes that its cost grows like t² where higher-order Trotter grows roughly like t, so the advantage shrinks for long simulations.",
         ],
       },
       {
         h: "Linear combinations and qubitization",
         p: [
-          "Another family writes the Hamiltonian as a linear combination of unitary operators and builds a circuit that applies it using extra helper qubits. A construction called qubitization turns this into a walk-like operator whose eigenvalues are simple functions of the eigenvalues of H. The evolution operator exp(−iHt) can then be built from it with a cost that grows additively in the time and in the logarithm of 1/ε. Low and Chuang’s 2017 paper on optimal Hamiltonian simulation showed this scaling with quantum signal processing.",
+          "Another family writes the Hamiltonian as a linear combination of unitary operators and builds a circuit that applies it using extra helper qubits. A construction called qubitization turns this into a walk-like operator whose eigenvalues are simple functions of the eigenvalues of H. The evolution operator exp(−iHt) can then be built from it with a cost that grows additively in the time and in the logarithm of 1/ε. Low and Chuang’s quantum signal processing paper gives O(td‖H‖max + log(1/ε)/log log(1/ε)) queries for a d-sparse Hamiltonian, which its abstract says matches the lower bounds in all parameters. Their qubitization paper gives O(αt + log(1/ε)/log log(1/ε)) queries for H written as a combination of unitaries with total weight α, using only 2 extra ancilla qubits.",
           "The cost is more qubits, a more complicated circuit, and a prefactor that depends on the sum of the coefficients of the Hamiltonian. For a modest accuracy on a small system, a well-tuned second-order Trotter circuit can be shorter than these methods in practice. The crossover depends on the system, and one should not assume that the better asymptotic scaling gives the smaller circuit.",
         ],
       },
@@ -408,7 +425,7 @@ export const guides: TrotterGuide[] = [
         list: [
           "The lab measures the Trotter family directly and exactly, so you can see its constants on small systems.",
           "It does not simulate qDRIFT or qubitization. Their advantages show up at accuracies and sizes the lab does not reach.",
-          "The honest comparison among methods needs the full gate counts, including error correction overhead. Published resource estimates for chemistry compare them, and I would read those papers and not trust a rule of thumb.",
+          "The honest comparison among methods needs full gate counts. Childs, Maslov, Nam, Ross and Su compiled complete circuits for a Heisenberg chain with a random field, t equal to the number of spins and error 10⁻³. Among methods with proven error bounds, segmented quantum signal processing used about ten times fewer CNOT gates than product formulas. Product formulas with error estimated by simulation, as in this lab, came out cheapest of all, with fourth and sixth order the best.",
         ],
         callout: "Product formulas are the simplest method and the easiest to check. Methods with better scaling exist, and they cost more in complexity.",
       },
@@ -442,7 +459,7 @@ export const guides: TrotterGuide[] = [
         p: [
           "The code builds the two groups with Kronecker products, gets the exact evolution from an eigendecomposition, forms the first- and second-order steps, raises them to the r-th power, and measures the difference in the operator norm. Everything uses plain NumPy.",
         ],
-        code: `import numpy as np
+        code: [{ title: "trotter_check.py", code: `import numpy as np
 
 I = np.eye(2); X = np.array([[0, 1], [1, 0]]); Z = np.diag([1, -1])
 
@@ -478,8 +495,8 @@ for r in (1, 8, 64):
     print(f"r={r:3d}  first {e1:.3e}  second {e2:.3e}")
 comm = A @ B - B @ A
 print("||[A,B]|| =", round(float(np.linalg.norm(comm, 2)), 4))
-print("bound t^2/(2r)||[A,B]|| at r=8:", f"{t**2 / (2 * 8) * np.linalg.norm(comm, 2):.3e}")`,
-        callout: "This script was run before publishing. Output: r=1 first 1.438e+00 second 1.091e+00; r=8 first 1.398e-01 second 1.338e-02; r=64 first 1.722e-02 second 2.080e-04; ‖[A,B]‖ = 5.6569; bound at r=8 is 3.536e-01. The lab’s Error against steps tab gives the same numbers for the Ising chain, 3 qubits, t = 1.",
+print("bound t^2/(2r)||[A,B]|| at r=8:", f"{t**2 / (2 * 8) * np.linalg.norm(comm, 2):.3e}")` }],
+        callout: "This script was run again on 15 December 2026 with NumPy 2.5.3. Output: r=1 first 1.438e+00 second 1.091e+00; r=8 first 1.398e-01 second 1.338e-02; r=64 first 1.722e-02 second 2.080e-04; ‖[A,B]‖ = 5.6569; bound at r=8 is 3.536e-01. The lab’s Error against steps tab gives the same numbers for the Ising chain, 3 qubits, t = 1.",
       },
       {
         h: "What to check in the output",
@@ -493,7 +510,7 @@ print("bound t^2/(2r)||[A,B]|| at r=8:", f"{t**2 / (2 * 8) * np.linalg.norm(comm
       {
         h: "Common mistakes",
         list: [
-          "Applying the factors in the wrong order. The order of A and B matters for first order. Reversing it gives a different, equally accurate formula with a different error.",
+          "Expecting the order of the groups not to matter. For the first-order formula on these chains, swapping A and B gives exactly the same operator-norm error, because the matrices are real and symmetric. For second order it does not: on the 3-spin Ising chain at r = 8 the error is 1.34e-2 with ZZ outside and 1.10e-2 with X outside. Pick one order and use it everywhere.",
           "Using np.exp on the matrix. That exponentiates each entry separately, not the matrix. Use an eigendecomposition or scipy.linalg.expm.",
           "Forgetting the minus sign and the imaginary unit in exp(−iHt). Without them the matrix is not unitary and its norm grows.",
           "Measuring the error with a different norm. The lab uses the largest singular value of the difference, which is np.linalg.norm(…, 2). The Frobenius norm is larger.",
@@ -514,6 +531,167 @@ print("bound t^2/(2r)||[A,B]|| at r=8:", f"{t**2 / (2 * 8) * np.linalg.norm(comm
       { q: "Does this scale?", a: "No. The matrices have 2 to the power n rows, so the method works for roughly a dozen or so spins on a laptop and fails after that. That is the reason a quantum computer is wanted." },
       { q: "Why the operator 2-norm?", a: "It is the worst-case error over all input states, the standard measure in the theory of simulation." },
     ],
-    related: ["trotter-formula-from-scratch", "how-trotter-error-scales", "simulating-ising-and-heisenberg-chains"],
+    related: ["trotter-formula-from-scratch", "check-the-hamiltonian-simulation-lab", "simulating-ising-and-heisenberg-chains"],
+  },
+
+  {
+    slug: "check-the-hamiltonian-simulation-lab",
+    title: "Check the Hamiltonian simulation lab in Python and Qiskit",
+    summary: "Four checks with their real output: the lab's own functions, the product formulas built by Qiskit's PauliEvolutionGate, a gate-by-gate circuit with merged layers that confirms the CNOT counts, and tests of the error bound, the order of the groups and longer chains.",
+    minutes: 11,
+    sections: [
+      {
+        h: "What is checked",
+        p: [
+          "Every number in the other guides that is said to be measured comes from one of the four outputs below. They were run on 15 December 2026 with Qiskit 2.6.3, NumPy 2.5.3, SciPy and Node 22. The lab computes everything in the browser with its own matrix code, so the useful checks are the ones that compute the same quantities a different way: Qiskit's circuit synthesis, SciPy's matrix exponential, and a circuit made of real gates.",
+        ],
+      },
+      {
+        h: "Check 0: the lab's own functions",
+        p: [
+          "This script loads the lab's TypeScript file, lib/quantum/trotter.ts, compiles it with the TypeScript compiler and prints the tables the guides quote: the error of each order against the number of steps, the fitted slopes, the commutator norm, the bound table, the cost table and the Heisenberg cases. It confirms that the guides quote what the lab computes. It is not an independent check, which is what the next three are for.",
+          "Two small results are worth noting. The commutator norm for the 3-spin Ising chain is 5.656854, equal to 4√2 to all printed digits, and for 4 spins it is 8.944272, which is 4√5. And the slope the lab's Scaling tab fits from r = 4 onward is −1.010, −2.005 and −3.986, slightly different from the narrower fits quoted in the scaling guide.",
+        ],
+        code: [{ title: "lab.mjs (Node, run from the repository root)", code: CHECK_LAB }, { title: "Output", code: CHECK_LAB_OUT }],
+      },
+      {
+        h: "Check 1: Qiskit's product formulas",
+        p: [
+          "Qiskit builds product formulas with PauliEvolutionGate and a synthesis class: LieTrotter for first order and SuzukiTrotter for orders 2 and 4. The script passes the Hamiltonian as a list of groups, in the lab's order, so that the synthesis keeps the same grouping. One trap cost a rerun: Operator() of a circuit that still contains the PauliEvolutionGate returns the exact exponential, error 10⁻¹⁶, because the gate's matrix is defined exactly. The circuit has to be decomposed first so that the synthesis is applied.",
+          "After that, Qiskit's error equals the lab's on every line, for the Ising chain with 3 and 4 spins, the Heisenberg chain and the XXZ chain at Δ = 0.5, all three orders and r = 1, 8 and 64. The largest gap between Qiskit's unitary and the independent NumPy construction is 1.7 × 10⁻¹³. The column marked B first swaps the groups: the first-order error does not change, the second- and fourth-order errors do.",
+          "The last lines count CNOT gates. Qiskit's synthesis uses 2(n − 1) CNOT gates per ZZ layer, the same as the lab, but it does not merge the half layers of neighbouring second-order steps, even at optimisation level 3. Second order at r = 8 on 3 spins costs 64 CNOT gates in Qiskit and 36 after merging.",
+        ],
+        code: [{ title: "c1.py", code: CHECK1 }, { title: "Output", code: CHECK1_OUT }],
+      },
+      {
+        h: "Check 2: the merged circuit, gate by gate",
+        p: [
+          "This script writes the circuit the lab's cost tab assumes: each ZZ rotation as a CNOT, a Z rotation on the target and a second CNOT, each X rotation as a single gate, and neighbouring ZZ half layers added together. The unitary of every circuit matches the unmerged formula to 10⁻¹⁴, so the merge changes the gate count and nothing else. The CNOT counts equal the lab's 2(n − 1) times the number of ZZ layers on every line.",
+          "The rows with r = 30 for second order and r = 17 for fourth order are the step counts the cost table gives for errors of 10⁻³ and 10⁻⁶. Their measured errors, 9.5 × 10⁻⁴ and 9.4 × 10⁻⁷, are just under the targets, and the CNOT counts, 124 and 344, are those in the table.",
+        ],
+        code: [{ title: "c2.py", code: CHECK2 }, { title: "Output", code: CHECK2_OUT }],
+      },
+      {
+        h: "Check 3: the bound, the order of the groups, longer chains",
+        p: [
+          "The first part draws 300 random pairs of time t between 0.01 and 6 and steps r between 1 and 199 for Ising chains of 3, 4 and 5 spins, and compares the first-order error with t²/(2r)·‖[A, B]‖. The largest ratio is 0.9986, so the bound held in every case, and it is nearly reached for short steps. Childs and coauthors state the scaling of this error as O(‖[B, A]‖t²). The factor 1/2 comes from the expansion in the Trotter guide and is consistent with these tests, which is not the same as a proof.",
+          "The second part shows the effect of the order of the groups on the 3-spin chain. First order: identical errors either way. Second order: 1.34e-2 with the ZZ group outside and 1.10e-2 with the X group outside at r = 8.",
+          "The third part runs chains of 2 to 8 spins. The commutator norm grows by about 2.7 per bond and the errors at fixed t and r grow close to linearly with the length of the chain, which is what one expects from a sum of local terms.",
+        ],
+        code: [{ title: "c3.py", code: CHECK3 }, { title: "Output", code: CHECK3_OUT }],
+      },
+      {
+        h: "What these checks do not cover",
+        list: [
+          "No noise. All errors are those of a perfect machine.",
+          "No chains longer than 8 spins, and no periodic boundary.",
+          "No circuits for qDRIFT, quantum signal processing or qubitization.",
+          "No proof of the bound. The random tests can only fail to find a counterexample.",
+        ],
+      },
+    ],
+    tryIt: [
+      { label: "Lab: Error against steps tab, Ising chain, 3 qubits, t = 1", href: "/hamiltonian-simulation-lab" },
+      { label: "Lab: Gate cost tab, target 1e-3", href: "/hamiltonian-simulation-lab" },
+      { label: "Calculator: Trotter error and step count", href: "/calculators/trotter-error-step-calculator" },
+    ],
+    faq: [
+      { q: "Does Qiskit agree with the lab?", a: "Yes, to about 10⁻¹³ in the unitary and to every printed digit in the error, for all three models and orders tested." },
+      { q: "Why did the first Qiskit run show zero error?", a: "Operator() of an undecomposed PauliEvolutionGate gives the exact exponential. Decomposing the circuit applies the product formula." },
+      { q: "Does Qiskit merge the half steps?", a: "Not in these runs, even at optimisation level 3. A hand-built circuit with merged layers uses 36 CNOT gates where Qiskit uses 64, for the same unitary up to the merge." },
+      { q: "Does the order of the groups matter?", a: "Not for the first-order error on these real symmetric Hamiltonians. It does for second and fourth order." },
+      { q: "Is the bound proven here?", a: "No. It held in 900 random tests. The analysis by Childs and coauthors gives the rigorous treatment." },
+    ],
+    related: ["simulate-hamiltonian-evolution-in-code", "how-many-steps-and-gates", "what-the-papers-say-about-hamiltonian-simulation"],
+  },
+  {
+    slug: "what-the-papers-say-about-hamiltonian-simulation",
+    title: "What the papers say about Hamiltonian simulation",
+    summary: "The sources behind this lab, in the order the ideas appeared: Trotter's product formula, Lloyd's universal simulator, Suzuki's higher orders, the cost of the recursion, the commutator theory of Trotter error, the first full gate counts, qDRIFT, quantum signal processing and qubitization.",
+    minutes: 9,
+    sections: [
+      {
+        h: "How this list was made",
+        p: [
+          "Each source below was opened for this page on 15 December 2026, through arXiv, an MIT course page or the IBM Quantum documentation, except where an entry says otherwise. Each entry says what the source states and what the lab uses from it.",
+        ],
+      },
+      {
+        h: "1959: Trotter's product formula",
+        p: [
+          "H. F. Trotter's paper “On the product of semi-groups of operators” appeared in the Proceedings of the American Mathematical Society, volume 10, pages 545 to 551. Only its bibliographic page was opened, so this page names it as the paper the formula is named after and states nothing else from it.",
+        ],
+      },
+      {
+        h: "1996: Lloyd's universal quantum simulators",
+        p: [
+          "Lloyd's paper in Science, volume 273, pages 1073 to 1077, starts from Feynman's 1982 conjecture that quantum computers might simulate other quantum systems more efficiently than classical computers, and argues that it is correct for any local quantum system. The method is the one in this lab: write the evolution as a product of short exponentials of the local terms, repeated n times, with an error made of commutator terms that shrinks as n grows. Lloyd concludes that a local system of N variables takes a number of steps proportional to N on a quantum computer and exponential in N on a classical one, and that the steps needed for accuracy ε over time t grow like t²/ε. The copy read is a scan, so no coefficient is quoted from it.",
+        ],
+      },
+      {
+        h: "1990 to 2005: Suzuki's higher orders",
+        p: [
+          "Hatano and Suzuki's review, arXiv math-ph/0506007, covers two decades of work on the Suzuki–Trotter decomposition. It shows that the plain product is correct to first order with a second-order term (1/2)x²[A, B], and builds the fourth-order formula as S₂(sx)² S₂((1 − 4s)x) S₂(sx)², with s fixed by 4s³ + (1 − 4s)³ = 0. The real solution is s = 1/(4 − 4^(1/3)) ≈ 0.4145, so the middle factor runs backwards in time. Their reference list dates the fractal decomposition to Suzuki's papers in Physics Letters A 146 (1990) and the Journal of Mathematical Physics 32 (1991), which were not opened.",
+        ],
+      },
+      {
+        h: "2005: what the recursion costs",
+        p: [
+          "Berry, Ahokas, Cleve and Sanders use the recursion with pₖ = (4 − 4^(1/(2k−1)))⁻¹ to simulate sparse Hamiltonians. They count 2(m − 1)5^(k−1) + 1 exponentials in one step of the order-2k formula for m terms, which grows by a factor of 5 with each order. Choosing the number of slices for an error ε, the whole simulation needs at most 2m5^(2k)(mτ)^(1+1/2k)/ε^(1/2k) exponentials, with τ = ‖H‖t. The exponent 1 + 1/2k is the reason higher orders get closer to linear in time, and the factor 5^(2k) is the reason they eventually stop paying.",
+        ],
+      },
+      {
+        h: "2018: the first full gate counts",
+        p: [
+          "Childs, Maslov, Nam, Ross and Su compiled explicit circuits for three simulation algorithms on a Heisenberg chain with a random field along z, periodic boundary, field strength 1, evolution time equal to the number of spins and error 10⁻³. Among the methods with proven error bounds, segmented quantum signal processing needed about an order of magnitude fewer CNOT gates than product formulas. When the product-formula error was instead estimated by simulation, as this lab does, product formulas became the cheapest, two to three orders of magnitude below their proven-bound cost, with fourth- and sixth-order formulas the best. They describe the proven bounds as far from tight.",
+        ],
+      },
+      {
+        h: "2019: qDRIFT",
+        p: [
+          "Campbell's random compiler writes H = Σ hⱼHⱼ with λ = Σ hⱼ and applies N randomly chosen gates exp(iτHⱼ), term j with probability hⱼ/λ and τ = tλ/N. The error is about 2λ²t²/N, so N = 2λ²t²/ε gates suffice, a number independent of how many terms H has. The paper notes that its cost grows like t², against roughly t for higher-order Trotter formulas.",
+        ],
+      },
+      {
+        h: "2016 to 2017: quantum signal processing and qubitization",
+        p: [
+          "Low and Chuang showed that time evolution of a d-sparse Hamiltonian can be implemented with O(td‖H‖max + log(1/ε)/log log(1/ε)) queries, which their abstract says matches lower bounds in all parameters. Their qubitization paper takes H as the projection of a unitary oracle, built for example as a linear combination of unitaries with total weight α, and needs O(αt + log(1/ε)/log log(1/ε)) queries and only 2 extra ancilla qubits. In both, the error enters through a logarithm, where for a product formula it enters through a power.",
+        ],
+      },
+      {
+        h: "2021: a theory of Trotter error",
+        p: [
+          "Childs, Su, Tran, Wiebe and Zhu give a bound on Trotter error that depends on nested commutators of the summands, without truncating the Baker–Campbell–Hausdorff series. It reproduces the known tight bounds for first and second order. They define the higher-order formulas by the same recursion, with uₖ = 1/(4 − 4^(1/(2k−1))), and state that product formulas can nearly optimally simulate lattice systems with geometrically local interactions. For the Lie–Trotter formula they write the error as O(‖[B, A]‖t²).",
+        ],
+      },
+      {
+        h: "The software: Qiskit",
+        p: [
+          "IBM's documentation for qiskit.synthesis.SuzukiTrotter gives the second-order form e^(B/2) e^A e^(B/2), says the order must be even, calls reps the number of time steps, and offers preserve_order to allow reordering terms for a shallower circuit. The check guide uses it with the lab's grouping.",
+        ],
+      },
+      {
+        h: "What the sources agree on",
+        list: [
+          "The error of a product formula comes from commutators between its groups. Groups that commute give an exact formula.",
+          "Order p gives an error that falls like 1/r^p, at a cost per step that grows by a factor of 5 per extra order of two.",
+          "Proven bounds can be loose by orders of magnitude, so simulated error estimates matter in practice.",
+          "Methods with a logarithmic dependence on 1/ε win at high accuracy. At modest accuracy and small sizes, product formulas are often cheaper.",
+        ],
+      },
+    ],
+    tryIt: [
+      { label: "Lab: Scaling of the error tab", href: "/hamiltonian-simulation-lab" },
+      { label: "Research: Lloyd, universal quantum simulators", href: "/research/lloyd-universal-quantum-simulators-1996" },
+      { label: "Research: Low and Chuang, optimal Hamiltonian simulation", href: "/research/low-chuang-optimal-hamiltonian-simulation-2017" },
+    ],
+    faq: [
+      { q: "Who showed Hamiltonian simulation is efficient?", a: "Lloyd, in his 1996 Science paper, for local quantum systems." },
+      { q: "Where does p = 1/(4 − 4^(1/3)) come from?", a: "From Suzuki's fractal decomposition. Hatano and Suzuki give the condition 4p³ + (1 − 4p)³ = 0." },
+      { q: "How fast does the cost of a higher order grow?", a: "Berry and coauthors count 2(m − 1)5^(k−1) + 1 exponentials per step of the order-2k formula, a factor of 5 per order." },
+      { q: "Are product formulas obsolete?", a: "No. In the 2018 benchmark of Childs and coauthors, product formulas with simulated error estimates used the fewest gates." },
+      { q: "What does qDRIFT's cost depend on?", a: "On λ = Σ hⱼ, t and ε, as 2λ²t²/ε, not on the number of terms." },
+    ],
+    related: ["beyond-trotter-other-simulation-methods", "second-and-fourth-order-formulas", "check-the-hamiltonian-simulation-lab"],
   },
 ];
