@@ -34,7 +34,6 @@ import { guides as lab_chemGuides } from "@/lib/content/chemGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
-import { guides as lab_groverAttackGuides } from "@/lib/content/groverAttackGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
 import { guides as lab_isingGuides } from "@/lib/content/isingGuides";
 import { guides as lab_latticeGuides } from "@/lib/content/latticeGuides";
@@ -65,7 +64,6 @@ import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
   "/entanglement-visualizer": lab_entangleGuides,
-  "/grover-attack-lab": lab_groverAttackGuides,
   "/grovers-builder": lab_groverGuides,
   "/hamiltonian-simulation-lab": lab_trotterGuides,
   "/ising-qubo-lab": lab_isingGuides,

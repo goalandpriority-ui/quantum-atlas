@@ -4,11 +4,13 @@ import { SearchTable, CipherTable, ParallelTable, KeysTable } from "@/components
 import { guides, references, GROVER_REVIEWED } from "@/lib/content/groverAttackGuides";
 import { groverBestK, groverProb, serialIterations, parallelGrover, machinesForDepth, expectedSurvivors, log2 } from "@/lib/quantum/groverattack";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Grover Attack Lab: quantum key search, toy ciphers and the real cost of the square root",
   description:
-    "Simulate Grover search and watch the success probability rise and fall, run it against a small cipher with known plaintext pairs, split the search across parallel machines, and compare AES key sizes. Honest about what an iteration costs and what a toy cannot show. 8 in-depth guides.",
+    "Simulate Grover search and watch the success probability rise and fall, run it against a small cipher with known plaintext pairs, split the search across parallel machines, and compare AES key sizes. Honest about what an iteration costs and what a toy cannot show. The full guide, Python and Qiskit checks and sources are on this page.",
   alternates: { canonical: "/grover-attack-lab" },
 };
 
@@ -16,7 +18,7 @@ const faq = [
   { q: "What does Grover's algorithm do?", a: "It finds one marked item among N in about the square root of N steps, where a classical search needs about N. Each step asks the oracle one question about all items at once." },
   { q: "Does Grover break AES?", a: "No. It halves the number of key bits of search work, so AES-128 has about 64 bits of Grover iterations and AES-256 about 128. That is a quadratic speedup, not an exponential one." },
   { q: "Why does running more iterations make it worse?", a: "Each iteration rotates the state by a fixed angle. Past the best count the state rotates beyond the marked direction, and the success probability falls. In the lab, twice the best count gives under 1 percent for one marked item." },
-  { q: "What if I do not know how many keys fit?", a: "Then the best iteration count is unknown. There are methods that try several counts, which I cite from memory, and the lab shows how a wrong guess of M changes the result." },
+  { q: "What if I do not know how many keys fit?", a: "Then the best iteration count is unknown. Boyer, Brassard, Høyer and Tapp give a method that tries random counts below a growing limit and still needs about √(N/M) iterations on average, and quantum counting can estimate M first. The lab shows how a wrong guess of M changes the result." },
   { q: "How does a key search become a marked-item search?", a: "The oracle encrypts a known plaintext with each candidate key and marks the keys whose result equals the known ciphertext." },
   { q: "How many known pairs does an attacker need?", a: "About the key length divided by the block length, rounded up. With fewer, several wrong keys also fit, and the lab measures how many." },
   { q: "Does parallelism help Grover as much as classical search?", a: "No. Splitting among 2^s machines divides each machine's depth by 2^(s/2), not 2^s, and the total number of oracle calls rises by 2^(s/2)." },
@@ -24,7 +26,7 @@ const faq = [
   { q: "Is 2^64 the cost of attacking AES-128?", a: "It is the number of Grover iterations. The cost in gates is that number times the size of the cipher circuit, and depends on error correction." },
   { q: "Should I use 256-bit keys?", a: "That is the usual conservative advice where long-term secrecy matters. It is a margin, not a statement that AES-128 is broken." },
   { q: "Does the lab simulate a real attack?", a: "No. It marks the right keys directly, uses a toy cipher with at most 14 key bits, and treats oracle depth as a slider." },
-  { q: "What about hash functions?", a: "Preimage search gets the same square-root speedup. Collision search has a different cost, and I cite a quantum algorithm for it from memory." },
+  { q: "What about hash functions?", a: "Preimage search gets the same square-root speedup. Collision search has a different cost: Brassard, Høyer and Tapp give a quantum algorithm with about the cube root of N evaluations for a two-to-one function, with a tradeoff between time and memory, and this page does not estimate its practical cost." },
 ];
 
 const terms: [string, string][] = [
@@ -93,7 +95,7 @@ export default function Page() {
         This lab lets you see the algorithm, not just the formula. Simulate the search and watch the success probability rise to near certainty and then fall again if you run too long. Attack a small cipher by marking the keys that reproduce known plaintext-ciphertext pairs, and count how many wrong keys fit. Split the search across many machines and see why it helps Grover far less than it helps brute force. Compare the key sizes of AES and a hash function, with an assumed cost for each oracle call.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        What it cannot show is the cost of attacking a real cipher. The lab marks the right keys directly instead of building the circuit, its cipher has at most 14 key bits, and its oracle depth is a slider, not a measurement. The published resource estimates for AES are the place for real figures, and I do not quote them from memory.
+        What it cannot show is the cost of attacking a real cipher. The lab marks the right keys directly instead of building the circuit, its cipher has at most 14 key bits, and its oracle depth is a slider, not a measurement. The published resource estimates for AES are the place for real figures, and the guide below quotes them from the papers, which were opened for this page.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {GROVER_REVIEWED}. New to this? Open the first tab, set 8 bits and one marked item, and drag the iteration count past 12 to watch the success probability fall. Then open the last tab and read the AES-128 line.</p>
 
@@ -115,11 +117,11 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The state-vector simulation matches the sine-squared formula to 9e-14 and an independent NumPy run.</li>
-            <li>The toy cipher was written again in Python, and four test vectors agree.</li>
-            <li>The fitting-key formula 1 + (2^k − 1) / 256^m is my own derivation under a random-function assumption, tested by measurement.</li>
-            <li>The parallel cost (pi/4) × 2^((k+s)/2) is my own arithmetic. Zalka&apos;s analysis is cited from memory.</li>
-            <li>The NIST category figures and depth limits are cited from memory.</li>
+            <li>The state-vector simulation agrees with the sine-squared formula to 2 × 10⁻¹², and Grover circuits built gate by gate in Qiskit agree to 6 × 10⁻¹⁴.</li>
+            <li>The toy cipher was written again in Python and agrees with the lab on all 5.3 million plaintext-key pairs checked.</li>
+            <li>The fitting-key formula 1 + (2^k − 1) / 256^m assumes the cipher behaves like a random function. Counts over 600 secrets per key size agree with it.</li>
+            <li>The parallel cost (π/4) × 2^((k+s)/2) follows Zalka&apos;s result that S machines gain only √S, from his paper.</li>
+            <li>The NIST categories, depth limits and AES costs are quoted from the NIST page and the papers, all opened for this page.</li>
             <li>No circuit for AES, no error correction, no hash collision algorithm, and no claim about any real attack time.</li>
           </ul>
         </div>
@@ -144,23 +146,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. The cipher table averages over a handful of secrets and carries sampling error.</p>
-        <div className="space-y-6"><SearchTable /><CipherTable /><ParallelTable /><KeysTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/grover-attack-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The Grover attack guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Ten parts, from what Grover search does to what it would cost against AES. The tables are computed by the same code as the lab. The last two parts give the Python and Qiskit checks behind every number, with their output, and a summary of each source.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/grover-attack-lab" tables={{ search: <SearchTable />, cipher: <CipherTable />, parallel: <ParallelTable />, keys: <KeysTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -196,8 +186,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
