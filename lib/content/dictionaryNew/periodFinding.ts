@@ -103,7 +103,7 @@ export const periodFinding: DictionaryTerm = {
   ],
   tryIt: [
     { label: "QFT and Phase Estimation Lab", href: "/qft-phase-estimation-lab" },
-    { label: "Period finding and continued fractions (guide)", href: "/qft-phase-estimation-lab/period-finding-and-continued-fractions" },
+    { label: "Period finding and continued fractions (guide)", href: "/qft-phase-estimation-lab#period-finding-and-continued-fractions" },
     { label: "Shor's Algorithm Lab", href: "/shors-algorithm-lab" },
   ],
   sources: [

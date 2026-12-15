@@ -14,7 +14,6 @@ import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { guides as oracleGuides } from "@/lib/content/oracleGuides";
-import { guides as qftGuides } from "@/lib/content/qftGuides";
 import { guides as walkGuides } from "@/lib/content/walkGuides";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
@@ -50,7 +49,6 @@ import { guides as lab_photonicGuides } from "@/lib/content/photonicGuides";
 import { guides as lab_portfolioGuides } from "@/lib/content/portfolioGuides";
 import { guides as lab_pqGuides } from "@/lib/content/pqGuides";
 import { guides as lab_pulseGuides } from "@/lib/content/pulseGuides";
-import { guides as lab_qftGuides } from "@/lib/content/qftGuides";
 import { guides as lab_qkernelGuides } from "@/lib/content/qkernelGuides";
 import { guides as lab_qrngGuides } from "@/lib/content/qrngGuides";
 import { guides as lab_qvGuides } from "@/lib/content/qvGuides";
@@ -84,7 +82,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/portfolio-optimization-lab": lab_portfolioGuides,
   "/post-quantum-crypto-lab": lab_pqGuides,
   "/pulse-calibration-lab": lab_pulseGuides,
-  "/qft-phase-estimation-lab": lab_qftGuides,
   "/quantum-annealing-lab": lab_annealingGuides,
   "/quantum-channels-lab": lab_channelsGuides,
   "/quantum-chemistry-lab": lab_chemGuides,
@@ -291,13 +288,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const qftPages = qftGuides.map((g) => ({
-    url: `${BASE_URL}/qft-phase-estimation-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const oraclePages = oracleGuides.map((g) => ({
     url: `${BASE_URL}/oracle-algorithms-lab/${g.slug}`,
     lastModified: now,
@@ -432,7 +422,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blochPages,
     ...converterPages,
     ...oraclePages,
-    ...qftPages,
     ...walkPages,
     ...labPages,
     ...labGuidePages,
