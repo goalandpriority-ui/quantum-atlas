@@ -497,6 +497,12 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "amplitude-amplification",
+        title: "Amplitude Amplification",
+        summary: "Boosting any algorithm"s success probability: the rotation picture, round counts, unknown probabilities and over-rotation.",
+        available: true,
+      },
+      {
         slug: "simons-algorithm-explained",
         title: "Simon's Algorithm",
         summary: "The first proven exponential query speed-up, worked through a three-qubit example.",
