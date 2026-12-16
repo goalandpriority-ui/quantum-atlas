@@ -503,6 +503,12 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "quantum-counting",
+        title: "Quantum Counting",
+        summary: "Counting marked items with phase estimation on the Grover operator: eigenphases, output distributions and error bounds.",
+        available: true,
+      },
+      {
         slug: "simons-algorithm-explained",
         title: "Simon's Algorithm",
         summary: "The first proven exponential query speed-up, worked through a three-qubit example.",

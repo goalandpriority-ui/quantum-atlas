@@ -124,6 +124,7 @@ import { deutschJozsaAlgorithmLesson } from "./lessons/deutsch-jozsa-algorithm";
 import { bernsteinVaziraniAlgorithmLesson } from "./lessons/bernstein-vazirani-algorithm";
 import { quantumFourierTransformLesson } from "./lessons/quantum-fourier-transform";
 import { amplitudeAmplificationLesson } from "./lessons/amplitude-amplification";
+import { quantumCountingLesson } from "./lessons/quantum-counting";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -251,6 +252,7 @@ export const lessons: Record<string, Lesson> = {
   "bernstein-vazirani-algorithm": bernsteinVaziraniAlgorithmLesson,
   "quantum-fourier-transform": quantumFourierTransformLesson,
   "amplitude-amplification": amplitudeAmplificationLesson,
+  "quantum-counting": quantumCountingLesson,
 };
 
 function clip(text: string, max = 155): string {
