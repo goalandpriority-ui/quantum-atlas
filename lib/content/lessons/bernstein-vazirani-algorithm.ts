@@ -1,0 +1,420 @@
+import type { Lesson } from "../lessonTypes";
+import { p, h3, ul, math, example, callout, diagram, table, check, circuit, g } from "../lessonBuild";
+
+export const bernsteinVaziraniAlgorithmLesson: Lesson = {
+  slug: "bernstein-vazirani-algorithm",
+  level: 3,
+  levelTitle: "Algorithms",
+  title: "The Bernstein-Vazirani Algorithm",
+  seoTitle: "The Bernstein–Vazirani Algorithm: Hidden String s·x mod 2, n Classical Queries vs One Quantum Query, Full Amplitude Derivation, CNOT Oracles, Noise and Recursive Fourier Sampling",
+  description:
+    "The Bernstein–Vazirani problem worked from first principles: the hidden-string function f(x) = s·x mod 2, why every classical method needs n queries (with the 2^(k−n) guessing bound and the n + 1.61 cost of random queries), the Hadamard identity H^⊗n|x⟩ = Σ(−1)^(x·y)|y⟩/√2ⁿ, full amplitude derivations for s = 100 and s = 1101, the oracle as one CNOT per 1-bit, the CNOT-direction-flip view checked as a matrix identity, the (1−p)ⁿ noise table and the 78% reported on an 11-qubit ion-trap machine, recursive Fourier sampling and its superpolynomial query gap, and the links to Deutsch–Jozsa and Simon. Every number checked in NumPy.",
+  intro: [
+    "Someone has chosen a secret string of n bits, s. You may not look at it. You may only ask questions of one kind: hand over an n-bit string x and receive a single bit back, the parity of the positions where both x and s have a 1. How many questions does it take to learn s exactly?",
+    "A classical computer needs n questions, and neither clever ordering nor randomness lowers that. A quantum computer that may ask its question on a superposition of all inputs needs one. IBM's Fundamentals of Quantum Algorithms course presents the problem right after Deutsch–Jozsa, notes that the Deutsch–Jozsa circuit solves it, and records that Bernstein and Vazirani used it as the base case of a recursive problem that gave the first known super-polynomial quantum advantage over probabilistic algorithms.",
+    "This lesson derives the one-query algorithm amplitude by amplitude for two concrete secrets, builds its oracle from CNOTs, checks the reversed-CNOT picture as a matrix identity, works out what noise does, and explains what the recursive version proves. The companion Deutsch–Jozsa and Qiskit lessons use the secrets 11, 101 and 110; the examples here use 100, 1101 and others.",
+  ],
+  youWillLearn: [
+    "The hidden-string promise f(x) = s·x mod 2 and how to read it as the parity of a chosen subset of input bits.",
+    "Why any classical algorithm needs n queries, with the exact bound 2^(k−n) on the chance of guessing s after k < n queries.",
+    "A complete amplitude derivation for s = 100 on three qubits and s = 1101 on four, including why every wrong answer cancels to exactly zero.",
+    "How to build the oracle from one CNOT per 1-bit of s, and two common bugs (bit order and a missing X on the ancilla).",
+    "Why the whole circuit equals a row of CNOTs pointing the other way, checked as a matrix identity.",
+    "How bit-flip noise lowers the success chance to (1−p)ⁿ, how a three-run majority vote recovers it, and what a real 11-qubit run reported.",
+    "What recursive Fourier sampling is, what separation it gives, and how Bernstein–Vazirani relates to Deutsch–Jozsa and Simon.",
+  ],
+  prerequisites: [
+    { slug: "deutsch-jozsa-algorithm", title: "The Deutsch-Jozsa Algorithm" },
+    { slug: "the-hadamard-gate", title: "The Hadamard Gate" },
+    { slug: "cnot-and-controlled-gates", title: "CNOT and Controlled Gates" },
+  ],
+  next: [
+    { slug: "simons-algorithm-explained", title: "Simon’s Algorithm: The First Exponential Quantum Speed-Up, Worked Step by Step" },
+    { slug: "quantum-fourier-transform", title: "The Quantum Fourier Transform" },
+  ],
+  checkedOn: "December 15, 2026",
+  refsNote:
+    "The explanations, worked examples and numbers on this page were written and computed for this site. Every amplitude, matrix identity, probability, gate count and query count was checked by direct computation in NumPy 2.5.3, including brute-force checks over all query sets for n = 4. Circuit widgets are QuantumAtlas simulations. Each reference below was opened on 15 December 2026; the note on each says what was checked there.",
+  sections: [
+    {
+      id: "problem",
+      heading: "The hidden-string problem",
+      blocks: [
+        p("Fix a whole number n and a secret string s of n bits. The black box computes one function, f(x) = s·x mod 2, where s·x is the dot product of the two bit strings: multiply matching bits and add the results, keeping only whether the total is even or odd. IBM's course states the problem in exactly this form, as a promise that some string s exists with f(x) = s·x for every input x, and asks for s as the output."),
+        p("Read s·x as a parity of selected bits: the 1s in s pick out positions of x, and f(x) is 1 when an odd number of those selected bits of x are 1. Positions where s has a 0 are ignored. So the box XORs together some subset of the input bits; the task is to find the subset."),
+        h3("Bit order used on this page"),
+        p("Qubit i holds bit xᵢ. Strings are written the way Qiskit prints them, with bit 0 on the right: s = s₃s₂s₁s₀. So s = 1101 means s₀ = 1, s₁ = 0, s₂ = 1 and s₃ = 1. The widgets on this page print results in the same order, so a secret written here can be compared character by character with the widget output."),
+        diagram("bit-order", "Qiskit’s convention: qubit 0 is the rightmost character of a printed bit string. Flipping qubit 1 of a three-qubit register prints 010."),
+        math([
+          "s·x = s₀x₀ ⊕ s₁x₁ ⊕ … ⊕ sₙ₋₁xₙ₋₁",
+          "s = 1101  ⟹  f(x) = x₃ ⊕ x₂ ⊕ x₀",
+          "s = 0…0   ⟹  f(x) = 0 for every x",
+        ], "⊕ is addition mod 2. The second line is the four-qubit secret used later on this page; NumPy confirms the two forms agree on all 16 inputs."),
+        example(
+          "The truth table for s = 1101",
+          "With f(x) = x₃ ⊕ x₂ ⊕ x₀, the values on x = 0000, 0001, …, 1111 are 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1.",
+          "Eight of the sixteen are 1. Any parity of a non-empty set of bits is 1 on exactly half of all inputs; NumPy confirms the count of 8 for all 15 non-zero four-bit secrets.",
+          "Only inputs with a single 1 answer single bits of s: f(0001) = s₀ = 1, f(0010) = s₁ = 0.",
+        ),
+      ],
+    },
+    {
+      id: "classical",
+      heading: "What a classical algorithm must pay",
+      blocks: [
+        p("The obvious classical strategy asks the n strings with a single 1. The answer to the query with a 1 in position i is exactly sᵢ; for s = 1101 the answers to 0001, 0010, 0100 and 1000 are 1, 0, 1, 1. IBM's course describes this strategy and gives the matching lower bound: any classical query algorithm needs at least n queries, because each query reveals one bit and n bits must be learned."),
+        h3("The information argument with numbers"),
+        p("Made precise: after k queries the algorithm has seen k answer bits, so its history takes at most 2ᵏ forms and it can output at most 2ᵏ different strings. With s uniform over 2ⁿ possibilities, it is right with probability at most 2^(k−n). A randomised algorithm is an average of deterministic ones, so randomness does not help."),
+        math([
+          "P(correct after k queries) ≤ 2^k / 2^n = 2^(k−n)",
+          "k = n − 1:  P ≤ 1/2        k = n − 3:  P ≤ 1/8",
+          "n = 64, k = 32:  P ≤ 2^(−32) ≈ 2.3 × 10^(−10)",
+        ], "The bound holds for every classical algorithm, deterministic or randomised, when s is uniformly random."),
+        p("The bound is reached. If k query strings span a space of dimension r over bits mod 2, exactly 2^(n−r) secrets agree with every answer. I checked this by brute force for n = 4 over every set of 0 to 4 distinct queries and all 16 secrets: the most secrets k queries can separate is 2ᵏ, giving 1, 2, 4, 8 and 16 for k = 0 to 4."),
+        table(
+          ["n", "Queries k", "Best possible P(correct)", "Comment"],
+          [
+            ["4", "2", "0.25", "Two of the four bits still unknown"],
+            ["4", "3", "0.5", "A coin toss on the last bit"],
+            ["10", "7", "0.125", "Three unknown bits, 8 candidates"],
+            ["20", "10", "0.00098", "2^(−10)"],
+            ["64", "63", "0.5", "One query short is still a coin toss"],
+            ["64", "32", "2.3 × 10^(−10)", "Half the queries is hopeless"],
+          ],
+          "Upper bound 2^(k−n) on the success probability of any classical algorithm. QuantumAtlas calculation in NumPy.",
+        ),
+        h3("Random queries cost a little more"),
+        p("Random query strings cost slightly more, because a new query can repeat information already held. If the current span has dimension i, a random string adds a dimension with probability 1 − 2^(i−n), so the expected number of random queries is the sum of 1/(1 − 2^(i−n)) for i = 0 to n − 1."),
+        example(
+          "Expected cost of random classical queries",
+          "n = 4: 1/(15/16) + 1/(7/8) + 1/(3/4) + 1/(1/2) = 1.0667 + 1.1429 + 1.3333 + 2 = 5.5429. A NumPy simulation of 100,000 runs averaged 5.537.",
+          "n = 10 gives 11.6057, n = 20 gives 21.6067 and n = 64 gives 65.6067. The excess over n settles at 1.6067, the sum 1/1 + 1/3 + 1/7 + 1/15 + …",
+          "So random querying costs about n + 1.6; the unit strings cost exactly n, and nothing classical does better.",
+        ),
+      ],
+    },
+    {
+      id: "hadamard",
+      heading: "The Hadamard identity behind the algorithm",
+      blocks: [
+        p("Everything the algorithm does rests on one formula for a layer of Hadamard gates. For one qubit, H|0⟩ = (|0⟩ + |1⟩)/√2 and H|1⟩ = (|0⟩ − |1⟩)/√2. Both cases fit in one line: H|a⟩ = (1/√2) Σ_b (−1)^(ab)|b⟩, since the only minus sign appears when a = b = 1. IBM's course derives the n-qubit version from this single-qubit line, which is the same route taken here."),
+        math([
+          "H|a⟩ = (1/√2) Σ_{b ∈ {0,1}} (−1)^(ab) |b⟩",
+          "H^⊗n |x⟩ = H|xₙ₋₁⟩ ⊗ … ⊗ H|x₀⟩ = (1/√2ⁿ) Σ_{y} (−1)^(xₙ₋₁yₙ₋₁ + … + x₀y₀) |y⟩",
+          "H^⊗n |x⟩ = (1/√2ⁿ) Σ_{y ∈ {0,1}ⁿ} (−1)^(x·y) |y⟩",
+        ], "Multiplying out the tensor product gives one term for each choice of bits y, and the signs multiply. Only the parity of the exponent matters, so the exponent is x·y."),
+        p("As a matrix, the entry of H^⊗n in row y and column x is (−1)^(x·y)/√2ⁿ. I built that matrix from the formula for n = 3 and n = 4 and it matches the Kronecker product of Hadamards entry for entry; in both cases its square is the identity."),
+        example(
+          "One column for n = 3",
+          "Take x = 100, so x·y = y₂, the leftmost bit of y.",
+          "H^⊗3|100⟩ = (1/√8)(|000⟩ + |001⟩ + |010⟩ + |011⟩ − |100⟩ − |101⟩ − |110⟩ − |111⟩).",
+          "The sign is minus exactly on the four strings whose bit 2 is 1. Check against the tensor product: H|1⟩ ⊗ H|0⟩ ⊗ H|0⟩ = ((|0⟩ − |1⟩)/√2) ⊗ ((|0⟩ + |1⟩)/√2) ⊗ ((|0⟩ + |1⟩)/√2), which gives the same eight signs.",
+        ),
+        p("Two cases matter. With x = 0…0 every sign is +, giving the uniform superposition. And since H^⊗n is its own inverse, the formula runs backwards: a state with amplitudes (−1)^(s·x)/√2ⁿ is mapped by H^⊗n to the single basis state |s⟩. That reverse reading is the algorithm."),
+      ],
+    },
+    {
+      id: "one-query",
+      heading: "The one-query algorithm, amplitude by amplitude",
+      blocks: [
+        p("The circuit has n input qubits and one extra qubit, the ancilla. The query gate is the standard bit oracle U_f|x⟩|b⟩ = |x⟩|b ⊕ f(x)⟩. The steps are: start in |0…0⟩|1⟩, apply H to every qubit, apply U_f once, apply H to the n input qubits, and measure them."),
+        math([
+          "1. |0⟩^⊗n |1⟩",
+          "2. after H on all:   (1/√2ⁿ) Σ_x |x⟩ ⊗ |−⟩,       |−⟩ = (|0⟩ − |1⟩)/√2",
+          "3. after U_f:        (1/√2ⁿ) Σ_x (−1)^(s·x) |x⟩ ⊗ |−⟩",
+          "4. after H^⊗n:       Σ_y [ (1/2ⁿ) Σ_x (−1)^(s·x) (−1)^(x·y) ] |y⟩ ⊗ |−⟩",
+          "                   = Σ_y [ (1/2ⁿ) Σ_x (−1)^((s⊕y)·x) ] |y⟩ ⊗ |−⟩",
+        ], "The full derivation. Step 3 uses U_f|x⟩|−⟩ = (−1)^f(x)|x⟩|−⟩, which is phase kickback; step 4 uses the Hadamard identity and (−1)^a(−1)^b = (−1)^(a⊕b)."),
+        p("Step 3 in one sentence: U_f leaves the ancilla alone when f(x) = 0 and applies X when f(x) = 1, and X|−⟩ = −|−⟩, so the ancilla stays in |−⟩ while |x⟩ picks up the sign (−1)^f(x). The phase kickback lesson develops this."),
+        p("The bracket in step 4 is the amplitude of output y: an average of 2ⁿ signs (−1)^(z·x) with z = s ⊕ y. If y = s then z = 0…0, every sign is +1 and the average is 1. For any other y, z·x is 1 on exactly half the inputs, so the signs cancel to 0. IBM's course closes the argument the same way, using that s ⊕ y = 0ⁿ only when y = s."),
+        math([
+          "amplitude(y) = (1/2ⁿ) Σ_x (−1)^((s⊕y)·x) = 1 if y = s, and 0 otherwise",
+          "P(measure s) = 1",
+        ], "The output is s with certainty, after one query."),
+        example(
+          "n = 3, s = 100",
+          "Here f(x) = x₂. After the first Hadamards and the query, the signs (−1)^f(x) on x = 000, 001, …, 111 are +, +, +, +, −, −, −, −, each with size 1/√8.",
+          "Output y = 100: the bracket is (1/8) Σ_x (−1)^(x₂ ⊕ x₂) = (1/8) × 8 = 1.",
+          "Output y = 110: s ⊕ y = 010, so the terms are (−1)^(x₁) = +1, +1, −1, −1, +1, +1, −1, −1. They sum to 0.",
+          "Output y = 000: s ⊕ y = 100 and the terms are +1, +1, +1, +1, −1, −1, −1, −1, summing to 0. Output y = 101: s ⊕ y = 001, terms +1, −1, +1, −1, …, sum 0.",
+          "NumPy's final amplitude vector is (0, 0, 0, 0, 1, 0, 0, 0) in the order 000 to 111: all the weight sits on index 4, which is 100.",
+        ),
+        circuit({
+          title: "Bernstein–Vazirani with s = 100 on three input qubits",
+          n: 4,
+          cols: [[g.X(3)], [g.H(0), g.H(1), g.H(2), g.H(3)], [g.CX(2, 3)], [g.H(0), g.H(1), g.H(2)]],
+          measure: [0, 1, 2],
+          shots: 1024,
+          predict: "q0, q1 and q2 are the inputs and q3 is the ancilla, prepared in |−⟩ by X then H. The oracle for s = 100 is one CNOT from q2 into the ancilla, because only bit 2 of s is 1. The display puts q0 on the right. Which string appears, and how often?",
+          explain: "Every shot prints 100: q2 = 1 on the left, q1 = 0 and q0 = 0 to its right. Read with q0 on the right, the printed string is s itself, so no reversal is needed. The exact probability is 1, as the amplitude sum showed. QuantumAtlas simulation.",
+        }),
+        p("One query has delivered n bits. The algorithm did not read f on 2ⁿ inputs; it arranged 2ⁿ signs so that every wrong output cancels exactly. That cancellation relies on the promise that f is a parity."),
+      ],
+    },
+    {
+      id: "four-qubits",
+      heading: "A four-qubit run with s = 1101",
+      blocks: [
+        p("The secret 100 selects one bit, so its sign pattern was very regular. A secret with three 1s gives a less obvious pattern, a better test that the cancellation argument does all the work."),
+        example(
+          "n = 4, s = 1101, every amplitude accounted for",
+          "f(x) = x₃ ⊕ x₂ ⊕ x₀. On x = 0000 to 1111 the signs (−1)^f(x) are +, −, +, −, −, +, −, +, −, +, −, +, +, −, +, −, each with size 1/4.",
+          "Output y = 1101: s ⊕ y = 0000, so every one of the 16 terms is +1 and the amplitude is 16/16 = 1.",
+          "Output y = 1100: s ⊕ y = 0001, so the terms are (−1)^(x₀), alternating +1, −1. The sum is 0.",
+          "Output y = 1111: s ⊕ y = 0010, terms (−1)^(x₁), eight of each sign, sum 0. Output y = 0000: s ⊕ y = 1101, which is f itself: eight +1 and eight −1, sum 0. Output y = 0101: s ⊕ y = 1000, terms (−1)^(x₃), sum 0.",
+          "NumPy's final vector has a single entry equal to 1, at index 13, and 13 in binary is 1101. The other 15 amplitudes are 0 to machine precision.",
+        ),
+        p("The y = 0000 amplitude is the plain average of the signs (−1)^f(x), the quantity Deutsch–Jozsa measures. For non-zero s it is 0 because f is balanced, so Deutsch–Jozsa would report 'balanced'. Both algorithms read the same final state; Deutsch–Jozsa only asks whether it is 0…0."),
+        circuit({
+          title: "Bernstein–Vazirani with s = 1101 on four input qubits",
+          n: 5,
+          cols: [[g.X(4)], [g.H(0), g.H(1), g.H(2), g.H(3), g.H(4)], [g.CX(0, 4)], [g.CX(2, 4)], [g.CX(3, 4)], [g.H(0), g.H(1), g.H(2), g.H(3)]],
+          measure: [0, 1, 2, 3],
+          shots: 1024,
+          predict: "q4 is the ancilla in |−⟩. The oracle has CNOTs from q0, q2 and q3 into q4, one for each 1 in s = 1101; q1 has none because s₁ = 0. The display puts q0 on the right. Predict the printed string.",
+          explain: "All 1,024 shots print 1101: q3 = 1, q2 = 1, q1 = 0, q0 = 1 from left to right. Because the display puts q0 on the right and s is written with s₀ on the right, the printed string equals s. The ancilla is not measured; NumPy shows it ends in |−⟩, which would read 0 or 1 with probability 0.5 each, and it carries no information. QuantumAtlas simulation.",
+        }),
+      ],
+    },
+    {
+      id: "oracle",
+      heading: "Building the oracle: one CNOT per 1-bit",
+      blocks: [
+        p("A parity of selected bits is easy to compute reversibly: for each position i with sᵢ = 1, apply a CNOT from xᵢ to the ancilla. Each adds xᵢ mod 2, so the ancilla ends as b ⊕ s·x, which is U_f. I checked the 32 × 32 matrix of the three CNOTs for s = 1101 against |x⟩|b⟩ → |x⟩|b ⊕ s·x⟩ on all 32 basis inputs."),
+        math([
+          "U_f = Π_{i : sᵢ = 1} CX(xᵢ → ancilla)",
+          "s = 1101:  U_f = CX(q0 → q4) · CX(q2 → q4) · CX(q3 → q4)",
+          "number of CNOTs = number of 1s in s (the Hamming weight of s)",
+        ], "All these CNOTs share a target and commute with one another, so their order does not matter; NumPy confirms CX(q0 → q4) and CX(q2 → q4) commute."),
+        table(
+          ["CNOTs in the oracle", "0", "1", "2", "3", "4"],
+          [
+            ["Secrets on 4 bits", "1", "4", "6", "4", "1"],
+          ],
+          "How many of the 16 four-bit secrets need each number of CNOTs. The total over all 16 is 32, an average of 2 = n/2. QuantumAtlas count.",
+        ),
+        p("On 10 bits, 252 of the 1,024 secrets need exactly 5 CNOTs and only one needs 10. The Qiskit lesson tabulates full gate counts and depth."),
+        h3("Two bugs that are easy to make"),
+        p("The first bug is bit order. If the secret is typed as the string \"1101\" and a loop puts a CNOT on qubit i whenever character i from the left is 1, the CNOTs land on q0, q1 and q3. That is a valid circuit for a different secret, and NumPy shows it prints 1011, the reverse of what was intended. Fix it by treating character 0 as the rightmost."),
+        p("The second bug is forgetting the X before the ancilla's H, so it starts in |+⟩. Since X|+⟩ = |+⟩, every CNOT does nothing, the query writes no signs, and the program always reports 0…0 without an error."),
+        circuit({
+          title: "The missing-X bug: ancilla in |+⟩ instead of |−⟩",
+          n: 4,
+          cols: [[g.H(0), g.H(1), g.H(2), g.H(3)], [g.CX(2, 3)], [g.H(0), g.H(1), g.H(2)]],
+          measure: [0, 1, 2],
+          shots: 1024,
+          predict: "This is the s = 100 circuit from earlier with the X on the ancilla q3 removed. The CNOT from q2 is still there. What does the register print now?",
+          explain: "Every shot prints 000. With the ancilla in |+⟩ the CNOT is invisible, because |+⟩ is unchanged by X, so the oracle writes no sign and the secret is lost. NumPy gives P(000) = 1. QuantumAtlas simulation.",
+        }),
+      ],
+    },
+    {
+      id: "direction-flip",
+      heading: "The CNOT-direction view: the circuit is a row of reversed CNOTs",
+      blocks: [
+        p("There is a second way to see why the algorithm works, and it needs no sums at all. A CNOT surrounded by Hadamards on both of its qubits is a CNOT with control and target exchanged. In symbols, (H ⊗ H) · CX(a → b) · (H ⊗ H) = CX(b → a). In the X basis the roles of the two qubits swap."),
+        math([
+          "(H ⊗ H) · CX(q0 → q1) · (H ⊗ H) = CX(q1 → q0)",
+          "H^⊗5 · [CX(q0→q4) CX(q2→q4) CX(q3→q4)] · H^⊗5 = CX(q4→q0) CX(q4→q2) CX(q4→q3)",
+          "H^⊗n · Z^s · H^⊗n = X^s",
+        ], "All three identities checked as matrix equalities in NumPy: the first for 2, 3 and 5 qubits, the second for the s = 1101 oracle on 5 qubits, the third for s = 1101 with Z^s and X^s meaning Z or X on every qubit where s has a 1."),
+        p("Apply the second line. Add one H on the ancilla at the end; it never gets measured, so the readings cannot change. Now the oracle sits between two full Hadamard layers and the only other gate is the X that sets the ancilla to |1⟩. Replace the sandwich by reversed CNOTs: the ancilla, at 1, flips every input where sᵢ = 1, and the register ends in |s⟩ by plain classical logic."),
+        p("Qiskit's CXGate page gives the CNOT matrix for control q0 and target q1 in little-endian order (it swaps basis states 01 and 11) and the textbook matrix for control q1 (it swaps 10 and 11). The Hadamard sandwich of the first, computed in NumPy, is exactly the second."),
+        circuit({
+          title: "The same answer from reversed CNOTs, no Hadamards at all",
+          n: 5,
+          cols: [[g.X(4)], [g.CX(4, 0)], [g.CX(4, 2)], [g.CX(4, 3)]],
+          measure: [0, 1, 2, 3],
+          shots: 1024,
+          predict: "This circuit is what the s = 1101 Bernstein–Vazirani circuit becomes after the Hadamard layers are pushed through the oracle. The ancilla q4 is set to 1 and controls CNOTs onto q0, q2 and q3. Predict the printed string for q3 q2 q1 q0.",
+          explain: "Every shot prints 1101, the same as the full algorithm. The reversed CNOTs copy the ancilla's 1 onto exactly the qubits where s has a 1. NumPy also shows the ancilla stays at 1. QuantumAtlas simulation.",
+        }),
+        p("The third line is the version without an ancilla. With the ancilla in |−⟩ the query acts as the phase oracle Z^s, the diagonal matrix of (−1)^(s·x), which NumPy confirms for s = 1101. Since H Z H = X, the whole algorithm is X^s, bit flips on the positions of the 1s, and X^s|0…0⟩ = |s⟩. The two pictures are the same unitary; the reversed-CNOT one simply makes the answer obvious, and it also shows that whoever holds the oracle circuit already holds s."),
+      ],
+    },
+    {
+      id: "noise",
+      heading: "When the output bits are noisy",
+      blocks: [
+        p("In the ideal circuit the answer is certain. On hardware it is not, and a simple model shows how quickly the certainty erodes as n grows. Suppose the only effect of noise is that each measured bit is flipped independently with probability p. Then the whole string is right only if all n bits survive, which happens with probability (1 − p)ⁿ."),
+        table(
+          ["Per-bit error p", "n = 3", "n = 4", "n = 10", "n = 20", "n = 50", "n = 100"],
+          [
+            ["0.001", "0.9970", "0.9960", "0.9900", "0.9802", "0.9512", "0.9048"],
+            ["0.01", "0.9703", "0.9606", "0.9044", "0.8179", "0.6050", "0.3660"],
+            ["0.02", "0.9412", "0.9224", "0.8171", "0.6676", "0.3642", "0.1326"],
+            ["0.05", "0.8574", "0.8145", "0.5987", "0.3585", "0.0769", "0.0059"],
+          ],
+          "Probability (1 − p)ⁿ that a single run returns exactly s when each output bit flips independently with probability p. QuantumAtlas calculation in NumPy.",
+        ),
+        p("Small per-bit errors compound: at p = 0.01 only about one run in three gets all 100 bits right. The expected number of runs before a fully correct one is 1/(1 − p)ⁿ, about 2.73 for p = 0.01, n = 100 and 13.0 for p = 0.05, n = 50, and no single output says whether it is correct."),
+        h3("A majority vote per bit"),
+        p("Each output bit is meant to be fixed, so runs can be combined bit by bit. With a majority of three runs, a bit is wrong only if two of its three readings flip, probability 3p² − 2p³."),
+        table(
+          ["p", "n", "One run: P(all correct)", "Majority of three: per-bit error", "Majority of three: P(all correct)"],
+          [
+            ["0.01", "50", "0.605", "0.000298", "0.985"],
+            ["0.01", "100", "0.366", "0.000298", "0.971"],
+            ["0.05", "50", "0.077", "0.00725", "0.695"],
+            ["0.05", "100", "0.006", "0.00725", "0.483"],
+          ],
+          "Independent bit-flip model. A simulation of 200,000 three-run trials for p = 0.05, n = 50 gave 0.694 for the majority vote and 0.077 for a single run, matching the formulas. QuantumAtlas calculation in NumPy.",
+        ),
+        p("Three runs are still only three queries, far fewer than n. Real noise is not independent per bit, since early gate errors can correlate output bits, so this model shows scaling, not a prediction for any device."),
+        h3("A slightly broken promise"),
+        p("If f agrees with s·x on all but m inputs, each disagreement turns a +1 in the sum for y = s into a −1, so P(s) = (1 − 2m/2ⁿ)²."),
+        example(
+          "One wrong input on four bits",
+          "Take s = 1101 and flip f at x = 0101. The amplitude of 1101 becomes 14/16, so P(1101) = 0.7656; each of the other 15 strings gets (2/16)² = 0.0156, and 0.7656 + 15 × 0.0156 = 1.",
+          "Two flipped inputs give (12/16)² = 0.5625. NumPy gives the same values for any choice of flipped inputs, so s stays the most likely output.",
+        ),
+        h3("What an 11-qubit machine reported"),
+        p("Wright and co-authors ran Bernstein–Vazirani on a trapped-ion computer as a benchmark. Their paper, which I opened in full, used a 10-qubit register and one ancilla, ran all 1,024 possible 10-bit oracles 500 times each, and built each oracle from 0 to 10 two-qubit gates, one per 1 in the secret. The authors report an average success rate of 78%, and say that 899 of the 1,024 oracles (87.8%) exceeded a 2/3 threshold. They also report that conditioning on the ancilla's measured state raised the raw figure from 73% to 78%."),
+        p("As a rough comparison, not a claim from the paper: if the 10 output bits failed independently, 78% would correspond to p = 1 − 0.78^(1/10) ≈ 0.0245 per bit, and 73% to about 0.031. The machine's real errors come from gates and readout, which the independent-flip model does not describe."),
+      ],
+    },
+    {
+      id: "fourier-sampling",
+      heading: "Fourier sampling: what the circuit does without the promise",
+      blocks: [
+        p("The circuit never checks that f is a parity. For any f, the amplitude of output y is the average of (−1)^(f(x) ⊕ y·x), the correlation between f and the parity y·x. Vazirani's Berkeley lecture notes call this task Fourier sampling: apply H^⊗n to Σ_x α_x|x⟩ and output y with probability equal to the squared transformed amplitude. IBM's course gives 'Fourier sampling problem' as another name for this problem."),
+        math([
+          "amplitude(y) = (1/2ⁿ) Σ_x (−1)^(f(x) ⊕ y·x) = correlation of f with the parity y·x",
+          "P(y) = amplitude(y)²,     Σ_y P(y) = 1",
+        ], "The output is a sample from the squared correlations of f with all 2ⁿ parities. When f is itself a parity s·x, one correlation is 1 and the rest are 0."),
+        example(
+          "Majority of three bits",
+          "Let f(x) = 1 when at least two of x₂, x₁, x₀ are 1, which is not a parity.",
+          "NumPy correlations: +0.5 with x₀, x₁ and x₂ (y = 001, 010, 100), −0.5 with x₂ ⊕ x₁ ⊕ x₀ (y = 111), and 0 with the other four, including y = 000 since majority is balanced.",
+          "So the circuit prints 001, 010, 100 and 111 with probability 0.25 each. Reading the output as 'the secret' gives a different wrong answer each time.",
+        ),
+        p("If f(x) = s·x ⊕ 1, every sign flips and the final state is −|s⟩: a global phase, so P(s) = 1 still (NumPy gives amplitude −1 at 1101 for s = 1101). The Deutsch–Jozsa lesson works through other non-parity functions from this correlation point of view."),
+      ],
+    },
+    {
+      id: "recursive",
+      heading: "Recursive Fourier sampling and the superpolynomial separation",
+      blocks: [
+        p("One query against n is only a polynomial gap. The abstract of Bernstein and Vazirani's paper 'Quantum Complexity Theory' states a stronger result: relative to an oracle, a problem solvable in polynomial time on a quantum Turing machine requires superpolynomial time on a bounded-error probabilistic Turing machine. IBM's course names the problem, recursive Fourier sampling, with Bernstein–Vazirani as its base case."),
+        h3("How the recursion is built"),
+        p("Scott Aaronson's paper 'Quantum Lower Bound for Recursive Fourier Sampling' gives a compact definition. Fix a Boolean function g on n-bit strings. At height 1 the oracle is a parity s·x and the required output is the bit g(s). At height h the oracle takes inputs (x₁, …, x_h); for each fixed x₁ the rest is a height-(h − 1) instance whose answer bit is promised to equal s·x₁ for a top-level secret s, and the output is g(s)."),
+        p("A classical algorithm must learn the top secret from n answer bits, and each answer bit is the output of a height-(h − 1) problem needing n answers from below. Aaronson notes that n^h queries always suffice classically this way."),
+        h3("Why the quantum cost only doubles per level"),
+        p("A quantum algorithm needs the level below to deliver b(x₁) as a phase on a superposition of all x₁. The sub-algorithm leaves working data behind, and if that garbage stays entangled with x₁ the top Hadamard layer no longer interferes properly. Vazirani's notes describe the fix: compute the value into a second register, apply the phase, then uncompute so that register returns to |0⟩. Aaronson's paper counts 4^h queries for the straightforward recursion and 2^h when phase kickback gives each answer bit in one call; with h = log₂ n these are n² and n."),
+        table(
+          ["Height h", "Quantum, straightforward 4^h", "Quantum, with kickback 2^h", "Classical direct recursion n^h (n = 16)"],
+          [
+            ["1", "4", "2", "16"],
+            ["2", "16", "4", "256"],
+            ["3", "64", "8", "4,096"],
+            ["4", "256", "16", "65,536"],
+          ],
+          "Formulas from Aaronson's paper, evaluated for n = 16. The classical column is one strategy that always works, an upper bound rather than a lower bound. QuantumAtlas arithmetic.",
+        ),
+        example(
+          "Unrolling Vazirani's classical recurrence",
+          "Vazirani's notes halve the input size at each level and write T(n) = 2T(n/2) + O(n) for the quantum algorithm, which solves to O(n log n), and T(n) ≥ nT(n/2) + O(n) classically.",
+          "Keeping only the product: for n = 2^ℓ, n × (n/2) × (n/4) × … × 2 = 2^(ℓ(ℓ+1)/2) = n^((log₂ n + 1)/2).",
+          "n = 16: 1,024. n = 64: 2,097,152. n = 256: about 6.9 × 10^10. n = 1,024: about 3.6 × 10^16. The quantum count n log₂ n is 64, 384, 2,048 and 10,240.",
+          "The exponent of n grows with log n, so no fixed polynomial bounds the classical cost. The notes state the bound as Ω(n^(log n)) and add that algorithms making n^(o(log n)) queries are wrong on nearly half of the functions g.",
+        ),
+        h3("How large is the gap, really?"),
+        p("Aaronson bounded the quantum side. His Theorem 5, which I read in the full text, gives a bounded-error quantum query lower bound of Ω((1 − μ(g))^(−h/2)), where μ(g) is his nonparity coefficient, at most 3/4 for nonconstant g. For a g that brings μ near 3/4 the bound approaches 2^h, so the Bernstein–Vazirani recursion is essentially optimal, and he concludes the speedup is quasipolynomial, not exponential. His abstract attributes the limit to the need to uncompute garbage."),
+        callout("Three different gaps", "Bernstein–Vazirani: 1 query against n, polynomial. Recursive Fourier sampling: superpolynomial but quasipolynomial. Simon's problem: exponential, which IBM's course calls a simpler example of a super-polynomial advantage. Do not quote one gap for another."),
+      ],
+    },
+    {
+      id: "family",
+      heading: "Deutsch–Jozsa, Bernstein–Vazirani and Simon side by side",
+      blocks: [
+        p("IBM's course stresses that there is no separate Bernstein–Vazirani circuit: it is the Deutsch–Jozsa circuit, and the course calls the name 'Bernstein–Vazirani algorithm' slightly misleading because Bernstein and Vazirani were clear about this. What changes is the promise and what is read out. Simon's algorithm keeps the Hadamard–query–Hadamard shape with a multi-qubit answer register, and IBM's Simon page notes it uses no phase kickback."),
+        table(
+          ["", "Deutsch–Jozsa", "Bernstein–Vazirani", "Simon"],
+          [
+            ["Promise on f", "constant or balanced", "f(x) = s·x", "f(x) = f(y) exactly when y = x or y = x ⊕ s"],
+            ["Answer wanted", "one bit: which case", "the n-bit string s", "the n-bit string s"],
+            ["Answer register", "1 qubit in |−⟩", "1 qubit in |−⟩", "m qubits in |0⟩"],
+            ["Quantum queries", "1, certain", "1, certain", "n + r runs, fails with probability at most 2^(−r)"],
+            ["Classical queries, n = 10", "513 to be certain", "10", "fewer than 15 fail at least half the time"],
+            ["Size of gap", "exponential vs deterministic only", "polynomial (n vs 1)", "exponential vs probabilistic"],
+          ],
+          "Simon figures as stated on IBM's Simon page: n + r runs succeed with probability at least 1 − 2^(−r), and fewer than 2^(n/2 − 1) − 1 classical queries fail with probability at least 1/2 (15 for n = 10). The Deutsch–Jozsa figure 2^(n−1) + 1 = 513 is the deterministic worst case. QuantumAtlas arithmetic.",
+        ),
+        p("Parities are a tiny corner of the Deutsch–Jozsa world. On four bits there are 12,870 balanced functions but only 15 non-zero parities, or 30 counting the complements s·x ⊕ 1: about 0.12% or 0.23%. That much stronger promise is what lets the same final state fix all n bits instead of one."),
+        p("Bernstein–Vazirani reads s directly; Simon reads random strings y with y·s = 0 and solves for s, and IBM's page says n + 10 runs give better than a 99.9% chance. Looking forward, H^⊗n is the Fourier transform over bits mod 2; the quantum Fourier transform lesson replaces it with the transform over integers mod 2ⁿ that period finding needs. Cleve, Ekert, Macchiavello and Mosca's 'Quantum Algorithms Revisited' describes quantum algorithms as interference that reinforces right outcomes and suppresses wrong ones; here the suppression is total."),
+      ],
+    },
+    {
+      id: "limits",
+      heading: "What the algorithm does not give",
+      blocks: [
+        ul(
+          "The advantage is in queries inside the black-box model, where the oracle counts as one step. Built from gates, the oracle has up to n CNOTs and the circuit about 2n Hadamards, so its size grows with n like the classical query count.",
+          "Whoever builds the oracle already knows s. The circuit equals a row of CNOTs placed where s has a 1; nobody writes the oracle from s and then needs a quantum computer to read s back.",
+          "The gap is polynomial. The superpolynomial separation needs the recursive version, and Aaronson's bound shows even that is only quasipolynomial.",
+          "Certainty belongs to the ideal circuit. With per-bit error p, single-run success falls like (1 − p)ⁿ, so 'one query' becomes a few repeated runs on hardware.",
+        ),
+        p("What it does give is a clean test. The ideal output is one known string with probability 1, so any deviation measures hardware error directly, and the 2ⁿ secrets give circuits with 0 to n two-qubit gates. That is why Wright and co-authors used it to benchmark their trapped-ion machine across all 1,024 ten-bit secrets."),
+      ],
+    },
+    {
+      id: "practice",
+      heading: "Practice",
+      blocks: [
+        p("Each answer below was checked in NumPy with the same little-endian convention as the widgets: qubit 0 is the rightmost character."),
+        check(
+          [
+            "A five-bit secret is s = 01011. Which input qubits get a CNOT onto the ancilla, and what string does the circuit print?",
+            "The 1s of s, read from the right, are in positions 0, 1 and 3, so the oracle has CNOTs from q0, q1 and q3 onto the ancilla q5, and q2 and q4 have none. Every shot prints 01011, with q4 on the left and q0 on the right. NumPy gives P(01011) = 1.",
+          ],
+          [
+            "For n = 3 and s = 011, list the signs (−1)^f(x) on x = 000 to 111 after the query, and show that the output 010 has amplitude 0.",
+            "f(x) = x₁ ⊕ x₀, so the signs are +, −, −, +, +, −, −, +. For y = 010, s ⊕ y = 001 and the eight terms (−1)^(x₀) alternate +1, −1, summing to 0, so amplitude(010) = 0. Only y = 011 has non-zero amplitude, equal to 1.",
+          ],
+          [
+            "A classical algorithm on n = 12 bits has made 9 queries. What is the best possible chance that it outputs s correctly, if s is uniformly random?",
+            "At most 2^(9 − 12) = 2^(−3) = 0.125. Nine answer bits can tell apart at most 2⁹ = 512 of the 4,096 secrets, so at least three bits of s are still undetermined in the best case and the algorithm must guess among 8 candidates.",
+          ],
+          [
+            "Each output bit flips independently with probability p = 0.02 and n = 20. What is the chance a single run returns s, how many runs do you expect before the first fully correct one, and what does a bitwise majority of three runs give?",
+            "One run: 0.98²⁰ = 0.6676. Expected runs to the first correct one: 1/0.6676 = 1.498. Majority of three: per-bit error 3(0.02)² − 2(0.02)³ = 0.001184, so P(all 20 correct) = (1 − 0.001184)²⁰ = 0.9766.",
+          ],
+          [
+            "A program stores s as the string \"0011\" and adds a CNOT from qubit i whenever character i, counted from the left, is 1. What does the circuit print?",
+            "Characters 2 and 3 are 1, so CNOTs go from q2 and q3. That circuit's secret has bits 2 and 3 set, which prints as 1100, the reverse of the intended 0011. NumPy gives P(1100) = 1. The fix is to read character 0 as the rightmost one.",
+          ],
+          [
+            "On n = 5, an oracle agrees with s·x on 31 inputs and is wrong on one. What is P(s), and how much probability does each other string get?",
+            "The amplitude of s is (32 − 2)/32 = 30/32, so P(s) = (30/32)² = 0.8789. Each of the other 31 strings has amplitude ±2/32 and probability (2/32)² = 0.0039. The total is 0.8789 + 31 × 0.0039 = 1, which NumPy confirms exactly.",
+          ],
+          [
+            "For n = 3 and s = 010, write the phase oracle Z^s as a diagonal and compute H^⊗3 Z^s H^⊗3 |000⟩.",
+            "Z^s is Z on qubit 1 only, so its diagonal on x = 000 to 111 is (+1, +1, −1, −1, +1, +1, −1, −1) = (−1)^(x₁). Since H Z H = X on qubit 1 and the identity elsewhere, H^⊗3 Z^s H^⊗3 = X on qubit 1, and applied to |000⟩ it gives |010⟩ = |s⟩ with amplitude 1.",
+          ],
+          [
+            "The ancilla is prepared with X but the H on it is forgotten, so it starts in |1⟩, and the secret is s = 1101. What are the outputs?",
+            "With the ancilla in a basis state the CNOTs entangle it with the inputs instead of writing a sign. NumPy gives 0000 and 1101 with probability 0.5 each. Half the runs still show the secret, so a single quick test can miss the bug.",
+          ],
+          [
+            "In Aaronson's formulation of recursive Fourier sampling with 5 levels of 32-bit strings, compare the quantum query count with kickback, the straightforward quantum count and the classical direct recursion.",
+            "With kickback: 2⁵ = 32 queries. Straightforward: 4⁵ = 1,024. Classical direct recursion: 32⁵ = 33,554,432 = 2²⁵. Here h = 5 = log₂ 32, so the kickback count equals n = 32 and the straightforward count equals n² = 1,024.",
+          ],
+          [
+            "Why does f(x) = s·x ⊕ 1 still give s with certainty, while majority of three bits gives four different outputs?",
+            "Adding 1 flips every sign, so the state before the last Hadamards is minus the parity state and the output is −|s⟩: a global phase, P(s) = 1. Majority is not a parity, so its correlation is split among several parities: 0.5 with each of 001, 010, 100 and −0.5 with 111, giving those four outputs with probability 0.25 each.",
+          ],
+        ),
+      ],
+    },
+  ],
+  refs: [
+    { title: "Fundamentals of quantum algorithms: The Deutsch–Jozsa algorithm (includes the Bernstein–Vazirani problem)", url: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 15 December 2026. Checked the promise f(x) = s·x with s as the output, the alternative name Fourier sampling problem, the information argument that any classical query algorithm needs at least n queries and that the n unit strings suffice, the identity H^⊗n|x⟩ = (1/√2ⁿ) Σ_y (−1)^(x·y)|y⟩ derived from the one-qubit formula, the phase kickback step, the closing argument that s ⊕ y = 0ⁿ only when y = s, the statement that the Deutsch–Jozsa circuit solves the problem with one query and that calling it the Bernstein–Vazirani algorithm is slightly misleading, and the description of recursive Fourier sampling as the first known super-polynomial advantage over probabilistic algorithms, with Simon's problem as a simpler exponential example." },
+    { title: "Fundamentals of quantum algorithms: Simon's algorithm", url: "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 15 December 2026. Checked the promise f(x) = f(y) exactly when y = x or y = x ⊕ s, the m-qubit answer register starting in |0⟩ with no phase kickback, that each run gives y with y·s = 0, that k = n + r runs succeed with probability at least 1 − 2^(−r) (n + 10 runs give more than 99.9%), the classical statement that fewer than 2^(n/2 − 1) − 1 queries fail with probability at least 1/2, and the description of the advantage as exponential." },
+    { title: "CXGate", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.CXGate", publisher: "Qiskit API documentation, IBM", note: "Opened 15 December 2026. Checked the mapping |a, b⟩ → |a, a ⊕ b⟩, the 4 × 4 matrix for control q0 and target q1 in Qiskit's little-endian ordering (higher qubit indices more significant), and the textbook matrix for control q1 and target q0, which the direction-flip identity on this page reproduces." },
+    { title: "Quantum Complexity Theory", url: "https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf", publisher: "E. Bernstein and U. Vazirani, author copy, Berkeley (journal version SIAM J. Comput. 1997)", note: "Opened 15 December 2026 (author PDF, read in part). Checked the abstract's statement that relative to an oracle there is a problem solvable in polynomial time on a quantum Turing machine that requires superpolynomial time on a bounded-error probabilistic Turing machine, the introduction's credit to Deutsch and Jozsa, and the remark that the quantum advantage lies in solving the Fourier sampling problem. The section defining recursive Fourier sampling was not reached in the parts read, so its details on this page come from the Aaronson and Vazirani sources below." },
+    { title: "Quantum Lower Bound for Recursive Fourier Sampling", url: "https://www.arxiv.org/pdf/quant-ph/0209060", publisher: "S. Aaronson, arXiv:quant-ph/0209060 (2002, revised 2004)", note: "Opened 15 December 2026 (abstract page and full PDF). Checked the recursive definition of RFS with a fixed function g at every node and output g(s), that a straightforward quantum algorithm uses 4^h queries and phase kickback reduces this to 2^h, that n^h queries always suffice classically, Theorem 5 giving the quantum lower bound Ω((1 − μ(g))^(−h/2)) with the nonparity coefficient μ(g) ≤ 3/4 for nonconstant g, the conclusion that the speedup is only quasipolynomial, and the abstract's attribution of the limit to uncomputing garbage." },
+    { title: "CS 294 lecture notes: Fourier sampling and recursive Fourier sampling (Lecture 6)", url: "https://people.eecs.berkeley.edu/~vazirani/s07quantum/notes/lecture6.pdf", publisher: "U. Vazirani, UC Berkeley, Spring 2007", note: "Opened 15 December 2026. Checked the definition of Fourier sampling (apply H^⊗n and output y with probability equal to the squared transformed amplitude), the hidden-string function f_s(x) = s·x, the compute–phase–uncompute construction of the clean phase state, the recurrences T(n) = 2T(n/2) + O(n) giving O(n log n) quantum and T(n) ≥ nT(n/2) + O(n) giving Ω(n^(log n)) classical, and the statement that n^(o(log n)) queries answer wrongly on nearly half of the functions." },
+    { title: "Benchmarking an 11-qubit quantum computer", url: "https://arxiv.org/abs/1903.08181", publisher: "K. Wright et al., arXiv:1903.08181 (2019)", note: "Opened 15 December 2026 (abstract page and full PDF at arxiv.org/pdf/1903.08181). Checked the abstract's 11-qubit trapped-ion system with 13 ytterbium-171 ions and the reported 78% average Bernstein–Vazirani success rate; in the full text, the 10-qubit register plus one ancilla, all 1,024 oracles run 500 times each, 0 to 10 two-qubit gates per oracle (one per 1 in the secret), 899 of 1,024 oracles (87.8%) above the 2/3 threshold, and the rise from 73% to 78% after conditioning on the ancilla measurement. All are the authors' reported values." },
+    { title: "Quantum Algorithms Revisited", url: "https://arxiv.org/abs/quant-ph/9708016", publisher: "R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, arXiv:quant-ph/9708016 (1997)", note: "Opened 15 December 2026 (abstract page). Checked the abstract's description of quantum computation as interference among computational paths that reinforces correct outcomes and suppresses erroneous ones, and its statement that several algorithms are instances of phase estimation." },
+  ],
+};
