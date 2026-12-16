@@ -515,6 +515,12 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "discrete-logarithms-on-a-quantum-computer",
+        title: "Discrete Logarithms on a Quantum Computer",
+        summary: "Classical attacks worked by hand, Shor"s two-register algorithm run exactly for p = 17, and elliptic-curve resource estimates.",
+        available: true,
+      },
+      {
         slug: "grovers-algorithm",
         title: "Grover's Algorithm",
         summary: "A quadratic speedup for searching unsorted data.",
