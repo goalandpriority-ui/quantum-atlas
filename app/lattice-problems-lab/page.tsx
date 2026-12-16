@@ -2,13 +2,15 @@ import Link from "next/link";
 import LatticeLab from "@/components/LatticeLab";
 import { TwoTable, LllTable, CvpTable, CostTable } from "@/components/LatticeTables";
 import { guides, references, LATTICE_REVIEWED } from "@/lib/content/latticeGuides";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { gauss2d, gaussianHeuristic, norm, qaryLattice, lll, enumerateSvp } from "@/lib/quantum/lattice";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
   title: "Lattice Problems Lab: bases, LLL reduction, shortest and closest vectors",
   description:
-    "Draw a lattice and change its basis, reduce it with Gauss and LLL, find the exact shortest vector by enumeration, compare it with the Gaussian heuristic, decode noisy targets with a good and a bad basis, and watch the cost of exact search grow. Honest about what small dimensions can and cannot show. 8 in-depth guides.",
+    "Draw a lattice and change its basis, reduce it with Gauss and LLL, find the exact shortest vector by enumeration, compare it with the Gaussian heuristic, decode noisy targets with a good and a bad basis, and watch the cost of exact search grow. Honest about what small dimensions can and cannot show. A ten-part guide on the page, with Python checks and twelve sources.",
   alternates: { canonical: "/lattice-problems-lab" },
 };
 
@@ -18,13 +20,13 @@ const faq = [
   { q: "What is the orthogonality defect?", a: "The product of the basis vector lengths divided by the determinant. It is 1 for a perpendicular basis and large for a skewed one." },
   { q: "What does Gauss reduction do?", a: "It turns any two-dimensional basis into a reduced one by swapping and subtracting whole multiples. Its first vector is a shortest vector." },
   { q: "What is LLL?", a: "A polynomial-time algorithm that improves a lattice basis in any dimension. It finds a short vector, with no guarantee of the shortest." },
-  { q: "How close does LLL get in the lab?", a: "Up to dimension 12 it equals the exact shortest vector on the lattices tested, and at dimension 20 it is about 4 percent longer on average." },
+  { q: "How close does LLL get in the lab?", a: "It found the exact shortest vector in 48 of 50 lattices of dimensions 3 to 12, and in 4 of 8 at dimension 20, where it was about 6 percent longer on average." },
   { q: "What is the Gaussian heuristic?", a: "An estimate of the shortest length of a random lattice from counting points in a ball. In the lab it was within about 6 percent of the exact value in dimensions 8 to 20." },
   { q: "What is the closest vector problem?", a: "Finding the lattice point nearest to a target. It is the decoding step in lattice encryption." },
   { q: "Why does a bad basis fail to decode?", a: "A small error has large coefficients in a long, nearly parallel basis, so rounding goes wrong. In the lab, noise of 0.4 is decoded 96.5 percent of the time with a good basis and 0.1 percent with a scrambled one." },
   { q: "Does the lab show that lattice cryptography is secure?", a: "No. The dimensions are 20 and below, and real schemes use hundreds. The lab shows the geometry and the early growth of the cost." },
   { q: "Why not extrapolate the cost of exact search?", a: "Real attacks use stronger reduction and different algorithms, so the growth at cryptographic sizes is not the lab's." },
-  { q: "Are quantum computers known to solve these problems?", a: "I know of no efficient quantum algorithm for them, and only modest speedups of the search methods, cited from memory. That is not a proof of hardness." },
+  { q: "Are quantum computers known to solve these problems?", a: "No efficient quantum algorithm is known. Quantum search speeds up sieving, but the cost stays exponential (Laarhoven, Mosca and van de Pol, 2013), and NIST's FIPS 203 calls ML-KEM believed secure against quantum adversaries. That is not a proof of hardness." },
 ];
 
 const terms: [string, string][] = [
@@ -72,7 +74,7 @@ export default function Page() {
     { q: "For the lab's first random 8-dimensional lattice, how long is the first vector after LLL, and the exact shortest?", a: `${norm(R8[0]).toFixed(2)} and ${S8.len.toFixed(2)}, with ${S8.nodes} enumeration nodes.` },
     { q: "In the lab's table, how many percent of noisy targets of sigma 0.4 does rounding decode with a good and with a scrambled basis in dimension 6?", a: "96.5 percent and 0.1 percent." },
     { q: "How many enumeration nodes does the average dimension-20 lattice need, against the average dimension-10 one?", a: "876 against 22, a factor of about 40." },
-    { q: "Does LLL always return the shortest vector?", a: "No. It did on the lattices tested up to dimension 12, and was about 4 percent longer at dimension 20." },
+    { q: "Does LLL always return the shortest vector?", a: "No. It missed on 2 of 50 lattices of dimensions 3 to 12, and on 4 of 8 at dimension 20, where it was about 6 percent longer on average." },
   ];
   const jsonLd = {
     "@context": "https://schema.org",
@@ -114,10 +116,10 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>LLL output on 42 lattices of dimensions 3 to 12 was checked with exact fractions: same lattice, size-reduced, Lovász condition satisfied, and the shortest vector equal to an independent enumeration.</li>
+            <li>LLL output on 50 lattices of dimensions 3 to 12 was checked with exact fractions: same lattice, size-reduced, Lovász condition satisfied. An independent enumeration gave the same shortest vector on all 82 lattices tested, up to dimension 20.</li>
             <li>The Gaussian heuristic uses the exact unit-ball volume and matches Python&apos;s gamma function. It fits the lab&apos;s lattices to about 6 percent. That is an observation on one family of lattices.</li>
-            <li>Decoding rates were reproduced by an independent NumPy script, within sampling error and with different random bases.</li>
-            <li>The Babai methods follow the descriptions I recall from the 1986 paper, cited from memory.</li>
+            <li>Decoding rates were reproduced by an independent NumPy script on the lab&apos;s own bases with 20,000 targets per cell, within sampling error.</li>
+            <li>Nearest-plane decoding follows Regev&apos;s lecture notes, which credit it to Babai (1986). Babai&apos;s paper itself was not opened.</li>
             <li>No BKZ, no sieving, no pruning, no structured lattices, no quantum algorithms, and dimensions only up to 20.</li>
             <li>No claim is made about the security of any named scheme.</li>
           </ul>
@@ -143,23 +145,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. The random tables average over a handful of lattices and carry sampling error.</p>
-        <div className="space-y-6"><TwoTable /><LllTable /><CvpTable /><CostTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/lattice-problems-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The lattice problems guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Ten parts, from what a lattice is to what is proved about its hardness. The tables are computed by the same code as the lab. The last three parts give a NumPy script, the Python checks behind every number, with their output, and a summary of each source.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/lattice-problems-lab" tables={{ twod: <TwoTable />, lll: <LllTable />, cvp: <CvpTable />, cost: <CostTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -195,8 +185,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
