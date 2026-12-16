@@ -125,6 +125,7 @@ import { bernsteinVaziraniAlgorithmLesson } from "./lessons/bernstein-vazirani-a
 import { quantumFourierTransformLesson } from "./lessons/quantum-fourier-transform";
 import { amplitudeAmplificationLesson } from "./lessons/amplitude-amplification";
 import { quantumCountingLesson } from "./lessons/quantum-counting";
+import { fixedPointQuantumSearchLesson } from "./lessons/fixed-point-quantum-search";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -253,6 +254,7 @@ export const lessons: Record<string, Lesson> = {
   "quantum-fourier-transform": quantumFourierTransformLesson,
   "amplitude-amplification": amplitudeAmplificationLesson,
   "quantum-counting": quantumCountingLesson,
+  "fixed-point-quantum-search": fixedPointQuantumSearchLesson,
 };
 
 function clip(text: string, max = 155): string {

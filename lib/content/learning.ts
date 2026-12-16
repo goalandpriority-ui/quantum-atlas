@@ -485,6 +485,24 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "simons-algorithm-explained",
+        title: "Simon's Algorithm",
+        summary: "The first proven exponential query speed-up, worked through a three-qubit example.",
+        available: true,
+      },
+      {
+        slug: "quantum-fourier-transform",
+        title: "The Quantum Fourier Transform",
+        summary: "The DFT as a unitary circuit: product form, gate counts, the approximate QFT and periodic states turned into peaks.",
+        available: true,
+      },
+      {
+        slug: "quantum-phase-estimation",
+        title: "Quantum Phase Estimation",
+        summary: "The subroutine that reads a hidden phase out of a circuit, and powers Shor's algorithm.",
+        available: true,
+      },
+      {
         slug: "shors-algorithm",
         title: "Shor's Algorithm",
         summary: "The algorithm that threatens modern encryption.",
@@ -509,15 +527,15 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
-        slug: "simons-algorithm-explained",
-        title: "Simon's Algorithm",
-        summary: "The first proven exponential query speed-up, worked through a three-qubit example.",
+        slug: "quantum-amplitude-estimation-explained",
+        title: "Quantum Amplitude Estimation",
+        summary: "Estimating a probability with quadratically fewer runs, with computed accuracy tables.",
         available: true,
       },
       {
-        slug: "quantum-fourier-transform",
-        title: "The Quantum Fourier Transform",
-        summary: "The DFT as a unitary circuit: product form, gate counts, the approximate QFT and periodic states turned into peaks.",
+        slug: "fixed-point-quantum-search",
+        title: "Fixed-Point Quantum Search",
+        summary: "Search that cannot overshoot: Grover"s π/3 method, Yoder-Low-Chuang phases, success curves and query counts.",
         available: true,
       },
       {
@@ -527,21 +545,9 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
-        slug: "quantum-amplitude-estimation-explained",
-        title: "Quantum Amplitude Estimation",
-        summary: "Estimating a probability with quadratically fewer runs, with computed accuracy tables.",
-        available: true,
-      },
-      {
         slug: "hhl-algorithm-explained",
         title: "The HHL Algorithm",
         summary: "Quantum linear systems: a worked 2x2 example and the four caveats.",
-        available: true,
-      },
-      {
-        slug: "quantum-phase-estimation",
-        title: "Quantum Phase Estimation",
-        summary: "The subroutine that reads a hidden phase out of a circuit, and powers Shor's algorithm.",
         available: true,
       },
     ],

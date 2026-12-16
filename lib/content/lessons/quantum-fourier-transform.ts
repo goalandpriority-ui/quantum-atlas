@@ -32,7 +32,6 @@ export const quantumFourierTransformLesson: Lesson = {
   next: [
     { slug: "quantum-phase-estimation", title: "Quantum Phase Estimation: Reading a Hidden Phase Out of a Quantum Circuit" },
     { slug: "shors-algorithm", title: "Shor’s Algorithm" },
-    { slug: "hidden-subgroup-problem", title: "The Hidden Subgroup Problem" },
   ],
   checkedOn: "December 15, 2026",
   refsNote:
