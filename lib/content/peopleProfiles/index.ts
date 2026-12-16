@@ -2,9 +2,11 @@ import type { Person } from "../people";
 import { person as alexanderHolevo } from "./alexander-holevo";
 import { person as andrewChilds } from "./andrew-childs";
 import { person as andrewSteane } from "./andrew-steane";
+import { person as andrisAmbainis } from "./andris-ambainis";
 import { person as aramHarrow } from "./aram-harrow";
 import { person as asherPeres } from "./asher-peres";
 import { person as avinatanHassidim } from "./avinatan-hassidim";
+import { person as barbaraTerhal } from "./barbara-terhal";
 import { person as benjaminSchumacher } from "./benjamin-schumacher";
 import { person as danielGreenberger } from "./daniel-greenberger";
 import { person as danielSimon } from "./daniel-simon";
@@ -15,6 +17,8 @@ import { person as edwardFarhi } from "./edward-farhi";
 import { person as edwardFredkin } from "./edward-fredkin";
 import { person as emanuelKnill } from "./emanuel-knill";
 import { person as ethanBernstein } from "./ethan-bernstein";
+import { person as guifreVidal } from "./guifre-vidal";
+import { person as hansBriegel } from "./hans-briegel";
 import { person as hoiKwongLo } from "./hoi-kwong-lo";
 import { person as ignacioCirac } from "./ignacio-cirac";
 import { person as isaacChuang } from "./isaac-chuang";
@@ -23,6 +27,7 @@ import { person as johnClarke } from "./john-clarke";
 import { person as johnMartinis } from "./john-martinis";
 import { person as johnWheeler } from "./john-wheeler";
 import { person as lucienHardy } from "./lucien-hardy";
+import { person as michaelFreedman } from "./michael-freedman";
 import { person as michaelNielsen } from "./michael-nielsen";
 import { person as michelDevoret } from "./michel-devoret";
 import { person as nicolasGisin } from "./nicolas-gisin";
@@ -30,9 +35,12 @@ import { person as peterZoller } from "./peter-zoller";
 import { person as raymondLaflamme } from "./raymond-laflamme";
 import { person as richardJozsa } from "./richard-jozsa";
 import { person as robertCalderbank } from "./robert-calderbank";
+import { person as robertRaussendorf } from "./robert-raussendorf";
+import { person as ronaldDeWolf } from "./ronald-de-wolf";
 import { person as samGutmann } from "./sam-gutmann";
 import { person as sanduPopescu } from "./sandu-popescu";
 import { person as sergeHaroche } from "./serge-haroche";
+import { person as sergeyBravyi } from "./sergey-bravyi";
 import { person as stephenWiesner } from "./stephen-wiesner";
 import { person as tommasoToffoli } from "./tommaso-toffoli";
 import { person as wojciechZurek } from "./wojciech-zurek";
@@ -42,9 +50,11 @@ export const profilePeople: Person[] = [
   alexanderHolevo,
   andrewChilds,
   andrewSteane,
+  andrisAmbainis,
   aramHarrow,
   asherPeres,
   avinatanHassidim,
+  barbaraTerhal,
   benjaminSchumacher,
   danielGreenberger,
   danielSimon,
@@ -55,6 +65,8 @@ export const profilePeople: Person[] = [
   edwardFredkin,
   emanuelKnill,
   ethanBernstein,
+  guifreVidal,
+  hansBriegel,
   hoiKwongLo,
   ignacioCirac,
   isaacChuang,
@@ -63,6 +75,7 @@ export const profilePeople: Person[] = [
   johnMartinis,
   johnWheeler,
   lucienHardy,
+  michaelFreedman,
   michaelNielsen,
   michelDevoret,
   nicolasGisin,
@@ -70,9 +83,12 @@ export const profilePeople: Person[] = [
   raymondLaflamme,
   richardJozsa,
   robertCalderbank,
+  robertRaussendorf,
+  ronaldDeWolf,
   samGutmann,
   sanduPopescu,
   sergeHaroche,
+  sergeyBravyi,
   stephenWiesner,
   tommasoToffoli,
   wojciechZurek,
