@@ -41,7 +41,6 @@ import { guides as lab_neutralAtomGuides } from "@/lib/content/neutralAtomGuides
 import { guides as lab_oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as lab_photonicGuides } from "@/lib/content/photonicGuides";
 import { guides as lab_portfolioGuides } from "@/lib/content/portfolioGuides";
-import { guides as lab_pqGuides } from "@/lib/content/pqGuides";
 import { guides as lab_pulseGuides } from "@/lib/content/pulseGuides";
 import { guides as lab_qkernelGuides } from "@/lib/content/qkernelGuides";
 import { guides as lab_qrngGuides } from "@/lib/content/qrngGuides";
@@ -66,7 +65,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/oracle-algorithms-lab": lab_oracleGuides,
   "/photonic-lab": lab_photonicGuides,
   "/portfolio-optimization-lab": lab_portfolioGuides,
-  "/post-quantum-crypto-lab": lab_pqGuides,
   "/pulse-calibration-lab": lab_pulseGuides,
   "/quantum-annealing-lab": lab_annealingGuides,
   "/quantum-channels-lab": lab_channelsGuides,

@@ -139,7 +139,7 @@ function Sizes() {
   const base = 32 + 32 + 64 + 64;
   return (
     <div className="space-y-4">
-      <p className="text-sm text-ink-muted">Post-quantum schemes have larger keys and signatures than the ones they replace. The sizes below are for the final NIST standards as I recall them, and for common classical schemes. They are cited from memory of the standards (FIPS 203, 204 and 205), so check the documents for exact figures. Pick a key-exchange scheme and a signature scheme to see the bytes added in one handshake.</p>
+      <p className="text-sm text-ink-muted">Post-quantum schemes have larger keys and signatures than the ones they replace. The sizes below are for the final NIST standards, checked against FIPS 203, 204 and 205, and the raw sizes of common classical schemes. Pick a key-exchange scheme and a signature scheme to see the bytes added in one handshake.</p>
       <div className="flex flex-wrap gap-4 items-end text-xs">
         <label className="flex flex-col gap-1">Key exchange<select className={sel} value={ki} onChange={(e) => setKi(Number(e.target.value))}>{kems.map((x, i) => <option key={x.name} value={i}>{x.name}</option>)}</select></label>
         <label className="flex flex-col gap-1">Signature<select className={sel} value={si} onChange={(e) => setSi(Number(e.target.value))}>{sigs.map((x, i) => <option key={x.name} value={i}>{x.name}</option>)}</select></label>

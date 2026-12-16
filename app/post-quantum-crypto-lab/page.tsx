@@ -4,25 +4,27 @@ import { LweTable, AttackTable, HashTable, SizeTable } from "@/components/PostQu
 import { guides, references, PQ_REVIEWED } from "@/lib/content/pqGuides";
 import { lweFailureFormula, wotsParams, lamportSigBytes, merkleSigBytes, lamportForgeChance, SIZES } from "@/lib/quantum/pq";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Post-Quantum Crypto Lab: noisy equations, hash-based signatures and sizes",
   description:
-    "Build a toy lattice encryption from noisy equations, watch noise make decryption possible and sometimes fail, run the attack that fails once noise is added, compute hash-based signature sizes with a real SHA-256, and add up the bytes of a post-quantum connection. Honest about what a toy can and cannot show. 8 in-depth guides.",
+    "Build a toy lattice encryption from noisy equations, watch noise make decryption possible and sometimes fail, run the attack that fails once noise is added, compute hash-based signature sizes with a real SHA-256, and add up the bytes of a post-quantum connection. Honest about what a toy can and cannot show. A ten-part guide on the page, checked against an independent Python script and FIPS 203, 204 and 205, with fifteen opened sources.",
   alternates: { canonical: "/post-quantum-crypto-lab" },
 };
 
 const faq = [
   { q: "What is post-quantum cryptography?", a: "Cryptography that runs on ordinary computers and is designed to resist attacks from both ordinary and quantum computers. It replaces RSA and elliptic-curve schemes, which Shor's algorithm would break on a large enough quantum computer." },
   { q: "Is it the same as quantum cryptography?", a: "No. Quantum key distribution uses quantum hardware. Post-quantum cryptography is ordinary software built on different mathematics." },
-  { q: "What is learning with errors?", a: "The problem of recovering a secret vector from equations that each have a small random error added. Without the errors it is linear algebra. With them, no efficient method is known to me, classical or quantum." },
-  { q: "Why does the toy scheme sometimes fail to decrypt?", a: "The same noise that hides the secret is added into every ciphertext, and if the accumulated noise passes a quarter of the modulus the bit is read wrongly. At sigma = 6 in the lab it happens in 1.7 percent of bits." },
+  { q: "What is learning with errors?", a: "The problem of recovering a secret vector from equations that each have a small random error added. Without the errors it is linear algebra. Regev showed that solving it efficiently would give an efficient quantum algorithm for hard lattice problems." },
+  { q: "Why does the toy scheme sometimes fail to decrypt?", a: "The same noise that hides the secret is added into every ciphertext, and if the accumulated noise passes a quarter of the modulus the bit is read wrongly. At sigma = 6 in the lab it happens in 1.77 percent of bits, by an exact calculation." },
   { q: "Why does elimination fail with noise?", a: "It returns the secret plus a term that depends on the errors, and for a random matrix that term is large in every coordinate. It succeeds only if every error is exactly zero." },
   { q: "Does the failure of elimination prove the scheme secure?", a: "No. It is the simplest attack. Lattice reduction and other methods are the real test, and the lab does not simulate them." },
   { q: "How are hash-based signatures built?", a: "A Lamport signature reveals one of two secrets for each bit of the digest. Winternitz chains shorten it, and a Merkle tree turns many one-time keys into one public key. The lab computes the sizes." },
   { q: "What happens if a one-time key is used twice?", a: "More secrets are revealed. For a Lamport key with a 256-bit digest, a random message becomes forgeable with chance 0.367 after eight signatures. A chosen-message forger does better." },
-  { q: "How big are the post-quantum standards?", a: "As I recall, ML-KEM-768 has a 1,184-byte public key and a 1,088-byte ciphertext, and ML-DSA-65 has a 1,952-byte public key and a 3,309-byte signature. Check FIPS 203 and 204." },
-  { q: "Is the SHA-256 in the lab real?", a: "Yes. It was checked against Python's hashlib on three inputs, including the empty string and a thousand letters a." },
+  { q: "How big are the post-quantum standards?", a: "ML-KEM-768 has a 1,184-byte public key and a 1,088-byte ciphertext (FIPS 203), and ML-DSA-65 has a 1,952-byte public key and a 3,309-byte signature (FIPS 204)." },
+  { q: "Is the SHA-256 in the lab real?", a: "Yes. It matched Python's hashlib on 204 inputs, including the empty string, a thousand letters a and 200 random strings." },
   { q: "Can I use the toy encryption?", a: "No. The parameters are far too small, and the scheme has none of the protections that a real one needs." },
   { q: "Does the lab say any real scheme is secure?", a: "No. Security of ML-KEM and the other standards rests on assumptions studied by cryptographers. The lab shows mechanisms and sizes only." },
 ];
@@ -96,7 +98,7 @@ export default function Page() {
         This lab builds small versions of two of the ideas. In the first, a public key is a list of noisy linear equations, and you can watch the noise let the owner decrypt, sometimes fail, and defeat the simplest attack. In the second, a signature is made from nothing but a hash function, and you can see how Winternitz chains and Merkle trees set its size and how fast a reused key leaks. The last tab adds up the bytes that the published standards cost in a connection. The SHA-256 is real and was checked against a reference.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        What it cannot do is show that any real scheme is secure. The toy parameters are tiny, the real standards use structured modules with far larger dimensions, and the serious attacks on lattices are not simulated. The sizes of the real schemes are cited from memory of the NIST standards, so check them before you quote them.
+        What it cannot do is show that any real scheme is secure. The toy parameters are tiny, the real standards use structured modules with far larger dimensions, and the serious attacks on lattices are not simulated. The sizes of the real schemes were checked against FIPS 203, 204 and 205, and the guide below says where every other claim comes from.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {PQ_REVIEWED}. New to this? Open the first tab, leave sigma at 6 and press the new-key button a few times, then raise sigma to 12 and watch the red wrong bits appear. Then go to the second tab and compare sigma 0 with sigma 1.</p>
 
@@ -117,11 +119,11 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The SHA-256 matches Python&apos;s hashlib on three inputs, and the signature sizes match an independent Python calculation.</li>
-            <li>The toy encryption&apos;s failure rate matches an independent NumPy simulation within the spread between runs, about 0.2 percentage points at sigma = 8. The Gaussian formula is this page&apos;s own derivation.</li>
+            <li>The SHA-256 matches Python&apos;s hashlib on 204 inputs, and the signature sizes match an independent Python calculation and RFC 8554.</li>
+            <li>The toy encryption&apos;s failure rate matches an independent NumPy simulation within the spread between runs, about 0.2 percentage points at sigma = 8, and an exact calculation by convolution. The Gaussian formula is this page&apos;s own derivation, and it underestimates the far tail.</li>
             <li>The elimination success rates match the exact chance that all errors are zero, 0.683 to the power n at sigma = 0.5.</li>
             <li>The Lamport reuse formula, (1 − 2^−k)^d, is my own derivation and agreed with a simulation at 16-bit digests.</li>
-            <li>Sizes of ML-KEM, ML-DSA and SLH-DSA are cited from memory of FIPS 203, 204 and 205.</li>
+            <li>Sizes of ML-KEM, ML-DSA and SLH-DSA match FIPS 203, 204 and 205, by formula where the standard gives one.</li>
             <li>No lattice reduction, no structured modules, no chosen-message forger, no timing, and no claim that any real scheme is secure.</li>
           </ul>
         </div>
@@ -146,23 +148,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">The first, second and third tables are computed by the same code as the lab, so they agree with it. The last is a list of sizes cited from memory.</p>
-        <div className="space-y-6"><LweTable /><AttackTable /><HashTable /><SizeTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/post-quantum-crypto-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from noisy equations to the standards</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first sets out what post-quantum cryptography is. The next three build the toy lattice scheme, its failure rate and the attack it defeats, and the two after that build hash-based signatures and the problem of signing state. The seventh adds up sizes and the cost of migration, the eighth reproduces the lab in Python, the ninth checks every table against an independent script and the standards, and the tenth says what the fifteen sources report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/post-quantum-crypto-lab" tables={{ lwe: <LweTable />, attack: <AttackTable />, hash: <HashTable />, sizes: <SizeTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -202,8 +192,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

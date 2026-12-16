@@ -52,7 +52,7 @@ export function HashTable() {
 
 export function SizeTable() {
   return (
-    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Public key and ciphertext or signature sizes in bytes. Sizes are cited from memory of FIPS 203, 204 and 205 and of common classical schemes. Check the standards for the exact figures.</caption>
+    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Public key and ciphertext or signature sizes in bytes. Post-quantum sizes as in Table 3 of FIPS 203, the size table of FIPS 204 and Table 2 of FIPS 205. Classical sizes are the raw lengths of the numbers, before encoding.</caption>
       <thead><tr><th className={th}>Scheme</th><th className={th}>Public key</th><th className={th}>Ciphertext or signature</th><th className={th}>Family</th></tr></thead>
       <tbody>{SIZES.map((s) => <tr key={s.name}><td className={td}>{s.name}</td><td className={td}>{s.pk.toLocaleString("en-US")}</td><td className={td}>{s.ct.toLocaleString("en-US")}</td><td className={td}>{s.note}</td></tr>)}</tbody></table></div>
   );
