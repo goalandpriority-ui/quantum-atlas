@@ -38,14 +38,16 @@ export function quboGround(m: Qubo): { k: number; e: number; count: number } {
   for (let k = 0; k < (1 << m.n); k++) { const e = quboEnergy(m, k); if (e < best - 1e-10) { best = e; bk = k; count = 1; } else if (Math.abs(e - best) <= 1e-10) count++; }
   return { k: bk, e: best, count };
 }
-/** Smallest penalty at which the lowest-energy assignment has exactly K assets. */
+/** Smallest penalty at which the lowest-energy assignment has exactly K assets.
+ *  The objective of an illegal string is the QUBO's own objective, with weight 1/K on every held asset,
+ *  so the weights of a string with more or fewer than K assets do not add up to one. */
 export function minPenaltySubset(K: number, q: number): number {
-  const obj = (k: number) => cost(equalWeights(k), q);
+  const m0 = subsetQubo(K, q, 0), obj = (k: number) => quboEnergy(m0, k);
   let bestF = Infinity; for (let k = 1; k < (1 << N); k++) if (popcount(k) === K) bestF = Math.min(bestF, obj(k));
   let need = 0;
   for (let k = 0; k < (1 << N); k++) {
     const d = popcount(k) - K; if (d === 0) continue;
-    const o = k === 0 ? 0 : obj(k);
+    const o = obj(k);
     need = Math.max(need, (bestF - o) / (d * d));
   }
   return need;
