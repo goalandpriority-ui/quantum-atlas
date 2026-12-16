@@ -473,6 +473,18 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "deutsch-jozsa-algorithm",
+        title: "The Deutsch-Jozsa Algorithm",
+        summary: "Constant or balanced in one query: the full amplitude calculation, oracles built from CNOTs, and what the promise buys.",
+        available: true,
+      },
+      {
+        slug: "bernstein-vazirani-algorithm",
+        title: "The Bernstein-Vazirani Algorithm",
+        summary: "Reading a hidden n-bit string in one query, the CNOT-flip picture, noise, and recursive Fourier sampling.",
+        available: true,
+      },
+      {
         slug: "shors-algorithm",
         title: "Shor's Algorithm",
         summary: "The algorithm that threatens modern encryption.",
@@ -488,6 +500,12 @@ export const learningLevels: LearningLevel[] = [
         slug: "simons-algorithm-explained",
         title: "Simon's Algorithm",
         summary: "The first proven exponential query speed-up, worked through a three-qubit example.",
+        available: true,
+      },
+      {
+        slug: "quantum-fourier-transform",
+        title: "The Quantum Fourier Transform",
+        summary: "The DFT as a unitary circuit: product form, gate counts, the approximate QFT and periodic states turned into peaks.",
         available: true,
       },
       {

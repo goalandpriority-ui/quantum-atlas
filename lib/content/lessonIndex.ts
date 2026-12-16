@@ -120,6 +120,9 @@ import { qiskitQftLesson } from "./lessons/qiskit-quantum-fourier-transform";
 import { costQcLesson } from "./lessons/cost-of-a-quantum-computer";
 import { whyNeedQcLesson } from "./lessons/why-we-need-quantum-computers";
 import { howQcWorksLesson } from "./lessons/how-a-quantum-computer-works";
+import { deutschJozsaAlgorithmLesson } from "./lessons/deutsch-jozsa-algorithm";
+import { bernsteinVaziraniAlgorithmLesson } from "./lessons/bernstein-vazirani-algorithm";
+import { quantumFourierTransformLesson } from "./lessons/quantum-fourier-transform";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -243,6 +246,9 @@ export const lessons: Record<string, Lesson> = {
   "circuit-identities-and-simplification": circuitIdentitiesLesson,
   "gate-decomposition": gateDecompositionLesson,
   "the-solovay-kitaev-idea": solovayKitaevLesson,
+  "deutsch-jozsa-algorithm": deutschJozsaAlgorithmLesson,
+  "bernstein-vazirani-algorithm": bernsteinVaziraniAlgorithmLesson,
+  "quantum-fourier-transform": quantumFourierTransformLesson,
 };
 
 function clip(text: string, max = 155): string {
