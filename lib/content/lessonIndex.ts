@@ -126,6 +126,7 @@ import { quantumFourierTransformLesson } from "./lessons/quantum-fourier-transfo
 import { amplitudeAmplificationLesson } from "./lessons/amplitude-amplification";
 import { quantumCountingLesson } from "./lessons/quantum-counting";
 import { fixedPointQuantumSearchLesson } from "./lessons/fixed-point-quantum-search";
+import { hiddenSubgroupProblemLesson } from "./lessons/hidden-subgroup-problem";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -255,6 +256,7 @@ export const lessons: Record<string, Lesson> = {
   "amplitude-amplification": amplitudeAmplificationLesson,
   "quantum-counting": quantumCountingLesson,
   "fixed-point-quantum-search": fixedPointQuantumSearchLesson,
+  "hidden-subgroup-problem": hiddenSubgroupProblemLesson,
 };
 
 function clip(text: string, max = 155): string {

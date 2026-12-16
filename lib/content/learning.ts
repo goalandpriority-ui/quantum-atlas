@@ -509,6 +509,12 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "hidden-subgroup-problem",
+        title: "The Hidden Subgroup Problem",
+        summary: "One framework behind Simon, period finding and discrete logs: coset states, Fourier sampling and the non-abelian cases.",
+        available: true,
+      },
+      {
         slug: "grovers-algorithm",
         title: "Grover's Algorithm",
         summary: "A quadratic speedup for searching unsorted data.",
