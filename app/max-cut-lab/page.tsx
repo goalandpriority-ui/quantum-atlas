@@ -2,19 +2,21 @@ import Link from "next/link";
 import MaxCutLab from "@/components/MaxCutLab";
 import { GraphTable, ClassicalTable, QaoaTable, SamplesTable } from "@/components/MaxCutTables";
 import { guides, references, MAXCUT_REVIEWED } from "@/lib/content/maxcutGuides";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 import { PRESET_GRAPHS, summarize, expectedBestOfK } from "@/lib/quantum/maxcut";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
 
 export const metadata = {
   title: "Max-Cut Lab: best cuts, classical heuristics and one-layer QAOA on small graphs",
   description:
-    "Split the nodes of a graph to cut as many edges as possible. Find exact best cuts, measure the one-half random baseline, greedy and local search, and simulate one-layer QAOA exactly on seven small graphs, with closed-formula checks and an honest look at what the numbers do not show. 8 in-depth guides.",
+    "Split the nodes of a graph to cut as many edges as possible. Find exact best cuts, measure the one-half random baseline, greedy and local search, and simulate one-layer QAOA exactly on seven small graphs, checked against a published formula, NumPy and Qiskit. A ten-part guide on the page, with eleven opened sources.",
   alternates: { canonical: "/max-cut-lab" },
 };
 
 const faq = [
   { q: "What is Max-Cut?", a: "A way of splitting the nodes of a graph into two groups so that as many edges as possible join nodes in different groups." },
-  { q: "Why is it hard?", a: "In the worst case no method is known that finds the best cut in time growing only polynomially with the graph size, and none exists unless P equals NP. I cite this from memory." },
+  { q: "Why is it hard?", a: "In the worst case no method is known that finds the best cut in time growing only polynomially with the graph size, and none exists unless P equals NP. Goemans and Williamson list it as one of Karp's original NP-complete problems." },
   { q: "What does a random split achieve?", a: "On average, exactly half of the edges. Every claim about a better method should be measured against that baseline." },
   { q: "How is Max-Cut written as an Ising model?", a: "Give each node a spin and a coupling of plus one to each edge. The energy is the number of edges minus twice the cut, so the lowest energy is a best cut." },
   { q: "What does the lab compute exactly?", a: "The best cut by trying all splits, the random baseline, greedy and local search averages, and the exact one-layer QAOA state on up to 10 qubits." },
@@ -22,9 +24,9 @@ const faq = [
   { q: "How well does one layer do?", a: "In the lab the expected cut is 69 to 98 percent of the best, depending on the graph. On the ring and the cube it matches a closed formula." },
   { q: "Does QAOA beat classical methods in the lab?", a: "No. On these graphs simple classical heuristics reach higher cuts per run than one-layer QAOA, and every method solves them exactly with enough samples." },
   { q: "Why are the graphs so small?", a: "The exact state of n qubits needs 2^n numbers and the exact best cut needs 2^n splits. At 10 nodes both take a fraction of a second." },
-  { q: "What do more layers do?", a: "They raise the ratio. Two runs I did outside the lab gave 0.833 on the ring of six and 0.808 on the cube with two layers." },
+  { q: "What do more layers do?", a: "They raise the ratio. Runs outside the lab gave 0.833 on the ring of six and 0.808 on the cube with two layers, and 0.875 on the ring of eight with three." },
   { q: "Does the lab model hardware noise?", a: "No. Everything is exact and noiseless." },
-  { q: "How were the results checked?", a: "Against an independent NumPy implementation of the exact best cut, the QAOA state and the best-of-k formula, with agreement to 1.6e-13, and against a closed formula on two graphs." },
+  { q: "How were the results checked?", a: "Against an independent NumPy implementation of the exact best cut, the QAOA state and the best-of-k formula, with agreement to 3.3e-14, against the same circuit built in Qiskit, and against a published one-layer formula on all seven graphs." },
 ];
 
 const terms: [string, string][] = [
@@ -48,7 +50,7 @@ const myths: [string, string][] = [
   ["A high chance of the best cut proves an advantage.", "The lab compares with uniform guessing, which is a weak baseline. Local search with restarts is the relevant one."],
   ["Hard in the worst case means hard on every graph.", "Rings, bipartite graphs and every graph the lab uses are easy. Hardness is a statement about families."],
   ["More layers always help on a device.", "In the noiseless model they cannot hurt. On hardware, more gates add errors."],
-  ["The ratio from a small graph carries over to large ones.", "Ten nodes cannot show scaling. The cube's 0.69 is the limit for one layer on three-regular graphs only as I recall the theory."],
+  ["The ratio from a small graph carries over to large ones.", "Ten nodes cannot show scaling. The cube's 0.69 is the proven one-layer guarantee for three-regular graphs, and Hastings showed that simple classical local algorithms beat one-layer QAOA on every triangle-free graph."],
   ["Local search finds the best cut on bipartite graphs.", "On the cube it can stop at 8 of 12 edges."],
 ];
 
@@ -95,7 +97,7 @@ export default function Page() {
         The lab starts with seven small graphs and finds the exact best cut of each by trying every split. It then sets a baseline, since a random split cuts half the edges, and measures two classical heuristics, greedy and local search, including their worst runs. The third tab simulates one layer of QAOA exactly on up to ten qubits and reports the expected cut and the chance of a best cut as you move the two angles. The fourth compares the best of k samples from QAOA with the best of k random splits, using an exact formula instead of simulated draws.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        It does not show an advantage, and says so. On these graphs a simple classical method reaches higher cuts per run than one-layer QAOA, and every method finds the best cut with enough samples. The value is in the checks: the one-layer results on the ring and the cube agree with a closed formula, the Ising identity holds on every split, and the exact numbers agree with an independent implementation. The Ising and QUBO Lab covers the encoding in more depth, and the Quantum Annealing Lab runs the same kind of problem through a simulated anneal. Where I cite the literature I do so from memory and say so.
+        It does not show an advantage, and says so. On these graphs a simple classical method reaches higher cuts per run than one-layer QAOA, and every method finds the best cut with enough samples. The value is in the checks: the one-layer results on the ring and the cube agree with a closed formula, the Ising identity holds on every split, and the exact numbers agree with an independent implementation. The Ising and QUBO Lab covers the encoding in more depth, and the Quantum Annealing Lab runs the same kind of problem through a simulated anneal. Every paper cited here was opened, and the sources list says how much of each I read.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {MAXCUT_REVIEWED}. New to this? Pick the ring of five on the first tab and find the one uncut edge, then switch to the third tab and move gamma and beta until the expected cut passes 3.7.</p>
 
@@ -117,10 +119,10 @@ export default function Page() {
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
             <li>Best cuts and counts come from trying every split, and match an independent NumPy enumeration.</li>
-            <li>The QAOA state is simulated exactly and agrees with an independent simulation to 1.6e-13.</li>
-            <li>The one-layer optimum on the ring and the cube matches a closed formula that I recall from the literature, with the formula cited from memory.</li>
+            <li>The QAOA state is simulated exactly and agrees with an independent NumPy simulation and with Qiskit to about 5e-14.</li>
+            <li>The one-layer results match the published formula of Wang, Hadfield, Jiang and Rieffel on all seven graphs, triangles included.</li>
             <li>The best-of-k values are exact, from the distributions, not simulated.</li>
-            <li>Two-layer figures in the guides come from a separate Python script, not from the lab.</li>
+            <li>Two- and three-layer figures in the guide come from separate Python scripts, not from the lab.</li>
             <li>No noise, no hardware, no weights, no graphs above 10 nodes and no claim of advantage.</li>
           </ul>
         </div>
@@ -145,23 +147,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. The QAOA angles are the best pair on a 24 by 24 grid, slightly short of the exact optimum.</p>
-        <div className="space-y-6"><GraphTable /><ClassicalTable /><QaoaTable /><SamplesTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/max-cut-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The Max-Cut guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Ten parts, from what Max-Cut is to what the papers prove about it. The tables are computed by the same code as the lab. The QAOA angles in them are the best pair on a 24 by 24 grid, slightly short of the exact optimum. The last three parts give a NumPy script, the checks behind every number, with their real output, and a summary of each source.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/max-cut-lab" tables={{ graph: <GraphTable />, classical: <ClassicalTable />, qaoa: <QaoaTable />, samples: <SamplesTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -197,8 +187,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

@@ -35,7 +35,6 @@ import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
-import { guides as lab_maxcutGuides } from "@/lib/content/maxcutGuides";
 import { guides as lab_metrologyGuides } from "@/lib/content/metrologyGuides";
 import { guides as lab_migrationGuides } from "@/lib/content/migrationGuides";
 import { guides as lab_neutralAtomGuides } from "@/lib/content/neutralAtomGuides";
@@ -62,7 +61,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
-  "/max-cut-lab": lab_maxcutGuides,
   "/migration-timeline-lab": lab_migrationGuides,
   "/neutral-atom-lab": lab_neutralAtomGuides,
   "/oracle-algorithms-lab": lab_oracleGuides,
