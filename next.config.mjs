@@ -31,6 +31,7 @@ const nextConfig = {
       { source: "/hamiltonian-simulation-lab/:slug", destination: "/hamiltonian-simulation-lab", permanent: true },
       { source: "/ising-qubo-lab/:slug", destination: "/ising-qubo-lab", permanent: true },
       { source: "/lattice-problems-lab/:slug", destination: "/lattice-problems-lab", permanent: true },
+      { source: "/max-cut-lab/:slug", destination: "/max-cut-lab", permanent: true },
       { source: "/quantum-error-correction-lab/:slug", destination: "/quantum-error-correction-lab", permanent: true },
       { source: "/bb84-quantum-key-lab/:slug", destination: "/bb84-quantum-key-lab", permanent: true },
     ];
