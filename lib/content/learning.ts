@@ -545,6 +545,12 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "quantum-monte-carlo-speedups",
+        title: "Quantum Speed-Ups for Monte Carlo",
+        summary: "From σ/√M to about 1/M: loading a distribution, encoding a payoff, amplitude estimation variants and the honest costs.",
+        available: true,
+      },
+      {
         slug: "fixed-point-quantum-search",
         title: "Fixed-Point Quantum Search",
         summary: "Search that cannot overshoot: Grover"s π/3 method, Yoder-Low-Chuang phases, success curves and query counts.",
