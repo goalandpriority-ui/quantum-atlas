@@ -4,11 +4,13 @@ import { DJTable, BVTable, SimonTable, ScalingTable, FooledTable } from "@/compo
 import { guides, references, ORACLE_REVIEWED } from "@/lib/content/oracleGuides";
 import { buildFunction, djRun, bvRun, simonRun, classicalFooled, expectedSimonSamples, bits } from "@/lib/quantum/oracle";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Oracle Algorithms Lab: Deutsch–Jozsa, Bernstein–Vazirani and Simon",
   description:
-    "Step through Deutsch–Jozsa, Bernstein–Vazirani and Simon’s algorithm with an exact simulator. Build your own hidden function, watch phase kickback, compare classical and quantum query counts. With 8 in-depth guides.",
+    "Step through Deutsch–Jozsa, Bernstein–Vazirani and Simon’s algorithm with an exact simulator. Build your own hidden function, watch phase kickback, compare classical and quantum query counts. A ten-part guide on the page, checked against Qiskit, with five opened sources.",
   alternates: { canonical: "/oracle-algorithms-lab" },
 };
 
@@ -88,29 +90,21 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <DJTable />
-          <FooledTable />
-          <BVTable />
-          <SimonTable />
-          <ScalingTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/oracle-algorithms-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The oracle algorithms guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">What an oracle is and how phase kickback works, then Deutsch–Jozsa, Bernstein–Vazirani and Simon step by step, the query counts and what they do not mean, code you can run, a check of the lab against Qiskit and what the original papers say. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/oracle-algorithms-lab"
+          tables={{
+            dj: <DJTable />,
+            fooled: <FooledTable />,
+            bv: <BVTable />,
+            simon: <SimonTable />,
+            scaling: <ScalingTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -148,13 +142,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
 }
