@@ -35,7 +35,6 @@ import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
 import { guides as lab_metrologyGuides } from "@/lib/content/metrologyGuides";
-import { guides as lab_neutralAtomGuides } from "@/lib/content/neutralAtomGuides";
 import { guides as lab_photonicGuides } from "@/lib/content/photonicGuides";
 import { guides as lab_portfolioGuides } from "@/lib/content/portfolioGuides";
 import { guides as lab_pqGuides } from "@/lib/content/pqGuides";
@@ -58,7 +57,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
-  "/neutral-atom-lab": lab_neutralAtomGuides,
   "/photonic-lab": lab_photonicGuides,
   "/portfolio-optimization-lab": lab_portfolioGuides,
   "/post-quantum-crypto-lab": lab_pqGuides,
