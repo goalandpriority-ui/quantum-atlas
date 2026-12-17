@@ -32,6 +32,7 @@ const nextConfig = {
       { source: "/ising-qubo-lab/:slug", destination: "/ising-qubo-lab", permanent: true },
       { source: "/lattice-problems-lab/:slug", destination: "/lattice-problems-lab", permanent: true },
       { source: "/max-cut-lab/:slug", destination: "/max-cut-lab", permanent: true },
+      { source: "/portfolio-optimization-lab/:slug", destination: "/portfolio-optimization-lab", permanent: true },
       { source: "/photonic-lab/:slug", destination: "/photonic-lab", permanent: true },
       { source: "/oracle-algorithms-lab/:slug", destination: "/oracle-algorithms-lab", permanent: true },
       { source: "/neutral-atom-lab/:slug", destination: "/neutral-atom-lab", permanent: true },
