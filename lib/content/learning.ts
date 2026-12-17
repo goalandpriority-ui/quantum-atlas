@@ -529,7 +529,7 @@ export const learningLevels: LearningLevel[] = [
       {
         slug: "amplitude-amplification",
         title: "Amplitude Amplification",
-        summary: "Boosting any algorithm"s success probability: the rotation picture, round counts, unknown probabilities and over-rotation.",
+        summary: "Boosting any algorithm’s success probability: the rotation picture, round counts, unknown probabilities and over-rotation.",
         available: true,
       },
       {
@@ -553,7 +553,7 @@ export const learningLevels: LearningLevel[] = [
       {
         slug: "fixed-point-quantum-search",
         title: "Fixed-Point Quantum Search",
-        summary: "Search that cannot overshoot: Grover"s π/3 method, Yoder-Low-Chuang phases, success curves and query counts.",
+        summary: "Search that cannot overshoot: Grover’s π/3 method, Yoder-Low-Chuang phases, success curves and query counts.",
         available: true,
       },
       {
