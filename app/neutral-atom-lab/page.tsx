@@ -4,11 +4,13 @@ import { BlockadeTable, GateTable, TradeoffTable, ArrayTable } from "@/component
 import { guides, references, NEUTRAL_REVIEWED } from "@/lib/content/neutralAtomGuides";
 import { blockadeEvolve, czGate, blockadeRadius, pairShiftMHz, neighboursWithin, loadTail } from "@/lib/quantum/rydberg";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Neutral-Atom Qubit Lab: Rydberg blockade, the controlled-phase gate, decay trade-offs and tweezer arrays",
   description:
-    "Explore neutral-atom quantum computing: two atoms driven under Rydberg blockade, the three-pulse controlled-phase gate with decay and imperfect blockade, the trade-off that sets the best Rabi frequency, and the arithmetic of loading and rearranging tweezer arrays. Honest about what a two-atom model cannot show. 8 in-depth guides.",
+    "Explore neutral-atom quantum computing: two atoms driven under Rydberg blockade, the three-pulse controlled-phase gate with decay and imperfect blockade, the trade-off that sets the best Rabi frequency, and the arithmetic of loading and rearranging tweezer arrays. Honest about what a two-atom model cannot show. A ten-part guide on the page, checked against NumPy and SciPy, with twelve opened sources.",
   alternates: { canonical: "/neutral-atom-lab" },
 };
 
@@ -19,9 +21,9 @@ const faq = [
   { q: "How does the blockade gate work?", a: "A pi pulse on the control, a 2 pi pulse on the target and a second pi pulse on the control. Every input except |00⟩ gets a minus sign, which is a controlled-Z gate up to single-qubit phases. The entangling content comes from the blocked target pulse in the |11⟩ case." },
   { q: "What limits the gate in the lab?", a: "Decay of the Rydberg state, which favours fast gates, and imperfect blockade, which favours slow ones. The lab's decay error follows 7π/(4Ωτ), and its blockade error is about 0.37 times (Ω/V)² for this pulse sequence." },
   { q: "Is there an optimal Rabi frequency?", a: "Yes, for a given interaction and lifetime. In the lab it rises roughly as V to the power 2/3 and the minimum error falls as the same power. For V/2π = 50 MHz and a 100 µs lifetime the best is near 3 MHz." },
-  { q: "Why are atom arrays oversized?", a: "Loading is random, with about half of the tweezers filled in the usual scheme, as I recall. With p = 0.5, about 2.2 times as many tweezers as needed atoms give a 95 percent chance of enough atoms, from the lab's binomial calculation." },
+  { q: "Why are atom arrays oversized?", a: "Loading is random. The 2010 Saffman–Walker–Mølmer review gives about 0.5 for one atom per tweezer, and Endres and coauthors report about 0.6 in 2016. With p = 0.5, about 2.2 times as many tweezers as needed atoms give a 95 percent chance of enough atoms, from the lab's binomial calculation." },
   { q: "Does the lab simulate a quantum computer?", a: "No. It treats two atoms exactly and does arithmetic for arrays. It does not model laser noise, atomic motion, readout, addressing crosstalk or many-atom dynamics." },
-  { q: "How accurate is the engine?", a: "The gate fidelities and per-input phases match an independent nine-level SciPy calculation to nine digits, the blockade populations match a four-level SciPy calculation, and the loading probabilities match SciPy's binomial function. The model itself is a simplification." },
+  { q: "How accurate is the engine?", a: "Over 23 gate errors the lab matches an independent nine-level SciPy calculation to within 3 × 10⁻¹⁰, the blockade populations match a four-level NumPy calculation to within 3 × 10⁻¹⁴, and the loading probabilities match SciPy's binomial function. The model itself is a simplification." },
   { q: "Are the lifetimes and interaction strengths real?", a: "They are sliders and examples. The C6 value is an illustration, not the coefficient of a particular state. For real values use the hardware pages and the manufacturers' documents." },
   { q: "What is the difference between analog and digital operation?", a: "In analog mode the whole array evolves under a Rydberg-Ising Hamiltonian as a simulator. In digital mode discrete gates are applied. The guides explain why claims about the two should not be compared directly." },
   { q: "How does this differ from trapped ions?", a: "Neutral atoms are held by light, interact only when excited to Rydberg states, and sit in reconfigurable arrays that can be large. Ions interact through shared motion and have fast, well-controlled gates in short chains. The comparison page on this site gives the trade-offs." },
@@ -118,8 +120,8 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The gate model has two atoms with states 0, 1 and a Rydberg state, a shifted doubly excited state, decay as loss, a Rabi amplitude error and a static detuning error. It matches an independent nine-level SciPy calculation to nine digits.</li>
-            <li>The blockade tab uses the three-state symmetric subspace and matches a four-level SciPy calculation.</li>
+            <li>The gate model has two atoms with states 0, 1 and a Rydberg state, a shifted doubly excited state, decay as loss, a Rabi amplitude error and a static detuning error. It matches an independent nine-level SciPy calculation to within 3 × 10⁻¹⁰.</li>
+            <li>The blockade tab uses the three-state symmetric subspace and matches a four-level NumPy calculation to within 3 × 10⁻¹⁴.</li>
             <li>Decay is modelled as loss out of the model space. Decay into other Rydberg states, blackbody effects and intermediate-state scattering are not modelled.</li>
             <li>Atomic motion, laser phase noise, addressing crosstalk and the geometry dependence of the interaction are not modelled.</li>
             <li>C6 and the lifetime are example values, and no real state is described.</li>
@@ -148,23 +150,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. Interaction strengths, lifetimes and loading probabilities are example values.</p>
-        <div className="space-y-6"><BlockadeTable /><GateTable /><TradeoffTable /><ArrayTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/neutral-atom-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The neutral-atom guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Ten parts, from what a neutral-atom qubit is to the blockade gate, its error budget, arrays and the error sources the lab leaves out. The tables are computed by the same code as the lab, and interaction strengths, lifetimes and loading probabilities in them are example values. The last three parts give a NumPy and SciPy script, the checks of the lab&apos;s own code with their real output, and a summary of each source.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/neutral-atom-lab" tables={{ blockade: <BlockadeTable />, gate: <GateTable />, tradeoff: <TradeoffTable />, array: <ArrayTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -204,8 +194,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

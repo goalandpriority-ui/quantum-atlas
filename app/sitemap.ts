@@ -13,7 +13,6 @@ import { guides as groverGuides } from "@/lib/content/groverGuides";
 import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
-import { guides as oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as walkGuides } from "@/lib/content/walkGuides";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
@@ -36,8 +35,6 @@ import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
 import { guides as lab_metrologyGuides } from "@/lib/content/metrologyGuides";
-import { guides as lab_neutralAtomGuides } from "@/lib/content/neutralAtomGuides";
-import { guides as lab_oracleGuides } from "@/lib/content/oracleGuides";
 import { guides as lab_portfolioGuides } from "@/lib/content/portfolioGuides";
 import { guides as lab_pqGuides } from "@/lib/content/pqGuides";
 import { guides as lab_pulseGuides } from "@/lib/content/pulseGuides";
@@ -59,8 +56,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
-  "/neutral-atom-lab": lab_neutralAtomGuides,
-  "/oracle-algorithms-lab": lab_oracleGuides,
   "/portfolio-optimization-lab": lab_portfolioGuides,
   "/post-quantum-crypto-lab": lab_pqGuides,
   "/pulse-calibration-lab": lab_pulseGuides,
@@ -270,13 +265,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const oraclePages = oracleGuides.map((g) => ({
-    url: `${BASE_URL}/oracle-algorithms-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const peoplePages = people.map((p) => ({
     url: `${BASE_URL}/people/${p.slug}`,
     lastModified: now,
@@ -403,7 +391,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entanglePages,
     ...blochPages,
     ...converterPages,
-    ...oraclePages,
     ...walkPages,
     ...labPages,
     ...labGuidePages,

@@ -134,7 +134,7 @@ function ArrayTab() {
         <Row k="Tweezers for 95% chance of enough atoms, on this grid" v={m95 ? `${m95}` : "not reached on this grid (three times the number needed)"} />
         <Row k="Probability that all atoms survive one image" v={allSurvive(need, surv).toFixed(3)} note="survival to the power of the number of atoms" />
       </tbody></table>
-      <p className="text-xs text-ink-soft">The C₆ value is an example, not the value of any particular Rydberg state. It rises steeply with the Rydberg level, as I recall roughly as the eleventh power of the principal quantum number. Loading is modelled as independent traps with one probability, and survival as independent atoms. The dictionary page on Rydberg blockade and the blockade-radius calculator on this site give more.</p>
+      <p className="text-xs text-ink-soft">The C₆ value is an example, not the value of any particular Rydberg state. It rises steeply with the Rydberg level, roughly as the eleventh power of the principal quantum number according to the Saffman–Walker–Mølmer review. Loading is modelled as independent traps with one probability, and survival as independent atoms. The dictionary page on Rydberg blockade and the blockade-radius calculator on this site give more.</p>
     </div>
   );
 }
