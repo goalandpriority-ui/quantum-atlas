@@ -9,6 +9,7 @@ import { person as ashleyMontanaro } from "./ashley-montanaro";
 import { person as avinatanHassidim } from "./avinatan-hassidim";
 import { person as barbaraTerhal } from "./barbara-terhal";
 import { person as benjaminSchumacher } from "./benjamin-schumacher";
+import { person as christopherMonroe } from "./christopher-monroe";
 import { person as danielGreenberger } from "./daniel-greenberger";
 import { person as danielLidar } from "./daniel-lidar";
 import { person as danielSimon } from "./daniel-simon";
@@ -27,21 +28,27 @@ import { person as ignacioCirac } from "./ignacio-cirac";
 import { person as isaacChuang } from "./isaac-chuang";
 import { person as jayGambetta } from "./jay-gambetta";
 import { person as jeffreyGoldstone } from "./jeffrey-goldstone";
+import { person as jianWeiPan } from "./jian-wei-pan";
 import { person as johnClarke } from "./john-clarke";
 import { person as johnMartinis } from "./john-martinis";
 import { person as johnWatrous } from "./john-watrous";
 import { person as johnWheeler } from "./john-wheeler";
+import { person as juliaKempe } from "./julia-kempe";
 import { person as krystaSvore } from "./krysta-svore";
 import { person as lucienHardy } from "./lucien-hardy";
 import { person as michaelFreedman } from "./michael-freedman";
 import { person as michaelNielsen } from "./michael-nielsen";
 import { person as michelDevoret } from "./michel-devoret";
+import { person as mikhailLukin } from "./mikhail-lukin";
 import { person as nicolasGisin } from "./nicolas-gisin";
+import { person as odedRegev } from "./oded-regev";
 import { person as peterZoller } from "./peter-zoller";
+import { person as rainerBlatt } from "./rainer-blatt";
 import { person as raymondLaflamme } from "./raymond-laflamme";
 import { person as richardJozsa } from "./richard-jozsa";
 import { person as robertCalderbank } from "./robert-calderbank";
 import { person as robertRaussendorf } from "./robert-raussendorf";
+import { person as robertSchoelkopf } from "./robert-schoelkopf";
 import { person as ronaldDeWolf } from "./ronald-de-wolf";
 import { person as samGutmann } from "./sam-gutmann";
 import { person as sanduPopescu } from "./sandu-popescu";
@@ -52,6 +59,7 @@ import { person as thomasVidick } from "./thomas-vidick";
 import { person as tommasoToffoli } from "./tommaso-toffoli";
 import { person as urmilaMahadev } from "./urmila-mahadev";
 import { person as wojciechZurek } from "./wojciech-zurek";
+import { person as yasunobuNakamura } from "./yasunobu-nakamura";
 import { person as yuriManin } from "./yuri-manin";
 
 export const profilePeople: Person[] = [
@@ -65,6 +73,7 @@ export const profilePeople: Person[] = [
   avinatanHassidim,
   barbaraTerhal,
   benjaminSchumacher,
+  christopherMonroe,
   danielGreenberger,
   danielLidar,
   danielSimon,
@@ -83,21 +92,27 @@ export const profilePeople: Person[] = [
   isaacChuang,
   jayGambetta,
   jeffreyGoldstone,
+  jianWeiPan,
   johnClarke,
   johnMartinis,
   johnWatrous,
   johnWheeler,
+  juliaKempe,
   krystaSvore,
   lucienHardy,
   michaelFreedman,
   michaelNielsen,
   michelDevoret,
+  mikhailLukin,
   nicolasGisin,
+  odedRegev,
   peterZoller,
+  rainerBlatt,
   raymondLaflamme,
   richardJozsa,
   robertCalderbank,
   robertRaussendorf,
+  robertSchoelkopf,
   ronaldDeWolf,
   samGutmann,
   sanduPopescu,
@@ -108,5 +123,6 @@ export const profilePeople: Person[] = [
   tommasoToffoli,
   urmilaMahadev,
   wojciechZurek,
+  yasunobuNakamura,
   yuriManin,
 ];
