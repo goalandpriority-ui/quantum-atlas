@@ -568,6 +568,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Quantum linear systems: a worked 2x2 example and the four caveats.",
         available: true,
       },
+      {
+        slug: "linear-combination-of-unitaries",
+        title: "Linear Combination of Unitaries (LCU)",
+        summary: "Build a non-unitary operator such as a Hamiltonian from a weighted sum of unitaries with PREPARE and SELECT, then boost the success probability.",
+        available: true,
+      },
     ],
   },
   {
