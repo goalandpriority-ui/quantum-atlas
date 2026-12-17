@@ -4,17 +4,19 @@ import { MoscaTable, ArrivalTable, InventoryTable, PlanTable } from "@/component
 import { guides, references, MIGRATION_REVIEWED } from "@/lib/content/migrationGuides";
 import { moscaMargin, exposedFraction, latestStart, probLate, triQuantile, planYears, DEFAULT_PHASES, assessAssets } from "@/lib/quantum/migration";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Migration Timeline Lab: Mosca's inequality, harvest now decrypt later and quantum-safe planning",
   description:
-    "Put numbers on the move to post-quantum cryptography: shelf life, migration time and an uncertain arrival date. See the margin, the share of data exposed, the chance of being late, a ranked list of asset classes and the latest start date. Honest that the inputs are yours and nobody knows when. 8 in-depth guides.",
+    "Put numbers on the move to post-quantum cryptography: shelf life, migration time and an uncertain arrival date. See the margin, the share of data exposed, the chance of being late, a ranked list of asset classes and the latest start date. Honest that the inputs are yours and nobody knows when. A ten-part guide on the page, checked against SciPy, with twelve opened sources.",
   alternates: { canonical: "/migration-timeline-lab" },
 };
 
 const faq = [
   { q: "What is harvest now, decrypt later?", a: "Recording encrypted traffic today so that it can be decrypted when a quantum computer able to break the key exchange exists." },
-  { q: "What is Mosca's inequality?", a: "The statement that if the time the data must stay secret (x) plus the time to migrate (y) is greater than the time until a suitable quantum computer (z), the data is at risk. Cited from memory." },
+  { q: "What is Mosca's inequality?", a: "The statement that if the time the data must stay secret (x) plus the time to migrate (y) is greater than the time until a suitable quantum computer (z), the data is at risk. It comes from Michele Mosca's 2015 note." },
   { q: "When will a quantum computer break RSA?", a: "Nobody knows. The lab takes the arrival time as an input and, in the second tab, as a range." },
   { q: "What is the margin?", a: "z − (x + y), in years. Negative means the inequality holds." },
   { q: "What is the exposed share?", a: "The share of data created during the migration that is still sensitive when the machine arrives, assuming data is created at an even rate. It is the lab's own addition." },
@@ -94,7 +96,7 @@ export default function Page() {
         This lab turns that line into something you can play with. The first tab draws the three numbers on a timeline and reports the margin, the share of data exposed and the latest date to start. The second replaces the single arrival date with a range and gives the chance of being late, and what each year of delay costs. The third ranks ten illustrative kinds of asset, and the fourth builds a migration schedule from phases with an overrun factor.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        What it cannot do is tell you when a quantum computer will exist, how long your migration will really take, or how long your data stays sensitive. Those are your inputs, and the lab is honest about that. Its asset classes are made up, its arrival distribution is a convenient shape, and the standards and expert surveys it points to are cited from memory. It checks arithmetic and shows how the pieces interact. The decisions are yours.
+        What it cannot do is tell you when a quantum computer will exist, how long your migration will really take, or how long your data stays sensitive. Those are your inputs, and the lab is honest about that. Its asset classes are made up, its arrival distribution is a convenient shape, and the standards and the expert survey it points to are summarised from the documents themselves, with links at the bottom of the page. It checks arithmetic and shows how the pieces interact. The decisions are yours.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {MIGRATION_REVIEWED}. New to this? Open the first tab, set x = 10, y = 6 and z = 12, and then slide z up until the margin turns positive.</p>
 
@@ -115,11 +117,11 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The chance of being late and the exposed share were checked against simulations of millions of draws in Python.</li>
-            <li>The inequality is attributed to Michele Mosca and cited from memory. The exposed share and the phase model are my own.</li>
+            <li>The chance of being late and the exposed share were checked by running the lab&apos;s own code against SciPy, exact counting and simulations in Python.</li>
+            <li>The inequality is from Michele Mosca&apos;s 2015 note, which I read. The exposed share and the phase model are my own.</li>
             <li>The asset classes, shelf lives and migration times are illustrations I made up, not data.</li>
             <li>The triangular arrival distribution is a convenience, not a forecast.</li>
-            <li>The standards and survey reports named in the guides are cited from memory. Read the current documents.</li>
+            <li>The standards, timetables and survey named in the guides were read in December 2026. Check for later versions.</li>
             <li>No claim about when a quantum computer will exist, about who is recording traffic, or about any organisation.</li>
           </ul>
         </div>
@@ -144,23 +146,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. Every input is an assumption, and the tables show how the arithmetic behaves.</p>
-        <div className="space-y-6"><MoscaTable /><ArrivalTable /><InventoryTable /><PlanTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/migration-timeline-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The migration timeline guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">Ten parts, from harvest now, decrypt later to the standards and their dates. The tables are computed by the same code as the lab, and every input in them is an assumption. The last three parts give a NumPy script, the checks of the lab&apos;s own code against SciPy with their real output, and a summary of each source.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/migration-timeline-lab" tables={{ mosca: <MoscaTable />, arrival: <ArrivalTable />, inventory: <InventoryTable />, plan: <PlanTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -196,8 +186,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
