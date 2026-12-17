@@ -52,7 +52,7 @@ function Mosca() {
         <Row k="Share of data created during migration that is exposed" v={`${f(100 * ex, 0)}%`} note="Data created at a uniform rate from now until migration ends" />
         <Row k="Latest start" v={ls >= 0 ? `${ls} years from now` : `${-ls} years ago`} note="The last moment to begin and keep a margin of zero" />
       </tbody></table>
-      <p className="text-xs text-ink-soft">The model is the standard inequality attributed to Michele Mosca, cited from memory, with one addition of my own: the exposed share, which assumes data is created at an even rate. The three inputs are yours. The lab does not know when a quantum computer will exist.</p>
+      <p className="text-xs text-ink-soft">The model is the inequality from Michele Mosca&apos;s 2015 note, with one addition of my own: the exposed share, which assumes data is created at an even rate. The three inputs are yours. The lab does not know when a quantum computer will exist.</p>
     </div>
   );
 }
