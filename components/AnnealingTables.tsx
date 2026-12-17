@@ -16,7 +16,7 @@ export function ProblemTable() {
   return (
     <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Five small problems: classical structure, minimum gap on the linear sweep, and the anneal time needed for 90 percent success</caption>
       <thead><tr><th className={th}>Problem</th><th className={th}>Spins</th><th className={th}>Lowest-energy states</th><th className={th}>Minimum gap</th><th className={th}>Position of minimum</th><th className={th}>Time to 90%</th><th className={th}>1 / gap²</th></tr></thead>
-      <tbody>{probCache.map((r) => <tr key={r.id}><td className={td}>{r.name}</td><td className={td}>{r.n}</td><td className={td}>{r.grounds}</td><td className={td}>{r.mingap < 1e-3 ? "about 0" : r.mingap.toFixed(4)}</td><td className={td}>{r.at.toFixed(3)}</td><td className={td}>{r.t90 === null ? "not reached" : r.t90.toFixed(1)}</td><td className={td}>{r.mingap < 1e-3 ? "not meaningful" : r.inv.toFixed(1)}</td></tr>)}</tbody></table></div>
+      <tbody>{probCache.map((r) => <tr key={r.id}><td className={td}>{r.name}</td><td className={td}>{r.n}</td><td className={td}>{r.grounds}</td><td className={td}>{r.mingap < 1e-3 ? "about 0" : r.mingap.toFixed(4)}</td><td className={td}>{r.mingap < 1e-3 ? "not meaningful" : r.at.toFixed(3)}</td><td className={td}>{r.t90 === null ? "not reached" : r.t90.toFixed(1)}</td><td className={td}>{r.mingap < 1e-3 ? "not meaningful" : r.inv.toFixed(1)}</td></tr>)}</tbody></table></div>
   );
 }
 
@@ -50,7 +50,7 @@ export function ScalingTable() {
   });
   return (
     <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Twelve random spin glasses with local fields at each size (fixed seeds).</caption>
-      <thead><tr><th className={th}>Spins</th><th className={th}>Smallest gap</th><th className={th}>Median gap</th><th className={th}>Largest gap</th><th className={th}>Median time to 90%</th><th className={th}>Not reaching 90% by T = 320</th></tr></thead>
+      <thead><tr><th className={th}>Spins</th><th className={th}>Smallest gap</th><th className={th}>Median gap</th><th className={th}>Largest gap</th><th className={th}>Median time to 90%</th><th className={th}>Not reaching 90% by T = 256</th></tr></thead>
       <tbody>{scCache.map((r) => <tr key={r.n}><td className={td}>{r.n}</td><td className={td}>{r.min.toFixed(3)}</td><td className={td}>{r.med.toFixed(3)}</td><td className={td}>{r.max.toFixed(3)}</td><td className={td}>{r.t === null ? "not computed" : r.t.toFixed(1)}</td><td className={td}>{r.fail < 0 ? "not computed" : `${r.fail} of ${r.count}`}</td></tr>)}</tbody></table></div>
   );
 }

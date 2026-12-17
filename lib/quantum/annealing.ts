@@ -117,8 +117,8 @@ export const PRESETS: { id: string; edges?: [number, number, number][]; problem:
 /** The unweighted 5-cycle, kept for the explanation of degenerate ground states. */
 export const RING5_UNWEIGHTED: Problem = maxCut("Max-Cut on an unweighted 5-cycle (degenerate)", 5, [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 0, 1]]);
 
-/** Smallest total time T (on a doubling-then-bisect search) at which the linear anneal reaches the target success probability; returns null if not reached by Tmax. */
-export function timeToTarget(p: Problem, target: number, Tmax = 320): number | null {
+/** Smallest total time T (on a doubling-then-bisect search) at which the linear anneal reaches the target success probability; returns null if not reached by Tmax. The doubling tests T = 1, 2, 4, ... up to Tmax, so Tmax should be a power of two (it was 320 until December 2026, when the last time actually tested was 256). */
+export function timeToTarget(p: Problem, target: number, Tmax = 256): number | null {
   const run = (T: number) => anneal(p, T, Math.min(3000, Math.max(200, Math.round(25 * T)))).success;
   let lo = 0.5, hi = 1;
   while (run(hi) < target) { lo = hi; hi *= 2; if (hi > Tmax) return null; }

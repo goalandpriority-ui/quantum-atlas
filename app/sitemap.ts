@@ -26,7 +26,6 @@ import { programmes } from "@/lib/content/programmes";
 import { institutions } from "@/lib/content/institutions";
 
 import { allLabs } from "@/lib/content/labsRegistry";
-import { guides as lab_annealingGuides } from "@/lib/content/annealingGuides";
 import { guides as lab_blochGuides } from "@/lib/content/blochGuides";
 import { guides as lab_channelsGuides } from "@/lib/content/channelsGuides";
 import { guides as lab_chemGuides } from "@/lib/content/chemGuides";
@@ -53,7 +52,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/bloch-sphere": lab_blochGuides,
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
-  "/quantum-annealing-lab": lab_annealingGuides,
   "/quantum-channels-lab": lab_channelsGuides,
   "/quantum-chemistry-lab": lab_chemGuides,
   "/quantum-circuit-converter": lab_converterGuides,

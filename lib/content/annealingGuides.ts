@@ -1,4 +1,6 @@
-export const ANNEAL_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const ANNEAL_REVIEWED = "17 December 2026";
 
 export type ASection = {
   h: string;
@@ -6,7 +8,7 @@ export type ASection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "problems" | "success" | "sa" | "scaling";
 };
 
@@ -21,14 +23,14 @@ export type AnnealGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "T. Kadowaki and H. Nishimori, “Quantum annealing in the transverse Ising model,” Physical Review E (1998)", note: "The paper usually credited with the modern form of quantum annealing for optimisation. Also listed in this site's research section.", href: "/research/kadowaki-nishimori-quantum-annealing-1998" },
-  { label: "M. W. Johnson et al., “Quantum annealing with manufactured spins,” Nature (2011)", note: "Describes an early superconducting annealing processor. Also listed in this site's research section.", href: "/research/johnson-quantum-annealing-manufactured-spins-2011" },
-  { label: "E. Farhi, J. Goldstone, S. Gutmann and M. Sipser, “Quantum computation by adiabatic evolution” (2000)", note: "Proposed adiabatic evolution as a model of computation and tied the running time to the minimum gap. Cited from memory." },
-  { label: "T. Albash and D. A. Lidar, “Adiabatic quantum computation,” Reviews of Modern Physics (2018)", note: "A long review of the adiabatic model, its conditions and its relation to annealing hardware. Cited from memory." },
-  { label: "D. Aharonov et al., “Adiabatic quantum computation is equivalent to standard quantum computation,” SIAM Journal on Computing (2007)", note: "Shows that adiabatic evolution with general (not only stoquastic) Hamiltonians is as powerful as the circuit model. Cited from memory." },
-  { label: "T. F. Rønnow et al., “Defining and detecting quantum speedup,” Science (2014)", note: "Careful benchmarking of an annealer against classical solvers and the vocabulary of speedup that later work reuses. Cited from memory." },
-  { label: "S. Bravyi, D. DiVincenzo, R. Oliveira and B. Terhal, “The complexity of stoquastic local Hamiltonian problems,” Quantum Information and Computation (2008)", note: "Complexity of Hamiltonians with non-positive off-diagonal elements. Cited from memory." },
+export const references: Reference[] = [
+  { label: "T. Kadowaki and H. Nishimori, “Quantum annealing in the transverse Ising model,” Physical Review E 58, 5355 (1998), DOI 10.1103/PhysRevE.58.5355, arXiv:cond-mat/9804280", url: "https://arxiv.org/abs/cond-mat/9804280", note: "Read the abstract. Quantum fluctuations, a transverse field that is lowered over time the way temperature is lowered in simulated annealing, drive transitions between states; for small systems solved exactly, the quantum version reached the ground state with much higher probability than thermal annealing with the same schedule in almost all cases." },
+  { label: "M. W. Johnson et al., “Quantum annealing with manufactured spins,” Nature 473, 194–198 (2011), DOI 10.1038/nature10012", url: "https://www.nature.com/articles/nature10012", note: "Read the abstract. Eight superconducting flux qubits with programmable couplings; the authors separate quantum from classical thermal annealing by how the time at which the dynamics freeze depends on temperature. Some authors worked for D-Wave Systems." },
+  { label: "E. Farhi, J. Goldstone, S. Gutmann and M. Sipser, “Quantum computation by adiabatic evolution,” arXiv:quant-ph/0001106 (2000)", url: "https://arxiv.org/abs/quant-ph/0001106", note: "Read the abstract. The evolution time depends on the minimum gap between the two lowest levels; the authors could not estimate the gap in general, but for some symmetric special cases the algorithm runs in polynomial time." },
+  { label: "T. Albash and D. A. Lidar, “Adiabatic quantum computation,” Reviews of Modern Physics 90, 015002 (2018), DOI 10.1103/RevModPhys.90.015002, arXiv:1611.04471", url: "https://arxiv.org/abs/1611.04471", note: "Read the abstract. A review of closed-system adiabatic computation: several versions of the adiabatic theorem, algorithms with speedups, proofs of universality, and a detailed discussion of stoquastic adiabatic computation with its obstacles and possible fixes." },
+  { label: "D. Aharonov, W. van Dam, J. Kempe, Z. Landau, S. Lloyd and O. Regev, “Adiabatic quantum computation is equivalent to standard quantum computation,” arXiv:quant-ph/0405098 (2004)", url: "https://arxiv.org/abs/quant-ph/0405098", note: "Read the abstract. Any quantum algorithm can be simulated efficiently by an adiabatic computation, so the two models are polynomially equivalent, also with particles on a two-dimensional grid with nearest-neighbour interactions." },
+  { label: "T. F. Rønnow, Z. Wang, J. Job, S. Boixo, S. V. Isakov, D. Wecker, J. M. Martinis, D. A. Lidar and M. Troyer, “Defining and detecting quantum speedup,” Science (2014), DOI 10.1126/science.1252319, arXiv:1401.2910", url: "https://arxiv.org/abs/1401.2910", note: "Read the abstract. A D-Wave Two device with up to 503 qubits on random spin-glass instances, compared with simulated classical and quantum annealers: no evidence of speedup over the whole set, inconclusive results on subsets, and no ruling out of speedup for other problem classes." },
+  { label: "S. Bravyi, D. P. DiVincenzo, R. I. Oliveira and B. M. Terhal, “The complexity of stoquastic local Hamiltonian problems,” arXiv:quant-ph/0606140 (2006)", url: "https://arxiv.org/abs/quant-ph/0606140", note: "Read the abstract. For Hamiltonians whose off-diagonal entries are real and non-positive, the local Hamiltonian problem is in the class AM and its 2-local version is MA-hard; with a polynomial gap promise it is in PostBPP, and so is stoquastic adiabatic computation." },
 ];
 
 const DEMO = `import numpy as np
@@ -66,6 +68,313 @@ def gap(s):
     w = np.linalg.eigvalsh((1 - s) * HB + s * HP)
     return w[1] - w[0]
 print("full-spectrum gap at s=0:", round(gap(0.0), 4), " s=0.5:", round(gap(0.5), 4))`;
+
+const CHECK_LAB = `import ts from "typescript";
+import fs from "fs";
+fs.mkdirSync("_chk", { recursive: true });
+for (const f of ["annealing", "linalg", "sim"]) {
+  let src = ts.transpileModule(fs.readFileSync(\`lib/quantum/\${f}.ts\`, "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  src = src.replace(/from "\\.\\/(\\w+)"/g, 'from "./$1.mjs"');
+  fs.writeFileSync(\`_chk/\${f}.mjs\`, src);
+}
+const A = await import(process.cwd() + "/_chk/annealing.mjs");
+const L = await import(process.cwd() + "/_chk/linalg.mjs");
+fs.rmSync("_chk", { recursive: true });
+const lab = {};
+const ALL = [...A.PRESETS.map((p) => ({ id: p.id, p: p.problem })), { id: "ring5u", p: A.RING5_UNWEIGHTED }];
+const steps = (T) => Math.min(3000, Math.max(300, Math.round(25 * T)));
+lab.problems = ALL.map(({ id, p }) => ({ id, n: p.n, h: p.h, J: p.J }));
+// Problem table
+lab.ptable = ALL.map(({ id, p }) => { const b = A.bruteForce(p), g = A.gapScan(p, 40), t90 = A.timeToTarget(p, 0.9);
+  const r = { id, e0: b.e0, grounds: b.ground.length, cgap: b.gap, mingap: g.minGap, at: g.at, d: g.d, t90, inv: 1 / g.minGap ** 2 };
+  console.log(\`P \${id} e0 \${b.e0.toFixed(4)} grounds \${r.grounds} cgap \${b.gap.toFixed(4)} mingap \${g.minGap.toFixed(6)} at \${g.at.toFixed(3)} d \${g.d} t90 \${t90 === null ? "null" : t90.toFixed(2)} inv \${r.inv.toFixed(2)} ratio \${t90 ? (t90 * g.minGap ** 2).toFixed(2) : "-"}\`); return r; });
+// gap at s=0 and s=1 in sector, and full
+for (const { id, p } of ALL) { const g = A.gapScan(p, 40); console.log(\`G \${id} gap s=0 \${g.gap[0].toFixed(4)} s=1 \${g.gap[40].toFixed(4)}\`); }
+// Success table
+const TS = [2, 5, 10, 20, 40, 80, 160];
+lab.success = ALL.map(({ id, p }) => ({ id, v: TS.map((T) => A.anneal(p, T, steps(T)).success) }));
+lab.success.forEach((r) => console.log(\`S \${r.id} \` + r.v.map((x, i) => \`T\${TS[i]}:\${(100 * x).toFixed(1)}\`).join(" ")));
+// SA table
+const SW = [1, 5, 20, 100, 500];
+lab.sa = ALL.map(({ id, p }) => ({ id, v: SW.map((s) => A.simulatedAnnealing(p, s, 400, 5)) }));
+lab.sa.forEach((r) => console.log(\`SA \${r.id} \` + r.v.map((x, i) => \`\${SW[i]}:\${(100 * x).toFixed(1)}\`).join(" ")));
+// Engine checks
+const u = A.RING5_UNWEIGHTED, fc = A.PRESETS[3].problem;
+lab.engU = [2, 10, 40].map((T) => A.anneal(u, T, 400).success);
+lab.engF = [2, 10, 40].map((T) => A.anneal(fc, T, 1600).success);
+lab.conv = [100, 400, 1600].map((n) => A.anneal(u, 10, n).success);
+console.log("E unweighted 400 steps", lab.engU.map((x) => x.toFixed(6)).join(" "));
+console.log("E field 1600 steps", lab.engF.map((x) => x.toFixed(6)).join(" "));
+console.log("E conv T=10", lab.conv.map((x) => x.toFixed(8)).join(" "));
+// population traces
+const g6 = A.PRESETS[1].problem, tr = A.anneal(g6, 20, steps(20), 20).trace;
+console.log("TR graph6 T=20", tr.filter((x) => [0.1, 0.5, 1].some((s) => Math.abs(x.s - s) < 1e-9)).map((x) => \`s=\${x.s}:\${(100 * x.pop).toFixed(1)}\`).join(" "));
+console.log("TR field T=20 end", (100 * A.anneal(fc, 20, steps(20)).success).toFixed(1));
+lab.trace = tr;
+// Scaling
+lab.scaling = [3, 4, 5].map((n) => { const s = A.gapStats(n, 12, 100, true);
+  const inst = s.gaps.map((g, k) => { const p = A.randomProblem(n, 100 + k, true), b = A.bruteForce(p), sc = A.gapScan(p, 40); return { seed: 100 + k, h: p.h, J: p.J, gap: g, at: sc.at, cgap: b.gap, t: s.times[k] }; });
+  const g = s.gaps.slice().sort((a, b) => a - b), tt = s.times.filter((x) => x !== null).sort((a, b) => a - b);
+  console.log(\`SC n=\${n} min \${g[0].toFixed(3)} med \${g[6].toFixed(3)} max \${g[11].toFixed(3)} medT \${tt[Math.floor(tt.length / 2)].toFixed(1)} fail \${12 - tt.length}\`);
+  inst.forEach((x) => console.log(\`   seed \${x.seed} gap \${x.gap.toFixed(4)} at \${x.at.toFixed(3)} cgap \${x.cgap.toFixed(4)} t \${x.t === null ? "fail" : x.t.toFixed(1)}\`));
+  return { n, inst }; });
+// stoquastic positivity
+let worst = 1;
+for (const id of ["glass6", "field5", "ring5"]) { const p = ALL.find((x) => x.id === id).p;
+  for (const s of [0.2, 0.5, 0.8]) { const H = A.hamiltonian(p, s), e = L.jacobi(H); let k = 0; e.values.forEach((v, i) => { if (v < e.values[k]) k = i; });
+    const vec = e.vectors[k], sg = Math.sign(vec.reduce((a, b) => a + b, 0)), v = vec.map((x) => x * sg); const mn = Math.min(...v); worst = Math.min(worst, mn);
+    console.log(\`ST \${id} s=\${s} min amplitude \${mn.toExponential(3)}\`); } }
+lab.stoqWorst = worst;
+fs.writeFileSync("lab.json", JSON.stringify(lab));`;
+
+const CHECK_LAB_OUT = `P ring5 e0 -3.7000 grounds 2 cgap 0.2000 mingap 0.187198 at 0.925 d 1 t90 67.25 inv 28.54 ratio 2.36
+P graph6 e0 -6.0500 grounds 2 cgap 0.6000 mingap 0.438072 at 0.725 d 1 t90 19.81 inv 5.21 ratio 3.80
+P glass6 e0 -6.9069 grounds 2 cgap 1.4357 mingap 0.851331 at 0.600 d 1 t90 8.75 inv 1.38 ratio 6.34
+P field5 e0 -4.2000 grounds 1 cgap 0.4000 mingap 0.130891 at 0.625 d 1 t90 159.00 inv 58.37 ratio 2.72
+P ring5u e0 -3.0000 grounds 10 cgap 4.0000 mingap 0.000000 at 0.250 d 5 t90 1.95 inv 2.028240960365167e+31 ratio 0.00
+G ring5 gap s=0 4.0000 s=1 0.2000
+G graph6 gap s=0 4.0000 s=1 0.6000
+G glass6 gap s=0 4.0000 s=1 1.4357
+G field5 gap s=0 2.0000 s=1 0.4000
+G ring5u gap s=0 0.0000 s=1 4.0000
+S ring5 T2:22.8 T5:32.6 T10:43.9 T20:60.0 T40:78.5 T80:92.9 T160:99.2
+S graph6 T2:24.2 T5:50.9 T10:70.5 T20:90.3 T40:99.4 T80:100.0 T160:100.0
+S glass6 T2:27.6 T5:69.9 T10:93.0 T20:99.6 T40:100.0 T80:100.0 T160:100.0
+S field5 T2:17.9 T5:32.7 T10:40.8 T20:47.8 T40:56.5 T80:72.2 T160:90.2
+S ring5u T2:91.1 T5:99.5 T10:100.0 T20:100.0 T40:100.0 T80:100.0 T160:100.0
+SA ring5 1:13.3 5:54.3 20:58.3 100:63.7 500:64.8
+SA graph6 1:7.0 5:42.8 20:57.8 100:74.8 500:89.5
+SA glass6 1:10.3 5:63.2 20:81.5 100:95.5 500:99.3
+SA field5 1:6.8 5:26.0 20:36.0 100:46.0 500:58.3
+SA ring5u 1:48.8 5:100.0 20:100.0 100:100.0 500:100.0
+E unweighted 400 steps 0.910914 0.999529 0.999981
+E field 1600 steps 0.179147 0.408025 0.565395
+E conv T=10 0.99953782 0.99952854 0.99952796
+TR graph6 T=20 s=0.1:4.2 s=0.5:29.0 s=1:90.3
+TR field T=20 end 47.8
+SC n=3 min 0.044 med 0.549 max 1.032 medT 15.2 fail 2
+   seed 100 gap 1.0321 at 0.725 cgap 1.2133 t 4.9
+   seed 101 gap 0.9485 at 0.525 cgap 1.9743 t 6.0
+   seed 102 gap 0.0443 at 0.875 cgap 0.0783 t fail
+   seed 103 gap 0.5159 at 0.525 cgap 1.3948 t 17.5
+   seed 104 gap 0.5492 at 0.925 cgap 0.5709 t 13.8
+   seed 105 gap 0.0553 at 0.875 cgap 0.0928 t fail
+   seed 106 gap 0.9058 at 0.800 cgap 1.0182 t 6.4
+   seed 107 gap 0.5576 at 0.850 cgap 0.6042 t 15.2
+   seed 108 gap 0.4310 at 0.850 cgap 0.4734 t 23.6
+   seed 109 gap 0.3950 at 0.775 cgap 0.4424 t 18.0
+   seed 110 gap 0.1981 at 1.000 cgap 0.1981 t 82.3
+   seed 111 gap 0.7070 at 0.500 cgap 1.2330 t 8.5
+SC n=4 min 0.010 med 0.324 max 0.869 medT 27.6 fail 2
+   seed 100 gap 0.2771 at 0.575 cgap 0.4866 t 38.4
+   seed 101 gap 0.4852 at 0.550 cgap 1.1339 t 19.2
+   seed 102 gap 0.5459 at 0.625 cgap 0.8719 t 12.3
+   seed 103 gap 0.3575 at 0.625 cgap 0.5289 t 21.4
+   seed 104 gap 0.8100 at 0.450 cgap 1.3565 t 7.7
+   seed 105 gap 0.0675 at 0.950 cgap 0.0700 t 202.5
+   seed 106 gap 0.3244 at 0.625 cgap 0.4542 t 27.6
+   seed 107 gap 0.1019 at 1.000 cgap 0.1019 t fail
+   seed 108 gap 0.1391 at 0.650 cgap 0.4308 t 105.0
+   seed 109 gap 0.8686 at 0.350 cgap 2.6713 t 9.9
+   seed 110 gap 0.0105 at 0.775 cgap 0.0528 t fail
+   seed 111 gap 0.2391 at 0.550 cgap 0.4149 t 46.5
+SC n=5 min 0.067 med 0.349 max 0.868 medT 43.1 fail 2
+   seed 100 gap 0.3492 at 0.375 cgap 1.1485 t 43.1
+   seed 101 gap 0.2481 at 0.450 cgap 1.1472 t 71.8
+   seed 102 gap 0.5064 at 0.400 cgap 1.3126 t 24.4
+   seed 103 gap 0.1866 at 0.425 cgap 0.5329 t 93.5
+   seed 104 gap 0.4229 at 0.425 cgap 0.5193 t 28.2
+   seed 105 gap 0.0665 at 1.000 cgap 0.0665 t fail
+   seed 106 gap 0.1606 at 0.550 cgap 0.4452 t 84.8
+   seed 107 gap 0.6689 at 0.350 cgap 1.3421 t 14.5
+   seed 108 gap 0.0904 at 0.950 cgap 0.0951 t fail
+   seed 109 gap 0.2214 at 0.500 cgap 0.5046 t 66.3
+   seed 110 gap 0.8676 at 0.325 cgap 1.3679 t 10.0
+   seed 111 gap 0.5929 at 0.925 cgap 0.6199 t 16.4
+ST glass6 s=0.2 min amplitude 7.637e-2
+ST glass6 s=0.5 min amplitude 1.594e-2
+ST glass6 s=0.8 min amplitude 3.513e-4
+ST field5 s=0.2 min amplitude 1.105e-1
+ST field5 s=0.5 min amplitude 3.376e-2
+ST field5 s=0.8 min amplitude 3.937e-4
+ST ring5 s=0.2 min amplitude 1.251e-1
+ST ring5 s=0.5 min amplitude 4.437e-2
+ST ring5 s=0.8 min amplitude 3.986e-3`;
+
+const CHECK_PY = `import json, sys
+import numpy as np
+from scipy.linalg import expm
+from qiskit.quantum_info import SparsePauliOp
+
+lab = json.load(open(sys.argv[1]))
+X = np.array([[0., 1.], [1., 0.]]); I2 = np.eye(2)
+
+def spins(n):
+    z = np.arange(2 ** n)
+    return np.array([1 - 2 * ((z >> (n - 1 - q)) & 1) for q in range(n)])  # qubit 0 = leftmost bit
+
+def energies(p):
+    n = p["n"]; S = spins(n)
+    E = sum(p["h"][i] * S[i] for i in range(n)) + sum(w * S[i] * S[j] for i, j, w in p["J"])
+    return np.asarray(E, float) + np.zeros(2 ** n)
+
+def driver(n):
+    HB = np.zeros((2 ** n, 2 ** n))
+    for q in range(n):
+        m = np.array([[1.]])
+        for k in range(n): m = np.kron(m, X if k == q else I2)
+        HB -= m
+    return HB
+
+def qiskit_problem(p):
+    # A Pauli label's first character is the leftmost Kronecker factor of to_matrix(), which is the lab's qubit 0.
+    n = p["n"]; terms = []
+    for i, h in enumerate(p["h"]):
+        if h: lbl = ["I"] * n; lbl[i] = "Z"; terms.append(("".join(lbl), h))
+    for i, j, w in p["J"]:
+        lbl = ["I"] * n; lbl[i] = "Z"; lbl[j] = "Z"; terms.append(("".join(lbl), w))
+    return SparsePauliOp.from_list(terms).to_matrix().real
+
+def H(p, s): return (1 - s) * driver(p["n"]) + s * np.diag(energies(p))
+
+def even_proj(n):
+    N = 2 ** n; cols = []
+    for z in range(N // 2):
+        v = np.zeros(N); v[z] = v[N - 1 - z] = 1 / np.sqrt(2); cols.append(v)
+    return np.array(cols).T
+
+def gap_scan(p, m=40):
+    E = energies(p); e0 = E.min(); g = int(np.sum(E < e0 + 1e-9)); nofield = all(abs(x) < 1e-12 for x in p["h"])
+    d = max(1, g // 2) if nofield else g
+    P = even_proj(p["n"]) if nofield else None
+    out = []
+    for k in range(m + 1):
+        s = k / m; M = H(p, s)
+        if P is not None: M = P.T @ M @ P
+        w = np.linalg.eigvalsh(M); out.append(w[d] - w[d - 1])
+    k = int(np.argmin(out)); return out[k], k / m, out
+
+def success(p, T, steps):
+    n = p["n"]; HB = driver(n); E = energies(p); D = np.diag(E); ground = np.where(E < E.min() + 1e-9)[0]
+    psi = np.ones(2 ** n, complex) / np.sqrt(2 ** n)
+    for k in range(steps):
+        s = (k + 0.5) / steps; psi = expm(-1j * (T / steps) * ((1 - s) * HB + s * D)) @ psi
+    return float(np.sum(np.abs(psi[ground]) ** 2))
+
+steps = lambda T: min(3000, max(300, round(25 * T)))
+P = {p["id"]: p for p in lab["problems"]}
+worst = {}
+def rec(k, a, b): worst[k] = max(worst.get(k, 0), abs(a - b))
+
+# 0. Qiskit check of the energy convention
+for p in lab["problems"]:
+    d = np.diag(qiskit_problem(p)); E = energies(p)
+    rec("qiskit", 0, np.max(np.abs(d - E)))
+print("0. Qiskit SparsePauliOp diagonal vs NumPy energies, max diff", f"{worst['qiskit']:.1e}")
+
+# 1. Problem table
+for r in lab["ptable"]:
+    p = P[r["id"]]; E = energies(p); e0 = E.min(); g = int(np.sum(E < e0 + 1e-9)); higher = E[E > e0 + 1e-9]; cg = higher.min() - e0
+    mg, at, _ = gap_scan(p)
+    rec("e0", e0, r["e0"]); rec("cgap", cg, r["cgap"]); rec("mingap", mg, r["mingap"])
+    if mg > 1e-3: rec("at", at, r["at"])  # a gap of zero has no meaningful position
+    assert g == r["grounds"]
+    line = f"1. {r['id']}: e0 {e0:.4f} grounds {g} cgap {cg:.4f} mingap {mg:.6f} at {at:.3f}"
+    if r["t90"] is not None and r["id"] != "ring5u":
+        hi = success(p, r["t90"], steps(r["t90"])); lo = success(p, 0.97 * r["t90"], steps(0.97 * r["t90"]))
+        line += f" | t90 {r['t90']:.2f}: SciPy success there {hi:.4f}, at 0.97*t90 {lo:.4f}"
+    print(line)
+print("   max diffs:", {k: f"{worst[k]:.1e}" for k in ["e0", "cgap", "mingap", "at"]})
+
+# 2. Success table
+TS = [2, 5, 10, 20, 40, 80, 160]
+for r in lab["success"]:
+    v = [success(P[r["id"]], T, steps(T)) for T in TS]
+    for a, b in zip(v, r["v"]): rec("success", a, b)
+    print(f"2. {r['id']}: " + " ".join(f"{100*x:.1f}" for x in v))
+print(f"   max |SciPy - lab| over the success table {worst['success']:.1e}")
+
+# 3. Engine checks
+u, f = P["ring5u"], P["field5"]
+eu = [success(u, T, 400) for T in (2, 10, 40)]; ef = [success(f, T, 1600) for T in (2, 10, 40)]
+print("3. unweighted 400 steps SciPy", " ".join(f"{x:.6f}" for x in eu), "| lab", " ".join(f"{x:.6f}" for x in lab["engU"]))
+print("3. field chain 1600 steps SciPy", " ".join(f"{x:.6f}" for x in ef), "| lab", " ".join(f"{x:.6f}" for x in lab["engF"]))
+# converged reference for the field chain at T=40
+print("3. field chain T=40 with 6400 SciPy steps", f"{success(f, 40, 6400):.6f}")
+
+# 4. Simulated annealing: my own vectorised Metropolis loop with NumPy's generator, 4000 runs per cell
+rng = np.random.default_rng(1)
+def sa(p, sweeps, runs=4000):
+    E = energies(p); e0 = E.min(); n = p["n"]
+    mags = [abs(w) for _, _, w in p["J"]] + [abs(x) for x in p["h"]]; mags = [m for m in mags if m > 0]; c = sum(mags) / len(mags)
+    b0, b1 = 0.2 / c, 6 / c
+    z = rng.integers(2 ** n, size=runs); e = E[z]
+    for t in range(sweeps):
+        beta = b0 + (b1 - b0) * t / max(1, sweeps - 1)
+        for _ in range(n):
+            zn = z ^ (1 << rng.integers(n, size=runs)); dE = E[zn] - e
+            ok = (dE <= 0) | (rng.random(runs) < np.exp(-beta * np.maximum(dE, 0)))
+            z = np.where(ok, zn, z); e = E[z]
+    return float(np.mean(np.abs(e - e0) < 1e-9))
+SW = [1, 5, 20, 100, 500]; zmax = 0
+for r in lab["sa"]:
+    v = [sa(P[r["id"]], s) for s in SW]
+    for a, b in zip(v, r["v"]):
+        se = np.sqrt(max(a * (1 - a), 1e-4) * (1 / 400 + 1 / 4000)); zmax = max(zmax, abs(a - b) / se)
+    print(f"4. SA {r['id']}: " + " ".join(f"{100*x:.1f}" for x in v) + " | lab " + " ".join(f"{100*x:.1f}" for x in r["v"]))
+print(f"   largest difference in standard errors {zmax:.2f}")
+
+# 5. Scaling instances
+for blk in lab["scaling"]:
+    for x in blk["inst"]:
+        p = {"n": blk["n"], "h": x["h"], "J": x["J"]}
+        mg, at, _ = gap_scan(p); E = np.sort(energies(p))
+        rec("scaling gap", mg, x["gap"]); rec("scaling at", at, x["at"]); rec("scaling cgap", E[1] - E[0], x["cgap"])
+        if x["t"] is None:
+            print(f"5. n={blk['n']} seed {x['seed']} not reached: SciPy success at T=256 {success(p, 256, 3000):.4f}, at T=320 {success(p, 320, 3000):.4f}")
+        else:
+            rec("t90", success(p, x["t"], steps(x["t"])), 0.9)
+print(f"5. 36 instances: max gap diff {worst['scaling gap']:.1e}, position diff {worst['scaling at']:.1e}, classical gap diff {worst['scaling cgap']:.1e}; largest |SciPy success at the lab's time - 0.9| {worst['t90']:.4f}")
+
+# 6. Stoquastic ground states
+mn = (1, None)
+for id_ in ["glass6", "field5", "ring5"]:
+    for s in (0.2, 0.5, 0.8):
+        w, V = np.linalg.eigh(H(P[id_], s)); v = V[:, 0] * np.sign(V[:, 0].sum())
+        if v.min() < mn[0]: mn = (v.min(), (id_, s))
+offd = max(H(P[i], 0.5)[~np.eye(2 ** P[i]["n"], dtype=bool)].max() for i in P)
+print(f"6. stoquastic: smallest ground-state amplitude {mn[0]:.3e} at {mn[1]} (lab {lab['stoqWorst']:.3e}); largest off-diagonal element {offd:.1f}")`;
+
+const CHECK_PY_OUT = `0. Qiskit SparsePauliOp diagonal vs NumPy energies, max diff 4.4e-16
+1. ring5: e0 -3.7000 grounds 2 cgap 0.2000 mingap 0.187198 at 0.925 | t90 67.25: SciPy success there 0.9002, at 0.97*t90 0.8945
+1. graph6: e0 -6.0500 grounds 2 cgap 0.6000 mingap 0.438072 at 0.725 | t90 19.81: SciPy success there 0.9006, at 0.97*t90 0.8930
+1. glass6: e0 -6.9069 grounds 2 cgap 1.4357 mingap 0.851331 at 0.600 | t90 8.75: SciPy success there 0.9006, at 0.97*t90 0.8914
+1. field5: e0 -4.2000 grounds 1 cgap 0.4000 mingap 0.130891 at 0.625 | t90 159.00: SciPy success there 0.9004, at 0.97*t90 0.8939
+1. ring5u: e0 -3.0000 grounds 10 cgap 4.0000 mingap 0.000000 at 0.175
+   max diffs: {'e0': '0.0e+00', 'cgap': '0.0e+00', 'mingap': '3.9e-14', 'at': '0.0e+00'}
+2. ring5: 22.8 32.6 43.9 60.0 78.5 92.9 99.2
+2. graph6: 24.2 50.9 70.5 90.3 99.4 100.0 100.0
+2. glass6: 27.6 69.9 93.0 99.6 100.0 100.0 100.0
+2. field5: 17.9 32.7 40.8 47.8 56.5 72.2 90.2
+2. ring5u: 91.1 99.5 100.0 100.0 100.0 100.0 100.0
+   max |SciPy - lab| over the success table 2.2e-04
+3. unweighted 400 steps SciPy 0.910915 0.999529 0.999981 | lab 0.910914 0.999529 0.999981
+3. field chain 1600 steps SciPy 0.179147 0.408027 0.565437 | lab 0.179147 0.408025 0.565395
+3. field chain T=40 with 6400 SciPy steps 0.565437
+4. SA ring5: 10.9 52.7 62.5 65.3 66.6 | lab 13.2 54.2 58.2 63.7 64.8
+4. SA graph6: 7.7 39.8 60.5 77.0 88.2 | lab 7.0 42.8 57.8 74.8 89.5
+4. SA glass6: 10.2 61.1 79.8 95.6 99.2 | lab 10.2 63.2 81.5 95.5 99.2
+4. SA field5: 8.2 22.8 35.5 47.7 56.5 | lab 6.8 26.0 36.0 46.0 58.2
+4. SA ring5u: 51.7 100.0 100.0 100.0 100.0 | lab 48.8 100.0 100.0 100.0 100.0
+   largest difference in standard errors 1.66
+5. n=3 seed 102 not reached: SciPy success at T=256 0.6136, at T=320 0.6729
+5. n=3 seed 105 not reached: SciPy success at T=256 0.7130, at T=320 0.7762
+5. n=4 seed 107 not reached: SciPy success at T=256 0.8855, at T=320 0.9107
+5. n=4 seed 110 not reached: SciPy success at T=256 0.1707, at T=320 0.1743
+5. n=5 seed 105 not reached: SciPy success at T=256 0.8056, at T=320 0.8296
+5. n=5 seed 108 not reached: SciPy success at T=256 0.8869, at T=320 0.9359
+5. 36 instances: max gap diff 2.0e-14, position diff 0.0e+00, classical gap diff 1.8e-15; largest |SciPy success at the lab's time - 0.9| 0.0008
+6. stoquastic: smallest ground-state amplitude 3.513e-04 at ('glass6', 0.8) (lab 3.513e-04); largest off-diagonal element 0.0`;
 
 export const guides: AnnealGuide[] = [
   {
@@ -110,7 +419,7 @@ export const guides: AnnealGuide[] = [
       {
         h: "Annealing, adiabatic computing and the lab",
         p: [
-          "People use two names. Adiabatic quantum computation usually means the idealised model: a closed system, a fully controlled Hamiltonian, the guarantee of the adiabatic theorem and, for general Hamiltonians, computational power equal to the circuit model, as I recall from the literature. Quantum annealing usually means the practical version: a physical device whose qubits are coupled to a cold environment, with a limited set of terms, imperfect control and a finite run time, which in general is not guaranteed to follow the ground state. The lab simulates the idealised closed-system version. It tells you what a perfect annealer would do on tiny problems, and nothing about the noise, temperature or layout limits of any particular machine.",
+          "People use two names. Adiabatic quantum computation usually means the idealised model: a closed system, a fully controlled Hamiltonian, the guarantee of the adiabatic theorem and, for general Hamiltonians, computational power equal to the circuit model, which is the result of the Aharonov et al. paper in the sources. Quantum annealing usually means the practical version: a physical device whose qubits are coupled to a cold environment, with a limited set of terms, imperfect control and a finite run time, which in general is not guaranteed to follow the ground state. The lab simulates the idealised closed-system version. It tells you what a perfect annealer would do on tiny problems, and nothing about the noise, temperature or layout limits of any particular machine.",
           "That distinction matters when you read claims. Statements such as an annealer found a good solution to a large problem describe hardware behaviour and are judged by benchmarks against classical solvers. Statements about gaps and adiabatic times describe an idealised model. The two are related but they are not the same evidence.",
         ],
       },
@@ -126,7 +435,7 @@ export const guides: AnnealGuide[] = [
     ],
     tryIt: [
       { label: "Lab: the Spectrum and gap tab", href: "/quantum-annealing-lab" },
-      { label: "Guide: The minimum gap", href: "/quantum-annealing-lab/the-minimum-gap" },
+      { label: "Guide: The minimum gap", href: "/quantum-annealing-lab#the-minimum-gap" },
       { label: "Algorithm page: quantum annealing", href: "/algorithms/quantum-annealing" },
     ],
     faq: [
@@ -200,7 +509,7 @@ export const guides: AnnealGuide[] = [
     ],
     tryIt: [
       { label: "Lab: choose the weighted five-cycle on the Spectrum and gap tab", href: "/quantum-annealing-lab" },
-      { label: "Guide: The minimum gap", href: "/quantum-annealing-lab/the-minimum-gap" },
+      { label: "Guide: The minimum gap", href: "/quantum-annealing-lab#the-minimum-gap" },
       { label: "Algorithm page: quantum annealing", href: "/algorithms/quantum-annealing" },
     ],
     faq: [
@@ -222,7 +531,7 @@ export const guides: AnnealGuide[] = [
         h: "Levels and avoided crossings",
         p: [
           "At every value of s the Hamiltonian has a set of energy levels, the eigenvalues of H(s). The gap is the difference between the lowest level and the next one. At s = 0 the gap is large, set by the cost of flipping one qubit out of the plus state, which is 2 in the lab's units for the full spectrum. For problems with no local fields the lab measures the gap inside the even sector, where the lowest excitation needs two flipped qubits, so the lab's gap at s = 0 is 4. At s = 1 the gap is the classical gap between the best and second-best configuration. Between those ends the gap can dip. The dip is usually an avoided crossing: two levels that would cross if the transverse field were absent are pushed apart by the coupling the field creates, and the closest approach is the minimum gap.",
-          "A system sent through an avoided crossing too fast behaves like a system that jumps across the gap: part of its amplitude stays on the diabatic path and lands on the wrong configuration. A slow sweep follows the lower level. The probability of crossing wrongly in a simple two-level model is given by the Landau–Zener formula, in which the probability of a jump falls exponentially with the square of the gap divided by the sweep rate. That is where the one-over-gap-squared scale comes from, as I recall it. The lab's problems have many levels, so the two-level picture is only a guide.",
+          "A system sent through an avoided crossing too fast behaves like a system that jumps across the gap: part of its amplitude stays on the diabatic path and lands on the wrong configuration. A slow sweep follows the lower level. The probability of crossing wrongly in a simple two-level model is given by the Landau–Zener formula, in which the probability of a jump falls exponentially with the square of the gap divided by the sweep rate. This two-level picture is the usual intuition behind the one-over-gap-squared scale, and the Farhi et al. paper in the sources ties the running time of adiabatic computation to the minimum gap. The lab's problems have many levels, so the two-level picture is only a guide.",
         ],
       },
       {
@@ -269,7 +578,7 @@ export const guides: AnnealGuide[] = [
     tryIt: [
       { label: "Lab: Spectrum and gap, drag the schedule position", href: "/quantum-annealing-lab" },
       { label: "Lab: Run the anneal for the same problem", href: "/quantum-annealing-lab" },
-      { label: "Guide: Scaling and hard instances", href: "/quantum-annealing-lab/scaling-and-hard-instances" },
+      { label: "Guide: Scaling and hard instances", href: "/quantum-annealing-lab#scaling-and-hard-instances" },
     ],
     faq: [
       { q: "What is an avoided crossing?", a: "A place where two energy levels come close but do not touch because a coupling between them pushes them apart. The distance at closest approach is the gap there." },
@@ -343,8 +652,8 @@ export const guides: AnnealGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Run the anneal, change T and watch the population curve", href: "/quantum-annealing-lab" },
-      { label: "Guide: Reproduce the lab in Python", href: "/quantum-annealing-lab/reproduce-the-annealing-lab-in-python" },
-      { label: "Guide: The minimum gap", href: "/quantum-annealing-lab/the-minimum-gap" },
+      { label: "Guide: Reproduce the lab in Python", href: "/quantum-annealing-lab#reproduce-the-annealing-lab-in-python" },
+      { label: "Guide: The minimum gap", href: "/quantum-annealing-lab#the-minimum-gap" },
     ],
     faq: [
       { q: "Why not just diagonalise H once?", a: "H changes with time, so the eigenvectors change too. You need the time-ordered evolution, which the step method approximates." },
@@ -396,9 +705,9 @@ export const guides: AnnealGuide[] = [
         ],
       },
       {
-        h: "What the published record says, as I recall it",
+        h: "What the published record says",
         p: [
-          "Careful benchmarking studies of annealing hardware on random Ising problems, including the Rønnow et al. paper listed in the references, as I recall, found no clear evidence of a scaling advantage over the best classical solvers on the families they tested, while noting limitations of the tested sizes and of the hardware. Later work, including results published for newer machines, claimed advantages on particular tasks, some of them quantum-simulation tasks rather than optimisation, and groups working on classical simulation have responded with methods that reproduce some of the results. I have not rechecked the current state of that exchange, and I do not give a verdict. The site's hype-cycle and future pages track the claims, and you should read the primary sources.",
+          "The Rønnow et al. paper in the sources tested a D-Wave Two device with up to 503 qubits on random spin-glass instances, against simulated classical and quantum annealers. Its abstract reports no evidence of speedup over the whole data set and inconclusive results when instances are compared one by one, and it says plainly that this does not rule out a speedup for other classes of problems. Later claims for newer machines exist, some about quantum simulation rather than optimisation. I have not opened them for this page, so I give no verdict on them. The site's hype-cycle and future pages track the claims, and you should read the primary sources.",
         ],
         callout: "A pattern in this field: a new quantum result is announced, classical researchers find a better classical method, and the quantum side responds with a harder instance. A fair benchmark is a moving target, so look at the date of any claim.",
       },
@@ -421,7 +730,7 @@ export const guides: AnnealGuide[] = [
       { q: "Is the lab's simulated annealing a strong baseline?", a: "No. It is a simple fixed ramp, written to show the idea. Strong classical baselines tune the schedule and often use better moves." },
       { q: "Why is the quantum anneal not simply faster here?", a: "The comparison counts different things, and both tasks are trivial at six spins. No speed claim is supported by this lab." },
       { q: "What is time to solution?", a: "The total time for repeated runs to find a correct answer with a stated probability, usually 99 percent, which accounts for single-run success rates." },
-      { q: "Can classical thermal annealing mimic tunnelling?", a: "Thermal hopping and quantum tunnelling can give similar behaviour on some landscapes, which is why benchmarks use families where the barriers are tall and thin, as I recall." },
+      { q: "Can classical thermal annealing mimic tunnelling?", a: "Thermal hopping and quantum tunnelling can give similar behaviour on some landscapes, which is why a claimed quantum effect has to be tested against classical thermal methods instead of being assumed." },
       { q: "Where should I look for current claims?", a: "In the primary papers, the hype-cycle page of this site for the claims it tracks, and any later classical-simulation responses to them." },
     ],
     related: ["real-hardware-noise-and-embedding", "scaling-and-hard-instances", "running-the-anneal-numerically"],
@@ -435,7 +744,7 @@ export const guides: AnnealGuide[] = [
       {
         h: "An open system, not a closed one",
         p: [
-          "The lab evolves a closed system. A real annealer is a collection of superconducting circuits cooled to tens of millikelvin, as I recall, and coupled, however weakly, to a thermal environment. Three effects follow. Thermal excitation can lift the system out of the ground state during the sweep. Relaxation can bring it back down towards the ground state, which may help. And decoherence, the loss of quantum phase relations, may shorten the stretch in which the system is quantum coherent. Experimenters study how much the machine behaves coherently, and the answer, as I recall, depends on the device, the problem and the part of the sweep.",
+          "The lab evolves a closed system. A real annealer is a collection of superconducting circuits kept very cold and coupled, however weakly, to a thermal environment. Three effects follow. Thermal excitation can lift the system out of the ground state during the sweep. Relaxation can bring it back down towards the ground state, which may help. And decoherence, the loss of quantum phase relations, may shorten the stretch in which the system is quantum coherent. Experimenters study how much the machine behaves coherently. The Johnson et al. paper in the sources, on eight superconducting flux qubits, told quantum from classical thermal annealing by how the moment at which the dynamics freeze depends on temperature. That is a test on one small device, not a general answer.",
           "A consequence is that the adiabatic theorem, which is a statement about closed systems, does not apply directly. The relevant picture is closer to thermal annealing with quantum fluctuations added, and the final distribution of outcomes may be closer to a thermal distribution than to the ground state. That makes hardware annealers useful as samplers of low-energy states, a use that does not require staying in the exact ground state.",
         ],
       },
@@ -461,7 +770,7 @@ export const guides: AnnealGuide[] = [
       {
         h: "Schedules, pauses and the time axis",
         p: [
-          "Hardware anneals last microseconds to milliseconds, as I recall, with a schedule that is a pair of tabulated curves, one for the transverse field and one for the problem term, in physical units. Users can often change the total anneal time, insert a pause at some point, or run the sweep in reverse from a classical state, which is used to refine a candidate solution. These controls correspond to the schedule shaping mentioned in the guide on the minimum gap. The lab's linear sweep with a fixed transverse-field strength is the simplest member of that family.",
+          "A hardware anneal runs in physical time, with a schedule given as a pair of curves, one for the transverse field and one for the problem term. Controls of the kind discussed for such machines include changing the total anneal time, inserting a pause, or running the sweep in reverse from a classical state to refine a candidate solution. I did not open a vendor's documentation for this page, so I give these as ideas and no device figures; the hardware page is the place for those. These controls correspond to the schedule shaping mentioned in the guide on the minimum gap. The lab's linear sweep with a fixed transverse-field strength is the simplest member of that family.",
         ],
         callout: "Time in this lab is dimensionless. A T of 40 is not 40 of any physical unit, and converting it needs the actual energy scale of a device. I give no such conversion.",
       },
@@ -494,7 +803,7 @@ export const guides: AnnealGuide[] = [
     tryIt: [
       { label: "Hardware: D-Wave Advantage2", href: "/hardware/dwave-advantage2" },
       { label: "Algorithm page: quantum annealing", href: "/algorithms/quantum-annealing" },
-      { label: "Guide: Simulated annealing and fair comparison", href: "/quantum-annealing-lab/simulated-annealing-and-fair-comparison" },
+      { label: "Guide: Simulated annealing and fair comparison", href: "/quantum-annealing-lab#simulated-annealing-and-fair-comparison" },
     ],
     faq: [
       { q: "Does hardware stay in the ground state?", a: "Not in general. It is an open system, so thermal effects play a role, and its final samples may follow something closer to a thermal distribution." },
@@ -522,7 +831,7 @@ export const guides: AnnealGuide[] = [
         h: "Random problems at three to five spins",
         table: "scaling",
         p: [
-          "For each size the lab draws twelve spin glasses with Gaussian couplings and fields from fixed seeds. The table gives the smallest, median and largest minimum gap, and the time needed to reach 90 percent success. At three spins the minimum gaps run from 0.044 to 1.032 with a median of 0.549. At four they run from 0.010 to 0.869 with a median of 0.324, and at five from 0.067 to 0.868 with a median of 0.349. In each size two of the twelve instances did not reach 90 percent within a total time of 320, and the median time to 90 percent among those that did is 15.2, 27.6 and 43.1.",
+          "For each size the lab draws twelve spin glasses with Gaussian couplings and fields from fixed seeds. The table gives the smallest, median and largest minimum gap, and the time needed to reach 90 percent success. At three spins the minimum gaps run from 0.044 to 1.032 with a median of 0.549. At four they run from 0.010 to 0.869 with a median of 0.324, and at five from 0.067 to 0.868 with a median of 0.349. In each size two of the twelve instances did not reach 90 percent within a total time of 256, and the median time to 90 percent among those that did is 15.2, 27.6 and 43.1.",
           "Look at what can and cannot be read from this. The largest gap falls from 1.03 to 0.87 and then stays there, the median gap drops from three to four spins and then stays flat, and the smallest gap is set by whichever instance happened to have two nearly tied configurations. The median time grows, from 15 to 28 to 43, about 14 per extra spin, but three points from twelve instances each cannot distinguish a line from an exponential, and I do not draw a conclusion.",
         ],
         callout: "Numbers in the table are this page's own computation with fixed seeds. They illustrate spread. They are not an estimate of how annealing scales.",
@@ -530,21 +839,21 @@ export const guides: AnnealGuide[] = [
       {
         h: "What makes the hard instances hard here",
         p: [
-          "I looked at the six instances that failed to reach 90 percent by T = 320. Their minimum gaps are 0.044 and 0.055 at three spins, 0.102 and 0.010 at four, and 0.067 and 0.090 at five. Each minimum sits late in the sweep, at s between 0.78 and 1.00, and each is at or below the classical gap between the two best configurations, which for these six is 0.078, 0.093, 0.102, 0.053, 0.067 and 0.095. In other words these instances are hard because two configurations have almost the same energy. Telling them apart requires resolving a small energy difference, which takes a long time, and in a physical machine it would be blurred by control errors. That is a different kind of difficulty from the avoided crossings in the middle of the sweep that the literature on exponentially small gaps discusses.",
+          "I looked at the six instances that failed to reach 90 percent by T = 256. Two of them, at four and five spins, would pass just beyond that, with 91 and 94 percent at T = 320, as the guide on checking the lab shows. Their minimum gaps are 0.044 and 0.055 at three spins, 0.102 and 0.010 at four, and 0.067 and 0.090 at five. Each minimum sits late in the sweep, at s between 0.78 and 1.00, and each is at or below the classical gap between the two best configurations, which for these six is 0.078, 0.093, 0.102, 0.053, 0.067 and 0.095. In other words these instances are hard because two configurations have almost the same energy. Telling them apart requires resolving a small energy difference, which takes a long time, and in a physical machine it would be blurred by control errors. That is a different kind of difficulty from the avoided crossings in the middle of the sweep that the literature on exponentially small gaps discusses.",
           "The instances with minima in the middle of the sweep, around s = 0.4 to 0.65, are the ones where the driver and the problem term compete. In this small sample they have gaps from 0.14 up to about 0.95, and all of them reached 90 percent. Whether such middle crossings close exponentially at large size for any family is the real question, and it cannot be seen here.",
         ],
       },
       {
-        h: "What the literature says, as I recall",
+        h: "What the opened papers say",
         p: [
-          "Several results are known from theory. Constructed families exist for which adiabatic evolution with a linear schedule needs exponential time because of a small gap, and others for which a modified schedule avoids the problem. For random hard optimisation problems, studies using quantum Monte Carlo, as I recall, found that first-order-like transitions with exponentially small gaps can appear in some random families, which would limit the benefit of simple annealing. On the positive side, the general adiabatic model with more complex Hamiltonians is as powerful as the circuit model, a result cited in the references. I cannot give the precise statements and conditions from memory, and you should read the review by Albash and Lidar for them.",
+          "The abstracts I opened for this page set the frame. Farhi et al. made the running time depend on the minimum gap and said they could not estimate the gap in general; for some symmetric special cases they could, and there the method runs in polynomial time. Aharonov et al. showed that adiabatic computation with general Hamiltonians can simulate any quantum algorithm efficiently, so the general model is as powerful as the circuit model. Albash and Lidar review the adiabatic theorem in several versions and end with a detailed discussion of the stoquastic case, its obstacles and possible fixes. None of these settles how the gap behaves for the random problem families people care about, and the lab cannot either.",
         ],
       },
       {
         h: "Stoquastic Hamiltonians",
         p: [
-          "All off-diagonal elements of the lab's Hamiltonian, in the computational basis, are zero or negative, because the driver term is minus the sum of X operators. Hamiltonians with this property are called stoquastic. A mathematical result, the Perron–Frobenius theorem, then guarantees that the ground state can be chosen with all amplitudes non-negative. I checked that on the lab's problems: the lowest eigenvector of the six-spin glass, the field chain and the weighted cycle had every amplitude positive at s = 0.2, 0.5 and 0.8, with the smallest being about 4 × 10⁻⁴ in the worst case.",
-          "Why does it matter? With no sign problem, many classical simulation methods that sample configurations, quantum Monte Carlo methods in particular, can often approximate ground-state properties efficiently, though not always. That does not mean stoquastic annealing is classically easy in general, and I recall that the complexity of such problems is subtle, as in the Bravyi et al. paper in the references. It does mean that claims of quantum advantage for stoquastic annealing have to be tested against these classical methods. Non-stoquastic terms, which commercial annealers mostly do not implement, remove the guarantee and are a topic of research.",
+          "All off-diagonal elements of the lab's Hamiltonian, in the computational basis, are zero or negative, because the driver term is minus the sum of X operators. Hamiltonians with this property are called stoquastic. A mathematical result, the Perron–Frobenius theorem, then guarantees that the ground state can be chosen with all amplitudes non-negative. I checked that on the lab's problems: the lowest eigenvector of the six-spin glass, the field chain and the weighted cycle had every amplitude positive at s = 0.2, 0.5 and 0.8, with the smallest about 3.5 × 10⁻⁴, for the six-spin glass at s = 0.8. NumPy's eigenvector routine gives the same.",
+          "Why does it matter? With no sign problem, classical methods that sample configurations, such as quantum Monte Carlo, are natural tools for these Hamiltonians, so claims of quantum advantage for stoquastic annealing have to be tested against them. That does not make stoquastic problems classically easy. The Bravyi et al. paper in the sources places the stoquastic local Hamiltonian problem in the class AM, shows its 2-local version is MA-hard, and puts stoquastic adiabatic computation with a polynomial gap in PostBPP. Adding non-stoquastic terms removes the guarantee of non-negative amplitudes, and the Albash and Lidar review discusses that route among the possible fixes.",
         ],
       },
       {
@@ -559,15 +868,15 @@ export const guides: AnnealGuide[] = [
     ],
     tryIt: [
       { label: "Lab: the Gap scaling tab", href: "/quantum-annealing-lab" },
-      { label: "Guide: The minimum gap", href: "/quantum-annealing-lab/the-minimum-gap" },
+      { label: "Guide: The minimum gap", href: "/quantum-annealing-lab#the-minimum-gap" },
       { label: "Hype cycle: quantum annealing", href: "/hype-cycle#quantum-annealing" },
     ],
     faq: [
       { q: "Does the table prove that annealing scales badly?", a: "No. Three sizes, twelve instances each and sizes this small cannot show a scaling law." },
-      { q: "Why did two instances in each size not reach 90 percent?", a: "All six failing instances have two nearly tied best configurations, with a classical gap between 0.053 and 0.102, so resolving them needs a very long sweep." },
+      { q: "Why did two instances in each size not reach 90 percent by T = 256?", a: "All six failing instances have two nearly tied best configurations, with a classical gap between 0.053 and 0.102, so resolving them needs a very long sweep." },
       { q: "What does stoquastic mean?", a: "A Hamiltonian whose off-diagonal elements in a chosen basis are all zero or negative. Its ground state can be taken with non-negative amplitudes." },
       { q: "Why is stoquastic relevant for advantage claims?", a: "Because classical methods with no sign problem may simulate such systems well, so a claimed advantage must be checked against them." },
-      { q: "Where can I read the real theory?", a: "The Albash and Lidar review and the papers in the reference list, which I cite from memory and which you should check." },
+      { q: "Where can I read the real theory?", a: "The Albash and Lidar review, then the other papers in the sources. I read their abstracts for this page, and the last guide sums up what each one says." },
     ],
     related: ["the-minimum-gap", "real-hardware-noise-and-embedding", "simulated-annealing-and-fair-comparison"],
   },
@@ -583,7 +892,7 @@ export const guides: AnnealGuide[] = [
           "The script builds the Hamiltonian of the unweighted five-cycle as full 32 by 32 matrices using Kronecker products, defines the driver as minus the sum of X operators and the problem as the sum of ZZ products over the five edges, and then steps through the sweep. At each step it uses the schedule value at the middle of the step, builds the instantaneous Hamiltonian and applies its exact matrix exponential from SciPy. That is a different and slower method than the split step in the lab's engine, which is why it is a useful independent check.",
           "It prints the lowest classical energy with the number of states that reach it, the success probability for three total times, and the full-spectrum gap at two values of the schedule.",
         ],
-        code: DEMO,
+        code: [{ title: "anneal_demo.py", code: DEMO, note: "Needs NumPy and SciPy. Runs in under a second." }],
       },
       {
         h: "The output I got",
@@ -619,8 +928,8 @@ export const guides: AnnealGuide[] = [
     ],
     tryIt: [
       { label: "Lab: compare with the Run the anneal tab", href: "/quantum-annealing-lab" },
-      { label: "Guide: Running the anneal numerically", href: "/quantum-annealing-lab/running-the-anneal-numerically" },
-      { label: "Guide: Ising energies and Max-Cut encoding", href: "/quantum-annealing-lab/ising-and-max-cut-encoding" },
+      { label: "Guide: Running the anneal numerically", href: "/quantum-annealing-lab#running-the-anneal-numerically" },
+      { label: "Guide: Ising energies and Max-Cut encoding", href: "/quantum-annealing-lab#ising-and-max-cut-encoding" },
     ],
     faq: [
       { q: "Why does the script need SciPy?", a: "For the matrix exponential. The lab's own engine avoids it by splitting the evolution, which scales better." },
@@ -630,5 +939,171 @@ export const guides: AnnealGuide[] = [
       { q: "What else could go wrong?", a: "Using a wrong sign in the driver or too few steps. Check convergence by doubling the step count." },
     ],
     related: ["running-the-anneal-numerically", "ising-and-max-cut-encoding", "simulated-annealing-and-fair-comparison"],
+  },
+  {
+    slug: "check-the-annealing-lab",
+    title: "Checking every table against an independent script",
+    summary: "Two scripts, one that runs the lab's own engine and one that rebuilds every number with SciPy, NumPy and Qiskit, what they agreed on, and the one label that turned out to be wrong.",
+    minutes: 10,
+    sections: [
+      {
+        h: "Why check, and how",
+        p: [
+          "Every number on this page comes from a small TypeScript engine running in your browser. A wrong sign in the driver, a qubit read from the wrong end of a bit string or an off-by-one in a search would not crash anything. It would simply print a wrong table. So on 17 December 2026 I ran two scripts. The first, check_lab.mjs, compiles the lab's own engine with the TypeScript compiler, runs it on every preset and on all 36 random instances, prints the results and saves the problem definitions and the numbers to a file called lab.json. The second, check_python.py, reads only the problem definitions from that file and rebuilds every number another way.",
+          "The point of the second script is that it shares as little as possible with the first. Where the engine uses split steps, it uses SciPy's dense matrix exponential at every step. Where the engine diagonalises with a Jacobi routine and builds the even sector by folding indices, it builds the even basis vectors explicitly and calls NumPy's eigvalsh. Where the engine's simulated annealing uses its own seeded random generator, the Python version uses NumPy's generator and a vectorised loop. And to check the convention that ties a basis state to a spin pattern, it builds the problem energy a third way, with Qiskit's SparsePauliOp, and compares the diagonal.",
+        ],
+        list: [
+          "Convention: Qiskit's matrix diagonal equals the NumPy energies to 4.4 × 10⁻¹⁶ for all five problems, so qubit 0 really is the leftmost bit and plus one really is bit 0.",
+          "Problem structure: the lowest energy, the number of lowest-energy configurations and the classical gap agree exactly for all five problems.",
+          "Minimum gaps: agree to 4 × 10⁻¹⁴, at the same position on the 41-point grid.",
+          "Success probabilities: all 35 cells of the success table agree to 2.2 × 10⁻⁴, so every printed percentage is the same.",
+          "Simulated annealing: all 25 cells agree within 1.7 standard errors of the sampling noise.",
+          "Random instances: all 36 gaps agree to 2 × 10⁻¹⁴, and every time to 90 percent is confirmed to within 0.0008 of the target.",
+        ],
+      },
+      {
+        h: "The problems, the gaps and the time to 90 percent",
+        p: [
+          "For the four presets with a well-defined gap the Python script found the same minimum gaps: 0.187198 at s = 0.925 for the weighted five-cycle, 0.438072 at 0.725 for the six-node graph, 0.851331 at 0.600 for the six-spin glass and 0.130891 at 0.625 for the chain with fields. The agreement is to 4 × 10⁻¹⁴, which is rounding error, because both scripts diagonalise the same matrices exactly and only the routines differ.",
+          "The time to 90 percent is found by the engine with a doubling-then-halving search, so it is only as good as the bracket. I tested it directly: at the engine's time the SciPy success is between 0.9002 and 0.9006 for all four presets, and at 97 percent of that time it is between 0.891 and 0.895, below the target. So each reported time is within 3 percent of the true crossing, which is finer than the one decimal printed in the table and far finer than any conclusion drawn from it.",
+          "The unweighted five-cycle is the exception, and the check showed why its table row needed a small change. Its ten lowest-energy configurations form five even combinations, and early in the sweep the gap the scan measures sits between two members of a degenerate level, so it is zero, up to rounding, at many points. The engine reported the position of that zero as s = 0.250 and the Python script as 0.175. Both are meaningless, because a zero gap has no single position. The table now prints not meaningful in that cell, as it already did for one over the gap squared.",
+        ],
+      },
+      {
+        h: "Success probabilities and the step error",
+        p: [
+          "All 35 cells of the success table agree to 2.2 × 10⁻⁴ between the split-step engine and the SciPy calculation at the same step counts. The largest differences come at long times with many steps, where the split-step error accumulates. The chain with fields shows it clearly. At T = 40 with 1,600 steps the engine gives 0.565395 and SciPy 0.565437, and SciPy with 6,400 steps gives 0.565437 again, so the SciPy figure is converged and the engine's figure is low by 4.2 × 10⁻⁵. That is the size of error the guide on running the anneal predicts for a second-order method at that step, and it is invisible at the one decimal place of a percentage.",
+          "The unweighted five-cycle at 400 steps agrees to 10⁻⁶: 0.910914 against 0.910915 at T = 2, and the same six digits at T = 10 and T = 40. The convergence test in the same guide, 0.99953782, 0.99952854 and 0.99952796 for 100, 400 and 1,600 steps at T = 10, came out the same when I reran it.",
+        ],
+      },
+      {
+        h: "Simulated annealing within its noise",
+        p: [
+          "A simulated-annealing fraction from 400 runs is itself a random number, with a standard error of about 2.4 percentage points near 50 percent. So the check cannot ask for equal numbers. It asks whether an independent implementation, with a different random generator and 4,000 runs per cell, lands within the noise. It does. The largest difference over all 25 cells is 1.66 standard errors, and the pattern is the same: the six-spin glass reaches 99.2 percent at 500 sweeps in both, the weighted five-cycle levels off in the mid sixties in both, 64.8 in the lab and 66.6 in Python, and the chain with fields ends near 57 or 58 percent in both.",
+          "This confirms that the lab's routine does what the guide on fair comparison says it does. It says nothing about whether the routine is a good baseline. It is not, and the guide explains why.",
+        ],
+      },
+      {
+        h: "The label that was wrong",
+        p: [
+          "One thing did not survive the check. The random-instance table said that two instances at each size did not reach 90 percent by T = 320. The search that produces that verdict starts at T = 1 and doubles, and it gives up as soon as the next doubling would pass the limit. With a limit of 320 the last time it tests is 256, because the next would be 512. So the true statement was not reaching 90 percent by T = 256.",
+          "The difference matters for two of the six instances. Running them to T = 320 with SciPy, the four-spin instance with seed 107 reaches 0.9107 and the five-spin instance with seed 108 reaches 0.9359, so both would have counted as successes under the old label. The other four stay below: 0.6729, 0.7762, 0.1743 and 0.8296 at T = 320. I changed the limit in the engine to 256, which gives exactly the same numbers, and changed the labels in the table, in the lab's scaling tab and in the guide on hard instances to say T = 256.",
+        ],
+        callout: "No other number on this page changed. The fix is to the words, so that the table now says what the code actually did.",
+      },
+      {
+        h: "Other claims in the guides",
+        p: [
+          "The guide on hard instances says that the ground state of a stoquastic Hamiltonian can be taken with all amplitudes non-negative, and that I checked this on three presets at three points of the sweep. The Python script repeated the check with NumPy's eigh: every off-diagonal element of the Hamiltonian is zero or negative, and the smallest ground-state amplitude over the nine cases is 3.513 × 10⁻⁴, for the six-spin glass at s = 0.8, the same as the engine's figure. The script in the guide on reproducing the lab gave exactly the output printed there when I ran it again, including the gaps of 2.0 at s = 0 and 0.4596 at s = 0.5.",
+          "The worked numbers in the other guides were checked against the same runs: the ratios of time to one over gap squared, 2.36, 3.80, 6.34 and 2.72; the population on the answer for the six-node graph at T = 20, 4.2, 29.0 and 90.3 percent at s = 0.1, 0.5 and 1; and the minimum gaps, positions and classical gaps of all six instances that did not reach 90 percent.",
+        ],
+      },
+      {
+        h: "Run it yourself",
+        p: [
+          "Save the first script as check_lab.mjs in the root of a copy of the site's code, where the TypeScript compiler is already installed, and run it with Node. It prints the lines shown and writes lab.json. Then run the second script with Python, giving it that file. It needs NumPy, SciPy and Qiskit and took about a minute here.",
+        ],
+        code: [
+          { title: "check_lab.mjs", code: CHECK_LAB },
+          { title: "Output of check_lab.mjs, 17 December 2026", code: CHECK_LAB_OUT },
+          { title: "check_python.py", code: CHECK_PY },
+          { title: "Output of check_python.py, 17 December 2026", code: CHECK_PY_OUT, note: "The unweighted five-cycle's position differs between the two scripts because its gap is zero there and has no meaningful position; the table now says so. The simulated-annealing fractions differ within the sampling noise, as they should." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Why compare with SciPy rather than with another split-step code?", a: "Because a dense matrix exponential makes a different approximation. If both methods shared one, they could agree and both be wrong." },
+      { q: "Why is Qiskit in the check?", a: "Only to settle the bit-order and sign convention by a third route. The anneal itself is plain linear algebra." },
+      { q: "Was any bug found in the engine?", a: "No calculation was wrong. One label was: the search for the time to 90 percent stopped at 256, not at the 320 the table claimed, and the label now says 256." },
+      { q: "How precise are the times to 90 percent?", a: "At each reported time the SciPy success is 0.9002 to 0.9006, and 3 percent earlier it is below 0.9, so each time is within 3 percent of the true crossing." },
+      { q: "Can I check another problem?", a: "Yes. Add its fields and couplings to the list in the first script, rerun both scripts and compare." },
+    ],
+    tryIt: [
+      { label: "Lab: the Gap scaling tab", href: "/quantum-annealing-lab" },
+      { label: "Guide: Reproduce the lab in Python", href: "/quantum-annealing-lab#reproduce-the-annealing-lab-in-python" },
+    ],
+    related: ["reproduce-the-annealing-lab-in-python", "running-the-anneal-numerically", "scaling-and-hard-instances"],
+  },
+  {
+    slug: "what-the-papers-say-about-quantum-annealing",
+    title: "What the papers say",
+    summary: "The seven sources behind this page, what each abstract reports, and how each one bears on what the lab shows and cannot show.",
+    minutes: 8,
+    sections: [
+      {
+        h: "How these sources were read",
+        p: [
+          "For this page I opened the abstract page of each of the seven sources listed at the bottom and read what it reports. I did not read every paper in full, and I say below what each abstract does and does not say. Where a guide on this page makes a claim that none of the seven supports, such as the Landau–Zener picture of a sweep through an avoided crossing, it gives it as standard textbook physics, not as something these papers state.",
+        ],
+      },
+      {
+        h: "Kadowaki and Nishimori, 1998",
+        p: [
+          "This is the paper usually credited with quantum annealing in the form used here, published in Physical Review E. Its abstract proposes adding quantum fluctuations to simulated annealing: a transverse field takes the role that temperature plays in the classical method and is lowered over time. The authors solved the time-dependent Schrödinger equation for small systems with various couplings and found that, with the same schedule, the quantum version reached the ground state with much higher probability than thermal annealing in almost all cases.",
+          "The lab is a direct descendant of that numerical experiment: small systems, the exact Schrödinger equation, a transverse field that is turned down. The same caution applies to both. Small systems with the same schedule on both sides are a fair demonstration of the mechanism, not a measure of how either method scales.",
+        ],
+      },
+      {
+        h: "Farhi, Goldstone, Gutmann and Sipser, 2000",
+        p: [
+          "This paper proposed adiabatic evolution as a way of computing, aimed at satisfiability problems. The system starts in an easily prepared ground state and is moved slowly to a Hamiltonian whose ground state encodes the answer. The abstract ties the time needed to the minimum gap between the two lowest levels and says plainly that the authors could not estimate the gap in general. For some symmetric special cases they could, and there the algorithm runs in polynomial time.",
+          "That is why the minimum gap is the central quantity in the lab, and why the guide on scaling refuses to read a trend from three sizes. Twenty-five years on, the general behaviour of the gap for hard problems is still the open question.",
+        ],
+      },
+      {
+        h: "Aharonov and colleagues, 2004",
+        p: [
+          "This paper shows that any quantum algorithm can be simulated efficiently by an adiabatic computation, so adiabatic computation and the circuit model are polynomially equivalent. The abstract adds that the result holds even for particles on a two-dimensional grid with nearest-neighbour interactions, and that it turns open questions about quantum algorithms into questions about spectral gaps.",
+          "The equivalence needs Hamiltonians more general than the lab's. The lab's driver and problem terms are stoquastic, as the guide on scaling explains, and the universality result does not say that stoquastic annealing of an Ising problem is as powerful as a circuit computer.",
+        ],
+      },
+      {
+        h: "Bravyi, DiVincenzo, Oliveira and Terhal, 2006",
+        p: [
+          "This paper studies stoquastic Hamiltonians, those whose off-diagonal entries in the standard basis are real and non-positive, which is exactly the property the lab's Hamiltonian has. The abstract places the stoquastic local Hamiltonian problem in the complexity class AM and shows that its 2-local version is MA-hard. With a promise that the spectral gap is at least polynomially small, the problem is in PostBPP, and so is adiabatic computation with stoquastic Hamiltonians.",
+          "In plain terms, stoquastic does not mean easy, but it does put stoquastic adiabatic computation inside a class that is not expected to contain everything a circuit computer can do. That is the theoretical background to the guide's statement that claims of advantage for stoquastic annealing must be tested against classical methods that exploit the absence of a sign problem.",
+        ],
+      },
+      {
+        h: "Johnson and colleagues, 2011",
+        p: [
+          "This Nature paper describes eight superconducting flux qubits with programmable couplings, used as an artificial Ising system. The abstract reports a clear signature of quantum annealing, separated from classical thermal annealing by how the time at which the dynamics freeze depends on temperature. Some authors were employees of D-Wave Systems, which was developing an annealing processor.",
+          "The guide on real hardware uses this paper for one point only: that whether a physical annealer behaves quantum mechanically is an experimental question with experimental tests. Eight qubits is the scale of the lab, not of the machines that followed, and the abstract makes no claim about speed.",
+        ],
+      },
+      {
+        h: "Rønnow and colleagues, 2014",
+        p: [
+          "This Science paper asked how to define and detect a quantum speedup without being misled. It tested a D-Wave Two device with up to 503 qubits on random spin-glass instances, against simulated classical and quantum annealing. The abstract reports no evidence of speedup over the whole data set and inconclusive results when instances are compared one by one, and states that this does not rule out speedup for other classes of problems.",
+          "The checklist in the guide on fair comparison follows the same logic: define success the same way on both sides, use many instances, and compare at sizes where a difference could grow. The lab's own comparison passes none of those tests, which is why it draws no conclusion.",
+        ],
+      },
+      {
+        h: "Albash and Lidar, 2018",
+        p: [
+          "This review in Reviews of Modern Physics covers adiabatic quantum computation as a closed-system model. Its abstract lists several versions of the adiabatic theorem, examples of algorithms with quantum speedups, proofs that the model is universal, and ends with a detailed discussion of stoquastic adiabatic computation, its obstacles and possible ways around them.",
+          "It is the place to go for the exact conditions behind the rough rule that the time must be large compared with one over the gap squared, which this page treats only as a rule of thumb. The lab's table shows the rule off by a factor of 2.4 to 6.3 on five small problems, which is consistent with it being a scale and not a formula.",
+        ],
+      },
+      {
+        h: "What I did not open",
+        list: [
+          "Vendor documentation for any annealing machine, so the page gives no device figures. The hardware page keeps those.",
+          "Later papers claiming an advantage for newer machines, and the classical responses to them. The hype-cycle page tracks those claims.",
+          "The full text of the seven papers. The summaries above stay within what the abstracts say.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Which paper should I read first?", a: "Kadowaki and Nishimori for the idea, then the Albash and Lidar review for the theory, then Rønnow et al. for how to benchmark." },
+      { q: "Does any of these papers show that annealing beats classical methods?", a: "No. Kadowaki and Nishimori compare with thermal annealing on small systems with the same schedule, and Rønnow et al. found no evidence of speedup on the instances they tested." },
+      { q: "Is adiabatic computation universal?", a: "With general Hamiltonians, yes, by the Aharonov et al. result. The stoquastic form used by the lab is not known to be." },
+      { q: "Why read only abstracts?", a: "To keep every statement on this page to something I actually saw. The links let you read the full papers." },
+    ],
+    tryIt: [
+      { label: "Hype cycle: quantum annealing", href: "/hype-cycle#quantum-annealing" },
+      { label: "Research: Kadowaki and Nishimori, 1998", href: "/research/kadowaki-nishimori-quantum-annealing-1998" },
+    ],
+    related: ["what-quantum-annealing-is", "simulated-annealing-and-fair-comparison", "scaling-and-hard-instances"],
   },
 ];

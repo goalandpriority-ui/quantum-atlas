@@ -4,11 +4,13 @@ import { ProblemTable, SuccessTable, SATable, ScalingTable } from "@/components/
 import { guides, references, ANNEAL_REVIEWED } from "@/lib/content/annealingGuides";
 import { PRESETS, RING5_UNWEIGHTED, bruteForce } from "@/lib/quantum/annealing";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Annealing Lab: Ising energies, the minimum gap, anneal time and simulated annealing",
   description:
-    "Simulate quantum annealing exactly on small Ising and Max-Cut problems: energy levels and the minimum gap, success probability against anneal time, a classical simulated-annealing comparison, and gap statistics of random instances. Honest about what small simulations cannot show. 8 in-depth guides.",
+    "Simulate quantum annealing exactly on small Ising and Max-Cut problems: energy levels and the minimum gap, success probability against anneal time, a classical simulated-annealing comparison, and gap statistics of random instances. A ten-part guide on the page, checked against SciPy and Qiskit, with seven opened sources.",
   alternates: { canonical: "/quantum-annealing-lab" },
 };
 
@@ -21,10 +23,10 @@ const faq = [
   { q: "Does quantum annealing beat simulated annealing?", a: "The lab does not show that. Both solve six-spin problems trivially, the costs are measured in different units and the simulated-annealing schedule is untuned. Careful hardware benchmarks are a separate and contested literature." },
   { q: "What does stoquastic mean?", a: "A Hamiltonian whose off-diagonal elements in a chosen basis are zero or negative. The lab's Hamiltonian is stoquastic, so its ground state has non-negative amplitudes, which I checked on the lab's problems." },
   { q: "Why does the lab treat flip symmetry specially?", a: "Without local fields, reversing every spin leaves the energy unchanged. The starting state is even under that reversal, so only the even sector is reachable, and the gap that matters is within it." },
-  { q: "How accurate is the simulation?", a: "The engine uses second-order split steps. For the unweighted five-cycle and the five-spin chain with fields it agrees with an independent SciPy matrix-exponential calculation to within about 10⁻⁴ or better. Other presets use the same code and were not separately cross-checked." },
+  { q: "How accurate is the simulation?", a: "The engine uses second-order split steps. An independent Python script rebuilt every table with SciPy matrix exponentials and NumPy eigenvalues. The success probabilities agree to about 10⁻⁴ or better, the gaps to 10⁻⁶ or better, and the simulated-annealing fractions within the sampling error. No bug was found." },
   { q: "Why are some random instances very hard?", a: "In the lab's samples, every instance that failed to reach 90 percent has two configurations of nearly equal energy, so telling them apart takes a very long sweep." },
   { q: "Can I enter my own problem?", a: "Not in this version. The engine accepts any small Ising problem, and the last guide shows how to build one in Python." },
-  { q: "Where can I read the original work?", a: "The sources list gives the Kadowaki and Nishimori paper, the early superconducting annealer paper, the adiabatic-computation papers and a benchmarking study. Items cited from memory are marked." },
+  { q: "Where can I read the original work?", a: "The sources list gives the Kadowaki and Nishimori paper, the early superconducting annealer paper, the adiabatic-computation papers, a complexity paper and a benchmarking study, each with a link. The last part of the guide says what each one reports." },
 ];
 
 const terms: [string, string][] = [
@@ -114,12 +116,12 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>It integrates the Schrödinger equation exactly for up to six spins, with second-order split steps. For the unweighted five-cycle and the five-spin chain with fields it agrees with an independent SciPy matrix-exponential calculation, and the field chain's minimum gap agrees to six digits. The other presets use the same code and were not cross-checked one by one.</li>
+            <li>It integrates the Schrödinger equation exactly for up to six spins, with second-order split steps. Every preset and all 36 random instances were checked against an independent SciPy and NumPy script, described in the ninth part of the guide.</li>
             <li>The Hamiltonian is H(s) = −(1 − s) ΣX + s H_P with a linear schedule and dimensionless time. Real machines use physical units and tabulated schedules, and none of that is modelled.</li>
             <li>There is no noise, no temperature, no decoherence and no control error. It cannot predict hardware accuracy.</li>
             <li>There is no embedding step. Variables are logical spins, and a real run would need chains of qubits for dense problems.</li>
             <li>The gap scan uses 41 points, and for problems without local fields only the even sector that the starting state can reach.</li>
-            <li>The simulated-annealing routine is a plain fixed-ramp Metropolis loop that I wrote for this page and have not cross-checked against another implementation. It is untuned and weak, so no winner is implied.</li>
+            <li>The simulated-annealing routine is a plain fixed-ramp Metropolis loop. A separate Python version with a different random-number generator gives the same fractions within the sampling error. It is untuned and weak, so no winner is implied.</li>
             <li>The random-instance table has twelve problems at each of three sizes. It shows spread, not a scaling law.</li>
             <li>Problems are fixed presets in this version. You cannot enter your own.</li>
           </ul>
@@ -145,23 +147,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((c) => <li key={c}>{c}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab. The problem and scaling tables take a second or two to build. The lowest-energy count in the first table counts a configuration and its mirror image separately.</p>
-        <div className="space-y-6"><ProblemTable /><SuccessTable /><SATable /><ScalingTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-annealing-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from an Ising energy to a fair benchmark</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first says what quantum annealing is and the second how a problem becomes an Ising energy. The third covers the minimum gap and the fourth how the engine runs the anneal. The fifth compares with simulated annealing, the sixth turns to real hardware and the seventh to scaling and hard instances. The eighth reproduces the lab in Python, the ninth checks every table against an independent script, and the tenth says what the seven sources report. The tables are computed by the same code as the lab and take a second or two to build.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-annealing-lab" tables={{ problems: <ProblemTable />, success: <SuccessTable />, sa: <SATable />, scaling: <ScalingTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -195,8 +185,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

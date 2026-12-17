@@ -455,7 +455,7 @@ export const guides: McGuide[] = [
     tryIt: [
       { label: "Lab: Graph and best cut tab, select the ring of five and then the ring of six", href: "/max-cut-lab" },
       { label: "Guide: Max-Cut as an Ising energy", href: "/max-cut-lab#max-cut-as-an-ising-energy" },
-      { label: "Quantum Annealing Lab: the Ising and Max-Cut encoding guide", href: "/quantum-annealing-lab/ising-and-max-cut-encoding" },
+      { label: "Quantum Annealing Lab: the Ising and Max-Cut encoding guide", href: "/quantum-annealing-lab#ising-and-max-cut-encoding" },
     ],
     faq: [
       { q: "Is Max-Cut the same as finding the minimum cut?", a: "No, they are different problems. The minimum cut separates two chosen nodes with as few edges as possible and is easy to solve. Max-Cut asks for as many edges as possible across a split and is hard." },
@@ -803,7 +803,7 @@ export const guides: McGuide[] = [
     tryIt: [
       { label: "Lab: Best of many samples tab, move k from 1 to 10 on the cube", href: "/max-cut-lab" },
       { label: "Guide: Greedy and local search and where they stall", href: "/max-cut-lab#greedy-and-local-search-and-where-they-stall" },
-      { label: "Quantum Annealing Lab: guide on simulated annealing and fair comparison", href: "/quantum-annealing-lab/simulated-annealing-and-fair-comparison" },
+      { label: "Quantum Annealing Lab: guide on simulated annealing and fair comparison", href: "/quantum-annealing-lab#simulated-annealing-and-fair-comparison" },
     ],
     faq: [
       { q: "Why is the expected best of k not k times the average?", a: "The best of several draws is larger than a single draw, and it saturates at the best cut, so it grows much more slowly than k." },

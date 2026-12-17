@@ -599,7 +599,7 @@ export const guides: IsGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Number partitioning tab, read the range of coupling sizes for each set", href: "/ising-qubo-lab" },
-      { label: "Quantum Annealing Lab: guide on hardware, noise and embedding", href: "/quantum-annealing-lab/real-hardware-noise-and-embedding" },
+      { label: "Quantum Annealing Lab: guide on hardware, noise and embedding", href: "/quantum-annealing-lab#real-hardware-noise-and-embedding" },
       { label: "Guide: Constraints and penalty weights", href: "/ising-qubo-lab#constraints-and-penalty-weights" },
     ],
     faq: [
