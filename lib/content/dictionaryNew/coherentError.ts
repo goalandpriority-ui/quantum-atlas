@@ -127,7 +127,7 @@ export const coherentError: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Pulse Calibration Lab", href: "/pulse-calibration-lab" },
-    { label: "Error amplification and pulse trains (guide)", href: "/pulse-calibration-lab/error-amplification-and-pulse-trains" },
+    { label: "Error amplification and pulse trains (guide)", href: "/pulse-calibration-lab#error-amplification-and-pulse-trains" },
     { label: "Quantum Noise Lab", href: "/quantum-noise-lab" },
   ],
   sources: [

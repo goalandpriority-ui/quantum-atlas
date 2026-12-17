@@ -1,4 +1,6 @@
-export const PULSE_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const PULSE_REVIEWED = "17 December 2026";
 
 export type PcSection = {
   h: string;
@@ -6,7 +8,7 @@ export type PcSection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "rabi" | "ramsey" | "amplify" | "pulse";
 };
 
@@ -21,13 +23,15 @@ export type PulseGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "D. P. DiVincenzo, “The physical implementation of quantum computation,” Fortschritte der Physik (2000)", note: "The standard list of requirements for a physical quantum computer, including a universal set of gates. Also listed in this site's research section.", href: "/research/divincenzo-physical-implementation-2000" },
-  { label: "J. Koch et al., “Charge-insensitive qubit design derived from the Cooper pair box,” Physical Review A (2007)", note: "The transmon, whose drive pulses are the usual example in this lab. Also listed in this site's research section.", href: "/research/koch-transmon-charge-insensitive-qubit-2007" },
-  { label: "P. Krantz et al., “A quantum engineer's guide to superconducting qubits,” Applied Physics Reviews (2019)", note: "A review that covers Rabi, Ramsey and pulse-shaping experiments on superconducting qubits. Cited from memory." },
-  { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits,” Physical Review Letters (2009)", note: "The DRAG pulse correction, covered in the Transmon Qubit Lab. Cited from memory." },
-  { label: "N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields,” Physical Review (1950)", note: "The origin of the separated-fields method that this lab's Ramsey tab simulates. Cited from memory." },
-  { label: "L. M. K. Vandersypen and I. L. Chuang, “NMR techniques for quantum control and computation,” Reviews of Modern Physics (2004)", note: "A review of pulse methods, including composite pulses, from magnetic resonance. Cited from memory." },
+export const references: Reference[] = [
+  { label: "N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields,” Physical Review 78, 695 (1950), DOI 10.1103/PhysRev.78.695", url: "https://journals.aps.org/pr/abstract/10.1103/PhysRev.78.695", note: "Read the abstract. Oscillating fields at the entrance and the exit of the steady-field region give a resonance whose theoretical half-width is 0.6 of the older method's, and less sensitivity to an uneven steady field. The origin of the lab's Ramsey tab." },
+  { label: "P. Krantz, M. Kjaergaard, F. Yan, T. P. Orlando, S. Gustavsson and W. D. Oliver, “A quantum engineer's guide to superconducting qubits,” Applied Physics Reviews (2019), DOI 10.1063/1.5089550, arXiv:1904.06560", url: "https://arxiv.org/abs/1904.06560", note: "Read the abstract and the passages on Ramsey interferometry, T2*, DRAG and dynamical decoupling. Ramsey measures T2*, often with the drive detuned on purpose so the fringes are easy to fit; anharmonicity limits how short a drive pulse can be." },
+  { label: "F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits,” Physical Review Letters 103, 110501 (2009), arXiv:0901.0534", url: "https://arxiv.org/abs/0901.0534", note: "Read the abstract. The DRAG correction adds a second control proportional to the time derivative of the first and, for realistic superconducting parameters, cuts the error by about an order of magnitude against the best smooth pulse shapes. Covered in the Transmon Qubit Lab." },
+  { label: "L. M. K. Vandersypen and I. L. Chuang, “NMR techniques for quantum control and computation,” Reviews of Modern Physics 76, 1037 (2004), arXiv:quant-ph/0404064", url: "https://arxiv.org/abs/quant-ph/0404064", note: "Read the abstract and the sections on shaped and composite pulses. Shaped pulses can be far more selective in frequency than rectangular ones; composite pulses such as BB1 cancel amplitude, pulse-length and off-resonance errors." },
+  { label: "M. A. Nielsen, “A simple formula for the average gate fidelity of a quantum dynamical operation,” Physics Letters A (2002), DOI 10.1016/S0375-9601(02)01272-0, arXiv:quant-ph/0205035", url: "https://arxiv.org/abs/quant-ph/0205035", note: "Read the abstract and equation 3, F = (d Fₑ + 1)/(d + 1), which with d = 2 gives the lab's rule that the average infidelity is two thirds of the process infidelity." },
+  { label: "J. Kelly, P. O'Malley, M. Neeley, H. Neven and J. M. Martinis, “Physical qubit calibration on a directed acyclic graph,” arXiv:1803.03226 (2018)", url: "https://arxiv.org/abs/1803.03226", note: "Read the abstract and the passages on drift and ordering. Control parameters differ between devices and drift in time, each qubit is calibrated individually, the frequency comes before the Rabi scan, and manual calibration does not scale past a few dozen qubits." },
+  { label: "D. P. DiVincenzo, “The physical implementation of quantum computation,” Fortschritte der Physik 48, 771 (2000), arXiv:quant-ph/0002077", url: "https://arxiv.org/abs/quant-ph/0002077", note: "Read the abstract. Five requirements for quantum computation and two for quantum communication, related to the main physical approaches. Also listed in this site's research section." },
+  { label: "J. Koch et al., “Charge-insensitive qubit design derived from the Cooper pair box,” Physical Review A 76, 042319 (2007), arXiv:cond-mat/0703002", url: "https://arxiv.org/abs/cond-mat/0703002", note: "Read the abstract. The transmon trades charge sensitivity, which falls exponentially, for anharmonicity, which falls only as a weak power law, keeping enough for selective control. Also listed in this site's research section." },
 ];
 
 const DEMO = `import numpy as np
@@ -102,6 +106,182 @@ hann delta = 1 MHz, 50 ns: 0.002480521207251618
 Ramsey standard error 0.0029682075995958756 formula 0.002953093876653407
 Amplification standard error 0.0005040822961149145 formula 0.0005032921210448703`;
 
+const CHECK_LAB = `import ts from "typescript";
+import fs from "fs";
+const src = ts.transpileModule(fs.readFileSync("lib/quantum/pulsecal.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+fs.mkdirSync("_chk", { recursive: true });
+fs.writeFileSync("_chk/p.mjs", src);
+const P = await import(process.cwd() + "/_chk/p.mjs");
+fs.rmSync("_chk", { recursive: true });
+const lab = {};
+const PI = Math.PI, X = P.idealX(PI);
+const inf = (q) => P.avgInfidelity(X, q);
+const pw = (q, n) => { let r = [1, 0, 0, 0]; for (let i = 0; i < n; i++) r = P.qmul(q, r); return r; };
+// 1. Rabi table
+lab.rabi = [0, 0.25, 0.5, 1, 2].map((r) => { const f = P.rabiFirstMax(10, 10 * r); return { r, w: Math.hypot(10, 10 * r), t_ns: 1000 * f.t, p: f.p }; });
+lab.rabi.forEach((x) => console.log(\`1. rabi d/O=\${x.r} freq \${x.w.toFixed(3)} MHz first max \${x.t_ns.toFixed(2)} ns peak \${x.p.toFixed(4)}\`));
+lab.rabiP1 = P.rabiP1(10, 4, 0.03);
+lab.rabiEps = Math.cos(PI * 0.01 / 2) ** 2;
+console.log(\`1. rabiP1(10,4,0.03) \${lab.rabiP1.toFixed(6)}; cos^2(pi*0.01/2) \${lab.rabiEps.toFixed(6)}\`);
+// 2. Ramsey
+lab.ramsey = [0.1, 0.5, 1, 2, 3.5355, 5, 8].map((t) => ({ t, c: Math.exp(-((t / 5) ** 2)), s_kHz: 1000 * P.ramseySigma(t, 5, 1000) }));
+lab.ramsey.forEach((x) => console.log(\`2. ramsey tau=\${x.t} contrast \${x.c.toFixed(4)} sigma \${x.s_kHz.toFixed(3)} kHz\`));
+const b = P.ramseyBest(5, 1000), b100 = P.ramseyBest(5, 100);
+lab.ramseyBest = { tau: b.tau, s_kHz: 1000 * b.sigma, s100_kHz: 1000 * b100.sigma, k: b.sigma * 5 * Math.sqrt(1000) };
+console.log(\`2. best tau \${b.tau.toFixed(4)} us sigma \${(1000 * b.sigma).toFixed(3)} kHz; 100 shots \${(1000 * b100.sigma).toFixed(3)} kHz; constant \${lab.ramseyBest.k.toFixed(4)}\`);
+// 3. Amplification
+lab.amp = {};
+for (const c of [0.9999, 0.999, 0.99]) { lab.amp[c] = { bestN: P.amplifyBestN(c), rows: [2, 10, 50, 100, 500, 1000, 2000].map((n) => ({ n, s: P.amplifySigma(n, c, 1000) })) }; lab.amp[c].best = P.amplifySigma(Math.round(P.amplifyBestN(c)), c, 1000);
+  console.log(\`3. c=\${c} bestN \${lab.amp[c].bestN.toFixed(2)} best sigma \${lab.amp[c].best.toExponential(3)} | \` + lab.amp[c].rows.map((r) => \`N=\${r.n}:\${r.s.toExponential(2)}\`).join(" ")); }
+lab.amp20 = P.amplifySigma(20, 1, 1000);
+console.log(\`3. N=20 c=1 sigma \${lab.amp20.toExponential(4)}\`);
+// 4. Pulse shapes
+lab.shape = {};
+for (const s of ["square", "gaussian", "hann"]) {
+  const peak = P.peakRate(s, PI, 0.05);
+  const d = [0, 1, 2, 5].map((x) => inf(P.pulse(s, PI, 0.05, 0, x, 400)));
+  const e = [0.005, 0.01, 0.02].map((x) => inf(P.pulse(s, PI, 0.05, x, 0, 400)));
+  const coef = [0.05, 0.1].map((T) => inf(P.pulse(s, PI, T, 0, 0.1, 2000)) / (0.1 * T) ** 2);
+  const coefSmall = inf(P.pulse(s, PI, 0.05, 0, 0.02, 2000)) / (0.02 * 0.05) ** 2;
+  lab.shape[s] = { peak, d, e, coef, coefSmall };
+  console.log(\`4. \${s} peak \${peak.toFixed(3)} MHz | delta 0,1,2,5: \${d.map((x) => x.toExponential(4)).join(" ")} | eps .5%,1%,2%: \${e.map((x) => x.toExponential(4)).join(" ")} | c(dT)^2 at T=50,100ns d=0.1: \${coef.map((x) => x.toFixed(4)).join(" ")} at d=0.02: \${coefSmall.toFixed(4)}\`);
+}
+lab.sqT = [0.025, 0.05, 0.1].map((T) => inf(P.pulse("square", PI, T, 0, 1, 400)));
+console.log(\`4. square delta=1 at 25,50,100 ns: \${lab.sqT.map((x) => x.toExponential(4)).join(" ")}\`);
+lab.sqHalf = inf(P.pulse("square", PI, 0.05, 0, 0.5, 400));
+console.log(\`4. square delta=0.5 at 50 ns: \${lab.sqHalf.toExponential(4)}\`);
+// 5. Combined and repeated
+lab.both = inf(P.pulse("square", PI, 0.05, 0.01, 1, 400));
+lab.sum = inf(P.pulse("square", PI, 0.05, 0.01, 0, 400)) + inf(P.pulse("square", PI, 0.05, 0, 1, 400));
+console.log(\`5. eps=1% & delta=1MHz \${lab.both.toExponential(4)} sum \${lab.sum.toExponential(4)}\`);
+const qa = P.pulse("square", PI, 0.05, 0.01, 0, 400), qd = P.pulse("square", PI, 0.05, 0, 1, 400);
+lab.repA = [1, 2, 4, 10, 50].map((n) => P.avgInfidelity(P.idealX(n * PI), pw(qa, n)));
+lab.repD = [1, 2, 4, 10].map((n) => P.avgInfidelity(P.idealX(n * PI), pw(qd, n)));
+console.log(\`5. amplitude repeats 1,2,4,10,50: \${lab.repA.map((x) => x.toExponential(4)).join(" ")} ratios \${lab.repA.map((x) => (x / lab.repA[0]).toFixed(3)).join(" ")}\`);
+console.log(\`5. detuning repeats 1,2,4,10: \${lab.repD.map((x) => x.toExponential(4)).join(" ")} ratios \${lab.repD.map((x) => (x / lab.repD[0]).toFixed(4)).join(" ")}\`);
+fs.writeFileSync("lab.json", JSON.stringify(lab));`;
+
+const CHECK_LAB_OUT = `1. rabi d/O=0 freq 10.000 MHz first max 50.00 ns peak 1.0000
+1. rabi d/O=0.25 freq 10.308 MHz first max 48.51 ns peak 0.9412
+1. rabi d/O=0.5 freq 11.180 MHz first max 44.72 ns peak 0.8000
+1. rabi d/O=1 freq 14.142 MHz first max 35.36 ns peak 0.5000
+1. rabi d/O=2 freq 22.361 MHz first max 22.36 ns peak 0.2000
+1. rabiP1(10,4,0.03) 0.622145; cos^2(pi*0.01/2) 0.999753
+2. ramsey tau=0.1 contrast 0.9996 sigma 50.349 kHz
+2. ramsey tau=0.5 contrast 0.9900 sigma 10.167 kHz
+2. ramsey tau=1 contrast 0.9608 sigma 5.238 kHz
+2. ramsey tau=2 contrast 0.8521 sigma 2.953 kHz
+2. ramsey tau=3.5355 contrast 0.6065 sigma 2.347 kHz
+2. ramsey tau=5 contrast 0.3679 sigma 2.736 kHz
+2. ramsey tau=8 contrast 0.0773 sigma 8.138 kHz
+2. best tau 3.5355 us sigma 2.347 kHz; 100 shots 7.422 kHz; constant 0.3711
+3. c=0.9999 bestN 9999.50 best sigma 2.736e-6 | N=2:5.03e-3 N=10:1.01e-3 N=50:2.02e-4 N=100:1.02e-4 N=500:2.12e-5 N=1000:1.11e-5 N=2000:6.15e-6
+3. c=0.999 bestN 999.50 best sigma 2.738e-5 | N=2:5.04e-3 N=10:1.02e-3 N=50:2.12e-4 N=100:1.11e-4 N=500:3.32e-5 N=1000:2.74e-5 N=2000:3.72e-5
+3. c=0.99 bestN 99.50 best sigma 2.750e-4 | N=2:5.14e-3 N=10:1.11e-3 N=50:3.33e-4 N=100:2.75e-4 N=500:3.06e-3 N=1000:2.33e-1 N=2000:2.70e+3
+3. N=20 c=1 sigma 5.0329e-4
+4. square peak 10.000 MHz | delta 0,1,2,5: 2.7978e-14 6.6412e-3 2.6261e-2 1.5146e-1 | eps .5%,1%,2%: 4.1123e-5 1.6448e-4 6.5776e-4 | c(dT)^2 at T=50,100ns d=0.1: 2.6666 2.6663 at d=0.02: 2.6667
+4. gaussian peak 24.001 MHz | delta 0,1,2,5: 9.5035e-14 1.9875e-3 7.9160e-3 4.8029e-2 | eps .5%,1%,2%: 4.1126e-5 1.6449e-4 6.5777e-4 | c(dT)^2 at T=50,100ns d=0.1: 0.7961 0.7961 at d=0.02: 0.7961
+4. hann peak 20.000 MHz | delta 0,1,2,5: 0.0000e+0 2.4806e-3 9.8739e-3 5.9645e-2 | eps .5%,1%,2%: 4.1123e-5 1.6448e-4 6.5776e-4 | c(dT)^2 at T=50,100ns d=0.1: 0.9938 0.9938 at d=0.02: 0.9938
+4. square delta=1 at 25,50,100 ns: 1.6651e-3 6.6412e-3 2.6261e-2
+4. square delta=0.5 at 50 ns: 1.6651e-3
+5. eps=1% & delta=1MHz 6.8353e-3 sum 6.8057e-3
+5. amplitude repeats 1,2,4,10,50: 1.6448e-4 6.5776e-4 2.6284e-3 1.6314e-2 3.3333e-1 ratios 1.000 3.999 15.980 99.188 2026.590
+5. detuning repeats 1,2,4,10: 6.6412e-3 1.6366e-4 6.5449e-4 4.0835e-3 ratios 1.0000 0.0246 0.0986 0.6149`;
+
+const CHECK_PY = `import json, sys, math
+import numpy as np
+from scipy.linalg import expm
+from scipy.special import erf
+from qiskit.quantum_info import Operator, average_gate_fidelity
+lab = json.load(open(sys.argv[1]))
+X = np.array([[0, 1], [1, 0]], complex); Z = np.diag([1, -1]).astype(complex)
+def env(s, u):
+    if s == "square": return 1.0
+    if s == "gaussian": z = (u - .5) * 6; return math.exp(-.5 * z * z)
+    return math.sin(math.pi * u) ** 2
+# exact envelope means: Gaussian cut at +-3 sigma, sine-squared 1/2
+mean = {"square": 1.0, "gaussian": math.sqrt(2 * math.pi) / 6 * erf(3 / math.sqrt(2)), "hann": 0.5}
+def pulse(s, theta, T, eps, d, steps=4000):
+    om = theta / (2 * math.pi * T * mean[s]) * (1 + eps); U = np.eye(2, dtype=complex); dt = T / steps
+    for k in range(steps):
+        H = 2 * math.pi * (om * env(s, (k + .5) / steps) / 2 * X + d / 2 * Z); U = expm(-1j * H * dt) @ U
+    return U
+def inf(U, theta=math.pi):
+    return 1 - average_gate_fidelity(Operator(U), target=Operator(expm(-1j * theta / 2 * X)))
+worst = {}
+def cmp(name, a, b):
+    r = abs(a - b) / max(abs(b), 1e-300); worst[name] = max(worst.get(name, 0), r); return r
+# 1. Rabi closed form vs exponential, table
+for row in lab["rabi"]:
+    O, d = 10.0, 10.0 * row["r"]; w = math.hypot(O, d); t = 1 / (2 * w)
+    U = expm(-1j * 2 * math.pi * (O / 2 * X + d / 2 * Z) * t)
+    cmp("rabi peak", row["p"], abs(U[1, 0]) ** 2); cmp("rabi time", row["t_ns"], 1000 * t)
+    ts = np.linspace(0, 3 / w, 30001); pops = (O / w) ** 2 * np.sin(np.pi * w * ts) ** 2
+    cmp("rabi first max by scan", row["t_ns"], 1000 * ts[np.argmax(pops[: 15001])])
+U = expm(-1j * 2 * math.pi * (10 / 2 * X + 4 / 2 * Z) * 0.03); cmp("rabiP1", lab["rabiP1"], abs(U[1, 0]) ** 2)
+# 2. Ramsey: sigma by a numerical Fisher information, best tau by a numerical search
+def ram_sigma(tau, t2, M):
+    c = math.exp(-(tau / t2) ** 2); d = 0.25 / tau; h = 1e-7
+    p = lambda dd: .5 * (1 + c * math.cos(2 * math.pi * dd * tau))
+    dp = (p(d + h) - p(d - h)) / (2 * h); pp = p(d)
+    return 1 / math.sqrt(M * dp * dp / (pp * (1 - pp)))
+for row in lab["ramsey"]: cmp("ramsey sigma", row["s_kHz"], 1000 * ram_sigma(row["t"], 5, 1000))
+taus = np.linspace(0.01, 10, 200001); best = taus[np.argmin([ram_sigma(t, 5, 1000) for t in taus[::100]]) * 100]
+cmp("ramsey best tau (grid 0.005)", lab["ramseyBest"]["tau"], best); cmp("ramsey best sigma", lab["ramseyBest"]["s_kHz"], 1000 * ram_sigma(lab["ramseyBest"]["tau"], 5, 1000))
+cmp("ramsey constant sqrt(2e)/2pi", lab["ramseyBest"]["k"], math.sqrt(2 * math.e) / (2 * math.pi))
+# 3. Amplification: an ideal pi/2 about X, then N pulses of pi(1+eps) about X, as matrices; contrast c^N; slope by finite difference
+def amp_sigma(N, c, M):
+    def p(eps):
+        U = np.linalg.matrix_power(expm(-1j * math.pi * (1 + eps) / 2 * X), N) @ expm(-1j * math.pi / 4 * X)
+        return .5 * (1 + c ** N * (2 * abs(U[1, 0]) ** 2 - 1))
+    h = 1e-7; dp = (p(h) - p(-h)) / (2 * h); pp = p(0)
+    return 1 / math.sqrt(M * dp * dp / (pp * (1 - pp)))
+Y = np.array([[0, -1j], [1j, 0]])
+for c, v in lab["amp"].items():
+    c = float(c)
+    for row in v["rows"]: cmp("amplify sigma", row["s"], amp_sigma(row["n"], c, 1000))
+    Ns = np.arange(1, 30000); cmp("amplify best N (integer search)", v["bestN"], Ns[np.argmax(Ns * c ** Ns)])
+cmp("amplify N=20", lab["amp20"], amp_sigma(20, 1.0, 1000))
+# 4. Pulse shapes with 4,000 steps and Qiskit's average gate fidelity
+for s, v in lab["shape"].items():
+    cmp("peak rate", v["peak"], math.pi / (2 * math.pi * 0.05 * mean[s]))
+    for d, x in zip([1, 2, 5], v["d"][1:]): cmp("detuning infidelity", x, inf(pulse(s, math.pi, 0.05, 0, d)))
+    for e, x in zip([0.005, 0.01, 0.02], v["e"]): cmp("amplitude infidelity", x, inf(pulse(s, math.pi, 0.05, e, 0)))
+    cmp("amplitude closed form 1-|tr|^2", v["e"][1], (2 / 3) * math.sin(math.pi * 0.01 / 2) ** 2)
+    cmp("coefficient c", v["coefSmall"], inf(pulse(s, math.pi, 0.05, 0, 0.02, 8000)) / (0.02 * 0.05) ** 2)
+cmp("square coefficient = 8/3", lab["shape"]["square"]["coefSmall"], 8 / 3)
+for T, x in zip([0.025, 0.05, 0.1], lab["sqT"]): cmp("square vs length", x, inf(pulse("square", math.pi, T, 0, 1, 50)))
+# 5. Combined and repeated
+cmp("combined", lab["both"], inf(pulse("square", math.pi, 0.05, 0.01, 1, 50)))
+Ua = pulse("square", math.pi, 0.05, 0.01, 0, 50); Ud = pulse("square", math.pi, 0.05, 0, 1, 50)
+for n, x in zip([1, 2, 4, 10, 50], lab["repA"]): cmp("repeated amplitude", x, inf(np.linalg.matrix_power(Ua, n), n * math.pi))
+for n, x in zip([1, 2, 4, 10], lab["repD"]): cmp("repeated detuning", x, inf(np.linalg.matrix_power(Ud, n), n * math.pi))
+for k, v in worst.items(): print(f"{k:38s} worst relative difference {v:.1e}")
+print("largest", f"{max(worst.values()):.1e}")`;
+
+const CHECK_PY_OUT = `rabi peak                              worst relative difference 3.5e-16
+rabi time                              worst relative difference 0.0e+00
+rabi first max by scan                 worst relative difference 1.6e-16
+rabiP1                                 worst relative difference 1.8e-16
+ramsey sigma                           worst relative difference 2.3e-09
+ramsey best tau (grid 0.005)           worst relative difference 2.6e-04
+ramsey best sigma                      worst relative difference 3.0e-11
+ramsey constant sqrt(2e)/2pi           worst relative difference 1.5e-16
+amplify sigma                          worst relative difference 2.6e-05
+amplify best N (integer search)        worst relative difference 5.0e-03
+amplify N=20                           worst relative difference 3.0e-10
+peak rate                              worst relative difference 1.0e-08
+detuning infidelity                    worst relative difference 2.0e-05
+amplitude infidelity                   worst relative difference 9.5e-05
+amplitude closed form 1-|tr|^2         worst relative difference 4.8e-05
+coefficient c                          worst relative difference 7.5e-07
+square coefficient = 8/3               worst relative difference 1.6e-06
+square vs length                       worst relative difference 2.0e-11
+combined                               worst relative difference 9.2e-14
+repeated amplitude                     worst relative difference 1.2e-10
+repeated detuning                      worst relative difference 1.9e-10
+largest 5.0e-03`;
+
 export const guides: PulseGuide[] = [
   {
     slug: "what-pulse-calibration-is",
@@ -132,7 +312,7 @@ export const guides: PulseGuide[] = [
         h: "Worked example: what a gate error of 10⁻⁴ allows",
         p: [
           "For a π pulse on a two-level qubit, an amplitude error ε gives an average gate infidelity of π²ε²/6. This lab shows that this holds for square, Gaussian and sine-squared envelopes alike, and a separate SciPy calculation agrees to 10⁻⁷ at ε = 1 percent. Setting the infidelity to 10⁻⁴ gives ε = 0.78 percent. For 10⁻³ it is ε = 2.5 percent. These are this page's arithmetic from the formula.",
-          "A detuning is more demanding, and it depends on the shape. For a 50 ns square π pulse, the infidelity is close to 2.66 (δT)², so a detuning of 0.12 MHz already gives 10⁻⁴. The engine's number for a Gaussian envelope of the same length is 0.80 (δT)², and 0.12 MHz becomes 0.22 MHz for the same budget. These coefficients are observations from the engine, not derivations.",
+          "A detuning is more demanding, and it depends on the shape. For a 50 ns square π pulse, the infidelity is close to 2.66 (δT)², so a detuning of 0.12 MHz already gives 10⁻⁴. The engine's number for a Gaussian envelope of the same length is 0.80 (δT)², and 0.12 MHz becomes 0.22 MHz for the same budget. For the square pulse the coefficient is exactly 8/3, which the check guide derives. The Gaussian's is an observation from the engine, reproduced by an independent script.",
           "In words: a calibration has to place the amplitude within a fraction of a percent and the frequency within about a hundred kilohertz, to keep one-qubit gate errors at 10⁻⁴. The numbers change with the qubit and the pulse, and the lab lets you move them.",
         ],
       },
@@ -140,7 +320,7 @@ export const guides: PulseGuide[] = [
         h: "Calibration is a loop, not a step",
         p: [
           "Calibration is done by experiments on the qubit itself. A first experiment measures the qubit frequency, which is a Ramsey experiment. The next measures the amplitude for a π rotation, which is a Rabi experiment. Then come finer experiments that amplify the remaining errors by repeating the gate. The order matters, since an amplitude measurement made with a wrong frequency is biased by the detuning, as the Rabi guide shows. In practice the sequence is run again after each step, because each parameter slightly affects the others.",
-          "The parameters also drift. A calibration that was right in the morning can be wrong in the evening. The guide on drift treats the question of how often to recalibrate. Because of this, calibration is part of the running of a quantum computer, and automated calibration is an active subject in the field, as I understand it.",
+          "The parameters also drift. A calibration that was right in the morning can be wrong in the evening. The guide on drift treats the question of how often to recalibrate. Because of this, calibration is part of the running of a quantum computer. Kelly and co-authors, in a preprint listed in the sources, describe a system that orders the calibration experiments as a graph, frequency before the Rabi scan, and revisits steps whose parameters may have drifted.",
         ],
       },
       {
@@ -156,7 +336,7 @@ export const guides: PulseGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Rabi oscillation tab", href: "/pulse-calibration-lab" },
-      { label: "Guide: Rabi oscillations and the π pulse", href: "/pulse-calibration-lab/rabi-oscillations-and-the-pi-pulse" },
+      { label: "Guide: Rabi oscillations and the π pulse", href: "/pulse-calibration-lab#rabi-oscillations-and-the-pi-pulse" },
       { label: "Dictionary: pulse-level control", href: "/dictionary/pulse-level-control" },
     ],
     faq: [
@@ -210,7 +390,7 @@ export const guides: PulseGuide[] = [
           "Calibrating the amplitude before the frequency. A detuning biases the result, as the table shows.",
           "Reading the π pulse off a single point. Fit the whole curve.",
           "Forgetting decay. A real Rabi curve is damped by relaxation and dephasing during the pulse, so the later maxima are lower. The lab has no damping.",
-          "Assuming the Rabi rate is proportional to the amplitude. At large amplitudes the response of the electronics can saturate, as I understand it, and the lab's model does not include that.",
+          "Assuming the Rabi rate is exactly proportional to the amplitude. The lab builds this in. On a device it is something to check, since an amplitude sweep would then show a Rabi frequency that changes along the sweep.",
           "Ignoring the third level of a transmon. A strong, short pulse excites it, which changes the curve. The Transmon Qubit Lab covers this.",
           "Treating the square pulse as the usual pulse. Many experiments use shaped pulses, for which the π pulse is set by the area, not by the length alone.",
         ],
@@ -219,7 +399,7 @@ export const guides: PulseGuide[] = [
     tryIt: [
       { label: "Lab: Rabi tab, set the detuning to 5 MHz", href: "/pulse-calibration-lab" },
       { label: "Lab: Rabi tab, set the amplitude error to 5 percent", href: "/pulse-calibration-lab" },
-      { label: "Guide: Ramsey and frequency calibration", href: "/pulse-calibration-lab/ramsey-and-frequency-calibration" },
+      { label: "Guide: Ramsey and frequency calibration", href: "/pulse-calibration-lab#ramsey-and-frequency-calibration" },
     ],
     faq: [
       { q: "Why does a detuning make the oscillation faster?", a: "Because the rotation rate is √(Ω² + δ²), which is larger than Ω. The axis also tilts, so the qubit no longer reaches the opposite pole." },
@@ -282,10 +462,10 @@ export const guides: PulseGuide[] = [
     tryIt: [
       { label: "Lab: Ramsey tab, move the delay to the best value", href: "/pulse-calibration-lab" },
       { label: "Lab: Ramsey tab, set the detuning to 2 MHz and watch the fringes", href: "/pulse-calibration-lab" },
-      { label: "Guide: Drift and recalibration", href: "/pulse-calibration-lab/drift-and-recalibration" },
+      { label: "Guide: Drift and recalibration", href: "/pulse-calibration-lab#drift-and-recalibration" },
     ],
     faq: [
-      { q: "Why is it called Ramsey?", a: "After Norman Ramsey, who introduced the method of separated oscillating fields for molecular beams. The original paper is in the sources, cited from memory." },
+      { q: "Why is it called Ramsey?", a: "After Norman Ramsey, whose 1950 paper in Physical Review analysed oscillating fields applied at the entrance and the exit of a molecular beam apparatus. Its abstract reports a resonance 0.6 times as wide as the older method's. The paper is in the sources." },
       { q: "Does Ramsey give the sign of the detuning?", a: "Not from one scan. A deliberate known offset of the reference frequency breaks the symmetry." },
       { q: "What does the contrast at the best delay mean?", a: "At T2*/√2 the contrast is 0.61. Longer delays have more sensitivity per shot and less contrast, and this is the best compromise." },
       { q: "How many shots are needed?", a: "The standard error falls as 1/√M. For 1 kHz at T2* = 5 µs, the formula gives M = (0.371/(5 × 0.001))² = 5,500 shots. This is this page's arithmetic." },
@@ -325,7 +505,7 @@ export const guides: PulseGuide[] = [
       {
         h: "The catch: the signal wraps",
         p: [
-          "The sine in the formula is unambiguous only while Nπ|ε| stays below π/2, so |ε| must be below 1/(2N). At N = 1,000 this is 0.05 percent. If the amplitude is off by more than that, the signal wraps around and an estimate from one N alone can be wrong by a whole number of periods. The usual way out, as I understand it, is to use a ladder of N, in the way described for the Ramsey delays: a small N finds the coarse value, and each larger N refines it within the range that the previous one left.",
+          "The sine in the formula is unambiguous only while Nπ|ε| stays below π/2, so |ε| must be below 1/(2N). At N = 1,000 this is 0.05 percent. If the amplitude is off by more than that, the signal wraps around and an estimate from one N alone can be wrong by a whole number of periods. One way out, which this page suggests by analogy with the Ramsey delays, is a ladder of N: a small N finds the coarse value, and each larger N refines it within the range that the previous one left.",
           "A related point is that the lab's sequence uses an ideal π/2 pulse at the start. A real π/2 pulse has its own error, which shifts the starting point of the sine and biases the estimate. Variants of the sequence that cancel this are used in practice, and the lab does not model them.",
         ],
       },
@@ -378,7 +558,7 @@ export const guides: PulseGuide[] = [
       {
         h: "Scaling with the length",
         p: [
-          "For a small detuning the infidelity follows c (δT)², and the engine gives c = 2.66 for the square pulse, 0.99 for the sine-squared pulse and 0.80 for the Gaussian. The value of c does not change when T and δ change as long as δT is small, which the engine confirms for T = 50 and 100 ns. These coefficients are observations from the engine and are not derived in this lab.",
+          "For a small detuning the infidelity follows c (δT)², and the engine gives c = 2.66 for the square pulse, 0.99 for the sine-squared pulse and 0.80 for the Gaussian. The value of c does not change when T and δ change as long as δT is small, which the engine confirms for T = 50 and 100 ns. For the square pulse the coefficient is exactly 8/3, from a short derivation in the check guide. The other two are numbers from the engine, which an independent Python script reproduces to six digits.",
           "The scaling with T² has a practical meaning. At a fixed detuning, a pulse that is half as long has a quarter of the error. At δ = 1 MHz the square pulse has 1.7 × 10⁻³ at 25 ns, 6.6 × 10⁻³ at 50 ns and 2.6 × 10⁻² at 100 ns. A short pulse has a broad spectrum, and the detuning is small compared with its width. This is one reason why single-qubit gates in many systems are made as short as other limits allow.",
         ],
       },
@@ -395,7 +575,7 @@ export const guides: PulseGuide[] = [
           "A two-level qubit. A transmon has a third level, and the strong, short pulses that are good against detuning excite it. The Transmon Qubit Lab treats this, and its DRAG correction, which is why a shaped pulse alone is not the full story.",
           "A bandwidth limit. The electronics and the cables filter a short pulse, and the lab assumes a perfect pulse arrives at the qubit.",
           "A drive that is limited in amplitude. A higher peak rate may not be available, and the shape that is best at fixed length may not be best at fixed peak.",
-          "Other shapes. Many others exist, and some are designed to cancel detuning to higher order or to cancel leakage. The lab covers three simple ones, and my statement about the others is from memory of the literature.",
+          "Other pulses. The Vandersypen–Chuang review in the sources describes composite pulses, such as BB1, that cancel amplitude and off-resonance errors, and the DRAG paper of Motzoi and co-authors adds a correction against leakage. The lab covers three simple shapes only.",
           "The cutoff of the Gaussian. The lab cuts it at three standard deviations on each side, and a different cutoff changes the numbers.",
         ],
       },
@@ -406,10 +586,10 @@ export const guides: PulseGuide[] = [
       { label: "Lab: Transmon Qubit Lab, DRAG on the drive tab", href: "/transmon-lab" },
     ],
     faq: [
-      { q: "Why does a smooth pulse tolerate detuning better?", a: "A sharp edge contains a wide range of frequencies, and a detuning acts on the pulse over its whole length. In the lab's numbers the smooth shapes have a detuning coefficient 2.7 to 3.3 times lower than the square pulse. I do not give a derivation." },
+      { q: "Why does a smooth pulse tolerate detuning better?", a: "A sharp edge contains a wide range of frequencies, and a detuning acts on the pulse over its whole length. In the lab's numbers the smooth shapes have a detuning coefficient 2.7 to 3.3 times lower than the square pulse. The square pulse's coefficient, 8/3, is derived in the check guide, and the smooth ones are computed, not derived." },
       { q: "Why is the amplitude error independent of the shape?", a: "Because it scales the whole envelope, so the rotation angle is multiplied by the same factor for any shape, and the rotation about X by a wrong angle has the same cost." },
       { q: "Is shorter always better?", a: "Against detuning, yes. Against leakage to a third level, no. A short pulse is broader in frequency and excites other transitions. The Transmon Qubit Lab shows this." },
-      { q: "Which shape is used in practice?", a: "I recall that Gaussian-like shapes with corrections are common in superconducting qubits. The lab does not rely on this." },
+      { q: "Which shape is used in practice?", a: "This page does not survey devices. The DRAG paper in the sources compares its correction with the best smooth shapes for superconducting qubits, and the NMR review lists Gaussian shapes among those with an analytic form." },
       { q: "What does average gate infidelity mean here?", a: "Two thirds of the process infidelity 1 − |Tr(U_ideal† U)|²/4, which is the average over all input states for a single qubit." },
     ],
     related: ["rabi-oscillations-and-the-pi-pulse", "calibration-errors-and-gate-fidelity", "drift-and-recalibration"],
@@ -513,7 +693,7 @@ export const guides: PulseGuide[] = [
         h: "Worked example: two qubits, one pulse",
         p: [
           "Imagine two qubits driven by the same square 50 ns pulse, with the same Rabi rate, whose frequencies drift independently. A gate budget of 10⁻⁴ per qubit lets each go off by 0.12 MHz. If one qubit's frequency is known only to 0.12 MHz and the other to 0.06 MHz, the first contributes 10⁻⁴ and the second 2.5 × 10⁻⁵, and the mean is 6.3 × 10⁻⁵. The qubit that has drifted most sets the worst case, and for a computation the worst case, not the mean, is usually what decides the result. This is this page's arithmetic from the quadratic law.",
-          "For a large machine, this is a scaling problem. The number of parameters grows with the number of qubits, each drifts, and the time to measure all of them grows too. The question of how to schedule the measurements is an active one, as I understand it, and the lab does not touch it.",
+          "For a large machine, this is a scaling problem. The number of parameters grows with the number of qubits, each drifts, and the time to measure all of them grows too. Kelly and co-authors, in the sources, write that manual calibration does not scale past a few dozen qubits and describe an automated system that orders the experiments and revisits those that drift. The lab does not model such a scheduler.",
         ],
       },
       {
@@ -530,13 +710,13 @@ export const guides: PulseGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Pulse shape tab, find the detuning at which each curve crosses 10⁻⁴", href: "/pulse-calibration-lab" },
-      { label: "Guide: Pulse shape and detuning sensitivity", href: "/pulse-calibration-lab/pulse-shape-and-detuning-sensitivity" },
+      { label: "Guide: Pulse shape and detuning sensitivity", href: "/pulse-calibration-lab#pulse-shape-and-detuning-sensitivity" },
       { label: "Dictionary: coherence time", href: "/dictionary/coherence-time" },
     ],
     faq: [
       { q: "How often do real devices recalibrate?", a: "It depends on the device and the setup, and this lab does not give a number. Measure the drift on your own system and use the arithmetic above." },
       { q: "Why does a faster pulse tolerate a larger detuning?", a: "Because the error is c (δT)². Halving T allows δ to double for the same error." },
-      { q: "Is recalibration done while computing?", a: "I understand that this varies, and some systems interleave calibration with other work and others stop. The lab does not model it." },
+      { q: "Is recalibration done while computing?", a: "This page has no source on how machines share time between calibration and computing, and the lab does not model it." },
       { q: "Does a Ramsey scan need to be repeated at every recalibration?", a: "A single scan is usually enough to update the frequency. The lab's numbers show that its precision is far below the tolerance." },
       { q: "What if the amplitude and frequency both drift?", a: "Both errors add for small values, as the calibration-errors guide shows. The budget is shared between them." },
     ],
@@ -557,14 +737,14 @@ export const guides: PulseGuide[] = [
       },
       {
         h: "The script",
-        code: DEMO,
+        code: [{ title: "pulse_check.py", code: DEMO }],
       },
       {
         h: "Output from one run",
         p: [
           "This is the output when the script was run for this guide. The random part uses a fixed seed, so a rerun gives the same numbers on the same library versions.",
         ],
-        code: OUT,
+        code: [{ title: "Output", code: OUT }],
       },
       {
         h: "What each part does",
@@ -607,7 +787,7 @@ export const guides: PulseGuide[] = [
     tryIt: [
       { label: "Lab: compare with the Pulse shape tab", href: "/pulse-calibration-lab" },
       { label: "Lab: compare with the Ramsey tab", href: "/pulse-calibration-lab" },
-      { label: "Guide: Calibration errors and gate fidelity", href: "/pulse-calibration-lab/calibration-errors-and-gate-fidelity" },
+      { label: "Guide: Calibration errors and gate fidelity", href: "/pulse-calibration-lab#calibration-errors-and-gate-fidelity" },
     ],
     faq: [
       { q: "Do I need SciPy?", a: "Yes, for the matrix exponential. A two-by-two exponential can also be written by hand, which is what the quaternion code of the lab amounts to." },
@@ -618,8 +798,148 @@ export const guides: PulseGuide[] = [
     ],
     related: ["calibration-errors-and-gate-fidelity", "pulse-shape-and-detuning-sensitivity", "ramsey-and-frequency-calibration"],
   },
+  {
+    slug: "check-the-pulse-calibration-lab",
+    title: "Checking the lab: an independent script, Qiskit's fidelity and an exact coefficient",
+    summary: "How every number in the lab was checked: the engine's quaternions against matrix exponentials, its fidelities against Qiskit's average gate fidelity, its precision formulas against a direct calculation of the slope, and the square pulse's detuning coefficient against a short derivation that gives exactly 8/3.",
+    minutes: 9,
+    sections: [
+      {
+        h: "What was checked, and how",
+        p: [
+          "The lab's engine is one TypeScript file that the browser runs. To check it, a short script loads that same file, runs it on fixed inputs and writes every result to a file called lab.json. A second program, written separately in Python, reads lab.json and recomputes each result by another route. It builds every pulse as a product of 2 × 2 matrix exponentials with SciPy instead of quaternions, it scores gates with Qiskit's average_gate_fidelity function instead of the engine's dot product, and it finds the precision of the Ramsey and amplification experiments by differentiating the population numerically instead of using the closed forms.",
+          "Five groups of numbers were checked: the Rabi table, the Ramsey table and its best delay, the amplification table and its best N, the pulse-shape table with its peak rates and detuning coefficients, and the numbers in the guides on combined and repeated errors. On a laptop the lab-side script takes under a second and the Python check about two seconds.",
+        ],
+      },
+      {
+        h: "The lab-side script",
+        p: [
+          "Run it from the root of the site's code with Node and the TypeScript package installed. It transpiles the engine, imports it, prints a line per result and writes lab.json.",
+        ],
+        code: [
+          { title: "check_lab.mjs", code: CHECK_LAB },
+          { title: "Output", code: CHECK_LAB_OUT, note: "Every value in the four tables on this page, and every number quoted in the guides, is in this output." },
+        ],
+      },
+      {
+        h: "The independent check",
+        p: [
+          "The Python program needs NumPy, SciPy and Qiskit. It shares no code with the lab. Its Gaussian envelope uses the exact mean of a Gaussian cut at three standard deviations, √(2π)/6 × erf(3/√2), instead of the engine's sum over 2,000 points, and its pulses use 4,000 or 8,000 steps instead of 400.",
+        ],
+        code: [
+          { title: "check_python.py", code: CHECK_PY },
+          { title: "Output", code: CHECK_PY_OUT },
+        ],
+      },
+      {
+        h: "What agreed",
+        list: [
+          "The Rabi table. The peak population, the time of the first maximum and the population at 30 ns with a 4 MHz detuning agree with a single matrix exponential to rounding error, about 10⁻¹⁶. The first maximum was also found by scanning the closed form on a fine grid, with the same result.",
+          "The Ramsey table. Each standard error agrees with the inverse square root of the Fisher information of the fringe, computed by numerical differentiation, to 2 × 10⁻⁹. A grid search puts the best delay at 3.535 µs, the engine's T2*/√2. The constant 0.3711 is √(2e)/(2π).",
+          "The amplification table. The check builds the sequence itself, an ideal π/2 rotation followed by N rotations of π(1 + ε), all about X, and differentiates the population with respect to ε. Every entry agrees to 3 × 10⁻⁵. An integer search for the N that maximises N cᴺ gives 999 for c = 0.999, against the engine's −1/ln c = 999.5.",
+          "The pulse shapes. With Qiskit's fidelity and ten times more steps, every detuning entry agrees to 2 × 10⁻⁵ and every amplitude entry to 10⁻⁴. The peak rates agree to 10⁻⁸. The small differences come from the step count and from the engine's numerical mean of the Gaussian.",
+          "Combined and repeated errors. The infidelity with ε = 1 percent and δ = 1 MHz, and the growth of the error over 2, 4, 10 and 50 repeated pulses, agree to 10⁻¹⁰ when the pulse is raised to a matrix power and compared with Qiskit.",
+        ],
+        callout: "No bug was found in this lab. The largest difference, half a percent, is between the engine's best N, which is not a whole number, and the best whole number.",
+      },
+      {
+        h: "An exact coefficient for the square pulse",
+        p: [
+          "The guides call the detuning coefficients an observation from the engine. For the square pulse the coefficient can be derived. Write x = δ/Ω. A square pulse rotates about the axis (1, 0, x)/√(1 + x²) by the angle π√(1 + x²). Its overlap with an ideal π rotation about X is the product of sin of half that angle and the X part of the axis. The sine is 1 − O(x⁴), so to second order the overlap is 1/√(1 + x²), and the process fidelity is its square, close to 1 − x².",
+          "The average infidelity is two thirds of that, (2/3)x². For a π pulse of length T on resonance, Ω = 1/(2T), so x = 2δT and the infidelity is (8/3)(δT)², about 2.667 (δT)². The engine's 2.6667 and the Python check's value at δ = 0.02 MHz agree with 8/3 to 2 × 10⁻⁶. For the Gaussian and sine-squared shapes the guides keep the coefficients as numbers from the engine, 0.796 and 0.994, which the Python check reproduces to 10⁻⁶.",
+        ],
+        formula: ["square π pulse: average infidelity ≈ (8/3)(δT)² ≈ 2.667 (δT)²"],
+      },
+      {
+        h: "What the check does not cover",
+        list: [
+          "It checks that the lab solves its own two-level model correctly. It says nothing about whether that model describes a device, which has a third level, decay during the pulse and a filtered drive.",
+          "The Ramsey and amplification precisions are shot-noise limits for a measurement on the steepest part of the curve. The check confirms the formulas, not that a real experiment reaches them.",
+          "The interactive tabs draw the same functions as the tables. Their sliders were not checked separately.",
+        ],
+      },
+    ],
+    tryIt: [
+      { label: "Lab: Pulse shape tab, compare with the table", href: "/pulse-calibration-lab" },
+      { label: "Guide: Reproduce the lab in Python", href: "/pulse-calibration-lab#reproduce-the-pulse-calibration-lab-in-python" },
+      { label: "Dictionary: gate fidelity", href: "/dictionary/gate-fidelity" },
+    ],
+    faq: [
+      { q: "Why check with Qiskit as well as SciPy?", a: "SciPy builds the unitary by a different route from the engine's quaternions, and Qiskit's average_gate_fidelity scores it without the engine's two-thirds factor written in by hand. A shared mistake would have to appear in both." },
+      { q: "Why does the Python check use more steps?", a: "Shaped pulses are split into short steps of constant drive. More steps make the result less dependent on the splitting, so a difference that remains would point to a real error." },
+      { q: "Is 8/3 a known result?", a: "It follows in a few lines from the rotation of a detuned square pulse, as derived above. This page does not cite it from a paper." },
+      { q: "What would a failed check look like?", a: "A difference far larger than the step-count effect, for example a sign error in the detuning, which would change the repeated-pulse ratios completely." },
+      { q: "Can I run the checks myself?", a: "Yes. Both scripts are printed on this page in full, and they need only Node with TypeScript, and Python with NumPy, SciPy and Qiskit." },
+    ],
+    related: ["reproduce-the-pulse-calibration-lab-in-python", "pulse-shape-and-detuning-sensitivity", "what-the-papers-say-about-pulse-calibration"],
+  },
+  {
+    slug: "what-the-papers-say-about-pulse-calibration",
+    title: "What the papers say: Ramsey, DRAG, composite pulses and calibration graphs",
+    summary: "What eight opened sources say about the methods in this lab, from Ramsey's separated fields in 1950 to a calibration graph for superconducting qubits, and where the lab follows them or stops short.",
+    minutes: 8,
+    sections: [
+      {
+        h: "Ramsey's separated fields",
+        p: [
+          "Norman Ramsey's 1950 paper in Physical Review analysed a molecular beam experiment in which the oscillating field is applied at the entrance and at the exit of the region of steady field, instead of along its whole length. Its abstract reports a resonance whose theoretical half-width is 0.6 of that of the older method, and lists other advantages, including less sensitivity to an uneven steady field.",
+          "The lab's Ramsey tab is the same idea on a qubit: two short π/2 pulses with a free delay between them, so the phase collected during the delay sets the signal. The lab's formula, with a Gaussian decay set by T2*, is the qubit version that the guides use, not a formula from Ramsey's paper.",
+        ],
+      },
+      {
+        h: "Ramsey and T2* on superconducting qubits",
+        p: [
+          "The review by Krantz and co-authors, A Quantum Engineer's Guide to Superconducting Qubits, describes Ramsey interferometry as the measurement of the transverse relaxation time, and explains that the star in T2* marks its sensitivity to inhomogeneous broadening. It describes driving the Ramsey pulses slightly away from the qubit frequency on purpose, so the Bloch vector precesses at that known offset and the fringes are easier to fit.",
+          "That deliberate offset is the trick mentioned in the Ramsey guide for reading the sign of a detuning. The review also points to the DRAG pulse as a way to keep a drive from exciting levels above the qubit, and it notes that the weak anharmonicity of the transmon limits how short a drive pulse can be.",
+        ],
+      },
+      {
+        h: "DRAG and leakage",
+        p: [
+          "Motzoi, Gambetta, Rebentrost and Wilhelm, in Physical Review Letters in 2009, address qubits made from two levels of a weakly anharmonic oscillator, where a fast pulse leaks population into other levels. Their abstract describes an analytic correction that adds a second control proportional to the time derivative of the first, reports about an order of magnitude less error for realistic superconducting parameters than the best smooth pulse shapes known then, and concludes that weak anharmonicity is not a fundamental limit.",
+          "This lab has only two levels, so it cannot show leakage, and its smooth shapes are the kind that the DRAG paper improves on. The Transmon Qubit Lab on this site adds the third level and the correction.",
+        ],
+      },
+      {
+        h: "Composite and shaped pulses from NMR",
+        p: [
+          "Vandersypen and Chuang's review in Reviews of Modern Physics, NMR Techniques for Quantum Control and Computation, treats composite pulses as sequences of pulses whose individual errors cancel. It names under- and over-rotation from a miscalibrated amplitude or an uneven drive field, and errors from a drive that is off resonance, and it gives the BB1 sequence as an example that works for any starting state.",
+          "The same review compares shaped pulses with rectangular ones, says that shaping can make a pulse much more selective in frequency, and lists Gaussian shapes among those with an analytic form. This is the background to the lab's pulse-shape tab, which shows the related effect of a smooth envelope on the detuning error. The lab has no composite pulses. In its own numbers an amplitude error costs the same for every shape, so shaping alone does not remove it.",
+        ],
+      },
+      {
+        h: "Average fidelity",
+        p: [
+          "Michael Nielsen's note, A simple formula for the average gate fidelity of a quantum dynamical operation, gives the relation F = (d Fₑ + 1)/(d + 1) between the average fidelity and the entanglement fidelity, crediting it to the Horodeckis. For a unitary error, the entanglement fidelity is |Tr(U_ideal† U)|²/d², which is what the lab calls the process fidelity. With d = 2 this gives F_avg = (2 F_proc + 1)/3, so the average infidelity is two thirds of the process infidelity, the factor that the engine uses and that Qiskit's function reproduces in the check guide.",
+        ],
+      },
+      {
+        h: "Calibration as a graph",
+        p: [
+          "Kelly, O'Malley, Neeley, Neven and Martinis, in a 2018 preprint, Physical qubit calibration on a directed acyclic graph, describe calibration as a chain of experiments that build on each other, with the qubit frequency calibrated before the Rabi scan that finds the π pulse. They note that the best control parameters differ from device to device and drift in time, that each qubit's control must be calibrated individually, and that manual control does not scale to systems of more than a few dozen qubits. Their system, called Optimus, treats calibration as a walk through a graph and revisits calibrations that may have drifted.",
+          "The lab's order of experiments, frequency first, then amplitude, then finer amplification, follows the same dependency, and its drift guide turns a drift rate into a time between recalibrations. It does not model a scheduler, which is the subject of that paper.",
+        ],
+      },
+      {
+        h: "The two references on this site",
+        list: [
+          "DiVincenzo's paper on the physical implementation of quantum computation lists the requirements for a quantum computer, among them a universal set of gates, which in practice means calibrated pulses.",
+          "Koch and co-authors introduced the transmon, the superconducting qubit whose weak anharmonicity makes the DRAG correction necessary and which is the usual example in this lab's numbers.",
+        ],
+      },
+    ],
+    tryIt: [
+      { label: "Lab: Ramsey tab", href: "/pulse-calibration-lab" },
+      { label: "Lab: Transmon Qubit Lab, DRAG on the drive tab", href: "/transmon-lab" },
+      { label: "Guide: Drift and recalibration", href: "/pulse-calibration-lab#drift-and-recalibration" },
+    ],
+    faq: [
+      { q: "Did you read the papers in full?", a: "No. Each source note says what was read: for most, the abstract, and for the Krantz, Vandersypen–Chuang, Nielsen and Kelly papers, the passages on the topics named in this guide." },
+      { q: "Is the lab's Ramsey formula from Ramsey's paper?", a: "No. Ramsey's paper is about molecular beams. The lab's formula is the standard qubit version, with a Gaussian decay, and its precision results are derived on this page." },
+      { q: "Does the lab include DRAG?", a: "No. It has two levels only. The Transmon Qubit Lab adds the third level and the DRAG correction." },
+      { q: "What is BB1?", a: "A composite pulse named in the Vandersypen–Chuang review that compensates pulse-length errors for any starting state. The lab does not simulate it." },
+      { q: "Why cite a preprint?", a: "Kelly and co-authors' preprint is the opened source for how a group calibrating superconducting qubits ordered and automated the steps. The lab uses it only for that order and for the fact that parameters drift." },
+    ],
+    related: ["ramsey-and-frequency-calibration", "drift-and-recalibration", "check-the-pulse-calibration-lab"],
+  },
 ];
-
-export function getGuide(slug: string): PulseGuide | undefined {
-  return guides.find((g) => g.slug === slug);
-}
