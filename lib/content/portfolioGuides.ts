@@ -799,7 +799,7 @@ export const guides: PfGuide[] = [
     tryIt: [
       { label: "Lab: Encoded on qubits tab, note that the whole search is 4,096 strings", href: "/portfolio-optimization-lab" },
       { label: "Amplitude Estimation Lab: a different finance-related quantum idea", href: "/amplitude-estimation-lab" },
-      { label: "Quantum Annealing Lab: the fair-comparison guide", href: "/quantum-annealing-lab/simulated-annealing-and-fair-comparison" },
+      { label: "Quantum Annealing Lab: the fair-comparison guide", href: "/quantum-annealing-lab#simulated-annealing-and-fair-comparison" },
     ],
     faq: [
       { q: "Is portfolio optimisation a good quantum application?", a: "It is a commonly proposed one, but the convex version is easy classically and the integer versions face strong classical solvers. None of the studies in the sources establishes an advantage." },
