@@ -240,7 +240,7 @@ export const guides: DecoGuide[] = [
     tryIt: [
       { label: "Lab, T2 tab: raise T2 above 2 T1 and see it capped", href: "/decoherence-t1-t2-lab" },
       { label: "Quantum Noise Lab: T1 energy relaxation", href: "/quantum-noise-lab#t1-energy-relaxation" },
-      { label: "Quantum Channels Lab: amplitude and phase damping", href: "/quantum-channels-lab/amplitude-and-phase-damping" },
+      { label: "Quantum Channels Lab: amplitude and phase damping", href: "/quantum-channels-lab#amplitude-and-phase-damping" },
     ],
     faq: [
       { q: "Why is T2 at most 2 T1?", a: "Because relaxation alone already makes the coherence decay at half the T1 rate, and other dephasing can only add to that." },

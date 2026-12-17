@@ -402,7 +402,7 @@ export const guides: EntGuide[] = [
     ],
     tryIt: [
       { label: "Lab, PPT test tab: raise Φ+ weight past 0.5 and watch the eigenvalue cross zero", href: "/entanglement-measures-lab" },
-      { label: "Quantum Channels Lab: the transpose and complete positivity", href: "/quantum-channels-lab/the-choi-matrix-and-complete-positivity" },
+      { label: "Quantum Channels Lab: the transpose and complete positivity", href: "/quantum-channels-lab#the-choi-matrix-and-complete-positivity" },
     ],
     faq: [
       { q: "Does it matter which qubit is transposed?", a: "No. The two partial transposes are transposes of each other and have the same eigenvalues." },

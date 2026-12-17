@@ -5,11 +5,13 @@ import { guides, references, CHANNELS_REVIEWED } from "@/lib/content/channelsGui
 import { makeMap, blochMap, semiAxes, choiEigenvalues, avgFidelityBloch, compose, iterate } from "@/lib/quantum/channels";
 import { blochToRho, rhoToBloch } from "@/lib/quantum/density";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Channels Lab: Kraus operators, Choi matrix and the Bloch ball",
   description:
-    "Explore qubit quantum channels: Kraus operators, the Choi matrix and complete positivity, the image of the Bloch ball, repeated use, composition and average gate fidelity. Seven channels and a map that is not one. 8 in-depth guides.",
+    "Explore qubit quantum channels: Kraus operators, the Choi matrix and complete positivity, the image of the Bloch ball, repeated use, composition and average gate fidelity. Seven channels and a map that is not one. A ten-part guide on the page, checked against NumPy and Qiskit, with seven opened sources.",
   alternates: { canonical: "/quantum-channels-lab" },
 };
 
@@ -22,7 +24,7 @@ const faq = [
   { q: "What is amplitude damping?", a: "Energy loss toward |0⟩. The transverse Bloch components shrink by √(1 − γ), z moves toward 1 by z → (1 − γ)z + γ, and the channel is not unital." },
   { q: "What is the average fidelity of a channel?", a: "1/2 + Tr(M)/6 for a qubit, which equals (Σ|Tr K|² + 2)/6. Depolarizing with p gives 1 − p/2." },
   { q: "Do channels commute?", a: "Not in general. A bit flip and amplitude damping give different results in the two orders, while amplitude damping and phase damping commute." },
-  { q: "Is the lab exact?", a: "The maps, Choi eigenvalues and fidelities are exact matrix calculations, checked against NumPy. The T1 and T2 relation is stated under a Markov, exponential-decay model." },
+  { q: "Is the lab exact?", a: "The maps, Choi eigenvalues and fidelities are exact matrix calculations. An independent script rebuilt every table with NumPy and Qiskit and agreed to rounding error. The T1 and T2 relation is stated under a Markov, exponential-decay model." },
   { q: "How does this differ from the Quantum Noise Lab?", a: "The Noise Lab focuses on noise models and experiments. This lab treats channels as mathematical objects: Kraus form, Choi test, Bloch image and composition." },
 ];
 
@@ -75,8 +77,8 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>Maps, Bloch matrices, Choi eigenvalues, average fidelities and fixed points are exact calculations, checked against NumPy for seven channels.</li>
-            <li>Two ways of computing average fidelity, from the Bloch matrix and from the Kraus operators, agree to eight decimals.</li>
+            <li>Maps, Bloch matrices, Choi eigenvalues, average fidelities and fixed points are exact calculations. An independent script rebuilt every table with NumPy and Qiskit, as the ninth part of the guide shows.</li>
+            <li>Two ways of computing average fidelity, from the Bloch matrix and from the Kraus operators, agree to about 10⁻¹⁶, and Qiskit gives the same values.</li>
             <li>Composition rules within a family are verified at the level of 10⁻¹⁶.</li>
             <li>Single-qubit channels only, Markovian and with fixed parameters. No correlated noise and no time dependence.</li>
             <li>The relation between T1, T2 and the damping parameters is stated under an exponential-decay model, with the algebra shown in the guides.</li>
@@ -84,23 +86,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6"><SummaryTable /><ChoiTable /><RepeatTable /><ComposeTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-channels-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from Kraus operators to gate errors</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first says what a channel is and the second writes it with Kraus operators. The third tests complete positivity with the Choi matrix, and the fourth draws a channel as a map of the Bloch ball. The fifth covers amplitude and phase damping, the sixth composition and repeated use, and the seventh what a channel says about gate errors. The eighth reproduces the lab in NumPy, the ninth checks every table against an independent script with Qiskit, and the tenth says what the seven sources report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-channels-lab" tables={{ summary: <SummaryTable />, choi: <ChoiTable />, repeat: <RepeatTable />, compose: <ComposeTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -136,8 +126,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations and for exact theorem statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
