@@ -4,18 +4,20 @@ import { AssetTable, SubsetTable, GridTable, SizeTable, EncodedTable, FrontierTa
 import { guides, references, PORTFOLIO_REVIEWED } from "@/lib/content/portfolioGuides";
 import { bestSubset, minPenaltySubset, gridBest, continuousBest, encodedMinPenalty, equalWeights, variance, expReturn, paretoSubsets, qubitCount, pairTerms } from "@/lib/quantum/portfolio";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Portfolio Optimization Lab: from mean-variance to a QUBO on qubits",
   description:
-    "Follow a portfolio problem from the convex mean-variance form to a cost over bits: choose K assets with a penalty, spread whole units on a grid, count the qubits, and see where classical solvers already win. Six invented assets, every result checked against SciPy. Not financial advice. 8 in-depth guides.",
+    "Follow a portfolio problem from the convex mean-variance form to a cost over bits: choose K assets with a penalty, spread whole units on a grid, count the qubits, and see where classical solvers already win. Six invented assets, every result checked against SciPy. Not financial advice. A ten-part guide on the page, checked against an independent NumPy and SciPy script, with nine opened sources.",
   alternates: { canonical: "/portfolio-optimization-lab" },
 };
 
 const faq = [
   { q: "What is mean-variance optimisation?", a: "Choosing portfolio weights to balance expected return against risk measured as variance. A parameter q sets how much risk is penalised." },
-  { q: "Is the basic problem hard?", a: "No. With continuous long-only weights it is a convex problem that classical software solves quickly, even with thousands of assets." },
-  { q: "Where does a QUBO come in?", a: "When the problem has integer features such as hold exactly K assets or trade in whole units. Those make the allowed set scattered and the problem hard in general." },
+  { q: "Is the basic problem hard?", a: "No. With continuous long-only weights it is a quadratic program, one of the convex problems that classical solvers handle reliably and efficiently." },
+  { q: "Where does a QUBO come in?", a: "When the problem has integer features such as hold exactly K assets or trade in whole units. Those make the allowed set scattered, so the problem is no longer convex and needs a search." },
   { q: "What is the penalty weight?", a: "A number that multiplies a term which is zero when a rule holds and positive when it does not. It must be large enough that breaking the rule never pays." },
   { q: "How many qubits does the lab's encoded problem use?", a: "Twelve: two bits for each of six assets. Larger portfolios need many more, as the size table shows." },
   { q: "Are the assets real?", a: "No. They are six invented assets with made-up returns, volatilities and a single common factor. Nothing in the lab is data or a forecast." },
@@ -23,7 +25,7 @@ const faq = [
   { q: "Does a quantum method beat classical solvers here?", a: "The lab does not show that. Every search is classical and exhaustive, and for the convex version a classical solver is the right baseline." },
   { q: "Why use a grid of units?", a: "Real holdings come in whole units, and bits can only represent whole numbers. The grid shows what that costs in accuracy." },
   { q: "Why does a finer grid not always help?", a: "Grids of different sizes are not nested. The best point on one grid may not exist on another." },
-  { q: "How were the results checked?", a: "Against SciPy's SLSQP optimiser and independent brute-force searches in NumPy, with agreement to 1e-14 or better on every quantity compared." },
+  { q: "How were the results checked?", a: "Against SciPy's SLSQP optimiser and independent brute-force searches in NumPy, with agreement to 3.5e-17 in costs and penalties. The check found one error, in the smallest penalty for the K-asset QUBO, which is now fixed." },
   { q: "What matters more than the last digits of the answer?", a: "Errors in the expected returns and covariances. A one-point error in one return can change the cost by more than the gap between the grid optimum and the true one." },
 ];
 
@@ -43,7 +45,7 @@ const terms: [string, string][] = [
 ];
 
 const myths: [string, string][] = [
-  ["Portfolio optimisation is a problem only quantum computers can handle.", "The basic version is convex and fast on classical machines. Integer versions are hard in general but have strong classical solvers."],
+  ["Portfolio optimisation is a problem only quantum computers can handle.", "The basic version is convex and fast on classical machines. Integer versions are no longer convex, but strong classical solvers handle them."],
   ["The optimum is the best portfolio.", "It is the best for the model, the inputs and the value of q. Errors in the inputs can dominate."],
   ["More assets means much less risk.", "A common factor limits what mixing can remove. In the lab, six assets cut volatility from 17.7 to 12.0 percent."],
   ["A bigger penalty is safer.", "It guarantees legality, but it widens the range of coefficients and can swamp the objective."],
@@ -90,15 +92,15 @@ export default function Page() {
       <nav className="text-xs text-ink-soft mb-4"><Link href="/tools" className="hover:underline">Tools</Link> / Portfolio Optimization Lab</nav>
       <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">Portfolio Optimization Lab</h1>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        Finance is one of the applications most often named for quantum optimisation, and portfolio selection is the usual example: choose how to split money across assets to balance expected return against risk. The classical form of the problem, set out by Markowitz in 1952 as I recall, is a smooth convex one that ordinary software solves in moments. The quantum interest begins only when the problem is changed into a discrete one, with rules such as hold exactly K assets or trade in whole units, and written as a cost over bits.
+        Finance is one of the applications most often named for quantum optimisation, and portfolio selection is the usual example: choose how to split money across assets to balance expected return against risk. The classical form of the problem, from Harry Markowitz's paper of 1952, is a smooth convex one that ordinary software solves in moments. The quantum interest begins only when the problem is changed into a discrete one, with rules such as hold exactly K assets or trade in whole units, and written as a cost over bits.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
         The lab follows that change step by step on six invented assets. The first tab sets out the assets and shows how much risk mixing removes. The second chooses K assets and turns the rule into a penalty, finding the smallest weight that works. The third lets weights take whole units on a grid and compares the best grid answer with the best possible one. The fourth puts the grid problem on twelve qubits and shows what happens when the budget penalty is too small. Every search is exhaustive and classical, and every number is checked against an independent implementation.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        What it does not do is show an advantage, and it is not financial advice. The assets and their numbers are made up, nothing is run on a quantum computer, and for the convex version a classical solver is the right baseline. What the lab gives is the translation, which is the part a reader needs in order to judge a claim: how a question about money becomes a cost over bits, how large it gets, and how fragile the answer is to the inputs. The Ising and QUBO Lab covers the encoding in general, and the Max-Cut Lab does the same for a graph problem. Where I cite the literature I do so from memory and say so.
+        What it does not do is show an advantage, and it is not financial advice. The assets and their numbers are made up, nothing is run on a quantum computer, and for the convex version a classical solver is the right baseline. What the lab gives is the translation, which is the part a reader needs in order to judge a claim: how a question about money becomes a cost over bits, how large it gets, and how fragile the answer is to the inputs. The Ising and QUBO Lab covers the encoding in general, and the Max-Cut Lab does the same for a graph problem. Statements about the literature come from the nine sources listed at the foot of the page, each opened and checked.
       </p>
-      <p className="text-xs text-ink-soft mb-8">Reviewed {PORTFOLIO_REVIEWED}. Invented data, not a forecast and not advice. New to this? Tick assets A and B on the first tab, then open the second tab, set K to 3 and move the penalty across 0.003.</p>
+      <p className="text-xs text-ink-soft mb-8">Reviewed {PORTFOLIO_REVIEWED}. Invented data, not a forecast and not advice. New to this? Tick assets A and B on the first tab, then open the second tab, set K to 3 and move the penalty across 0.007.</p>
 
       <PortfolioLab />
 
@@ -117,11 +119,11 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The convex optimum agrees with SciPy's SLSQP routine to 1e-15 in cost at three risk levels.</li>
-            <li>Best subsets, smallest penalties and best grid costs agree with independent brute-force searches.</li>
-            <li>The twelve-qubit encoding agrees with a brute-force check of all 4,096 strings to 1e-14.</li>
+            <li>The convex optimum agrees with SciPy's SLSQP routine to better than 1e-16 in cost at three risk levels.</li>
+            <li>Best subsets, smallest penalties and best grid costs agree with independent brute-force searches, and each smallest penalty is tested at 99 and 101 percent of its value.</li>
+            <li>The twelve-qubit encoding agrees with a brute-force check of all 4,096 strings, to the precision of the bisection that finds the penalty.</li>
             <li>All assets, returns, volatilities and correlations are invented for teaching.</li>
-            <li>Statements about the literature and about solvers are cited from memory.</li>
+            <li>Statements about the literature and about solvers come from nine opened sources, listed below.</li>
             <li>No quantum hardware or simulation of one, no trading costs, no shorting, no estimation of inputs, no advice and no claim of advantage.</li>
           </ul>
         </div>
@@ -146,23 +148,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((c) => <li key={c}>{c}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. Costs are at q = 3 unless stated.</p>
-        <div className="space-y-6"><AssetTable /><SubsetTable /><GridTable /><EncodedTable /><SizeTable /><FrontierTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/portfolio-optimization-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from mean-variance to qubits</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first six follow the problem from mean and variance to a QUBO on twelve qubits, each with a table computed by the same code as the lab. The seventh asks what a fair quantum claim must show, the eighth reproduces the lab in Python, the ninth checks every table against an independent script, and the tenth says what the papers in the sources report. Costs are at q = 3 unless stated.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/portfolio-optimization-lab" tables={{ assets: <AssetTable />, subsets: <SubsetTable />, grid: <GridTable />, size: <SizeTable />, encoded: <EncodedTable />, frontier: <FrontierTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -198,8 +188,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

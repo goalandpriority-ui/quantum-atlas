@@ -4,11 +4,13 @@ import { MziTable, NsTable, CzTable, LossTable } from "@/components/PhotonicTabl
 import { guides, references, PHOTONIC_REVIEWED } from "@/lib/content/photonicGuides";
 import { nsGate, czPost, mziVisibility, allPhotonsSurvive } from "@/lib/quantum/photonic";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { InlineLabGuides, LabGuideContents } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Photonic Qubit Lab: interferometers, the nonlinear-sign gate, photon interference and loss",
   description:
-    "Explore photonic quantum computing: dual-rail qubits and Mach-Zehnder interferometers, the heralded nonlinear-sign gate of the KLM scheme, a post-selected controlled-Z gate that works one time in nine, how photon distinguishability and loss spoil gates, and the arithmetic of resources. Honest about what ideal-component models cannot show. 8 in-depth guides.",
+    "Explore photonic quantum computing: dual-rail qubits and Mach-Zehnder interferometers, the heralded nonlinear-sign gate of the KLM scheme, a post-selected controlled-Z gate that works one time in nine, how photon distinguishability and loss spoil gates, and the arithmetic of resources. Honest about what ideal-component models cannot show. A ten-part guide on the page, checked against a separate Fock-space simulation, with ten opened sources.",
   alternates: { canonical: "/photonic-lab" },
 };
 
@@ -95,7 +97,7 @@ export default function Page() {
         This lab lets you handle the main pieces. You can tune a Mach–Zehnder interferometer and see how an imperfect beam splitter costs contrast, run the nonlinear-sign gate of the Knill–Laflamme–Milburn scheme and see what component errors do to it, build a post-selected controlled-Z gate that works one time in nine and watch it fall apart as the photons become distinguishable, and do the arithmetic of loss and repeated attempts that decides how large a photonic circuit can be.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        What it cannot show is a machine. It assumes ideal sources and detectors, and it handles a few photons. Fusion-based architectures, error correction and the sampling experiments are described in the guides but not simulated. The lab quotes no device numbers, and for those you should use the hardware pages and the manufacturers&apos; own documents.
+        What it cannot show is a machine. It assumes ideal sources and detectors, and it handles a few photons. Fusion-based architectures, error correction and the sampling experiments are described in the guides but not simulated. The lab models no named device. The papers guide reports the numbers the sampling experiments and the fusion architecture give in their own abstracts, and for anything else you should use the hardware pages and the manufacturers&apos; own documents.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {PHOTONIC_REVIEWED}. New to this? Open the first tab and move a splitter away from 50:50, then go to the two-photon gate tab and lower the photon overlap while watching the fidelity and the success probability.</p>
 
@@ -122,7 +124,7 @@ export default function Page() {
             <li>Sources and detectors are ideal, with no dark counts and no multi-photon emission.</li>
             <li>The component-error angle for the nonlinear-sign gate is a simple stand-in and is not a model of a device.</li>
             <li>The loss tab assumes equal independent loss at each component.</li>
-            <li>The 1/16 for a controlled-Z from two NS gates, the one-half fusion success and the KLM overheads are cited from memory and are not simulated.</li>
+            <li>The 1/16 for a controlled-Z from two NS gates and the teleportation steps of KLM, and the one-half success of fusion, are taken from the papers listed below and are not simulated.</li>
             <li>No claim is made about the performance of any named device.</li>
           </ul>
         </div>
@@ -147,23 +149,20 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. All components are ideal except for the errors named in each caption.</p>
-        <div className="space-y-6"><MziTable /><NsTable /><CzTable /><LossTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/photonic-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The photonic qubit guide</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-6 leading-relaxed">What a photonic qubit is, beam splitters and the Mach–Zehnder qubit, two-photon interference and the one-in-nine controlled-Z gate, the nonlinear-sign gate of KLM, imperfect photons, loss and heralding, fusion and measurement-based computing, code you can run, a check of the lab and what the papers say. The tables are computed by the same code as the lab, and all components are ideal except for the errors named in each caption.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides
+          guides={guides}
+          labPath="/photonic-lab"
+          tables={{
+            mzi: <MziTable />,
+            ns: <NsTable />,
+            cz: <CzTable />,
+            loss: <LossTable />,
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -201,11 +200,7 @@ export default function Page() {
         <div className="space-y-4">{faq.map((f) => <div key={f.q}><h3 className="text-sm font-semibold text-ink mb-1">{f.q}</h3><p className="text-sm text-ink-muted leading-relaxed">{f.a}</p></div>)}</div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
-      </section>
+      <ReferenceList refs={references} />
     </div>
   );
 }
