@@ -574,6 +574,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Build a non-unitary operator such as a Hamiltonian from a weighted sum of unitaries with PREPARE and SELECT, then boost the success probability.",
         available: true,
       },
+      {
+        slug: "qubitization-and-hamiltonian-simulation",
+        title: "Qubitization and Hamiltonian Simulation",
+        summary: "Turn a block encoding into a walk whose eigenphases hold the energies, then simulate e^(−iHt) with close to optimal cost.",
+        available: true,
+      },
     ],
   },
   {

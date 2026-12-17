@@ -130,6 +130,7 @@ import { hiddenSubgroupProblemLesson } from "./lessons/hidden-subgroup-problem";
 import { discreteLogarithmsLesson } from "./lessons/discrete-logarithms-on-a-quantum-computer";
 import { quantumMonteCarloSpeedupsLesson } from "./lessons/quantum-monte-carlo-speedups";
 import { linearCombinationOfUnitariesLesson } from "./lessons/linear-combination-of-unitaries";
+import { qubitizationLesson } from "./lessons/qubitization-and-hamiltonian-simulation";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -263,6 +264,7 @@ export const lessons: Record<string, Lesson> = {
   "discrete-logarithms-on-a-quantum-computer": discreteLogarithmsLesson,
   "quantum-monte-carlo-speedups": quantumMonteCarloSpeedupsLesson,
   "linear-combination-of-unitaries": linearCombinationOfUnitariesLesson,
+  "qubitization-and-hamiltonian-simulation": qubitizationLesson,
 };
 
 function clip(text: string, max = 155): string {
