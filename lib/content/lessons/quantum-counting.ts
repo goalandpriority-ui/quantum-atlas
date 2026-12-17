@@ -36,6 +36,7 @@ export const quantumCountingLesson: Lesson = {
   next: [
     { slug: "quantum-amplitude-estimation-explained", title: "Quantum Amplitude Estimation Explained" },
     { slug: "fixed-point-quantum-search", title: "Fixed-Point Quantum Search" },
+    { slug: "quantum-monte-carlo-speedups", title: "Quantum Speed-Ups for Monte Carlo" },
   ],
   checkedOn: "December 16, 2026",
   refsNote:

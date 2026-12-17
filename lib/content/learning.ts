@@ -509,6 +509,18 @@ export const learningLevels: LearningLevel[] = [
         available: true,
       },
       {
+        slug: "hidden-subgroup-problem",
+        title: "The Hidden Subgroup Problem",
+        summary: "One framework behind Simon, period finding and discrete logs: coset states, Fourier sampling and the non-abelian cases.",
+        available: true,
+      },
+      {
+        slug: "discrete-logarithms-on-a-quantum-computer",
+        title: "Discrete Logarithms on a Quantum Computer",
+        summary: "Classical attacks worked by hand, Shor"s two-register algorithm run exactly for p = 17, and elliptic-curve resource estimates.",
+        available: true,
+      },
+      {
         slug: "grovers-algorithm",
         title: "Grover's Algorithm",
         summary: "A quadratic speedup for searching unsorted data.",
@@ -530,6 +542,12 @@ export const learningLevels: LearningLevel[] = [
         slug: "quantum-amplitude-estimation-explained",
         title: "Quantum Amplitude Estimation",
         summary: "Estimating a probability with quadratically fewer runs, with computed accuracy tables.",
+        available: true,
+      },
+      {
+        slug: "quantum-monte-carlo-speedups",
+        title: "Quantum Speed-Ups for Monte Carlo",
+        summary: "From σ/√M to about 1/M: loading a distribution, encoding a payoff, amplitude estimation variants and the honest costs.",
         available: true,
       },
       {
