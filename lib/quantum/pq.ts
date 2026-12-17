@@ -241,7 +241,7 @@ export function lamportForgeSim(k: number, d: number, trials: number, seed: numb
   return ok / trials;
 }
 
-/* ---------- size table (from memory of FIPS 203, 204, 205 and common classical sizes; checked by the reader) ---------- */
+/* ---------- size table (FIPS 203 Table 3, FIPS 204 size table, FIPS 205 Table 2; classical rows are raw sizes) ---------- */
 export type SizeRow = { name: string; kind: "kem" | "sig" | "classical"; pk: number; ct: number; note: string };
 export const SIZES: SizeRow[] = [
   { name: "X25519 (key exchange)", kind: "classical", pk: 32, ct: 32, note: "Broken by Shor's algorithm" },
