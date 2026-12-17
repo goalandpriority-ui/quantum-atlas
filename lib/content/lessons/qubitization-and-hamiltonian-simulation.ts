@@ -30,7 +30,7 @@ export const qubitizationLesson: Lesson = {
   ],
   next: [
     { slug: "quantum-singular-value-transformation", title: "Quantum Singular Value Transformation" },
-    { slug: "quantum-chemistry-introduction", title: "Quantum Chemistry: An Introduction" },
+    { slug: "quantum-chemistry-introduction", title: "Quantum Chemistry on a Quantum Computer: An Introduction with a Worked Toy Model" },
   ],
   checkedOn: "December 17, 2026",
   refsNote:
