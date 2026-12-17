@@ -76,7 +76,7 @@ compare, news. Index pages repeating child summaries are normal.
 | Dictionary terms | ~130 | 400 | Two-line definition, formula or diagram, one worked example, links to lessons and papers |
 | Algorithms | ~64 | ~130 (arXiv:2407.05178 typology as checklist) | Problem, best classical method, speed-up and assumptions, circuit sketch, what it does NOT give, papers |
 | Research paper summaries | ~101 | 300, landmark first | What it showed, what it did not, numbers, link. Only papers that can be opened |
-| People | 51 live (batches 1-4 merged by 16 Dec); +8 in people/batch-5, +8 in people/batch-6 | 100 | Role, main contribution, key papers, sources. Official biographies only. New rule: 5,000+ words, only opened sources (shown as "Sources we checked") |
+| People | 51 live (batches 1-4 merged by 16 Dec); +8 each in people/batch-5, batch-6 and batch-7 | 100 | Role, main contribution, key papers, sources. Official biographies only. New rule: 5,000+ words, only opened sources (shown as "Sources we checked") |
 | Companies | ~21 | 100 (best 100, not all 2,300) | Modality, products, public facts, dated sources, no investment advice |
 | Hardware / processors | ~21 | 100 | Qubit count, fidelities, topology, date, source; no number without a source |
 | Interactive labs and tools | 51 labs (8 Dec) | 50 | Runs in browser, same numbers as lessons, labelled as simulation, tested on a phone |
