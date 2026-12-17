@@ -4,11 +4,13 @@ import { RabiTable, RamseyTable, AmplifyTable, PulseTable } from "@/components/P
 import { guides, references, PULSE_REVIEWED } from "@/lib/content/pulseGuides";
 import { pulse, idealX, avgInfidelity, rabiP1, ramseyBest, amplifySigma, amplifyBestN, peakRate } from "@/lib/quantum/pulsecal";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Pulse Calibration Lab: Rabi, Ramsey, error amplification and pulse shape",
   description:
-    "Explore how a qubit gate is calibrated: Rabi oscillations and the pi pulse, Ramsey experiments for the qubit frequency and their best delay, error amplification by repeating a pulse, and how pulse shape changes sensitivity to detuning. Honest about the two-level model. 8 in-depth guides.",
+    "Explore how a qubit gate is calibrated: Rabi oscillations and the pi pulse, Ramsey experiments for the qubit frequency and their best delay, error amplification by repeating a pulse, and how pulse shape changes sensitivity to detuning. A ten-part guide on the page, checked against SciPy and Qiskit, with eight opened sources.",
   alternates: { canonical: "/pulse-calibration-lab" },
 };
 
@@ -23,7 +25,7 @@ const faq = [
   { q: "Why calibrate the frequency before the amplitude?", a: "Because a detuning lowers and shifts the Rabi maximum, so an amplitude read from the curve is biased." },
   { q: "How often must a qubit be recalibrated?", a: "It depends on how fast the parameters drift and how sensitive the gate is. The lab turns a drift rate into a time with the arithmetic in the drift guide, and it gives no device number." },
   { q: "Does the lab simulate a real device?", a: "No. It simulates an ideal two-level qubit with perfect pulses. It has no decay, no leakage to other levels, no pulse distortion and no crosstalk." },
-  { q: "How accurate is the engine?", a: "The pulse rotations match a step-by-step SciPy matrix exponential to about 1e-6 for shaped pulses and 1e-12 for the square pulse. The precision formulas match random sampling within the sampling error." },
+  { q: "How accurate is the engine?", a: "An independent Python script rebuilt every table with SciPy matrix exponentials and Qiskit's average gate fidelity. The gate errors agree to 1e-4 or better, and the precision formulas agree with a direct slope calculation to 3e-5 and with random sampling within the sampling error. No bug was found." },
   { q: "How does this relate to randomized benchmarking?", a: "Calibration tunes a gate. Randomized benchmarking measures the average error of a gate set over random sequences. They are used together, and benchmarking is the next lab of this series." },
 ];
 
@@ -145,23 +147,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. All spins are ideal, with square pulses, and the only noise is the quasi-static noise named in each caption.</p>
-        <div className="space-y-6"><RabiTable /><RamseyTable /><AmplifyTable /><PulseTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/pulse-calibration-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from a pulse to a calibrated gate</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first sets out what calibration is. The next three cover the Rabi, Ramsey and error-amplification experiments, the fifth the pulse shape, and the sixth and seventh how errors add up and how long a calibration lasts. The eighth reproduces the lab in Python, the ninth checks every table against an independent script, and the tenth says what the eight sources report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/pulse-calibration-lab" tables={{ rabi: <RabiTable />, ramsey: <RamseyTable />, amplify: <AmplifyTable />, pulse: <PulseTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -201,8 +191,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

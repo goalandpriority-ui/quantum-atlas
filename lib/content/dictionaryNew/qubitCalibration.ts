@@ -136,7 +136,7 @@ export const qubitCalibration: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Pulse Calibration Lab", href: "/pulse-calibration-lab" },
-    { label: "Drift and recalibration (guide)", href: "/pulse-calibration-lab/drift-and-recalibration" },
+    { label: "Drift and recalibration (guide)", href: "/pulse-calibration-lab#drift-and-recalibration" },
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
   ],
   sources: [

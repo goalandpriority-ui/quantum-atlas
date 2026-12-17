@@ -33,6 +33,7 @@ const nextConfig = {
       { source: "/lattice-problems-lab/:slug", destination: "/lattice-problems-lab", permanent: true },
       { source: "/max-cut-lab/:slug", destination: "/max-cut-lab", permanent: true },
       { source: "/post-quantum-crypto-lab/:slug", destination: "/post-quantum-crypto-lab", permanent: true },
+      { source: "/pulse-calibration-lab/:slug", destination: "/pulse-calibration-lab", permanent: true },
       { source: "/portfolio-optimization-lab/:slug", destination: "/portfolio-optimization-lab", permanent: true },
       { source: "/photonic-lab/:slug", destination: "/photonic-lab", permanent: true },
       { source: "/oracle-algorithms-lab/:slug", destination: "/oracle-algorithms-lab", permanent: true },
