@@ -35,6 +35,7 @@ const nextConfig = {
       { source: "/post-quantum-crypto-lab/:slug", destination: "/post-quantum-crypto-lab", permanent: true },
       { source: "/pulse-calibration-lab/:slug", destination: "/pulse-calibration-lab", permanent: true },
       { source: "/quantum-annealing-lab/:slug", destination: "/quantum-annealing-lab", permanent: true },
+      { source: "/quantum-channels-lab/:slug", destination: "/quantum-channels-lab", permanent: true },
       { source: "/portfolio-optimization-lab/:slug", destination: "/portfolio-optimization-lab", permanent: true },
       { source: "/photonic-lab/:slug", destination: "/photonic-lab", permanent: true },
       { source: "/oracle-algorithms-lab/:slug", destination: "/oracle-algorithms-lab", permanent: true },

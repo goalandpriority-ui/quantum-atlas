@@ -1,4 +1,6 @@
-export const CHANNELS_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const CHANNELS_REVIEWED = "17 December 2026";
 
 export type CSection = {
   h: string;
@@ -6,7 +8,7 @@ export type CSection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "summary" | "choi" | "repeat" | "compose";
 };
 
@@ -21,12 +23,14 @@ export type ChannelsGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "M. Nielsen and I. Chuang, Quantum Computation and Quantum Information, chapter 8", note: "Quantum operations, Kraus representation and the standard noise channels. Cited from memory." },
-  { label: "J. Preskill, Lecture Notes on Quantum Information and Computation, chapter 3", note: "Free lecture notes covering the operator-sum representation and the Choi isomorphism. Cited from memory." },
-  { label: "M.-D. Choi, “Completely positive linear maps on complex matrices” (1975)", note: "Origin of the Choi matrix test. Cited from memory." },
-  { label: "K. Kraus, States, Effects and Operations (1983)", note: "Origin of the operator-sum form. Cited from memory." },
-  { label: "M. Horodecki, P. Horodecki and R. Horodecki, “General teleportation channel, singlet fraction and quasi-distillation” (1999)", note: "Relates entanglement fidelity to average fidelity. Cited from memory." },
+export const references: Reference[] = [
+  { label: "Wikipedia, “Choi's theorem on completely positive maps”", url: "https://en.wikipedia.org/wiki/Choi%27s_theorem_on_completely_positive_maps", note: "Read the article. It states the theorem (a map is completely positive exactly when its Choi matrix is positive semidefinite), cites M.-D. Choi, “Completely positive linear maps on complex matrices,” Linear Algebra and its Applications 10, 285–290 (1975), and says that two sets of Kraus operators for the same map are related by a unitary matrix. I did not open Choi's paper itself." },
+  { label: "D. Salgado, J. L. Sánchez-Gómez and M. Ferrero, “A simple proof of the Jamiołkowski criterion for complete positivity of linear maps,” arXiv:math-ph/0406010", url: "https://arxiv.org/abs/math-ph/0406010", note: "Read the paper's statement of the theorem. Theorem III.1: a linear map is completely positive if and only if the matrix built from its action on the matrix units is positive semidefinite, which is the test the lab uses." },
+  { label: "P. Horodecki, M. Horodecki and R. Horodecki, “General teleportation channel, singlet fraction and quasi-distillation,” arXiv:quant-ph/9807091 (1998)", url: "https://arxiv.org/abs/quant-ph/9807091", note: "Read the abstract. It relates the best teleportation fidelity f to the best singlet fraction F in dimension d by f = (F d + 1)/(d + 1), using the correspondence between channels and bipartite states. This is the relation between average and entanglement fidelity used on this page." },
+  { label: "M. A. Nielsen, “A simple formula for the average gate fidelity of a quantum dynamical operation,” Physics Letters A (2002), DOI 10.1016/S0375-9601(02)01272-0, arXiv:quant-ph/0205035", url: "https://arxiv.org/abs/quant-ph/0205035", note: "Read the abstract. A formula for the average fidelity between a unitary gate and a general operation on a qudit, generalising a qubit formula, and a simpler proof of the Horodecki relation between average gate fidelity and entanglement fidelity." },
+  { label: "Qiskit 2.6 documentation, qiskit.quantum_info: average_gate_fidelity and process_fidelity", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info", note: "Read the entries. Average gate fidelity is given as (d F_pro + 1)/(d + 1), with the process fidelity defined through the normalised Choi matrices. The independent check on this page uses these functions." },
+  { label: "E. Magesan, J. M. Gambetta and J. Emerson, “Robust randomized benchmarking of quantum processes,” Physical Review Letters 106, 180504 (2011), DOI 10.1103/PhysRevLett.106.180504, arXiv:1009.3639", url: "https://arxiv.org/abs/1009.3639", note: "Read the abstract. Randomized benchmarking gives an efficient and reliable estimate of an average error rate for a set of gates, from models of how the observed fidelity decays, even when errors depend on time and on the gate." },
+  { label: "P. Krantz, M. Kjaergaard, F. Yan, T. P. Orlando, S. Gustavsson and W. D. Oliver, “A quantum engineer's guide to superconducting qubits,” Applied Physics Reviews (2019), DOI 10.1063/1.5089550, arXiv:1904.06560", url: "https://arxiv.org/abs/1904.06560", note: "Read section III.B. Equation 42 gives Γ2 = 1/T2 = Γ1/2 + Γφ in the Bloch–Redfield model, and section III.B.3 says T2 can never be larger than 2 T1, reached when there is no pure dephasing." },
 ];
 
 const DEMO = `import numpy as np
@@ -93,6 +97,217 @@ for n in range(1, 21):
     if n in (1, 5, 20):
         print("after", n, "applications: Bloch vector", np.round(bloch(rho), 4), "| formula x", round(0.9 ** (n / 2), 4), "z", round(1 - 0.9 ** n, 4))
 `;
+
+const CHECK_LAB = `import ts from "typescript";
+import fs from "fs";
+fs.mkdirSync("_chk", { recursive: true });
+for (const f of ["channels", "linalg", "density"]) {
+  let src = ts.transpileModule(fs.readFileSync(\`lib/quantum/\${f}.ts\`, "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  src = src.replace(/from "\\.\\/(\\w+)"/g, 'from "./$1.mjs"');
+  fs.writeFileSync(\`_chk/\${f}.mjs\`, src);
+}
+const C = await import(process.cwd() + "/_chk/channels.mjs");
+const D = await import(process.cwd() + "/_chk/density.mjs");
+fs.rmSync("_chk", { recursive: true });
+const CASES = [["bitflip", 0.2], ["phaseflip", 0.2], ["bitphaseflip", 0.2], ["depolarizing", 0.3], ["ampdamp", 0.4], ["phasedamp", 0.36], ["thermal", 0.5]];
+const lab = { summary: [], choi: [], repeat: [], compose: [], extra: {} };
+let maxFd = 0;
+for (const [id, p] of [...CASES, ["transpose", 0]]) {
+  const m = C.makeMap(id, p), { M, t } = C.blochMap(m), ev = C.choiEigenvalues(m), ax = C.semiAxes(M);
+  const row = { id, p, nK: m.kraus ? m.kraus.length : null, M, t, unital: C.isUnital(m), tp: C.isTracePreserving(m), cp: C.isCP(m), ev, ax, fB: C.avgFidelityBloch(M), fK: m.kraus ? C.avgFidelityKraus(m.kraus) : null };
+  if (row.fK !== null) maxFd = Math.max(maxFd, Math.abs(row.fB - row.fK));
+  lab.summary.push(row);
+  console.log(\`\${id} \${p} K=\${row.nK} diagM=\${[M[0][0], M[1][1], M[2][2]].map((x) => x.toFixed(4))} t=\${t.map((x) => x.toFixed(2))} unital=\${row.unital} tp=\${row.tp} cp=\${row.cp} ev=\${ev.map((x) => x.toFixed(4))} ax=\${ax.map((x) => x.toFixed(4))} fB=\${row.fB.toFixed(4)} fK=\${row.fK}\`);
+  if (m.kraus) { const fp = C.fixedPoint(M, t); console.log(\`   fixed point \${fp ? fp.map((x) => x.toFixed(4)) : "none"}\`); }
+}
+console.log("max |fB - fK|", maxFd);
+const am = C.makeMap("ampdamp", 0.1);
+for (const n of [0, 1, 2, 5, 10, 20, 50]) { const r = C.iterate(am, D.blochToRho(1, 0, 0), n), b = D.rhoToBloch(r); lab.repeat.push({ n, b, purity: D.purity(r) }); console.log(\`n=\${n} x=\${b[0].toFixed(4)} cf \${Math.pow(0.9, n / 2).toFixed(4)} z=\${b[2].toFixed(4)} cf \${(1 - Math.pow(0.9, n)).toFixed(4)} purity \${D.purity(r).toFixed(4)}\`); }
+const comps = [["bitflip", 0.1, "bitflip", 0.25, 0.1 * 0.75 + 0.25 * 0.9], ["ampdamp", 0.3, "ampdamp", 0.4, 1 - 0.7 * 0.6], ["phasedamp", 0.2, "phasedamp", 0.5, 1 - 0.8 * 0.5], ["depolarizing", 0.2, "depolarizing", 0.3, 1 - 0.8 * 0.7]];
+for (const [a, pa, b, pb, ps] of comps) {
+  const c = C.compose(C.makeMap(a, pa), C.makeMap(b, pb)), x = C.blochMap(c), y = C.blochMap(C.makeMap(a, ps)); let d = 0;
+  for (let i = 0; i < 3; i++) { d = Math.max(d, Math.abs(x.t[i] - y.t[i])); for (let j = 0; j < 3; j++) d = Math.max(d, Math.abs(x.M[i][j] - y.M[i][j])); }
+  lab.compose.push({ a, pa, b, pb, ps, nK: c.kraus.length, d }); console.log(\`compose \${a} \${pa} \${pb} single \${ps} K=\${c.kraus.length} d=\${d.toExponential(1)}\`);
+}
+const v = D.blochToRho(0.3, -0.4, 0.5);
+const bfAB = D.rhoToBloch(C.compose(C.makeMap("bitflip", 0.3), C.makeMap("ampdamp", 0.5)).act(v));
+const bfBA = D.rhoToBloch(C.compose(C.makeMap("ampdamp", 0.5), C.makeMap("bitflip", 0.3)).act(v));
+console.log("bit flip first", bfAB.map((x) => x.toFixed(4)), "amp first", bfBA.map((x) => x.toFixed(4)));
+const apA = D.rhoToBloch(C.compose(C.makeMap("ampdamp", 0.5), C.makeMap("phasedamp", 0.3)).act(v)), apB = D.rhoToBloch(C.compose(C.makeMap("phasedamp", 0.3), C.makeMap("ampdamp", 0.5)).act(v));
+console.log("amp/phase commute diff", Math.max(...apA.map((x, i) => Math.abs(x - apB[i]))));
+const dc = C.compose(C.makeMap("depolarizing", 0.2), C.makeMap("depolarizing", 0.3)); console.log("dep∘dep K", dc.kraus.length, "choi rank", C.choiEigenvalues(dc).filter((x) => x > 1e-9).length);
+const da = C.compose(C.makeMap("depolarizing", 0.2), C.makeMap("ampdamp", 0.4)); console.log("dep∘amp K", da.kraus.length, "tp", C.isTracePreserving(da), "cp", C.isCP(da));
+// thermal from several starts
+const th = C.makeMap("thermal", 0.5);
+for (const s of [[0, 0, 1], [0, 0, -1], [1, 0, 0], [0, 0, 0]]) { const b = D.rhoToBloch(C.iterate(th, D.blochToRho(...s), 60)); console.log("thermal from", s, "->", b.map((x) => x.toFixed(6))); }
+lab.extra = { bfAB, bfBA };
+fs.writeFileSync("lab.json", JSON.stringify(lab));`;
+
+const CHECK_LAB_OUT = `bitflip 0.2 K=2 diagM=1.0000,0.6000,0.6000 t=0.00,0.00,0.00 unital=true tp=true cp=true ev=1.6000,0.4000,0.0000,0.0000 ax=1.0000,0.6000,0.6000 fB=0.8667 fK=0.8666666666666666
+   fixed point none
+phaseflip 0.2 K=2 diagM=0.6000,0.6000,1.0000 t=0.00,0.00,0.00 unital=true tp=true cp=true ev=1.6000,0.4000,0.0000,0.0000 ax=1.0000,0.6000,0.6000 fB=0.8667 fK=0.8666666666666666
+   fixed point none
+bitphaseflip 0.2 K=2 diagM=0.6000,1.0000,0.6000 t=0.00,0.00,0.00 unital=true tp=true cp=true ev=1.6000,0.4000,0.0000,0.0000 ax=1.0000,0.6000,0.6000 fB=0.8667 fK=0.8666666666666666
+   fixed point none
+depolarizing 0.3 K=4 diagM=0.7000,0.7000,0.7000 t=0.00,0.00,0.00 unital=true tp=true cp=true ev=1.5500,0.1500,0.1500,0.1500 ax=0.7000,0.7000,0.7000 fB=0.8500 fK=0.85
+   fixed point 0.0000,0.0000,0.0000
+ampdamp 0.4 K=2 diagM=0.7746,0.7746,0.6000 t=0.00,0.00,0.40 unital=false tp=true cp=true ev=1.6000,0.4000,0.0000,0.0000 ax=0.7746,0.7746,0.6000 fB=0.8582 fK=0.8581988897471611
+   fixed point 0.0000,0.0000,1.0000
+phasedamp 0.36 K=2 diagM=0.8000,0.8000,1.0000 t=0.00,0.00,0.00 unital=true tp=true cp=true ev=1.8000,0.2000,0.0000,0.0000 ax=1.0000,0.8000,0.8000 fB=0.9333 fK=0.9333333333333332
+   fixed point none
+thermal 0.5 K=4 diagM=0.7071,0.7071,0.5000 t=0.00,0.00,0.30 unital=false tp=true cp=true ev=1.4728,0.4000,0.1000,0.0272 ax=0.7071,0.7071,0.5000 fB=0.8190 fK=0.8190355937288493
+   fixed point 0.0000,0.0000,0.6000
+transpose 0 K=null diagM=1.0000,-1.0000,1.0000 t=0.00,0.00,0.00 unital=true tp=true cp=false ev=1.0000,1.0000,1.0000,-1.0000 ax=1.0000,1.0000,1.0000 fB=0.6667 fK=null
+max |fB - fK| 1.1102230246251565e-16
+n=0 x=1.0000 cf 1.0000 z=0.0000 cf 0.0000 purity 1.0000
+n=1 x=0.9487 cf 0.9487 z=0.1000 cf 0.1000 purity 0.9550
+n=2 x=0.9000 cf 0.9000 z=0.1900 cf 0.1900 purity 0.9230
+n=5 x=0.7684 cf 0.7684 z=0.4095 cf 0.4095 purity 0.8791
+n=10 x=0.5905 cf 0.5905 z=0.6513 cf 0.6513 purity 0.8864
+n=20 x=0.3487 cf 0.3487 z=0.8784 cf 0.8784 purity 0.9466
+n=50 x=0.0718 cf 0.0718 z=0.9948 cf 0.9948 purity 0.9974
+compose bitflip 0.1 0.25 single 0.30000000000000004 K=4 d=4.4e-16
+compose ampdamp 0.3 0.4 single 0.5800000000000001 K=4 d=2.2e-16
+compose phasedamp 0.2 0.5 single 0.6 K=4 d=0.0e+0
+compose depolarizing 0.2 0.3 single 0.44000000000000006 K=16 d=2.2e-16
+bit flip first [ '0.2121', '-0.1131', '0.6000' ] amp first [ '0.2121', '-0.1131', '0.3000' ]
+amp/phase commute diff 0
+dep∘dep K 16 choi rank 4
+dep∘amp K 8 tp true cp true
+thermal from [ 0, 0, 1 ] -> [ '0.000000', '0.000000', '0.600000' ]
+thermal from [ 0, 0, -1 ] -> [ '0.000000', '0.000000', '0.600000' ]
+thermal from [ 1, 0, 0 ] -> [ '0.000000', '0.000000', '0.600000' ]
+thermal from [ 0, 0, 0 ] -> [ '0.000000', '0.000000', '0.600000' ]`;
+
+const CHECK_PY = `import json, sys
+import numpy as np
+from scipy.linalg import expm, polar
+from qiskit.quantum_info import Kraus, Choi, PTM, SuperOp, average_gate_fidelity, process_fidelity, Operator
+import qiskit
+print("numpy", np.__version__, "qiskit", qiskit.__version__)
+lab = json.load(open(sys.argv[1]))
+I = np.eye(2, dtype=complex); X = np.array([[0, 1], [1, 0]], complex); Y = np.array([[0, -1j], [1j, 0]]); Z = np.diag([1, -1]).astype(complex)
+s = np.sqrt
+def kraus(id, p):
+    if id == "bitflip": return [s(1-p)*I, s(p)*X]
+    if id == "phaseflip": return [s(1-p)*I, s(p)*Z]
+    if id == "bitphaseflip": return [s(1-p)*I, s(p)*Y]
+    if id == "depolarizing": return [s(1-3*p/4)*I] + [s(p/4)*P for P in (X, Y, Z)]
+    if id == "ampdamp": return [np.diag([1, s(1-p)]).astype(complex), np.array([[0, s(p)], [0, 0]], complex)]
+    if id == "phasedamp": return [np.diag([1, s(1-p)]).astype(complex), np.diag([0, s(p)]).astype(complex)]
+    if id == "thermal":
+        N = 0.2
+        return [s(1-N)*np.diag([1, s(1-p)]).astype(complex), s(1-N)*np.array([[0, s(p)], [0, 0]], complex), s(N)*np.diag([s(1-p), 1]).astype(complex), s(N)*np.array([[0, 0], [s(p), 0]], complex)]
+worst = {}
+def upd(k, v): worst[k] = max(worst.get(k, 0), float(v))
+for row in lab["summary"]:
+    id, p = row["id"], row["p"]
+    if id == "transpose":
+        # transpose as a SuperOp: vec column-stacking, transpose is the swap of indices
+        J = np.zeros((4, 4))
+        for i in range(2):
+            for j in range(2):
+                e = np.zeros((2, 2)); e[i, j] = 1
+                J[2*i:2*i+2, 2*j:2*j+2] = e.T
+        ev = np.sort(np.linalg.eigvalsh(J))[::-1]
+        upd("transpose ev", np.max(np.abs(ev - np.sort(row["ev"])[::-1])))
+        print("transpose: Choi eig", ev, "swap?", np.allclose(J, np.array([[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1]])))
+        continue
+    ks = kraus(id, p); ch = Kraus(ks)
+    R = PTM(ch).data.real  # rows/cols in order I, X, Y, Z
+    M, t = R[1:, 1:], R[1:, 0]
+    upd("M", np.max(np.abs(M - np.array(row["M"])))); upd("t", np.max(np.abs(t - np.array(row["t"]))))
+    cev = np.sort(np.linalg.eigvalsh(Choi(ch).data))[::-1]
+    upd("choi ev", np.max(np.abs(cev - np.sort(row["ev"])[::-1])))
+    ax = np.linalg.svd(M, compute_uv=False)
+    upd("semi-axes", np.max(np.abs(ax - np.array(row["ax"]))))
+    fa = average_gate_fidelity(ch); fe = process_fidelity(ch)
+    upd("avg fid vs Bloch", abs(fa - row["fB"])); upd("avg fid vs Kraus", abs(fa - row["fK"]))
+    upd("Favg=(2Fe+1)/3", abs(fa - (2*fe+1)/3))
+    upd("Fe=sum|TrK|^2/4", abs(fe - sum(abs(np.trace(k))**2 for k in ks)/4))
+    upd("tp", np.max(np.abs(sum(k.conj().T@k for k in ks) - I)))
+    unital = np.allclose(sum(k@k.conj().T for k in ks), I)
+    assert unital == row["unital"], id
+    assert ch.is_cptp(), id
+    # Monte Carlo average fidelity over Haar pure states
+    rng = np.random.default_rng(1)
+    v = rng.normal(size=(2000000, 2)) + 1j*rng.normal(size=(2000000, 2)); v /= np.linalg.norm(v, axis=1)[:, None]
+    F = sum(np.abs(np.einsum("ni,ij,nj->n", v.conj(), k, v))**2 for k in ks)
+    print(f"{id} {p}: Choi rank {np.sum(cev > 1e-9)}, Choi eig {np.round(cev, 4)}, semi-axes {np.round(ax, 4)}, t {np.round(t, 4)}, Favg {fa:.6f}, Fe {fe:.6f}, Monte Carlo Favg {F.mean():.5f} ± {F.std()/s(len(F)):.5f}")
+# repeat table
+ks = kraus("ampdamp", 0.1); rho = (I + X)/2
+for r in lab["repeat"]:
+    n = r["n"]; rr = rho.copy()
+    for _ in range(n): rr = sum(k@rr@k.conj().T for k in ks)
+    b = np.real([np.trace(rr@P) for P in (X, Y, Z)])
+    upd("repeat bloch", np.max(np.abs(b - np.array(r["b"])))); upd("repeat purity", abs(np.trace(rr@rr).real - r["purity"]))
+u = np.linspace(0, 1, 100001); P = (2 - u + u**2)/2
+print("purity min over u in [0,1]:", P.min(), "at u =", u[P.argmin()], "n =", np.log(u[P.argmin()])/np.log(0.9))
+for n in range(3, 9):
+    uu = 0.9**n; print("  n", n, "purity", round((2-uu+uu**2)/2, 4))
+# compose table via SuperOp
+for c in lab["compose"]:
+    A, B, S = Kraus(kraus(c["a"], c["pa"])), Kraus(kraus(c["b"], c["pb"])), Kraus(kraus(c["a"], c["ps"]))
+    d = np.max(np.abs(SuperOp(A.compose(B)).data - SuperOp(S).data))
+    upd("compose superop", d); print("compose", c["a"], c["pa"], c["pb"], "->", round(c["ps"], 4), "superop diff", d, "engine", c["d"])
+# order example
+def act(ks, r): return sum(k@r@k.conj().T for k in ks)
+def bl(r): return np.real([np.trace(r@P) for P in (X, Y, Z)])
+r0 = (I + 0.3*X - 0.4*Y + 0.5*Z)/2
+ab = bl(act(kraus("ampdamp", .5), act(kraus("bitflip", .3), r0))); ba = bl(act(kraus("bitflip", .3), act(kraus("ampdamp", .5), r0)))
+print("order: flip first", np.round(ab, 4), "amp first", np.round(ba, 4))
+upd("order", max(np.max(np.abs(ab - lab["extra"]["bfAB"])), np.max(np.abs(ba - lab["extra"]["bfBA"]))))
+# Kraus freedom: phase damping as a mixture of I and Z
+lam = 0.36; a = (1 - s(1 - lam))/2
+K = kraus("phasedamp", lam); Kp = [s(1-a)*I, s(a)*Z]
+print("phase damping vs I/Z mixture, superop diff", np.max(np.abs(SuperOp(Kraus(K)).data - SuperOp(Kraus(Kp)).data)), "alpha", a)
+# find U with K'_j = sum_i U_ji K_i by least squares, check unitarity
+A = np.array([k.flatten() for k in K]).T  # 4x2
+Ub = np.array([np.linalg.lstsq(A, kp.flatten(), rcond=None)[0] for kp in Kp])  # rows j
+print("U =", np.round(Ub, 4), "U U^dag - I:", np.max(np.abs(Ub@Ub.conj().T - np.eye(2))), "residual", max(np.max(np.abs((A@Ub[j]) - Kp[j].flatten())) for j in range(2)))
+# coherent vs incoherent error growth: over-rotation exp(-i eps X/2) vs depolarizing with the same average fidelity
+eps = 0.02
+Ue = expm(-1j*eps*X/2); fa1 = average_gate_fidelity(Operator(Ue))
+p = 2*(1 - fa1)  # depolarizing has Favg = 1 - p/2
+for G in (1, 10, 50, 100):
+    fc = average_gate_fidelity(Operator(np.linalg.matrix_power(Ue, G)))
+    fd = 1 - (1 - (1-p)**G)/2
+    print(f"G={G}: coherent error {1-fc:.6f}, depolarizing error {1-fd:.6f}, ratio {(1-fc)/(1-fd):.2f}")
+print("single-gate avg infidelity", 1 - fa1, "p", p)
+print("0.999^1000 =", 0.999**1000)
+print("WORST:", {k: f"{v:.1e}" for k, v in worst.items()})`;
+
+const CHECK_PY_OUT = `numpy 2.5.3 qiskit 2.6.3
+bitflip 0.2: Choi rank 2, Choi eig [ 1.6  0.4  0.  -0. ], semi-axes [1.  0.6 0.6], t [0. 0. 0.], Favg 0.866667, Fe 0.800000, Monte Carlo Favg 0.86665 ± 0.00004
+phaseflip 0.2: Choi rank 2, Choi eig [1.6 0.4 0.  0. ], semi-axes [1.  0.6 0.6], t [0. 0. 0.], Favg 0.866667, Fe 0.800000, Monte Carlo Favg 0.86676 ± 0.00004
+bitphaseflip 0.2: Choi rank 2, Choi eig [ 1.6  0.4  0.  -0. ], semi-axes [1.  0.6 0.6], t [0. 0. 0.], Favg 0.866667, Fe 0.800000, Monte Carlo Favg 0.86659 ± 0.00004
+depolarizing 0.3: Choi rank 4, Choi eig [1.55 0.15 0.15 0.15], semi-axes [0.7 0.7 0.7], t [0. 0. 0.], Favg 0.850000, Fe 0.775000, Monte Carlo Favg 0.85000 ± 0.00000
+ampdamp 0.4: Choi rank 2, Choi eig [1.6 0.4 0.  0. ], semi-axes [0.7746 0.7746 0.6   ], t [0.  0.  0.4], Favg 0.858199, Fe 0.787298, Monte Carlo Favg 0.85816 ± 0.00008
+phasedamp 0.36: Choi rank 2, Choi eig [1.8 0.2 0.  0. ], semi-axes [1.  0.8 0.8], t [0. 0. 0.], Favg 0.933333, Fe 0.900000, Monte Carlo Favg 0.93338 ± 0.00002
+thermal 0.5: Choi rank 4, Choi eig [1.4728 0.4    0.1    0.0272], semi-axes [0.7071 0.7071 0.5   ], t [0.  0.  0.3], Favg 0.819036, Fe 0.728553, Monte Carlo Favg 0.81899 ± 0.00007
+transpose: Choi eig [ 1.  1.  1. -1.] swap? True
+purity min over u in [0,1]: 0.875 at u = 0.5 n = 6.578813478960585
+  n 3 purity 0.9012
+  n 4 purity 0.8872
+  n 5 purity 0.8791
+  n 6 purity 0.8755
+  n 7 purity 0.8752
+  n 8 purity 0.8774
+compose bitflip 0.1 0.25 -> 0.3 superop diff 1.6653345369377348e-16 engine 4.440892098500626e-16
+compose ampdamp 0.3 0.4 -> 0.58 superop diff 1.6653345369377348e-16 engine 2.220446049250313e-16
+compose phasedamp 0.2 0.5 -> 0.6 superop diff 0.0 engine 0
+compose depolarizing 0.2 0.3 -> 0.44 superop diff 2.220446049250313e-16 engine 2.220446049250313e-16
+order: flip first [ 0.2121 -0.1131  0.6   ] amp first [ 0.2121 -0.1131  0.3   ]
+phase damping vs I/Z mixture, superop diff 1.1102230246251565e-16 alpha 0.09999999999999998
+U = [[ 0.9487+0.j  0.3162+0.j]
+ [ 0.3162+0.j -0.9487+0.j]] U U^dag - I: 8.881784197001252e-16 residual 5.551115123125783e-16
+G=1: coherent error 0.000067, depolarizing error 0.000067, ratio 1.00
+G=10: coherent error 0.006644, depolarizing error 0.000666, ratio 9.97
+G=50: coherent error 0.153233, depolarizing error 0.003322, ratio 46.12
+G=100: coherent error 0.472049, depolarizing error 0.006623, ratio 71.28
+single-gate avg infidelity 6.666444447400721e-05 p 0.00013332888894801442
+0.999^1000 = 0.36769542477096373
+WORST: {'M': '5.6e-17', 't': '5.6e-17', 'choi ev': '4.4e-16', 'semi-axes': '5.6e-17', 'avg fid vs Bloch': '1.1e-16', 'avg fid vs Kraus': '1.1e-16', 'Favg=(2Fe+1)/3': '0.0e+00', 'Fe=sum|TrK|^2/4': '1.1e-16', 'tp': '1.1e-16', 'transpose ev': '2.2e-16', 'repeat bloch': '0.0e+00', 'repeat purity': '0.0e+00', 'compose superop': '2.2e-16', 'order': '0.0e+00'}`;
 
 export const guides: ChannelsGuide[] = [
   {
@@ -176,7 +391,7 @@ export const guides: ChannelsGuide[] = [
       {
         h: "Not unique",
         p: [
-          "Different sets of Kraus operators can describe the same channel. Mixing the operators with a unitary matrix, K'_j = Σ_i U_ji K_i, gives another valid set that produces the same map. For example, phase damping can be written with the pair diag(1, √(1 − λ)) and diag(0, √λ), or with a mixture of the identity and Z, which is the same channel. As I recall, this is the full freedom: any two sets with the same channel are related this way. I state it from memory and did not test it in the lab.",
+          "Different sets of Kraus operators can describe the same channel. Mixing the operators with a unitary matrix, K'_j = Σ_i U_ji K_i, gives another valid set that produces the same map. For example, phase damping can be written with the pair diag(1, √(1 − λ)) and diag(0, √λ), or with a mixture of the identity and Z, which is the same channel. This is the whole freedom: the article on Choi's theorem in the sources says that any two sets of Kraus operators for the same map are related by such a unitary matrix of numbers, once the shorter set is padded with zero operators. The check guide tests the phase-damping example. With λ = 0.36, the pair √0.9 I and √0.1 Z gives the same channel to 10⁻¹⁶, and a least-squares fit finds the matrix U with rows (0.9487, 0.3162) and (0.3162, −0.9487), which is unitary to 10⁻¹⁵.",
           "The smallest number of operators needed equals the rank of the Choi matrix, as the next guide shows. For the depolarizing channel at p = 0.3 that is 4, and for amplitude damping 2.",
         ],
       },
@@ -209,7 +424,7 @@ export const guides: ChannelsGuide[] = [
         h: "Construction",
         p: [
           "The Choi matrix of a map E on a qubit is J = Σ_ij |i⟩⟨j| ⊗ E(|i⟩⟨j|), a 4 by 4 matrix. It is what comes out when E acts on the second half of the unnormalised entangled state |00⟩ + |11⟩. The lab computes it this way, by applying the map to the four matrix units and placing the outputs in blocks.",
-          "The Choi–Jamiołkowski correspondence says that E is completely positive exactly when J has no negative eigenvalue. This is the statement I use and it is the standard one, cited from memory. The trace of J equals 2 for a trace-preserving qubit map, which the lab confirms for every channel.",
+          "The Choi–Jamiołkowski correspondence says that E is completely positive exactly when J has no negative eigenvalue. This is Choi's theorem, from his 1975 paper in Linear Algebra and its Applications. The article on the theorem and the short proof by Salgado, Sánchez-Gómez and Ferrero, both in the sources, state it in this form. The trace of J equals 2 for a trace-preserving qubit map, which the lab confirms for every channel.",
         ],
         formula: ["J = Σ_ij |i⟩⟨j| ⊗ E(|i⟩⟨j|),        E is completely positive ⇔ all eigenvalues of J are ≥ 0"],
       },
@@ -278,7 +493,7 @@ export const guides: ChannelsGuide[] = [
       {
         h: "Average fidelity two ways",
         p: [
-          "The average of the fidelity between an input pure state and its output, over all pure inputs, is 1/2 + Tr(M)/6 for a qubit, since the average of (1 + r·Mr)/2 over the sphere uses the average of r_i r_j equal to δ_ij/3. From the operators it is (Σ|Tr K|² + 2)/6. The lab computes both for seven channels and they agree to eight decimals. For the bit flip at p = 0.2 both give 0.8667, for depolarizing at 0.3 both give 0.85 and for amplitude damping at 0.4 both give 0.8582. The first formula is my derivation, and the second is the standard one as I recall it. Their agreement is a check on both.",
+          "The average of the fidelity between an input pure state and its output, over all pure inputs, is 1/2 + Tr(M)/6 for a qubit, since the average of (1 + r·Mr)/2 over the sphere uses the average of r_i r_j equal to δ_ij/3. From the operators it is (Σ|Tr K|² + 2)/6. The lab computes both for seven channels and they agree to rounding error, about 10⁻¹⁶. For the bit flip at p = 0.2 both give 0.8667, for depolarizing at 0.3 both give 0.85 and for amplitude damping at 0.4 both give 0.8582. The first formula is my derivation. The second follows from the Horodecki relation in the sources, with the entanglement fidelity written as Σ|Tr K|²/4, and it is the qubit case of the formula Nielsen gives. Qiskit's average_gate_fidelity returns the same values, and a Monte Carlo average over two million random pure states agrees to within 10⁻⁴. Their agreement is a check on all of them.",
         ],
         formula: ["average fidelity = 1/2 + Tr(M)/6 = ( Σ_i |Tr K_i|² + 2 ) / 6"],
         table: "summary",
@@ -321,7 +536,7 @@ export const guides: ChannelsGuide[] = [
       {
         h: "Purity along the way",
         p: [
-          "The purity column is not monotonic. The state starts pure on the equator and mixes as its coherence decays while the population is still near half, down to 0.879 at n = 5, and then rises again to 0.997 at n = 50 as the state approaches |0⟩, which is pure. Decay to the ground state ends in a pure state, which is a feature of non-unital channels that a depolarizing channel does not share.",
+          "The purity column is not monotonic. The state starts pure on the equator and mixes as its coherence decays while the population is still near half, and then recovers as the state approaches |0⟩, which is pure. Writing u = 0.9ⁿ, the purity is (2 − u + u²)/2, which is lowest, exactly 0.875, when u = 1/2, between n = 6 and n = 7. The table's rows show 0.879 at n = 5, which is near that dip but not its bottom, and 0.997 at n = 50. Decay to the ground state ends in a pure state, which is a feature of non-unital channels that a depolarizing channel does not share.",
         ],
       },
       {
@@ -333,7 +548,7 @@ export const guides: ChannelsGuide[] = [
       {
         h: "Relation to T1 and T2",
         p: [
-          "If the decay is exponential in time t, as in the usual model, then 1 − γ = e^(−t/T1), so z relaxes with time constant T1. The transverse components shrink by √(1 − γ) from amplitude damping and by √(1 − λ) from phase damping, so their factor is √((1 − γ)(1 − λ)), and calling this e^(−t/T2) gives 1/T2 = 1/(2 T1) + 1/T_φ with the dephasing time T_φ defined through 1 − λ = e^(−2t/T_φ). This is the standard relation as I recall it, and the algebra above is my own. It implies T2 ≤ 2 T1. The existing Quantum Noise Lab and the later decoherence lab in this series cover the experiments.",
+          "If the decay is exponential in time t, as in the usual model, then 1 − γ = e^(−t/T1), so z relaxes with time constant T1. The transverse components shrink by √(1 − γ) from amplitude damping and by √(1 − λ) from phase damping, so their factor is √((1 − γ)(1 − λ)), and calling this e^(−t/T2) gives 1/T2 = 1/(2 T1) + 1/T_φ with the dephasing time T_φ defined through 1 − λ = e^(−2t/T_φ). The algebra above is my own. The same relation, written as Γ2 = Γ1/2 + Γφ for the rates, is equation 42 of the Krantz et al. review in the sources, which also says that T2 can never be larger than 2 T1. The existing Quantum Noise Lab and the later decoherence lab in this series cover the experiments.",
           "The thermal version in the lab has excited population N = 0.2. Its steady state has z = 1 − 2N = 0.6, and the lab’s iteration from several starting points converges to z = 0.6 for γ = 0.5.",
         ],
       },
@@ -430,7 +645,7 @@ export const guides: ChannelsGuide[] = [
       {
         h: "Entanglement fidelity",
         p: [
-          "The entanglement fidelity, the fidelity of the Choi state with the maximally entangled state, is Σ|Tr K_i|²/4 for a qubit. The two fidelities are related by F_avg = (2 F_e + 1)/3 for a qubit. This follows from the two formulas, since (Σ|Tr K|² + 2)/6 equals (2 · Σ|Tr K|²/4 + 1)/3. As I recall, the general relation for dimension d is F_avg = (d F_e + 1)/(d + 1).",
+          "The entanglement fidelity, the fidelity of the Choi state with the maximally entangled state, is Σ|Tr K_i|²/4 for a qubit. The two fidelities are related by F_avg = (2 F_e + 1)/3 for a qubit. This follows from the two formulas, since (Σ|Tr K|² + 2)/6 equals (2 · Σ|Tr K|²/4 + 1)/3. The general relation for dimension d is F_avg = (d F_e + 1)/(d + 1). It is the formula in the abstract of the Horodecki paper in the sources, written there for teleportation, and Qiskit's documentation gives the same formula for its average_gate_fidelity function. The Python check confirms the qubit case for all seven channels.",
           "Reports of gate fidelity should say which one is meant. The error of the entanglement fidelity is larger by a factor of 3/2 for a qubit than the error of the average fidelity.",
         ],
       },
@@ -438,7 +653,7 @@ export const guides: ChannelsGuide[] = [
         h: "What the number does not tell you",
         list: [
           "It averages over all inputs. A channel can be much worse on some states than on average.",
-          "It does not say whether the error is a coherent rotation or random noise. Coherent errors can add up faster over a circuit, since they are amplitudes rather than probabilities. I state this from the standard literature and do not simulate it here.",
+          "It does not say whether the error is a coherent rotation or random noise. Coherent errors can add up faster over a circuit, since they are amplitudes rather than probabilities. The check guide simulates this: a 0.02 radian over-rotation about X and a depolarizing channel with the same single-gate error, 6.7 × 10⁻⁵, end up with errors of 0.47 and 0.0066 after 100 repetitions.",
           "It does not include correlations between qubits or time-dependent noise.",
           "Worst-case error measures exist, such as the diamond norm, which I do not compute here.",
         ],
@@ -459,7 +674,7 @@ export const guides: ChannelsGuide[] = [
     faq: [
       { q: "Why is average fidelity above the entanglement fidelity?", a: "Because F_avg = (2 F_e + 1)/3 adds a positive offset. They agree at 1." },
       { q: "Is 99.9% a good gate?", a: "It is an error of 1 in 1,000. Whether it is good enough depends on the circuit length and the error correction used." },
-      { q: "Does randomized benchmarking give this?", a: "As I recall, it estimates an average error rate by fitting a decay, which is related to the average fidelity. See the dictionary entry." },
+      { q: "Does randomized benchmarking give this?", a: "It gives an average error rate for a set of gates, from how the observed fidelity decays, which is what the abstract of Magesan, Gambetta and Emerson in the sources says. The Randomized Benchmarking Lab covers it." },
     ],
     related: ["the-bloch-ball-picture-of-a-channel", "composing-channels-and-repeated-use", "run-a-channel-calculation-in-code"],
   },
@@ -474,7 +689,7 @@ export const guides: ChannelsGuide[] = [
         p: [
           "The program defines amplitude damping and depolarizing as lists of Kraus operators, applies a channel as Σ K ρ K†, finds the Bloch map by applying the channel to the maximally mixed state and the three Pauli directions, builds the Choi matrix from the matrix units, and iterates amplitude damping on |+⟩. It needs NumPy.",
         ],
-        code: DEMO,
+        code: [{ title: "channels_demo.py", code: DEMO, note: "Needs NumPy. Runs in well under a second." }],
         callout: "This script was run before publishing. Output: amplitude damping 0.4 has Choi eigenvalues 1.6, 0.4, 0, 0, semi-axes 0.7746, 0.7746, 0.6, shift (0, 0, 0.4) and average fidelity 0.8582; depolarizing 0.3 has eigenvalues 1.55, 0.15, 0.15, 0.15, semi-axes 0.7, 0.7, 0.7 and average fidelity 0.85; the transpose has Choi eigenvalues −1, 1, 1, 1; and repeated amplitude damping gives Bloch vectors (0.9487, 0, 0.1), (0.7684, 0, 0.4095) and (0.3487, 0, 0.8784) after 1, 5 and 20 applications, equal to the closed forms. All agree with the lab.",
       },
       {
@@ -502,7 +717,7 @@ export const guides: ChannelsGuide[] = [
     ],
     tryIt: [
       { label: "Lab: compare with the Kraus and Choi tab", href: "/quantum-channels-lab" },
-      { label: "Guide: The Choi matrix and complete positivity", href: "/quantum-channels-lab/the-choi-matrix-and-complete-positivity" },
+      { label: "Guide: The Choi matrix and complete positivity", href: "/quantum-channels-lab#the-choi-matrix-and-complete-positivity" },
     ],
     faq: [
       { q: "Why build the Bloch map from I/2?", a: "A map r → M r + t sends the centre to t, so the output for I/2 is the shift. The three Pauli directions then give the columns of M after subtracting it." },
@@ -510,5 +725,142 @@ export const guides: ChannelsGuide[] = [
       { q: "Is this simulating hardware?", a: "No. It applies exact maps to density matrices." },
     ],
     related: ["the-choi-matrix-and-complete-positivity", "channels-and-gate-errors", "kraus-operators-and-the-operator-sum"],
+  },
+  {
+    slug: "check-the-channels-lab",
+    title: "Checking every number against an independent script",
+    summary: "Two scripts, one that runs the lab's own engine and one that rebuilds every table with NumPy and Qiskit, what they agreed on, one sentence that was wrong, and two claims that were turned into tests.",
+    minutes: 10,
+    sections: [
+      {
+        h: "Why check, and how",
+        p: [
+          "Every number in this lab comes from a short TypeScript engine running in your browser. A Kraus operator placed in the wrong corner, a Choi block written transposed or a Bloch component read with the wrong sign would not crash anything. It would simply print a wrong table, and the text around it would repeat the error. So on 17 December 2026 I ran two scripts. The first, check_lab.mjs, compiles the lab's own engine with the TypeScript compiler, runs every channel the tables use, prints the results and saves them to a file called lab.json. The second, check_python.py, reads that file and rebuilds each number another way.",
+          "The second script shares as little as possible with the first. It writes its own Kraus operators in NumPy. It does not build a Bloch matrix by applying the channel to four states, as the engine does. It asks Qiskit for the Pauli transfer matrix of the channel, whose lower-right three by three block is M and whose first column below the top is the shift t. It takes the Choi matrix from Qiskit's Choi class, which orders the tensor factors differently from the lab, so only the eigenvalues can be compared, and that is all the lab claims. Average fidelity comes from Qiskit's average_gate_fidelity, entanglement fidelity from process_fidelity, and as a third route the script averages the fidelity directly over two million random pure states.",
+        ],
+        list: [
+          "Bloch matrices and shifts: all seven channels agree to 6 × 10⁻¹⁷.",
+          "Choi eigenvalues: all eight maps, the transpose included, agree to 4 × 10⁻¹⁶. The transpose's Choi matrix is exactly the swap operator.",
+          "Semi-axes: the singular values of M agree to 6 × 10⁻¹⁷.",
+          "Average fidelity: the Bloch formula, the Kraus formula and Qiskit agree to 10⁻¹⁶ for all seven channels.",
+          "Average and entanglement fidelity: F_avg = (2 F_e + 1)/3 holds exactly, and F_e = Σ|Tr K|²/4 to 10⁻¹⁶.",
+          "Repeated damping, composition and the order example: exact agreement, or 2 × 10⁻¹⁶ at worst.",
+        ],
+      },
+      {
+        h: "The tables, cell by cell",
+        p: [
+          "The summary table's diagonals, shifts and fidelities came out the same in both scripts for every channel. The flip channels each have one axis untouched and two shrunk to 0.6, depolarizing at 0.3 shrinks all three to 0.7, amplitude damping at 0.4 gives 0.7746, 0.7746 and 0.6 with a shift of 0.4, phase damping at 0.36 gives 0.8, 0.8 and 1, and thermal damping at γ = 0.5 with N = 0.2 gives 0.7071, 0.7071 and 0.5 with a shift of 0.3. Qiskit also confirmed that every one of the seven is completely positive and trace preserving, and that exactly the five the table marks as unital are unital.",
+          "The Choi table's eigenvalues match too, and they say something the guides had not spelled out. Phase damping at λ = 0.36 has eigenvalues 1.8 and 0.2, so like the flips it needs only two Kraus operators. Thermal damping has four non-zero eigenvalues, 1.4728, 0.4, 0.1 and 0.0272, so its four operators cannot be reduced. The composed depolarizing channel, built with 16 operators, has a Choi matrix of rank 4, which is the gap between a valid set and a minimal one that the composition guide describes.",
+          "The repeated-damping table was rebuilt by applying the two operators n times to the density matrix of |+⟩ in NumPy. Every Bloch component and every purity matches the engine exactly, and both match the closed forms x = 0.9^(n/2) and z = 1 − 0.9^n. The composition table was rebuilt by comparing superoperators, the 4 by 4 matrices Qiskit uses for a channel, rather than Bloch maps. The largest difference between a composed pair and the single channel from the rule is 2.2 × 10⁻¹⁶, again rounding error.",
+        ],
+      },
+      {
+        h: "The sentence that was wrong",
+        p: [
+          "The guide on amplitude and phase damping said that the purity of |+⟩ under repeated damping goes 'down to 0.879 at n = 5' and then rises. The number 0.879 is correct, it is the table's entry at n = 5, but the sentence read as if that were the lowest point. It is not. The table only samples n = 0, 1, 2, 5, 10, 20 and 50.",
+          "The exact answer takes one line. With u = 0.9ⁿ the Bloch vector has x² = u and z = 1 − u, and the purity of a qubit is (1 + x² + y² + z²)/2, so it equals (2 − u + u²)/2. That is smallest when u = 1/2, where it is exactly 0.875, and u = 1/2 falls at n = log(0.5)/log(0.9) ≈ 6.58. At whole steps the purity is 0.8791 at n = 5, 0.8755 at n = 6 and 0.8752 at n = 7, then 0.8774 at n = 8. The Python script prints all of these. The guide now gives the formula and the true minimum, and says that the table's 0.879 is near the dip but not its bottom.",
+        ],
+        callout: "No table changed. The fix is to one sentence, which now says what the numbers show.",
+      },
+      {
+        h: "Two claims turned into tests",
+        p: [
+          "Earlier versions of these guides made two statements without showing them. One was that different Kraus sets for the same channel are related by a unitary matrix. The script now tests the example the guide gives. Phase damping with λ = 0.36 can be written with diag(1, 0.8) and diag(0, 0.6), or as a mixture of doing nothing and applying Z, with operators √0.9 I and √0.1 Z, since 1 − 2 × 0.1 = 0.8. The two superoperators differ by 1.1 × 10⁻¹⁶. Solving for the matrix that turns the first pair into the second gives rows (0.9487, 0.3162) and (0.3162, −0.9487), and that matrix times its adjoint differs from the identity by 9 × 10⁻¹⁶. So the example obeys the general theorem, which the article on Choi's theorem in the sources states.",
+          "The other was that coherent errors grow faster than random ones over a circuit. The script compares a rotation by 0.02 radians about X with a depolarizing channel chosen to have the same average error for one gate, 6.7 × 10⁻⁵. After 10 repetitions the rotation's error is 0.0066 and the depolarizing channel's is 0.00067, ten times smaller. After 50 they are 0.153 and 0.0033, and after 100 they are 0.472 and 0.0066. The rotation's angles add, so its error grows roughly as the square of the number of gates, while the random error grows roughly in proportion to it. Two gates with the same average fidelity can therefore behave very differently in a long circuit, which is the point the gate-error guide makes.",
+        ],
+      },
+      {
+        h: "A note on the Monte Carlo check",
+        p: [
+          "The Monte Carlo average draws two million random pure states and averages the fidelity between each and its output. It agrees with the exact average fidelity to within 10⁻⁴ for every channel. The phase-flip and phase-damping values sit about two and a half standard errors from the exact ones. That is not a disagreement. All seven channels are averaged over the same random states, and those two channels depend only on the z component of the state, so one small excess of states near the poles shifts both together. The exact routes, the two formulas and Qiskit, agree to 10⁻¹⁶, so the Monte Carlo is a sanity check on the meaning of the formula, not the test that decides it.",
+        ],
+      },
+      {
+        h: "Run it yourself",
+        p: [
+          "Save the first script as check_lab.mjs in the root of a copy of the site's code, where the TypeScript compiler is installed, and run it with Node. It prints the lines shown and writes lab.json. Then run the second script with Python, giving it that file. It needs NumPy, SciPy and Qiskit and takes under a minute, most of it the Monte Carlo average.",
+        ],
+        code: [
+          { title: "check_lab.mjs", code: CHECK_LAB },
+          { title: "Output of check_lab.mjs, 17 December 2026", code: CHECK_LAB_OUT },
+          { title: "check_python.py", code: CHECK_PY },
+          { title: "Output of check_python.py, 17 December 2026", code: CHECK_PY_OUT, note: "The WORST line lists the largest difference found in each comparison. Qiskit's Choi eigenvalues can print as −0. where the exact value is zero; that is rounding." },
+        ],
+        callout: "Two independent routes agree on every table to rounding error. One sentence about purity was corrected, and two statements that had been given without evidence are now tested.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab, Kraus and Choi tab: compare the eigenvalues with the check", href: "/quantum-channels-lab" },
+      { label: "Guide: Run a channel calculation in code", href: "/quantum-channels-lab#run-a-channel-calculation-in-code" },
+    ],
+    faq: [
+      { q: "Why use the Pauli transfer matrix instead of rebuilding the Bloch map the same way?", a: "Because a shared method could share a mistake. The Pauli transfer matrix comes from Qiskit's own conversion of the Kraus operators, so agreement means two different calculations found the same map." },
+      { q: "Why compare only the Choi eigenvalues?", a: "Qiskit orders the two tensor factors the other way round from the lab, so the matrices look different. The eigenvalues do not depend on that order, and they are what the lab uses." },
+      { q: "Was any number in the tables wrong?", a: "No. One sentence implied a minimum that is not one, and it was rewritten." },
+      { q: "Do I need Qiskit to check the lab?", a: "For this script, yes. The short NumPy program in the previous guide reproduces the main numbers without it." },
+    ],
+    related: ["run-a-channel-calculation-in-code", "amplitude-and-phase-damping", "what-the-sources-say-about-channels"],
+  },
+  {
+    slug: "what-the-sources-say-about-channels",
+    title: "What the sources say",
+    summary: "Seven sources I opened for this lab, what each one says, how it connects to a number on the page, and what I did not open.",
+    minutes: 8,
+    sections: [
+      {
+        h: "How this list was made",
+        p: [
+          "Every source below was opened on 17 December 2026, and each summary stays within what I read there: an abstract, a theorem statement, a documentation entry or a numbered section. Where a source only cites an older work, I say so and do not describe the older work beyond the citation. The links in the sources list at the foot of the page go to the same pages.",
+        ],
+      },
+      {
+        h: "Complete positivity and the Choi matrix",
+        p: [
+          "The article on Choi's theorem states the result the whole lab leans on: for a linear map between matrix algebras, being completely positive is equivalent to its Choi matrix being positive semidefinite. It cites the original, M.-D. Choi, 'Completely positive linear maps on complex matrices', Linear Algebra and its Applications 10, pages 285 to 290, 1975. I did not open that paper. The same article says that Kraus operators need not be unique and that two sets for the same map are related by a unitary matrix of numbers, which is the freedom the Kraus guide describes and the check guide tests on phase damping.",
+          "The short paper by Salgado, Sánchez-Gómez and Ferrero gives a direct proof. Its Theorem III.1 builds a matrix from the map's action on the matrix units E_ij, exactly as the lab builds J, and says the map is completely positive if and only if that matrix is positive semidefinite. In the lab this is the Completely positive column of the Choi table, and it is why the transpose, with eigenvalue −1, is marked no.",
+        ],
+      },
+      {
+        h: "Average fidelity and entanglement fidelity",
+        p: [
+          "The Horodecki paper is about teleportation, but its main formula is the one this lab needs. Its abstract relates the best fidelity f of a teleportation scheme to the best singlet fraction F, the overlap with a maximally entangled state, by f = (F d + 1)/(d + 1) in dimension d. The paper reaches this through the correspondence between channels and bipartite states, which is the Choi correspondence again. Read for a channel, f is the average fidelity and F the entanglement fidelity, and with d = 2 the formula is F_avg = (2 F_e + 1)/3, the relation the gate-error guide uses.",
+          "Nielsen's paper gives a simple formula for the average fidelity of an operation on a qudit compared with a unitary gate, generalising a qubit formula, and a simpler proof of the Horodecki relation. The formula (Σ|Tr K|² + 2)/6 on this page is the qubit case of that relation combined with F_e = Σ|Tr K|²/4.",
+          "Qiskit's documentation for average_gate_fidelity gives the same relation, (d F_pro + 1)/(d + 1), with the process fidelity defined from the normalised Choi matrices. That is the function the independent check calls, and for all seven channels it returns the lab's values to 10⁻¹⁶.",
+        ],
+      },
+      {
+        h: "Randomized benchmarking",
+        p: [
+          "The paper by Magesan, Gambetta and Emerson presents a randomized benchmarking protocol and proves that it gives an efficient and reliable estimate of an average error rate for a set of gates, from models of how the observed fidelity decays, even when the errors depend on time and on which gate is applied. That is why the gate-error guide connects benchmarking to average fidelity, and why a single benchmarking number shares the limits of the average: it says nothing about worst-case inputs or about whether the error is coherent.",
+        ],
+      },
+      {
+        h: "T1, T2 and dephasing",
+        p: [
+          "The review by Krantz and co-authors, in section III.B, gives the transverse relaxation rate as Γ2 = 1/T2 = Γ1/2 + Γφ, its equation 42, in the Bloch–Redfield model, and in section III.B.3 says that T2 can never be larger than 2 T1, the limit reached when there is no pure dephasing. The damping guide derives the same relation from the two Kraus channels by writing 1 − γ = e^(−t/T1) and 1 − λ = e^(−2t/T_φ), so the review and the algebra agree. The review is about superconducting qubits, but the relation itself only uses the decay model.",
+        ],
+      },
+      {
+        h: "What I did not open",
+        list: [
+          "Choi's 1975 paper and Kraus's 1983 book, the original sources for the Choi test and the operator-sum form. They are cited through the article and the paper above.",
+          "Textbook chapters on quantum operations and the free lecture notes that earlier versions of this page named. I could not open the lecture notes from their official page this time, so they are no longer listed.",
+          "Work on the diamond norm and other worst-case error measures, which the gate-error guide mentions and does not compute.",
+          "The full text of the papers. The summaries stay within the abstracts and the sections named.",
+        ],
+        callout: "The Choi test, the Kraus freedom, the fidelity relation, the benchmarking connection and the T2 bound each come from a source opened for this page, and each is also checked numerically where the lab can check it.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab, Kraus and Choi tab: the transpose and its −1", href: "/quantum-channels-lab" },
+      { label: "Guide: Channels and gate errors", href: "/quantum-channels-lab#channels-and-gate-errors" },
+    ],
+    faq: [
+      { q: "Which source should I read first?", a: "The article on Choi's theorem for the central result, then Nielsen's short paper for the fidelity formulas." },
+      { q: "Is a Wikipedia article a good source here?", a: "For the statement of a well-known theorem and the citation of the original, yes. It is listed with that limit, and the Salgado et al. paper gives the same statement with a proof." },
+      { q: "Why did the lecture notes disappear from the list?", a: "Because the rule for this page is to list only what I opened, and I could not reach their official page." },
+    ],
+    related: ["the-choi-matrix-and-complete-positivity", "channels-and-gate-errors", "check-the-channels-lab"],
   },
 ];
