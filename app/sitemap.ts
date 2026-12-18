@@ -29,7 +29,6 @@ import { allLabs } from "@/lib/content/labsRegistry";
 import { guides as lab_blochGuides } from "@/lib/content/blochGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
-import { guides as lab_gameGuides } from "@/lib/content/gameGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
 import { guides as lab_metrologyGuides } from "@/lib/content/metrologyGuides";
 import { guides as lab_qkernelGuides } from "@/lib/content/qkernelGuides";
@@ -51,7 +50,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
   "/quantum-circuit-converter": lab_converterGuides,
-  "/quantum-game-theory-lab": lab_gameGuides,
   "/quantum-kernel-lab": lab_qkernelGuides,
   "/quantum-metrology-lab": lab_metrologyGuides,
   "/quantum-random-number-lab": lab_qrngGuides,

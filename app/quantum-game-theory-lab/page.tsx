@@ -4,11 +4,13 @@ import { ClassicalTable, PayoffTable, EquilibriumTable, NoiseTable } from "@/com
 import { guides, references, GAME_REVIEWED } from "@/lib/content/gameGuides";
 import { GAMES, pureNash, mixedNash, STRAT, quantumPay, strategyGrid, bestGain, thresholdDD, thresholdGamma } from "@/lib/quantum/gametheory";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Game Theory Lab: the entangled Prisoner's Dilemma, equilibria and noise",
   description:
-    "Explore classical two-by-two games with exact pure and mixed equilibria, then the Eisert-Wilkens-Lewenstein quantum Prisoner's Dilemma: the payoffs of each pair of moves, where Defect and Defect stops being an equilibrium, where Q and Q starts, and what simple noise does. Honest about what the new equilibrium does and does not show. 8 in-depth guides.",
+    "Explore classical two-by-two games with exact pure and mixed equilibria, then the Eisert-Wilkens-Lewenstein quantum Prisoner's Dilemma: the payoffs of each pair of moves, where Defect and Defect stops being an equilibrium, where Q and Q starts, and what simple noise does. Honest about what the new equilibrium does and does not show. A ten-part guide on the page, checked against NumPy, SciPy and Qiskit, with eight opened sources.",
   alternates: { canonical: "/quantum-game-theory-lab" },
 };
 
@@ -19,12 +21,12 @@ const faq = [
   { q: "What does the quantum version change?", a: "Each player controls one qubit, a referee entangles the qubits before the moves and disentangles them after, and the players have a larger family of moves." },
   { q: "What is Q?", a: "A one-qubit move with no classical counterpart. At maximal entanglement Q against Q gives mutual cooperation, and Q against Defect beats Defect." },
   { q: "Does the quantum version solve the dilemma?", a: "Not the original one. It defines a game with different rules, in which the cooperative outcome is an equilibrium when the entanglement is strong enough." },
-  { q: "How strong must the entanglement be?", a: "In the lab, about 0.685 radians on a scale from 0 to 1.571. Below 0.464, Defect against Defect remains an equilibrium. Between the two values neither tested pair is stable." },
-  { q: "Could a classical game give the same equilibrium?", a: "A classical three-action game with the lab's payoff table at maximal entanglement does, as the guides show. Papers in the literature make similar points, which I cite from memory." },
+  { q: "How strong must the entanglement be?", a: "In the lab, about 0.685 radians on a scale from 0 to 1.571. Below 0.464, Defect against Defect remains an equilibrium. Between the two values neither symmetric pair is stable, and the equilibria are the unfair pairs in which one player plays Q and the other defects." },
+  { q: "Could a classical game give the same equilibrium?", a: "A classical three-action game with the lab's payoff table at maximal entanglement does, as the guide shows. van Enk and Pike made this argument in 2002, and Benjamin and Hayden showed that with every one-qubit move allowed, Q against Q is not an equilibrium at all." },
   { q: "Does noise destroy the equilibrium?", a: "In the lab's simple noise model it does not, because every deviation gain is scaled by one minus the noise. Other noise models could differ and the lab does not test them." },
-  { q: "Has this been done on real hardware?", a: "As I recall, small experiments on two qubits have been reported. I cite this from memory and the lab does not use hardware." },
+  { q: "Has this been done on real hardware?", a: "Yes. Du and coauthors ran it in 2002 on a two-qubit NMR quantum computer and report agreement with theory to within 8 percent. The lab itself does not use hardware." },
   { q: "Is there a practical use?", a: "I do not know of an established one. It is a conceptual study of how rules and resources shape stable outcomes." },
-  { q: "How were the results checked?", a: "Against an independent NumPy and SciPy calculation using a matrix exponential, with agreement to 1.3e-15, and the equilibrium thresholds to sixteen digits." },
+  { q: "How were the results checked?", a: "Against an independent NumPy and SciPy calculation using a matrix exponential and a Qiskit circuit, with payoffs agreeing to 2.7e-15, and the thresholds agreeing with their closed forms to about 1e-10. The ninth part of the guide prints both scripts and their output." },
 ];
 
 const terms: [string, string][] = [
@@ -92,13 +94,13 @@ export default function Page() {
       <nav className="text-xs text-ink-soft mb-4"><Link href="/tools" className="hover:underline">Tools</Link> / Quantum Game Theory Lab</nav>
       <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">Quantum Game Theory Lab</h1>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        Game theory asks what happens when several players each choose an action and the result for each depends on all the choices. Its best-known example, the Prisoner's Dilemma, has a stable outcome that both players prefer to avoid. In 1999, as I recall, Eisert, Wilkens and Lewenstein proposed a quantum version in which each player controls a qubit, a referee entangles the two qubits, and the dilemma appears to dissolve. The idea has attracted a great deal of attention and a good deal of argument, which makes it a good subject for a lab that computes everything it states.
+        Game theory asks what happens when several players each choose an action and the result for each depends on all the choices. Its best-known example, the Prisoner's Dilemma, has a stable outcome that both players prefer to avoid. In 1999 Eisert, Wilkens and Lewenstein proposed a quantum version in which each player controls a qubit, a referee entangles the two qubits, and the dilemma appears to dissolve. The idea has attracted a great deal of attention and a good deal of argument, which makes it a good subject for a lab that computes everything it states.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
         The first tab works through four classical two-by-two games and finds their pure and mixed equilibria exactly. The second plays the quantum Prisoner's Dilemma: choose the entanglement and each player's move, and read the chance of each outcome and the payoffs. The third asks, for each entanglement, whether a player could gain by deviating, and finds the two values at which the stable outcome changes. The fourth adds a simple noise model. Every number is checked against an independent calculation that builds the entangling gate from a matrix exponential.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        What the lab does not do is claim that quantum mechanics solves the dilemma. The new equilibrium belongs to a different game, with a larger family of moves and a referee, and the guides show a classical three-action table with the same equilibrium. The lab is not a model of real prisoners, firms or countries, and it makes no claim of a practical use. Where I cite the literature I do so from memory and say so. The Max-Cut and Ising Labs treat optimisation, and the Quantum Noise Lab treats the kinds of noise that the last tab simplifies.
+        What the lab does not do is claim that quantum mechanics solves the dilemma. The new equilibrium belongs to a different game, with a larger family of moves and a referee, and the guides show a classical three-action table with the same equilibrium. The lab is not a model of real prisoners, firms or countries, and it makes no claim of a practical use. Every source cited was opened and read, and the last part of the guide says what each one reports. The Max-Cut and Ising Labs treat optimisation, and the Quantum Noise Lab treats the kinds of noise that the last tab simplifies.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {GAME_REVIEWED}. New to this? On the second tab set the entanglement to 1.57 and both players to Q, then change Bob to Defect and watch the payoffs.</p>
 
@@ -113,16 +115,16 @@ export default function Page() {
             <li>Set the entanglement to 1.57. Q against Q still pays 3 each. Now make Bob play Defect: Alice gets 5.</li>
             <li>Equilibria tab: slide the entanglement from 0 to 1.57 and watch the two gains cross. Note the two thresholds below the table.</li>
             <li>Noise tab: set the noise to 0.3 and see the Q against Q payoff drop to 2.775 while the best gain stays zero.</li>
-            <li>Read what the quantum advantage really is in the fifth guide.</li>
+            <li>Read what the quantum advantage really is in the fifth part of the guide below.</li>
           </ol>
         </div>
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>Classical equilibria, pure and mixed, are found exactly and match the textbook values I recall.</li>
-            <li>The quantum game agrees with an independent matrix-exponential calculation to 1.3e-15.</li>
+            <li>Classical equilibria, pure and mixed, are found exactly and agree with an independent calculation in exact fractions.</li>
+            <li>The quantum game agrees with an independent matrix-exponential calculation and a Qiskit circuit to 2.7e-15 for 36 random pairs of moves.</li>
             <li>The two equilibrium thresholds are found by bisection on a grid of 628 moves and do not change when the grid is refined.</li>
-            <li>The lower threshold equals the arcsine of the square root of one fifth, which I recall from the original paper. The upper matches the arcsine of the square root of two fifths to nine digits, a pattern I noticed and did not derive.</li>
+            <li>The two thresholds equal the arcsine of the square root of one fifth and of two fifths, as Du and coauthors state. Both follow from two payoffs, and the guide derives them.</li>
             <li>Equilibria are tested within a two-angle family of moves, and only for symmetric pairs.</li>
             <li>One simple noise model, no hardware, no claim about real decisions, and no claim that the result needs quantum mechanics.</li>
           </ul>
@@ -148,23 +150,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((c) => <li key={c}>{c}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it.</p>
-        <div className="space-y-6"><ClassicalTable /><PayoffTable /><EquilibriumTable /><NoiseTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-game-theory-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from payoff tables to entangled players</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first two cover classical games, dominant strategies and mixed equilibria. The third builds the quantum Prisoner's Dilemma and works three outcomes by hand, and the fourth follows the stable outcomes as the entanglement grows. The fifth asks what the new equilibrium really shows, the sixth adds noise and finite measurements, and the seventh sets out the limits. The eighth reproduces the lab in Python, the ninth checks every number against NumPy, SciPy and Qiskit, and the tenth says what the eight sources report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-game-theory-lab" tables={{ classical: <ClassicalTable />, payoff: <PayoffTable />, equilibria: <EquilibriumTable />, noise: <NoiseTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -200,8 +190,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
