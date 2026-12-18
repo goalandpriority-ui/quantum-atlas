@@ -3,11 +3,13 @@ import MetrologyLab from "@/components/MetrologyLab";
 import { FisherTable, NoiseTable, RunsTable, SqueezeTable } from "@/components/MetrologyTables";
 import { guides, references, METRO_REVIEWED } from "@/lib/content/metrologyGuides";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Metrology Lab: Fisher information, GHZ states, dephasing and spin squeezing",
   description:
-    "Compare separate qubits with GHZ states, see how dephasing limits the Heisenberg scaling, estimate a phase from repeated runs and squeeze a spin ensemble. Exact small simulations with reference tables. 8 in-depth guides.",
+    "Compare separate qubits with GHZ states, see how dephasing limits the Heisenberg scaling, estimate a phase from repeated runs and squeeze a spin ensemble. Exact small simulations with reference tables. A ten-part guide on the page, checked against Qiskit and SciPy, with eight opened sources.",
   alternates: { canonical: "/quantum-metrology-lab" },
 };
 
@@ -34,23 +36,11 @@ export default function Page() {
 
       <MetrologyLab />
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6"><FisherTable /><NoiseTable /><RunsTable /><SqueezeTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">{guides.length === 8 ? "Eight guides" : `${guides.length} guides`}</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-metrology-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from the standard quantum limit to squeezed spins</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first three explain the two limits, the Fisher information and how a GHZ state is read out. The fourth adds dephasing and finds where entanglement stops paying, and the fifth turns single runs into an estimate. The sixth squeezes a spin ensemble, the seventh separates sensors in use from the promise, and the eighth runs a short program. The ninth checks every number against Qiskit, NumPy and SciPy, and the tenth says what each source reports. The four tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-metrology-lab" tables={{ fisher: <FisherTable />, noise: <NoiseTable />, runs: <RunsTable />, squeeze: <SqueezeTable /> }} />
       </section>
 
       <section className="mt-10 rounded-2xl border border-line bg-surface p-6">
@@ -74,8 +64,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
