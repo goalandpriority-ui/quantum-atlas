@@ -4,11 +4,13 @@ import { GramTable, AccuracyTable, ShotTable, ConcTable } from "@/components/QKT
 import { guides, references, QK_REVIEWED } from "@/lib/content/qkernelGuides";
 import { kernelValue, angleKernelClosed } from "@/lib/quantum/qkernel";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Kernel Lab: feature maps, kernel classification, shot noise and concentration",
   description:
-    "Explore quantum kernel methods: the angle-encoding and ZZ feature maps, Gram matrices, kernel ridge classification against a tuned RBF baseline, shot noise and regularisation, and exponential concentration. Exact simulation, honest comparisons. 8 in-depth guides.",
+    "Explore quantum kernel methods: the angle-encoding and ZZ feature maps, Gram matrices, kernel ridge classification against a tuned RBF baseline, shot noise and regularisation, and exponential concentration. Exact simulation, honest comparisons. A ten-part guide on the page, checked against Qiskit and scikit-learn, with eight opened sources.",
   alternates: { canonical: "/quantum-kernel-lab" },
 };
 
@@ -22,9 +24,9 @@ const faq = [
   { q: "What is exponential concentration?", a: "For random inputs and many qubits, kernel values shrink toward a multiple of 2^(−n) and vary less and less, so a classifier cannot tell inputs apart without exponentially many shots." },
   { q: "Is the quantum kernel hard to compute classically?", a: "Not at the sizes in the lab. Two qubits need four amplitudes. The claim of hardness is about wide maps, which are also the ones prone to concentration." },
   { q: "Is the lab a hardware simulation?", a: "No. It simulates ideal feature states exactly. Shot noise is modelled by binomial sampling, and gate and readout errors are not modelled." },
-  { q: "Were the numbers checked?", a: "Yes. Gram matrix entries and a three-qubit value match an independent NumPy implementation, and the angle-encoding kernel matches its closed form." },
+  { q: "Were the numbers checked?", a: "Yes. The ZZ kernel matches Qiskit's own zz_feature_map circuit to 3.8e-15, the accuracy table matches scikit-learn's KernelRidge in all 36 entries, and the angle-encoding kernel matches its closed form. The ninth part of the guide prints both scripts and their output." },
   { q: "Is the RBF baseline fair?", a: "It is a tuned RBF family with five widths, chosen on the test data, which is generous to the classical side. It is still one family, so it does not cover all classical methods." },
-  { q: "Where can I read the original work?", a: "The sources list gives the original ZZ feature map paper, the 'power of data' paper and the concentration paper, all cited from memory." },
+  { q: "Where can I read the original work?", a: "The sources list gives the 2019 experiment that introduced the ZZ-type map, the kernel view of quantum models, the power-of-data paper, a provable speed-up, the concentration paper and the bandwidth paper, all opened and summarised in the last part of the guide." },
 ];
 
 const terms: [string, string][] = [
@@ -46,7 +48,7 @@ const myths: [string, string][] = [
   ["Hard to simulate classically means useful for learning.", "A map close to random is hard to simulate and also concentrates, so its kernel values stop carrying information."],
   ["The kernel value is just read off a quantum computer.", "Each value is estimated from many shots, and a training set needs the whole table of them."],
   ["Noise only slightly lowers accuracy.", "With a small regularisation the lab's accuracy falls to about chance at every shot count up to 10,000."],
-  ["Hardware demonstrations prove an advantage.", "As I recall, early demonstrations used two qubits, which a laptop simulates exactly."],
+  ["Hardware demonstrations prove an advantage.", "The 2019 experiment that introduced the ZZ-type map used two qubits, which a laptop simulates exactly, and its authors only conjectured that wider versions are hard to simulate."],
 ];
 
 export default function Page() {
@@ -76,7 +78,7 @@ export default function Page() {
         Quantum kernel methods use a quantum computer to measure how similar two data points are, then hand those similarities to an ordinary learning algorithm. The idea is clean and the claims around it are often not. This lab simulates two feature maps exactly, trains a classifier with them, and compares the result with a tuned classical kernel, so you can see where the quantum kernel helps and where it clearly does not.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        Four tabs follow the story. First the similarity picture of a feature map. Then classification on four datasets, three standard and one engineered. Then what finite shots do to a Gram matrix, and finally how kernel values concentrate as the number of qubits grows. Every number comes from code that you can read in the guides.
+        Four tabs follow the story. First the similarity picture of a feature map. Then classification on four datasets, three standard and one engineered. Then what finite shots do to a Gram matrix, and finally how kernel values concentrate as the number of qubits grows. Every number comes from code that you can read in the guide below.
       </p>
       <p className="text-xs text-ink-soft mb-8">Reviewed {QK_REVIEWED}. New to this? Open the second tab, try the two-rings dataset, then the engineered one, and compare the quantum and RBF accuracies.</p>
 
@@ -91,15 +93,15 @@ export default function Page() {
             <li>Same tab, engineered dataset, two repetitions: the ZZ kernel is ahead, because the labels came from its own states.</li>
             <li>Shot noise tab: run at λ = 0.01 and see accuracy near chance, then at λ = 0.5.</li>
             <li>Concentration tab: run 2 to 10 qubits and watch the kernel values shrink toward 2^(−n).</li>
-            <li>Read the guide on when quantum kernels help, then the guide on the hype cycle.</li>
+            <li>Read the parts of the guide on when quantum kernels help and on the hype cycle.</li>
           </ol>
         </div>
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>Feature states, kernel values and Gram matrices are exact simulations, checked against an independent NumPy implementation.</li>
+            <li>Feature states, kernel values and Gram matrices are exact simulations, checked against Qiskit's ZZ feature map to 3.8e-15 for many inputs.</li>
             <li>The angle-encoding kernel is checked against its closed form.</li>
-            <li>Accuracy tables average 20 random samples of 60 points. A single sample has only 24 test points, so single runs vary by several points.</li>
+            <li>Accuracy tables average 20 random samples of 60 points, and scikit-learn reproduces every entry. A single sample has only 24 test points, so single runs vary by several points.</li>
             <li>The classical baseline is a tuned RBF family chosen on the test data, which is generous but covers only one family.</li>
             <li>Shot noise is simulated by binomial sampling. Gate errors, readout errors and compilation to real devices are not modelled.</li>
             <li>Two-dimensional inputs and up to ten qubits. No real-world dataset is used.</li>
@@ -132,23 +134,11 @@ export default function Page() {
         </ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab. The accuracy and shot tables take a few seconds to build.</p>
-        <div className="space-y-6"><GramTable /><AccuracyTable /><ShotTable /><ConcTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-kernel-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from similarity scores to honest claims</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first three define a quantum kernel, the two feature maps and kernel ridge classification. The fourth asks when a quantum kernel helps, using the lab's four datasets. The fifth and sixth cover the two practical obstacles, shot noise and exponential concentration. The seventh reads the headlines, and the eighth runs a short program. The ninth checks every number against Qiskit and scikit-learn, and the tenth says what each source reports. The four tables are computed in your browser by the same code as the lab and take a few seconds to build.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-kernel-lab" tables={{ gram: <GramTable />, acc: <AccuracyTable />, shot: <ShotTable />, conc: <ConcTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -184,8 +174,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations and for exact theorem statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
