@@ -134,7 +134,7 @@ function Classify() {
           <Row k="Smallest Gram eigenvalue" v={ev.minEig.toExponential(1)} note="a valid kernel is never below zero beyond rounding" />
         </tbody></table>
       </div>
-      <p className="text-xs text-ink-soft">With 24 test points one point is about 4 percent, so single runs are noisy. The guides give averages over 20 samples. The engineered dataset is labelled by a property of the ZZ-map state itself, which favours that kernel by construction.</p>
+      <p className="text-xs text-ink-soft">With 24 test points one point is about 4 percent, so single runs are noisy. The guide gives averages over 20 samples. The engineered dataset is labelled by a property of the ZZ-map state itself, which favours that kernel by construction.</p>
     </div>
   );
 }
@@ -177,7 +177,7 @@ function Conc() {
         <Plot curves={[{ name: "Variance of the kernel value (log scale)", xs: rows.map((r) => r.nq), ys: rows.map((r) => r.variance), cls: "text-quantum" }, { name: "Dashed: mean kernel value", xs: rows.map((r) => r.nq), ys: rows.map((r) => r.mean), cls: "text-ink", dash: "5 4" }]} xTitle="qubits" yTitle="value" label="Kernel concentration against qubits" yMin={1e-7} yMax={1} logy />
         <div className="overflow-x-auto"><table className="text-xs w-full"><thead><tr className="text-ink-soft text-left"><th className="py-1 pr-3 font-normal">Qubits</th><th className="py-1 pr-3 font-normal">Mean</th><th className="py-1 pr-3 font-normal">Variance</th><th className="py-1 pr-3 font-normal">2^(−qubits)</th></tr></thead><tbody>{rows.map((r) => <tr key={r.nq} className="border-t border-line"><td className="py-1 pr-3 font-mono">{r.nq}</td><td className="py-1 pr-3 font-mono">{r.mean.toExponential(2)}</td><td className="py-1 pr-3 font-mono">{r.variance.toExponential(2)}</td><td className="py-1 pr-3 font-mono">{(2 ** -r.nq).toExponential(2)}</td></tr>)}</tbody></table></div>
       </>)}
-      <p className="text-xs text-ink-soft">The mean tracks a small multiple of 2^(−n), the value for two random states in a space of dimension 2^n. The detailed theory is in the literature, and I describe it in the guides as I recall it.</p>
+      <p className="text-xs text-ink-soft">The mean tracks a small multiple of 2^(−n), the value for two random states in a space of dimension 2^n. Thanasilp and colleagues give the theory, with four sources of concentration, and the guide below summarises it.</p>
     </div>
   );
 }
