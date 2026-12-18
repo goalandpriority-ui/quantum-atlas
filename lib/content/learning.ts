@@ -580,6 +580,12 @@ export const learningLevels: LearningLevel[] = [
         summary: "Turn a block encoding into a walk whose eigenphases hold the energies, then simulate e^(−iHt) with close to optimal cost.",
         available: true,
       },
+      {
+        slug: "quantum-singular-value-transformation",
+        title: "Quantum Singular Value Transformation (QSVT)",
+        summary: "One framework that applies a chosen polynomial to the singular values of a block-encoded matrix, and covers search, simulation and matrix inversion.",
+        available: true,
+      },
     ],
   },
   {

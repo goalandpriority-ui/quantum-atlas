@@ -30,6 +30,7 @@ export const fixedPointQuantumSearchLesson: Lesson = {
   ],
   next: [
     { slug: "quantum-counting", title: "Quantum Counting" },
+    { slug: "quantum-singular-value-transformation", title: "Quantum Singular Value Transformation (QSVT)" },
   ],
   checkedOn: "December 16, 2026",
   refsNote:
