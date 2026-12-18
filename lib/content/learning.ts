@@ -568,6 +568,24 @@ export const learningLevels: LearningLevel[] = [
         summary: "Quantum linear systems: a worked 2x2 example and the four caveats.",
         available: true,
       },
+      {
+        slug: "linear-combination-of-unitaries",
+        title: "Linear Combination of Unitaries (LCU)",
+        summary: "Build a non-unitary operator such as a Hamiltonian from a weighted sum of unitaries with PREPARE and SELECT, then boost the success probability.",
+        available: true,
+      },
+      {
+        slug: "qubitization-and-hamiltonian-simulation",
+        title: "Qubitization and Hamiltonian Simulation",
+        summary: "Turn a block encoding into a walk whose eigenphases hold the energies, then simulate e^(−iHt) with close to optimal cost.",
+        available: true,
+      },
+      {
+        slug: "quantum-singular-value-transformation",
+        title: "Quantum Singular Value Transformation (QSVT)",
+        summary: "One framework that applies a chosen polynomial to the singular values of a block-encoded matrix, and covers search, simulation and matrix inversion.",
+        available: true,
+      },
     ],
   },
   {
