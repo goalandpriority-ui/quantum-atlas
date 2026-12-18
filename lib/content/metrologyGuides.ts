@@ -1,4 +1,6 @@
-export const METRO_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const METRO_REVIEWED = "18 December 2026";
 
 export type MSection = {
   h: string;
@@ -6,7 +8,7 @@ export type MSection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "fisher" | "noise" | "runs" | "squeeze";
 };
 
@@ -21,14 +23,15 @@ export type MetroGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "V. Giovannetti, S. Lloyd and L. Maccone, “Quantum-enhanced measurements: beating the standard quantum limit” (2004)", note: "Standard reference for the standard quantum limit and the Heisenberg limit. Cited from memory." },
-  { label: "C. Caves, “Quantum-mechanical noise in an interferometer” (1981)", note: "Showed that squeezed light can reduce interferometer noise. Cited from memory." },
-  { label: "M. Kitagawa and M. Ueda, “Squeezed spin states” (1993)", note: "Introduced one-axis twisting and spin squeezing. Cited from memory." },
-  { label: "D. Wineland, J. Bollinger, W. Itano, F. Moore and D. Heinzen, “Spin squeezing and reduced quantum noise in spectroscopy” (1992, 1994)", note: "The squeezing parameter used here. Cited from memory." },
-  { label: "C. Degen, F. Reinhard and P. Cappellaro, “Quantum sensing”, Reviews of Modern Physics (2017)", note: "A broad review of quantum sensors and their limits. Cited from memory." },
-  { label: "L. Pezzè, A. Smerzi, M. Oberthaler, R. Schmied and P. Treutlein, “Quantum metrology with nonclassical states of atomic ensembles”, Reviews of Modern Physics (2018)", note: "Review of entangled and squeezed atomic probes. Cited from memory." },
-  { label: "M. Nielsen and I. Chuang, Quantum Computation and Quantum Information", note: "Background on states and measurement." },
+export const references: Reference[] = [
+  { label: "V. Giovannetti, S. Lloyd and L. Maccone, “Quantum-enhanced measurements: beating the standard quantum limit,” Science 306, 1330 (2004), arXiv:quant-ph/0412078", url: "https://arxiv.org/abs/quant-ph/0412078", note: "Read the paper. With N independent probes the error falls as 1/√N, the shot-noise or standard quantum limit, which the authors call a consequence of the detection strategy rather than fundamental. Entangled probes such as |0…0⟩ + |1…1⟩ give a √N improvement, the 1/N Heisenberg limit. Squeezed vacuum in an interferometer gives 1/N^(3/4)." },
+  { label: "C. M. Caves, “Quantum-mechanical noise in an interferometer,” Physical Review D 23, 1693 (1981)", url: "https://www.doi.org/10.1103/PHYSREVD.23.1693", note: "Read the publisher’s abstract. For gravitational-wave interferometers, light in a squeezed state, with unequal uncertainties in its two quadratures, entering the normally unused port lets photon-counting error be traded against radiation-pressure error. Such states can be made by degenerate parametric amplification." },
+  { label: "M. Kitagawa and M. Ueda, “Squeezed spin states,” Physical Review A 47, 5138 (1993)", url: "https://ir.library.osaka-u.ac.jp/repo/ouka/all/77656/PhysRevA_47_06_005138.pdf", note: "Read the paper in the Osaka University repository. Defines squeezed spin states and two ways to make them, one-axis twisting, which this lab simulates, and two-axis countertwisting, which gives the larger noise reduction." },
+  { label: "D. J. Wineland, J. J. Bollinger, W. M. Itano and D. J. Heinzen, “Squeezed atomic states and projection noise in spectroscopy,” Physical Review A 50, 67 (1994)", url: "https://www.nist.gov/node/557601", note: "Read the NIST publication record and abstract only. Studies angular-momentum states that are highly sensitive to rotation, squeezed-spin or correlated-particle states, for use in spectroscopy, and the projection noise of uncorrelated atoms." },
+  { label: "A. Sørensen, L.-M. Duan, J. I. Cirac and P. Zoller, “Many-particle entanglement with Bose–Einstein condensates,” Nature 409, 63 (2001), arXiv:quant-ph/0006111", url: "https://arxiv.org/abs/quant-ph/0006111", note: "Read the paper. Proposes spin squeezing of a condensate with a J_z² interaction, shows that ξ² < 1 implies entanglement because every separable state has ξ² ≥ 1, and gives the large-N best squeezing ξ² = ½(3/N)^(2/3). The squeezing guide compares the lab with this formula." },
+  { label: "L. Pezzè, A. Smerzi, M. K. Oberthaler, R. Schmied and P. Treutlein, “Quantum metrology with nonclassical states of atomic ensembles,” Reviews of Modern Physics 90, 035005 (2018), arXiv:1609.01609", url: "https://arxiv.org/abs/1609.01609", note: "Read the first two parts of the review. Without noise the ultimate limit is 1/N, and reaching it with many particles needs large amounts of protected entanglement. Defines ξ² = N (ΔJ⊥)²/⟨J⟩², with phase error ξ/√N, and states that ξ < 1 is a sufficient condition for useful entanglement." },
+  { label: "C. L. Degen, F. Reinhard and P. Cappellaro, “Quantum sensing,” Reviews of Modern Physics 89, 035002 (2017), arXiv:1611.02427", url: "https://arxiv.org/abs/1611.02427", note: "Read the abstract. Defines quantum sensing as the use of quantum systems, properties or phenomena to measure a physical quantity, names SQUID and atomic vapour magnetometers and atomic clocks as earlier examples, and spin qubits, trapped ions and flux qubits as the main platforms." },
+  { label: "M. Tse et al., “Quantum-enhanced Advanced LIGO detectors in the era of gravitational-wave astronomy,” Physical Review Letters 123, 231107 (2019)", url: "https://eprints.whiterose.ac.uk/155214", note: "Read the repository record and abstract. Squeezed vacuum was used in both Advanced LIGO detectors during the third observing run, improving sensitivity by up to 3 dB above 50 Hz and the expected detection rate by 40 and 50 per cent." },
 ];
 
 const DEMO = `import numpy as np
@@ -93,6 +96,255 @@ print(f"N=50, mu=0:       xi^2 = {squeezing(50, 0.0):.4f}")
 print(f"N=50, mu=0.0774:  xi^2 = {squeezing(50, 0.07738):.4f}   phase error xi/sqrt(N) = {np.sqrt(squeezing(50, 0.07738) / 50):.5f}  (standard limit {1 / np.sqrt(50):.5f})")
 `;
 
+const DEMO_OUT = `N=2:  product F = 2.0   GHZ F = 4.0
+N=4:  product F = 4.0   GHZ F = 16.0
+N=8:  product F = 8.0   GHZ F = 64.0
+GHZ N=5: parity = -0.416147 (cos(N phi) = -0.416147),  single-run error 0.200000 (1/N = 0.200000)
+dephased GHZ parity 0.185527   (1-2p)^N cos(N phi) = 0.185527
+N=50, mu=0:       xi^2 = 1.0000
+N=50, mu=0.0774:  xi^2 = 0.1040   phase error xi/sqrt(N) = 0.04562  (standard limit 0.14142)`;
+
+const CHECK_LAB = `import ts from "typescript";
+import fs from "fs";
+fs.mkdirSync("_chk", { recursive: true });
+for (const m of ["metrology", "sim"]) {
+  let src = ts.transpileModule(fs.readFileSync(\`lib/quantum/\${m}.ts\`, "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  src = src.replace(/from "\\.\\/(\\w+)"/g, 'from "./$1.mjs"');
+  fs.writeFileSync(\`_chk/\${m}.mjs\`, src);
+}
+const Q = await import(process.cwd() + "/_chk/metrology.mjs");
+fs.rmSync("_chk", { recursive: true });
+const lab = {};
+console.log("Fisher table (N: product, pairs, partialGHZ k=N/2, GHZ; closed forms)");
+lab.fisher = [];
+for (const N of [2, 4, 6, 8, 10, 12]) {
+  const fp = Q.fisherJz(Q.productPlus(N), N), f2 = Q.fisherJz(Q.ghzGroups(N, 2), N), fh = Q.fisherJz(Q.ghzOn(N, N / 2), N), fg = Q.fisherJz(Q.ghzOn(N, N), N);
+  lab.fisher.push([N, fp, f2, fh, fg]);
+  console.log(N, fp.toFixed(6), f2.toFixed(6), fh.toFixed(6), fg.toFixed(6), "| closed", Q.fisherProduct(N), Q.fisherGroups(N, 2), Q.fisherPartialGhz(N, N / 2), Q.fisherGhz(N), "| 1/sqrtF", Q.cramerRao(fp, 1).toFixed(4), Q.cramerRao(fg, 1).toFixed(4));
+}
+console.log("Parity of GHZ N vs cos(N phi):");
+lab.parity = [];
+for (const N of [2, 3, 5, 8]) for (const phi of [0.1, 0.37, 1.2]) { const v = Q.parityAfterPhase(Q.ghzOn(N, N), N, phi); lab.parity.push([N, phi, v]); console.log(N, phi, v.toFixed(12), Math.cos(N * phi).toFixed(12)); }
+console.log("product parity N=4 phi .37:", Q.parityAfterPhase(Q.productPlus(4), 4, 0.37).toFixed(12), "cos^4(phi/2)?", (Math.cos(0.37 / 2) ** 4).toFixed(12), "cos(phi)^4", (Math.cos(0.37) ** 4).toFixed(12));
+console.log("Noise: p=0.01");
+for (const N of [16, 25, 50]) console.log("N", N, "product", Q.productSens(N, 0.01).toFixed(4), "ghz", Q.ghzSens(N, 0.01).toFixed(4), "ratio", (Q.productSens(N, 0.01) / Q.ghzSens(N, 0.01)).toFixed(2));
+let best = { N: 0, s: 9 }; for (let N = 2; N <= 400; N++) { const s = Q.ghzSens(N, 0.01); if (s < best.s) best = { N, s }; } console.log("min ghzSens p=.01 at N", best.N, best.s.toFixed(4));
+console.log("ghzBeatsProductUpTo:", [0.001, 0.005, 0.01, 0.02, 0.05].map((p) => Q.ghzBeatsProductUpTo(p)).join(", "));
+console.log("continuous optimum 1/(2 ln(1/v)):", [0.01, 0.02, 0.05].map((p) => (1 / (2 * Math.log(1 / (1 - 2 * p)))).toFixed(2)).join(", "));
+lab.noise = [];
+for (const p of [0.001, 0.005, 0.01, 0.02, 0.05]) { const b = Q.bestGroupSize(64, p); lab.noise.push([p, Q.ghzBeatsProductUpTo(p), b.k, b.sens, Q.productSens(64, p), b.gain]); console.log("p", p, "k", b.k, "sens", b.sens.toFixed(4), "product", Q.productSens(64, p).toFixed(4), "gain", b.gain.toFixed(2)); }
+console.log("dephased GHZ visibility N=8 p=.1? (1-2p)^N for N=8,p=.1:", (0.8 ** 8).toFixed(6), "N=4 p=.17", ((1 - 0.34) ** 4).toFixed(6));
+lab.runs = [];
+for (const k of [1, 2, 4, 8]) for (const V of [1, 0.8]) { const r = Q.estimateRuns(k, V, Math.PI / (2 * k), 400, 3000, 100 + k * 10 + Math.round(V * 10)); lab.runs.push([k, V, r.std, r.crb, r.bias]); console.log("k", k, "V", V, "std", r.std.toExponential(3), "crb", r.crb.toExponential(3), "ratio", (r.std / r.crb).toFixed(3), "bias", r.bias.toExponential(2)); }
+const s6 = Q.squeezing(6, 0.3); console.log("N=6 mu=.3: mean", Math.hypot(s6.meanX, s6.meanY, s6.meanZ).toFixed(12), "closed (N/2)cos^(N-1)mu", (3 * Math.cos(0.3) ** 5).toFixed(12), "varMin", s6.varMin.toFixed(12), "xi2", s6.xi2.toFixed(6));
+lab.sq6 = s6;
+lab.sq = [];
+for (const N of [10, 20, 50, 100, 200, 500]) { const b = Q.bestSqueeze(N); const s = Q.squeezedSens(N, b.xi2); lab.sq.push([N, b.xi2, b.mu]); console.log("N", N, "xi2", b.xi2.toFixed(4), "mu", b.mu.toFixed(4), "err", s.toFixed(5), "SQL", (1 / Math.sqrt(N)).toFixed(5), "gain", (1 / Math.sqrt(N) / s).toFixed(2), "xi2 N^(2/3)", (b.xi2 * N ** (2 / 3)).toFixed(3)); }
+console.log("slope", Q.logSlope(lab.sq.map((r) => r[0]), lab.sq.map((r) => r[1])).toFixed(3));
+fs.writeFileSync("lab.json", JSON.stringify(lab));`;
+
+const CHECK_LAB_OUT = `Fisher table (N: product, pairs, partialGHZ k=N/2, GHZ; closed forms)
+2 2.000000 4.000000 2.000000 4.000000 | closed 2 4 2 4 | 1/sqrtF 0.7071 0.5000
+4 4.000000 8.000000 6.000000 16.000000 | closed 4 8 6 16 | 1/sqrtF 0.5000 0.2500
+6 6.000000 12.000000 12.000000 36.000000 | closed 6 12 12 36 | 1/sqrtF 0.4082 0.1667
+8 8.000000 16.000000 20.000000 64.000000 | closed 8 16 20 64 | 1/sqrtF 0.3536 0.1250
+10 10.000000 20.000000 30.000000 100.000000 | closed 10 20 30 100 | 1/sqrtF 0.3162 0.1000
+12 12.000000 24.000000 42.000000 144.000000 | closed 12 24 42 144 | 1/sqrtF 0.2887 0.0833
+Parity of GHZ N vs cos(N phi):
+2 0.1 0.980066577841 0.980066577841
+2 0.37 0.738468558730 0.738468558730
+2 1.2 -0.737393715541 -0.737393715541
+3 0.1 0.955336489126 0.955336489126
+3 0.37 0.444661516742 0.444661516742
+3 1.2 -0.896758416334 -0.896758416334
+5 0.1 0.877582561890 0.877582561890
+5 0.37 -0.275590246825 -0.275590246825
+5 1.2 0.960170286650 0.960170286650
+8 0.1 0.696706709347 0.696706709347
+8 0.37 -0.983557313034 -0.983557313034
+8 1.2 -0.984687855794 -0.984687855794
+product parity N=4 phi .37: 0.755568232423 cos^4(phi/2)? 0.933472242644 cos(phi)^4 0.755568232423
+Noise: p=0.01
+N 16 product 0.2551 ghz 0.0864 ratio 2.95
+N 25 product 0.2041 ghz 0.0663 ratio 3.08
+N 50 product 0.1443 ghz 0.0549 ratio 2.63
+min ghzSens p=.01 at N 50 0.0549
+ghzBeatsProductUpTo: 400, 281, 119, 48, 13
+continuous optimum 1/(2 ln(1/v)): 24.75, 12.25, 4.75
+p 0.001 k 64 sens 0.0178 product 0.1253 gain 7.05
+p 0.005 k 64 sens 0.0297 product 0.1263 gain 4.25
+p 0.01 k 21 sens 0.0420 product 0.1276 gain 3.04
+p 0.02 k 16 sens 0.0600 product 0.1302 gain 2.17
+p 0.05 k 4 sens 0.0953 product 0.1389 gain 1.46
+dephased GHZ visibility N=8 p=.1? (1-2p)^N for N=8,p=.1: 0.167772 N=4 p=.17 0.189747
+k 1 V 1 std 5.104e-2 crb 5.000e-2 ratio 1.021 bias -1.11e-3
+k 1 V 0.8 std 6.193e-2 crb 6.250e-2 ratio 0.991 bias 1.06e-3
+k 2 V 1 std 2.537e-2 crb 2.500e-2 ratio 1.015 bias -3.85e-4
+k 2 V 0.8 std 3.150e-2 crb 3.125e-2 ratio 1.008 bias -7.97e-4
+k 4 V 1 std 1.238e-2 crb 1.250e-2 ratio 0.990 bias -1.02e-4
+k 4 V 0.8 std 1.523e-2 crb 1.563e-2 ratio 0.975 bias -1.43e-5
+k 8 V 1 std 6.456e-3 crb 6.250e-3 ratio 1.033 bias 6.51e-5
+k 8 V 0.8 std 7.658e-3 crb 7.813e-3 ratio 0.980 bias 6.40e-5
+N=6 mu=.3: mean 2.387278487677 closed (N/2)cos^(N-1)mu 2.387278487677 varMin 0.402995554412 xi2 0.424273
+N 10 xi2 0.3099 mu 0.2005 err 0.17603 SQL 0.31623 gain 1.80 xi2 N^(2/3) 1.438
+N 20 xi2 0.1979 mu 0.1342 err 0.09947 SQL 0.22361 gain 2.25 xi2 N^(2/3) 1.458
+N 50 xi2 0.1040 mu 0.0774 err 0.04562 SQL 0.14142 gain 3.10 xi2 N^(2/3) 1.412
+N 100 xi2 0.0629 mu 0.0504 err 0.02509 SQL 0.10000 gain 3.99 xi2 N^(2/3) 1.356
+N 200 xi2 0.0380 mu 0.0325 err 0.01378 SQL 0.07071 gain 5.13 xi2 N^(2/3) 1.300
+N 500 xi2 0.0196 mu 0.0181 err 0.00626 SQL 0.04472 gain 7.14 xi2 N^(2/3) 1.235
+slope -0.709`;
+
+const CHECK_PY = `# Independent check of the quantum metrology lab: Qiskit, full 2^N state vectors, density matrices, SciPy expm.
+import json, numpy as np
+from math import comb
+from functools import reduce
+from scipy.linalg import expm
+from scipy.optimize import minimize_scalar
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector, SparsePauliOp, DensityMatrix
+lab = json.load(open("lab.json"))
+I2, X, Y, Z = np.eye(2), np.array([[0,1],[1,0]]), np.array([[0,-1j],[1j,0]]), np.diag([1,-1])
+def op(N, q, P): return reduce(np.kron, [P if i == q else I2 for i in range(N)])
+def J(N, P): return sum(op(N, q, P) for q in range(N)) / 2
+
+# 1. Fisher information with Qiskit circuits: product |+>^N, pairs, partial GHZ (k = N/2), GHZ
+def circ(N, groups):
+    qc = QuantumCircuit(N); start = 0
+    for g in groups:
+        qc.h(start)
+        for t in range(start + 1, start + g): qc.cx(start, t)
+        start += g
+    return qc
+worst = 0
+for N, fp, f2, fh, fg in lab["fisher"]:
+    Jz = SparsePauliOp.from_sparse_list([("Z", [q], 0.5) for q in range(N)], N)
+    def F(groups):
+        sv = Statevector(circ(N, groups)); m = sv.expectation_value(Jz).real; m2 = sv.expectation_value(Jz @ Jz).real
+        return 4 * (m2 - m * m)
+    got = [F([1]*N), F([2]*(N//2)), F([N//2] + [1]*(N - N//2)), F([N])]
+    worst = max(worst, max(abs(a - b) for a, b in zip(got, [fp, f2, fh, fg])))
+    print(f"N={N:2d} Qiskit F: product {got[0]:.6f} pairs {got[1]:.6f} partial {got[2]:.6f} GHZ {got[3]:.6f}")
+print("Fisher table worst difference vs lab:", f"{worst:.1e}")
+
+# 2. GHZ parity with Qiskit: apply RZ(phi) on each qubit (exp(-i phi Z/2) = exp(-i phi Jz) overall), measure X^N
+worst = 0
+for N, phi, v in lab["parity"]:
+    qc = circ(N, [N]); [qc.rz(phi, q) for q in range(N)]
+    par = Statevector(qc).expectation_value(SparsePauliOp("X" * N)).real
+    worst = max(worst, abs(par - v), abs(par - np.cos(N * phi)))
+print("GHZ parity vs lab and cos(N phi), worst:", f"{worst:.1e}")
+# single-run error by error propagation, N = 2,3,5,8
+for N in (2, 3, 5, 8):
+    def par(phi):
+        qc = circ(N, [N]); [qc.rz(phi, q) for q in range(N)]
+        return Statevector(qc).expectation_value(SparsePauliOp("X" * N)).real
+    phi0, h = 0.3 / N, 1e-6; sl = (par(phi0 + h) - par(phi0 - h)) / (2 * h)
+    print(f"N={N}: error propagation {np.sqrt(1 - par(phi0)**2) / abs(sl):.9f}  1/N {1/N:.9f}")
+
+# 3. dephasing on Qiskit density matrices, N = 2,3,4
+worst = 0
+for N in (2, 3, 4):
+    for p in (0.02, 0.1, 0.25):
+        for phi in (0.2, 0.4, 1.1):
+            qc = circ(N, [N]); [qc.rz(phi, q) for q in range(N)]
+            rho = DensityMatrix(qc).data
+            for q in range(N):
+                Zq = op(N, N - 1 - q, Z); rho = (1 - p) * rho + p * Zq @ rho @ Zq
+            got = np.real(np.trace(rho @ SparsePauliOp("X" * N).to_matrix()))
+            worst = max(worst, abs(got - (1 - 2*p)**N * np.cos(N * phi)))
+print("dephased parity vs (1-2p)^N cos(N phi), worst:", f"{worst:.1e}")
+
+# 4. noise table: independent brute force
+def ps(N, p): return 1 / (np.sqrt(N) * (1 - 2*p))
+def gs(N, p): return 1 / (N * (1 - 2*p)**N)
+for (p, up, k, sens, prod, gain) in lab["noise"]:
+    up2 = max([N for N in range(2, 401) if gs(N, p) < ps(N, p)] or [1])
+    cand = [(1 / (np.sqrt(64 // kk) * kk * (1 - 2*p)**kk), kk) for kk in range(1, 65)]
+    s2, k2 = min(cand)
+    print(f"p={p}: up to {up2} (lab {up})  best k {k2} (lab {k})  sens {s2:.4f} (lab {sens:.4f})  gain {ps(64,p)/s2:.2f}")
+print("continuous optimum k*:", [round(1 / (2 * np.log(1 / (1 - 2*p))), 2) for p in (0.01, 0.02, 0.05)])
+
+# 5. repeated runs: own Monte Carlo with NumPy binomial counts
+rng = np.random.default_rng(7)
+for k, V, std_lab, crb, bias in lab["runs"]:
+    phi0 = np.pi / (2 * k); pplus = (1 + V * np.cos(k * phi0)) / 2
+    plus = rng.binomial(400, pplus, size=20000)
+    est = np.arccos(np.clip((2 * plus / 400 - 1) / V, -1, 1)) / k
+    print(f"k={k} V={V}: NumPy spread {est.std():.3e} (lab {std_lab:.3e}, formula {crb:.3e}) ratio {est.std()/crb:.3f}  bias {est.mean()-phi0:.1e} (lab {bias:.1e})")
+
+# 6. one-axis twisting in the full 2^N space with expm, N = 6 and 8
+for N, mu in ((6, 0.3), (8, 0.21)):
+    Jx, Jy, Jz = J(N, X), J(N, Y), J(N, Z)
+    plus = np.ones(2**N) / np.sqrt(2**N)
+    psi = expm(-1j * mu * Jz @ Jz) @ plus
+    mean = np.array([np.vdot(psi, A @ psi).real for A in (Jx, Jy, Jz)])
+    Js = (Jx, Jy, Jz)
+    cov = np.array([[np.vdot(psi, (A @ B + B @ A) @ psi).real / 2 for B in Js] for A in Js]) - np.outer(mean, mean)
+    n = mean / np.linalg.norm(mean); P = np.eye(3) - np.outer(n, n)
+    vmin = np.sort(np.linalg.eigvalsh(P @ cov @ P))[1]
+    print(f"N={N} mu={mu}: |<J>| {np.linalg.norm(mean):.12f} closed {(N/2)*np.cos(mu)**(N-1):.12f}  varMin {vmin:.12f}  xi2 {N*vmin/np.linalg.norm(mean)**2:.6f}")
+print("lab N=6 mu=0.3:", lab["sq6"]["varMin"], lab["sq6"]["xi2"])
+
+# 7. best squeezing over mu, own Dicke matrices and SciPy bounded minimiser
+def xi2(N, mu):
+    j = N / 2; m = np.arange(N + 1) - j
+    from math import lgamma, log
+    amp = np.exp([0.5 * (lgamma(N + 1) - lgamma(k + 1) - lgamma(N - k + 1) - N * log(2)) for k in range(N + 1)])
+    psi = amp * np.exp(-1j * mu * m**2)
+    jp = np.diag(np.sqrt(j*(j+1) - m[:-1]*(m[:-1]+1)), -1)
+    Js = [(jp + jp.T) / 2, (jp - jp.T) / 2j, np.diag(m)]
+    mean = np.array([np.vdot(psi, A @ psi).real for A in Js])
+    cov = np.array([[np.vdot(psi, (A @ B + B @ A) @ psi).real / 2 for B in Js] for A in Js]) - np.outer(mean, mean)
+    n = mean / np.linalg.norm(mean); P = np.eye(3) - np.outer(n, n)
+    return N * np.sort(np.linalg.eigvalsh(P @ cov @ P))[1] / np.linalg.norm(mean)**2
+xs, ys = [], []
+for N, x_lab, mu_lab in lab["sq"]:
+    grid = np.geomspace(1e-4, np.pi/2, 2000); vals = [xi2(N, g) for g in grid]; i = int(np.argmin(vals))
+    r = minimize_scalar(lambda t: xi2(N, t), bounds=(grid[max(i-1,0)], grid[i+1]), method="bounded", options={"xatol": 1e-10})
+    xs.append(N); ys.append(r.fun)
+    print(f"N={N}: xi2 {r.fun:.6f} at mu {r.x:.5f} (lab {x_lab:.6f} at {mu_lab:.5f})  gain {1/np.sqrt(r.fun):.2f}  xi2*N^(2/3) {r.fun*N**(2/3):.3f}")
+print("slope", round(np.polyfit(np.log(xs), np.log(ys), 1)[0], 3))
+print("coherent state xi2 (mu=0), N=50:", round(xi2(50, 0.0), 6))`;
+
+const CHECK_PY_OUT = `N= 2 Qiskit F: product 2.000000 pairs 4.000000 partial 2.000000 GHZ 4.000000
+N= 4 Qiskit F: product 4.000000 pairs 8.000000 partial 6.000000 GHZ 16.000000
+N= 6 Qiskit F: product 6.000000 pairs 12.000000 partial 12.000000 GHZ 36.000000
+N= 8 Qiskit F: product 8.000000 pairs 16.000000 partial 20.000000 GHZ 64.000000
+N=10 Qiskit F: product 10.000000 pairs 20.000000 partial 30.000000 GHZ 100.000000
+N=12 Qiskit F: product 12.000000 pairs 24.000000 partial 42.000000 GHZ 144.000000
+Fisher table worst difference vs lab: 2.8e-14
+GHZ parity vs lab and cos(N phi), worst: 4.4e-16
+N=2: error propagation 0.500000000  1/N 0.500000000
+N=3: error propagation 0.333333333  1/N 0.333333333
+N=5: error propagation 0.200000000  1/N 0.200000000
+N=8: error propagation 0.125000000  1/N 0.125000000
+dephased parity vs (1-2p)^N cos(N phi), worst: 4.4e-16
+p=0.001: up to 400 (lab 400)  best k 64 (lab 64)  sens 0.0178 (lab 0.0178)  gain 7.05
+p=0.005: up to 281 (lab 281)  best k 64 (lab 64)  sens 0.0297 (lab 0.0297)  gain 4.25
+p=0.01: up to 119 (lab 119)  best k 21 (lab 21)  sens 0.0420 (lab 0.0420)  gain 3.04
+p=0.02: up to 48 (lab 48)  best k 16 (lab 16)  sens 0.0600 (lab 0.0600)  gain 2.17
+p=0.05: up to 13 (lab 13)  best k 4 (lab 4)  sens 0.0953 (lab 0.0953)  gain 1.46
+continuous optimum k*: [np.float64(24.75), np.float64(12.25), np.float64(4.75)]
+k=1 V=1: NumPy spread 5.037e-02 (lab 5.104e-02, formula 5.000e-02) ratio 1.007  bias 3.9e-04 (lab -1.1e-03)
+k=1 V=0.8: NumPy spread 6.251e-02 (lab 6.193e-02, formula 6.250e-02) ratio 1.000  bias 3.4e-04 (lab 1.1e-03)
+k=2 V=1: NumPy spread 2.482e-02 (lab 2.537e-02, formula 2.500e-02) ratio 0.993  bias 1.5e-04 (lab -3.8e-04)
+k=2 V=0.8: NumPy spread 3.118e-02 (lab 3.150e-02, formula 3.125e-02) ratio 0.998  bias 1.5e-04 (lab -8.0e-04)
+k=4 V=1: NumPy spread 1.251e-02 (lab 1.238e-02, formula 1.250e-02) ratio 1.001  bias -1.4e-04 (lab -1.0e-04)
+k=4 V=0.8: NumPy spread 1.570e-02 (lab 1.523e-02, formula 1.562e-02) ratio 1.005  bias 1.4e-04 (lab -1.4e-05)
+k=8 V=1: NumPy spread 6.253e-03 (lab 6.456e-03, formula 6.250e-03) ratio 1.000  bias -2.1e-05 (lab 6.5e-05)
+k=8 V=0.8: NumPy spread 7.790e-03 (lab 7.658e-03, formula 7.812e-03) ratio 0.997  bias -1.8e-05 (lab 6.4e-05)
+N=6 mu=0.3: |<J>| 2.387278487677 closed 2.387278487677  varMin 0.402995554412  xi2 0.424273
+N=8 mu=0.21: |<J>| 3.423955172408 closed 3.423955172408  varMin 0.523756383888  xi2 0.357407
+lab N=6 mu=0.3: 0.4029955544121906 0.42427294307976215
+N=10: xi2 0.309859 at mu 0.20048 (lab 0.309859 at 0.20048)  gain 1.80  xi2*N^(2/3) 1.438
+N=20: xi2 0.197897 at mu 0.13416 (lab 0.197897 at 0.13416)  gain 2.25  xi2*N^(2/3) 1.458
+N=50: xi2 0.104039 at mu 0.07738 (lab 0.104039 at 0.07738)  gain 3.10  xi2*N^(2/3) 1.412
+N=100: xi2 0.062946 at mu 0.05037 (lab 0.062946 at 0.05037)  gain 3.99  xi2*N^(2/3) 1.356
+N=200: xi2 0.038001 at mu 0.03251 (lab 0.038001 at 0.03251)  gain 5.13  xi2*N^(2/3) 1.300
+N=500: xi2 0.019599 at mu 0.01806 (lab 0.019599 at 0.01806)  gain 7.14  xi2*N^(2/3) 1.235
+slope -0.709
+coherent state xi2 (mu=0), N=50: 1.0`;
+
 export const guides: MetroGuide[] = [
   {
     slug: "what-is-quantum-metrology",
@@ -125,7 +377,7 @@ export const guides: MetroGuide[] = [
         h: "What stands in the way",
         list: [
           "Entangled states are fragile. Noise on any one of N qubits damages a GHZ state’s signal, so the advantage fades with N. The dephasing guide measures this.",
-          "Making large entangled states is hard. Entangled states of a few tens of qubits have been made, as far as I recall, and hundreds are far off.",
+          "Making large entangled states is hard. The Pezzè review, in the sources, says that reaching the Heisenberg limit with many particles requires creating and protecting large amounts of entanglement.",
           "Some entangled states, such as spin-squeezed states, are easier to make and tolerate noise better, but do not reach the Heisenberg limit.",
           "The phase has to be read out with the right measurement. The Fisher information is a ceiling, and a poor readout wastes it.",
         ],
@@ -258,7 +510,7 @@ export const guides: MetroGuide[] = [
       {
         h: "A trade-off",
         p: [
-          "The GHZ error 1/(N v^N), with v = 1 − 2p, falls as N grows but the factor v^N pushes it up. Compare it with separate qubits. At p = 0.01 and N = 16, separate qubits give 0.2551 and a GHZ state gives 0.0864, which is 3.0 times better. At N = 25 the GHZ error is 0.0663, and it keeps falling until about N = 50, where it is about 0.055, then rises again, because each added qubit multiplies the signal by 0.98 and the loss eventually outweighs the gain.",
+          "The GHZ error 1/(N v^N), with v = 1 − 2p, falls as N grows but the factor v^N pushes it up. Compare it with separate qubits. At p = 0.01 and N = 16, separate qubits give 0.2551 and a GHZ state gives 0.0864, which is 2.95 times better. At N = 25 the GHZ error is 0.0663, and it keeps falling until about N = 50, where it is about 0.055, then rises again, because each added qubit multiplies the signal by 0.98 and the loss eventually outweighs the gain.",
           "The GHZ state beats separate qubits only while √N v^(N−1) is greater than one. The table gives the largest N for which this holds. At p = 0.001 it still holds beyond N = 400, at p = 0.005 up to N = 281, at p = 0.01 up to 119, at p = 0.02 up to 48 and at p = 0.05 only up to 13.",
         ],
       },
@@ -308,7 +560,7 @@ export const guides: MetroGuide[] = [
       {
         h: "Simulated",
         p: [
-          "The lab simulates 3,000 complete experiments, each of M = 400 runs, with fixed seeds, for GHZ sizes 1, 2, 4 and 8 and visibilities 1 and 0.8. In every row the spread of the simulated estimates is within 3.3 per cent of the formula. The ratios lie between 0.975 and 1.033, and the remaining difference is the statistical error of estimating a spread from 3,000 trials, which is about 1.3 per cent. The bias of the estimate is below 10⁻³ radians in the checks.",
+          "The lab simulates 3,000 complete experiments, each of M = 400 runs, with fixed seeds, for GHZ sizes 1, 2, 4 and 8 and visibilities 1 and 0.8. In every row the spread of the simulated estimates is within 3.3 per cent of the formula. The ratios lie between 0.975 and 1.033, and the remaining difference is the statistical error of estimating a spread from 3,000 trials, which is about 1.3 per cent. The bias of the estimate stays within about a thousandth of a radian, at most 1.1 × 10⁻³ for a single qubit and less than 10⁻³ in the other rows, which is far below the spread.",
           "The numbers show the benefit directly. With V = 1, a GHZ state of 8 qubits gives a spread of 0.0065, against 0.0510 for one qubit, a gain of nearly 8 times from the same number of runs. With V = 0.8 for both, the spreads are 0.0077 and 0.0619, still a gain of 8 times, because the visibility cancels in the ratio. The gain from noise-free GHZ is real here, because this table fixes V, and does not include the fall of V with k that the previous guide measured.",
         ],
         table: "runs",
@@ -317,7 +569,7 @@ export const guides: MetroGuide[] = [
         h: "Fringe ambiguity",
         p: [
           "A larger GHZ state gives a steeper signal but a shorter period, 2π/k. If the phase could lie anywhere, a measurement with k = 8 cannot tell which of eight values is right. There are standard remedies, all with the same structure.",
-          "Start with a measurement at small k, say k = 1, which has a period of 2π and so no ambiguity but a large error. It narrows the phase to a window. Then use k = 2, whose period fits inside that window, and narrow it further. Continue with 4, 8 and so on, each time using the previous result to choose the branch. The total number of probes grows geometrically, and the final error is close to the error of the largest k. Schemes of this kind are used in Ramsey spectroscopy and, use the same doubling idea as the phase estimation circuit in the QFT and Phase Estimation Lab, where controlled powers 1, 2, 4, 8 and so on read the phase one binary digit at a time.",
+          "Start with a measurement at small k, say k = 1, which has a period of 2π and so no ambiguity but a large error. It narrows the phase to a window. Then use k = 2, whose period fits inside that window, and narrow it further. Continue with 4, 8 and so on, each time using the previous result to choose the branch. The total number of probes grows geometrically, and the final error is close to the error of the largest k. Schemes of this kind use the same doubling idea as the phase estimation circuit in the QFT and Phase Estimation Lab, where controlled powers 1, 2, 4, 8 and so on read the phase one binary digit at a time.",
           "The cost is bookkeeping and the risk of a wrong branch. If the early window is too narrow or wrong, every later step confirms the wrong value with high confidence.",
         ],
       },
@@ -337,7 +589,7 @@ export const guides: MetroGuide[] = [
     ],
     faq: [
       { q: "Why arccos?", a: "The parity average is V cos(kφ), so the phase follows by inverting the cosine, within one half-period." },
-      { q: "Is the estimator biased?", a: "Slightly, near the edges of the window. At the best phase the lab’s simulated bias is below a thousandth of a radian." },
+      { q: "Is the estimator biased?", a: "Slightly, near the edges of the window. At the best phase the lab’s simulated bias is at most about a thousandth of a radian, and an independent run with 20,000 trials puts it lower still." },
       { q: "Why does the ratio scatter around one?", a: "Each ratio compares a spread estimated from 3,000 trials with an exact formula. The trial-to-trial scatter is about 1.3%." },
     ],
     related: ["ghz-states-and-parity-readout", "dephasing-and-the-limits-of-entanglement", "where-quantum-sensing-is-used"],
@@ -367,7 +619,7 @@ export const guides: MetroGuide[] = [
         h: "How good can it get",
         p: [
           "The table lists the best ξ² over the twist strength for N from 10 to 500, and what it gives. At N = 10, the best ξ² is 0.310 and the phase error is 0.176, which is 1.8 times better than the standard limit 0.316. At N = 100, ξ² is 0.0629, the error 0.0251, 4.0 times better than 0.1. At N = 500, ξ² is 0.0196, the error 0.00626, 7.1 times better than 0.0447. The Heisenberg limit, 1/N, would be 0.002 there, so squeezing gets part of the way: about three times short of it at N = 500.",
-          "The fitted slope of log ξ² against log N is −0.709 over this range. The known large-N scaling of the best one-axis twisting is N^(−2/3), as I recall from the literature, so the lab’s fit is a little steeper, and the product ξ² N^(2/3) drifts from 1.44 at N = 10 to 1.23 at N = 500, not yet settled to a constant. I did not run larger N to see it converge. The point is that the phase error ξ/√N scales as N^(−5/6), between the standard limit N^(−1/2) and the Heisenberg limit N^(−1).",
+          "The fitted slope of log ξ² against log N is −0.709 over this range. Sørensen, Duan, Cirac and Zoller, in the sources, give the best one-axis squeezing for large N as ξ² = ½(3/N)^(2/3), which scales as N^(−2/3). The lab’s fit is a little steeper because its exact values approach that formula slowly from above: the ratio of the lab’s ξ² to the formula falls from 1.38 at N = 10 to 1.30 at N = 100 and 1.19 at N = 500, and the product ξ² N^(2/3) drifts from 1.44 to 1.23 towards the formula’s ½ · 3^(2/3) = 1.04. The point is that the phase error ξ/√N scales as N^(−5/6), between the standard limit N^(−1/2) and the Heisenberg limit N^(−1).",
         ],
         table: "squeeze",
       },
@@ -386,7 +638,7 @@ export const guides: MetroGuide[] = [
       { label: "Future: Quantum sensing", href: "/future/quantum-sensing-future" },
     ],
     faq: [
-      { q: "Is ξ² below 1 the same as entanglement?", a: "Yes, for spin-1/2 ensembles, as I recall the result. A coherent spin state is a product state with ξ² = 1, and a state with ξ² < 1 must be entangled." },
+      { q: "Is ξ² below 1 the same as entanglement?", a: "It is a one-way test. Sørensen and colleagues show that every separable state of spin-1/2 particles has ξ² ≥ 1, so ξ² < 1 proves entanglement. A coherent spin state is a product state with ξ² = 1. An entangled state can still fail the test: a GHZ state has a mean spin of zero, so its ξ² is not below 1." },
       { q: "Why does the mean spin shrink?", a: "Twisting spreads the state over the sphere. The lab shows the length of the mean spin next to the squeezing, and it falls as μ grows." },
       { q: "Does squeezing reach 1/N?", a: "Not in this scheme. Other interactions and protocols can approach the Heisenberg limit, and are harder to build." },
     ],
@@ -406,14 +658,14 @@ export const guides: MetroGuide[] = [
         ],
       },
       {
-        h: "Examples, as I recall them",
+        h: "Examples from the sources",
         list: [
-          "Gravitational-wave detectors. Large laser interferometers have used squeezed light to reduce quantum noise, as I recall since around 2019. That is the optical analogue of the squeezing in this lab, applied to light in an interferometer.",
-          "Atomic clocks. Optical lattice and ion clocks rely on many atoms or ions. Spin squeezing of atomic ensembles has been demonstrated in laboratory experiments with a view to better clocks, and I do not give specific figures.",
-          "Magnetometers. Diamond defects and vapour cells measure magnetic fields. Most work in the standard-limit regime, and entangled variants have been shown in experiments.",
-          "Inertial and gravity sensing with cold atoms, for navigation and geology.",
+          "Gravitational-wave detectors. Caves proposed in 1981 that squeezed light entering the unused port of an interferometer could reduce its quantum noise. Tse and colleagues report that both Advanced LIGO detectors used squeezed vacuum in their third observing run, with up to 3 dB better sensitivity above 50 Hz and 40 to 50 per cent more expected detections. That is the optical analogue of the squeezing in this lab.",
+          "Atomic clocks and magnetometers. Degen, Reinhard and Cappellaro name atomic clocks, SQUID magnetometers and atomic vapour magnetometers as established quantum sensors. The Pezzè review covers squeezed and entangled atomic states aimed at clocks and atom interferometers.",
+          "Platforms. The same review by Degen and colleagues names spin qubits, trapped ions and flux qubits as the main platforms of the growing field.",
+          "Atom interferometers, which the Pezzè review treats alongside atomic clocks as a main use of nonclassical atomic states.",
         ],
-        p: ["I give these from memory and without numbers. The research and future pages on this site cover the current state."],
+        p: ["These are the experiments and devices that the opened sources describe. The research and future pages on this site cover newer work."],
       },
       {
         h: "Using the lab’s numbers for scale",
@@ -457,8 +709,8 @@ export const guides: MetroGuide[] = [
         p: [
           "The program builds states over 2^N basis states, computes the variance of Jz, applies the phase and the parity operator, applies independent dephasing to a density matrix, and finally builds the symmetric-subspace matrices to compute the squeezing of a twisted coherent spin state. It needs NumPy.",
         ],
-        code: DEMO,
-        callout: "This script was run before publishing. Output: product and GHZ Fisher information 2.0 and 4.0 at N = 2, 4.0 and 16.0 at N = 4, 8.0 and 64.0 at N = 8; GHZ N = 5 parity −0.416147 equal to cos(Nφ), single-run error 0.200000 equal to 1/N; dephased GHZ parity 0.185527 equal to (1 − 2p)^N cos(Nφ); ξ² = 1.0000 at μ = 0 and 0.1040 at μ = 0.0774 for N = 50, a phase error 0.04562 against the standard limit 0.14142.",
+        code: [{ title: "metrology.py", code: DEMO, note: "Needs NumPy. Run as python3 metrology.py. It takes under a second." }, { title: "Output", code: DEMO_OUT }],
+        callout: "This script was run again on 18 December 2026 and its output is below. Output: product and GHZ Fisher information 2.0 and 4.0 at N = 2, 4.0 and 16.0 at N = 4, 8.0 and 64.0 at N = 8; GHZ N = 5 parity −0.416147 equal to cos(Nφ), single-run error 0.200000 equal to 1/N; dephased GHZ parity 0.185527 equal to (1 − 2p)^N cos(Nφ); ξ² = 1.0000 at μ = 0 and 0.1040 at μ = 0.0774 for N = 50, a phase error 0.04562 against the standard limit 0.14142.",
       },
       {
         h: "Reading the output",
@@ -485,7 +737,7 @@ export const guides: MetroGuide[] = [
     ],
     tryIt: [
       { label: "Lab: compare with the Spin squeezing tab at N = 50", href: "/quantum-metrology-lab" },
-      { label: "Guide: Spin squeezing", href: "/quantum-metrology-lab/spin-squeezing" },
+      { label: "Guide: Spin squeezing", href: "/quantum-metrology-lab#spin-squeezing" },
     ],
     faq: [
       { q: "Why the vector reversal in the parity function?", a: "The operator X on every qubit flips every bit, so basis state i maps to the state with index 2^N − 1 − i, which is the reversed vector." },
@@ -493,5 +745,135 @@ export const guides: MetroGuide[] = [
       { q: "Is this a quantum program?", a: "No. It is an exact classical calculation of what the probes and measurements would give." },
     ],
     related: ["spin-squeezing", "dephasing-and-the-limits-of-entanglement", "quantum-fisher-information-and-the-limits"],
+  },
+  {
+    slug: "check-the-metrology-lab",
+    title: "Checking every number against Qiskit, NumPy and SciPy",
+    summary: "Two scripts, one that runs the lab’s own engine and one that rebuilds the probes with Qiskit circuits and the twisted spins with SciPy, what agreed to the last digit, what agreed only within statistical noise, and the three sentences that changed as a result.",
+    minutes: 11,
+    sections: [
+      {
+        h: "Why check, and how",
+        p: [
+          "Every number on this page comes from a short TypeScript engine that runs in your browser. It builds probe states by hand, applies the phase as a list of complex factors, adds dephasing through a closed formula, draws its own random measurement results and builds the twisted spin states from ladder-operator matrices that it writes out itself. None of that would crash if it were wrong. A phase with the wrong sign, a qubit order flipped or a ladder coefficient off by one would give smooth, plausible and wrong numbers, and every table and sentence built on them would inherit the mistake. So the numbers were checked in two independent ways, and both scripts are printed here with their output, unedited.",
+          "The first script, check_lab.mjs, compiles the lab’s own engine with the TypeScript compiler and runs it outside the browser. It prints the Fisher table, the GHZ parity at several phases, the dephasing trade-off at p = 0.01, the full noise table, the repeated-runs table with its bias, the mean spin and the smallest variance of one twisted state, and the squeezing table with its fitted slope. It writes these numbers to a file called lab.json.",
+          "The second script, check_python.py, reads that file and recomputes each number another way. The probe states are built by Qiskit circuits, a Hadamard gate followed by a chain of CNOT gates for each GHZ group, and their statistics come from Qiskit’s Statevector and SparsePauliOp classes. The phase is applied with Qiskit’s RZ gate. Dephasing acts on Qiskit density matrices, one qubit at a time, instead of through the closed formula. The repeated runs are drawn with NumPy’s binomial generator. The twisted spin states are built twice, once in the full space of all 2^N basis states with SciPy’s matrix exponential, and once in the symmetric subspace with matrices built separately from the lab’s, then optimised over the twist with SciPy’s bounded minimiser instead of the lab’s grid and golden-section search.",
+        ],
+      },
+      {
+        h: "The lab’s engine, run outside the browser",
+        p: [
+          "The script compiles two engine files, the metrology code and the helper file that holds the random number generator, and imports them as ordinary JavaScript. It uses the same functions that the tabs and tables call, with the same seeds. It runs in under a second.",
+        ],
+        code: [
+          { title: "check_lab.mjs", code: CHECK_LAB, note: "Run from the root of the site’s code with node check_lab.mjs. It needs the typescript package, which the site already uses." },
+          { title: "Output", code: CHECK_LAB_OUT },
+        ],
+      },
+      {
+        h: "The independent check",
+        p: [
+          "The Python script needs Qiskit, NumPy and SciPy. It was run with Qiskit 2.6.3, NumPy 2.5.3 and SciPy 1.18.1. Most of it runs in a few seconds. The last part, which scans 2,000 twist strengths for each N up to 500 with full matrices, takes a few minutes, which is the price of checking the lab’s grid search with a much finer one.",
+        ],
+        code: [
+          { title: "check_python.py", code: CHECK_PY, note: "Put lab.json from the first script in the same folder, then run python3 check_python.py." },
+          { title: "Output", code: CHECK_PY_OUT },
+        ],
+      },
+      {
+        h: "What agreed exactly",
+        list: [
+          "Fisher information. Qiskit circuits for separate qubits, pairs, a GHZ state on half the qubits and a full GHZ state give 4 Var(Jz) equal to the lab’s values for N = 2 to 12, with a largest difference of 2.8 × 10⁻¹⁴. At N = 12 that is 12, 24, 42 and 144, the closed forms N, 2N, k² + (N − k) and N².",
+          "GHZ parity. Qiskit’s expectation of X on every qubit, after an RZ gate on each, equals the lab’s value and cos(Nφ) to 4.4 × 10⁻¹⁶ for N = 2, 3, 5 and 8 at three phases. The single-run error from numerical error propagation is 0.5, 0.333333333, 0.2 and 0.125 to nine digits, that is 1/N.",
+          "Dephasing. Applying a Z flip with chance p to each qubit of a Qiskit density matrix, for N = 2, 3 and 4, three values of p and three phases, gives the parity (1 − 2p)^N cos(Nφ) to 4.4 × 10⁻¹⁶. This is the step that the whole noise table rests on, since the table uses the closed formula.",
+          "The noise table. A separate brute-force search over N and over group sizes gives the same largest N at which a GHZ state still wins, over 400, 281, 119, 48 and 13, the same best group sizes for 64 qubits, 64, 64, 21, 16 and 4, the same errors to four decimals and the same gains, 7.05, 4.25, 3.04, 2.17 and 1.46.",
+          "One-axis twisting. In the full 64-dimensional space of six qubits, with the twist exp(−iμJz²) built by SciPy’s matrix exponential, the mean spin at μ = 0.3 is 2.387278487677, equal to the closed form (N/2) cos^(N−1)(μ), and the smallest perpendicular variance is 0.402995554412, both equal to the lab’s values to twelve digits. The same holds for eight qubits at μ = 0.21, a case the lab does not print.",
+          "The squeezing table. A 2,000-point scan followed by SciPy’s bounded minimiser finds the same best ξ² as the lab to six digits at every N, 0.309859, 0.197897, 0.104039, 0.062946, 0.038001 and 0.019599, at the same twist strengths, and the same fitted slope, −0.709. At no twist the squeezing parameter is exactly 1, as it should be for a coherent spin state.",
+        ],
+      },
+      {
+        h: "What agreed within noise",
+        p: [
+          "The repeated-runs table is a Monte Carlo simulation, so the check cannot match it digit for digit. The independent script draws 20,000 experiments for each row with NumPy’s generator, against the lab’s 3,000 with its own. Its spreads divided by the formula 1/(k V √M) lie between 0.993 and 1.007, against the lab’s 0.975 to 1.033. Both are consistent with the formula, and the larger simulation is closer, as it should be if the lab’s differences are sampling noise. With 3,000 trials the relative error of an estimated spread is about 1/√(2 × 3,000), or 1.3 per cent, and the lab’s worst row, k = 8 with V = 1 at 1.033, is about two and a half of those from the formula. That is unremarkable over eight rows.",
+        ],
+      },
+      {
+        h: "What changed as a result",
+        list: [
+          "The bias. The repeated-runs guide said the bias of the estimate was below 10⁻³ radians in every row. The lab’s output shows −1.11 × 10⁻³ and +1.06 × 10⁻³ for one qubit, slightly over. The sentence now says the bias stays within about a thousandth of a radian, largest for a single qubit, and is far smaller than the spread. The independent run with 20,000 trials gives biases of a few times 10⁻⁴ or less, so most of the lab’s figure is itself sampling noise.",
+          "The trade-off factor. The dephasing guide called the GHZ state 3.0 times better than separate qubits at p = 0.01 and N = 16. The exact ratio is 0.2551/0.0864 = 2.95, so the sentence now gives 2.95.",
+          "The scaling of squeezing. The squeezing guide gave the large-N behaviour of one-axis twisting as N^(−2/3) without a source. Sørensen, Duan, Cirac and Zoller, in the sources, give the large-N minimum as ξ² = ½(3/N)^(2/3), so the guide now quotes their formula. The lab’s exact values sit above it by a factor that falls from 1.38 at N = 10 to 1.19 at N = 500, so they approach the formula slowly from above, which is why the fitted slope, −0.709, is a little steeper than −2/3 over this range.",
+        ],
+        callout: "Two independent routes, one through the lab’s own code and one through Qiskit circuits, density matrices and SciPy, give the same Fisher information, parity, dephasing and squeezing numbers to the last digit printed. The Monte Carlo table agrees within its statistical error.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab, Probes tab: set N = 12 and compare the Fisher information with the first table", href: "/quantum-metrology-lab" },
+      { label: "Guide: Run a metrology calculation in code", href: "/quantum-metrology-lab#run-a-metrology-calculation-in-code" },
+    ],
+    faq: [
+      { q: "Has the lab been checked against an independent implementation?", a: "Yes. Qiskit circuits reproduce the Fisher information and the GHZ parity, Qiskit density matrices reproduce the dephased signal, SciPy’s matrix exponential reproduces the twisted spin states in the full space of six and eight qubits, and an independent optimisation reproduces the best squeezing at every N to six digits." },
+      { q: "Why does the Monte Carlo table not match exactly?", a: "It is random. The independent check uses a different random generator and more trials, and both agree with the formula within the error expected from the number of trials." },
+      { q: "Can I run the checks myself?", a: "Yes. The first script needs Node.js and the site’s code, the second needs Python with Qiskit, NumPy and SciPy. Both are printed in full above with their output." },
+    ],
+    related: ["run-a-metrology-calculation-in-code", "spin-squeezing", "what-the-sources-say-about-quantum-metrology"],
+  },
+  {
+    slug: "what-the-sources-say-about-quantum-metrology",
+    title: "What the sources say, and what this page adds",
+    summary: "Nine opened sources, from Caves on squeezed light in 1981 to the 2019 squeezed-light upgrade of the LIGO detectors, each with what it reports and how it connects to the lab, and a clear line between what the papers state and what the lab computes.",
+    minutes: 9,
+    sections: [
+      {
+        h: "How the sources were used",
+        p: [
+          "Each source below was opened for this page. For the papers, that means the paper itself or its arXiv version where it was available, and the publisher’s or a library’s record where it was not, and the summaries are written from what was read. Where only an abstract or a catalogue record could be opened, the entry in the sources list says so. No summary here relies on remembering a paper.",
+          "The sources do two different jobs. Some state the limits and criteria that the lab implements, such as the 1/√N and 1/N limits, the squeezing parameter and the rule that squeezing below 1 means entanglement. Others report experiments, such as squeezed light in gravitational-wave detectors. The lab computes the first kind exactly for small systems. It does not reproduce the second kind, which depends on hardware.",
+        ],
+      },
+      {
+        h: "The limits",
+        p: [
+          "Giovannetti, Lloyd and Maccone, in Science in 2004, set out the distinction the whole lab rests on. With N independent probes, the error of a phase estimate falls as 1/√N, the shot-noise or standard quantum limit, and they stress that this limit is not fundamental but a consequence of using the probes independently. With entangled probes the error can fall as 1/N, which they call the Heisenberg limit. Their example of an entangled probe is the state |0…0⟩ + |1…1⟩ on N qubits, the GHZ state of the lab, which gives a √N improvement over N separate qubits. The Probes tab and the Fisher table show exactly this: F = N for separate qubits and F = N² for the GHZ state, so the best errors are 1/√N and 1/N.",
+          "The same paper notes that injecting squeezed vacuum into the unused port of an interferometer improves the scaling to 1/N^(3/4), between the two limits. That is light, not spins, but it is the same kind of middle ground that spin squeezing occupies in the lab.",
+          "Pezzè, Smerzi, Oberthaler, Schmied and Treutlein, in their 2018 review in Reviews of Modern Physics, state that in the absence of noise the ultimate limit is the Heisenberg limit 1/N, and that reaching it with many particles requires creating and protecting large amounts of entanglement. That sentence is the reason for the dephasing guide. The lab shows, with exact numbers, how quickly independent dephasing removes the advantage of one large GHZ state, and that splitting the qubits into smaller GHZ groups keeps part of it.",
+        ],
+      },
+      {
+        h: "Squeezing",
+        p: [
+          "Caves, in Physical Review D in 1981, analysed the quantum noise of the laser interferometers being planned for gravitational-wave detection. He showed that if the light entering the normally unused input port is a state whose two quadratures have unequal uncertainties, a squeezed state, the photon-counting error can be traded against the radiation-pressure error, and that such states can be made by nonlinear optics such as degenerate parametric amplification. This is the optical idea that spin squeezing carries over to atoms.",
+          "Kitagawa and Ueda, in Physical Review A in 1993, defined squeezed spin states and introduced two ways of making them, one-axis twisting, which the lab simulates, and two-axis countertwisting, which they found gives the larger noise reduction. Wineland, Bollinger, Itano and Heinzen, in Physical Review A in 1994, studied correlated or squeezed spin states for spectroscopy and the projection noise that limits uncorrelated atoms. The Pezzè review gives the squeezing parameter in the form the lab uses, ξ² = N (ΔJ⊥)²/⟨J⟩², the variance perpendicular to the mean spin compared with the length of the mean spin, and the phase error ξ/√N that it allows.",
+          "Sørensen, Duan, Cirac and Zoller, in Nature in 2001, proposed making spin-squeezed states in a Bose–Einstein condensate with an interaction of the form J_z², the one-axis twist. They show that ξ² < 1 implies that the atoms are entangled, since every separable state has ξ² ≥ 1. This is a sufficient condition: an entangled state can still have ξ² ≥ 1. For large N they give the best squeezing from this interaction as ξ² = ½(3/N)^(2/3). The lab’s exact values approach that formula from above, as the check guide shows, so the phase error ξ/√N falls as N^(−5/6), between the standard limit and the Heisenberg limit.",
+        ],
+      },
+      {
+        h: "Sensors in use",
+        p: [
+          "Degen, Reinhard and Cappellaro, in their 2017 review in Reviews of Modern Physics, define quantum sensing as the use of quantum systems, properties or phenomena to measure a physical quantity. They name older examples, SQUID magnetometers, atomic vapour magnetometers and atomic clocks, and describe the rapid growth of the field with spin qubits, trapped ions and flux qubits as the main platforms. Most of these sensors use quantum systems as references without entanglement, which is the first kind of quantum sensing in the guide on where it is used.",
+          "Tse and colleagues, in Physical Review Letters in 2019, report the first use of squeezed vacuum to directly improve the gravitational-wave measurements of the Advanced LIGO detectors, during the third observing run, which was under way when they wrote. They report a sensitivity improvement of up to 3 dB above 50 Hz and an increase in the expected detection rate of 40 per cent for one detector and 50 per cent for the other. This is the clearest case of a measurement in routine use that beats the standard quantum limit, and it uses squeezed light, the optical relative of the lab’s spin squeezing.",
+        ],
+      },
+      {
+        h: "What this page adds",
+        list: [
+          "Exact numbers for small systems: the Fisher information of four kinds of probe up to 12 qubits, the parity signal and its error, and the squeezing of up to 500 spins, all checked against Qiskit and SciPy.",
+          "A worked trade-off under independent dephasing, with the largest useful GHZ state and the best group size for 64 qubits. These numbers come from the closed formula that the check confirms on density matrices. They are not taken from a paper, and the noise model, independent Z flips during the probe time, is the simplest one.",
+          "A Monte Carlo of repeated runs that shows the formula 1/(k V √M) holding at the best phase, and a plain account of the fringe ambiguity that a larger GHZ state brings.",
+          "What the page does not do: model real hardware, correlated noise, imperfect state preparation or readout, or the experiments in the sources. For those, read the papers.",
+        ],
+        callout: "The limits, the squeezing parameter, the entanglement criterion and the large-N formula come from the sources. The exact tables and the dephasing trade-off are the lab’s own calculations, checked independently.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab, Spin squeezing tab: compare the best ξ² at N = 400 with ½(3/N)^(2/3)", href: "/quantum-metrology-lab" },
+      { label: "Guide: Spin squeezing", href: "/quantum-metrology-lab#spin-squeezing" },
+    ],
+    faq: [
+      { q: "Which source should I read first?", a: "The Giovannetti, Lloyd and Maccone paper is short and sets out both limits. The Pezzè review is long and covers squeezing, entanglement and experiments with atoms in depth." },
+      { q: "Do the sources say dephasing removes the Heisenberg scaling?", a: "The Pezzè review says reaching the Heisenberg limit needs large amounts of protected entanglement. The specific trade-off on this page, with its numbers, is the lab’s own calculation under a simple noise model." },
+      { q: "Is the LIGO squeezing the same as the lab’s spin squeezing?", a: "It is the same idea applied to light: reduce the noise in one direction at the cost of another. The lab squeezes a collection of spins, not light." },
+    ],
+    related: ["spin-squeezing", "where-quantum-sensing-is-used", "check-the-metrology-lab"],
   },
 ];
