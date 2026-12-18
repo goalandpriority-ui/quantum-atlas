@@ -4,11 +4,13 @@ import { CurveTable, PauliTable, VqeTable, SizeTable } from "@/components/Quantu
 import { guides, references, CHEM_REVIEWED } from "@/lib/content/chemGuides";
 import { energies, spinHamiltonian, pauliDecompose, vqeEnergy, vqeOptimum, noisyEnergySigma, sizes } from "@/lib/quantum/chem";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Chemistry Lab: the hydrogen molecule from integrals to qubits",
   description:
-    "Compute the hydrogen molecule from first principles: Gaussian integrals, Hartree-Fock, the exact energy in a minimal basis, the 15-term qubit Hamiltonian and a one-angle variational circuit with realistic measurement noise. Honest about what a two-electron example can and cannot show. 8 in-depth guides.",
+    "Compute the hydrogen molecule from first principles: Gaussian integrals, Hartree-Fock, the exact energy in a minimal basis, the 15-term qubit Hamiltonian and a one-angle variational circuit with realistic measurement noise. Honest about what a two-electron example can and cannot show. A ten-part guide on the page, checked against PySCF, OpenFermion and Qiskit, with twelve opened sources.",
   alternates: { canonical: "/quantum-chemistry-lab" },
 };
 
@@ -21,10 +23,10 @@ const faq = [
   { q: "How many qubits does H2 need?", a: "Four in the plain mapping, one per spin orbital, and the Hamiltonian has 15 Pauli terms." },
   { q: "What is a variational circuit?", a: "A circuit with adjustable angles whose measured energy is minimised by a classical optimiser." },
   { q: "How many shots are needed?", a: "In the lab's term-by-term model, about 6,200 per Pauli term for chemical accuracy at 1.4 bohr." },
-  { q: "What is chemical accuracy?", a: "About 1.6 millihartree, or one kilocalorie per mole. Cited from memory." },
+  { q: "What is chemical accuracy?", a: "About 1.6 millihartree, or one kilocalorie per mole, as defined in the O'Malley experiment listed in the sources." },
   { q: "Is the lab's answer the true energy of H2?", a: "No. It is exact only within the minimal basis. A larger basis lowers it by a few hundredths of a hartree." },
   { q: "Does this show a quantum advantage?", a: "No. H2 is solved by a 2 by 2 matrix. The lab shows the machinery, not an advantage." },
-  { q: "Were the numbers checked?", a: "Yes. Against an independent Python implementation to 3e-14, and against textbook values I recall for H2 at 1.4 bohr." },
+  { q: "Were the numbers checked?", a: "Yes. Against an independent Python implementation to 3e-14, and against PySCF, OpenFermion and Qiskit, which agree on every integral, energy and Pauli term to about 10⁻⁸ or better." },
 ];
 
 const terms: [string, string][] = [
@@ -118,10 +120,10 @@ export default function Page() {
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
             <li>All integrals are computed from the Gaussian functions. Energies agree with an independent Python implementation to 3e-14.</li>
-            <li>The Hartree-Fock energy at 1.4 bohr matches the textbook value I recall, −1.1167 hartree.</li>
+            <li>PySCF gives the same integrals, Hartree-Fock energies and exact energies at twelve bond lengths, to about 10⁻⁸ hartree, as the ninth part of the guide shows.</li>
             <li>The Pauli decomposition has 15 terms and matches the independent decomposition to 8e-16.</li>
             <li>Measurement noise follows a simple term-by-term model, checked against random sampling in two programs.</li>
-            <li>The basis exponents and the textbook values are cited from memory.</li>
+            <li>The basis exponents are the ones in PySCF's STO-3G library, and every source cited was opened and read.</li>
             <li>No larger molecules, no noise in gates, no circuit compilation, no grouping of measurements and no claim of advantage.</li>
           </ul>
         </div>
@@ -146,23 +148,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it.</p>
-        <div className="space-y-6"><CurveTable /><PauliTable /><VqeTable /><SizeTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/quantum-chemistry-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from Gaussian integrals to qubits</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first says why chemistry is a natural problem for quantum computers, and the second builds the hydrogen molecule from Gaussian functions and integrals. The third covers Hartree-Fock and what it misses, and the fourth the exact answer in a small basis. The fifth maps orbitals to qubits, the sixth runs a one-angle variational circuit, and the seventh counts the cost of measurement. The eighth reproduces the lab in Python, the ninth checks every number against PySCF, OpenFermion and Qiskit, and the tenth says what the twelve sources report. The tables are computed by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-chemistry-lab" tables={{ curve: <CurveTable />, qubits: <PauliTable />, vqe: <VqeTable />, size: <SizeTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -198,8 +188,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

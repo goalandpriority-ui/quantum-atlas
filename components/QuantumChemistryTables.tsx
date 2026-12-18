@@ -9,7 +9,7 @@ const sci = (x: number) => (x < 1e7 ? x.toLocaleString("en-US") : x.toExponentia
 const RS = [0.5, 1.0, 1.4, 2.0, 3.0, 6.0];
 export function CurveTable() {
   return (
-    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">H2 in a minimal Gaussian basis, hartree. Hartree-Fock keeps both electrons in the bonding orbital. The exact value is the lowest energy of the two-electron problem in this basis. At R = 1.4 bohr the Hartree-Fock value matches the textbook figure I recall, and the exact value agrees with an independent Python calculation to 1e-13.</caption>
+    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">H2 in a minimal Gaussian basis, hartree. Hartree-Fock keeps both electrons in the bonding orbital. The exact value is the lowest energy of the two-electron problem in this basis. At every bond length both values agree with PySCF to 10⁻⁸ hartree, and the exact value agrees with an independent Python calculation to 1e-13.</caption>
       <thead><tr><th className={th}>R (bohr)</th><th className={th}>Hartree-Fock</th><th className={th}>Exact in basis</th><th className={th}>Correlation energy</th><th className={th}>Antibonding weight</th></tr></thead>
       <tbody>{RS.map((R) => { const e = energies(R); return <tr key={R}><td className={td}>{R}</td><td className={td}>{f(e.hf, 5)}</td><td className={td}>{f(e.fci, 5)}</td><td className={td}>{f(e.corr, 5)}</td><td className={td}>{f(100 * e.ci[1] * e.ci[1], 2)}%</td></tr>; })}</tbody></table></div>
   );
@@ -34,7 +34,7 @@ export function VqeTable() {
 
 export function SizeTable() {
   return (
-    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Number of ways to place the electrons in the spin orbitals, for minimal-basis sizes as I recall them, and for two made-up larger systems. Arithmetic only.</caption>
+    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Number of ways to place the electrons in the spin orbitals, for minimal-basis (STO-3G) sizes as PySCF counts them, and for two made-up larger systems. Arithmetic only.</caption>
       <thead><tr><th className={th}>System</th><th className={th}>Orbitals</th><th className={th}>Electrons</th><th className={th}>Qubits</th><th className={th}>All determinants</th><th className={th}>Spin-balanced</th></tr></thead>
       <tbody>{sizes().map((r) => <tr key={r.name}><td className={td}>{r.name}</td><td className={td}>{r.orbitals}</td><td className={td}>{r.electrons}</td><td className={td}>{r.qubits}</td><td className={td}>{sci(r.dets)}</td><td className={td}>{sci(r.sz0)}</td></tr>)}</tbody></table></div>
   );
