@@ -517,7 +517,7 @@ export const learningLevels: LearningLevel[] = [
       {
         slug: "discrete-logarithms-on-a-quantum-computer",
         title: "Discrete Logarithms on a Quantum Computer",
-        summary: "Classical attacks worked by hand, Shor"s two-register algorithm run exactly for p = 17, and elliptic-curve resource estimates.",
+        summary: "Classical attacks worked by hand, Shor’s two-register algorithm run exactly for p = 17, and elliptic-curve resource estimates.",
         available: true,
       },
       {
