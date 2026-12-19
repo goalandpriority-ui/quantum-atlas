@@ -30,7 +30,6 @@ import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
 import { guides as lab_rbGuides } from "@/lib/content/rbGuides";
-import { guides as lab_rcsGuides } from "@/lib/content/rcsGuides";
 import { guides as lab_spinGuides } from "@/lib/content/spinGuides";
 import { guides as lab_stabilizerGuides } from "@/lib/content/stabilizerGuides";
 import { guides as lab_surfaceGuides } from "@/lib/content/surfaceGuides";
@@ -44,7 +43,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
   "/quantum-circuit-converter": lab_converterGuides,
-  "/random-circuit-sampling-lab": lab_rcsGuides,
   "/randomized-benchmarking-lab": lab_rbGuides,
   "/spin-qubit-lab": lab_spinGuides,
   "/stabilizer-formalism-lab": lab_stabilizerGuides,
