@@ -187,7 +187,7 @@ function Bell() {
   const rows = [0.75, 0.8, 0.85, 0.9, 0.95, 1];
   return (
     <div className="text-sm text-ink-muted">
-      <p className="text-xs mb-3">A Bell test can certify that outputs are unpredictable without trusting the devices. The measured CHSH value S bounds the min-entropy of an output, using the formula 1 − log2(1 + √(2 − S²/4)), as I recall it from the literature. At S = 2 nothing is certified, and at 2√2 a full bit per run. The bound is for the ideal case and is not a full security analysis, which also needs a short random seed to choose the settings.</p>
+      <p className="text-xs mb-3">A Bell test can certify that outputs are unpredictable without trusting the devices. The measured CHSH value S bounds the min-entropy of an output, using equation 6 of Pironio et al. (2010), 1 − log2(1 + √(2 − S²/4)). At S = 2 nothing is certified, and at 2√2 a full bit per run. The bound is for the ideal case and is not a full security analysis, which also needs a short random seed to choose the settings.</p>
       <div className="flex flex-wrap gap-4 items-end mb-4 text-xs">
         <label className="flex flex-col gap-1">Measured CHSH value S = {S.toFixed(3)} (source visibility {(S / (2 * Math.SQRT2)).toFixed(3)})<input type="range" min={2} max={2 * Math.SQRT2} step={0.002} value={S} onChange={(e) => setS(Number(e.target.value))} /></label>
         <label className="flex flex-col gap-1">Bits wanted<select className={sel} value={want} onChange={(e) => setWant(Number(e.target.value))}>{[100, 1000, 100000].map((x) => <option key={x} value={x}>{x.toLocaleString("en-US")}</option>)}</select></label>

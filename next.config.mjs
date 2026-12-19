@@ -40,6 +40,7 @@ const nextConfig = {
       { source: "/quantum-game-theory-lab/:slug", destination: "/quantum-game-theory-lab", permanent: true },
       { source: "/quantum-kernel-lab/:slug", destination: "/quantum-kernel-lab", permanent: true },
       { source: "/quantum-metrology-lab/:slug", destination: "/quantum-metrology-lab", permanent: true },
+      { source: "/quantum-random-number-lab/:slug", destination: "/quantum-random-number-lab", permanent: true },
       { source: "/portfolio-optimization-lab/:slug", destination: "/portfolio-optimization-lab", permanent: true },
       { source: "/photonic-lab/:slug", destination: "/photonic-lab", permanent: true },
       { source: "/oracle-algorithms-lab/:slug", destination: "/oracle-algorithms-lab", permanent: true },

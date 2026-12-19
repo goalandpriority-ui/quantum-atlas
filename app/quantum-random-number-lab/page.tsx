@@ -4,11 +4,13 @@ import { EntropyTable, TestsTable, PassTable, CertTable } from "@/components/Qrn
 import { guides, references, QRNG_REVIEWED } from "@/lib/content/qrngGuides";
 import { h2, hmin, vnYield, leftoverLength, certifiedMinEntropy, wernerS, monobit, runsTest, genLcgLow, bitsFromString } from "@/lib/quantum/qrng";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Random Number Lab: bias, extraction, NIST-style tests and certified randomness",
   description:
-    "Explore quantum random number generation: biased sources, Shannon and min-entropy, von Neumann and Toeplitz extraction, three NIST-style statistical tests, and the CHSH bound on certified randomness. 8 in-depth guides.",
+    "Explore quantum random number generation: biased sources, Shannon and min-entropy, von Neumann and Toeplitz extraction, three NIST-style statistical tests, and the CHSH bound on certified randomness. A ten-part guide on the page, checked against NumPy, SciPy and Qiskit, with eight opened sources.",
   alternates: { canonical: "/quantum-random-number-lab" },
 };
 
@@ -17,11 +19,11 @@ const faq = [
   { q: "Why do raw quantum bits need processing?", a: "Real devices are slightly biased. An unbalanced beam splitter with p = 0.7 gives bits with min-entropy 0.5146 per bit, so 128 raw bits are worth about 65.9 bits of guessing resistance." },
   { q: "What is min-entropy?", a: "Minus the log of the chance of the likeliest outcome. It measures how well the best guess does, and it is the entropy that security uses." },
   { q: "How does the von Neumann extractor work?", a: "It reads pairs of bits, turns 01 into 0 and 10 into 1, and discards 00 and 11. For independent bits the output is exactly fair, with p(1 − p) output bits per input bit." },
-  { q: "What is seeded hashing?", a: "Multiplying the raw bits by a random Toeplitz matrix over two values. The safe output length is about n times the min-entropy minus a safety margin, by the leftover hash lemma as I recall it." },
+  { q: "What is seeded hashing?", a: "Multiplying the raw bits by a random Toeplitz matrix over two values. The safe output length is about n times the min-entropy minus a safety margin, by the leftover hash lemma in the form Ma and colleagues give for Toeplitz hashing." },
   { q: "Can statistical tests prove that a source is quantum?", a: "No. A seeded software generator passes them. Tests can reject a flawed source but cannot show that bits are unpredictable." },
-  { q: "What is certified randomness?", a: "Randomness whose unpredictability is bounded by a Bell test, without trusting the inner workings of the devices. A CHSH value S gives about 1 − log2(1 + √(2 − S²/4)) bits per run, as I recall the bound." },
+  { q: "What is certified randomness?", a: "Randomness whose unpredictability is bounded by a Bell test, without trusting the inner workings of the devices. A CHSH value S gives about 1 − log2(1 + √(2 − S²/4)) bits per run, by equation 6 of Pironio et al. (2010)." },
   { q: "Is the lab's simulation exact?", a: "Entropies, extractor yields, p-values and the entropy bound are exact formulas. The samples come from a seeded software generator, so they imitate a physical source and are not quantum random." },
-  { q: "Are the NIST tests reproduced exactly?", a: "The three tests reproduce the worked examples of NIST SP 800-22 as I recall them, to six digits. The lab implements three tests, not the full suite." },
+  { q: "Are the NIST tests reproduced exactly?", a: "The three tests reproduce all six worked examples of NIST SP 800-22 Revision 1a to six digits, and an independent NumPy version gives the same. The lab implements three tests, not the full suite." },
   { q: "Should I use this for keys?", a: "No. It is educational. Use the operating system's cryptographic generator for keys." },
 ];
 
@@ -78,37 +80,20 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>Entropies, extractor yields and test p-values are exact formulas. The special functions agree with SciPy to nine digits.</li>
-            <li>The three tests reproduce the worked examples of NIST SP 800-22 as I recall them, to six digits. The full suite has many more tests.</li>
+            <li>Entropies, extractor yields and test p-values are exact formulas. The special functions agree with SciPy to twelve decimal places, and every table was recomputed with NumPy, SciPy and Qiskit.</li>
+            <li>The three tests reproduce all six worked examples of NIST SP 800-22 Revision 1a to six digits, and the block size follows its advice. The full suite has many more tests.</li>
             <li>The von Neumann extractor is checked against 400,000-bit simulations. Seeded hashing is checked for linearity and, on a tiny case, exactly over all seeds and inputs.</li>
             <li>The sample bits come from a seeded software generator and imitate a physical source. Nothing here is quantum random.</li>
-            <li>The entropy bound for Bell tests and the hashing length are formulas recalled from the literature. No finite-size analysis and no quantum side information.</li>
+            <li>The entropy bound for Bell tests is equation 6 of Pironio et al., and the hashing length is the leftover hash lemma as Ma and colleagues state it. No finite-size analysis and no side information.</li>
           </ul>
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <EntropyTable />
-          <TestsTable />
-          <PassTable />
-          <CertTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-random-number-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from biased bits to certified randomness</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first two explain what a quantum generator is and why min-entropy, not Shannon entropy, sets security. The third and fourth clean biased bits, first by von Neumann pairing and then by seeded Toeplitz hashing. The fifth and sixth run three NIST tests and show what no test can prove, and the seventh bounds randomness with a Bell test. The eighth runs a short program, the ninth checks every number against NumPy, SciPy and Qiskit, and the tenth says what each source reports. The four tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-random-number-lab" tables={{ entropy: <EntropyTable />, tests: <TestsTable />, pass: <PassTable />, cert: <CertTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -148,10 +133,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original documents. Check the originals for exact citations, test definitions and the exact form of the bounds.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
