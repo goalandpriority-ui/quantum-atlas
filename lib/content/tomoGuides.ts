@@ -308,7 +308,7 @@ export const guides: TomoGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Two qubits tab, read the slope of the plot", href: "/tomography-lab" },
-      { label: "Guide: Randomized benchmarking, precision against shots", href: "/randomized-benchmarking-lab/sequence-lengths-shots-and-precision" },
+      { label: "Guide: Randomized benchmarking, precision against shots", href: "/randomized-benchmarking-lab#sequence-lengths-shots-and-precision" },
       { label: "Lab: Pass or fail in the Quantum Volume Lab, another statistical test", href: "/quantum-volume-lab" },
     ],
     faq: [
@@ -519,7 +519,7 @@ export const guides: TomoGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Process tab, raise the measurement error and read the plot", href: "/tomography-lab" },
-      { label: "Lab: Randomized Benchmarking, insensitive to this error", href: "/randomized-benchmarking-lab/what-randomized-benchmarking-is" },
+      { label: "Lab: Randomized Benchmarking, insensitive to this error", href: "/randomized-benchmarking-lab#what-randomized-benchmarking-is" },
       { label: "Lab: Quantum Channels Lab, how a channel acts on states", href: "/quantum-channels-lab" },
     ],
     faq: [

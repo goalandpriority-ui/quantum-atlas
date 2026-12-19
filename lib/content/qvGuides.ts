@@ -667,7 +667,7 @@ export const guides: QvGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Pass or fail tab, change circuits and shots", href: "/quantum-volume-lab" },
-      { label: "Lab: Randomized Benchmarking, how precision depends on shots", href: "/randomized-benchmarking-lab/sequence-lengths-shots-and-precision" },
+      { label: "Lab: Randomized Benchmarking, how precision depends on shots", href: "/randomized-benchmarking-lab#sequence-lengths-shots-and-precision" },
       { label: "Research: Cross et al., quantum volume", href: "/research/cross-quantum-volume-2019" },
     ],
     faq: [
@@ -805,7 +805,7 @@ export const guides: QvGuide[] = [
     ],
     tryIt: [
       { label: "Lab: One circuit tab, count the blocks for each n", href: "/quantum-volume-lab" },
-      { label: "Lab: Randomized Benchmarking, coherent and incoherent errors", href: "/randomized-benchmarking-lab/coherent-and-incoherent-noise-in-rb" },
+      { label: "Lab: Randomized Benchmarking, coherent and incoherent errors", href: "/randomized-benchmarking-lab#coherent-and-incoherent-noise-in-rb" },
       { label: "Lab: Transmon Qubit Lab, a platform with fixed connectivity", href: "/transmon-lab" },
     ],
     faq: [

@@ -132,7 +132,7 @@ export const cycleBenchmarking: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
-    { label: "Fitting the decay and SPAM (guide)", href: "/randomized-benchmarking-lab/fitting-the-decay-and-spam" },
+    { label: "Fitting the decay and SPAM (guide)", href: "/randomized-benchmarking-lab#fitting-the-decay-and-spam" },
     { label: "Trapped-Ion Qubit (dictionary)", href: "/dictionary/trapped-ion-qubit" },
   ],
   sources: [
