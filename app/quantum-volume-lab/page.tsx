@@ -4,27 +4,29 @@ import { ModelTable, NoiseTable, StatsTable, ScaleTable } from "@/components/Qua
 import { guides, references, QV_REVIEWED } from "@/lib/content/qvGuides";
 import { meanHop, sweepHop, qFromInfidelity, blocksFor, hopEstimate, passTest, PT_HEAVY } from "@/lib/quantum/qv";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Volume Lab: model circuits, heavy outputs, noise and the pass test",
   description:
-    "Explore the quantum volume test: random square circuits, heavy outputs above the median, how noise lowers the heavy output probability, the two-thirds pass criterion with its statistical margin, and the largest size that passes. Honest about what one number cannot tell you. 8 in-depth guides.",
+    "Explore the quantum volume test: random square circuits, heavy outputs above the median, how noise lowers the heavy output probability, the two-thirds pass criterion with its statistical margin, and the largest size that passes. Honest about what one number cannot tell you. A ten-part guide on the page, checked against Qiskit, NumPy and SciPy, with five opened sources.",
   alternates: { canonical: "/quantum-volume-lab" },
 };
 
 const faq = [
   { q: "What is quantum volume?", a: "A single number, 2 to the power n, where n is the largest size of random square circuit (n qubits, n layers) that a device runs well enough to pass a statistical test. It is meant to combine the number of qubits, the gate quality, the connectivity and the compiler." },
   { q: "What is a heavy output?", a: "A bit string that the ideal circuit produces with a probability above the median of all 2^n probabilities. Half of the strings are heavy. A perfect device lands on one about 85 percent of the time for large circuits, and a device that outputs pure noise lands on one half of the time." },
-  { q: "What is the pass criterion?", a: "The heavy output probability, measured over many random circuits, less a margin for statistics, must be above two thirds. The lab uses two binomial standard errors over the total number of shots, which is a simplification of the published treatment." },
+  { q: "What is the pass criterion?", a: "The heavy output probability, measured over many random circuits, less a margin for statistics, must be above two thirds. The lab uses two binomial standard errors over the total number of shots. The published test of Cross et al. is stricter: it counts each circuit as one trial, so with 200 circuits the mean must reach about 0.73, whatever the shots." },
   { q: "Where does 0.85 come from?", a: "For large random circuits the ideal probabilities follow an exponential distribution. The weight above its median is (1 + ln 2)/2, which is 0.8466. Small circuits give different values, 0.79 at two qubits and about 0.84 to 0.86 at three to five in the lab." },
   { q: "How is the noise modelled?", a: "After each two-qubit block, the pair is replaced by the maximally mixed state with probability q, which gives an average infidelity of r = 3q/4 per block. A readout flip on each qubit can be added. The full density matrix is simulated." },
-  { q: "Is the error per block the error of a native gate?", a: "No. A random block is built from native gates, and I recall that it takes up to three two-qubit gates. To first order the error of a block is about three times that of the native gate, ignoring single-qubit errors." },
+  { q: "Is the error per block the error of a native gate?", a: "No. A random block is built from native gates, and Vatan and Williams show that it takes at most three CNOT gates and fifteen one-qubit gates. To first order the error of a block is about three times that of the native gate, ignoring single-qubit errors." },
   { q: "Why do some sizes tolerate more error than smaller ones?", a: "The number of blocks goes 2, 3, 8, 10, 18 for n = 2 to 6 and the ideal signal is smaller at two qubits. In the lab, three qubits tolerate an infidelity of about 0.26 per block and two qubits about 0.17." },
-  { q: "Why does the margin matter?", a: "A device near its limit passes only part of the time. In the lab's repeated runs at four qubits, the pass rate was 100 percent at r = 0.06, 42 percent at 0.075 and 2 percent at 0.09." },
+  { q: "Why does the margin matter?", a: "A device near its limit passes only part of the time. In the lab's repeated runs at four qubits, the pass rate of the lab’s test was 100 percent at r = 0.06, 52 percent at 0.075 and 0 percent at 0.09." },
   { q: "Does the test need a classical computer?", a: "Yes. The heavy outputs come from the ideal probabilities, which need 2^n amplitudes. This limits the test to sizes a classical computer can handle." },
   { q: "Does a high volume mean a useful computer?", a: "Not by itself. The circuits are random, and a useful algorithm has structure. The volume says nothing about error-corrected computing." },
   { q: "Does the lab simulate a real device?", a: "No. It has all-to-all connectivity, depolarizing noise only, perfect single-qubit gates and up to six qubits. It quotes no device numbers." },
-  { q: "How accurate is the engine?", a: "For a fixed circuit it matches an independent NumPy density-matrix calculation to about 10 digits. Averages over random circuits match a second implementation within sampling error." },
+  { q: "How accurate is the engine?", a: "For three fixed circuits it matches Qiskit’s density matrices to about 10⁻¹⁶ in every output probability. Averages over random circuits match a second implementation within sampling error." },
 ];
 
 const terms: [string, string][] = [
@@ -46,7 +48,7 @@ const myths: [string, string][] = [
   ["Quantum volume is the number of qubits.", "It is 2 to the power of the largest size that passes, and it depends on gate quality and connectivity."],
   ["A higher volume means a better computer for every task.", "It means better on this family of random circuits. Structured algorithms can behave differently."],
   ["Gate error alone sets the volume.", "Connectivity, compilation, crosstalk and readout also matter, and the lab models only an error per block."],
-  ["A pass is a sharp yes or no.", "Near the limit a device passes only part of the time. The lab shows 42 percent at one setting."],
+  ["A pass is a sharp yes or no.", "Near the limit a device passes only part of the time. The lab shows 52 percent at one setting."],
   ["The error per block is the native gate error.", "A block is built from up to about three native two-qubit gates, plus single-qubit gates."],
   ["The test works for any number of qubits.", "It needs a classical calculation of the ideal outputs, so it is limited by what a classical computer can do."],
   ["The lab's numbers are device numbers.", "They are model results for an idealised machine."],
@@ -90,7 +92,7 @@ export default function Page() {
         How do you compare quantum computers that differ in size, gate quality and wiring? Counting qubits is not enough, because a device with many noisy qubits can do less than one with fewer good ones. Quantum volume asks one practical question instead: what is the largest random circuit, with as many layers as qubits, that the machine runs well enough to be told apart from guessing? The circuits are random so that no device can be tuned to them, and the answer is reported as 2 to the power of that size.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
-        This lab simulates the test for up to six qubits. You can look at one random circuit and its heavy outputs, the strings that the ideal circuit favours, and watch the noise flatten the distribution. You can see how the heavy output probability falls with the error of each two-qubit block and with the size of the circuit, and why a device must stay above two thirds with a margin for statistics. A last tab finds the largest size that passes for a chosen error, and compares the exact result with a crude estimate. Every number comes from one engine, checked against an independent calculation.
+        This lab simulates the test for up to six qubits. You can look at one random circuit and its heavy outputs, the strings that the ideal circuit favours, and watch the noise flatten the distribution. You can see how the heavy output probability falls with the error of each two-qubit block and with the size of the circuit, and why a device must stay above two thirds with a margin for statistics. A last tab finds the largest size that passes for a chosen error, and compares the exact result with a crude estimate. Every number comes from one engine, checked against Qiskit, NumPy and SciPy.
       </p>
       <p className="text-ink-muted max-w-3xl mb-3 leading-relaxed">
         What it cannot show is a real machine. The lab has all-to-all connectivity, one kind of noise, perfect single-qubit gates and at most six qubits. The error per block is not the error of a native gate, and the guides explain how far apart the two are. The lab quotes no device volumes, and for those you should use the papers and the vendors' own reports, read with the questions on this page.
@@ -114,8 +116,8 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The random circuits, the density-matrix simulation and the heavy output probabilities match an independent NumPy calculation for a fixed circuit to about 10 digits, and agree on averages with a second implementation that uses SciPy for the random unitaries.</li>
-            <li>The definition of the test follows the Cross et al. paper as I recall it, and the lab states where it simplifies, namely the standard error.</li>
+            <li>The density-matrix simulation and the heavy output probabilities match Qiskit for three fixed circuits to about 10⁻¹⁶, and agree on averages with new circuits drawn with SciPy’s random unitaries.</li>
+            <li>The definition of the test follows the Cross et al. paper. The lab shows its own simpler standard error beside the paper’s worst-case test from equation 32.</li>
             <li>The value (1 + ln 2)/2 for large circuits, the relation r = 3q/4, the rough estimate with (1 − q)^G and the cost of a block in native gates are standard or my own derivations, labelled in the guides.</li>
             <li>Observations such as the pass rates near the threshold come from the lab's own repeated runs, with 60 repetitions, and are not claims about devices.</li>
             <li>There is no limited connectivity, crosstalk, leakage, coherent error, gate-dependent noise or compiler.</li>
@@ -144,23 +146,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. All spins are ideal, with square pulses, and the only noise is the quasi-static noise named in each caption.</p>
-        <div className="space-y-6"><ModelTable /><NoiseTable /><StatsTable /><ScaleTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/quantum-volume-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from random square circuits to a volume</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first two define the test and explain heavy outputs and the value 0.85. The third adds noise, the fourth sets out the pass test, the lab’s and the published one, and the fifth turns an error rate into a largest passing size. The sixth and seventh cover what the lab leaves out and what a volume cannot tell you. The eighth runs a short program, the ninth checks every number against Qiskit, NumPy and SciPy, and the tenth says what each source reports. The four tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-volume-lab" tables={{ model: <ModelTable />, noise: <NoiseTable />, stats: <StatsTable />, scale: <ScaleTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -200,8 +190,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

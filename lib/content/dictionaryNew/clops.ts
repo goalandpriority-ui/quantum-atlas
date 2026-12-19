@@ -116,7 +116,7 @@ export const clops: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Quantum Volume Lab", href: "/quantum-volume-lab" },
-    { label: "Model circuits and heavy outputs (guide)", href: "/quantum-volume-lab/model-circuits-and-heavy-outputs" },
+    { label: "Model circuits and heavy outputs (guide)", href: "/quantum-volume-lab#model-circuits-and-heavy-outputs" },
     { label: "Quantum Volume (dictionary)", href: "/dictionary/quantum-volume" },
   ],
   sources: [

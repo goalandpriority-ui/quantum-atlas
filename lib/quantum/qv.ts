@@ -199,6 +199,24 @@ export function passTest(hbar: number, totalShots: number) {
   return { sigma, lower: hbar - 2 * sigma, pass: hbar - 2 * sigma > 2 / 3 };
 }
 
+/**
+ * The published pass test, eq. 32 of Cross, Bishop, Sheldon, Nation and Gambetta, Phys. Rev. A 100, 032328 (2019):
+ * (n_h - 2 sqrt(n_h (n_s - n_h / n_c))) / (n_c n_s) > 2/3. It assumes the worst case, in which each circuit's heavy
+ * probability is 0 or 1, so the count is binomial in the number of circuits n_c. Divided through, the lower bound is
+ * h - 2 sqrt(h (1 - h) / n_c), whatever the number of shots. The paper asks for at least 100 circuits.
+ */
+export function passTestPublished(hbar: number, circuits: number) {
+  const sigma = Math.sqrt(Math.max(hbar * (1 - hbar), 0) / circuits);
+  return { sigma, lower: hbar - 2 * sigma, pass: hbar - 2 * sigma > 2 / 3 };
+}
+
+/** The smallest mean heavy output probability that passes the published test with the given number of circuits. */
+export function publishedLevel(circuits: number): number {
+  let lo = 2 / 3, hi = 1;
+  for (let i = 0; i < 60; i++) { const mid = 0.5 * (lo + hi); if (passTestPublished(mid, circuits).pass) hi = mid; else lo = mid; }
+  return hi;
+}
+
 /** Binomial draw of heavy counts from a circuit's noisy heavy weight. */
 export function sampleHeavy(h: number, shots: number, r: () => number): number {
   let k = 0;

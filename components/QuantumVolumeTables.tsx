@@ -1,4 +1,4 @@
-import { meanHop, sweepHop, crossingR, qFromInfidelity, blocksFor, hopEstimate, PT_HEAVY } from "../lib/quantum/qv";
+import { meanHop, sweepHop, crossingR, qFromInfidelity, blocksFor, hopEstimate, publishedLevel, PT_HEAVY } from "../lib/quantum/qv";
 
 const wrap = "rounded-xl border border-line overflow-x-auto";
 const th = "text-left font-normal text-ink-soft py-1 px-2";
@@ -36,18 +36,18 @@ export function NoiseTable() {
   );
 }
 
-export type CrossRow = { n: number; mean: number; margin: number };
+export type CrossRow = { n: number; mean: number; margin: number; published: number };
 let cCache: CrossRow[] | null = null;
 export function crossRows(): CrossRow[] {
-  if (!cCache) cCache = MN.map((n) => ({ n, mean: crossingR(n, 40, 13, 2 / 3, 0), margin: crossingR(n, 40, 13, 2 / 3 + 2 * Math.sqrt((2 / 9) / 10000), 0) }));
+  if (!cCache) cCache = MN.map((n) => ({ n, mean: crossingR(n, 40, 13, 2 / 3, 0), margin: crossingR(n, 40, 13, 2 / 3 + 2 * Math.sqrt((2 / 9) / 10000), 0), published: crossingR(n, 40, 13, publishedLevel(200), 0) }));
   return cCache;
 }
 export function StatsTable() {
   const rows = crossRows();
   return (
-    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Block infidelity at which the mean heavy output probability falls to two thirds, and to the level where the pass test with 10,000 shots in total fails (two thirds plus two standard errors, about 0.676). The same 40 circuits are used for both.</caption>
-      <thead><tr><th className={th}>Qubits n</th><th className={th}>Mean reaches 2/3 at r =</th><th className={th}>Test fails at r =</th></tr></thead>
-      <tbody>{rows.map((r) => <tr key={r.n}><td className={td}>{r.n}</td><td className={td}>{r.mean.toFixed(4)}</td><td className={td}>{r.margin.toFixed(4)}</td></tr>)}</tbody></table></div>
+    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Block infidelity at which the mean heavy output probability falls to two thirds, and to the level where the pass test with 10,000 shots in total fails (two thirds plus two standard errors, about 0.676), and where the published test of Cross et al. with 200 circuits fails, at a mean of about {publishedLevel(200).toFixed(3)} whatever the shots. The same 40 circuits are used for all three.</caption>
+      <thead><tr><th className={th}>Qubits n</th><th className={th}>Mean reaches 2/3 at r =</th><th className={th}>Lab test fails at r =</th><th className={th}>Published test, 200 circuits, fails at r =</th></tr></thead>
+      <tbody>{rows.map((r) => <tr key={r.n}><td className={td}>{r.n}</td><td className={td}>{r.mean.toFixed(4)}</td><td className={td}>{r.margin.toFixed(4)}</td><td className={td}>{r.published.toFixed(4)}</td></tr>)}</tbody></table></div>
   );
 }
 
