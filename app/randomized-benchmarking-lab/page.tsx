@@ -4,11 +4,13 @@ import { DecayTable, NoiseTable, PrecisionTable, InterleavedTable } from "@/comp
 import { guides, references, RB_REVIEWED } from "@/lib/content/rbGuides";
 import { depolarizing, coherentX, relaxation, avgInfidelity, sequenceSurvival, rng, pFromR, bestLength, sigmaR } from "@/lib/quantum/rb";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Randomized Benchmarking Lab: Clifford sequences, decay fits, noise types and interleaved gates",
   description:
-    "Explore randomized benchmarking of a single qubit: the decay of survival with sequence length, why the error rate does not depend on state preparation and measurement, coherent against incoherent noise, the best sequence length and its precision, and interleaved benchmarking of one gate. Honest about what one average number cannot tell you. 8 in-depth guides.",
+    "Explore randomized benchmarking of a single qubit: the decay of survival with sequence length, why the error rate does not depend on state preparation and measurement, coherent against incoherent noise, the best sequence length and its precision, and interleaved benchmarking of one gate. Honest about what one average number cannot tell you. A ten-part guide on the page, checked against Qiskit, NumPy and SciPy, with seven opened sources.",
   alternates: { canonical: "/randomized-benchmarking-lab" },
 };
 
@@ -23,7 +25,7 @@ const faq = [
   { q: "What is interleaved benchmarking?", a: "A method that inserts one gate between the random Cliffords. The ratio of the decay constants with and without the inserted gate gives its error, as (1 − p_interleaved / p_reference)/2. It is exact for depolarizing noise in the lab and is an estimate in general." },
   { q: "Does a good benchmarking number mean a circuit will work?", a: "Not necessarily. It is an average over random circuits. Coherent errors, crosstalk and leakage can matter more in a structured circuit." },
   { q: "Does the lab simulate a real device?", a: "No. It simulates one ideal qubit with the same noise after every gate. It has no leakage, no crosstalk, no gate-dependent noise and no two-qubit gates." },
-  { q: "How accurate is the engine?", a: "The survival probabilities match an independent density-matrix calculation with Kraus operators to about 10⁻¹⁴, using Cliffords generated from the Hadamard and phase gates. The precision formula matches random sampling within the sampling error." },
+  { q: "How accurate is the engine?", a: "Its 24 Cliffords are exactly the group that Qiskit generates from the Hadamard and phase gates, its channel infidelities match Qiskit’s average gate fidelity to 10⁻¹⁶, and single recorded sequences replayed on Qiskit density matrices agree to about 10⁻¹⁵. The precision formula matches 100,000 simulated experiments within the sampling error." },
   { q: "How does it relate to calibration?", a: "Calibration tunes a gate and benchmarking measures how good it is. The Pulse Calibration Lab covers the first, and the amplitude error that it studies appears here as a coherent rotation." },
 ];
 
@@ -114,10 +116,10 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The 24 Cliffords, the sequences with a recovery gate, and the noise channels match an independent density-matrix calculation with Kraus operators to about 10⁻¹⁴, using Cliffords generated from the Hadamard and phase gates.</li>
+            <li>The 24 Cliffords are exactly the group Qiskit generates from the Hadamard and phase gates, and single sequences with a recovery gate, noise and measurement error match Qiskit density matrices to about 10⁻¹⁵.</li>
             <li>The relation r = (3 − Tr M)/6 and the decay constant p = Tr M/3 are standard results that the engine reproduces for sequences with the same noise after every gate.</li>
             <li>The relaxation formula t/(3T1) + t/(3Tφ), the best sequence length where the decay has fallen to 0.45 of its excess, and the 2.5/√shots precision are this page's own derivations, checked against random sampling.</li>
-            <li>The interleaved estimate is exact for depolarizing noise in the lab and an estimate otherwise. The published bounds are cited from memory and not reproduced.</li>
+            <li>The interleaved estimate is exact for depolarizing noise in the lab and an estimate otherwise. The guide gives the published bound of Magesan and colleagues, and every estimate in the table lies within it.</li>
             <li>There is no leakage, crosstalk, gate-dependent noise, drift or two-qubit gate.</li>
             <li>Fits for coherent errors with few sequences can fail, and the lab shows that rather than hiding it.</li>
             <li>No claim is made about the performance of any named device.</li>
@@ -144,23 +146,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. All spins are ideal, with square pulses, and the only noise is the quasi-static noise named in each caption.</p>
-        <div className="space-y-6"><DecayTable /><NoiseTable /><PrecisionTable /><InterleavedTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/randomized-benchmarking-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from random sequences to one error rate</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first explains the protocol, the second derives the error rate from twirling, and the third covers the fit and preparation and measurement errors. The fourth compares coherent and incoherent noise, the fifth chooses lengths and shots, and the sixth covers interleaved benchmarking. The seventh says what the number cannot tell you, the eighth runs a short program, the ninth checks every number against Qiskit, NumPy and SciPy, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/randomized-benchmarking-lab" tables={{ decay: <DecayTable />, noise: <NoiseTable />, precision: <PrecisionTable />, interleaved: <InterleavedTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -200,8 +190,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

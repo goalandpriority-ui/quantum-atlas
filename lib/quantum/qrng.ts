@@ -53,11 +53,11 @@ export function vonNeumann(bits: Uint8Array): Uint8Array {
 /** Expected output bits per input bit: each pair gives a bit with chance 2p(1-p), and a pair uses two inputs. */
 export const vnYield = (p: number) => p * (1 - p);
 
-/** Output length of seeded hashing from the leftover hash lemma as I recall it: m = floor(n Hmin - 2 log2(1/eps)). */
+/** Output length of seeded hashing from the leftover hash lemma, m = k - 2 log2(1/eps) with k = n Hmin (Ma, Xu, Xu, Tan, Qi and Lo, arXiv 1207.1473, eq. 9). */
 export function leftoverLength(n: number, hminPerBit: number, log2InvEps: number): number {
   return Math.max(0, Math.floor(n * hminPerBit - 2 * log2InvEps));
 }
-/** Toeplitz hashing over GF(2): output_i = XOR_j s[i - j + n - 1] x_j, with a seed of n + m - 1 random bits. */
+/** Toeplitz hashing over GF(2): output_i = XOR_j s[i - j + n - 1] x_j, with a seed of n + m - 1 random bits (the seed length given by Ma et al., arXiv 1207.1473). */
 export function toeplitz(bits: Uint8Array, m: number, seed: number): Uint8Array {
   const n = bits.length, rng = mulberry32(seed), s = new Uint8Array(n + m - 1);
   for (let i = 0; i < s.length; i++) s[i] = rng() < 0.5 ? 1 : 0;
@@ -126,14 +126,16 @@ export function blockFreq(bits: ArrayLike<number>, M: number): TestResult {
   const p = igamc(N / 2, chi / 2);
   return { name: `Block frequency (M = ${M})`, stat: chi, p, pass: p >= ALPHA };
 }
+/** Block size follows SP 800-22 Rev 1a, section 2.2.7: M ≥ 20, M > 0.01 n and N = floor(n / M) < 100. */
+export const blockSize = (n: number) => Math.max(20, Math.floor(n / 100) + 1);
 export function runAllTests(bits: ArrayLike<number>): TestResult[] {
-  return [monobit(bits), runsTest(bits), blockFreq(bits, Math.max(8, Math.min(128, Math.floor(bits.length / 100))))];
+  return [monobit(bits), runsTest(bits), blockFreq(bits, blockSize(bits.length))];
 }
 export const bitsFromString = (s: string) => Uint8Array.from(s.split("").map(Number));
 
 // ------------------------------------------------------------------ Bell-certified entropy
 
-/** Min-entropy per run certified by a CHSH value S, 1 - log2(1 + sqrt(2 - S^2/4)), as I recall from Pironio et al. (2010). */
+/** Min-entropy per run certified by a CHSH value S, 1 - log2(1 + sqrt(2 - S^2/4)): eq. 6 of Pironio et al., Nature 464, 1021 (2010). */
 export function certifiedMinEntropy(S: number): number {
   if (S <= 2) return 0;
   const s = Math.min(S, 2 * Math.SQRT2);

@@ -97,7 +97,7 @@ export const qubitConnectivity: Partial<DictionaryTerm> = {
     { label: "Compiler Lab", href: "/compiler-lab" },
     { label: "Circuit Builder", href: "/circuit-builder" },
     { label: "Neutral Atom Lab", href: "/neutral-atom-lab" },
-    { label: "Guide: connectivity, compilation and what is hidden", href: "/quantum-volume-lab/connectivity-compilation-and-what-is-hidden" },
+    { label: "Guide: connectivity, compilation and what is hidden", href: "/quantum-volume-lab#connectivity-compilation-and-what-is-hidden" },
     { label: "Dictionary: swap gate", href: "/dictionary/swap-gate" },
   ],
   sources: [

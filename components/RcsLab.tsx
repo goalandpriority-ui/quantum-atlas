@@ -70,7 +70,7 @@ function Xeb() {
         {res && <Row k="Measured XEB with noise" v={res.x.toFixed(3)} note="average over 120 noisy runs, exact expectation" />}
         {res && <Row k="Product times noise-free XEB" v={(res.pred * res.self).toFixed(3)} note="the simple prediction" />}
       </tbody></table>
-      <p className="text-xs text-ink-soft">The product of gate fidelities is a simple prediction for XEB, as I recall from the literature. In small circuits it is only roughly right, and it tends to underestimate XEB when the fidelity is low, because a few errors do not fully scramble the output. The page&apos;s table shows numbers averaged over three circuits.</p>
+      <p className="text-xs text-ink-soft">The product of gate fidelities is a simple prediction for XEB, the model the 2019 experiment reports predicts its scores. In small circuits it is only roughly right, and it tends to underestimate XEB when the fidelity is low, because a few errors do not fully scramble the output. The page&apos;s table shows numbers averaged over three circuits.</p>
     </div>
   );
 }

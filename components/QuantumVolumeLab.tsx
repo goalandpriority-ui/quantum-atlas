@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { modelCircuit, idealProbs, noisyProbs, heavySet, heavyWeight, median, sweepHop, qFromInfidelity, passTest, blocksFor, hopEstimate, mulberry32, sampleHeavy, PT_HEAVY, gateCount } from "../lib/quantum/qv";
+import { modelCircuit, idealProbs, noisyProbs, heavySet, heavyWeight, median, sweepHop, qFromInfidelity, passTest, passTestPublished, publishedLevel, blocksFor, hopEstimate, mulberry32, sampleHeavy, PT_HEAVY, gateCount } from "../lib/quantum/qv";
 
 type Tab = "model" | "noise" | "stats" | "scale";
 const TABS: { id: Tab; label: string }[] = [
@@ -97,6 +97,7 @@ function Stats() {
   const [n, setN] = useState(4), [N, setN2] = useState(100), [S, setS] = useState(100), [seed, setSeed] = useState(1);
   const data = useMemo(() => sweepHop(n, 30, 1, R_GRID.map(qFromInfidelity), 0), [n]);
   const lower = data.noisy.map((h) => passTest(h, N * S).lower);
+  const lowerPub = data.noisy.map((h) => passTestPublished(h, N).lower);
   const hasAll = useMemo(() => {
     const rand = mulberry32(seed * 977);
     return data.per.map((per) => {
@@ -108,14 +109,16 @@ function Stats() {
   const first = (arr: number[], f: (x: number) => boolean) => { const i = arr.findIndex(f); return i < 0 ? "above the grid" : R_GRID[i].toExponential(1); };
   return (
     <div className="space-y-4">
-      <p className="text-sm text-ink-muted">The test is statistical. Run N random circuits, take S shots of each, and find the fraction of shots that landed on a heavy output of the ideal circuit. The device passes if that fraction, less two standard errors, is above two thirds. The margin uses only the total number of shots in this lab, which is a simplification of the published treatment. This tab shows how the margin moves the failing point to a lower error, and how a simulated experiment scatters around the true mean.</p>
+      <p className="text-sm text-ink-muted">The test is statistical. Run N random circuits, take S shots of each, and find the fraction of shots that landed on a heavy output of the ideal circuit. The device passes if that fraction, less two standard errors, is above two thirds. The lab’s margin uses the total number of shots. The published test of Cross et al. assumes the worst case, that each circuit’s heavy probability is 0 or 1, so its margin depends only on the number of circuits and is much wider. Both are shown. This tab shows how the margin moves the failing point to a lower error, and how a simulated experiment scatters around the true mean.</p>
       <div className="flex flex-wrap gap-4 items-end text-xs">{slider(`Qubits n = ${n}`, n, 2, 5, 1, setN)}{slider(`Circuits N = ${N}`, N, 10, 400, 10, setN2)}{slider(`Shots per circuit S = ${S}`, S, 10, 1000, 10, setS)}<button className={btn} onClick={() => setSeed(seed + 1)}>New experiment</button></div>
-      <Plot curves={[{ name: "True mean over 30 circuits", xs: R_GRID, ys: data.noisy, cls: "text-ink" }, { name: "Mean less two standard errors", xs: R_GRID, ys: lower, cls: "text-quantum" }, { name: "Two thirds", xs: R_GRID, ys: R_GRID.map(() => 2 / 3), cls: "text-ink-soft", dash: "1 3" }]} dots={{ xs: R_GRID, ys: hasAll, cls: "text-ink" }} xTitle="infidelity per two-qubit block r (log scale)" yTitle="heavy output fraction" label="Heavy output fraction, mean, lower bound and two thirds" yMin={0.5} yMax={0.9} logx />
+      <Plot curves={[{ name: "True mean over 30 circuits", xs: R_GRID, ys: data.noisy, cls: "text-ink" }, { name: "Mean less two standard errors", xs: R_GRID, ys: lower, cls: "text-quantum" }, { name: "Published lower bound, N circuits", xs: R_GRID, ys: lowerPub, cls: "text-ink-soft", dash: "4 3" }, { name: "Two thirds", xs: R_GRID, ys: R_GRID.map(() => 2 / 3), cls: "text-ink-soft", dash: "1 3" }]} dots={{ xs: R_GRID, ys: hasAll, cls: "text-ink" }} xTitle="infidelity per two-qubit block r (log scale)" yTitle="heavy output fraction" label="Heavy output fraction, mean, lower bound and two thirds" yMin={0.5} yMax={0.9} logx />
       <table className="text-sm"><tbody>
         <Row k="Total shots N × S" v={String(N * S)} />
         <Row k="Standard error at h = 0.75" v={passTest(0.75, N * S).sigma.toFixed(4)} note="sqrt(h(1 − h)/(N S))" />
         <Row k="Mean first below two thirds at r =" v={first(data.noisy, (h) => h < 2 / 3)} note="grid point, 30 circuits" />
         <Row k="Lower bound first below two thirds at r =" v={first(lower, (h) => h < 2 / 3)} note="grid point, using your N and S" />
+        <Row k="Published test: mean needed to pass" v={publishedLevel(N).toFixed(3)} note={`h − 2 sqrt(h(1 − h)/N), N = ${N}${N < 100 ? ", below the 100 circuits the paper asks for" : ""}`} />
+        <Row k="Published lower bound first below two thirds at r =" v={first(lowerPub, (h) => h < 2 / 3)} note="grid point, using your N" />
       </tbody></table>
       <p className="text-xs text-ink-soft">Dots are single simulated experiments that reuse the 30 circuits cyclically for the N you choose and draw shots at random, so they show shot noise and not the variation between circuits. More shots narrow the margin, and past a few hundred shots per circuit, more circuits matter more.</p>
     </div>
@@ -129,9 +132,10 @@ function Scale() {
     const m = sweepHop(n, n === 6 ? 12 : 30, 7, [q], er / 100);
     const h = m.noisy[0];
     const t = passTest(h, N * S);
-    return { n, G: blocksFor(n), ideal: m.ideal, h, est: hopEstimate(m.ideal, q, blocksFor(n)), lower: t.lower, pass: t.pass };
+    return { n, G: blocksFor(n), ideal: m.ideal, h, est: hopEstimate(m.ideal, q, blocksFor(n)), lower: t.lower, pass: t.pass, pub: passTestPublished(h, N).pass };
   }), [q, N, S, er]);
   let best = 0; for (const x of rows) { if (x.pass) best = x.n; else break; }
+  let bestPub = 0; for (const x of rows) { if (x.pub) bestPub = x.n; else break; }
   return (
     <div className="space-y-4">
       <p className="text-sm text-ink-muted">The quantum volume is 2 to the power n, where n is the largest size for which the device passes. Here the device is described by a single number, the infidelity of each two-qubit block, and the lab finds the largest size that passes the test. It also shows a crude estimate, one half plus the ideal excess times the chance that no block was hit by noise, and how far it is from the exact calculation.</p>
@@ -141,6 +145,7 @@ function Scale() {
       </tbody></table></div>
       <table className="text-sm"><tbody>
         <Row k="Largest passing size, all smaller sizes passing" v={best === 0 ? "none" : String(best)} note={best === 0 ? "no size passes" : `quantum volume 2^${best} = ${Math.pow(2, best)}`} />
+        <Row k="The same with the published test, N circuits" v={bestPub === 0 ? "none" : String(bestPub)} note={bestPub === 0 ? "no size passes" : `quantum volume 2^${bestPub} = ${Math.pow(2, bestPub)}`} />
       </tbody></table>
       <p className="text-xs text-ink-soft">Means come from 30 circuits for n up to 5 and 12 for n = 6, so small differences between sizes are partly sampling. Real devices compile each random block into native gates, which costs up to three two-qubit gates, so this lab's r per block is not a native gate error. Nothing here is a device number.</p>
     </div>

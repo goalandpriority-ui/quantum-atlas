@@ -687,7 +687,7 @@ export const guides: QcGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Routing tab, GHZ on a star and on a line", href: "/compiler-lab" },
-      { label: "Lab: Quantum Volume Lab, connectivity and compilation", href: "/quantum-volume-lab/connectivity-compilation-and-what-is-hidden" },
+      { label: "Lab: Quantum Volume Lab, connectivity and compilation", href: "/quantum-volume-lab#connectivity-compilation-and-what-is-hidden" },
       { label: "Lab: Trapped-Ion Lab, a platform with all-to-all coupling", href: "/trapped-ion-lab" },
     ],
     faq: [

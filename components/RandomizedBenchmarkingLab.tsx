@@ -163,7 +163,7 @@ function Interleaved() {
         <Row k="True average infidelity of the X gate's noise" v={rTrue.toExponential(3)} />
         <Row k="Ratio of the estimate to the true value" v={(est / rTrue).toFixed(2)} />
       </tbody></table>
-      <p className="text-xs text-ink-soft">The reference noise is depolarizing. For a depolarizing gate error the estimate is exact in the model. For a coherent gate error it converges to the true value only with many sequences, and for a general gate error the published theory gives bounds on the estimate rather than an equality, as I recall.</p>
+      <p className="text-xs text-ink-soft">The reference noise is depolarizing. For a depolarizing gate error the estimate is exact in the model. For a coherent gate error it converges to the true value only with many sequences, and for a general gate error Magesan and colleagues give a bound on the estimate rather than an equality.</p>
     </div>
   );
 }

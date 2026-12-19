@@ -120,7 +120,7 @@ export const diamondNorm: DictionaryTerm = {
   tryIt: [
     { label: "Quantum Channels Lab", href: "/quantum-channels-lab" },
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
-    { label: "What RB does not tell you (guide)", href: "/randomized-benchmarking-lab/what-rb-does-not-tell-you" },
+    { label: "What RB does not tell you (guide)", href: "/randomized-benchmarking-lab#what-rb-does-not-tell-you" },
   ],
   sources: [
     { label: "D. Aharonov, A. Kitaev, N. Nisan, “Quantum Circuits with Mixed States”, arXiv:quant-ph/9806029", note: "arXiv abstract page and PDF opened 9 December 2026. Source of the instability of the induced trace norm, the transpose counterexample and the stabilized (diamond) norm.", href: "https://arxiv.org/abs/quant-ph/9806029" },
