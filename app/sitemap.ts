@@ -13,7 +13,6 @@ import { guides as groverGuides } from "@/lib/content/groverGuides";
 import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as blochGuides } from "@/lib/content/blochGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
-import { guides as walkGuides } from "@/lib/content/walkGuides";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
 import { calculators } from "@/lib/content/calculators";
@@ -38,7 +37,6 @@ import { guides as lab_surfaceGuides } from "@/lib/content/surfaceGuides";
 import { guides as lab_tomoGuides } from "@/lib/content/tomoGuides";
 import { guides as lab_transmonGuides } from "@/lib/content/transmonGuides";
 import { guides as lab_trappedIonGuides } from "@/lib/content/trappedIonGuides";
-import { guides as lab_walkGuides } from "@/lib/content/walkGuides";
 
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
 const labGuideSlugs: Record<string, { slug: string }[]> = {
@@ -46,7 +44,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
   "/quantum-circuit-converter": lab_converterGuides,
-  "/quantum-walk-lab": lab_walkGuides,
   "/random-circuit-sampling-lab": lab_rcsGuides,
   "/randomized-benchmarking-lab": lab_rbGuides,
   "/spin-qubit-lab": lab_spinGuides,
@@ -236,13 +233,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const walkPages = walkGuides.map((g) => ({
-    url: `${BASE_URL}/quantum-walk-lab/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const peoplePages = people.map((p) => ({
     url: `${BASE_URL}/people/${p.slug}`,
     lastModified: now,
@@ -369,7 +359,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entanglePages,
     ...blochPages,
     ...converterPages,
-    ...walkPages,
     ...labPages,
     ...labGuidePages,
   ];

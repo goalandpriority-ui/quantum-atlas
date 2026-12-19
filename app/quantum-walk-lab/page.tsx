@@ -4,11 +4,13 @@ import { CoinTable, FirstStepsTable, SpreadTable, TailTable, CycleTable, CtqwTab
 import { guides, references, WALK_REVIEWED } from "@/lib/content/walkGuides";
 import { lineWalk, cycleWalk, classicalCycle, ctqwCycle, ctrwCycle, displacementVariance } from "@/lib/quantum/walk";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Walk Lab: Hadamard walk, cycles and continuous-time walks",
   description:
-    "Run an exact quantum walk on a line and a ring, compare it with a classical random walk, and see why it spreads in proportion to the number of steps. Four tabs, reference tables and 8 in-depth guides.",
+    "Run an exact quantum walk on a line and a ring, compare it with a classical random walk, and see why it spreads in proportion to the number of steps. Four tabs and a ten-part guide on the page, checked against NumPy, SciPy and Qiskit, with ten opened sources.",
   alternates: { canonical: "/quantum-walk-lab" },
 };
 
@@ -21,7 +23,7 @@ const faq = [
   { q: "What is a continuous-time quantum walk?", a: "A walk with no coin, driven by a Hamiltonian built from the graph, such as its adjacency matrix. On a line the variance grows like 2t² for the quantum walk and 2t for the classical one." },
   { q: "What are quantum walks used for?", a: "Searching graphs, an exponential oracle speedup on glued trees, element distinctness and, in the continuous-time form, universal quantum computation. The line-spreading picture is an illustration, not an algorithm." },
   { q: "Is the simulation exact?", a: "Yes. The lab tracks every amplitude with no approximation, up to 150 steps on a line and 31 sites on a ring. Totals stay at 1." },
-  { q: "Can I run a quantum walk on a quantum computer?", a: "Yes in principle, using a position register, a coin qubit and increment circuits. Only small walks have been shown in experiments. The guide on code gives a NumPy reference to check against." },
+  { q: "Can I run a quantum walk on a quantum computer?", a: "Yes in principle, using a position register, a coin qubit and increment circuits. The checking guide builds one in Qiskit for an eight-site ring and it matches the lab exactly. The guide on code gives a NumPy reference to check against." },
   { q: "Where is the connection to Grover’s algorithm?", a: "Walk-based search on suitable graphs reaches the same square-root speed as Grover’s algorithm, and on the complete graph the two coincide." },
 ];
 
@@ -93,30 +95,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <CoinTable />
-          <FirstStepsTable />
-          <SpreadTable />
-          <TailTable />
-          <CycleTable />
-          <CtqwTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/quantum-walk-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from a coin and a shift to algorithms</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first two explain what a quantum walk is and work the Hadamard walk by hand. The third shows why it spreads in proportion to time, the fourth compares coins and starts, and the fifth and sixth move to rings and to the continuous-time walk. The seventh says what walks are good for, the eighth runs a short program, the ninth checks every number against NumPy, SciPy and Qiskit, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-walk-lab" tables={{ coins: <CoinTable />, first: <FirstStepsTable />, spread: <SpreadTable />, tail: <TailTable />, cycle: <CycleTable />, ctqw: <CtqwTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -156,10 +139,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );
