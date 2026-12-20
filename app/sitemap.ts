@@ -29,7 +29,6 @@ import { guides as lab_blochGuides } from "@/lib/content/blochGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
-import { guides as lab_transmonGuides } from "@/lib/content/transmonGuides";
 import { guides as lab_trappedIonGuides } from "@/lib/content/trappedIonGuides";
 
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
@@ -38,7 +37,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
   "/quantum-circuit-converter": lab_converterGuides,
-  "/transmon-lab": lab_transmonGuides,
   "/trapped-ion-lab": lab_trappedIonGuides,
 };
 
