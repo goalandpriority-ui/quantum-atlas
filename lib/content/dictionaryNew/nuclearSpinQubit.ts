@@ -136,7 +136,7 @@ export const nuclearSpinQubit: DictionaryTerm = {
   tryIt: [
     { label: "Decoherence T1/T2 Lab", href: "/decoherence-t1-t2-lab" },
     { label: "Spin Qubit Lab", href: "/spin-qubit-lab" },
-    { label: "Guide: nuclear spins and dephasing", href: "/spin-qubit-lab/nuclear-spins-and-dephasing" },
+    { label: "Guide: nuclear spins and dephasing", href: "/spin-qubit-lab#nuclear-spins-and-dephasing" },
   ],
   sources: [
     { label: "J. J. Pla et al., “High-fidelity readout and control of a nuclear spin qubit in silicon”, Nature 496, 334 (2013)", note: "arXiv abstract page and PDF opened 9 December 2026.", href: "https://arxiv.org/abs/1302.0047" },

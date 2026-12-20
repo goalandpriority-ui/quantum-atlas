@@ -45,6 +45,7 @@ const nextConfig = {
       { source: "/quantum-walk-lab/:slug", destination: "/quantum-walk-lab", permanent: true },
       { source: "/random-circuit-sampling-lab/:slug", destination: "/random-circuit-sampling-lab", permanent: true },
       { source: "/randomized-benchmarking-lab/:slug", destination: "/randomized-benchmarking-lab", permanent: true },
+      { source: "/spin-qubit-lab/:slug", destination: "/spin-qubit-lab", permanent: true },
       { source: "/portfolio-optimization-lab/:slug", destination: "/portfolio-optimization-lab", permanent: true },
       { source: "/photonic-lab/:slug", destination: "/photonic-lab", permanent: true },
       { source: "/oracle-algorithms-lab/:slug", destination: "/oracle-algorithms-lab", permanent: true },
