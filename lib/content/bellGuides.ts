@@ -369,7 +369,7 @@ export const guides: BellGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Three worlds tab", href: "/bell-inequality-lab" },
-      { label: "Entanglement Visualizer: Bell inequality and CHSH", href: "/entanglement-visualizer/bell-inequality-and-chsh" },
+      { label: "Entanglement Visualizer: Bell inequality and CHSH", href: "/entanglement-visualizer#bell-inequality-and-chsh" },
       { label: "John Bell", href: "/people/john-bell" },
     ],
     faq: [
@@ -513,7 +513,7 @@ export const guides: BellGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Three worlds tab: read the game win chances", href: "/bell-inequality-lab" },
-      { label: "Entanglement Visualizer: the CHSH game", href: "/entanglement-visualizer/chsh-game" },
+      { label: "Entanglement Visualizer: the CHSH game", href: "/entanglement-visualizer#chsh-game" },
       { label: "E91 QKD Lab", href: "/e91-qkd-lab" },
     ],
     faq: [

@@ -138,8 +138,8 @@ export const blochSphere: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Bloch Sphere Lab: rotate a qubit and read the coordinates", href: "/bloch-sphere" },
-    { label: "Bloch Sphere Lab guide: rotation gates Rx, Ry, Rz", href: "/bloch-sphere/rotation-gates-rx-ry-rz" },
-    { label: "Bloch Sphere Lab guide: why gate order matters", href: "/bloch-sphere/why-gate-order-matters" },
+    { label: "Bloch Sphere Lab guide: rotation gates Rx, Ry, Rz", href: "/bloch-sphere#rotation-gates-rx-ry-rz" },
+    { label: "Bloch Sphere Lab guide: why gate order matters", href: "/bloch-sphere#why-gate-order-matters" },
     { label: "Quantum Channels Lab: see noise reshape the Bloch ball", href: "/quantum-channels-lab" },
     { label: "Lesson: the math of a qubit", href: "/learn/the-math-of-a-qubit" },
   ],

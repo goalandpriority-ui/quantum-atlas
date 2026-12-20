@@ -484,7 +484,7 @@ export const guides: MetroGuide[] = [
     tryIt: [
       { label: "Lab, Fringes tab: set k = 8 and read the period of the signal", href: "/quantum-metrology-lab" },
       { label: "Circuit builder: GHZ state example", href: "/circuit-builder/examples#ghz-state" },
-      { label: "Entanglement visualizer: GHZ, W states and monogamy", href: "/entanglement-visualizer/ghz-w-states-and-monogamy" },
+      { label: "Entanglement visualizer: GHZ, W states and monogamy", href: "/entanglement-visualizer#ghz-w-states-and-monogamy" },
     ],
     faq: [
       { q: "Why is the error independent of φ?", a: "With perfect visibility, the variance and the slope both scale with sin(Nφ) and cancel. With noise the best phase is where the signal is steepest and the result depends on φ." },

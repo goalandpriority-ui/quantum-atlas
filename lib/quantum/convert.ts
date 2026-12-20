@@ -27,6 +27,8 @@ export const GATE_NAMES: Record<GateId, string> = {
 const QISKIT: Record<GateId, string> = { H: "h", X: "x", Y: "y", Z: "z", S: "s", SDG: "sdg", T: "t", TDG: "tdg", RX: "rx", RY: "ry", RZ: "rz", CX: "cx", CZ: "cz", CP: "cp", SWAP: "swap", CCX: "ccx", M: "measure" };
 const QASM2: Record<GateId, string> = { ...QISKIT, CP: "cu1" };
 const QASM3: Record<GateId, string> = { ...QISKIT };
+// OpenQASM 2.0's standard library (qelib1.inc) defines no swap gate.
+export const QASM2_SWAP_DEF = "gate swap a, b { cx a, b; cx b, a; cx a, b; }";
 const PL: Record<string, string> = { H: "Hadamard", X: "PauliX", Y: "PauliY", Z: "PauliZ", S: "S", T: "T", RX: "RX", RY: "RY", RZ: "RZ", CX: "CNOT", CZ: "CZ", CP: "ControlledPhaseShift", SWAP: "SWAP", CCX: "Toffoli" };
 const CIRQ: Record<string, string> = { H: "H", X: "X", Y: "Y", Z: "Z", S: "S", T: "T", CX: "CNOT", CZ: "CZ", SWAP: "SWAP", CCX: "CCX" };
 
@@ -86,7 +88,10 @@ export function exportCircuit(circ: Circuit, fw: Framework): string {
     if (!ops.length) L.push("    pass");
     L.push(`    return qml.probs(wires=[${meas.join(", ")}])`, "", "print(circuit())", "", `# ${note}`, "# PennyLane returns exact probabilities in order of the integer value, first wire as the most significant bit, like this site.");
   } else if (fw === "qasm2") {
-    L.push("OPENQASM 2.0;", 'include "qelib1.inc";', `qreg q[${n}];`, `creg c[${meas.length}];`);
+    L.push("OPENQASM 2.0;", 'include "qelib1.inc";');
+    // qelib1.inc has no swap gate, so define it when the circuit uses one
+    if (ops.some((o) => o.id === "SWAP")) L.push(QASM2_SWAP_DEF);
+    L.push(`qreg q[${n}];`, `creg c[${meas.length}];`);
     ops.forEach((o) => L.push(gateLine(fw, o)));
     meas.forEach((q, k) => L.push(`measure q[${q}] -> c[${k}];`));
   } else {
@@ -161,9 +166,15 @@ function splitArgs(s: string): string[] {
 }
 
 export function parseCircuit(text: string): ParseResult {
-  const lines = text.replace(/\/\/.*$/gm, "").replace(/#.*$/gm, "").split(/;|\n/).map((l) => l.trim()).filter(Boolean);
+  const warnings: string[] = [];
+  // gate definitions: a swap definition is read as the standard SWAP, any other is left out with a warning
+  const stripped = text.replace(/\/\/.*$/gm, "").replace(/#.*$/gm, "").replace(/\bgate\s+(\w+)[^{]*\{[^}]*\}/g, (_, nm: string) => {
+    if (nm.toLowerCase() !== "swap") warnings.push(`Ignored the definition of gate “${nm}”`);
+    return ";";
+  });
+  const lines = stripped.split(/;|\n/).map((l) => l.trim()).filter(Boolean);
   const isQiskit = !/OPENQASM/i.test(text) && /\.\s*(h|x|cx|measure|rx|ry|rz|cp)\s*\(/i.test(text);
-  let n = 0; const warnings: string[] = [];
+  let n = 0;
   const flat: { id: GateId; qubits: number[]; angle?: number }[] = [];
   const err = (ln: string, m: string): ParseResult => ({ ok: false, error: `${m} in “${ln.slice(0, 60)}”` });
   try {

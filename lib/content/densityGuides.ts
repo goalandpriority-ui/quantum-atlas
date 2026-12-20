@@ -373,7 +373,7 @@ export const guides: DensityGuide[] = [
     ],
     tryIt: [
       { label: "Lab, One qubit tab: slide r from 1 to 0", href: "/density-matrix-lab" },
-      { label: "Bloch sphere: limits, mixed and entangled states", href: "/bloch-sphere/bloch-sphere-limits-mixed-and-entangled" },
+      { label: "Bloch sphere: limits, mixed and entangled states", href: "/bloch-sphere#bloch-sphere-limits-mixed-and-entangled" },
     ],
     faq: [
       { q: "Why log base 2?", a: "It gives the entropy in bits. With natural logarithms the unit is nats, and the values differ by a constant factor." },
@@ -477,7 +477,7 @@ export const guides: DensityGuide[] = [
     tryIt: [
       { label: "Lab, Subsystems tab: GHZ, then W, with three qubits", href: "/density-matrix-lab" },
       { label: "Dictionary: Partial trace", href: "/dictionary/partial-trace" },
-      { label: "Entanglement Visualizer: GHZ, W states and monogamy", href: "/entanglement-visualizer/ghz-w-states-and-monogamy" },
+      { label: "Entanglement Visualizer: GHZ, W states and monogamy", href: "/entanglement-visualizer#ghz-w-states-and-monogamy" },
     ],
     faq: [
       { q: "Does the order of qubits matter?", a: "Only for labelling. The lab numbers qubits from 0, with qubit 0 as the most significant bit." },

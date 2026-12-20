@@ -114,8 +114,8 @@ export default function Page() {
           <li><Link href="/entanglement-measures-lab" className="text-quantum hover:underline">Entanglement Measures Lab</Link></li>
           <li><Link href="/e91-qkd-lab" className="text-quantum hover:underline">E91 QKD Lab</Link></li>
           <li><Link href="/calculators/chsh-bell-test-calculator" className="text-quantum hover:underline">CHSH and Bell test calculator</Link></li>
-          <li><Link href="/entanglement-visualizer/bell-inequality-and-chsh" className="text-quantum hover:underline">Bell inequality and CHSH</Link></li>
-          <li><Link href="/entanglement-visualizer/chsh-game" className="text-quantum hover:underline">The CHSH game</Link></li>
+          <li><Link href="/entanglement-visualizer#bell-inequality-and-chsh" className="text-quantum hover:underline">Bell inequality and CHSH</Link></li>
+          <li><Link href="/entanglement-visualizer#chsh-game" className="text-quantum hover:underline">The CHSH game</Link></li>
           <li><Link href="/research/hensen-loophole-free-bell-test-2015" className="text-quantum hover:underline">Hensen loophole-free Bell test, 2015</Link></li>
           <li><Link href="/research/ekert-quantum-cryptography-bell-1991" className="text-quantum hover:underline">Ekert, 1991</Link></li>
           <li><Link href="/people/john-bell" className="text-quantum hover:underline">John Bell</Link></li>

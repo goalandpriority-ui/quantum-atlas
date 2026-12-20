@@ -112,7 +112,7 @@ export default function Page() {
           <li><Link href="/density-matrix-lab" className="text-quantum hover:underline">Density Matrix Lab</Link></li>
           <li><Link href="/quantum-channels-lab" className="text-quantum hover:underline">Quantum Channels Lab</Link></li>
           <li><Link href="/entanglement-visualizer" className="text-quantum hover:underline">Entanglement Visualizer</Link></li>
-          <li><Link href="/entanglement-visualizer/ghz-w-states-and-monogamy" className="text-quantum hover:underline">GHZ, W states and monogamy</Link></li>
+          <li><Link href="/entanglement-visualizer#ghz-w-states-and-monogamy" className="text-quantum hover:underline">GHZ, W states and monogamy</Link></li>
           <li><Link href="/calculators/chsh-bell-test-calculator" className="text-quantum hover:underline">CHSH and Bell test calculator</Link></li>
           <li><Link href="/dictionary/bell-state" className="text-quantum hover:underline">Dictionary: Bell state</Link></li>
           <li><Link href="/dictionary/partial-trace" className="text-quantum hover:underline">Dictionary: Partial trace</Link></li>

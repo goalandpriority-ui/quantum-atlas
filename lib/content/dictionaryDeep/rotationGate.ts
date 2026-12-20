@@ -112,7 +112,7 @@ export const rotationGate: Partial<DictionaryTerm> = {
     { q: "If a gate's angle error is coherent and the error after 1 gate is 10⁻⁴, roughly what is it after 20 identical gates?", a: "About 20² × 10⁻⁴ = 0.04 in the worst coherent case, versus 20 × 10⁻⁴ = 0.002 if the errors were random." },
   ],
   tryIt: [
-    { label: "Bloch Sphere Lab guide: rotation gates Rx, Ry, Rz", href: "/bloch-sphere/rotation-gates-rx-ry-rz" },
+    { label: "Bloch Sphere Lab guide: rotation gates Rx, Ry, Rz", href: "/bloch-sphere#rotation-gates-rx-ry-rz" },
     { label: "Pulse Calibration Lab: Rabi amplitude and over-rotation", href: "/pulse-calibration-lab" },
     { label: "VQE and QAOA Playground: train rotation angles", href: "/vqe-qaoa-playground" },
     { label: "Quantum Compiler Lab: Euler decomposition into native gates", href: "/compiler-lab" },

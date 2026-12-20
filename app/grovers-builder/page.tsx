@@ -4,11 +4,13 @@ import { SuccessTable, ScaleTable } from "@/components/GroverTables";
 import { guides, references, GROVER_REVIEWED } from "@/lib/content/groverGuides";
 import { pSuccess, optimalK } from "@/lib/quantum/grover";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Grover’s Algorithm Simulator: Interactive Lab, Step-by-Step Guide and Qiskit Code",
   description:
-    "Explore Grover’s search algorithm with an exact simulator: mark items, step through oracle and diffusion, see the success curve and overshoot, compare with classical search, add noise, and export Qiskit code. With 8 in-depth guides.",
+    "Explore Grover’s search algorithm with an exact simulator: mark items, step through oracle and diffusion, see the success curve and overshoot, compare with classical search, add noise, and export Qiskit code. A ten-part guide on the page, checked against Qiskit simulations of the circuits, with eight opened sources.",
   alternates: { canonical: "/grovers-builder" },
 };
 
@@ -16,7 +18,7 @@ const faq = [
   { q: "What does Grover’s algorithm do?", a: "It finds an item that passes a yes/no check among N unsorted candidates using about (π/4)·√N checks, where a classical search needs about N/2 on average." },
   { q: "Is Grover’s algorithm exponentially faster?", a: "No. The speedup is quadratic, and it has been proved to be the best possible for unstructured search." },
   { q: "Why does running more iterations make it worse?", a: "Each iteration rotates the state by a fixed angle. After the best count the state passes the target and swings back, so the success probability falls." },
-  { q: "Does the lab simulate a real quantum computer?", a: "It is an exact, ideal calculation of the algorithm. Because the algorithm treats all marked items alike and all unmarked items alike, it can be computed exactly for up to 4,096 items. The noise slider is a simple teaching model." },
+  { q: "Does the lab simulate a real quantum computer?", a: "It is an exact, ideal calculation of the algorithm. Because the algorithm treats all marked items alike and all unmarked items alike, it can be computed exactly for up to 4,096 items. Full Qiskit simulations of the circuits, and of the lab’s exported code, give the same numbers. The noise slider is a simple teaching model." },
   { q: "What is the oracle?", a: "A circuit that flips the sign of the amplitude of every correct answer. In real use it is built from a checker. In this lab the marked items are chosen by you, so the oracle is built from them." },
   { q: "What happens if half the items are marked?", a: "The algorithm stops helping. With exactly half marked, a guess already succeeds half the time and each iteration lands the state back at the same probability." },
   { q: "Can I run the circuit in Qiskit?", a: "Yes. The Code tab produces Qiskit source for your settings. Qiskit prints qubit 0 on the right of a result string, so reverse strings to compare with this page." },
@@ -84,26 +86,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">What the numbers look like</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-2">These tables come from the same code as the lab. Notice that with 8 items the third iteration is worse than the second.</p>
-        <div className="grid md:grid-cols-2 gap-6">
-          <SuccessTable n={3} M={1} maxK={5} />
-          <ScaleTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/grovers-builder/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: how Grover search works, and when it pays off</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first walks through the algorithm step by step, the second explains why each iteration is a rotation, and the third how many iterations to run. The fourth covers several correct answers, the fifth the oracle, the sixth the comparison with classical search, the seventh the real-world limits, and the eighth common mistakes. The ninth checks every number against Qiskit simulations of the circuits, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab. Notice that with 8 items the third iteration is worse than the second.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/grovers-builder" tables={{ "s2-1-4": <SuccessTable n={2} M={1} maxK={4} />, "s3-1-5": <SuccessTable n={3} M={1} maxK={5} />, "s4-1-6": <SuccessTable n={4} M={1} maxK={6} />, "s2-2-3": <SuccessTable n={2} M={2} maxK={3} />, "s3-4-3": <SuccessTable n={3} M={4} maxK={3} />, "s4-4-3": <SuccessTable n={4} M={4} maxK={3} />, scale: <ScaleTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -156,11 +143,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => (
-            <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>
-          ))}
-        </ul>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

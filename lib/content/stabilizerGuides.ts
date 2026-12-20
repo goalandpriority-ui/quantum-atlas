@@ -607,7 +607,7 @@ export const guides: StabGuide[] = [
     tryIt: [
       { label: "Lab, Entanglement tab: compare GHZ, cluster and Bell pairs on 8 qubits", href: "/stabilizer-formalism-lab" },
       { label: "Lab: random Clifford at depth 0, 1, 3 and 6", href: "/stabilizer-formalism-lab" },
-      { label: "Entanglement visualizer: measuring entanglement", href: "/entanglement-visualizer/measuring-entanglement" },
+      { label: "Entanglement visualizer: measuring entanglement", href: "/entanglement-visualizer#measuring-entanglement" },
     ],
     faq: [
       { q: "Why is a GHZ state only one bit across every cut?", a: "Its generators beyond the all-X one are neighbouring ZZ pairs, which only link a qubit to its neighbour. Cutting anywhere severs one such link and one global X string." },

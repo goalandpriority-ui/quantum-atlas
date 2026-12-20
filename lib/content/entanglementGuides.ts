@@ -499,7 +499,7 @@ export const guides: EntGuide[] = [
     tryIt: [
       { label: "Lab, Two-qubit states tab: compare the largest CHSH value with the verdict", href: "/entanglement-measures-lab" },
       { label: "CHSH and Bell test calculator", href: "/calculators/chsh-bell-test-calculator" },
-      { label: "Entanglement Visualizer: Bell inequality and CHSH", href: "/entanglement-visualizer/bell-inequality-and-chsh" },
+      { label: "Entanglement Visualizer: Bell inequality and CHSH", href: "/entanglement-visualizer#bell-inequality-and-chsh" },
     ],
     faq: [
       { q: "Why does a violation imply entanglement?", a: "Werner showed that a mixture of product states has a hidden-variable description and satisfies all generalized Bell inequalities, so its CHSH value cannot exceed 2." },
