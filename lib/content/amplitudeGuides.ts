@@ -401,8 +401,8 @@ export const guides: AmpGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Grover rotation tab: slide k past the best value and watch the chance fall", href: "/amplitude-estimation-lab" },
-      { label: "Grover Builder: the geometry of Grover", href: "/grovers-builder/the-geometry-of-grover" },
-      { label: "Grover Builder: how many iterations", href: "/grovers-builder/how-many-iterations" },
+      { label: "Grover Builder: the geometry of Grover", href: "/grovers-builder#the-geometry-of-grover" },
+      { label: "Grover Builder: how many iterations", href: "/grovers-builder#how-many-iterations" },
     ],
     faq: [
       { q: "Why two reflections make a rotation?", a: "In a plane, reflecting across one line and then another rotates by twice the angle between the lines." },
@@ -581,7 +581,7 @@ export const guides: AmpGuide[] = [
     tryIt: [
       { label: "Lab, Quantum counting tab: set M = 5 and raise t until the count is exact", href: "/amplitude-estimation-lab" },
       { label: "Algorithm page: Quantum counting", href: "/algorithms/quantum-counting" },
-      { label: "Grover Builder: multiple solutions", href: "/grovers-builder/multiple-solutions" },
+      { label: "Grover Builder: multiple solutions", href: "/grovers-builder#multiple-solutions" },
     ],
     faq: [
       { q: "Why does an exact count cost so much?", a: "The estimate must be accurate to better than one item out of N, which needs a fine grid of 2^t of order √(NM)." },

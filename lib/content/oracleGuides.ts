@@ -319,7 +319,7 @@ export const guides: OracleGuide[] = [
     tryIt: [
       { label: "Open the Query counts tab", href: "/oracle-algorithms-lab" },
       { label: "Dictionary: quantum oracle", href: "/dictionary/quantum-oracle" },
-      { label: "Build a Grover oracle", href: "/grovers-builder/building-the-oracle" },
+      { label: "Build a Grover oracle", href: "/grovers-builder#building-the-oracle" },
     ],
     faq: [
       { q: "Is an oracle a real device?", a: "No. It is a modelling device. In practice the oracle is a circuit you build from the problem’s own data, and building it costs time that the query count ignores." },

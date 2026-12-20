@@ -53,6 +53,7 @@ const nextConfig = {
       { source: "/trapped-ion-lab/:slug", destination: "/trapped-ion-lab", permanent: true },
       { source: "/bloch-sphere/:slug", destination: "/bloch-sphere", permanent: true },
       { source: "/entanglement-visualizer/:slug", destination: "/entanglement-visualizer", permanent: true },
+      { source: "/grovers-builder/:slug", destination: "/grovers-builder", permanent: true },
       { source: "/portfolio-optimization-lab/:slug", destination: "/portfolio-optimization-lab", permanent: true },
       { source: "/photonic-lab/:slug", destination: "/photonic-lab", permanent: true },
       { source: "/oracle-algorithms-lab/:slug", destination: "/oracle-algorithms-lab", permanent: true },

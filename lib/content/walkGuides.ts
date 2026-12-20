@@ -736,7 +736,7 @@ export const guides: WalkGuide[] = [
     ],
     tryIt: [
       { label: "Algorithm page: Quantum walk search", href: "/algorithms/quantum-walk-search" },
-      { label: "Grover’s Algorithm Builder: the geometry of Grover", href: "/grovers-builder/the-geometry-of-grover" },
+      { label: "Grover’s Algorithm Builder: the geometry of Grover", href: "/grovers-builder#the-geometry-of-grover" },
       { label: "Oracle Algorithms Lab: query counts and what they mean", href: "/oracle-algorithms-lab" },
     ],
     faq: [
