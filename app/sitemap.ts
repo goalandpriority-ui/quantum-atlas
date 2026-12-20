@@ -10,7 +10,6 @@ import { learningLevels } from "@/lib/content/learning";
 import { courses } from "@/lib/content/courses";
 import { people } from "@/lib/content/people";
 import { guides as groverGuides } from "@/lib/content/groverGuides";
-import { guides as entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
@@ -25,12 +24,10 @@ import { institutions } from "@/lib/content/institutions";
 
 import { allLabs } from "@/lib/content/labsRegistry";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
-import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
 
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
 const labGuideSlugs: Record<string, { slug: string }[]> = {
-  "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
   "/quantum-circuit-converter": lab_converterGuides,
 };
@@ -192,15 +189,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const entanglePages = entangleGuides.map((g) => ({
-    url: `${BASE_URL}/entanglement-visualizer/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-
-
   const converterPages = converterGuides.map((g) => ({
     url: `${BASE_URL}/quantum-circuit-converter/${g.slug}`,
     lastModified: now,
@@ -331,7 +319,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...coursePages,
     ...peoplePages,
     ...groverPages,
-    ...entanglePages,
     ...converterPages,
     ...labPages,
     ...labGuidePages,

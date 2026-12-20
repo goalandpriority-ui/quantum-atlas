@@ -1,14 +1,16 @@
 import Link from "next/link";
 import EntangleLab from "@/components/EntangleLab";
-import { StatesTable, WernerTable } from "@/components/EntangleTables";
+import { StatesTable, WernerTable, StrategiesTable, AnglesTable, MarginalsTable, ThreeTable } from "@/components/EntangleTables";
 import { guides, references, ENTANGLE_REVIEWED } from "@/lib/content/entangleGuides";
 import { baseState, depolarise, concurrence, maxChsh, corr, TRIS, reducedPair } from "@/lib/quantum/entangle";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Entanglement Lab: Bell Tests, CHSH Game, GHZ vs W and Noise",
   description:
-    "Explore quantum entanglement with an exact simulator: measure Bell pairs at any angle, run a CHSH Bell test, play the CHSH game, add noise, and compare GHZ and W states. With 8 in-depth guides.",
+    "Explore quantum entanglement with an exact simulator: measure Bell pairs at any angle, run a CHSH Bell test, play the CHSH game, add noise, and compare GHZ and W states. A ten-part guide on the page, checked against Qiskit, with twelve opened sources.",
   alternates: { canonical: "/entanglement-visualizer" },
 };
 
@@ -19,7 +21,7 @@ const faq = [
   { q: "What does the CHSH number mean?", a: "S combines four correlations. Any model with fixed local values gives |S| ≤ 2. Quantum mechanics allows up to 2√2, and experiments have measured values above 2." },
   { q: "Why does a noisy Bell pair sometimes fail the CHSH test?", a: "A CHSH test is sufficient but not necessary. A Bell pair mixed with random noise is entangled while v > 1/3 but exceeds 2 only for v > 1/√2." },
   { q: "What is the difference between GHZ and W states?", a: "GHZ loses all pairwise entanglement if one qubit is lost, but a plus/minus measurement of one qubit leaves a Bell pair. W keeps pairwise entanglement after losing a qubit." },
-  { q: "Is the lab a real quantum computer?", a: "It is an exact calculation using density matrices. The sampling uses a seeded pseudo-random generator, and the noise models are simple teaching models." },
+  { q: "Is the lab a real quantum computer?", a: "It is an exact calculation using density matrices, and every number on the page agrees with Qiskit’s own functions. The sampling uses a seeded pseudo-random generator, and the noise models are simple teaching models." },
   { q: "How do the numbers get calculated?", a: "Correlations come from the expectation of measurement operators. Concurrence uses Wootters’ formula. The largest CHSH value uses the Horodecki criterion." },
   { q: "Does the lab use real experimental data?", a: "No. It shows what quantum theory predicts for the states you choose. Real experiments add noise, loss and statistical error." },
   { q: "Where can I build an entangled pair gate by gate?", a: "In the Circuit Builder, open the Bell state and GHZ examples." },
@@ -102,17 +104,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/entanglement-visualizer/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from a definition to Bell tests and three-qubit states</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first defines entanglement, the second separates it from ordinary correlation, and the third and fourth cover Bell’s theorem, the CHSH test and the CHSH game. The fifth explains why no message travels faster than light, the sixth covers GHZ, W and monogamy, the seventh how entanglement is measured and lost to noise, and the eighth how it is made and used. The ninth checks every number against Qiskit, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/entanglement-visualizer" tables={{ states: <StatesTable />, werner: <WernerTable />, strategies: <StrategiesTable />, angles: <AnglesTable />, marginals: <MarginalsTable />, three: <ThreeTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -167,10 +163,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-3">Titles and years are given from memory of the literature; check the originals for exact citations.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

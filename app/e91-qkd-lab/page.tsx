@@ -128,7 +128,7 @@ export default function Page() {
           <li><Link href="/dictionary/bell-inequality" className="text-quantum hover:underline">Dictionary: Bell inequality</Link></li>
           <li><Link href="/calculators/chsh-bell-test-calculator" className="text-quantum hover:underline">Calculator: CHSH Bell test</Link></li>
           <li><Link href="/calculators/qkd-key-rate-distance-calculator" className="text-quantum hover:underline">Calculator: QKD key rate and distance</Link></li>
-          <li><Link href="/entanglement-visualizer/chsh-game" className="text-quantum hover:underline">Entanglement Visualizer: CHSH game</Link></li>
+          <li><Link href="/entanglement-visualizer#chsh-game" className="text-quantum hover:underline">Entanglement Visualizer: CHSH game</Link></li>
           <li><Link href="/research/ekert-quantum-cryptography-bell-1991" className="text-quantum hover:underline">Research: Ekert 1991</Link></li>
           <li><Link href="/people/artur-ekert" className="text-quantum hover:underline">Person: Artur Ekert</Link></li>
           <li><Link href="/future/qkd-future" className="text-quantum hover:underline">Future: QKD</Link></li>

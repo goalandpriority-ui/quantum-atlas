@@ -477,7 +477,7 @@ export const guides: DensityGuide[] = [
     tryIt: [
       { label: "Lab, Subsystems tab: GHZ, then W, with three qubits", href: "/density-matrix-lab" },
       { label: "Dictionary: Partial trace", href: "/dictionary/partial-trace" },
-      { label: "Entanglement Visualizer: GHZ, W states and monogamy", href: "/entanglement-visualizer/ghz-w-states-and-monogamy" },
+      { label: "Entanglement Visualizer: GHZ, W states and monogamy", href: "/entanglement-visualizer#ghz-w-states-and-monogamy" },
     ],
     faq: [
       { q: "Does the order of qubits matter?", a: "Only for labelling. The lab numbers qubits from 0, with qubit 0 as the most significant bit." },

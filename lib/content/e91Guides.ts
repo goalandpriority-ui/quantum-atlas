@@ -375,7 +375,7 @@ export const guides: E91Guide[] = [
     ],
     tryIt: [
       { label: "Lab, Pairs tab: set v = 1 and read S", href: "/e91-qkd-lab" },
-      { label: "Entanglement Visualizer: Bell inequality and CHSH", href: "/entanglement-visualizer/bell-inequality-and-chsh" },
+      { label: "Entanglement Visualizer: Bell inequality and CHSH", href: "/entanglement-visualizer#bell-inequality-and-chsh" },
       { label: "Calculator: CHSH Bell test", href: "/calculators/chsh-bell-test-calculator" },
     ],
     faq: [
