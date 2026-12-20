@@ -126,7 +126,7 @@ export const spamErrors: DictionaryTerm = {
   tryIt: [
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
     { label: "Tomography Lab", href: "/tomography-lab" },
-    { label: "Process tomography and readout error (guide)", href: "/tomography-lab/process-tomography-and-readout-error" },
+    { label: "Process tomography and readout error (guide)", href: "/tomography-lab#process-tomography-and-readout-error" },
   ],
   sources: [
     { label: "S. Bravyi, S. Sheldon, A. Kandala, D. C. Mckay, J. M. Gambetta, “Mitigating measurement errors in multi-qubit experiments”, arXiv:2006.14044", note: "arXiv abstract page and PDF opened 9 December 2026. Source of the readout matrix A, the tensor-product and CTMP models, Γ, γ and the M = 4δ⁻²Γ² shot count, and the 20-qubit IBM demonstration with few-percent readout error.", href: "https://arxiv.org/abs/2006.14044" },

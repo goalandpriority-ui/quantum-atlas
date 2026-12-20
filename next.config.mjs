@@ -48,6 +48,7 @@ const nextConfig = {
       { source: "/spin-qubit-lab/:slug", destination: "/spin-qubit-lab", permanent: true },
       { source: "/stabilizer-formalism-lab/:slug", destination: "/stabilizer-formalism-lab", permanent: true },
       { source: "/surface-code-lab/:slug", destination: "/surface-code-lab", permanent: true },
+      { source: "/tomography-lab/:slug", destination: "/tomography-lab", permanent: true },
       { source: "/portfolio-optimization-lab/:slug", destination: "/portfolio-optimization-lab", permanent: true },
       { source: "/photonic-lab/:slug", destination: "/photonic-lab", permanent: true },
       { source: "/oracle-algorithms-lab/:slug", destination: "/oracle-algorithms-lab", permanent: true },

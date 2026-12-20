@@ -132,7 +132,7 @@ export const gateSetTomography: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Tomography Lab", href: "/tomography-lab" },
-    { label: "What tomography does not tell you (guide)", href: "/tomography-lab/what-tomography-does-not-tell-you" },
+    { label: "What tomography does not tell you (guide)", href: "/tomography-lab#what-tomography-does-not-tell-you" },
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
   ],
   sources: [
