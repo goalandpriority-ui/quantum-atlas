@@ -5,11 +5,13 @@ import { guides, references, STAB_REVIEWED } from "@/lib/content/stabilizerGuide
 import { runCircuit, stabStrings, entropy, presets, measureZ, stabilizerStateCount, tableauBits, stateVectorBytes } from "@/lib/quantum/stabilizer";
 import { mulberry32 } from "@/lib/quantum/sim";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Stabilizer Formalism Lab: Clifford tableau simulator",
   description:
-    "Build Clifford circuits, watch the stabilizer generators and tableau update, measure, compute entanglement from bit matrices, count stabilizer states and simulate hundreds of qubits. 8 in-depth guides.",
+    "Build Clifford circuits, watch the stabilizer generators and tableau update, measure, compute entanglement from bit matrices, count stabilizer states and simulate hundreds of qubits. A ten-part guide on the page, checked against Qiskit and NumPy, with eight opened sources.",
   alternates: { canonical: "/stabilizer-formalism-lab" },
 };
 
@@ -19,9 +21,9 @@ const faq = [
   { q: "What is the Gottesman–Knill theorem?", a: "Circuits made of stabilizer-state inputs, Clifford gates and Pauli measurements can be simulated efficiently on a classical computer, in memory about 4n² bits and time polynomial in n." },
   { q: "Why can’t Clifford circuits do everything?", a: "They are easy to simulate classically, so they cannot give a quantum advantage. A non-Clifford gate such as T makes the set universal, at the price of leaving the stabilizer family." },
   { q: "How is entanglement computed without amplitudes?", a: "The entropy across a cut is the rank, over arithmetic modulo 2, of the generator matrix restricted to one side, minus the number of qubits on that side. The result is a whole number of bits." },
-  { q: "How many stabilizer states are there?", a: "2^n times the product of (2^k + 1) for k from 1 to n: 6, 60 and 1,080 for one, two and three qubits. The lab finds these by exhaustive search and confirms 36,720 for four qubits in its tests." },
+  { q: "How many stabilizer states are there?", a: "2^n times the product of (2^k + 1) for k from 1 to n: 6, 60 and 1,080 for one, two and three qubits. The lab finds these by exhaustive search, including 36,720 for four qubits, and a tableau-free search over state vectors confirms them." },
   { q: "What is a tableau?", a: "A table of 2n Pauli strings stored as bits: n stabilizer generators and n destabilizers. Gates update it in about 6n bit operations and measurements in at most about 2n²." },
-  { q: "Is the simulation exact?", a: "Yes. There is no sampling error apart from the random outcomes of measurements, which are drawn from a seeded generator. The engine is tested against an independent state-vector simulation." },
+  { q: "Is the simulation exact?", a: "Yes. There is no sampling error apart from the random outcomes of measurements, which are drawn from a seeded generator. The engine is checked against Qiskit state vectors and Qiskit’s own stabilizer simulator." },
   { q: "What noise can it simulate?", a: "Pauli noise, which keeps stabilizer states as stabilizer states. Amplitude damping and other non-Pauli noise are outside the formalism." },
   { q: "How does this connect to error correction?", a: "Stabilizer codes are defined by commuting Pauli generators. Measuring them gives syndromes, and the tableau simulates those circuits at large scale. The Surface Code Lab builds on it." },
 ];
@@ -88,7 +90,7 @@ export default function Page() {
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
             <li>It simulates stabilizer circuits exactly with the Aaronson–Gottesman tableau. Gates: H, S, S†, X, Y, Z, CNOT, CZ and SWAP. Measurements: Z and X.</li>
-            <li>The engine is tested against an independent full state-vector simulation: 300 random circuits, 1,200 generator checks, 320 measurement checks and 965 entropy checks.</li>
+            <li>The engine is checked against Qiskit state vectors: 300 random circuits, 1,200 generator checks, 300 measurement verdicts and 900 entropy cuts, all in agreement.</li>
             <li>It cannot represent non-Clifford gates such as T. A state reached with one is outside the formalism.</li>
             <li>Random measurement outcomes come from a seeded pseudo-random generator, so results repeat. A real device gives true random outcomes.</li>
             <li>Noise is not applied. Pauli noise could be added, and the Surface Code Lab does it with plain parity arithmetic.</li>
@@ -96,28 +98,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <StateMapTable />
-          <CountTable />
-          <EntropyTable />
-          <CostTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/stabilizer-formalism-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from Pauli strings to the Gottesman–Knill theorem</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first explains the formalism, the second Clifford gates and the tableau, and the third measurement. The fourth reads entanglement from the generators, the fifth counts stabilizer states and Clifford operations, and the sixth covers the cost of simulation and the Gottesman–Knill theorem. The seventh covers stabilizer codes, the eighth runs a short program, the ninth checks every result against Qiskit and NumPy, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/stabilizer-formalism-lab" tables={{ statemap: <StateMapTable />, count: <CountTable />, entropy: <EntropyTable />, cost: <CostTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -159,10 +144,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

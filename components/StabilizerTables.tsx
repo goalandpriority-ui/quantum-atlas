@@ -38,11 +38,11 @@ export function CountTable() {
   return (
     <div className={wrap}>
       <table className="w-full text-xs">
-        <caption className="text-left text-xs text-ink-soft p-2">How many states and gates the stabilizer formalism covers. Stabilizer states: closed form 2^n ∏ (2^k + 1), and the number counted by breadth-first search from |0…0⟩ with H, S and CNOT (done here for n up to 3; n = 4 gave 36,720 in this page’s offline test run). Clifford operations modulo global phase: closed form 2^(n²+2n) ∏ (4^j − 1), counted by search for n up to 2.</caption>
+        <caption className="text-left text-xs text-ink-soft p-2">How many states and gates the stabilizer formalism covers. Stabilizer states: closed form 2^n ∏ (2^k + 1), and the number counted by breadth-first search from |0…0⟩ with H, S and CNOT (done here for n up to 3; n = 4 gave 36,720 in the checking guide’s run, and a search over state vectors agrees). Clifford operations modulo global phase: closed form 2^(n²+2n) ∏ (4^j − 1), counted by search for n up to 2.</caption>
         <thead><tr><th className={th}>Qubits n</th><th className={th}>Hilbert space dimension 2^n</th><th className={th}>Stabilizer states (formula)</th><th className={th}>Counted by search</th><th className={th}>Clifford operations (formula)</th><th className={th}>Counted by search</th></tr></thead>
         <tbody>{ns.map((n) => (
           <tr key={n}><td className={td}>{n}</td><td className={`${td} font-mono`}>{(2 ** n).toLocaleString()}</td><td className={`${td} font-mono`}>{stabilizerStateCount(n).toLocaleString()}</td>
-            <td className={`${td} font-mono`}>{enumCache![n] !== undefined ? enumCache![n].toLocaleString() : n === 4 ? "36,720 (offline)" : "–"}</td>
+            <td className={`${td} font-mono`}>{enumCache![n] !== undefined ? enumCache![n].toLocaleString() : n === 4 ? "36,720 (checking run)" : "–"}</td>
             <td className={`${td} font-mono`}>{n <= 4 ? cliffordGroupSize(n).toLocaleString() : cliffordGroupSize(n).toExponential(3)}</td>
             <td className={`${td} font-mono`}>{cliffCache![n] !== undefined ? cliffCache![n].toLocaleString() : "–"}</td></tr>
         ))}</tbody>
@@ -72,7 +72,7 @@ export function EntropyTable() {
   return (
     <div className={wrap}>
       <table className="w-full text-xs">
-        <caption className="text-left text-xs text-ink-soft p-2">Entanglement entropy in bits between the first k qubits and the other {ENT_N} − k, for {ENT_N} qubits, from the stabilizer rank formula (the lab’s tests check it against the purity of the reduced state from a full state-vector simulation). Random Clifford states come from circuits of depth {6 * ENT_N} layers with a fixed seed.</caption>
+        <caption className="text-left text-xs text-ink-soft p-2">Entanglement entropy in bits between the first k qubits and the other {ENT_N} − k, for {ENT_N} qubits, from the stabilizer rank formula (the checking guide compares it with Qiskit’s entropy of the reduced density matrix). Random Clifford states come from circuits of depth {6 * ENT_N} layers with a fixed seed.</caption>
         <thead><tr><th className={th}>State</th>{max.map((_, k) => <th key={k} className={th}>k = {k + 1}</th>)}</tr></thead>
         <tbody>
           {rows.map((r, i) => <tr key={names[i]}><td className={td}>{names[i]}</td>{r.map((v, k) => <td key={k} className={`${td} font-mono`}>{Number.isInteger(v) ? v : v.toFixed(2)}</td>)}</tr>)}
