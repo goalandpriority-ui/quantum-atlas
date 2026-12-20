@@ -1,4 +1,6 @@
-export const SURFACE_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const SURFACE_REVIEWED = "20 December 2026";
 
 export type SSection = {
   h: string;
@@ -6,7 +8,7 @@ export type SSection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "layout" | "d3" | "leading" | "threshold" | "scaling" | "resource";
 };
 
@@ -21,15 +23,18 @@ export type SurfaceGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "A. Kitaev, “Fault-tolerant quantum computation by anyons” (2003)", note: "Introduced the toric code, the parent of the surface code.", href: "/research/kitaev-fault-tolerant-anyons-2003" },
-  { label: "E. Dennis, A. Kitaev, A. Landahl and J. Preskill, “Topological quantum memory” (2002)", note: "Analysed decoding of the toric code and linked its threshold to a statistical-mechanics model.", href: "/research/dennis-topological-quantum-memory-2002" },
-  { label: "A. Fowler, M. Mariantoni, J. Martinis and A. Cleland, “Surface codes: Towards practical large-scale quantum computation” (2012)", note: "The standard overview of the surface code with local gates, including resource estimates.", href: "/research/fowler-surface-codes-2012" },
-  { label: "Google Quantum AI, “Quantum error correction below the surface code threshold” (2024)", note: "Experiments with distance 3, 5 and 7 surface code memories on a superconducting chip.", href: "/research/google-below-threshold-2024" },
-  { label: "C. Horsman, A. Fowler, S. Devitt and R. Van Meter, “Surface code quantum computing by lattice surgery” (2012)", note: "How logical operations are done between surface code patches.", href: "/research/horsman-lattice-surgery-2012" },
-  { label: "J. Edmonds, “Paths, trees, and flowers” (1965)", note: "The blossom algorithm for minimum-weight perfect matching, which practical decoders use. Cited from memory." },
-  { label: "J. Bausch et al., “Learning high-accuracy error decoding for quantum processors” (2024)", note: "A neural-network decoder compared with matching.", href: "/research/bausch-alphaqubit-decoder-2024" },
-  { label: "M. Nielsen and I. Chuang, Quantum Computation and Quantum Information, chapter 10", note: "Textbook treatment of stabilizer codes and fault tolerance." },
+export const references: Reference[] = [
+  { label: "A. Yu. Kitaev, “Fault-tolerant quantum computation by anyons,” Annals of Physics (2003), arXiv:quant-ph/9707021", url: "https://arxiv.org/abs/quant-ph/9707021", note: "Read the abstract and this site’s research page. A two-dimensional system with anyonic excitations as a quantum computer that is fault-tolerant by its physical nature; the research page describes the toric code." },
+  { label: "E. Dennis, A. Kitaev, A. Landahl and J. Preskill, “Topological quantum memory,” Journal of Mathematical Physics (2002), arXiv:quant-ph/0110143", url: "https://arxiv.org/abs/quant-ph/0110143", note: "Read the abstract. An order-disorder transition at a nonzero critical error rate, modelled by a three-dimensional lattice gauge theory with quenched disorder." },
+  { label: "C. Wang, J. Harrington and J. Preskill, “Confinement-Higgs transition in a disordered gauge theory and the accuracy threshold for quantum memory,” Annals of Physics (2003), arXiv:quant-ph/0207088", url: "https://arxiv.org/abs/quant-ph/0207088", note: "Read the abstract. Zero-temperature critical concentrations of 10.31 percent for the two-dimensional random-bond Ising model and 2.93 percent for the three-dimensional gauge model; 10.93 percent on the Nishimori line from earlier work." },
+  { label: "D. S. Wang, A. G. Fowler and L. C. L. Hollenberg, “Surface code quantum computing with error rates over 1%,” Physical Review A 83, 020302 (2011), arXiv:1009.3686", url: "https://arxiv.org/abs/1009.3686", note: "Read the abstract. Thresholds of 1.1 to 1.4 percent for various physically reasonable models." },
+  { label: "A. G. Fowler, M. Mariantoni, J. M. Martinis and A. N. Cleland, “Surface codes: Towards practical large-scale quantum computation,” Physical Review A 86, 032324 (2012), arXiv:1208.0928", url: "https://arxiv.org/abs/1208.0928", note: "Read the paper. A threshold of 0.57 percent per step, a fitted logical error of about 0.03 (p/p_th)^((d+1)/2), and about a billion physical qubits for a day to factor a 2,000-bit number." },
+  { label: "D. Horsman, A. G. Fowler, S. Devitt and R. Van Meter, “Surface code quantum computing by lattice surgery,” New Journal of Physics 14, 123011 (2012), arXiv:1111.4022", url: "https://arxiv.org/abs/1111.4022", note: "Read the abstract and this site’s research page. Splitting and merging planar code patches for universal computation without braiding." },
+  { label: "O. Higgott and C. Gidney, “Sparse Blossom: correcting a million errors per core second with minimum-weight matching,” Quantum (2025), arXiv:2303.15933", url: "https://arxiv.org/abs/2303.15933", note: "Read the abstract. A blossom variant for decoding, released in PyMatching version 2, under a microsecond per round at distance 17 and 0.1 percent circuit noise." },
+  { label: "J. Bausch et al., “Learning to decode the surface code with a recurrent, transformer-based neural network,” Nature (2024), arXiv:2310.05900", url: "https://arxiv.org/abs/2310.05900", note: "Read the abstract and this site’s research page. Outperforms algorithmic decoders on real distance-3 and distance-5 Sycamore data and in simulation up to distance 11." },
+  { label: "Google Quantum AI and collaborators, “Quantum error correction below the surface code threshold,” Nature (2025), arXiv:2408.13687", url: "https://arxiv.org/abs/2408.13687", note: "Read the abstract and this site’s research page. A 101-qubit distance-7 memory with 0.143 ± 0.003 percent error per cycle and Λ = 2.14 ± 0.02." },
+  { label: "C. Gidney and M. Ekerå, “How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits,” Quantum 5, 433 (2021), arXiv:1905.09749", url: "https://arxiv.org/abs/1905.09749", note: "Read the abstract. 20 million noisy qubits and 8 hours at a gate error of 10⁻³." },
+  { label: "C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits” (2025), arXiv:2505.15917", url: "https://arxiv.org/abs/2505.15917", note: "Read the abstract. Fewer than a million noisy qubits and less than a week at a gate error of 0.1 percent and a 1 µs cycle." },
 ];
 
 const DEMO = `import itertools
@@ -102,6 +107,275 @@ print("all 9 single-qubit errors corrected")
 for p in (0.02, 0.05, 0.10):
     print(f"p = {p:.2f}  maximum-likelihood failure {failure_ml(p):.5f}  lookup decoder failure {failure_lookup(p):.5f}  no coding {p:.5f}")
 `;
+
+const DEMO_OUT = `data qubits 9 X checks 4 Z checks 4 total qubits 17
+all 9 single-qubit errors corrected
+p = 0.02  maximum-likelihood failure 0.00666  lookup decoder failure 0.00666  no coding 0.02000
+p = 0.05  maximum-likelihood failure 0.03686  lookup decoder failure 0.03686  no coding 0.05000
+p = 0.10  maximum-likelihood failure 0.11969  lookup decoder failure 0.11969  no coding 0.10000`;
+
+const CHECK_LAB = `// Runs the surface code lab's own engine outside the browser and prints every number the guides quote.
+import ts from "typescript";
+import fs from "fs";
+fs.mkdirSync("_chk", { recursive: true });
+for (const f of ["surface", "sim"]) {
+  let src = ts.transpileModule(fs.readFileSync(\`lib/quantum/\${f}.ts\`, "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  src = src.replace(/from "(\\.\\/|@\\/lib\\/quantum\\/)([a-zA-Z]+)"/g, 'from "./$2.mjs"');
+  fs.writeFileSync(\`_chk/\${f}.mjs\`, src);
+}
+const Q = await import(process.cwd() + "/_chk/surface.mjs");
+fs.rmSync("_chk", { recursive: true });
+const lab = {}, pc = (x, k = 2) => (100 * x).toFixed(k) + "%";
+
+console.log("== Layout");
+lab.layouts = {};
+for (const d of [3, 5, 7, 9, 11]) { const L = Q.layout(d); lab.layouts[d] = { checks: L.checks.map((c) => [c.kind, c.qubits]), logicalX: L.logicalX, logicalZ: L.logicalZ };
+  console.log("d", d, "data", L.n, "X checks", L.xIdx.length, "Z checks", L.zIdx.length, "total", Q.physicalQubits(d)); }
+
+console.log("== Distance 3, all 512 bit-flip patterns");
+const c3 = Q.weightCounts(3, 9); lab.d3 = c3;
+console.log("patterns by weight", c3.total.join(" "), "| failing", c3.failing.join(" "));
+lab.d3exact = [0.02, 0.05, 0.1, 0.2, 0.5].map((p) => [p, Q.exactFailure(c3, 9, p)]);
+for (const [p, f] of lab.d3exact) console.log("p", p, "exact failure", f.toFixed(5));
+console.log("break-even with a bare qubit:", Q.pseudoThreshold((p) => Q.exactFailure(c3, 9, p)).toFixed(4), "| leading 18 p^2 (1-p)^7 at 0.02:", Q.leadingEstimate(2, 18, 9, 0.02).toFixed(5));
+for (const p of [0.02, 0.1, 0.2]) { const r = Q.monteCarlo(3, p, 40000, 77, "bitflip"); console.log(\`Monte Carlo 40,000 shots at p = \${p}: \${r.rate.toFixed(5)} +- \${r.se.toFixed(5)} (exact \${Q.exactFailure(c3, 9, p).toFixed(5)})\`); }
+
+console.log("== Smallest failing weight, enumerated");
+for (const [d, w] of [[5, 3], [7, 4]]) { const c = Q.weightCounts(d, w); console.log("d", d, "weights 0..", w, "failing", c.failing.join(" "), "of", c.total.join(" "), "| stored", JSON.stringify(Q.LEADING_COUNTS[d])); }
+
+console.log("== Threshold table, 4,000 shots, seeds 1000 + d");
+lab.thresh = [];
+for (const p of [0.04, 0.06, 0.08, 0.09, 0.1, 0.11, 0.12]) { const rs = [3, 5, 7, 9].map((d) => Q.monteCarlo(d, p, 4000, 1000 + d, "bitflip")); lab.thresh.push([p, rs.map((r) => r.rate)]);
+  console.log("p", p.toFixed(2), rs.map((r) => pc(r.rate, 1)).join(" "), "fallbacks", rs.reduce((a, r) => a + r.fallbacks, 0)); }
+console.log("== Finer scans, 20,000 shots, seeds 3000 + d (bit flip) and 4000 + d (depolarizing)");
+lab.fine = [];
+for (const [model, ps, base] of [["bitflip", [0.09, 0.095], 3000], ["depol", [0.13, 0.15], 4000]]) for (const p of ps) {
+  const r3 = Q.monteCarlo(3, p, 20000, base + 3, model), r9 = Q.monteCarlo(9, p, 20000, base + 9, model); lab.fine.push([model, p, r3.rate, r9.rate]);
+  console.log(model, "p", p, "d3", pc(r3.rate), "d9", pc(r9.rate), "fallbacks", r3.fallbacks + r9.fallbacks); }
+console.log("== Scaling table, 20,000 shots, seeds 2000 + d");
+lab.scale = [];
+for (const p of [0.03, 0.05]) { const rs = [3, 5, 7, 9].map((d) => Q.monteCarlo(d, p, 20000, 2000 + d, "bitflip")); lab.scale.push([p, rs.map((r) => [r.rate, r.fails])]);
+  console.log("p", p, rs.map((r) => \`\${pc(r.rate, 3)} (\${r.fails})\`).join(" "), "Lambda", rs.slice(0, 3).map((r, i) => (r.rate / rs[i + 1].rate).toFixed(2)).join(" ")); }
+console.log("simple law Lambda = 0.092/p:", (0.092 / 0.03).toFixed(1), (0.092 / 0.05).toFixed(1));
+console.log("== Leading order against a long run at p = 0.03 (200,000 shots, seeds 5000 + d)");
+for (const d of [3, 5, 7]) { const c = Q.LEADING_COUNTS[d], r = Q.monteCarlo(d, 0.03, 200000, 5000 + d, "bitflip");
+  console.log("d", d, "leading", pc(Q.leadingEstimate(c.w, c.failing, d * d, 0.03)), "sampled", pc(r.rate), "+-", pc(r.se, 3)); }
+console.log("== Rule of thumb 0.1 (p/0.01)^((d+1)/2)");
+for (const p of [0.001, 0.003]) console.log("p", p, [1e-6, 1e-9, 1e-12].map((t) => { const d = Q.distanceFor(t, p); return \`target \${t}: d \${d}, qubits \${Q.physicalQubits(d)}\`; }).join("; "));
+{ const d = Q.distanceFor(1e-9, 0.008, 0.01, 0.1, 999); console.log("p 0.008, target 1e-9: d", d, "qubits", Q.physicalQubits(d), "| p 0.01:", Q.distanceFor(1e-9, 0.01)); }
+
+console.log("== Minimum-weight corrections, every syndrome at distance 3 and 5");
+lab.syndromes = {};
+for (const d of [3, 5]) for (const t of ["X", "Z"]) {
+  const L = Q.layout(d), ids = t === "X" ? L.zIdx : L.xIdx, m = ids.length;
+  const key = (e) => Q.syndromeOf(L, t, e).map((c) => ids.indexOf(c)).reduce((a, i) => a | (1 << i), 0);
+  const seen = new Map([[0, new Uint8Array(L.n)]]); let frontier = [new Uint8Array(L.n)];
+  while (frontier.length) { const nx = []; for (const e of frontier) for (let q = 0; q < L.n; q++) { const f = e.slice(); f[q] ^= 1; const k = key(f); if (!seen.has(k)) { seen.set(k, f); nx.push(f); } } frontier = nx; }
+  let worse = 0; const rows = [];
+  for (const [k, e] of seen) { const r = Q.decodeSide(L, t, e); const w = Q.weightOf(r.correction); if (w !== Q.weightOf(e)) worse++; rows.push([k, w, Q.syndromeOf(L, t, r.correction).length === Q.syndromeOf(L, t, e).length]); }
+  lab.syndromes[\`\${d}\${t}\`] = rows;
+  console.log(\`d \${d}, \${t} errors: \${seen.size} syndromes (of 2^\${m}), corrections heavier than the search's minimum: \${worse}\`); }
+fs.writeFileSync("lab.json", JSON.stringify(lab));
+console.log("wrote lab.json");`;
+
+const CHECK_LAB_OUT = `== Layout
+d 3 data 9 X checks 4 Z checks 4 total 17
+d 5 data 25 X checks 12 Z checks 12 total 49
+d 7 data 49 X checks 24 Z checks 24 total 97
+d 9 data 81 X checks 40 Z checks 40 total 161
+d 11 data 121 X checks 60 Z checks 60 total 241
+== Distance 3, all 512 bit-flip patterns
+patterns by weight 1 9 36 84 126 126 84 36 9 1 | failing 0 0 18 56 57 69 28 18 9 1
+p 0.02 exact failure 0.00666
+p 0.05 exact failure 0.03686
+p 0.1 exact failure 0.11969
+p 0.2 exact failure 0.30845
+p 0.5 exact failure 0.50000
+break-even with a bare qubit: 0.0753 | leading 18 p^2 (1-p)^7 at 0.02: 0.00625
+Monte Carlo 40,000 shots at p = 0.02: 0.00628 +- 0.00039 (exact 0.00666)
+Monte Carlo 40,000 shots at p = 0.1: 0.11937 +- 0.00162 (exact 0.11969)
+Monte Carlo 40,000 shots at p = 0.2: 0.30560 +- 0.00230 (exact 0.30845)
+== Smallest failing weight, enumerated
+d 5 weights 0.. 3 failing 0 0 0 292 of 1 25 300 2300 | stored {"w":3,"failing":292,"total":2300}
+d 7 weights 0.. 4 failing 0 0 0 0 4606 of 1 49 1176 18424 211876 | stored {"w":4,"failing":4606,"total":211876}
+== Threshold table, 4,000 shots, seeds 1000 + d
+p 0.04 1.8% 1.2% 0.8% 0.5% fallbacks 0
+p 0.06 4.9% 3.7% 3.3% 2.4% fallbacks 0
+p 0.08 8.2% 7.7% 7.7% 6.2% fallbacks 0
+p 0.09 10.4% 10.1% 10.5% 9.2% fallbacks 0
+p 0.10 12.3% 12.9% 13.5% 12.4% fallbacks 0
+p 0.11 13.7% 15.4% 16.1% 16.4% fallbacks 0
+p 0.12 15.8% 18.1% 19.3% 20.3% fallbacks 0
+== Finer scans, 20,000 shots, seeds 3000 + d (bit flip) and 4000 + d (depolarizing)
+bitflip p 0.09 d3 9.96% d9 9.55% fallbacks 0
+bitflip p 0.095 d3 10.83% d9 11.27% fallbacks 0
+depol p 0.13 d3 17.51% d9 16.04% fallbacks 0
+depol p 0.15 d3 21.62% d9 23.53% fallbacks 0
+== Scaling table, 20,000 shots, seeds 2000 + d
+p 0.03 1.380% (276) 0.590% (118) 0.230% (46) 0.085% (17) Lambda 2.34 2.57 2.71
+p 0.05 3.700% (740) 2.290% (458) 1.580% (316) 1.070% (214) Lambda 1.62 1.45 1.48
+simple law Lambda = 0.092/p: 3.1 1.8
+== Leading order against a long run at p = 0.03 (200,000 shots, seeds 5000 + d)
+d 3 leading 1.31% sampled 1.44% +- 0.027%
+d 5 leading 0.40% sampled 0.66% +- 0.018%
+d 7 leading 0.09% sampled 0.27% +- 0.012%
+== Rule of thumb 0.1 (p/0.01)^((d+1)/2)
+p 0.001 target 0.000001: d 11, qubits 241; target 1e-9: d 17, qubits 577; target 1e-12: d 23, qubits 1057
+p 0.003 target 0.000001: d 19, qubits 721; target 1e-9: d 31, qubits 1921; target 1e-12: d 43, qubits 3697
+p 0.008, target 1e-9: d 165 qubits 54449 | p 0.01: null
+== Minimum-weight corrections, every syndrome at distance 3 and 5
+d 3, X errors: 16 syndromes (of 2^4), corrections heavier than the search's minimum: 0
+d 3, Z errors: 16 syndromes (of 2^4), corrections heavier than the search's minimum: 0
+d 5, X errors: 4096 syndromes (of 2^12), corrections heavier than the search's minimum: 0
+d 5, Z errors: 4096 syndromes (of 2^12), corrections heavier than the search's minimum: 0
+wrote lab.json`;
+
+const CHECK_PY = `# Independent check of the surface code lab with NumPy and PyMatching.
+import json, sys, itertools, math
+import numpy as np
+import pymatching
+
+lab = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "lab.json"))
+def ok(name, cond):
+    print(f"{name}: {'OK' if cond else 'FAIL'}"); assert cond, name
+
+def code(d):
+    L = lab["layouts"][str(d)]; n = d * d
+    HZ = np.array([[1 if q in qs else 0 for q in range(n)] for k, qs in L["checks"] if k == "Z"], dtype=np.uint8)  # detect X errors
+    HX = np.array([[1 if q in qs else 0 for q in range(n)] for k, qs in L["checks"] if k == "X"], dtype=np.uint8)  # detect Z errors
+    lz = np.zeros(n, np.uint8); lz[L["logicalZ"]] = 1
+    lx = np.zeros(n, np.uint8); lx[L["logicalX"]] = 1
+    return n, HZ, HX, lz, lx
+
+print("== Layout")
+for d in (3, 5, 7, 9, 11):
+    n, HZ, HX, lz, lx = code(d)
+    good = HZ.shape[0] == HX.shape[0] == (n - 1) // 2 and not ((HZ @ HX.T) % 2).any()
+    good &= not ((HX @ lz) % 2).any() and not ((HZ @ lx) % 2).any() and (lz @ lx) % 2 == 1
+    ok(f"d = {d}: {n} data qubits, {HZ.shape[0]} + {HX.shape[0]} checks that commute, logical operators that commute with the checks and anticommute with each other", good)
+for d, wmax in ((3, 2), (5, 4)):
+    n, HZ, _, lz, _ = code(d)
+    bad = any(not ((HZ[:, list(c)].sum(1)) % 2).any() and lz[list(c)].sum() % 2 for w in range(1, wmax + 1) for c in itertools.combinations(range(n), w))
+    ok(f"d = {d}: no undetected logical X error of weight {wmax} or less", not bad)
+n, HZ, _, lz, _ = code(3)
+ok("d = 3: an undetected logical error of weight 3 exists", any(not (HZ[:, list(c)].sum(1) % 2).any() and lz[list(c)].sum() % 2 for c in itertools.combinations(range(9), 3)))
+
+print("== Distance 3: the optimal (maximum-likelihood) failure chance, by summing all 512 patterns")
+def ml_failure(p):
+    classes = {}
+    for bits in range(512):
+        e = np.array([(bits >> q) & 1 for q in range(9)], np.uint8)
+        s = tuple(HZ @ e % 2); c = int(lz @ e % 2); w = int(e.sum())
+        classes.setdefault(s, [0.0, 0.0])[c] += p ** w * (1 - p) ** (9 - w)
+    return sum(min(v) for v in classes.values())
+for p, f in lab["d3exact"]:
+    ok(f"p = {p}: optimal failure {ml_failure(p):.5f}, lab's matching decoder {f:.5f}", abs(ml_failure(p) - f) < 1e-12)
+fails = [0] * 10; tot = [0] * 10
+m3 = pymatching.Matching(HZ)
+for bits in range(512):
+    e = np.array([(bits >> q) & 1 for q in range(9)], np.uint8); w = int(e.sum()); tot[w] += 1
+    fails[w] += int(lz @ ((m3.decode(HZ @ e % 2) + e) % 2) % 2)
+print("PyMatching on all 512 patterns, failing by weight:", fails, "| lab:", lab["d3"]["failing"])
+ok("same total and the same 18 failing pairs of weight 2", tot == lab["d3"]["total"] and fails[2] == lab["d3"]["failing"][2] == 18)
+
+print("== Minimum-weight corrections for every syndrome")
+for key, rows in lab["syndromes"].items():
+    d, t = int(key[0]), key[1]
+    n, HZ, HX, lz, lx = code(d); H = HZ if t == "X" else HX; m = pymatching.Matching(H)
+    worst = 0
+    for k, w, cleared in rows:
+        s = np.array([(k >> i) & 1 for i in range(H.shape[0])], np.uint8)
+        c = m.decode(s); assert ((H @ c) % 2 == s).all()
+        worst = max(worst, abs(int(c.sum()) - w)); assert cleared
+    ok(f"d = {d}, {t} errors: {len(rows)} syndromes, the lab's correction has the same weight as PyMatching's minimum-weight matching", worst == 0)
+
+print("== Monte Carlo with PyMatching, 100,000 shots per cell")
+rng = np.random.default_rng(12)
+def rate(d, p, shots, model="bitflip"):
+    n, HZ, HX, lz, lx = code(d)
+    mz, mx = pymatching.Matching(HZ), pymatching.Matching(HX)
+    if model == "bitflip":
+        ex = (rng.random((shots, n)) < p).astype(np.uint8); ez = np.zeros_like(ex)
+    else:
+        hit = rng.random((shots, n)) < p; k = rng.integers(0, 3, (shots, n))
+        ex = (hit & (k <= 1)).astype(np.uint8); ez = (hit & (k >= 1)).astype(np.uint8)
+    fx = (lz @ ((mz.decode_batch((ex @ HZ.T) % 2) + ex) % 2).T) % 2
+    fz = (lx @ ((mx.decode_batch((ez @ HX.T) % 2) + ez) % 2).T) % 2
+    return float(np.mean(fx | fz))
+worst_z = 0.0
+for p, rates in lab["thresh"]:
+    out = []
+    for d, r_lab in zip((3, 5, 7, 9), rates):
+        r = rate(d, p, 100000); se = math.sqrt(r * (1 - r) / 100000 + r_lab * (1 - r_lab) / 4000)
+        z = abs(r - r_lab) / se; worst_z = max(worst_z, z); out.append(f"d{d} {100 * r:.2f}% (lab {100 * r_lab:.1f}%)")
+    print(f"p = {p}: " + ", ".join(out))
+for model, p, r3, r9 in lab["fine"]:
+    a, b = rate(3, p, 100000, model), rate(9, p, 100000, model)
+    for r, rl in ((a, r3), (b, r9)):
+        worst_z = max(worst_z, abs(r - rl) / math.sqrt(r * (1 - r) / 100000 + rl * (1 - rl) / 20000))
+    print(f"{model} p = {p}: d3 {100 * a:.2f}% (lab {100 * r3:.2f}%), d9 {100 * b:.2f}% (lab {100 * r9:.2f}%)")
+for p, cells in lab["scale"]:
+    rs = [rate(d, p, 400000) for d in (3, 5, 7, 9)]
+    for r, (rl, f) in zip(rs, cells):
+        worst_z = max(worst_z, abs(r - rl) / math.sqrt(r * (1 - r) / 400000 + rl * (1 - rl) / 20000))
+    print(f"p = {p}, 400,000 shots: " + ", ".join(f"{100 * r:.3f}%" for r in rs) + " | Lambda " + " ".join(f"{rs[i] / rs[i + 1]:.2f}" for i in range(3)))
+ok(f"every lab rate within 4 combined standard errors of PyMatching (largest {worst_z:.2f})", worst_z < 4)
+print("== The page's rule of thumb next to the fit of Fowler and colleagues, 0.03 (p/0.0057)^((d+1)/2)")
+for p in (0.001, 0.003):
+    for t in (1e-6, 1e-9, 1e-12):
+        row = []
+        for A, pth in ((0.1, 0.01), (0.03, 0.0057)):
+            d = 3
+            while A * (p / pth) ** ((d + 1) / 2) > t: d += 2
+            row.append(f"d {d}, {2 * d * d - 1} qubits")
+        print(f"p = {p}, target {t:g}: rule of thumb {row[0]}; Fowler fit {row[1]}")
+print("ALL CHECKS PASSED")`;
+
+const CHECK_PY_OUT = `== Layout
+d = 3: 9 data qubits, 4 + 4 checks that commute, logical operators that commute with the checks and anticommute with each other: OK
+d = 5: 25 data qubits, 12 + 12 checks that commute, logical operators that commute with the checks and anticommute with each other: OK
+d = 7: 49 data qubits, 24 + 24 checks that commute, logical operators that commute with the checks and anticommute with each other: OK
+d = 9: 81 data qubits, 40 + 40 checks that commute, logical operators that commute with the checks and anticommute with each other: OK
+d = 11: 121 data qubits, 60 + 60 checks that commute, logical operators that commute with the checks and anticommute with each other: OK
+d = 3: no undetected logical X error of weight 2 or less: OK
+d = 5: no undetected logical X error of weight 4 or less: OK
+d = 3: an undetected logical error of weight 3 exists: OK
+== Distance 3: the optimal (maximum-likelihood) failure chance, by summing all 512 patterns
+p = 0.02: optimal failure 0.00666, lab's matching decoder 0.00666: OK
+p = 0.05: optimal failure 0.03686, lab's matching decoder 0.03686: OK
+p = 0.1: optimal failure 0.11969, lab's matching decoder 0.11969: OK
+p = 0.2: optimal failure 0.30845, lab's matching decoder 0.30845: OK
+p = 0.5: optimal failure 0.50000, lab's matching decoder 0.50000: OK
+PyMatching on all 512 patterns, failing by weight: [0, 0, 18, 56, 57, 69, 28, 18, 9, 1] | lab: [0, 0, 18, 56, 57, 69, 28, 18, 9, 1]
+same total and the same 18 failing pairs of weight 2: OK
+== Minimum-weight corrections for every syndrome
+d = 3, X errors: 16 syndromes, the lab's correction has the same weight as PyMatching's minimum-weight matching: OK
+d = 3, Z errors: 16 syndromes, the lab's correction has the same weight as PyMatching's minimum-weight matching: OK
+d = 5, X errors: 4096 syndromes, the lab's correction has the same weight as PyMatching's minimum-weight matching: OK
+d = 5, Z errors: 4096 syndromes, the lab's correction has the same weight as PyMatching's minimum-weight matching: OK
+== Monte Carlo with PyMatching, 100,000 shots per cell
+p = 0.04: d3 2.39% (lab 1.8%), d5 1.39% (lab 1.2%), d7 0.76% (lab 0.8%), d9 0.40% (lab 0.5%)
+p = 0.06: d3 5.04% (lab 4.9%), d5 3.88% (lab 3.7%), d7 2.98% (lab 3.3%), d9 2.20% (lab 2.4%)
+p = 0.08: d3 8.30% (lab 8.2%), d5 7.80% (lab 7.7%), d7 6.92% (lab 7.7%), d9 6.38% (lab 6.2%)
+p = 0.09: d3 10.03% (lab 10.4%), d5 10.05% (lab 10.1%), d7 9.62% (lab 10.5%), d9 9.37% (lab 9.2%)
+p = 0.1: d3 12.20% (lab 12.3%), d5 12.58% (lab 12.9%), d7 12.71% (lab 13.5%), d9 12.91% (lab 12.4%)
+p = 0.11: d3 13.83% (lab 13.7%), d5 14.97% (lab 15.4%), d7 15.95% (lab 16.1%), d9 16.57% (lab 16.4%)
+p = 0.12: d3 16.08% (lab 15.8%), d5 17.90% (lab 18.1%), d7 19.23% (lab 19.3%), d9 20.58% (lab 20.3%)
+bitflip p = 0.09: d3 10.15% (lab 9.96%), d9 9.36% (lab 9.55%)
+bitflip p = 0.095: d3 10.95% (lab 10.83%), d9 11.04% (lab 11.27%)
+depol p = 0.13: d3 17.22% (lab 17.51%), d9 15.62% (lab 16.04%)
+depol p = 0.15: d3 21.42% (lab 21.62%), d9 23.51% (lab 23.53%)
+p = 0.03, 400,000 shots: 1.456%, 0.617%, 0.267%, 0.115% | Lambda 2.36 2.31 2.32
+p = 0.05, 400,000 shots: 3.676%, 2.448%, 1.623%, 1.090% | Lambda 1.50 1.51 1.49
+every lab rate within 4 combined standard errors of PyMatching (largest 2.45): OK
+== The page's rule of thumb next to the fit of Fowler and colleagues, 0.03 (p/0.0057)^((d+1)/2)
+p = 0.001, target 1e-06: rule of thumb d 11, 241 qubits; Fowler fit d 11, 241 qubits
+p = 0.001, target 1e-09: rule of thumb d 17, 577 qubits; Fowler fit d 19, 721 qubits
+p = 0.001, target 1e-12: rule of thumb d 23, 1057 qubits; Fowler fit d 27, 1457 qubits
+p = 0.003, target 1e-06: rule of thumb d 19, 721 qubits; Fowler fit d 33, 2177 qubits
+p = 0.003, target 1e-09: rule of thumb d 31, 1921 qubits; Fowler fit d 53, 5617 qubits
+p = 0.003, target 1e-12: rule of thumb d 43, 3697 qubits; Fowler fit d 75, 11249 qubits
+ALL CHECKS PASSED`;
 
 export const guides: SurfaceGuide[] = [
   {
@@ -233,13 +507,13 @@ export const guides: SurfaceGuide[] = [
         h: "Matching",
         p: [
           "Draw a graph. The nodes are the lit checks, plus one extra node standing for the outside edge. The distance between two lit checks is the number of flips along the shortest path between them, and the distance from a lit check to the edge node is the number of flips needed to reach the nearest edge. A lit check must be paired with another lit check or with the edge. The cheapest complete pairing, summed over all pairs, is the minimum-weight perfect matching, and flipping the qubits along each pair’s shortest path gives the correction.",
-          "Practical decoders use Edmonds’ blossom algorithm, which solves this in polynomial time. This lab uses something simpler that is exact for the small numbers involved: dynamic programming over subsets of the lit checks. It takes the lowest-numbered unmatched check and tries pairing it with the edge or with each other unmatched check, remembering the best cost of every remaining subset. The cost grows exponentially with the number of lit checks, so the lab caps it at 26. Above that cap a greedy fallback is used and the lab counts every use. In all the runs reported on this page, the fallback was used zero times.",
+          "Practical decoders use the blossom algorithm for minimum-weight perfect matching, which solves this in polynomial time; the sparse blossom of Higgott and Gidney, in the sources, is the version inside the PyMatching library. This lab uses something simpler that is exact for the small numbers involved: dynamic programming over subsets of the lit checks. It takes the lowest-numbered unmatched check and tries pairing it with the edge or with each other unmatched check, remembering the best cost of every remaining subset. The cost grows exponentially with the number of lit checks, so the lab caps it at 26. Above that cap a greedy fallback is used and the lab counts every use. In all the runs reported on this page, the fallback was used zero times.",
         ],
       },
       {
         h: "How it is verified",
         list: [
-          "For every possible syndrome at distance 3 (16 of them) and distance 5 (4,096 of them), for both X and Z errors, the correction has exactly the minimum possible number of flips. The minimum was found independently by breadth-first search over syndrome space.",
+          "For every possible syndrome at distance 3 (16 of them) and distance 5 (4,096 of them), for both X and Z errors, the correction has exactly the minimum possible number of flips. The minimum was found independently by breadth-first search over syndrome space, and the checking guide confirms every weight with PyMatching.",
           "After the correction, every check is quiet. Residual syndromes were checked to be empty in all those cases.",
           "Any error of weight up to (d − 1)/2 is corrected, by enumeration: every single error at d = 3, every pair at d = 5, every triple at d = 7.",
         ],
@@ -317,7 +591,7 @@ export const guides: SurfaceGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Below threshold tab: set p = 0.03 and compare the leading-order column with the simulation", href: "/surface-code-lab" },
-      { label: "Guide: Run a surface code in code", href: "/surface-code-lab/run-a-surface-code-in-code" },
+      { label: "Guide: Run a surface code in code", href: "/surface-code-lab#run-a-surface-code-in-code" },
     ],
     faq: [
       { q: "Why do half of the two-error patterns fail?", a: "A typical failing pair is two of the three qubits of a shortest logical chain. The decoder sees that finishing the chain with the third qubit takes one flip, fewer than two, and does so, which completes a logical flip." },
@@ -349,14 +623,14 @@ export const guides: SurfaceGuide[] = [
       {
         h: "A sharper estimate",
         p: [
-          "A finer scan with 20,000 shots per point puts the crossing of distance 3 and distance 9 between p = 0.09 and p = 0.095. At 0.09 the rates are 10.18 percent for distance 3 and 9.77 percent for distance 9. At 0.095 they are 11.03 and 11.32 percent. Interpolating gives about 0.093. For depolarizing noise, where X, Y and Z are equally likely, the same scan puts the crossing near 0.14: at 0.13, distance 9 is better, 15.5 against 17.2 percent, and at 0.15 it is worse, 23.6 against 21.6 percent.",
-          "These crossings come from codes of distance up to 9 and are a little low. The curves of small codes cross below the true threshold, and the literature’s figure for this kind of matching decoder under bit-flip noise is about 10 percent, as I recall it, and a little above 15 percent under independent decoding of depolarizing noise. I have not simulated large enough codes here to reproduce those, so the page states what it measured and not what it remembers.",
+          "A finer scan with 20,000 shots per point, recorded in the checking guide, puts the crossing of distance 3 and distance 9 between p = 0.09 and p = 0.095. At 0.09 the rates are 9.96 percent for distance 3 and 9.55 percent for distance 9. At 0.095 they are 10.83 and 11.27 percent. Interpolating gives about 0.092. For depolarizing noise, where X, Y and Z are equally likely, the same scan puts the crossing near 0.14: at 0.13, distance 9 is better, 16.0 against 17.5 percent, and at 0.15 it is worse, 23.5 against 21.6 percent.",
+          "These crossings come from codes of distance up to 9 and are a little low. The curves of small codes cross below the true threshold, and Wang, Harrington and Preskill, in the sources, put the critical point of the matching problem for bit flips with perfect checks at 10.31 percent. Independent decoding of depolarizing noise flips each of X and Z with chance 2p/3, so the same point corresponds to about 15.5 percent, which is this page’s arithmetic. The lab has not simulated codes large enough to reach those values.",
         ],
       },
       {
         h: "Code capacity versus the real thing",
         p: [
-          "All these numbers assume that checks are measured perfectly and only the data qubits err. That is the most forgiving setting and gives the highest threshold. Real hardware has noisy measurements, noisy two-qubit gates and extra errors from the check circuits themselves. Studies that include those report thresholds of order 1 percent, as I recall. The exact value depends on the noise model and the decoder, so I quote only the order of magnitude, and I did not simulate it here.",
+          "All these numbers assume that checks are measured perfectly and only the data qubits err. That is the most forgiving setting and gives the highest threshold. Real hardware has noisy measurements, noisy two-qubit gates and extra errors from the check circuits themselves. With faulty measurements alone, Wang, Harrington and Preskill find 2.93 percent in the corresponding model. With full circuit noise, Wang, Fowler and Hollenberg calculate 1.1 to 1.4 percent for various models, and Fowler and colleagues give 0.57 percent per step in theirs. The exact value depends on the noise model and the decoder, and the lab does not simulate it.",
           "That one-percent figure is the one that matters for hardware. A device with two-qubit gate errors of 0.1 percent sits a factor of ten below it. A device with 1 percent sits on it and gains nothing from the surface code, however many qubits it uses.",
         ],
         callout: "Under bit-flip noise with perfect measurement, the lab’s distance 3 and 9 curves cross near 9 percent. With realistic circuit noise the threshold is about 1 percent. Hardware has to be well below that to profit.",
@@ -384,21 +658,21 @@ export const guides: SurfaceGuide[] = [
         h: "The suppression factor",
         p: [
           "Increase the distance by two, and the logical error rate is divided by a factor Λ. Deep below threshold Λ is large. Near threshold it approaches 1, so more qubits give almost nothing. The quantity is the practical report card of an error-correcting code, and it is what experiments quote.",
-          "Theory says that the logical rate behaves like A × (p/p_threshold)^((d + 1)/2), so the factor between distances d and d + 2 is about p_threshold/p. At half the threshold, Λ is about 2. At a tenth of the threshold, about 10. With the lab’s crossing near 0.093, that law would predict about 3.1 at p = 0.03 and 1.9 at p = 0.05, a little above the measured 2.5 and 1.5, so it is a guide to the trend and not an exact value.",
+          "Theory says that the logical rate behaves like A × (p/p_threshold)^((d + 1)/2), so the factor between distances d and d + 2 is about p_threshold/p. At half the threshold, Λ is about 2. At a tenth of the threshold, about 10. With the lab’s crossing near 0.092, that law would predict about 3.1 at p = 0.03 and 1.8 at p = 0.05, a little above the measured 2.3 and 1.5, so it is a guide to the trend and not an exact value.",
         ],
       },
       {
         h: "Measured in this lab",
         p: [
-          "At p = 0.03 with bit-flip noise, 20,000 shots each, the logical rates are 1.38 percent at distance 3, 0.59 percent at distance 5, 0.23 percent at distance 7 and 0.085 percent at distance 9. That is Λ of 2.34, 2.57 and 2.71 between successive sizes. The distance-9 cell rests on only 17 failures, so its number is rough. At p = 0.05, closer to the lab’s own crossing near 0.09, the factors are 1.62, 1.45 and 1.48, and the failures counted are in the hundreds.",
-          "The pattern is as theory says: Λ is larger further below the crossing, and it creeps up slightly with distance at p = 0.03. Going from p = 0.05 to 0.03 raises Λ from about 1.5 to about 2.5.",
+          "At p = 0.03 with bit-flip noise, 20,000 shots each, the logical rates are 1.38 percent at distance 3, 0.59 percent at distance 5, 0.23 percent at distance 7 and 0.085 percent at distance 9. That is Λ of 2.34, 2.57 and 2.71 between successive sizes. The distance-9 cell rests on only 17 failures, so its number is rough. The checking guide repeats this with PyMatching and 400,000 shots per cell and gets 1.456, 0.617, 0.267 and 0.115 percent, which is Λ of 2.36, 2.31 and 2.32. At p = 0.05, closer to the lab’s own crossing near 0.09, the lab’s factors are 1.62, 1.45 and 1.48, and PyMatching’s are 1.50, 1.51 and 1.49.",
+          "The pattern is as theory says: Λ is larger further below the crossing, and with enough shots it is roughly constant with distance. The apparent rise in the lab’s smaller run at p = 0.03 is noise. Going from p = 0.05 to 0.03 raises Λ from about 1.5 to about 2.3.",
         ],
         table: "scaling",
       },
       {
         h: "Checking against the exact counts",
         p: [
-          "The leading-order estimate uses the enumerated count of failing patterns of the smallest failing weight. At p = 0.03 it gives 1.31 percent for distance 3, 0.40 percent for distance 5 and 0.095 percent for distance 7. A longer run of 200,000 shots gives 1.45, 0.64 and 0.29 percent. The estimate falls short, and by more at larger distance. The likely reason is that heavier failing patterns contribute too, and at distance 7 there are very many of them. The leading-order formula is right only when p is small enough, and the lab labels it as an underestimate at this p.",
+          "The leading-order estimate uses the enumerated count of failing patterns of the smallest failing weight. At p = 0.03 it gives 1.31 percent for distance 3, 0.40 percent for distance 5 and 0.095 percent for distance 7. A longer run of 200,000 shots, recorded in the checking guide, gives 1.44, 0.66 and 0.27 percent. The estimate falls short, and by more at larger distance. The likely reason is that heavier failing patterns contribute too, and at distance 7 there are very many of them. The leading-order formula is right only when p is small enough, and the lab labels it as an underestimate at this p.",
           "Why not just trust the formula? Because the failure of that approximation is itself the lesson: scaling laws such as Λ are statements about the limit of small p, and measured values at a fixed p drift from them.",
         ],
       },
@@ -411,9 +685,9 @@ export const guides: SurfaceGuide[] = [
       {
         h: "What experiments have shown",
         p: [
-          "A 2024 experiment on a superconducting chip ran surface-code memories of distance 3, 5 and 7 and reported that the logical error per cycle fell by a factor of about 2 with each step up in distance, as I recall, with a distance-7 error per cycle of roughly 0.1 percent. See the research page for the exact figures and for the conditions. Two things differ from this lab: the experiment had noisy gates and measurements, and its factor is in logical error per round of repeated checks. The comparison to take away is the shape: a roughly constant factor per step, which is the signature of being below threshold.",
+          "A 2024 experiment on a superconducting chip ran surface-code memories of distance 3, 5 and 7. Google Quantum AI and collaborators report that the logical error per cycle fell by Λ = 2.14 ± 0.02 with each step of two in distance, with a 101-qubit distance-7 memory at 0.143 ± 0.003 percent per cycle that outlived its best physical qubit by a factor of 2.4. Two things differ from this lab: the experiment had noisy gates and measurements, and its factor is in logical error per round of repeated checks. The comparison to take away is the shape: a roughly constant factor per step, which is the signature of being below threshold.",
         ],
-        callout: "Each step of two in distance divides the error by about Λ. In the lab, Λ is about 2.5 at p = 0.03 and 1.5 at p = 0.05 for bit flips, shrinking toward 1 at the crossing.",
+        callout: "Each step of two in distance divides the error by about Λ. In the lab, Λ is about 2.3 at p = 0.03 and 1.5 at p = 0.05 for bit flips, shrinking toward 1 at the crossing.",
       },
     ],
     tryIt: [
@@ -437,7 +711,7 @@ export const guides: SurfaceGuide[] = [
       {
         h: "From error rate to distance",
         p: [
-          "Take the scaling law of the previous guide as a design formula: the logical error per round is about 0.1 × (p/0.01)^((d + 1)/2), with a circuit-level threshold of about 1 percent. The numbers 0.1 and 1 percent are round figures from the literature as I recall them, and they are not computed by this lab. To reach a target logical error, solve for the smallest odd d that meets it.",
+          "Take the scaling law of the previous guide as a design formula: the logical error per round is about 0.1 × (p/0.01)^((d + 1)/2), with a circuit-level threshold of about 1 percent. The numbers 0.1 and 1 percent are round figures chosen for this page, near the 1.1 to 1.4 percent of Wang, Fowler and Hollenberg, and they are not computed by this lab. Fowler and colleagues fit 0.03 × (p/0.57 percent)^((d + 1)/2) for their model, which is more demanding: at 0.1 percent physical error a 10⁻⁹ target needs distance 19, 721 qubits, instead of 17, and at 0.3 percent it needs distance 53, 5,617 qubits, instead of 31, as the checking guide prints. To reach a target logical error, solve for the smallest odd d that meets it.",
           "The table gives the answers for two hardware qualities and three targets. At a physical error of 0.1 percent, a logical error of 10⁻⁶ needs distance 11, which is 241 physical qubits for one logical qubit. For 10⁻⁹ it needs distance 17, which is 577 qubits. For 10⁻¹² it needs distance 23, 1,057 qubits. At 0.3 percent physical error the same targets need distances 19, 31 and 43, with 721, 1,921 and 3,697 qubits.",
         ],
         table: "resource",
@@ -458,7 +732,7 @@ export const guides: SurfaceGuide[] = [
           "Correlated errors. Cosmic rays and leakage can hit many qubits together, which breaks the independent-error assumption that the scaling law rests on.",
           "Time. A logical operation takes d rounds of checks, so a larger distance is also slower.",
         ],
-        p: ["So the table’s qubit counts are a floor for one idle logical qubit, not a prediction for a machine. Published resource estimates for useful algorithms land in the range of millions of physical qubits, as I recall; the calculator page on this site lets you try the assumptions yourself."],
+        p: ["So the table’s qubit counts are a floor for one idle logical qubit, not a prediction for a machine. Published estimates for factoring a 2048-bit RSA number have fallen from about a billion physical qubits for a day in Fowler and colleagues’ 2012 paper, to 20 million for 8 hours in Gidney and Ekerå’s, to fewer than a million for less than a week in Gidney’s 2025 paper, each under its own assumptions. The calculator page on this site lets you try the assumptions yourself."],
       },
       {
         h: "Other codes",
@@ -491,8 +765,8 @@ export const guides: SurfaceGuide[] = [
         p: [
           "The program builds the faces of the distance-3 code, checks that X and Z checks overlap evenly, groups all 512 bit-flip patterns by syndrome and by logical class, and then computes two failure chances exactly. One is for the optimal decoder, which for each syndrome bets on the more likely logical class. The other is for a minimum-weight lookup decoder. It needs only the standard library.",
         ],
-        code: DEMO,
-        callout: "This script was run before publishing. Output: 9 data qubits, 4 X checks, 4 Z checks, 17 qubits in total; all 9 single-qubit errors corrected; at p = 0.02, 0.05 and 0.10 the maximum-likelihood failure chance is 0.00666, 0.03686 and 0.11969, the lookup decoder gives the same three values, and a bare qubit gives 0.02, 0.05 and 0.10.",
+        code: [{ title: "surface.py", code: DEMO, note: "Needs only the Python standard library. Run as python3 surface.py." }, { title: "Output", code: DEMO_OUT }],
+        callout: "This script was run before publishing, and again on 20 December 2026 with the same output: 9 data qubits, 4 X checks, 4 Z checks, 17 qubits in total; all 9 single-qubit errors corrected; at p = 0.02, 0.05 and 0.10 the maximum-likelihood failure chance is 0.00666, 0.03686 and 0.11969, the lookup decoder gives the same three values, and a bare qubit gives 0.02, 0.05 and 0.10.",
       },
       {
         h: "Reading the output",
@@ -518,7 +792,7 @@ export const guides: SurfaceGuide[] = [
     ],
     tryIt: [
       { label: "Lab: compare with the distance-3 table on the main page", href: "/surface-code-lab" },
-      { label: "Guide: Counting failures exactly at distance 3", href: "/surface-code-lab/counting-failures-exactly" },
+      { label: "Guide: Counting failures exactly at distance 3", href: "/surface-code-lab#counting-failures-exactly" },
     ],
     faq: [
       { q: "Why is the optimal decoder easy here?", a: "There are only 16 syndromes and 512 patterns, so we can sum the probability of every pattern in each logical class. That is hopeless at larger sizes." },
@@ -526,5 +800,124 @@ export const guides: SurfaceGuide[] = [
       { q: "Is this a quantum program?", a: "No. It is an exact classical calculation of what the code would do under bit-flip noise, which is what a simulator does." },
     ],
     related: ["counting-failures-exactly", "decoding-by-matching", "the-threshold"],
+  },
+  {
+    slug: "check-the-surface-code-lab",
+    title: "Checking every number against NumPy and PyMatching",
+    summary: "Two scripts, one that runs the lab’s own decoder and one that checks it against an optimal decoder at distance 3 and PyMatching everywhere else, and the one claim about Λ that changed.",
+    minutes: 10,
+    sections: [
+      {
+        h: "Why check, and how",
+        p: [
+          "Every number on this page comes from the lab’s own engine: a layout of the rotated surface code, a decoder that finds a minimum-weight matching by dynamic programming, an enumeration of error patterns and a Monte Carlo sampler. A decoder that picked slightly heavier corrections, a layout with one check misplaced or a sampler with a biased random stream would still give plausible curves. So the numbers were checked in two independent ways, and both scripts are printed here with their output, unedited.",
+          "The first script, check_lab.mjs, compiles the lab’s engine with the TypeScript compiler and runs it outside the browser. It prints the layout counts, all 512 distance-3 patterns with the exact failure chance, the enumeration of the smallest failing weights at distances 5 and 7, the threshold table, finer scans near the crossing for bit-flip and depolarizing noise, the scaling table, a long run at p = 0.03 against the leading-order estimate, the rule-of-thumb resource table, and a search that finds a minimum-weight error for every syndrome at distances 3 and 5. It writes the layouts and results to lab.json.",
+          "The second script, check_python.py, uses the lab’s layouts only as the definition of the code and recomputes everything else. It checks that the checks commute and that the logical operators behave, confirms the code distance by brute force, computes the optimal maximum-likelihood failure chance at distance 3 by summing all 512 patterns, decodes every syndrome at distances 3 and 5 with PyMatching, an open-source minimum-weight matching library, and repeats the Monte Carlo with PyMatching and 100,000 to 400,000 shots per cell.",
+        ],
+      },
+      {
+        h: "The lab’s engine, run outside the browser",
+        p: [
+          "The script compiles the engine file and imports it as ordinary JavaScript. It calls the same functions that the tabs and tables call, with the same seeds where the page uses fixed seeds. It runs in under a minute.",
+        ],
+        code: [
+          { title: "check_lab.mjs", code: CHECK_LAB, note: "Run from the root of the site’s code with node check_lab.mjs. It needs the typescript package, which the site already uses." },
+          { title: "Output", code: CHECK_LAB_OUT },
+        ],
+      },
+      {
+        h: "The independent check",
+        p: [
+          "The Python script reads lab.json and stops at the first disagreement. It needs NumPy and PyMatching, and runs in about twenty seconds.",
+        ],
+        code: [
+          { title: "check_python.py", code: CHECK_PY, note: "Run as python3 check_python.py lab.json after the first script. Install PyMatching with pip install pymatching." },
+          { title: "Output", code: CHECK_PY_OUT },
+        ],
+      },
+      {
+        h: "What agreed exactly",
+        list: [
+          "The layout. For distances 3 to 11 the checks commute, there are (d² − 1)/2 of each kind, and the logical operators commute with the checks and anticommute with each other. No undetected logical error has weight 2 at distance 3 or weight 4 or less at distance 5.",
+          "Distance 3. The optimal decoder, which bets on the more likely logical class for each syndrome, fails with chance 0.00666, 0.03686, 0.11969, 0.30845 and 0.5 at p = 0.02, 0.05, 0.10, 0.20 and 0.5, the same as the lab’s matching decoder to every digit. PyMatching, run on all 512 patterns, fails on exactly the same number of patterns of each weight, including the 18 pairs.",
+          "Minimum weight. For all 16 syndromes at distance 3 and all 4,096 at distance 5, for both X and Z errors, the lab’s correction has the same number of flips as PyMatching’s minimum-weight matching and as the breadth-first search over syndromes.",
+          "Enumeration. Decoding every pattern of the smallest failing weight gives 292 failing of 2,300 at distance 5 and 4,606 of 211,876 at distance 7, the counts the lab stores.",
+        ],
+      },
+      {
+        h: "What agreed within sampling error, and what changed",
+        p: [
+          "PyMatching’s Monte Carlo, with 25 to 100 times more shots, agrees with every rate in the threshold table, the finer scans and the scaling table within 2.5 combined standard errors. The largest gap is the threshold table’s 1.8 percent at p = 0.04 and distance 3, a low draw from 4,000 shots: the exact value from the enumeration is 2.46 percent, and PyMatching’s 100,000 shots give 2.39.",
+          "One statement changed. The scaling guide said that, at p = 0.03, Λ rises slightly with distance, from 2.34 to 2.57 to 2.71. With 400,000 shots per cell PyMatching gives 2.36, 2.31 and 2.32, flat within noise, and at p = 0.05 it gives 1.50, 1.51 and 1.49. The rising values came from the lab’s smaller run, in which the distance-9 cell rested on 17 failures. The guide now says that Λ is about 2.3 at p = 0.03 and 1.5 at p = 0.05, roughly constant with distance.",
+        ],
+        list: [
+          "The finer scans near the crossing, whose seeds had not been recorded, were rerun with recorded seeds: 9.96 against 9.55 percent at p = 0.09, and 10.83 against 11.27 percent at 0.095, which puts the crossing near 0.092.",
+          "The long run at p = 0.03 now gives the recorded values, 1.44, 0.66 and 0.27 percent, and the leading-order estimates of 1.31, 0.40 and 0.09 percent still fall short in the same way.",
+          "Threshold values and resource estimates that were quoted from memory now cite the papers in the sources, and the resource guide adds what the fit of Fowler and colleagues gives next to the page’s rule of thumb.",
+        ],
+        callout: "The decoder is exactly minimum-weight, matches the optimal decoder at distance 3, and agrees with PyMatching everywhere. One claim, that Λ rises with distance at p = 0.03, was noise and is corrected.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab, Exact d = 3 tab: compare with the optimal failure chances above", href: "/surface-code-lab" },
+      { label: "Guide: Below threshold, the suppression factor", href: "/surface-code-lab#below-threshold-scaling" },
+    ],
+    faq: [
+      { q: "Why use the lab’s layout in the Python check?", a: "Because the syndromes of two layouts need not line up one to one. The layout itself is checked separately, for commutation, logical operators and distance, and the short program in the previous guide builds the distance-3 code independently." },
+      { q: "Is PyMatching an exact decoder?", a: "It finds a minimum-weight perfect matching, the same problem the lab solves by dynamic programming. The two agree on the weight of every correction tested." },
+      { q: "Why did Λ look like it was rising?", a: "Because the smaller run’s distance-9 cell rested on 17 failures, so its rate had a large relative error. More shots show a flat Λ." },
+    ],
+    related: ["counting-failures-exactly", "below-threshold-scaling", "what-the-sources-say-about-the-surface-code"],
+  },
+  {
+    slug: "what-the-sources-say-about-the-surface-code",
+    title: "What the sources say about the surface code",
+    summary: "The papers behind this page, which were opened and read: what each one reports about thresholds, decoders, experiments and resources, and how the lab’s numbers compare.",
+    minutes: 8,
+    sections: [
+      {
+        h: "How the sources were used",
+        p: [
+          "An earlier version of this page quoted threshold values, an experimental result and resource estimates from memory and said so. For this version each source was opened, and the list at the foot of the page says how much of each was read. A value is attributed to a paper only where it appears there. The lab’s own numbers are checked as the previous part describes.",
+        ],
+      },
+      {
+        h: "Origins and thresholds",
+        p: [
+          "Kitaev described a two-dimensional system with anyonic excitations as a quantum computer that is fault-tolerant by its physical nature, and this site’s research page describes the toric code that came from it. Dennis, Kitaev, Landahl and Preskill showed that an order-disorder phase transition occurs at a nonzero critical error rate, below which encoded information can be protected arbitrarily well, and modelled it with a three-dimensional lattice gauge theory with quenched disorder.",
+          "Wang, Harrington and Preskill relate the threshold with perfect measurements to a two-dimensional random-bond Ising model. They report its critical concentration on the zero-temperature axis as 10.31 percent, and they quote 10.93 percent on the Nishimori line from earlier numerical studies. With faulty measurements the related three-dimensional model gives 2.93 percent on its zero-temperature axis. The lab’s small codes cross near 9.2 percent for bit flips, a little below 10.31, as small codes do.",
+          "Circuit-level noise lowers the threshold further. Wang, Fowler and Hollenberg calculate values from 1.1 to 1.4 percent for various physically reasonable models. Fowler, Mariantoni, Martinis and Cleland give 0.57 percent per step in their model, with a fitted logical error rate of about 0.03 × (p/p_th)^((d + 1)/2).",
+        ],
+      },
+      {
+        h: "Decoders and lattice surgery",
+        p: [
+          "Higgott and Gidney describe sparse blossom, a variant of the blossom algorithm for minimum-weight perfect matching, released in version 2 of PyMatching. It processes the syndrome data of a distance-17 surface code under 0.1 percent circuit noise in less than a microsecond per round on one core. The checking guide uses PyMatching to test the lab’s decoder.",
+          "Bausch and colleagues trained a recurrent, transformer-based neural network that outperforms state-of-the-art algorithmic decoders on real data from distance-3 and distance-5 surface codes on Google’s Sycamore processor, and keeps its advantage in simulations up to distance 11. Horsman, Fowler, Devitt and Van Meter introduced lattice surgery, which splits and merges planar code patches to give universal computation without braiding, with fewer qubits than the defect-based approach.",
+        ],
+      },
+      {
+        h: "Experiment and resources",
+        p: [
+          "In 2024 Google Quantum AI and collaborators ran a 101-qubit distance-7 surface code memory with a logical error of 0.143 ± 0.003 percent per cycle, and found that the error fell by Λ = 2.14 ± 0.02 each time the distance grew by two. The logical memory outlived its best physical qubit by a factor of 2.4 ± 0.3, and a distance-5 code kept its performance with a real-time decoder of 63 µs average latency at a 1.1 µs cycle.",
+          "Resource estimates have fallen as methods improved. Fowler and colleagues estimated about a billion physical qubits running for about a day to factor a 2,000-bit number. Gidney and Ekerå estimated 20 million noisy qubits and 8 hours for 2048-bit RSA at a gate error of 10⁻³. Gidney later estimated fewer than a million noisy qubits and less than a week, at a gate error of 0.1 percent and a 1 µs cycle.",
+        ],
+        list: [
+          "The lab reproduces code-capacity noise only: errors on data qubits, perfect checks. It does not simulate measurement errors, circuit noise, lattice surgery or neural decoders.",
+          "The lab’s Λ of about 2.3 at p = 0.03 and the experiment’s 2.14 are both below-threshold suppression factors, but under very different noise, so only the shape is comparable.",
+        ],
+        callout: "Eleven sources, all opened: Kitaev and Dennis for the origins, Wang and colleagues twice for thresholds, Fowler for circuit noise and resources, Higgott and Bausch for decoders, Horsman for lattice surgery, Google for the experiment, and Gidney twice for factoring estimates.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab, Threshold tab: compare the crossing with 10.31 percent", href: "/surface-code-lab" },
+      { label: "Research: Google below-threshold result (2024)", href: "/research/google-below-threshold-2024" },
+    ],
+    faq: [
+      { q: "Which threshold is the right one?", a: "It depends on the noise model. About 10.3 percent for bit flips with perfect checks, about 2.9 percent with faulty checks in the same picture, and about 0.57 to 1.4 percent for circuit-level noise in the papers cited." },
+      { q: "Why did resource estimates fall so much?", a: "Better circuits and error-correction methods. The sources here go from about a billion qubits in 2012 to fewer than a million in 2025 for comparable factoring tasks, under their own assumptions." },
+      { q: "Does the lab’s decoder match PyMatching?", a: "Yes, on the weight of every correction at distances 3 and 5 and on every sampled rate within statistical error." },
+    ],
+    related: ["check-the-surface-code-lab", "the-threshold", "qubit-overhead-and-resources"],
   },
 ];

@@ -248,7 +248,7 @@ function ThresholdTab() {
       </div>
       <p className="text-xs mt-3 leading-relaxed">
         {cross !== null ? <>Distance 3 and distance 7 cross at about p = <strong className="text-ink font-mono">{cross.toFixed(3)}</strong> in this run. </> : <>No crossing between distance 3 and distance 7 was found in this range for this run. </>}
-        Small codes cross a little below the true threshold, because finite-size effects push the crossing around. Two things this lab does not model: noisy measurements and noisy gates. With those included the threshold drops to roughly 1% in the literature, as I recall it; that is not simulated here.
+        Small codes cross a little below the true threshold, because finite-size effects push the crossing around. Two things this lab does not model: noisy measurements and noisy gates. With those included the papers cited in the guide give 0.57 to 1.4 percent for circuit-level noise; that is not simulated here.
       </p>
     </div>
   );
@@ -307,7 +307,7 @@ function ResourcesTab() {
   const rows = [3, 5, 7, 9, 11, 13, 15, 17, 21, 25].map((dd) => ({ d: dd, rate: ruleOfThumb(p, dd), q: physicalQubits(dd) }));
   return (
     <div className="text-sm text-ink-muted">
-      <p className="text-xs mb-3">How many physical qubits does one reliable logical qubit cost? This tab uses a rule of thumb, not a simulation: logical error per round ≈ 0.1 × (p / 0.01)^((d + 1)/2). The 0.1 and the 1% threshold are round numbers from the literature as I recall them, for circuit-level noise. Treat the output as an order of magnitude.</p>
+      <p className="text-xs mb-3">How many physical qubits does one reliable logical qubit cost? This tab uses a rule of thumb, not a simulation: logical error per round ≈ 0.1 × (p / 0.01)^((d + 1)/2). The 0.1 and the 1% threshold are round numbers chosen for this page, near the 1.1 to 1.4 percent that Wang, Fowler and Hollenberg report for circuit-level noise. Treat the output as an order of magnitude.</p>
       <div className="flex flex-wrap gap-4 items-end mb-4 text-xs">
         <label className="flex flex-col gap-1">Physical error per operation
           <select className={sel} value={p} onChange={(e) => setP(Number(e.target.value))}>{[0.0001, 0.0003, 0.001, 0.002, 0.003, 0.005, 0.008].map((v) => <option key={v} value={v}>{v}</option>)}</select>

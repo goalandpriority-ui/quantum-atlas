@@ -29,7 +29,6 @@ import { guides as lab_blochGuides } from "@/lib/content/blochGuides";
 import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 import { guides as lab_entangleGuides } from "@/lib/content/entangleGuides";
 import { guides as lab_groverGuides } from "@/lib/content/groverGuides";
-import { guides as lab_surfaceGuides } from "@/lib/content/surfaceGuides";
 import { guides as lab_tomoGuides } from "@/lib/content/tomoGuides";
 import { guides as lab_transmonGuides } from "@/lib/content/transmonGuides";
 import { guides as lab_trappedIonGuides } from "@/lib/content/trappedIonGuides";
@@ -40,7 +39,6 @@ const labGuideSlugs: Record<string, { slug: string }[]> = {
   "/entanglement-visualizer": lab_entangleGuides,
   "/grovers-builder": lab_groverGuides,
   "/quantum-circuit-converter": lab_converterGuides,
-  "/surface-code-lab": lab_surfaceGuides,
   "/tomography-lab": lab_tomoGuides,
   "/transmon-lab": lab_transmonGuides,
   "/trapped-ion-lab": lab_trappedIonGuides,

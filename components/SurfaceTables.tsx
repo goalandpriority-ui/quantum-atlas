@@ -108,7 +108,7 @@ export function ResourceTable() {
   return (
     <div className={wrap}>
       <table className="w-full text-xs">
-        <caption className="text-left text-xs text-ink-soft p-2">Rule of thumb, not a simulation: logical error per round ≈ 0.1 × (p / 0.01)^((d + 1)/2), with a circuit-level threshold of about 1% taken from the literature as I recall it. Smallest odd distance that meets the target, and the qubits one logical qubit then occupies (2d² − 1). Real overheads are larger: routing space, magic states and decoding are not counted.</caption>
+        <caption className="text-left text-xs text-ink-soft p-2">Rule of thumb, not a simulation: logical error per round ≈ 0.1 × (p / 0.01)^((d + 1)/2), with a circuit-level threshold of about 1%, round numbers chosen for this page and compared with published fits in the guide. Smallest odd distance that meets the target, and the qubits one logical qubit then occupies (2d² − 1). Real overheads are larger: routing space, magic states and decoding are not counted.</caption>
         <thead><tr><th className={th}>Physical p</th><th className={th}>Target logical error</th><th className={th}>Distance</th><th className={th}>Qubits per logical qubit</th><th className={th}>Predicted rate at that distance</th></tr></thead>
         <tbody>{ps.flatMap((p) => targets.map((t, i) => { const d = distanceFor(t, p); return <tr key={`${p}-${t}`}><td className={`${td} font-mono`}>{i === 0 ? p : ""}</td><td className={`${td} font-mono`}>{t.toExponential(0)}</td><td className={`${td} font-mono`}>{d ?? "none"}</td><td className={`${td} font-mono`}>{d ? physicalQubits(d).toLocaleString() : "–"}</td><td className={`${td} font-mono`}>{d ? ruleOfThumb(p, d).toExponential(1) : "–"}</td></tr>; }))}</tbody>
       </table>
