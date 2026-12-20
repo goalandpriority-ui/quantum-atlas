@@ -137,7 +137,7 @@ export const sidebandCooling: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Trapped-Ion Lab", href: "/trapped-ion-lab" },
-    { label: "Guide: error sources in trapped-ion systems", href: "/trapped-ion-lab/error-sources-in-trapped-ion-systems" },
+    { label: "Guide: error sources in trapped-ion systems", href: "/trapped-ion-lab#error-sources-in-trapped-ion-systems" },
     { label: "Dictionary: laser cooling", href: "/dictionary/laser-cooling" },
   ],
   sources: [

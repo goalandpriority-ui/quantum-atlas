@@ -154,7 +154,7 @@ export const ionShuttling: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Trapped-Ion Lab", href: "/trapped-ion-lab" },
-    { label: "Guide: all-to-all connectivity and moving ions", href: "/trapped-ion-lab/all-to-all-connectivity-and-moving-ions" },
+    { label: "Guide: all-to-all connectivity and moving ions", href: "/trapped-ion-lab#all-to-all-connectivity-and-moving-ions" },
     { label: "Dictionary: QCCD architecture", href: "/dictionary/qccd-architecture" },
   ],
   sources: [

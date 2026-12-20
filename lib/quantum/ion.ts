@@ -60,7 +60,8 @@ export function modes(N: number): Modes {
   const idx = values.map((v, i) => i).sort((a, b) => values[a] - values[b]);
   const freq = idx.map((i) => Math.sqrt(Math.max(values[i], 0)));
   const vec = idx.map((i) => {
-    const v = vectors.map((row) => row[i]);
+    // jacobi returns each eigenvector as a row, vectors[i] belonging to values[i]
+    const v = vectors[i].slice();
     // sign convention: first nonzero component positive
     const s = v.find((x) => Math.abs(x) > 1e-9);
     return s !== undefined && s < 0 ? v.map((x) => -x) : v;
