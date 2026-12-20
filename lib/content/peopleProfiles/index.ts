@@ -19,6 +19,7 @@ import { person as benjaminSchumacher } from "./benjamin-schumacher";
 import { person as bruceKane } from "./bruce-kane";
 import { person as charlesBennett } from "./charles-bennett";
 import { person as christopherMonroe } from "./christopher-monroe";
+import { person as danielGottesman } from "./daniel-gottesman";
 import { person as danielGreenberger } from "./daniel-greenberger";
 import { person as danielLidar } from "./daniel-lidar";
 import { person as danielLoss } from "./daniel-loss";
@@ -27,6 +28,7 @@ import { person as davidDeutsch } from "./david-deutsch";
 import { person as davidDivincenzo } from "./david-divincenzo";
 import { person as davidWineland } from "./david-wineland";
 import { person as dennisDieks } from "./dennis-dieks";
+import { person as doritAharonov } from "./dorit-aharonov";
 import { person as edwardFarhi } from "./edward-farhi";
 import { person as edwardFredkin } from "./edward-fredkin";
 import { person as emanuelKnill } from "./emanuel-knill";
@@ -46,6 +48,7 @@ import { person as jeffreyGoldstone } from "./jeffrey-goldstone";
 import { person as jianWeiPan } from "./jian-wei-pan";
 import { person as johnBell } from "./john-bell";
 import { person as johnClarke } from "./john-clarke";
+import { person as johnClauser } from "./john-clauser";
 import { person as johnMartinis } from "./john-martinis";
 import { person as johnPreskill } from "./john-preskill";
 import { person as johnWatrous } from "./john-watrous";
@@ -80,6 +83,7 @@ import { person as samGutmann } from "./sam-gutmann";
 import { person as sanduPopescu } from "./sandu-popescu";
 import { person as sergeHaroche } from "./serge-haroche";
 import { person as sergeyBravyi } from "./sergey-bravyi";
+import { person as sethLloyd } from "./seth-lloyd";
 import { person as stephenWiesner } from "./stephen-wiesner";
 import { person as stevenGirvin } from "./steven-girvin";
 import { person as thomasVidick } from "./thomas-vidick";
@@ -114,6 +118,7 @@ export const profilePeople: Person[] = [
   bruceKane,
   charlesBennett,
   christopherMonroe,
+  danielGottesman,
   danielGreenberger,
   danielLidar,
   danielLoss,
@@ -122,6 +127,7 @@ export const profilePeople: Person[] = [
   davidDivincenzo,
   davidWineland,
   dennisDieks,
+  doritAharonov,
   edwardFarhi,
   edwardFredkin,
   emanuelKnill,
@@ -141,6 +147,7 @@ export const profilePeople: Person[] = [
   jianWeiPan,
   johnBell,
   johnClarke,
+  johnClauser,
   johnMartinis,
   johnPreskill,
   johnWatrous,
@@ -175,6 +182,7 @@ export const profilePeople: Person[] = [
   sanduPopescu,
   sergeHaroche,
   sergeyBravyi,
+  sethLloyd,
   stephenWiesner,
   stevenGirvin,
   thomasVidick,
