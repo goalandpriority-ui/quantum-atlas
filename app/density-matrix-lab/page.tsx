@@ -119,7 +119,7 @@ export default function Page() {
           <li><Link href="/dictionary/quantum-state-fidelity" className="text-quantum hover:underline">Dictionary: Quantum state fidelity</Link></li>
           <li><Link href="/dictionary/quantum-state-tomography" className="text-quantum hover:underline">Dictionary: Quantum state tomography</Link></li>
           <li><Link href="/learn/density-matrices-mixed-states" className="text-quantum hover:underline">Learn: Density matrices and mixed states</Link></li>
-          <li><Link href="/bloch-sphere/bloch-sphere-limits-mixed-and-entangled" className="text-quantum hover:underline">Bloch sphere: mixed and entangled states</Link></li>
+          <li><Link href="/bloch-sphere#bloch-sphere-limits-mixed-and-entangled" className="text-quantum hover:underline">Bloch sphere: mixed and entangled states</Link></li>
           <li><Link href="/quantum-noise-lab" className="text-quantum hover:underline">Quantum Noise Lab</Link></li>
           <li><Link href="/entanglement-visualizer" className="text-quantum hover:underline">Entanglement Visualizer</Link></li>
         </ul>

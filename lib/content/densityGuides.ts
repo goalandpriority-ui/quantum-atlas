@@ -373,7 +373,7 @@ export const guides: DensityGuide[] = [
     ],
     tryIt: [
       { label: "Lab, One qubit tab: slide r from 1 to 0", href: "/density-matrix-lab" },
-      { label: "Bloch sphere: limits, mixed and entangled states", href: "/bloch-sphere/bloch-sphere-limits-mixed-and-entangled" },
+      { label: "Bloch sphere: limits, mixed and entangled states", href: "/bloch-sphere#bloch-sphere-limits-mixed-and-entangled" },
     ],
     faq: [
       { q: "Why log base 2?", a: "It gives the entropy in bits. With natural logarithms the unit is nats, and the values differ by a constant factor." },

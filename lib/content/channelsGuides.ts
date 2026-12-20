@@ -510,7 +510,7 @@ export const guides: ChannelsGuide[] = [
     ],
     tryIt: [
       { label: "Lab, Bloch ball tab: step through the planes for amplitude damping", href: "/quantum-channels-lab" },
-      { label: "Bloch sphere: limits, mixed and entangled states", href: "/bloch-sphere/bloch-sphere-limits-mixed-and-entangled" },
+      { label: "Bloch sphere: limits, mixed and entangled states", href: "/bloch-sphere#bloch-sphere-limits-mixed-and-entangled" },
     ],
     faq: [
       { q: "Why is the image of the sphere an ellipsoid?", a: "An affine map of a sphere is an ellipsoid, and the axes are the singular values of the linear part." },

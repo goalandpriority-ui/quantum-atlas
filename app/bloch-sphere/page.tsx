@@ -1,14 +1,16 @@
 import Link from "next/link";
 import BlochLab from "@/components/BlochLab";
-import { NamedTable, GatesTable } from "@/components/BlochTables";
+import { NamedTable, GatesTable, RyTable, BasisTable, OrderTable, PuzzlesTable } from "@/components/BlochTables";
 import { guides, references, BLOCH_REVIEWED } from "@/lib/content/blochGuides";
 import { applyGate, probPlus, shortest, CHALLENGES } from "@/lib/quantum/bloch";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Bloch Sphere Simulator: Visualise Qubit States, Gates and Measurement",
   description:
-    "An interactive Bloch sphere. Apply gates and watch them rotate the qubit, set any state by angle, measure in the X, Y and Z bases, solve gate puzzles, and test whether gate order matters. With 8 in-depth guides.",
+    "An interactive Bloch sphere. Apply gates and watch them rotate the qubit, set any state by angle, measure in the X, Y and Z bases, solve gate puzzles, and test whether gate order matters. A ten-part guide on the page, checked against Qiskit, with seven opened sources.",
   alternates: { canonical: "/bloch-sphere" },
 };
 
@@ -19,7 +21,7 @@ const faq = [
   { q: "Why are there θ/2 in the formulas?", a: "Opposite poles are 180 degrees apart on the sphere, but |0⟩ and |1⟩ are only 90 degrees apart as state vectors. Sphere angles are double state-vector angles." },
   { q: "Can I show two qubits on a Bloch sphere?", a: "Not fully. Two spheres can only show product states. Entangled qubits need more numbers than two spheres hold." },
   { q: "What do points inside the sphere mean?", a: "Mixed states: a qubit with noise, or one that is entangled with something else. This lab shows pure states only." },
-  { q: "Is the simulation exact?", a: "Yes. Each gate is applied as an exact rotation, and the code was checked against the matrix calculation for every gate. The random sampling in the Measure tab uses a seeded generator." },
+  { q: "Is the simulation exact?", a: "Yes. Each gate is applied as an exact rotation, and every gate image, measurement odd and puzzle solution on the page agrees with Qiskit’s matrix calculation to about 10⁻¹⁵. The random sampling in the Measure tab uses a seeded generator." },
   { q: "Why does the measured count differ from the exact odds?", a: "Because each measurement is random. With N copies the counts wobble by about √(p(1−p)/N), as real hardware does." },
   { q: "What are the challenges?", a: "Puzzles where you reach a target state with the fewest gates. The par values come from an exhaustive search." },
   { q: "Where can I build whole circuits?", a: "In the Circuit Builder, whose Qubits tab shows a Bloch vector for each qubit." },
@@ -88,23 +90,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-2">Computed by the same code as the lab.</p>
-        <div className="grid lg:grid-cols-2 gap-6"><NamedTable /><GatesTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/bloch-sphere/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: one qubit, drawn as a point on a sphere</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first explains why one qubit is one point, the second how to read probability and phase from it, and the third and fourth how gates rotate it. The fifth covers measurement, the sixth why gate order matters, and the seventh what the sphere cannot show. The eighth solves the lab’s puzzles, the ninth checks every number against Qiskit, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/bloch-sphere" tables={{ named: <NamedTable />, gates: <GatesTable />, ry: <RyTable />, basis: <BasisTable />, order: <OrderTable />, puzzles: <PuzzlesTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -144,9 +134,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

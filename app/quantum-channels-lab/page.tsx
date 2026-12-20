@@ -115,7 +115,7 @@ export default function Page() {
           <li><Link href="/dictionary/t1-t2-times" className="text-quantum hover:underline">Dictionary: T1 and T2 times</Link></li>
           <li><Link href="/dictionary/gate-fidelity" className="text-quantum hover:underline">Dictionary: Gate fidelity</Link></li>
           <li><Link href="/learn/density-matrices-mixed-states" className="text-quantum hover:underline">Learn: Density matrices and mixed states</Link></li>
-          <li><Link href="/bloch-sphere/bloch-sphere-limits-mixed-and-entangled" className="text-quantum hover:underline">Bloch sphere: mixed and entangled states</Link></li>
+          <li><Link href="/bloch-sphere#bloch-sphere-limits-mixed-and-entangled" className="text-quantum hover:underline">Bloch sphere: mixed and entangled states</Link></li>
         </ul>
       </section>
 
