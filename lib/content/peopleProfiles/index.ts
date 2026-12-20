@@ -1,4 +1,5 @@
 import type { Person } from "../people";
+import { person as alainAspect } from "./alain-aspect";
 import { person as alexanderHolevo } from "./alexander-holevo";
 import { person as alexeiKitaev } from "./alexei-kitaev";
 import { person as andreaMorello } from "./andrea-morello";
@@ -7,6 +8,7 @@ import { person as andrewSteane } from "./andrew-steane";
 import { person as andrisAmbainis } from "./andris-ambainis";
 import { person as anilKumar } from "./anil-kumar";
 import { person as antoineBrowaeys } from "./antoine-browaeys";
+import { person as antonZeilinger } from "./anton-zeilinger";
 import { person as apoorvaPatel } from "./apoorva-patel";
 import { person as aramHarrow } from "./aram-harrow";
 import { person as arturEkert } from "./artur-ekert";
@@ -81,6 +83,7 @@ import { person as rolfLandauer } from "./rolf-landauer";
 import { person as ronaldDeWolf } from "./ronald-de-wolf";
 import { person as samGutmann } from "./sam-gutmann";
 import { person as sanduPopescu } from "./sandu-popescu";
+import { person as scottAaronson } from "./scott-aaronson";
 import { person as sergeHaroche } from "./serge-haroche";
 import { person as sergeyBravyi } from "./sergey-bravyi";
 import { person as sethLloyd } from "./seth-lloyd";
@@ -98,6 +101,7 @@ import { person as yasunobuNakamura } from "./yasunobu-nakamura";
 import { person as yuriManin } from "./yuri-manin";
 
 export const profilePeople: Person[] = [
+  alainAspect,
   alexanderHolevo,
   alexeiKitaev,
   andreaMorello,
@@ -106,6 +110,7 @@ export const profilePeople: Person[] = [
   andrisAmbainis,
   anilKumar,
   antoineBrowaeys,
+  antonZeilinger,
   apoorvaPatel,
   aramHarrow,
   arturEkert,
@@ -180,6 +185,7 @@ export const profilePeople: Person[] = [
   ronaldDeWolf,
   samGutmann,
   sanduPopescu,
+  scottAaronson,
   sergeHaroche,
   sergeyBravyi,
   sethLloyd,
