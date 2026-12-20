@@ -110,7 +110,7 @@ export const samplingComplexity: DictionaryTerm = {
   tryIt: [
     { label: "Random Circuit Sampling Lab", href: "/random-circuit-sampling-lab" },
     { label: "Boson Sampling Lab", href: "/boson-sampling-lab" },
-    { label: "Porter–Thomas and anti-concentration (guide)", href: "/random-circuit-sampling-lab/porter-thomas-and-anti-concentration" },
+    { label: "Porter–Thomas and anti-concentration (guide)", href: "/random-circuit-sampling-lab#porter-thomas-and-anti-concentration" },
   ],
   sources: [
     { label: "M. J. Bremner, R. Jozsa, D. J. Shepherd, “Classical simulation of commuting quantum computations implies collapse of the polynomial hierarchy”, arXiv:1005.1407", note: "arXiv abstract page and PDF opened 9 December 2026. Source of weak/strong simulation, multiplicative error, post-IQP = PP and the √2 collapse theorem.", href: "https://arxiv.org/abs/1005.1407" },

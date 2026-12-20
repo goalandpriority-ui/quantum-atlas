@@ -129,8 +129,8 @@ export const quantumDot: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Spin Qubit Lab", href: "/spin-qubit-lab" },
-    { label: "Guide: what a spin qubit is", href: "/spin-qubit-lab/what-a-spin-qubit-is" },
-    { label: "Guide: exchange and the swap gate", href: "/spin-qubit-lab/exchange-interaction-and-the-swap-gate" },
+    { label: "Guide: what a spin qubit is", href: "/spin-qubit-lab#what-a-spin-qubit-is" },
+    { label: "Guide: exchange and the swap gate", href: "/spin-qubit-lab#exchange-interaction-and-the-swap-gate" },
   ],
   sources: [
     { label: "D. Loss and D. P. DiVincenzo, “Quantum computation with quantum dots”, Phys. Rev. A 57, 120 (1998)", note: "arXiv abstract page and PDF opened 9 December 2026.", href: "https://arxiv.org/abs/cond-mat/9701055" },

@@ -16,7 +16,7 @@ export function SpectrumTable() {
 export function DispersionTable() {
   const rs = [10, 20, 50, 100];
   return (
-    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Charge dispersion of the ground level and of level 1 (peak-to-peak over ng, units of EC): exact against the large-ratio formula as I recall it</caption>
+    <div className={wrap}><table className="w-full text-sm"><caption className="text-left text-xs text-ink-soft p-2">Charge dispersion of the ground level and of level 1 (peak-to-peak over ng, units of EC): exact against the large-ratio formula of Koch et al. (2007), Eq. (5)</caption>
       <thead><tr><th className={th}>EJ / EC</th><th className={th}>Level 0 exact</th><th className={th}>Level 0 formula</th><th className={th}>Ratio</th><th className={th}>Level 1 exact</th><th className={th}>Level 1 formula</th><th className={th}>Ratio</th></tr></thead>
       <tbody>{rs.map((r) => { const e0 = levelDispersion(r, 1, 0), a0 = dispersionApprox(r, 1, 0), e1 = levelDispersion(r, 1, 1), a1 = dispersionApprox(r, 1, 1); return <tr key={r}><td className={td}>{r}</td><td className={td}>{e0.toExponential(2)}</td><td className={td}>{a0.toExponential(2)}</td><td className={td}>{(e0 / a0).toFixed(3)}</td><td className={td}>{e1.toExponential(2)}</td><td className={td}>{a1.toExponential(2)}</td><td className={td}>{(e1 / a1).toFixed(3)}</td></tr>; })}</tbody></table></div>
   );

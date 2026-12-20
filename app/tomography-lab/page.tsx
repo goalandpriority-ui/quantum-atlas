@@ -4,11 +4,13 @@ import { OneTable, TwoTable, PhysicalTable, ProcessTable } from "@/components/To
 import { guides, references, TOMO_REVIEWED } from "@/lib/content/tomoGuides";
 import { measure1, mulberry32, len3, channel, avgInfidelityChan, processTomography, trueState2, repeat2 } from "@/lib/quantum/tomo";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Tomography Lab: states, unphysical estimates and process reconstruction",
   description:
-    "Rebuild quantum states and gates from measurement counts: Pauli measurements of one and two qubits, linear inversion, the one over square root of N law for the error, why estimates can have negative eigenvalues, projection onto physical states, and how readout error becomes gate error in process tomography. Honest about the cost and limits. 8 in-depth guides.",
+    "Rebuild quantum states and gates from measurement counts: Pauli measurements of one and two qubits, linear inversion, the one over square root of N law for the error, why estimates can have negative eigenvalues, projection onto physical states, and how readout error becomes gate error in process tomography. Honest about the cost and limits. A ten-part guide on the page, checked against Qiskit, NumPy and SciPy, with nine opened sources.",
   alternates: { canonical: "/tomography-lab" },
 };
 
@@ -19,12 +21,12 @@ const faq = [
   { q: "Why can an estimate have a negative eigenvalue?", a: "Counting noise moves the estimate in random directions. If the true state has eigenvalues at or near zero, as pure and low-rank states do, about half of those moves go below zero. In the lab, pure two-qubit states gave a negative eigenvalue in every experiment from 100 to 10,000 shots." },
   { q: "How does the error fall with the number of shots?", a: "As one over the square root of the shots. For the Bell state in the lab the trace distance was close to 1.2 divided by the square root of the shots per setting, measured from 30 to 10,000 shots." },
   { q: "What does projection onto physical states do?", a: "It replaces the estimate by the closest valid state, by removing negative eigenvalues and taking their deficit from the others. For boundary states it lowered the trace distance by about 30 percent in the lab, and it biases a fidelity estimate low." },
-  { q: "Is maximum likelihood simulated?", a: "No. The lab simulates linear inversion and projection only. Maximum likelihood and Bayesian methods are described in a guide from the literature, cited from memory." },
+  { q: "Is maximum likelihood simulated?", a: "No. The lab simulates linear inversion and projection only. Maximum likelihood and Bayesian methods are described in a guide from the papers that introduced them." },
   { q: "What is process tomography?", a: "Finding what a gate or channel does to every state. For one qubit the lab sends in six states, reconstructs the outputs, and builds a three by three matrix and a shift on the Bloch vector. The average gate infidelity is (3 − Tr M)/6." },
   { q: "Why does readout error look like gate error?", a: "Measurement flips shrink the measured Bloch components by 1 − 2e, so the reconstructed matrix is shrunk by the same factor. A 2 percent readout error adds about 0.02 to the infidelity of any gate." },
   { q: "How does this differ from randomized benchmarking?", a: "Benchmarking gives one average error and its decay rate is insensitive to preparation and measurement errors. Tomography gives the whole map and trusts the measurements." },
   { q: "Does the lab simulate a real device?", a: "No. It has perfect copies, independent shots, perfect basis rotations and, except in the process tab, perfect readout. It has no drift and goes up to two qubits for states and one for processes." },
-  { q: "How accurate is the engine?", a: "The two-qubit statistics agree with an independent NumPy implementation, which samples in the measurement eigenbases and projects with a sorting method, to within 0.002 over 1,500 experiments per entry." },
+  { q: "How accurate is the engine?", a: "The two-qubit statistics agree within sampling error with an independent sampler that rotates into each basis with Qiskit and projects with a sorting method, over 1,500 experiments per entry, and the single-qubit table agrees with an exact calculation." },
 ];
 
 const terms: [string, string][] = [
@@ -118,9 +120,9 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The Pauli reconstruction and sampling agree with an independent NumPy implementation, which samples in the measurement eigenbases and projects with a sorting method, to within 0.002 on averages over 1,500 experiments.</li>
+            <li>The Pauli reconstruction and sampling agree within sampling error with an independent Qiskit sampler and a sorting projection, over 1,500 experiments per entry.</li>
             <li>The spread of single-qubit estimates matches the counting formula, and the process infidelity with SPAM matches (1 − (1 − 2a)(1 − 2e)(1 − x))/2 to a few parts in 10,000. The formula is this page's own derivation.</li>
-            <li>The closest-physical-state projection follows a method I recall from Smolin, Gambetta and Smith, cited from memory.</li>
+            <li>The closest-physical-state projection is the 2-norm projection that Smolin, Gambetta and Smith describe.</li>
             <li>The 1.2 divided by the square root of the shots figure is an empirical finding for one two-qubit state, and is not claimed in general.</li>
             <li>There is no maximum-likelihood or Bayesian estimator, no drift, no leakage, no two-qubit process and no more than two qubits.</li>
             <li>No claim is made about the tomography of any named device.</li>
@@ -147,23 +149,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. All spins are ideal, with square pulses, and the only noise is the quasi-static noise named in each caption.</p>
-        <div className="space-y-6"><OneTable /><TwoTable /><PhysicalTable /><ProcessTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/tomography-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from counts to a density matrix</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first explains state tomography, the second the measurement settings and linear inversion, and the third the statistical error. The fourth covers unphysical estimates and projection, the fifth other estimators, and the sixth process tomography and readout error. The seventh says what tomography cannot tell you, the eighth runs a short program, the ninth checks every number against Qiskit, NumPy and SciPy, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/tomography-lab" tables={{ one: <OneTable />, two: <TwoTable />, physical: <PhysicalTable />, process: <ProcessTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -203,8 +193,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

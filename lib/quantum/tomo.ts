@@ -86,7 +86,7 @@ export function linearInversion2(E: number[][]): CM {
   return rho;
 }
 
-/** Nearest physical state (Frobenius norm): negative eigenvalues removed and the deficit taken equally from the others. I recall this as the Smolin, Gambetta and Smith method. */
+/** Nearest physical state (Frobenius norm): negative eigenvalues removed and the deficit taken equally from the others. This is the 2-norm projection of Smolin, Gambetta and Smith (PRL 108, 070502, 2012). */
 export function projectPhysical(rho: CM): CM {
   const ev = eigvalsH(rho); // descending
   const d = ev.length, lam = ev.slice();

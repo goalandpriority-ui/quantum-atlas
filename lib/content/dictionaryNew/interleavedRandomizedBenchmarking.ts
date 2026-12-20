@@ -124,9 +124,9 @@ export const interleavedRandomizedBenchmarking: DictionaryTerm = {
     { q: "Why did tomography report larger errors than interleaved RB in the 2012 experiment?", a: "The authors attributed it to state-preparation and measurement errors, which tomography folds into the gate estimate and RB separates out." },
   ],
   tryIt: [
-    { label: "Interleaved RB guide (simulation)", href: "/randomized-benchmarking-lab/interleaved-randomized-benchmarking" },
+    { label: "Interleaved RB guide (simulation)", href: "/randomized-benchmarking-lab#interleaved-randomized-benchmarking" },
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
-    { label: "Fitting the decay and SPAM (guide)", href: "/randomized-benchmarking-lab/fitting-the-decay-and-spam" },
+    { label: "Fitting the decay and SPAM (guide)", href: "/randomized-benchmarking-lab#fitting-the-decay-and-spam" },
   ],
   sources: [
     { label: "E. Magesan et al., “Efficient measurement of quantum gate error by interleaved randomized benchmarking”, arXiv:1203.4550", note: "arXiv abstract page and PDF opened 9 December 2026. Source of the protocol, the estimate and bound formulas, the transmon experiment (32 sequences, lengths 2–96, p and p_C values, tomography comparison) and Table I.", href: "https://arxiv.org/abs/1203.4550" },

@@ -17,7 +17,7 @@ export function spectrum(EJ: number, EC: number): Spec {
 }
 /** Leading-order formulas: f01 = sqrt(8 EJ EC) - EC and anharmonicity about -EC. */
 export const f01Approx = (EJ: number, EC: number) => Math.sqrt(8 * EJ * EC) - EC;
-/** Charge dispersion of level m from the large EJ/EC expansion (Koch et al. 2007), as I recall it. */
+/** Charge dispersion of level m from the large EJ/EC expansion (Koch et al. 2007, Eq. 5). */
 export function dispersionApprox(EJ: number, EC: number, m: number): number {
   let fact = 1; for (let i = 2; i <= m; i++) fact *= i;
   return ((m % 2 ? -1 : 1) * EC * Math.pow(2, 4 * m + 5) / fact) * Math.sqrt(2 / Math.PI) * Math.pow(EJ / (2 * EC), m / 2 + 0.75) * Math.exp(-Math.sqrt(8 * EJ / EC));

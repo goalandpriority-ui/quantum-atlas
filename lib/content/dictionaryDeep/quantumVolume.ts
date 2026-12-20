@@ -77,8 +77,8 @@ export const quantumVolume: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Quantum Volume Lab", href: "/quantum-volume-lab" },
-    { label: "Guide: what quantum volume is", href: "/quantum-volume-lab/what-quantum-volume-is" },
-    { label: "Guide: what quantum volume does not tell you", href: "/quantum-volume-lab/what-quantum-volume-does-not-tell-you" },
+    { label: "Guide: what quantum volume is", href: "/quantum-volume-lab#what-quantum-volume-is" },
+    { label: "Guide: what quantum volume does not tell you", href: "/quantum-volume-lab#what-quantum-volume-does-not-tell-you" },
     { label: "Dictionary: algorithmic qubits", href: "/dictionary/algorithmic-qubits" },
   ],
   sources: [

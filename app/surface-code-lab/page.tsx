@@ -4,11 +4,13 @@ import { LayoutTable, D3Table, LeadingTable, ThresholdTable, ScalingTable, Resou
 import { guides, references, SURFACE_REVIEWED } from "@/lib/content/surfaceGuides";
 import { layout, decodeSide, exactFailure, physicalQubits, distanceFor, ruleOfThumb } from "@/lib/quantum/surface";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Surface Code Lab: decoder, threshold and overhead simulator",
   description:
-    "Click errors onto a rotated surface code and watch the checks light and a minimum-weight matching decoder respond. Measure the threshold, the suppression factor and the qubit overhead. 8 in-depth guides.",
+    "Click errors onto a rotated surface code and watch the checks light and a minimum-weight matching decoder respond. Measure the threshold, the suppression factor and the qubit overhead. A ten-part guide on the page, checked against NumPy and PyMatching, with eleven opened sources.",
   alternates: { canonical: "/surface-code-lab" },
 };
 
@@ -18,8 +20,8 @@ const faq = [
   { q: "How many errors can it correct?", a: "Any pattern of up to (d − 1)/2 errors. Distance 3 corrects one, distance 5 corrects two and distance 7 corrects three. The lab confirms this by decoding every such pattern." },
   { q: "What is a syndrome?", a: "The list of checks that read odd. An error chain lights only the checks at its two ends, so the decoder sees endpoints and has to guess how to join them." },
   { q: "How does the decoder work?", a: "It pairs the lit checks, or sends them to the nearest edge, so that the total number of flips is the smallest possible. This lab solves that exactly by dynamic programming. Real decoders use the blossom algorithm to scale." },
-  { q: "What is the threshold?", a: "The physical error rate below which bigger codes give lower logical error. In this lab, with bit flips and perfect measurements, distance 3 and distance 9 cross at about 9 percent. With realistic circuit noise the literature gives about 1 percent." },
-  { q: "What is Λ?", a: "The factor by which the logical error rate falls each time the distance grows by two. In the lab it is about 2.5 at p = 0.03 and about 1.5 at p = 0.05 for bit flips." },
+  { q: "What is the threshold?", a: "The physical error rate below which bigger codes give lower logical error. In this lab, with bit flips and perfect measurements, distance 3 and distance 9 cross at about 9 percent. With circuit-level noise the papers cited give 0.57 to 1.4 percent, depending on the model." },
+  { q: "What is Λ?", a: "The factor by which the logical error rate falls each time the distance grows by two. In the lab it is about 2.3 at p = 0.03 and about 1.5 at p = 0.05 for bit flips. The 2024 Google experiment reports 2.14 under real hardware noise." },
   { q: "Is the lab’s simulation exact?", a: "The decoder is exact and fully verified at small sizes. The logical failure rates are Monte Carlo estimates with fixed seeds, except at distance 3 where all 512 patterns are decoded and the failure chance is exact." },
   { q: "Does it model real hardware noise?", a: "No. It uses code-capacity noise: errors only on data qubits and perfect check measurements. Real devices also have noisy gates and measurements, which lower the threshold." },
   { q: "How many physical qubits does one good logical qubit need?", a: "A rule of thumb gives about 577 at 0.1 percent physical error and a 10⁻⁹ target, and about 1,921 at 0.3 percent. Routing, magic-state factories and decoders add more. The rule of thumb is not simulated here." },
@@ -91,35 +93,16 @@ export default function Page() {
             <li>The decoder is exact minimum-weight matching, solved by dynamic programming. It is verified to give the true minimum number of flips for every syndrome at distances 3 and 5.</li>
             <li>Logical failure rates are Monte Carlo with fixed or user-chosen seeds, except at distance 3 where all 512 bit-flip patterns are decoded.</li>
             <li>X and Z errors are decoded separately, which loses some accuracy under depolarizing noise.</li>
-            <li>Qubit overhead in the Resources tab is a rule of thumb from the literature, not a simulation.</li>
+            <li>Qubit overhead in the Resources tab is a rule of thumb with round numbers, not a simulation. The guide compares it with the fit of Fowler and colleagues.</li>
           </ul>
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab.</p>
-        <div className="space-y-6">
-          <LayoutTable />
-          <D3Table />
-          <LeadingTable />
-          <ThresholdTable />
-          <ScalingTable />
-          <ResourceTable />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/surface-code-lab/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from one check to a logical qubit</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first explains the code, the second checks, syndromes and logical operators, and the third decoding by matching. The fourth counts failures exactly at distance 3, the fifth measures the threshold, and the sixth the suppression factor below it. The seventh estimates qubit overhead, the eighth runs a short program, the ninth checks every number against NumPy and PyMatching, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/surface-code-lab" tables={{ layout: <LayoutTable />, d3: <D3Table />, leading: <LeadingTable />, threshold: <ThresholdTable />, scaling: <ScalingTable />, resource: <ResourceTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -161,10 +144,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

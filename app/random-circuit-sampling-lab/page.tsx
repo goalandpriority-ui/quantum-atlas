@@ -4,11 +4,13 @@ import { DepthTable, NoiseTable, ShortcutTable, MemoryTable } from "@/components
 import { guides, references, RCS_REVIEWED } from "@/lib/content/rcsGuides";
 import { randomCircuit, run, probs, gateCounts, memoryBytes } from "@/lib/quantum/rcs";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Random Circuit Sampling Lab: Porter-Thomas statistics, cross-entropy benchmarking, noise and classical simulation",
   description:
-    "Simulate random quantum circuits exactly and explore the benchmark behind supremacy claims: Porter-Thomas output statistics, linear cross-entropy benchmarking, the effect of gate noise, classical shortcuts and the memory wall. Honest about what small simulations cannot show. 8 in-depth guides.",
+    "Simulate random quantum circuits exactly and explore the benchmark behind supremacy claims: Porter-Thomas output statistics, linear cross-entropy benchmarking, the effect of gate noise, classical shortcuts and the memory wall. Honest about what small simulations cannot show. A ten-part guide on the page, checked against Qiskit, NumPy and SciPy, with seven opened sources.",
   alternates: { canonical: "/random-circuit-sampling-lab" },
 };
 
@@ -18,10 +20,10 @@ const faq = [
   { q: "What is the Porter-Thomas distribution?", a: "The exponential distribution of N times the output probabilities, e to the minus x, which deep random circuits approach. It means the output is spread over nearly all bit strings with exponentially varying weight." },
   { q: "Does the lab show a quantum advantage?", a: "No. It simulates up to twelve qubits on your computer, which is easy classically. The task becomes hard only at sizes far beyond what the lab can do." },
   { q: "Is the lab's circuit the one Google used?", a: "No. It is a simplified one-dimensional circuit with CZ gates and three single-qubit gates, chosen so that it can be simulated and checked exactly." },
-  { q: "How was the engine checked?", a: "For a fixed six-qubit, eight-layer circuit, the 64 probabilities match an independent NumPy calculation to about 2 × 10⁻¹⁶. The ten-qubit, depth-20 averages match Porter-Thomas values within a few percent." },
-  { q: "How well does the product of gate fidelities predict XEB?", a: "In the lab's small circuits it is a rough guide that underestimates the measured score at high noise, for example 0.18 against 0.26 at a 3 percent CZ error. For large circuits it is expected to be better, as I recall, but I have not tested that." },
+  { q: "How was the engine checked?", a: "For three fixed circuits of five, six and eight qubits, every probability matches Qiskit to about 2 × 10⁻¹⁵, and Qiskit’s exact noise channel confirms the lab’s noisy estimates within their statistical error. The ten-qubit, depth-20 averages match Porter-Thomas values within a few percent." },
+  { q: "How well does the product of gate fidelities predict XEB?", a: "In the lab's small circuits it is a rough guide that underestimates the measured score at high noise, for example 0.18 against 0.26 at a 3 percent CZ error. The 2019 experiment reports that the product predicts its measured scores at large sizes, which the lab cannot test." },
   { q: "Can crude classical shortcuts earn a good score?", a: "Not in these circuits. Deleting 10 percent of the CZ gates drops the score from 1.10 to 0.075. More refined classical methods are a separate matter, covered in the guide on classical simulation." },
-  { q: "Why does noise matter for the hardness argument?", a: "Theory suggests that with constant noise per gate, large circuits become classically easy. This site has a page on a 2023 paper making that argument, and I describe it as I recall it." },
+  { q: "Why does noise matter for the hardness argument?", a: "Theory suggests that with constant noise per gate, large circuits become classically easy. Aharonov and colleagues give a polynomial-time classical algorithm for that case, which they say is not practical as formulated and does not address finite-size experiments." },
   { q: "How many samples does a benchmark need?", a: "The standard error falls roughly as one over the square root of the number of samples. A score of 0.002 needs millions of samples to be measured well." },
   { q: "Is random circuit sampling useful?", a: "No known use. It is a test of whether hardware can do something that classical simulation cannot match, not a solution to a problem anyone has." },
   { q: "Where can I read the original work?", a: "The sources list gives the 2019 experiment, the proposal paper, the noisy-circuit analysis and a tensor-network response, with the site's own research pages linked where they exist." },
@@ -72,7 +74,7 @@ export default function Page() {
     { q: "What is N · Σp² for a Porter-Thomas distribution at eight qubits?", a: "2N/(N+1) = 512/257, about 1.992. A single circuit at seed 5 here gives " + coll.toFixed(2) + ", which shows the scatter between circuits." },
     { q: "Roughly how many samples are needed to measure a score near 0.002 to a standard error of 0.0004?", a: "About six million, from 1 over root M equal to 0.0004. This is an order-of-magnitude estimate." },
     { q: "What does the lab's table say about deleting 10 percent of the CZ gates?", a: "The score drops from about 1.10 to about 0.075, so crude shortcuts of that kind do not work in these circuits." },
-    { q: "Why can noise make classical simulation easier?", a: "Errors reduce long-range correlations, so large circuits behave like collections of smaller ones. Theory for this exists, and I describe it as I recall." },
+    { q: "Why can noise make classical simulation easier?", a: "Errors reduce long-range correlations, so large circuits behave like collections of smaller ones. Aharonov and colleagues give a polynomial-time classical algorithm for random circuits at constant noise per gate." },
   ];
   const jsonLd = {
     "@context": "https://schema.org",
@@ -114,13 +116,13 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>It simulates the full state vector exactly for 4 to 12 qubits and up to 24 layers. A fixed six-qubit circuit matches an independent NumPy calculation to about 2 × 10⁻¹⁶.</li>
-            <li>The circuit is a one-dimensional chain with the gates √X, √Y, √W and CZ. The Google experiment, as I recall, used a two-dimensional layout and a different entangling gate. This is a teaching version.</li>
+            <li>It simulates the full state vector exactly for 4 to 12 qubits and up to 24 layers. Three fixed circuits match Qiskit to about 2 × 10⁻¹⁵.</li>
+            <li>The circuit is a one-dimensional chain with the gates √X, √Y, √W and CZ. The 2019 experiment used a two-dimensional array of 53 qubits and an iSWAP-like gate with a partial CZ. This is a teaching version.</li>
             <li>Noise is random Pauli errors after each gate. Readout error, leakage, crosstalk and correlated noise are not modelled.</li>
             <li>The noisy distribution is averaged over 120 or 150 random error patterns, so the measured scores have some statistical scatter.</li>
             <li>The shortcut tests delete entangling gates at random and then compute the exact score of the resulting distribution. They are crude, and cleverer methods exist.</li>
             <li>The memory and time results are arithmetic and a browser timing that depends on your machine.</li>
-            <li>The product-of-fidelities formula is tested only on small circuits. Whether it holds for large circuits is cited from memory and untested here.</li>
+            <li>The product-of-fidelities formula is tested only on small circuits. The 2019 paper reports that it predicts the measured scores at large sizes, which is untested here.</li>
             <li>No claim is made about any published experiment beyond pointing to the site pages.</li>
           </ul>
         </div>
@@ -145,23 +147,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab. The noise table averages 3 circuits with 150 noisy runs each and takes a fraction of a second to build.</p>
-        <div className="space-y-6"><DepthTable /><NoiseTable /><ShortcutTable /><MemoryTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/random-circuit-sampling-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from random circuits to supremacy claims</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first explains the task, and the next two cover Porter-Thomas statistics and cross-entropy benchmarking. The fourth adds noise, the fifth covers classical simulation and spoofing, and the sixth reads supremacy claims. The seventh covers finite samples, the eighth runs a short program, the ninth checks every number against Qiskit, NumPy and SciPy, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/random-circuit-sampling-lab" tables={{ depth: <DepthTable />, noise: <NoiseTable />, shortcut: <ShortcutTable />, memory: <MemoryTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -199,8 +189,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

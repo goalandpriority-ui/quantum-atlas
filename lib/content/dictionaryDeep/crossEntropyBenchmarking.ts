@@ -84,7 +84,7 @@ export const crossEntropyBenchmarking: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Random Circuit Sampling Lab", href: "/random-circuit-sampling-lab" },
-    { label: "Guide: cross-entropy benchmarking", href: "/random-circuit-sampling-lab/cross-entropy-benchmarking" },
+    { label: "Guide: cross-entropy benchmarking", href: "/random-circuit-sampling-lab#cross-entropy-benchmarking" },
     { label: "Circuit success probability calculator", href: "/calculators/circuit-success-probability-calculator" },
     { label: "Dictionary: randomized benchmarking", href: "/dictionary/randomized-benchmarking" },
   ],

@@ -134,8 +134,8 @@ export const singletTripletQubit: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Spin Qubit Lab", href: "/spin-qubit-lab" },
-    { label: "Guide: exchange and the swap gate", href: "/spin-qubit-lab/exchange-interaction-and-the-swap-gate" },
-    { label: "Guide: nuclear spins and dephasing", href: "/spin-qubit-lab/nuclear-spins-and-dephasing" },
+    { label: "Guide: exchange and the swap gate", href: "/spin-qubit-lab#exchange-interaction-and-the-swap-gate" },
+    { label: "Guide: nuclear spins and dephasing", href: "/spin-qubit-lab#nuclear-spins-and-dephasing" },
   ],
   sources: [
     { label: "G. Burkard et al., “Semiconductor spin qubits”, Rev. Mod. Phys. 95, 025003 (2023)", note: "arXiv abstract page and PDF opened 9 December 2026. Source of the Hamiltonian, DFS argument, readout, T₂*, coherence and fidelity summary.", href: "https://arxiv.org/abs/2112.08863" },

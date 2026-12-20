@@ -122,7 +122,7 @@ export const layerFidelity: DictionaryTerm = {
   tryIt: [
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
     { label: "Quantum Volume Lab", href: "/quantum-volume-lab" },
-    { label: "What quantum volume does not tell you (guide)", href: "/quantum-volume-lab/what-quantum-volume-does-not-tell-you" },
+    { label: "What quantum volume does not tell you (guide)", href: "/quantum-volume-lab#what-quantum-volume-does-not-tell-you" },
   ],
   sources: [
     { label: "D. C. McKay, I. Hincks, E. J. Pritchett, M. Carroll, L. C. G. Govia, S. T. Merkel, “Benchmarking Quantum Processor Performance at Scale”, arXiv:2311.05933", note: "arXiv abstract page and PDF opened 9 December 2026. Source of the protocol, the LF and EPLG definitions, the Eagle and Heron values, the γ relations (Eqs. 5–9), the sub-chain procedure and the comments on quantum volume.", href: "https://arxiv.org/abs/2311.05933" },

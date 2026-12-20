@@ -1,4 +1,6 @@
-export const STAB_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const STAB_REVIEWED = "20 December 2026";
 
 export type StSection = {
   h: string;
@@ -6,7 +8,7 @@ export type StSection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "statemap" | "count" | "entropy" | "cost";
 };
 
@@ -21,14 +23,15 @@ export type StabGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "D. Gottesman, “Stabilizer codes and quantum error correction” (PhD thesis, 1997)", note: "Introduced the stabilizer formalism for quantum codes.", href: "/research/gottesman-stabilizer-codes-thesis-1997" },
-  { label: "D. Gottesman, “The Heisenberg representation of quantum computers” (1998)", note: "Showed that Clifford circuits on stabilizer states can be tracked efficiently. Cited from memory." },
-  { label: "S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits” (2004)", note: "The tableau method with destabilizers used in this lab. Cited from memory." },
-  { label: "M. Nielsen and I. Chuang, Quantum Computation and Quantum Information, chapter 10", note: "Textbook treatment of stabilizer codes and the Gottesman–Knill theorem." },
-  { label: "M. Hein, J. Eisert and H. Briegel, “Multiparty entanglement in graph states” (2004)", note: "Graph and cluster states as stabilizer states. Cited from memory." },
-  { label: "A. Fattal, T. Cubitt, Y. Yamamoto, S. Bravyi and I. Chuang, “Entanglement in the stabilizer formalism” (2004)", note: "The rank formula for entanglement entropy. Cited from memory." },
-  { label: "S. Bravyi and A. Kitaev, “Universal quantum computation with ideal Clifford gates and noisy ancillas” (2005)", note: "Magic states, the resource that lifts Clifford circuits to universality.", href: "/research/bravyi-kitaev-magic-states-2005" },
+export const references: Reference[] = [
+  { label: "D. Gottesman, “Stabilizer codes and quantum error correction,” PhD thesis, Caltech (1997), arXiv:quant-ph/9705052", url: "https://arxiv.org/abs/quant-ph/9705052", note: "Read the abstract and this site’s research page. Stabilizer codes as a group-theoretic class of quantum codes, with bounds, channel capacity and fault-tolerant computation." },
+  { label: "D. Gottesman, “The Heisenberg representation of quantum computers” (1998), arXiv:quant-ph/9807006", url: "https://arxiv.org/abs/quant-ph/9807006", note: "Read the paper. States described by their stabilizer, and Knill’s theorem: Clifford gates, Pauli measurements and classically controlled Cliffords can be simulated in polynomial time, following at most 2n Paulis of 2n + 1 bits each." },
+  { label: "S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits,” Physical Review A 70, 052328 (2004), arXiv:quant-ph/0406196", url: "https://arxiv.org/abs/quant-ph/0406196", note: "Read the paper. Destabilizers remove Gaussian elimination, measurements take order n² steps, the CHP program handles thousands of qubits, and Proposition 2 counts the n-qubit stabilizer states." },
+  { label: "R. Koenig and J. A. Smolin, “How to efficiently select an arbitrary Clifford group element,” Journal of Mathematical Physics (2014), arXiv:1406.2170", url: "https://arxiv.org/abs/1406.2170", note: "Read the opening sections. The order of the n-qubit Clifford group modulo a global phase is 2^(n² + 2n) ∏ⱼ (4^j − 1)." },
+  { label: "A. D. Córcoles et al., “Process verification of two-qubit quantum gates by randomized benchmarking,” Physical Review A 87, 030301 (2013), arXiv:1210.7011", url: "https://arxiv.org/abs/1210.7011", note: "Read the relevant passage. The two-qubit Clifford group has 11,520 elements, with 1.5 CNOT gates on average in their decomposition." },
+  { label: "D. Fattal, T. S. Cubitt, Y. Yamamoto, S. Bravyi and I. L. Chuang, “Entanglement in the stabilizer formalism” (2004), arXiv:quant-ph/0406168", url: "https://arxiv.org/abs/quant-ph/0406168", note: "Read the abstract and the bipartite section. An entanglement measure computed from the generators, and the conversion of a bipartite stabilizer state into that many EPR pairs by local unitaries." },
+  { label: "M. Hein, J. Eisert and H. J. Briegel, “Multi-party entanglement in graph states,” Physical Review A 69, 062311 (2004), arXiv:quant-ph/0307130", url: "https://arxiv.org/abs/quant-ph/0307130", note: "Read the abstract. Graph states, bounds on the Schmidt measure that coincide for trees and cluster states, and stabilizer criteria for local unitary equivalence of graphs." },
+  { label: "S. Bravyi and A. Kitaev, “Universal quantum computation with ideal Clifford gates and noisy ancillas,” Physical Review A 71, 022316 (2005), arXiv:quant-ph/0403025", url: "https://arxiv.org/abs/quant-ph/0403025", note: "Read the abstract and this site’s research page. Magic-state distillation above about 65 percent polarisation, and universality of Clifford operations with magic states." },
 ];
 
 const DEMO = `# Minimal Aaronson-Gottesman tableau simulator: H, S, CNOT, Z measurement, entropy, and a search that counts stabilizer states.
@@ -142,6 +145,276 @@ print("stabilizer states found by search:", {n: count_states(n) for n in (1, 2, 
 print("formula 2^n * prod(2^k + 1):", {n: 2 ** n * eval("*".join(str(2 ** k + 1) for k in range(1, n + 1))) for n in (1, 2, 3)})
 `;
 
+const DEMO_OUT = `GHZ(4) stabilizers: +XXXX +ZZII +IZZI +IIZZ
+entropy of qubit 0 | rest: 1    of qubits 0,1 | rest: 1
+measure all four: [(0, True), (0, False), (0, False), (0, False)]
+stabilizer states found by search: {1: 6, 2: 60, 3: 1080}
+formula 2^n * prod(2^k + 1): {1: 6, 2: 60, 3: 1080}`;
+
+const CHECK_LAB = `// Runs the stabilizer lab's own engine outside the browser and prints every number the guides quote.
+import ts from "typescript";
+import fs from "fs";
+fs.mkdirSync("_chk", { recursive: true });
+for (const f of ["stabilizer", "sim"]) {
+  let src = ts.transpileModule(fs.readFileSync(\`lib/quantum/\${f}.ts\`, "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  src = src.replace(/from "(\\.\\/|@\\/lib\\/quantum\\/)([a-zA-Z]+)"/g, 'from "./$2.mjs"');
+  fs.writeFileSync(\`_chk/\${f}.mjs\`, src);
+}
+const Q = await import(process.cwd() + "/_chk/stabilizer.mjs");
+const { mulberry32 } = await import(process.cwd() + "/_chk/sim.mjs");
+fs.rmSync("_chk", { recursive: true });
+const lab = {};
+const stab = (gs, n = 1) => Q.stabStrings(Q.runCircuit(n, gs, () => 0).tab);
+
+console.log("== The six single-qubit states and the four gates");
+const one = [["|0>", []], ["|1>", [{ g: "X", a: 0 }]], ["|+>", [{ g: "H", a: 0 }]], ["|->", [{ g: "H", a: 0 }, { g: "Z", a: 0 }]], ["|+i>", [{ g: "H", a: 0 }, { g: "S", a: 0 }]], ["|-i>", [{ g: "H", a: 0 }, { g: "Sdg", a: 0 }]]];
+lab.statemap = one.map(([nm, g]) => [nm, g, stab(g)[0], ["H", "S", "X", "Z"].map((x) => stab([...g, { g: x, a: 0 }])[0])]);
+for (const [nm, , s0, after] of lab.statemap) console.log(nm.padEnd(5), s0, "after H S X Z:", after.join(" "));
+console.log("Bell:", stab(Q.presets.bell(2), 2).join(" "), "| GHZ3:", stab(Q.presets.ghz(3), 3).join(" "), "| cluster5:", stab(Q.presets.cluster(5), 5).join(" "));
+
+console.log("== Measuring a four-qubit GHZ state");
+{ const r = Q.runCircuit(4, Q.presets.ghz(4), mulberry32(3)); console.log("generators", Q.stabStrings(r.tab).join(" "));
+  const ms = [0, 1, 2, 3].map((q) => { const m = Q.measureZ(r.tab, q, mulberry32(3 + q)); return [q, m.outcome, m.random, Q.stabStrings(r.tab).join(" ")]; });
+  for (const m of ms) console.log("measure qubit", m[0], "outcome", m[1], m[2] ? "random" : "certain", "->", m[3]); }
+
+console.log("== Counting");
+lab.counts = {};
+for (const n of [1, 2, 3, 4]) { const t0 = Date.now(); lab.counts[n] = Q.enumerateStabilizerStates(n); console.log("stabilizer states n =", n, "search", lab.counts[n], "formula", Q.stabilizerStateCount(n), \`(\${((Date.now() - t0) / 1000).toFixed(1)} s)\`); }
+lab.cliffords = { 1: Q.enumerateCliffords(1), 2: Q.enumerateCliffords(2) };
+for (const n of [1, 2]) console.log("Clifford operations n =", n, "search", lab.cliffords[n], "formula", Q.cliffordGroupSize(n));
+console.log("formula n = 3:", Q.cliffordGroupSize(3).toLocaleString("en-US"), "| stabilizer states n = 10:", Q.stabilizerStateCount(10).toExponential(3));
+
+console.log("== Entanglement");
+const n8 = 8, prefix = (t, n) => Array.from({ length: n - 1 }, (_, k) => Q.entropy(t, Array.from({ length: k + 1 }, (_, i) => i)));
+const bell = (n) => Array.from({ length: n / 2 }, (_, i) => [{ g: "H", a: 2 * i }, { g: "CX", a: 2 * i, b: 2 * i + 1 }]).flat();
+for (const [nm, gs] of [["product", Q.presets.plus(8)], ["GHZ", Q.presets.ghz(8)], ["cluster", Q.presets.cluster(8)], ["Bell pairs", bell(8)]]) console.log(nm.padEnd(10), prefix(Q.runCircuit(8, gs, () => 0).tab, 8).join(" "));
+{ const rng = mulberry32(7), sums = Array(7).fill(0);
+  for (let s = 0; s < 400; s++) prefix(Q.runCircuit(8, Q.randomClifford(8, 48, rng), rng).tab, 8).forEach((v, i) => (sums[i] += v));
+  lab.randomMean = sums.map((v) => v / 400); console.log("random mean of 400 (table)", lab.randomMean.map((v) => v.toFixed(2)).join(" ")); }
+const tabAvg = (n, depth, seed, S) => { const rng = mulberry32(seed * 31 + 5), sums = Array(n - 1).fill(0);
+  for (let s = 0; s < S; s++) { const t = Q.runCircuit(n, Q.randomClifford(n, depth * n, rng), rng).tab; for (let k = 1; k < n; k++) sums[k - 1] += Q.entropy(t, Array.from({ length: k }, (_, i) => i)); }
+  return sums.map((v) => v / S); };
+lab.depth = [0, 1, 2, 3, 4, 6, 8, 12].map((d) => [d, tabAvg(8, d, 1, 200)[3]]);
+console.log("8 qubits, middle cut, mean of 200 (Entanglement tab, seed 1) by layers per qubit:", lab.depth.map(([d, v]) => d + ": " + v.toFixed(2)).join(", "));
+lab.twelve = tabAvg(12, 6, 1, 400)[5]; console.log("12 qubits, middle cut, 6 layers per qubit, mean of 400:", lab.twelve.toFixed(2), "| 12 layers:", tabAvg(12, 12, 1, 400)[5].toFixed(2));
+
+console.log("== Cost and the GHZ demonstration");
+for (const n of [50, 100]) console.log("n", n, "tableau bits", Q.tableauBits(n), "state vector bytes", Q.stateVectorBytes(n).toExponential(3), "gate bit ops", Q.gateBitOps(n));
+console.log("gate bit ops at 1000:", Q.gateBitOps(1000));
+for (const size of [200, 400]) { const t0 = performance.now(); const rng = mulberry32(size); const r = Q.runCircuit(size, Q.presets.ghz(size), rng);
+  const out = []; let fixed = 0; for (let q = 0; q < size; q++) { const m = Q.measureZ(r.tab, q, rng); out.push(m.outcome); if (!m.random) fixed++; }
+  console.log(\`GHZ \${size}: all equal \${new Set(out).size === 1}, certain \${fixed} of \${size}, first outcome \${out[0]}, time \${((performance.now() - t0) / 1000).toFixed(2)} s\`); }
+
+// Random circuits with their stabilizers, a final measurement verdict and entropies, for the Python check.
+const rng = mulberry32(2026);
+lab.circuits = [];
+for (let c = 0; c < 300; c++) {
+  const n = 2 + (c % 5), gates = Q.randomClifford(n, 3 * n, rng);
+  if (c % 3 === 0) gates.push({ g: "CZ", a: 0, b: n - 1 }, { g: "Y", a: 1 }, { g: "SWAP", a: 0, b: 1 }, { g: "Sdg", a: n - 1 });
+  const t = Q.runCircuit(n, gates, rng).tab, q = c % n;
+  const cuts = Array.from({ length: n - 1 }, (_, k) => { const A = Array.from({ length: n }, (_, i) => i).filter((i) => (rng() < 0.5) || i === k); return [A, Q.entropy(t, A)]; });
+  const before = Q.stabStrings(t), m = Q.measureZ(t, q, rng);
+  lab.circuits.push({ n, gates, stab: before, destab: [], q, random: m.random, outcome: m.outcome, after: Q.stabStrings(t), cuts });
+}
+fs.writeFileSync("lab.json", JSON.stringify(lab));
+console.log("wrote lab.json with", lab.circuits.length, "random circuits,", lab.circuits.reduce((a, c) => a + c.n, 0), "generators and", lab.circuits.reduce((a, c) => a + c.cuts.length, 0), "cuts");`;
+
+const CHECK_LAB_OUT = `== The six single-qubit states and the four gates
+|0>   +Z after H S X Z: +X +Z -Z +Z
+|1>   -Z after H S X Z: -X -Z +Z -Z
+|+>   +X after H S X Z: +Z +Y +X -X
+|->   -X after H S X Z: -Z -Y -X +X
+|+i>  +Y after H S X Z: -Y -X -Y -Y
+|-i>  -Y after H S X Z: +Y +X +Y +Y
+Bell: +XX +ZZ | GHZ3: +XXX +ZZI +IZZ | cluster5: +XZIII +ZXZII +IZXZI +IIZXZ +IIIZX
+== Measuring a four-qubit GHZ state
+generators +XXXX +ZZII +IZZI +IIZZ
+measure qubit 0 outcome 1 random -> -ZIII +ZZII +IZZI +IIZZ
+measure qubit 1 outcome 1 certain -> -ZIII +ZZII +IZZI +IIZZ
+measure qubit 2 outcome 1 certain -> -ZIII +ZZII +IZZI +IIZZ
+measure qubit 3 outcome 1 certain -> -ZIII +ZZII +IZZI +IIZZ
+== Counting
+stabilizer states n = 1 search 6 formula 6 (0.0 s)
+stabilizer states n = 2 search 60 formula 60 (0.0 s)
+stabilizer states n = 3 search 1080 formula 1080 (0.0 s)
+stabilizer states n = 4 search 36720 formula 36720 (1.5 s)
+Clifford operations n = 1 search 24 formula 24
+Clifford operations n = 2 search 11520 formula 11520
+formula n = 3: 92,897,280 | stabilizer states n = 10: 8.788e+19
+== Entanglement
+product    0 0 0 0 0 0 0
+GHZ        1 1 1 1 1 1 1
+cluster    1 1 1 1 1 1 1
+Bell pairs 1 0 1 0 1 0 1
+random mean of 400 (table) 0.98 1.94 2.76 3.12 2.75 1.91 0.99
+8 qubits, middle cut, mean of 200 (Entanglement tab, seed 1) by layers per qubit: 0: 0.00, 1: 1.33, 2: 2.35, 3: 2.87, 4: 2.94, 6: 3.16, 8: 3.16, 12: 3.17
+12 qubits, middle cut, 6 layers per qubit, mean of 400: 5.18 | 12 layers: 5.12
+== Cost and the GHZ demonstration
+n 50 tableau bits 10201 state vector bytes 1.801e+16 gate bit ops 300
+n 100 tableau bits 40401 state vector bytes 2.028e+31 gate bit ops 600
+gate bit ops at 1000: 6000
+GHZ 200: all equal true, certain 199 of 200, first outcome 0, time 0.01 s
+GHZ 400: all equal true, certain 399 of 400, first outcome 1, time 0.09 s
+wrote lab.json with 300 random circuits, 1200 generators and 900 cuts`;
+
+const CHECK_PY = `# Independent check of the stabilizer formalism lab with Qiskit and NumPy.
+import json, sys, time
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector, Pauli, Clifford, partial_trace, entropy, StabilizerState
+
+lab = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "lab.json"))
+def ok(name, cond):
+    print(f"{name}: {'OK' if cond else 'FAIL'}"); assert cond, name
+
+def circuit(n, gates):
+    qc = QuantumCircuit(n)
+    for g in gates:
+        k = g["g"]
+        if k in ("H", "S", "X", "Y", "Z"): getattr(qc, k.lower())(g["a"])
+        elif k == "Sdg": qc.sdg(g["a"])
+        elif k == "CX": qc.cx(g["a"], g["b"])
+        elif k == "CZ": qc.cz(g["a"], g["b"])
+        elif k == "SWAP": qc.swap(g["a"], g["b"])
+    return qc
+def pauli(s):  # the lab writes qubit 0 first; Qiskit labels put qubit 0 last
+    sign, body = s[0], s[1:]
+    return (-1 if sign == "-" else 1), Pauli(body[::-1])
+def expval(sv, s):
+    sg, P = pauli(s); return sg * sv.expectation_value(P).real
+
+print("== The six single-qubit states")
+for name, gates, s0, after in lab["statemap"]:
+    sv = Statevector(circuit(1, gates))
+    good = abs(expval(sv, s0) - 1) < 1e-12
+    for g, s in zip(["H", "S", "X", "Z"], after):
+        good &= abs(expval(Statevector(circuit(1, gates + [{"g": g, "a": 0}])), s) - 1) < 1e-12
+    ok(f"{name}: stabilizer {s0} and the four results are +1 eigenvalues in Qiskit", good)
+
+print("== 300 random circuits: generators, measurement verdicts and entropies")
+gens = cuts = rand = 0; worst = 0.0
+for c in lab["circuits"]:
+    n, qc = c["n"], circuit(c["n"], c["gates"])
+    sv = Statevector(qc)
+    for s in c["stab"]:
+        worst = max(worst, abs(expval(sv, s) - 1)); gens += 1
+    # independence and commutation of the lab's generators
+    Ps = [pauli(s)[1] for s in c["stab"]]
+    assert all(P.commutes(Q) for P in Ps for Q in Ps)
+    M = np.array([np.concatenate([P.x, P.z]) for P in Ps], dtype=np.uint8)
+    r = 0; M = M.copy()
+    for col in range(2 * n):
+        piv = next((i for i in range(r, n) if M[i, col]), None)
+        if piv is None: continue
+        M[[r, piv]] = M[[piv, r]]
+        for i in range(n):
+            if i != r and M[i, col]: M[i] ^= M[r]
+        r += 1
+    assert r == n
+    # the same generators hold in Qiskit's own tableau simulator, StabilizerState
+    st = StabilizerState(qc)
+    assert all(pauli(x)[0] * st.expectation_value(pauli(x)[1]) == 1 for x in c["stab"])
+    p0 = sv.probabilities([c["q"]])[0]
+    assert (abs(p0 - 0.5) < 1e-12) == c["random"] and (c["random"] or abs(p0 - (1 - c["outcome"])) < 1e-12)
+    rand += c["random"]
+    data = sv.data.copy()
+    for idx in range(2 ** n):
+        if ((idx >> c["q"]) & 1) != c["outcome"]: data[idx] = 0
+    data /= np.linalg.norm(data); post = Statevector(data)
+    for s in c["after"]: worst = max(worst, abs(expval(post, s) - 1))
+    for A, e in c["cuts"]:
+        B = [i for i in range(n) if i not in A]
+        S = 0.0 if not B else entropy(partial_trace(sv, B), base=2)
+        worst = max(worst, abs(S - e)); cuts += 1
+print(f"{gens} generators checked as +1 eigenvectors, {len(lab['circuits'])} measurement verdicts ({rand} random) and {cuts} cuts against Qiskit entropies; largest difference {worst:.2e}")
+ok("all agree to 1e-9", worst < 1e-9)
+
+print("== Counting states and Cliffords with state vectors and unitaries, no tableau")
+H = np.array([[1, 1], [1, -1]]) / np.sqrt(2); S = np.diag([1, 1j])
+def apply1(v, n, U, a):
+    v = v.reshape([2] * n); v = np.moveaxis(np.tensordot(U, v, axes=([1], [n - 1 - a])), 0, n - 1 - a); return v.reshape(-1)
+def applycx(v, n, a, b):
+    v = v.reshape([2] * n).copy(); ia, ib = n - 1 - a, n - 1 - b
+    sl = [slice(None)] * n; sl[ia] = 1; sub = v[tuple(sl)]
+    axis = ib if ib < ia else ib - 1
+    v[tuple(sl)] = np.flip(sub, axis=axis); return v.reshape(-1)
+def key(v):
+    k = np.argmax(np.abs(v) > 1e-9); v = v * abs(v[k]) / v[k]
+    return tuple(np.round(v, 6).view(float))
+def count_states(n):
+    start = np.zeros(2 ** n, complex); start[0] = 1
+    seen = {key(start)}; frontier = [start]
+    moves = [(lambda v, a=a: apply1(v, n, H, a)) for a in range(n)] + [(lambda v, a=a: apply1(v, n, S, a)) for a in range(n)] + \\
+            [(lambda v, a=a, b=b: applycx(v, n, a, b)) for a in range(n) for b in range(n) if a != b]
+    while frontier:
+        nxt = []
+        for v in frontier:
+            for m in moves:
+                w = m(v); k = key(w)
+                if k not in seen: seen.add(k); nxt.append(w)
+        frontier = nxt
+    return len(seen)
+def count_cliffords(n):
+    I = np.eye(2 ** n, dtype=complex)
+    def ukey(U):
+        k = np.argmax(np.abs(U.reshape(-1)) > 1e-9); U = U * abs(U.reshape(-1)[k]) / U.reshape(-1)[k]
+        return tuple(np.round(U, 6).reshape(-1).view(float))
+    mats = []
+    from qiskit.quantum_info import Operator
+    for a in range(n):
+        for g in ("h", "s"):
+            qc = QuantumCircuit(n); getattr(qc, g)(a); mats.append(Operator(qc).data)
+    for a in range(n):
+        for b in range(n):
+            if a != b: qc = QuantumCircuit(n); qc.cx(a, b); mats.append(Operator(qc).data)
+    seen = {ukey(I)}; frontier = [I]
+    while frontier:
+        nxt = []
+        for U in frontier:
+            for G in mats:
+                W = G @ U; k = ukey(W)
+                if k not in seen: seen.add(k); nxt.append(W)
+        frontier = nxt
+    return len(seen)
+form_s = lambda n: 2 ** n * int(np.prod([2 ** k + 1 for k in range(1, n + 1)]))
+form_c = lambda n: 2 ** (n * n + 2 * n) * int(np.prod([4 ** j - 1 for j in range(1, n + 1)]))
+for n in (1, 2, 3, 4):
+    t0 = time.time(); c = count_states(n)
+    print(f"n = {n}: {c} distinct state vectors up to phase ({time.time() - t0:.1f} s), formula {form_s(n)}, lab {lab['counts'][str(n)]}")
+    assert c == form_s(n) == lab["counts"][str(n)]
+for n in (1, 2):
+    c = count_cliffords(n)
+    print(f"n = {n}: {c} distinct unitaries up to phase, formula {form_c(n)}, lab {lab['cliffords'][str(n)]}")
+    assert c == form_c(n) == lab["cliffords"][str(n)]
+print(f"formula for 3-qubit Cliffords: {form_c(3):,}; stabilizer states on 10 qubits: {form_s(10):.3e}")
+print("== Cost arithmetic")
+for n, bits in ((50, 10201), (100, 40401)):
+    ok(f"n = {n}: (2n + 1)^2 = {bits}, state vector {2 ** n * 16:.3e} bytes", (2 * n + 1) ** 2 == bits)
+print("ALL CHECKS PASSED")`;
+
+const CHECK_PY_OUT = `== The six single-qubit states
+|0>: stabilizer +Z and the four results are +1 eigenvalues in Qiskit: OK
+|1>: stabilizer -Z and the four results are +1 eigenvalues in Qiskit: OK
+|+>: stabilizer +X and the four results are +1 eigenvalues in Qiskit: OK
+|->: stabilizer -X and the four results are +1 eigenvalues in Qiskit: OK
+|+i>: stabilizer +Y and the four results are +1 eigenvalues in Qiskit: OK
+|-i>: stabilizer -Y and the four results are +1 eigenvalues in Qiskit: OK
+== 300 random circuits: generators, measurement verdicts and entropies
+1200 generators checked as +1 eigenvectors, 300 measurement verdicts (263 random) and 900 cuts against Qiskit entropies; largest difference 1.24e-14
+all agree to 1e-9: OK
+== Counting states and Cliffords with state vectors and unitaries, no tableau
+n = 1: 6 distinct state vectors up to phase (0.0 s), formula 6, lab 6
+n = 2: 60 distinct state vectors up to phase (0.0 s), formula 60, lab 60
+n = 3: 1080 distinct state vectors up to phase (0.3 s), formula 1080, lab 1080
+n = 4: 36720 distinct state vectors up to phase (16.7 s), formula 36720, lab 36720
+n = 1: 24 distinct unitaries up to phase, formula 24, lab 24
+n = 2: 11520 distinct unitaries up to phase, formula 11520, lab 11520
+formula for 3-qubit Cliffords: 92,897,280; stabilizer states on 10 qubits: 8.788e+19
+== Cost arithmetic
+n = 50: (2n + 1)^2 = 10201, state vector 1.801e+16 bytes: OK
+n = 100: (2n + 1)^2 = 40401, state vector 2.028e+31 bytes: OK
+ALL CHECKS PASSED`;
+
 export const guides: StabGuide[] = [
   {
     slug: "what-is-the-stabilizer-formalism",
@@ -160,7 +433,7 @@ export const guides: StabGuide[] = [
         h: "The precise definition",
         p: [
           "The Pauli operators on n qubits are the tensor products of I, X, Y and Z, with a sign. They square to the identity and any two either commute or anticommute. A set of n independent Pauli operators that all commute with each other, and whose product group does not contain minus the identity, has exactly one common +1 eigenvector. That vector is a stabilizer state, and the n operators are its generators.",
-          "In the lab the generators are written as strings such as +XX and +ZZ for the Bell state, +XXX, +ZZI and +IZZ for the three-qubit GHZ state, and +XZIII, +ZXZII, +IZXZI, +IIZXZ and +IIIZX for a five-qubit linear cluster state. The lab’s Circuit tab builds each of these by adding gates, and the tests confirm that the amplitudes of every state it builds really are +1 eigenvectors of every generator, checked against an independent full state-vector simulation over 300 random circuits and about 1,200 generators.",
+          "In the lab the generators are written as strings such as +XX and +ZZ for the Bell state, +XXX, +ZZI and +IZZ for the three-qubit GHZ state, and +XZIII, +ZXZII, +IZXZI, +IIZXZ and +IIIZX for a five-qubit linear cluster state. The lab’s Circuit tab builds each of these by adding gates, and the checking guide confirms with Qiskit state vectors that the states really are +1 eigenvectors of their generators, for 300 random circuits and 1,200 generators.",
         ],
         formula: ["Bell state:  +XX, +ZZ", "GHZ on 3 qubits:  +XXX, +ZZI, +IZZ", "|0⟩ on one qubit:  +Z        |+⟩:  +X        |+i⟩:  +Y"],
       },
@@ -274,7 +547,7 @@ export const guides: StabGuide[] = [
       {
         h: "How it was checked",
         list: [
-          "For 320 random Clifford states on 2 to 5 qubits the tableau’s verdict, random or certain, was compared with the exact chance of outcome 0 from a full state-vector simulation. Every case agreed: a chance of exactly one half exactly when the tableau said random, and 0 or 1 when it said certain.",
+          "In the checking guide, for 300 random Clifford states on 2 to 6 qubits, the tableau’s verdict, random or certain, was compared with the exact chance of outcome 0 from a Qiskit state vector. Every case agreed: a chance of exactly one half exactly when the tableau said random, and 0 or 1 when it said certain.",
           "After each measurement the new stabilizer generators were checked against the collapsed state vector. All were +1 eigenvectors.",
           "Measuring the same qubit a second time was always certain and always gave the same result.",
           "A measurement in the X basis is done as H, then Z measurement, then H. The lab offers both.",
@@ -305,7 +578,7 @@ export const guides: StabGuide[] = [
         p: [
           "For a stabilizer state on n qubits, take the n generators and keep only the columns that belong to a chosen set A of qubits. That gives a table of bits with n rows and 2|A| columns, one X column and one Z column per qubit. The entanglement entropy between A and the rest is the rank of that table, over arithmetic modulo 2, minus |A|, in bits.",
           "For the Bell pair with generators XX and ZZ, take A as the first qubit. The restricted rows are X and Z, which are independent, so the rank is 2 and the entropy is 2 − 1 = 1 bit. For the product state |00⟩ with generators ZI and IZ, the restricted rows are Z and nothing, rank 1, entropy 0.",
-          "The result is always a whole number, and never more than the smaller of |A| and n − |A|. The lab checks the rule against the exact purity of the reduced state from a full state-vector simulation, on 965 random cuts of random states of 2 to 6 qubits. Every one agreed to rounding error.",
+          "The result is always a whole number, and never more than the smaller of |A| and n − |A|. The checking guide compares the rule with the von Neumann entropy of the reduced density matrix from Qiskit, on 900 random cuts of random states of 2 to 6 qubits. Every one agreed to 10⁻¹⁴. Fattal and colleagues, in the sources, write the same quantity as the number of qubits outside A minus the number of independent stabilizers acting only outside A, and show that a bipartite stabilizer state is equivalent under local unitaries to that many EPR pairs.",
         ],
         formula: ["S(A) = rank( generators restricted to A ) − |A|    (bits, rank over GF(2))"],
       },
@@ -320,7 +593,7 @@ export const guides: StabGuide[] = [
       {
         h: "How depth builds entanglement",
         p: [
-          "In the lab’s Entanglement tab, set the state to a random Clifford circuit and move the depth slider. With zero layers there is no entanglement. With one layer per qubit the average entropy across the middle cut of eight qubits is only about 1.3 bits. By three layers per qubit it is about 2.8, by six it is about 3.1, and by twelve there is no further change. In a separate run on twelve qubits the middle cut saturates near 5.15 bits out of a possible 6 (this page’s own simulation, 400 samples). The pattern is the usual one: entanglement spreads at a rate set by the circuit, then saturates just below the maximum.",
+          "In the lab’s Entanglement tab, set the state to a random Clifford circuit and move the depth slider. With zero layers there is no entanglement. With one layer per qubit the average entropy across the middle cut of eight qubits is only about 1.3 bits. By three layers per qubit it is about 2.9, by six it is 3.16, and at eight, the end of the slider, it is still 3.16, with seed 1 and 200 circuits per depth. In a separate run on twelve qubits, with 400 samples, the middle cut gives 5.18 bits with six layers per qubit and 5.12 with twelve, out of a possible 6. The pattern is the usual one: entanglement spreads at a rate set by the circuit, then saturates just below the maximum.",
         ],
       },
       {
@@ -352,7 +625,7 @@ export const guides: StabGuide[] = [
       {
         h: "The formulas",
         p: [
-          "The number of stabilizer states on n qubits is 2^n multiplied by the product of (2^k + 1) for k from 1 to n. The number of Clifford operations on n qubits, ignoring a global phase, is 2^(n² + 2n) times the product of (4^j − 1) for j from 1 to n. I give both formulas as I recall them from the literature, and the lab checks them against searches rather than trusting them.",
+          "The number of stabilizer states on n qubits is 2^n multiplied by the product of (2^k + 1) for k from 1 to n. The number of Clifford operations on n qubits, ignoring a global phase, is 2^(n² + 2n) times the product of (4^j − 1) for j from 1 to n. The first is Proposition 2 of Aaronson and Gottesman, written with the factors in the other order, and the second is given by Koenig and Smolin for the group modulo a global phase. The lab also checks both against searches.",
         ],
         formula: ["stabilizer states:   2^n × ∏ₖ (2^k + 1)   →  6, 60, 1,080, 36,720, …", "Clifford operations:   2^(n²+2n) × ∏ⱼ (4^j − 1)   →  24, 11,520, 92,897,280, …"],
       },
@@ -372,7 +645,7 @@ export const guides: StabGuide[] = [
           "Even so, the Clifford group is finite and can be sampled efficiently, and the tableau makes it cheap to compute the inverse of a random Clifford circuit. Those are among the reasons randomized benchmarking uses Clifford circuits.",
         ],
         p: [
-          "The two-qubit number, 11,520, is the one people usually quote when counting the two-qubit Clifford gates used in benchmarking: there the group is taken modulo phase and the 11,520 elements are sorted into classes by how many CNOTs they need. That is a standard fact and I give it from memory.",
+          "The two-qubit number, 11,520, is the one used for the two-qubit Clifford gates in benchmarking. Córcoles and colleagues, in the sources, give it for the group modulo phase, and in their decomposition a two-qubit Clifford needs 1.5 CNOT gates on average.",
         ],
         callout: "6, 60, 1,080 and 36,720 stabilizer states for one to four qubits, found by search and equal to 2^n ∏(2^k + 1). Clifford operations: 24 and 11,520 for one and two qubits.",
       },
@@ -406,7 +679,7 @@ export const guides: StabGuide[] = [
       {
         h: "A demonstration",
         p: [
-          "The lab’s Cost tab builds a GHZ state on 50, 100, 200 or 400 qubits and measures every qubit. The 200-qubit run gives 200 equal outcomes, with the first one a fair coin and the remaining 199 certain, because the first measurement fixed them. In this page’s own test, a 400-qubit run, building the state and measuring all 400 qubits, took about 0.12 seconds in a Node.js process on the machine that built the page, so the timing on your device will differ. No state-vector simulator could hold even a 60-qubit version of the same state.",
+          "The lab’s Cost tab builds a GHZ state on 50, 100, 200 or 400 qubits and measures every qubit. The 200-qubit run gives 200 equal outcomes, with the first one a fair coin and the remaining 199 certain, because the first measurement fixed them. In the checking run, a 400-qubit GHZ state was built and all 400 qubits measured in 0.09 seconds in a Node.js process on the machine that checked the page, so the timing on your device will differ. No state-vector simulator could hold even a 60-qubit version of the same state.",
         ],
       },
       {
@@ -499,8 +772,8 @@ export const guides: StabGuide[] = [
         p: [
           "The program is a minimal version of the Aaronson–Gottesman tableau, with H, S and CNOT, measurement in the Z basis, the entropy rule, and a search that counts stabilizer states by reducing each to echelon form. It uses only the Python standard library.",
         ],
-        code: DEMO,
-        callout: "This script was run before publishing. Output: GHZ(4) stabilizers +XXXX +ZZII +IZZI +IIZZ; entropy of qubit 0 against the rest 1, and of qubits 0 and 1 against the rest 1; measuring all four gave [(0, True), (0, False), (0, False), (0, False)], that is a random 0 followed by three certain zeros; stabilizer states found by search {1: 6, 2: 60, 3: 1080}, equal to the formula {1: 6, 2: 60, 3: 1080}.",
+        code: [{ title: "stabilizer.py", code: DEMO, note: "Needs only the Python standard library. Run as python3 stabilizer.py." }, { title: "Output", code: DEMO_OUT }],
+        callout: "This script was run before publishing, and again on 20 December 2026 with the same output: GHZ(4) stabilizers +XXXX +ZZII +IZZI +IIZZ; entropy of qubit 0 against the rest 1, and of qubits 0 and 1 against the rest 1; measuring all four gave [(0, True), (0, False), (0, False), (0, False)], that is a random 0 followed by three certain zeros; stabilizer states found by search {1: 6, 2: 60, 3: 1080}, equal to the formula {1: 6, 2: 60, 3: 1080}.",
       },
       {
         h: "Reading the output",
@@ -515,19 +788,19 @@ export const guides: StabGuide[] = [
         h: "Things to try",
         list: [
           "Add a CZ gate by H on the target, CNOT, H on the target, and build a five-qubit cluster state. Its generators should match the lab’s +XZIII, +ZXZII, +IZXZI, +IIZXZ and +IIIZX.",
-          "Run count_states(4). It will take a good while in plain Python, since every state is reduced to echelon form. I have not timed it, and the lab’s TypeScript search reaches 36,720 for four qubits.",
+          "Run count_states(4). It takes longer in plain Python, since every state is reduced to echelon form: about 16 seconds on the machine that checked this page, and it finds 36,720, as the lab’s TypeScript search does.",
           "Apply a Z measurement to a Bell pair and confirm that the second qubit is then certain.",
           "Add measure_x as H, measure_z, H and check on |+⟩ that the outcome is certain.",
         ],
         p: [
-          "A common mistake is to forget the sign update in H and S, which uses the product of the X and Z bits. Without it the states look right but their eigenvalues are wrong, and a minus sign turns |+⟩ into |−⟩. Checking against a small state-vector simulation, as the lab’s tests do, finds this quickly.",
+          "A common mistake is to forget the sign update in H and S, which uses the product of the X and Z bits. Without it the states look right but their eigenvalues are wrong, and a minus sign turns |+⟩ into |−⟩. Checking against a small state-vector simulation, as the checking guide does with Qiskit, finds this quickly.",
         ],
         callout: "A short Python program is enough to follow stabilizer circuits exactly. The lab’s engine is the same algorithm in TypeScript, tested against a state-vector simulation.",
       },
     ],
     tryIt: [
       { label: "Lab: compare with the Circuit and tableau tab, GHZ preset on 4 qubits", href: "/stabilizer-formalism-lab" },
-      { label: "Guide: Counting stabilizer states and Clifford operations", href: "/stabilizer-formalism-lab/counting-stabilizer-states-and-cliffords" },
+      { label: "Guide: Counting stabilizer states and Clifford operations", href: "/stabilizer-formalism-lab#counting-stabilizer-states-and-cliffords" },
     ],
     faq: [
       { q: "Why does the Python output have tuples?", a: "measure_z returns the outcome and a flag that says whether it was random. True means a fair coin, False means certain." },
@@ -535,5 +808,128 @@ export const guides: StabGuide[] = [
       { q: "Is this a quantum program?", a: "No. It is an exact classical simulation of stabilizer circuits, which is possible because of the Gottesman–Knill theorem." },
     ],
     related: ["measuring-in-the-stabilizer-picture", "counting-stabilizer-states-and-cliffords", "stabilizer-codes-and-error-correction"],
+  },
+  {
+    slug: "check-the-stabilizer-lab",
+    title: "Checking every number against Qiskit and NumPy",
+    summary: "Two scripts, one that runs the lab’s own tableau engine and one that checks it against Qiskit state vectors, Qiskit’s own stabilizer simulator and a count of states and gates that uses no tableau at all.",
+    minutes: 10,
+    sections: [
+      {
+        h: "Why check, and how",
+        p: [
+          "Every number on this page comes from the lab’s tableau engine, a few hundred lines of TypeScript that run in your browser. A tableau is easy to get subtly wrong. A missing sign update in the Hadamard rule turns |+⟩ into |−⟩ without any visible failure, a wrong pivot in the measurement makes a random outcome look certain, and a wrong rank in the entropy rule gives whole numbers that are simply the wrong whole numbers. So the numbers were checked in two independent ways, and both scripts are printed here with their output, unedited.",
+          "The first script, check_lab.mjs, compiles the lab’s own engine with the TypeScript compiler and runs it outside the browser. It prints the table of single-qubit states, the stabilizers of the Bell, GHZ and cluster presets, the measurement of a four-qubit GHZ state, the searches that count stabilizer states and Clifford operations, the entanglement table, the effect of circuit depth, the cost arithmetic and the GHZ demonstration on 200 and 400 qubits. It also runs 300 random circuits on two to six qubits, records their generators, a measurement and three entropy cuts each, and writes everything to lab.json.",
+          "The second script, check_python.py, reads that file and checks each result without using the lab’s code. It rebuilds every circuit in Qiskit, computes the state vector, and confirms that each generator has expectation value +1. It confirms the same with Qiskit’s own stabilizer simulator. It compares each measurement verdict with the exact probability from the state vector, checks the generators after the collapse, and compares each entropy with the von Neumann entropy of the reduced density matrix. Finally it counts stabilizer states and Clifford operations again by a search over state vectors and unitary matrices, with no tableau anywhere.",
+        ],
+      },
+      {
+        h: "The lab’s engine, run outside the browser",
+        p: [
+          "The script compiles the engine file and imports it as ordinary JavaScript. It calls the same functions that the tabs and tables call, with the same seeds. It runs in a few seconds, most of it on the search that finds the 36,720 four-qubit states.",
+        ],
+        code: [
+          { title: "check_lab.mjs", code: CHECK_LAB, note: "Run from the root of the site’s code with node check_lab.mjs. It needs the typescript package, which the site already uses." },
+          { title: "Output", code: CHECK_LAB_OUT },
+        ],
+      },
+      {
+        h: "The independent check",
+        p: [
+          "The Python script imports nothing from the lab. It reads the lab’s results from lab.json only to compare them, and stops at the first disagreement. It needs Qiskit and NumPy, and takes about twenty seconds, most of it on the four-qubit state count.",
+        ],
+        code: [
+          { title: "check_python.py", code: CHECK_PY, note: "Run as python3 check_python.py lab.json after the first script." },
+          { title: "Output", code: CHECK_PY_OUT },
+        ],
+      },
+      {
+        h: "What agreed",
+        list: [
+          "The single-qubit table. All six states and all 24 entries after H, S, X and Z are +1 eigenvectors of the generator the lab prints.",
+          "Random circuits. All 1,200 generators of the 300 random states have expectation value +1 in a Qiskit state vector, to 10⁻¹⁴, and +1 in Qiskit’s StabilizerState. They are independent and commute.",
+          "Measurement. In all 300 cases the lab’s verdict, random or certain, matches the exact probability: one half when the lab said random, and the recorded outcome with certainty otherwise. The generators after each collapse are again +1 eigenvectors of the collapsed state.",
+          "Entanglement. All 900 entropy cuts equal the von Neumann entropy of the reduced density matrix from Qiskit to 10⁻¹⁴.",
+          "Counting. A search over state vectors up to a global phase, built from H, S and CNOT matrices, finds 6, 60, 1,080 and 36,720 states for one to four qubits. A search over unitary matrices finds 24 and 11,520 Clifford operations for one and two qubits. Both equal the lab’s tableau searches and the closed forms.",
+        ],
+      },
+      {
+        h: "What changed as a result",
+        list: [
+          "No result of the engine was wrong. Its states, measurements, entropies and counts are all reproduced.",
+          "Three statements about tests that had no recorded script now give the numbers of the checking script: 300 circuits and 1,200 generators, 300 measurement verdicts, and 900 entropy cuts.",
+          "The depth sweep in the entanglement guide now gives the recorded values. With six layers per qubit the mean middle-cut entropy on eight qubits is 3.16 bits, and the lab’s slider stops at eight layers, where it is still 3.16. On twelve qubits the middle cut gives 5.18 bits with six layers and 5.12 with twelve.",
+          "The timing of the 400-qubit GHZ run is given from the recorded run, 0.09 seconds, with the same warning that it depends on the machine.",
+          "The two counting formulas are now cited from the papers that give them, instead of being given without a source.",
+        ],
+        callout: "Qiskit state vectors, Qiskit’s own stabilizer simulator and a tableau-free count all agree with the lab’s engine.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab: Circuit and tableau tab, measure the GHZ preset", href: "/stabilizer-formalism-lab" },
+      { label: "Guide: Counting stabilizer states and Clifford operations", href: "/stabilizer-formalism-lab#counting-stabilizer-states-and-cliffords" },
+    ],
+    faq: [
+      { q: "Why count states with state vectors?", a: "Because that count does not use the tableau, its canonical form or its echelon reduction. If the lab’s naming of states were wrong, the two counts would differ." },
+      { q: "Why were most measurements random?", a: "Because the measured qubit of a random Clifford state is usually entangled with the others. Thirty-seven of the 300 were certain, enough to test that branch too." },
+      { q: "Does Qiskit use the same algorithm?", a: "Qiskit’s StabilizerState is also a tableau simulator, which is why the state-vector check is included as well. The state vector shares no code or method with the lab." },
+    ],
+    related: ["clifford-gates-and-the-tableau", "measuring-in-the-stabilizer-picture", "what-the-sources-say-about-the-stabilizer-formalism"],
+  },
+  {
+    slug: "what-the-sources-say-about-the-stabilizer-formalism",
+    title: "What the sources say about the stabilizer formalism",
+    summary: "The eight papers behind this page, which were opened and read: what each one reports, which formula on the page it supports, and how the lab relates to it.",
+    minutes: 8,
+    sections: [
+      {
+        h: "How the sources were used",
+        p: [
+          "An earlier version of this page cited four of its papers without opening them and gave two counting formulas without a source. For this version each source was opened, and the list at the foot of the page says how much of each was read. A formula is attributed to a paper only where it appears there. The textbook that the earlier list named was not opened and has been dropped.",
+        ],
+      },
+      {
+        h: "The formalism and the theorem",
+        p: [
+          "Gottesman’s 1997 thesis presents the stabilizer codes as a group-theoretic class of quantum codes that is especially productive for building codes and understanding their structure, and it covers known codes, bounds, channel capacity and fault-tolerant computation. This site has a research page on it.",
+          "Gottesman’s 1998 paper describes states by their stabilizer, a group of tensor products of Pauli matrices, and follows operators instead of states. It states as Knill’s theorem that a quantum computer performing only Clifford group gates, measurements of Pauli operators and Clifford operations conditioned on earlier results can be perfectly simulated in polynomial time on a probabilistic classical computer. The simulation follows at most 2n Pauli operators, each described by 2n + 1 bits. This is the result now called the Gottesman–Knill theorem.",
+        ],
+      },
+      {
+        h: "The tableau and the count of states",
+        p: [
+          "Aaronson and Gottesman removed the need for Gaussian elimination by storing destabilizers next to the stabilizers, which costs a factor of two in bits. Measurements, deterministic or random, then take of order n² steps instead of n³, and their program, CHP, handles thousands of qubits easily. The tableau has 2n rows of 2n + 1 bits, about 4n², and the lab uses the same layout with one scratch row. Their Proposition 2 gives the number of pure n-qubit stabilizer states as 2ⁿ times the product of (2^(n−k) + 1) for k from 0 to n − 1, the same product as the one on this page written in the other order.",
+          "Koenig and Smolin give the order of the n-qubit Clifford group, taken as the normaliser of the Pauli group modulo a global phase, as 2^(n² + 2n) times the product of (4^j − 1) for j from 1 to n. That is the formula behind the 24, 11,520 and 92,897,280 on this page. Córcoles and colleagues, in work on two-qubit benchmarking, also give 11,520 for two qubits and note that a two-qubit Clifford needs 1.5 CNOT gates on average in their decomposition.",
+        ],
+      },
+      {
+        h: "Entanglement and graph states",
+        p: [
+          "Fattal, Cubitt, Yamamoto, Bravyi and Chuang define an entanglement measure for stabilizer states that is computed efficiently from the generators. For two parties they write it as the number of qubits on one side minus the number of independent stabilizers supported on that side alone, which equals the rank rule on this page, and they show that any bipartite stabilizer state can be turned by local unitaries into that many independent EPR pairs.",
+          "Hein, Eisert and Briegel study graph states, multi-particle entangled states that correspond to mathematical graphs, with qubits at the vertices and Ising interactions on the edges. They bound the Schmidt measure of genuine multi-particle entanglement in graph-theoretic terms, find that the bounds coincide for classes including trees and cluster states, and give criteria from the stabilizer formalism for when two graphs give states equivalent under local unitaries.",
+        ],
+      },
+      {
+        h: "Beyond Clifford circuits",
+        p: [
+          "Bravyi and Kitaev consider computation limited to Clifford unitaries and preparation of |0⟩, together with noisy copies of a one-qubit ancilla. Their protocols purify the ancilla only along certain magic directions, and if the polarisation along such a direction exceeds about 65 percent, the purification converges to a pure magic state. Clifford operations with magic states are universal, and the paper discusses the link to the Gottesman–Knill theorem. This site has a research page on it.",
+        ],
+        list: [
+          "The lab reproduces the tableau, the rank rule and the counts, and checks them as the previous part describes.",
+          "The lab does not simulate magic states, codes beyond the examples, or graph-state entanglement measures other than the bipartite entropy.",
+        ],
+        callout: "Eight sources, all opened: Gottesman twice for the formalism and the theorem, Aaronson and Gottesman for the tableau and the count of states, Koenig and Smolin for the count of Cliffords, Córcoles for two qubits, Fattal and Hein for entanglement, and Bravyi and Kitaev for magic states.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab: Cost tab, run the GHZ demonstration on 400 qubits", href: "/stabilizer-formalism-lab" },
+      { label: "Research: Bravyi and Kitaev on magic states", href: "/research/bravyi-kitaev-magic-states-2005" },
+    ],
+    faq: [
+      { q: "Why is it called the Gottesman–Knill theorem?", a: "Gottesman’s 1998 paper states it as Knill’s theorem and builds the formalism around it. The two names together are the usual way to refer to it now." },
+      { q: "Are the two state-count formulas the same?", a: "Yes. Aaronson and Gottesman multiply (2^(n−k) + 1) for k from 0 to n − 1, which runs over the same factors as (2^k + 1) for k from 1 to n." },
+      { q: "Does the lab’s Clifford count include the Paulis?", a: "Yes. Like Koenig and Smolin, it counts operations modulo a global phase only, so the 24 one-qubit Cliffords include the four Paulis." },
+    ],
+    related: ["check-the-stabilizer-lab", "counting-stabilizer-states-and-cliffords", "the-cost-of-simulation-and-gottesman-knill"],
   },
 ];

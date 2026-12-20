@@ -1,4 +1,6 @@
-export const SPIN_REVIEWED = "December 2026";
+import type { Reference } from "@/lib/content/gatesGuide";
+
+export const SPIN_REVIEWED = "20 December 2026";
 
 export type SqSection = {
   h: string;
@@ -6,7 +8,7 @@ export type SqSection = {
   list?: string[];
   formula?: string[];
   callout?: string;
-  code?: string;
+  code?: { title: string; code: string; note?: string }[];
   table?: "swap" | "cz" | "noise" | "coherence";
 };
 
@@ -21,14 +23,19 @@ export type SpinGuide = {
   related: string[];
 };
 
-export const references: { label: string; note: string; href?: string }[] = [
-  { label: "D. Loss and D. P. DiVincenzo, “Quantum computation with quantum dots,” Physical Review A (1998)", note: "The proposal to use electron spins in quantum dots as qubits, with exchange producing a square-root-of-swap gate. Also listed in this site's research section.", href: "/research/loss-divincenzo-spin-qubits-quantum-dots-1998" },
-  { label: "X. Xue et al., “Quantum logic with spin qubits crossing the surface code threshold,” Nature (2022)", note: "A silicon spin-qubit processor with gate fidelities near the level needed for the surface code. Also listed in this site's research section.", href: "/research/xue-spin-qubits-surface-code-threshold-2022" },
-  { label: "D. P. DiVincenzo, “The physical implementation of quantum computation,” Fortschritte der Physik (2000)", note: "The standard list of requirements for a physical quantum computer. Also listed in this site's research section.", href: "/research/divincenzo-physical-implementation-2000" },
-  { label: "J. R. Petta et al., “Coherent manipulation of coupled electron spins in semiconductor quantum dots,” Science (2005)", note: "An early experiment on exchange between two electron spins in a double dot, in gallium arsenide. Cited from memory." },
-  { label: "M. Russ et al., “High-fidelity quantum gates in Si/SiGe double quantum dots,” Physical Review B (2018)", note: "A theory paper on exchange gates with a field difference between the dots. I recall that it treats controlled-phase gates of this kind. Cited from memory, so check the authors and the exact statements." },
-  { label: "M. Veldhorst et al., “A two-qubit logic gate in silicon,” Nature (2015)", note: "An early silicon two-qubit gate. Cited from memory." },
-  { label: "F. A. Zwanenburg et al., “Silicon quantum electronics,” Reviews of Modern Physics (2013)", note: "A review of silicon spin qubits up to that date. Cited from memory." },
+export const references: Reference[] = [
+  { label: "D. Loss and D. P. DiVincenzo, “Quantum computation with quantum dots,” Physical Review A 57, 120 (1998), arXiv:cond-mat/9701055", url: "https://arxiv.org/abs/cond-mat/9701055", note: "Read the abstract. Gates by gating the tunnel barrier between neighbouring dots, with gate quality computed from a spin master equation. This site’s research page describes the square root of swap and readout by spin-to-charge conversion." },
+  { label: "D. P. DiVincenzo, “The physical implementation of quantum computation,” Fortschritte der Physik (2000), as described on this site’s research page", url: "/research/divincenzo-physical-implementation-2000", note: "Read this site’s research page: five criteria for a quantum computer and two more for quantum communication." },
+  { label: "J. R. Petta et al., “Coherent manipulation of coupled electron spins in semiconductor quantum dots,” Science 309, 2180 (2005), doi:10.1126/science.1116955", url: "https://doi.org/10.1126/science.1116955", note: "Read the paper. Rapid electrical control of exchange in a gallium arsenide double dot, T2* of about 10 ns limited by hyperfine interactions with the host nuclei, and a coherence time exceeding 1 µs with spin echo." },
+  { label: "J. M. Elzerman et al., “Single-shot read-out of an individual electron spin in a quantum dot,” Nature 430, 431 (2004), doi:10.1038/nature02693, arXiv:cond-mat/0411232", url: "https://arxiv.org/abs/cond-mat/0411232", note: "Read the abstract. Spin-to-charge conversion detected with a quantum point contact, and relaxation times up to 0.85 ms at 8 tesla." },
+  { label: "M. Pioro-Ladrière et al., “Electrically driven single-electron spin resonance in a slanting Zeeman field,” Nature Physics (2008), doi:10.1038/nphys1053, arXiv:0805.1083", url: "https://arxiv.org/abs/0805.1083", note: "Read the abstract. A micron-sized ferromagnet next to a double dot gives addressable, electrically driven rotations of two electrons." },
+  { label: "F. A. Zwanenburg et al., “Silicon quantum electronics,” Reviews of Modern Physics 85, 961 (2013), doi:10.1103/RevModPhys.85.961, arXiv:1206.5202", url: "https://arxiv.org/abs/1206.5202", note: "Read the abstract and the sections on materials and valleys. Natural silicon is 95 percent non-magnetic nuclei, 92 percent silicon-28 and 3 percent silicon-30; the valley splitting is sensitive to atomic-scale interface details, mostly 0.3 to 1.2 meV in inversion layers." },
+  { label: "M. Veldhorst et al., “An addressable quantum dot qubit with fault-tolerant control fidelity,” Nature Nanotechnology (2014), doi:10.1038/nnano.2014.216, arXiv:1407.1950", url: "https://arxiv.org/abs/1407.1950", note: "Read the paper. Silicon with 800 ppm silicon-29, ESR from an on-chip transmission line, single-shot readout by spin-to-energy conversion, T2* = 120 µs, Hahn echo 1.2 ms and CPMG 28 ms." },
+  { label: "M. Veldhorst et al., “A two-qubit logic gate in silicon,” Nature 526, 410 (2015), doi:10.1038/nature15263, arXiv:1411.5760", url: "https://arxiv.org/abs/1411.5760", note: "Read the abstract. A two-qubit gate between silicon dot spins using exchange, with over 100 two-qubit gates within an 8 µs coherence time." },
+  { label: "L. M. K. Vandersypen et al., “Interfacing spin qubits in quantum dots and donors: hot, dense and coherent,” npj Quantum Information (2017), arXiv:1612.05936", url: "https://arxiv.org/abs/1612.05936", note: "Read the paper. Dots below 100 nm with a 50 nm pitch, possible operation at 1 to 4 K with about a thousand times more cooling power, and wiring as a central challenge." },
+  { label: "J. Yoneda et al., “A quantum-dot spin qubit with coherence limited by charge noise and fidelity higher than 99.9%,” Nature Nanotechnology 13, 102 (2018), doi:10.1038/s41565-017-0014-x, arXiv:1708.01454", url: "https://arxiv.org/abs/1708.01454", note: "Read the abstract. Single-qubit fidelities above 99.9 percent, a coherence time of 20 µs in enriched silicon, and dephasing from charge noise with a 1/f spectrum over seven decades of frequency." },
+  { label: "M. Russ et al., “High-fidelity quantum gates in Si/SiGe double quantum dots,” Physical Review B 97, 085421 (2018), arXiv:1711.00754", url: "https://arxiv.org/abs/1711.00754", note: "Read the abstract and the sections on the dc controlled-phase gate. Square-pulse exchange gates with a field gradient, and a synchronization method that avoids spin flips during the gate." },
+  { label: "X. Xue et al., “Quantum logic with spin qubits crossing the surface code threshold,” Nature 601, 343 (2022), doi:10.1038/s41586-021-04273-w, arXiv:2107.00628", url: "https://arxiv.org/abs/2107.00628", note: "Read the abstract and this site’s research page. Single- and two-qubit gate fidelities all above 99.5 percent from gate set tomography; the research page gives about 99.65 percent for the two-qubit gate in purified silicon-28." },
 ];
 
 const DEMO = `import numpy as np
@@ -104,6 +111,429 @@ noiseless infidelity 0.0
 infidelity at sigma = 0.1 MHz 0.001711373159720475 +- 2.7821111415183262e-05
 T2* (microseconds) 2.2507907903927653`;
 
+const CHECK_LAB = `// Runs the spin qubit lab's own engine outside the browser and prints every number the guides quote.
+import ts from "typescript";
+import fs from "fs";
+fs.mkdirSync("_chk", { recursive: true });
+const src = ts.transpileModule(fs.readFileSync("lib/quantum/spin.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+fs.writeFileSync("_chk/spin.mjs", src);
+const Q = await import(process.cwd() + "/_chk/spin.mjs");
+fs.rmSync("_chk", { recursive: true });
+const lab = {};
+const f = (x, d = 4) => x.toFixed(d), e = (x) => x.toExponential(3);
+
+console.log("== Exchange oscillation, J = 10 MHz");
+lab.swap = [0, 0.5, 1, 2, 5, 10, 20, 30, 50, 100].map((dE) => { const Om = Math.hypot(10, dE); return [dE, Om, 1000 / Om, 100 / (Om * Om), Q.sqrtSwapInfidelity(10, dE, 0.025)]; });
+for (const [dE, Om, per, mp, inf] of lab.swap) console.log("dE", dE, "Omega", f(Om, 3), "period ns", f(per, 1), "max swap", f(mp), "sqrt-swap infidelity", e(inf), "(dE/J)^2/4", e((dE / 10) ** 2 / 4));
+console.log("swap probability at t = 25 and 50 ns, dE = 0:", f(Q.swapProb(10, 0, 0.025)), f(Q.swapProb(10, 0, 0.05)));
+let lo = 0, hi = 2; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (Q.sqrtSwapInfidelity(10, m, 0.025) < 1e-3) lo = m; else hi = m; }
+console.log("largest dE for sqrt-swap infidelity 1e-3:", f(lo, 3), "MHz");
+
+console.log("== Controlled-Z with J t = 1/2");
+lab.czRatio = [0.5, 1, Math.sqrt(3), 2, 3, Math.sqrt(15), 5, Math.sqrt(35), 11, 21].map((r) => [r, Math.sqrt(1 + r * r) / 2, Q.swapProb(1, r, 0.5), Q.czInfidelity(1, r, 0.5)]);
+for (const [r, turns, sw, inf] of lab.czRatio) console.log("dE/J", f(r, 3), "turns", f(turns, 3), "swap", e(sw), "infidelity", e(inf), "x (dE/J)^2", f(inf * r * r, 3));
+lab.calib = [1, 2, 3, 4].map((n) => { const c = Q.czCalib(n, 5); const U = Q.evolve(5, c.dE, c.t); return [n, c.dE, c.t, Q.condPhaseTurns(U), Q.czInfidelity(5, c.dE, c.t)]; });
+for (const [n, dE, t, ph, inf] of lab.calib) console.log("n", n, "dE", f(dE, 4), "dE/J", f(dE / 5, 3), "t ns", f(1000 * t, 1), "phase turns", f(ph, 6), "infidelity", e(inf));
+
+console.log("== Calibration errors at J = 5 MHz");
+const c1 = Q.czCalib(1, 5), c2 = Q.czCalib(2, 5), c3 = Q.czCalib(3, 5), es = [0.01, 0.02, 0.05];
+lab.calErr = [
+  ["J too large", es.map((x) => Q.czInfidelity(5 * (1 + x), c1.dE, c1.t))],
+  ["pulse too long", es.map((x) => Q.czInfidelity(5, c1.dE, c1.t * (1 + x)))],
+  ["dE n=1", es.map((x) => Q.czInfidelity(5, c1.dE * (1 + x), c1.t))],
+  ["dE n=2", es.map((x) => Q.czInfidelity(5, c2.dE * (1 + x), c2.t))],
+  ["dE n=3", es.map((x) => Q.czInfidelity(5, c3.dE * (1 + x), c3.t))],
+];
+for (const [k, v] of lab.calErr) console.log(k, v.map(e).join(" "), "ratio 2%/1%", f(v[1] / v[0], 2));
+const tol = (fn) => { let a = 0, b = 0.05; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (fn(m) < 1e-4) a = m; else b = m; } return a; };
+console.log("error allowed for 1e-4: pulse", f(100 * tol((x) => Q.czInfidelity(5, c1.dE, c1.t * (1 + x))), 2), "%  J", f(100 * tol((x) => Q.czInfidelity(5 * (1 + x), c1.dE, c1.t)), 2), "%");
+
+console.log("== Quasi-static nuclear noise");
+const cz = (n, J, s, sJ = 0) => { const c = Q.czCalib(n, J); return Q.noisyInfidelity("cz", J, c.dE, c.t, s, sJ); };
+lab.noiseTable = [0.02, 0.05, 0.1, 0.2, 0.5].map((s) => [s, Q.t2StarFromSigma(s), cz(1, 5, s), cz(2, 5, s), cz(3, 5, s), Q.noisyInfidelity("sqrtswap", 10, 0, 0.025, s, 0)]);
+for (const r of lab.noiseTable) console.log("sigma", r[0], "T2*", f(r[1], 2), "CZ n=1,2,3", e(r[2]), e(r[3]), e(r[4]), "sqrt-swap", e(r[5]));
+const dbl = [0.025, 0.05, 0.1, 0.2].map((s) => cz(1, 5, s));
+console.log("doubling sigma from 0.025: ratios", f(dbl[1] / dbl[0], 2), f(dbl[2] / dbl[1], 2), f(dbl[3] / dbl[2], 2));
+lab.coef = [1, 2, 3, 4, 6].map((n) => [n, cz(n, 5, 0.05) / (0.05 * 0.1) ** 2]);
+console.log("c = infidelity/(sigma t)^2 at sigma 0.05:", lab.coef.map(([n, c]) => "n" + n + " " + f(c, 2)).join(", "), "| sqrt-swap", f(Q.noisyInfidelity("sqrtswap", 10, 0, 0.025, 0.05, 0) / (0.05 * 0.025) ** 2, 2));
+const c17 = lab.coef[0][1];
+console.log("c / (2 pi^2) =", f(c17 / (2 * Math.PI ** 2), 3), "(coefficient of (t/T2*)^2); c / 4 pi^2 =", f(c17 / (4 * Math.PI ** 2), 4), "7/16 =", 7 / 16);
+lab.Jsweep = [1, 2, 5, 10, 20].map((J) => [J, cz(1, J, 0.1)]);
+console.log("J sweep at sigma 0.1:", lab.Jsweep.map(([J, v]) => "J" + J + " " + e(v)).join(", "));
+console.log("targets: sigma 0.0761 ->", e(cz(1, 5, 0.0761)), " sigma 0.024 ->", e(cz(1, 5, 0.024)), " T2* at 0.0761, 0.024:", f(Q.t2StarFromSigma(0.0761), 2), f(Q.t2StarFromSigma(0.024), 2));
+console.log("== Exchange noise");
+lab.jnoise = [0.001, 0.01, 0.05].map((sJ) => [sJ, cz(1, 5, 0, sJ), Q.noisyInfidelity("sqrtswap", 10, 0, 0.025, 0, sJ)]);
+for (const [sJ, a, b] of lab.jnoise) console.log("sigmaJ", sJ, "CZ", e(a), "/sJ^2", f(a / sJ / sJ, 3), "sqrt-swap", e(b), "/sJ^2", f(b / sJ / sJ, 3));
+lab.both = [cz(1, 5, 0.1, 0), cz(1, 5, 0, 0.01), cz(1, 5, 0.1, 0.01)];
+console.log("sigma 0.1 alone", e(lab.both[0]), " sigmaJ 1% alone", e(lab.both[1]), " both", e(lab.both[2]), " sum", e(lab.both[0] + lab.both[1]));
+
+console.log("== Ramsey and echo");
+console.log("T2* for sigma 0.02, 0.1, 0.5:", [0.02, 0.1, 0.5].map((s) => f(Q.t2StarFromSigma(s), 2)).join(" "));
+lab.coh = [0.5, 1, 2, 3, 5, 10, 20].map((t) => [t, Q.ramseyDrift(t, 0.1, 0), Q.ramseyDrift(t, 0.1, 0.005), Q.echoDrift(t, 0.002), Q.echoDrift(t, 0.005), Q.echoDrift(t, 0.02)]);
+for (const r of lab.coh) console.log("t", r[0], r.slice(1).map((x) => (x < 0.001 ? x.toExponential(2) : f(x))).join(" "));
+const t2 = Q.t2StarFromSigma(0.1);
+lab.echo1e = [0.002, 0.005, 0.01, 0.02].map((g) => [g, Math.sqrt((4 * Math.SQRT2) / (2 * Math.PI * g))]);
+for (const [g, t] of lab.echo1e) console.log("echo 1/e for drift", g, ":", f(t, 1), "us, echo(t) =", f(Q.echoDrift(t, g)), " ratio to T2*", f(t / t2, 2));
+lab.evolve = [[10, 30, 0.012, 0, 0], [5, 8.660254037844386, 0.1, 0.13, -0.07], [3, 2, 0.37, 0.4, 0.25]].map((a) => [a, Q.evolve(...a)]);
+lab.cal1 = Q.czTarget(Q.evolve(5, c1.dE, c1.t));
+fs.writeFileSync("lab.json", JSON.stringify(lab));
+console.log("wrote lab.json");`;
+
+const CHECK_LAB_OUT = `== Exchange oscillation, J = 10 MHz
+dE 0 Omega 10.000 period ns 100.0 max swap 1.0000 sqrt-swap infidelity 0.000e+0 (dE/J)^2/4 0.000e+0
+dE 0.5 Omega 10.012 period ns 99.9 max swap 0.9975 sqrt-swap infidelity 6.248e-4 (dE/J)^2/4 6.250e-4
+dE 1 Omega 10.050 period ns 99.5 max swap 0.9901 sqrt-swap infidelity 2.497e-3 (dE/J)^2/4 2.500e-3
+dE 2 Omega 10.198 period ns 98.1 max swap 0.9615 sqrt-swap infidelity 9.956e-3 (dE/J)^2/4 1.000e-2
+dE 5 Omega 11.180 period ns 89.4 max swap 0.8000 sqrt-swap infidelity 6.079e-2 (dE/J)^2/4 6.250e-2
+dE 10 Omega 14.142 period ns 70.7 max swap 0.5000 sqrt-swap infidelity 2.239e-1 (dE/J)^2/4 2.500e-1
+dE 20 Omega 22.361 period ns 44.7 max swap 0.2000 sqrt-swap infidelity 6.516e-1 (dE/J)^2/4 1.000e+0
+dE 30 Omega 31.623 period ns 31.6 max swap 0.1000 sqrt-swap infidelity 9.167e-1 (dE/J)^2/4 2.250e+0
+dE 50 Omega 50.990 period ns 19.6 max swap 0.0385 sqrt-swap infidelity 9.527e-1 (dE/J)^2/4 6.250e+0
+dE 100 Omega 100.499 period ns 10.0 max swap 0.0099 sqrt-swap infidelity 7.282e-1 (dE/J)^2/4 2.500e+1
+swap probability at t = 25 and 50 ns, dE = 0: 0.5000 1.0000
+largest dE for sqrt-swap infidelity 1e-3: 0.633 MHz
+== Controlled-Z with J t = 1/2
+dE/J 0.500 turns 0.559 swap 7.728e-1 infidelity 4.549e-1 x (dE/J)^2 0.114
+dE/J 1.000 turns 0.707 swap 3.166e-1 infidelity 1.658e-1 x (dE/J)^2 0.166
+dE/J 1.732 turns 1.000 swap 8.025e-32 infidelity 0.000e+0 x (dE/J)^2 0.000
+dE/J 2.000 turns 1.118 swap 2.626e-2 infidelity 1.318e-2 x (dE/J)^2 0.053
+dE/J 3.000 turns 1.581 swap 9.364e-2 infidelity 4.740e-2 x (dE/J)^2 0.427
+dE/J 3.873 turns 2.000 swap 3.749e-33 infidelity 0.000e+0 x (dE/J)^2 0.000
+dE/J 5.000 turns 2.550 swap 3.754e-2 infidelity 1.886e-2 x (dE/J)^2 0.471
+dE/J 5.916 turns 3.000 swap 3.749e-33 infidelity 0.000e+0 x (dE/J)^2 0.000
+dE/J 11.000 turns 5.523 swap 8.155e-3 infidelity 4.082e-3 x (dE/J)^2 0.494
+dE/J 21.000 turns 10.512 swap 2.259e-3 infidelity 1.130e-3 x (dE/J)^2 0.498
+n 1 dE 8.6603 dE/J 1.732 t ns 100.0 phase turns 0.500000 infidelity 0.000e+0
+n 2 dE 19.3649 dE/J 3.873 t ns 100.0 phase turns 0.500000 infidelity 0.000e+0
+n 3 dE 29.5804 dE/J 5.916 t ns 100.0 phase turns 0.500000 infidelity 0.000e+0
+n 4 dE 39.6863 dE/J 7.937 t ns 100.0 phase turns 0.500000 infidelity 0.000e+0
+== Calibration errors at J = 5 MHz
+J too large 6.957e-5 2.790e-4 1.756e-3 ratio 2%/1% 4.01
+pulse too long 1.850e-4 7.395e-4 4.598e-3 ratio 2%/1% 4.00
+dE n=1 6.852e-5 2.706e-4 1.624e-3 ratio 2%/1% 3.95
+dE n=2 1.064e-4 4.165e-4 2.411e-3 ratio 2%/1% 3.92
+dE n=3 1.141e-4 4.441e-4 2.475e-3 ratio 2%/1% 3.89
+error allowed for 1e-4: pulse 0.74 %  J 1.20 %
+== Quasi-static nuclear noise
+sigma 0.02 T2* 11.25 CZ n=1,2,3 6.908e-5 7.648e-5 7.785e-5 sqrt-swap 4.467e-6
+sigma 0.05 T2* 4.50 CZ n=1,2,3 4.316e-4 4.779e-4 4.864e-4 sqrt-swap 2.792e-5
+sigma 0.1 T2* 2.25 CZ n=1,2,3 1.725e-3 1.909e-3 1.944e-3 sqrt-swap 1.117e-4
+sigma 0.2 T2* 1.13 CZ n=1,2,3 6.871e-3 7.605e-3 7.741e-3 sqrt-swap 4.466e-4
+sigma 0.5 T2* 0.45 CZ n=1,2,3 4.174e-2 4.613e-2 4.693e-2 sqrt-swap 2.786e-3
+doubling sigma from 0.025: ratios 4.00 4.00 3.98
+c = infidelity/(sigma t)^2 at sigma 0.05: n1 17.27, n2 19.12, n3 19.46, n4 19.58, n6 19.66 | sqrt-swap 17.87
+c / (2 pi^2) = 0.875 (coefficient of (t/T2*)^2); c / 4 pi^2 = 0.4373 7/16 = 0.4375
+J sweep at sigma 0.1: J1 4.174e-2, J2 1.070e-2, J5 1.725e-3, J10 4.316e-4, J20 1.079e-4
+targets: sigma 0.0761 -> 9.994e-4  sigma 0.024 -> 9.948e-5  T2* at 0.0761, 0.024: 2.96 9.38
+== Exchange noise
+sigmaJ 0.001 CZ 9.253e-7 /sJ^2 0.925 sqrt-swap 4.626e-7 /sJ^2 0.463
+sigmaJ 0.01 CZ 9.251e-5 /sJ^2 0.925 sqrt-swap 4.626e-5 /sJ^2 0.463
+sigmaJ 0.05 CZ 2.306e-3 /sJ^2 0.922 sqrt-swap 1.155e-3 /sJ^2 0.462
+sigma 0.1 alone 1.725e-3  sigmaJ 1% alone 9.251e-5  both 1.817e-3  sum 1.817e-3
+== Ramsey and echo
+T2* for sigma 0.02, 0.1, 0.5: 11.25 2.25 0.45
+t 0.5 0.9518 0.9518 1.0000 1.0000 1.0000
+t 1 0.8209 0.8208 1.0000 1.0000 0.9995
+t 2 0.4540 0.4531 0.9999 0.9995 0.9921
+t 3 0.1692 0.1675 0.9996 0.9975 0.9608
+t 5 0.0072 0.0067 0.9969 0.9809 0.7346
+t 10 2.68e-9 7.79e-10 0.9518 0.7346 0.0072
+t 20 5.12e-35 1.37e-43 0.4540 0.0072 5.12e-35
+echo 1/e for drift 0.002 : 21.2 us, echo(t) = 0.3679  ratio to T2* 9.43
+echo 1/e for drift 0.005 : 13.4 us, echo(t) = 0.3679  ratio to T2* 5.96
+echo 1/e for drift 0.01 : 9.5 us, echo(t) = 0.3679  ratio to T2* 4.22
+echo 1/e for drift 0.02 : 6.7 us, echo(t) = 0.3679  ratio to T2* 2.98
+wrote lab.json`;
+
+const CHECK_PY = `# Independent check of the spin qubit lab with Qiskit, NumPy and SciPy.
+import json, sys
+import numpy as np
+from scipy.linalg import expm
+from scipy.optimize import minimize
+from scipy import constants as C
+from qiskit.quantum_info import SparsePauliOp, Operator, process_fidelity
+from qiskit.circuit.library import SwapGate, CZGate, RZGate
+
+lab = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "lab.json"))
+worst = 0.0
+def check(name, a, b, tol, rel=False):
+    global worst
+    d = abs(a - b) / (abs(b) if rel else 1)
+    if not rel and tol < 1e-6: worst = max(worst, d)
+    print(f"{name}: {a:.10g} vs {b:.10g} {'rel ' if rel else ''}diff {d:.2e} {'OK' if d <= tol else 'FAIL'}")
+    assert d <= tol, name
+
+print("== Physical constants (g = 2)")
+gamma = 2 * C.physical_constants["Bohr magneton"][0] / C.h          # Hz per tesla
+print(f"g muB / h = {gamma / 1e9:.3f} GHz per tesla")
+check("field for 8.66 MHz (mT)", 8.66e6 / gamma * 1e3, 0.31, 0.005)
+check("field for 0.1 MHz (microtesla)", 0.1e6 / gamma * 1e6, 3.6, 0.05)
+check("field for 30 MHz (mT)", 30e6 / gamma * 1e3, 1.07, 0.01)
+check("h f / kB at 14 GHz (K)", C.h * 14e9 / C.k, 0.67, 0.005)
+check("frequency at 0.5 T (GHz)", gamma * 0.5 / 1e9, 14.0, 0.05)
+check("h x 10 MHz (neV)", C.h * 10e6 / C.e * 1e9, 41.4, 0.05)
+
+print("== The Hamiltonian, built with Qiskit, against the lab's evolve()")
+# Basis order up-up, up-down, down-up, down-down: up is |0>, and Qiskit's label "AB" is kron(A, B).
+def H(J, dE, dsum=0.0, ddiff=0.0):
+    e1, e2 = (dsum + dE + ddiff) / 2, (dsum - dE - ddiff) / 2
+    op = SparsePauliOp(["XX", "YY", "ZZ", "II", "ZI", "IZ"], [J / 4, J / 4, J / 4, -J / 4, e1 / 2, e2 / 2])
+    return Operator(op).data
+def U(J, dE, t, dsum=0.0, ddiff=0.0): return expm(-2j * np.pi * H(J, dE, dsum, ddiff) * t)
+for args, m in lab["evolve"]:
+    L = np.array(m["re"]).reshape(4, 4) + 1j * np.array(m["im"]).reshape(4, 4)
+    check(f"evolve{tuple(round(a, 3) for a in args)} largest entry difference", float(np.abs(L - U(*args)).max()), 0, 1e-12)
+
+print("== Square root of swap")
+SS = Operator(SwapGate()).power(0.5).data
+u = U(10, 0, 0.025)
+ph = np.vdot(SS.flatten(), u.flatten()); ph /= abs(ph)
+check("U(J=10, dE=0, 25 ns) against Qiskit's SWAP^(1/2), up to a global phase", float(np.abs(u - ph * SS).max()), 0, 1e-12)
+P = lambda J, dE, t: abs(U(J, dE, t)[2, 1]) ** 2
+check("swap probability at 25 ns", P(10, 0, 0.025), 0.5, 1e-12)
+check("swap probability at 50 ns", P(10, 0, 0.05), 1.0, 1e-12)
+for dE, Om, per, mp, inf in lab["swap"]:
+    ts = np.linspace(0, 0.2, 20001)
+    check(f"dE={dE}: largest swap probability over 200 ns (sampled)", max(P(10, dE, t) for t in ts[::20]) if dE < 30 else max(P(10, dE, t) for t in np.linspace(0, 1 / Om, 2001)), mp, 2e-4)
+    f = process_fidelity(Operator(SS), Operator(U(10, dE, 0.025)))
+    check(f"dE={dE}: square-root-of-swap infidelity from Qiskit's process_fidelity", 1 - f, inf, 1e-12)
+
+print("== Controlled-Z: best match to CZ times single-qubit Z rotations, found with SciPy")
+CZ = Operator(CZGate()).data
+def best(u):
+    def neg(x):
+        T = CZ @ np.kron(Operator(RZGate(x[0])).data, Operator(RZGate(x[1])).data)
+        return -abs(np.trace(T.conj().T @ u)) ** 2 / 16
+    starts = [(a, b) for a in np.linspace(0, 2 * np.pi, 9) for b in np.linspace(0, 2 * np.pi, 9)]
+    r = min((minimize(neg, s, method="Nelder-Mead", options={"xatol": 1e-12, "fatol": 1e-15, "maxiter": 4000}) for s in starts), key=lambda r: r.fun)
+    T = CZ @ np.kron(Operator(RZGate(r.x[0])).data, Operator(RZGate(r.x[1])).data)
+    return -r.fun, T
+for r, turns, sw, inf in lab["czRatio"]:
+    f, _ = best(U(1, r, 0.5))
+    check(f"dE/J = {r:.3f}: infidelity", 1 - f, inf, 2e-9)
+    check(f"dE/J = {r:.3f}: swap probability", P(1, r, 0.5), sw, 1e-12)
+for n, dE, t, phase, inf in lab["calib"]:
+    d = np.diag(U(5, dE, t))
+    check(f"n = {n}: dE = J sqrt(4n^2-1)", dE, 5 * np.sqrt(4 * n * n - 1), 1e-12)
+    check(f"n = {n}: conditional phase in turns", (np.angle(d[0] * d[3] / (d[1] * d[2])) / (2 * np.pi)) % 1, 0.5, 1e-12)
+    check(f"n = {n}: off-diagonal (swap) amplitude", abs(U(5, dE, t)[1, 2]), 0, 1e-12)
+c1 = (5 * np.sqrt(3), 0.1); c2 = (5 * np.sqrt(15), 0.1); c3 = (5 * np.sqrt(35), 0.1)
+cases = {"J too large": lambda x: U(5 * (1 + x), c1[0], c1[1]), "pulse too long": lambda x: U(5, c1[0], c1[1] * (1 + x)),
+         "dE n=1": lambda x: U(5, c1[0] * (1 + x), c1[1]), "dE n=2": lambda x: U(5, c2[0] * (1 + x), c2[1]), "dE n=3": lambda x: U(5, c3[0] * (1 + x), c3[1])}
+for k, v in lab["calErr"]:
+    for x, val in zip([0.01, 0.02, 0.05], v):
+        check(f"{k} by {int(100 * x)}%: infidelity", 1 - best(cases[k](x))[0], val, 2e-9)
+
+print("== Quasi-static noise: Gauss-Hermite quadrature with 40 nodes per variable")
+_, Tcz = best(U(5, c1[0], c1[1]))
+check("lab's CZ target and the SciPy one agree", process_fidelity(Operator(Tcz), Operator(np.diag(np.array(lab["cal1"]["T"]["re"]).reshape(4, 4).diagonal() + 1j * np.array(lab["cal1"]["T"]["im"]).reshape(4, 4).diagonal()))), 1.0, 1e-9)
+xg, wg = np.polynomial.hermite_e.hermegauss(40); wg = wg / wg.sum()
+def noisy(T, J, dE, t, s, sJ):
+    F = 0.0
+    for a, wa in zip(xg * s if s else [0], wg if s else [1]):
+        for b, wb in zip(xg * s if s else [0], wg if s else [1]):
+            for c, wc in zip(xg * sJ if sJ else [0], wg if sJ else [1]):
+                F += wa * wb * wc * abs(np.trace(T.conj().T @ U(J * (1 + c), dE, t, a + b, a - b))) ** 2 / 16
+    return 1 - F
+targets = {n: best(U(5, 5 * np.sqrt(4 * n * n - 1), 0.1))[1] for n in (1, 2, 3, 4, 6)}
+for row in lab["noiseTable"]:
+    s = row[0]
+    for n, val in zip((1, 2, 3), row[2:5]):
+        check(f"sigma {s}, CZ n = {n}", noisy(targets[n], 5, 5 * np.sqrt(4 * n * n - 1), 0.1, s, 0), val, 2e-3, rel=True)
+    check(f"sigma {s}, square root of swap", noisy(SS, 10, 0, 0.025, s, 0), row[5], 2e-3, rel=True)
+for n, c in lab["coef"]:
+    check(f"coefficient c for n = {n}", noisy(targets[n], 5, 5 * np.sqrt(4 * n * n - 1), 0.1, 0.05, 0) / (0.005 ** 2), c, 2e-3, rel=True)
+for J, val in lab["Jsweep"]:
+    T = best(U(J, J * np.sqrt(3), 1 / (2 * J)))[1]
+    check(f"J = {J} MHz at sigma 0.1", noisy(T, J, J * np.sqrt(3), 1 / (2 * J), 0.1, 0), val, 2e-3, rel=True)
+for sJ, a, b in lab["jnoise"]:
+    check(f"sigmaJ {sJ}: CZ", noisy(targets[1], 5, c1[0], 0.1, 0, sJ), a, 2e-3, rel=True)
+    check(f"sigmaJ {sJ}: square root of swap", noisy(SS, 10, 0, 0.025, 0, sJ), b, 2e-3, rel=True)
+check("sigma 0.1 and sigmaJ 1% together", noisy(targets[1], 5, c1[0], 0.1, 0.1, 0.01), lab["both"][2], 2e-3, rel=True)
+rng = np.random.default_rng(7)
+d = rng.normal(0, 0.1, (200000, 2))
+fs = np.array([abs(np.trace(targets[1].conj().T @ U(5, c1[0], 0.1, a + b, a - b))) ** 2 / 16 for a, b in d[:20000]])
+mc, se = 1 - fs.mean(), fs.std() / np.sqrt(len(fs))
+print(f"random sampling, 20,000 draws at sigma 0.1: {mc:.4e} +- {se:.1e} against the lab's {lab['noiseTable'][2][2]:.4e}")
+assert abs(mc - lab["noiseTable"][2][2]) < 4 * se
+
+print("== Ramsey and echo: random fields integrated over the run")
+def signal(t, sigma, sg, echo, N=200000, steps=400):
+    r = np.random.default_rng(11)
+    d0, g = r.normal(0, sigma, N), r.normal(0, sg, N)
+    ts = np.linspace(0, t, steps + 1); w = np.full(steps + 1, t / steps); w[0] = w[-1] = t / steps / 2
+    if echo: w = np.where(ts < t / 2, w, -w); w[steps // 2] = 0
+    phase = 2 * np.pi * (d0 * w.sum() + g * (w * ts).sum())
+    s = np.cos(phase)
+    return s.mean(), s.std() / np.sqrt(N)
+for t, *vals in lab["coh"]:
+    if t > 5: continue
+    for (sig, sg, echo), v in zip([(0.1, 0, False), (0.1, 0.005, False), (0, 0.002, True), (0, 0.005, True), (0, 0.02, True)], vals):
+        m, se = signal(t, sig, sg, echo)
+        ok = abs(m - v) <= 4 * se + 1e-4
+        print(f"t={t} {'echo' if echo else 'Ramsey'} sigma={sig} drift={sg}: sampled {m:.4f} +- {se:.4f}, lab {v:.4f} {'OK' if ok else 'FAIL'}"); assert ok
+for g, t in lab["echo1e"]:
+    check(f"echo 1/e time for drift {g}: closed form exp(-(2 pi g (t/2)^2)^2/2)", np.exp(-(2 * np.pi * g * (t / 2) ** 2) ** 2 / 2), np.exp(-1), 1e-12)
+print(f"max abs difference on exact comparisons: {worst:.2e}")
+print("ALL CHECKS PASSED")`;
+
+const CHECK_PY_OUT = `== Physical constants (g = 2)
+g muB / h = 27.992 GHz per tesla
+field for 8.66 MHz (mT): 0.3093686932 vs 0.31 diff 6.31e-04 OK
+field for 0.1 MHz (microtesla): 3.572386758 vs 3.6 diff 2.76e-02 OK
+field for 30 MHz (mT): 1.071716027 vs 1.07 diff 1.72e-03 OK
+h f / kB at 14 GHz (K): 0.6718940303 vs 0.67 diff 1.89e-03 OK
+frequency at 0.5 T (GHz): 13.99624492 vs 14 diff 3.76e-03 OK
+h x 10 MHz (neV): 41.35667697 vs 41.4 diff 4.33e-02 OK
+== The Hamiltonian, built with Qiskit, against the lab's evolve()
+evolve(10, 30, 0.012, 0, 0) largest entry difference: 2.98936698e-16 vs 0 diff 2.99e-16 OK
+evolve(5, 8.66, 0.1, 0.13, -0.07) largest entry difference: 6.557254739e-16 vs 0 diff 6.56e-16 OK
+evolve(3, 2, 0.37, 0.4, 0.25) largest entry difference: 6.661338148e-16 vs 0 diff 6.66e-16 OK
+== Square root of swap
+U(J=10, dE=0, 25 ns) against Qiskit's SWAP^(1/2), up to a global phase: 2.482534153e-16 vs 0 diff 2.48e-16 OK
+swap probability at 25 ns: 0.5 vs 0.5 diff 1.11e-16 OK
+swap probability at 50 ns: 1 vs 1 diff 4.44e-16 OK
+dE=0: largest swap probability over 200 ns (sampled): 1 vs 1 diff 4.44e-16 OK
+dE=0: square-root-of-swap infidelity from Qiskit's process_fidelity: 0 vs 0 diff 0.00e+00 OK
+dE=0.5: largest swap probability over 200 ns (sampled): 0.9975060714 vs 0.9975062344 diff 1.63e-07 OK
+dE=0.5: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.000624826003 vs 0.000624826003 diff 0.00e+00 OK
+dE=1: largest swap probability over 200 ns (sampled): 0.9900967226 vs 0.9900990099 diff 2.29e-06 OK
+dE=1: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.002497217378 vs 0.002497217378 diff 0.00e+00 OK
+dE=2: largest swap probability over 200 ns (sampled): 0.9615376296 vs 0.9615384615 diff 8.32e-07 OK
+dE=2: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.009955562972 vs 0.009955562972 diff 2.22e-16 OK
+dE=5: largest swap probability over 200 ns (sampled): 0.7999987265 vs 0.8 diff 1.27e-06 OK
+dE=5: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.06078718044 vs 0.06078718044 diff 2.22e-16 OK
+dE=10: largest swap probability over 200 ns (sampled): 0.499999464 vs 0.5 diff 5.36e-07 OK
+dE=10: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.2238600737 vs 0.2238600737 diff 0.00e+00 OK
+dE=20: largest swap probability over 200 ns (sampled): 0.1999999886 vs 0.2 diff 1.14e-08 OK
+dE=20: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.6516314664 vs 0.6516314664 diff 0.00e+00 OK
+dE=30: largest swap probability over 200 ns (sampled): 0.1 vs 0.1 diff 5.55e-17 OK
+dE=30: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.9166997808 vs 0.9166997808 diff 1.11e-16 OK
+dE=50: largest swap probability over 200 ns (sampled): 0.03846153846 vs 0.03846153846 diff 2.08e-17 OK
+dE=50: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.9526987503 vs 0.9526987503 diff 1.11e-16 OK
+dE=100: largest swap probability over 200 ns (sampled): 0.009900990099 vs 0.009900990099 diff 5.20e-18 OK
+dE=100: square-root-of-swap infidelity from Qiskit's process_fidelity: 0.7282390539 vs 0.7282390539 diff 7.77e-16 OK
+== Controlled-Z: best match to CZ times single-qubit Z rotations, found with SciPy
+dE/J = 0.500: infidelity: 0.4548825391 vs 0.4548825391 diff 2.22e-16 OK
+dE/J = 0.500: swap probability: 0.7728129695 vs 0.7728129695 diff 2.22e-16 OK
+dE/J = 1.000: infidelity: 0.1657899686 vs 0.1657899686 diff 3.33e-16 OK
+dE/J = 1.000: swap probability: 0.3165638355 vs 0.3165638355 diff 5.55e-17 OK
+dE/J = 1.732: infidelity: 0 vs 0 diff 0.00e+00 OK
+dE/J = 1.732: swap probability: 1.217064263e-31 vs 8.02458275e-32 diff 4.15e-32 OK
+dE/J = 2.000: infidelity: 0.0131752411 vs 0.0131752411 diff 0.00e+00 OK
+dE/J = 2.000: swap probability: 0.02626311219 vs 0.02626311219 diff 3.82e-17 OK
+dE/J = 3.000: infidelity: 0.04739624513 vs 0.04739624513 diff 0.00e+00 OK
+dE/J = 3.000: swap probability: 0.09364185484 vs 0.09364185484 diff 1.39e-16 OK
+dE/J = 3.873: infidelity: -4.440892099e-16 vs 0 diff 4.44e-16 OK
+dE/J = 3.873: swap probability: 0 vs 3.749399457e-33 diff 3.75e-33 OK
+dE/J = 5.000: infidelity: 0.01885903215 vs 0.01885903215 diff 2.22e-16 OK
+dE/J = 5.000: swap probability: 0.03753853586 vs 0.03753853586 diff 3.47e-17 OK
+dE/J = 5.916: infidelity: 0 vs 0 diff 0.00e+00 OK
+dE/J = 5.916: swap probability: 4.493190832e-32 vs 3.749399457e-33 diff 4.12e-32 OK
+dE/J = 11.000: infidelity: 0.004081762274 vs 0.004081762274 diff 7.77e-16 OK
+dE/J = 11.000: swap probability: 0.008155177111 vs 0.008155177111 diff 1.04e-17 OK
+dE/J = 21.000: infidelity: 0.00112996133 vs 0.00112996133 diff 8.88e-16 OK
+dE/J = 21.000: swap probability: 0.002259283893 vs 0.002259283893 diff 1.30e-18 OK
+n = 1: dE = J sqrt(4n^2-1): 8.660254038 vs 8.660254038 diff 0.00e+00 OK
+n = 1: conditional phase in turns: 0.5 vs 0.5 diff 0.00e+00 OK
+n = 1: off-diagonal (swap) amplitude: 3.468351787e-16 vs 0 diff 3.47e-16 OK
+n = 2: dE = J sqrt(4n^2-1): 19.36491673 vs 19.36491673 diff 0.00e+00 OK
+n = 2: conditional phase in turns: 0.5 vs 0.5 diff 0.00e+00 OK
+n = 2: off-diagonal (swap) amplitude: 1.372308574e-16 vs 0 diff 1.37e-16 OK
+n = 3: dE = J sqrt(4n^2-1): 29.58039892 vs 29.58039892 diff 0.00e+00 OK
+n = 3: conditional phase in turns: 0.5 vs 0.5 diff 0.00e+00 OK
+n = 3: off-diagonal (swap) amplitude: 1.90947024e-16 vs 0 diff 1.91e-16 OK
+n = 4: dE = J sqrt(4n^2-1): 39.68626967 vs 39.68626967 diff 0.00e+00 OK
+n = 4: conditional phase in turns: 0.5 vs 0.5 diff 2.22e-16 OK
+n = 4: off-diagonal (swap) amplitude: 1.176802269e-17 vs 0 diff 1.18e-17 OK
+J too large by 1%: infidelity: 6.956806999e-05 vs 6.956806999e-05 diff 3.33e-16 OK
+J too large by 2%: infidelity: 0.0002789530335 vs 0.0002789530335 diff 1.11e-16 OK
+J too large by 5%: infidelity: 0.001755857991 vs 0.001755857991 diff 2.22e-16 OK
+pulse too long by 1%: infidelity: 0.0001850094275 vs 0.0001850094275 diff 2.22e-16 OK
+pulse too long by 2%: infidelity: 0.0007394901144 vs 0.0007394901144 diff 2.22e-16 OK
+pulse too long by 5%: infidelity: 0.004597925247 vs 0.004597925247 diff 4.44e-16 OK
+dE n=1 by 1%: infidelity: 6.85232582e-05 vs 6.85232582e-05 diff 2.22e-16 OK
+dE n=1 by 2%: infidelity: 0.000270564982 vs 0.000270564982 diff 2.22e-16 OK
+dE n=1 by 5%: infidelity: 0.001623548296 vs 0.001623548296 diff 4.44e-16 OK
+dE n=2 by 1%: infidelity: 0.000106370812 vs 0.000106370812 diff 4.44e-16 OK
+dE n=2 by 2%: infidelity: 0.0004165168619 vs 0.0004165168619 diff 4.44e-16 OK
+dE n=2 by 5%: infidelity: 0.002410850916 vs 0.002410850916 diff 2.22e-16 OK
+dE n=3 by 1%: infidelity: 0.0001140910558 vs 0.0001140910558 diff 1.11e-15 OK
+dE n=3 by 2%: infidelity: 0.0004441034681 vs 0.0004441034681 diff 8.88e-16 OK
+dE n=3 by 5%: infidelity: 0.002475294947 vs 0.002475294947 diff 8.88e-16 OK
+== Quasi-static noise: Gauss-Hermite quadrature with 40 nodes per variable
+lab's CZ target and the SciPy one agree: 1 vs 1 diff 0.00e+00 OK
+sigma 0.02, CZ n = 1: 6.908343965e-05 vs 6.908174834e-05 rel diff 2.45e-05 OK
+sigma 0.02, CZ n = 2: 7.648502963e-05 vs 7.648315716e-05 rel diff 2.45e-05 OK
+sigma 0.02, CZ n = 3: 7.785566261e-05 vs 7.785375659e-05 rel diff 2.45e-05 OK
+sigma 0.02, square root of swap: 4.467385677e-06 vs 4.467276267e-06 rel diff 2.45e-05 OK
+sigma 0.05, CZ n = 1: 0.0004316471329 vs 0.0004316365868 rel diff 2.44e-05 OK
+sigma 0.05, CZ n = 2: 0.000477886952 vs 0.0004778752774 rel diff 2.44e-05 OK
+sigma 0.05, CZ n = 3: 0.0004864486386 vs 0.0004864367553 rel diff 2.44e-05 OK
+sigma 0.05, square root of swap: 2.792065441e-05 vs 2.791997069e-05 rel diff 2.45e-05 OK
+sigma 0.1, CZ n = 1: 0.001724813699 vs 0.001724771865 rel diff 2.43e-05 OK
+sigma 0.1, CZ n = 2: 0.001909485888 vs 0.001909439592 rel diff 2.42e-05 OK
+sigma 0.1, CZ n = 3: 0.00194366459 vs 0.001943617472 rel diff 2.42e-05 OK
+sigma 0.1, square root of swap: 0.0001116753884 vs 0.000111672655 rel diff 2.45e-05 OK
+sigma 0.2, CZ n = 1: 0.00687097019 vs 0.006870808336 rel diff 2.36e-05 OK
+sigma 0.2, CZ n = 2: 0.007605085195 vs 0.007604906311 rel diff 2.35e-05 OK
+sigma 0.2, CZ n = 3: 0.007740716973 vs 0.007740535004 rel diff 2.35e-05 OK
+sigma 0.2, square root of swap: 0.0004465859156 vs 0.0004465750047 rel diff 2.44e-05 OK
+sigma 0.5, CZ n = 1: 0.04173699804 vs 0.04173619567 rel diff 1.92e-05 OK
+sigma 0.5, CZ n = 2: 0.04613050139 vs 0.04612962312 rel diff 1.90e-05 OK
+sigma 0.5, CZ n = 3: 0.0469323738 vs 0.0469314836 rel diff 1.90e-05 OK
+sigma 0.5, square root of swap: 0.00278611083 vs 0.002786043625 rel diff 2.41e-05 OK
+coefficient c for n = 1: 17.26588532 vs 17.26546347 rel diff 2.44e-05 OK
+coefficient c for n = 2: 19.11547808 vs 19.1150111 rel diff 2.44e-05 OK
+coefficient c for n = 3: 19.45794554 vs 19.45747021 rel diff 2.44e-05 OK
+coefficient c for n = 4: 19.5778045 vs 19.57732624 rel diff 2.44e-05 OK
+coefficient c for n = 6: 19.66341649 vs 19.66293615 rel diff 2.44e-05 OK
+J = 1 MHz at sigma 0.1: 0.04173699804 vs 0.04173619567 rel diff 1.92e-05 OK
+J = 2 MHz at sigma 0.1: 0.01070292885 vs 0.01070268218 rel diff 2.30e-05 OK
+J = 5 MHz at sigma 0.1: 0.001724813699 vs 0.001724771865 rel diff 2.43e-05 OK
+J = 10 MHz at sigma 0.1: 0.0004316471329 vs 0.0004316365868 rel diff 2.44e-05 OK
+J = 20 MHz at sigma 0.1: 0.0001079395426 vs 0.0001079369006 rel diff 2.45e-05 OK
+sigmaJ 0.001: CZ: 9.252742996e-07 vs 9.25251638e-07 rel diff 2.45e-05 OK
+sigmaJ 0.001: square root of swap: 4.626374208e-07 vs 4.626260904e-07 rel diff 2.45e-05 OK
+sigmaJ 0.01: CZ: 9.251640679e-05 vs 9.251414315e-05 rel diff 2.45e-05 OK
+sigmaJ 0.01: square root of swap: 4.626091697e-05 vs 4.625978454e-05 rel diff 2.45e-05 OK
+sigmaJ 0.05: CZ: 0.00230624319 vs 0.002306188089 rel diff 2.39e-05 OK
+sigmaJ 0.05: square root of swap: 0.001154812484 vs 0.001154784558 rel diff 2.42e-05 OK
+sigma 0.1 and sigmaJ 1% together: 0.001817161466 vs 0.001817117376 rel diff 2.43e-05 OK
+random sampling, 20,000 draws at sigma 0.1: 1.7121e-03 +- 1.2e-05 against the lab's 1.7248e-03
+== Ramsey and echo: random fields integrated over the run
+t=0.5 Ramsey sigma=0.1 drift=0: sampled 0.9519 +- 0.0001, lab 0.9518 OK
+t=0.5 Ramsey sigma=0.1 drift=0.005: sampled 0.9519 +- 0.0001, lab 0.9518 OK
+t=0.5 echo sigma=0 drift=0.002: sampled 1.0000 +- 0.0000, lab 1.0000 OK
+t=0.5 echo sigma=0 drift=0.005: sampled 1.0000 +- 0.0000, lab 1.0000 OK
+t=0.5 echo sigma=0 drift=0.02: sampled 1.0000 +- 0.0000, lab 1.0000 OK
+t=1 Ramsey sigma=0.1 drift=0: sampled 0.8210 +- 0.0005, lab 0.8209 OK
+t=1 Ramsey sigma=0.1 drift=0.005: sampled 0.8209 +- 0.0005, lab 0.8208 OK
+t=1 echo sigma=0 drift=0.002: sampled 1.0000 +- 0.0000, lab 1.0000 OK
+t=1 echo sigma=0 drift=0.005: sampled 1.0000 +- 0.0000, lab 1.0000 OK
+t=1 echo sigma=0 drift=0.02: sampled 0.9995 +- 0.0000, lab 0.9995 OK
+t=2 Ramsey sigma=0.1 drift=0: sampled 0.4541 +- 0.0013, lab 0.4540 OK
+t=2 Ramsey sigma=0.1 drift=0.005: sampled 0.4533 +- 0.0013, lab 0.4531 OK
+t=2 echo sigma=0 drift=0.002: sampled 0.9999 +- 0.0000, lab 0.9999 OK
+t=2 echo sigma=0 drift=0.005: sampled 0.9995 +- 0.0000, lab 0.9995 OK
+t=2 echo sigma=0 drift=0.02: sampled 0.9922 +- 0.0000, lab 0.9921 OK
+t=3 Ramsey sigma=0.1 drift=0: sampled 0.1687 +- 0.0015, lab 0.1692 OK
+t=3 Ramsey sigma=0.1 drift=0.005: sampled 0.1671 +- 0.0015, lab 0.1675 OK
+t=3 echo sigma=0 drift=0.002: sampled 0.9996 +- 0.0000, lab 0.9996 OK
+t=3 echo sigma=0 drift=0.005: sampled 0.9975 +- 0.0000, lab 0.9975 OK
+t=3 echo sigma=0 drift=0.02: sampled 0.9610 +- 0.0001, lab 0.9608 OK
+t=5 Ramsey sigma=0.1 drift=0: sampled 0.0092 +- 0.0016, lab 0.0072 OK
+t=5 Ramsey sigma=0.1 drift=0.005: sampled 0.0082 +- 0.0016, lab 0.0067 OK
+t=5 echo sigma=0 drift=0.002: sampled 0.9969 +- 0.0000, lab 0.9969 OK
+t=5 echo sigma=0 drift=0.005: sampled 0.9810 +- 0.0001, lab 0.9809 OK
+t=5 echo sigma=0 drift=0.02: sampled 0.7359 +- 0.0007, lab 0.7346 OK
+echo 1/e time for drift 0.002: closed form exp(-(2 pi g (t/2)^2)^2/2): 0.3678794412 vs 0.3678794412 diff 1.67e-16 OK
+echo 1/e time for drift 0.005: closed form exp(-(2 pi g (t/2)^2)^2/2): 0.3678794412 vs 0.3678794412 diff 1.11e-16 OK
+echo 1/e time for drift 0.01: closed form exp(-(2 pi g (t/2)^2)^2/2): 0.3678794412 vs 0.3678794412 diff 1.11e-16 OK
+echo 1/e time for drift 0.02: closed form exp(-(2 pi g (t/2)^2)^2/2): 0.3678794412 vs 0.3678794412 diff 1.11e-16 OK
+max abs difference on exact comparisons: 1.11e-15
+ALL CHECKS PASSED`;
+
 export const guides: SpinGuide[] = [
   {
     slug: "what-a-spin-qubit-is",
@@ -141,14 +571,14 @@ export const guides: SpinGuide[] = [
       {
         h: "Worked example: temperature and the Zeeman gap",
         p: [
-          "At a field of 0.5 tesla the qubit frequency is 14 GHz. The temperature that corresponds to this gap is h f / kB = 0.67 K, using the standard constants. For the spin to sit in its lower state with high probability, the sample must be much colder than that. A dilution refrigerator at a few tens of millikelvin satisfies the condition easily. This is this page's arithmetic. Some groups have also reported working at higher temperatures, as I recall, and the Dilution Refrigerator entry in the dictionary explains the usual cooling.",
+          "At a field of 0.5 tesla the qubit frequency is 14 GHz. The temperature that corresponds to this gap is h f / kB = 0.67 K, using the standard constants. For the spin to sit in its lower state with high probability, the sample must be much colder than that. A dilution refrigerator at a few tens of millikelvin satisfies the condition easily. This is this page's arithmetic. Vandersypen and colleagues argue that spin qubits may be operated at 1 to 4 K, where a refrigerator has about a thousand times more cooling power, and the Dilution Refrigerator entry in the dictionary explains the usual cooling.",
           "The same gap shows why the field cannot be chosen freely. A higher field gives a larger splitting and a higher frequency, which makes the control electronics more demanding. A lower field makes the spin harder to read and to keep in its lower state. Real devices pick a compromise.",
         ],
       },
       {
         h: "Why silicon",
         p: [
-          "The surroundings of the electron decide how long its spin lives. In gallium arsenide, every nucleus of both elements has a spin, and the electron spin feels their changing field, which limits its dephasing time to the order of nanoseconds to tens of nanoseconds, as I recall. Silicon is better because the most common isotope, silicon-28, has no nuclear spin. Natural silicon contains about 4.7 percent of silicon-29, which does have one. Growing silicon from purified silicon-28 removes almost all of them. The research page on this site describing the 2022 Delft work notes that the device used isotopically purified silicon-28 for this reason.",
+          "The surroundings of the electron decide how long its spin lives. In gallium arsenide, every nucleus of both elements has a spin, and the electron spin feels their changing field, and Petta and colleagues measured a dephasing time of about 10 nanoseconds in a gallium arsenide double dot, limited by these hyperfine interactions. Silicon is better because the most common isotope, silicon-28, has no nuclear spin. Zwanenburg and colleagues give natural silicon as 92 percent silicon-28 and 3 percent silicon-30, so about 5 percent is silicon-29, which does have one. Growing silicon from purified silicon-28 removes almost all of them. The research page on this site describing the 2022 Delft work notes that the device used isotopically purified silicon-28 for this reason.",
           "Silicon has a second advantage that has little to do with physics. Transistors are made from silicon in huge numbers, and a spin-qubit chip is a modified transistor chip. The site's page on silicon spin qubits describes the hope that quantum chips could be built in existing factories.",
         ],
       },
@@ -164,7 +594,7 @@ export const guides: SpinGuide[] = [
     ],
     tryIt: [
       { label: "Lab: change J and ΔE on the Exchange oscillations tab", href: "/spin-qubit-lab" },
-      { label: "Guide: Exchange and the swap gate", href: "/spin-qubit-lab/exchange-interaction-and-the-swap-gate" },
+      { label: "Guide: Exchange and the swap gate", href: "/spin-qubit-lab#exchange-interaction-and-the-swap-gate" },
       { label: "Dictionary: spin qubit", href: "/dictionary/spin-qubit" },
     ],
     faq: [
@@ -233,7 +663,7 @@ export const guides: SpinGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Exchange oscillations tab, set ΔE = 0 then 30", href: "/spin-qubit-lab" },
-      { label: "Guide: The controlled-Z gate and the gradient", href: "/spin-qubit-lab/the-controlled-z-gate-and-the-gradient" },
+      { label: "Guide: The controlled-Z gate and the gradient", href: "/spin-qubit-lab#the-controlled-z-gate-and-the-gradient" },
       { label: "Dictionary: qubit connectivity", href: "/dictionary/qubit-connectivity" },
     ],
     faq: [
@@ -270,7 +700,7 @@ export const guides: SpinGuide[] = [
         h: "The swap must close: ΔE = J√(4n² − 1)",
         p: [
           "At the end of the pulse, the two-state rotation must have returned to its starting point, or some of |↑↓⟩ has been left in |↓↑⟩. The rotation completes whole turns when Ω t is a whole number n. With t = 1/(2J) this means Ω = 2nJ. Since Ω² = J² + ΔE², the field difference must be ΔE = J√(4n² − 1).",
-          "The smallest solution, n = 1, is ΔE = √3 J = 1.73 J. The next ones are √15 J = 3.87 J for n = 2, √35 J = 5.92 J for n = 3, and √63 J = 7.94 J for n = 4. This is a known kind of condition for a square pulse, and I recall that the paper by Russ and colleagues listed in the sources discusses controlled-phase gates of this kind, but the formula in this page is its own derivation, checked against a SciPy matrix exponential.",
+          "The smallest solution, n = 1, is ΔE = √3 J = 1.73 J. The next ones are √15 J = 3.87 J for n = 2, √35 J = 5.92 J for n = 3, and √63 J = 7.94 J for n = 4. Russ and colleagues, in the sources, analyse this kind of square-pulse gate, which they call a dc controlled-phase gate, and present a synchronization method that avoids spin flips. This exact formula was not found in the part of their paper that was read, so it is this page’s own derivation, checked against Qiskit and SciPy in the checking guide.",
         ],
         formula: ["Ω t = n and J t = 1/2 give Ω = 2 n J", "ΔE = J √(4 n² − 1): 1.73 J, 3.87 J, 5.92 J, 7.94 J, ..."],
       },
@@ -303,7 +733,7 @@ export const guides: SpinGuide[] = [
     tryIt: [
       { label: "Lab: Controlled-Z gate tab, set n = 1, 2 and 3", href: "/spin-qubit-lab" },
       { label: "Lab: Noise tab, compare n = 1 with n = 3", href: "/spin-qubit-lab" },
-      { label: "Guide: Noise and gate error in spin qubits", href: "/spin-qubit-lab/noise-and-gate-error-in-spin-qubits" },
+      { label: "Guide: Noise and gate error in spin qubits", href: "/spin-qubit-lab#noise-and-gate-error-in-spin-qubits" },
     ],
     faq: [
       { q: "Why must the swap close?", a: "Because a leftover swap moves part of the state from |↑↓⟩ to |↓↑⟩. The calibration makes that rotation complete a whole number of turns, so nothing is left over." },
@@ -340,14 +770,14 @@ export const guides: SpinGuide[] = [
         p: [
           "A spread of σ = 0.1 MHz gives T2* = 2.25 µs. At t = 1 µs the signal is exp(−(1/2.25)²) = 0.82, which the lab's Ramsey table gives as 0.8209, and at 2 µs it is 0.454. At 5 µs it is 0.0072, so the qubit has lost nearly all of its phase.",
           "A spread of 0.02 MHz gives T2* = 11.3 µs, and 0.5 MHz gives 0.45 µs. As a field, 0.1 MHz is 3.6 microtesla, so a spread of a few microtesla in the field is enough to limit the qubit to a few microseconds.",
-          "These are this page's arithmetic from the formula. A random-sampling check in Python with 200,000 Gaussian draws gave 0.457 for the signal at 2 µs, against 0.454 from the formula, which is within the sampling error.",
+          "These are this page's arithmetic from the formula. The checking guide simulates 200,000 runs and gets 0.4541 ± 0.0013 for the signal at 2 µs, against 0.4540 from the formula.",
         ],
       },
       {
         h: "Where do the nuclear spins come from?",
         p: [
-          "Natural silicon contains about 4.7 percent of the isotope silicon-29, which has a nuclear spin of one half. The other isotopes, mainly silicon-28, have none. A device made from natural silicon therefore has a nuclear field from the 29Si atoms near each dot. Growing the silicon from material enriched in silicon-28 reduces the number of 29Si atoms by orders of magnitude, and with them the noise. The Delft work described on this site's research page used purified silicon-28 in a silicon-germanium structure.",
-          "In gallium arsenide, every atom has a nuclear spin, and the dephasing time is much shorter. I recall values of the order of 10 nanoseconds from the early experiments, such as that of Petta and colleagues, and silicon values of microseconds to tens of microseconds in purified material. These come from memory, so check them against the papers before using them. The lab does not take them as input.",
+          "About 5 percent of natural silicon is the isotope silicon-29, which has a nuclear spin of one half: Zwanenburg and colleagues give 92 percent silicon-28 and 3 percent silicon-30, which have none. A device made from natural silicon therefore has a nuclear field from the 29Si atoms near each dot. Growing the silicon from material enriched in silicon-28 reduces the number of 29Si atoms by orders of magnitude, and with them the noise. Veldhorst and colleagues used material with 800 parts per million of silicon-29 left. The Delft work described on this site's research page used purified silicon-28 in a silicon-germanium structure.",
+          "In gallium arsenide, every atom has a nuclear spin, and the dephasing time is much shorter. Petta and colleagues measured about 10 nanoseconds in gallium arsenide. In enriched silicon, Yoneda and colleagues report 20 microseconds and Veldhorst and colleagues measured 120 microseconds with 800 parts per million of silicon-29. The lab does not take these as input.",
         ],
       },
       {
@@ -363,13 +793,13 @@ export const guides: SpinGuide[] = [
           "Using the exponential decay exp(−t/T) for static noise. The Gaussian form follows from the model, and a fit to an exponential gives a different time.",
           "Mixing T2* with the time a gate takes. The error of a gate depends on the ratio of the two, as the next guide shows.",
           "Assuming σ is the same for both spins and all runs. The lab does so for simplicity. In a real device the two dots can differ.",
-          "Treating the 4.7 percent as exact for every material. It is the natural abundance of the isotope, and enriched wafers are described by their own residual fractions.",
+          "Treating the natural 5 percent as the figure for every material. Enriched wafers are described by their own residual fractions, such as the 800 parts per million in the experiment of Veldhorst and colleagues.",
         ],
       },
     ],
     tryIt: [
       { label: "Lab: Ramsey and echo tab, move σ and read T2*", href: "/spin-qubit-lab" },
-      { label: "Guide: Ramsey, echo and the limits of the static model", href: "/spin-qubit-lab/ramsey-echo-and-the-limits-of-static-noise" },
+      { label: "Guide: Ramsey, echo and the limits of the static model", href: "/spin-qubit-lab#ramsey-echo-and-the-limits-of-static-noise" },
       { label: "Dictionary: coherence time", href: "/dictionary/coherence-time" },
     ],
     faq: [
@@ -391,7 +821,7 @@ export const guides: SpinGuide[] = [
         h: "From a spread in frequency to a gate error",
         p: [
           "A gate is a pulse of fixed length. If the spin frequencies differ from their nominal values by a random constant amount, the pulse produces the wrong unitary, and the error depends on how far the frequencies move during the pulse. For frequency shifts δ1 and δ2 on the two spins, the phase errors are 2π δ t, so the error scale is σ t, the product of the spread and the pulse length. Because errors in the phase add as squares in the fidelity, the infidelity is proportional to (σ t)².",
-          "The lab averages over the spread on a fixed grid of noise values, and its numbers are verified against random sampling in Python. For the controlled-Z gate at J = 5 MHz and σ = 0.1 MHz, the grid gives an infidelity of 1.72 × 10⁻³. A random-sampling check with 6,000 draws gave 1.70 × 10⁻³ with a sampling error of 0.02 × 10⁻³.",
+          "The lab averages over the spread on a fixed grid of noise values, and its numbers are verified against random sampling in Python. For the controlled-Z gate at J = 5 MHz and σ = 0.1 MHz, the grid gives an infidelity of 1.72 × 10⁻³. In the checking guide, 20,000 random draws give 1.712 × 10⁻³ with a sampling error of 0.012 × 10⁻³, and 40-point quadrature agrees with the grid to two parts in a hundred thousand.",
         ],
       },
       {
@@ -467,7 +897,7 @@ export const guides: SpinGuide[] = [
         h: "A model with drift",
         p: [
           "Real fields do change during a run, so a model with only static noise is too optimistic for the echo. The lab adds the simplest change: a linear drift. The frequency error is δ(t) = δ0 + g t, where δ0 is Gaussian with spread σ, as before, and the drift rate g is Gaussian with spread σg in megahertz per microsecond.",
-          "For the Ramsey experiment the phase is 2π(δ0 t + g t²/2), whose variance gives a signal exp(−(2π)²(σ²t² + σg² t⁴/4)/2). For the echo, the constant part cancels, and the leftover phase is 2π g (t/2)², so the signal is exp(−(2π σg (t/2)²)²/2). The time at which the echo signal drops to 1/e is t = √(4√2/(2π σg)). These formulas are this page's own derivation, and a random-sampling calculation with explicit integration of the field over the run gives 0.9604 for the echo signal at 3 µs and σg = 0.02, against 0.9608 from the formula.",
+          "For the Ramsey experiment the phase is 2π(δ0 t + g t²/2), whose variance gives a signal exp(−(2π)²(σ²t² + σg² t⁴/4)/2). For the echo, the constant part cancels, and the leftover phase is 2π g (t/2)², so the signal is exp(−(2π σg (t/2)²)²/2). The time at which the echo signal drops to 1/e is t = √(4√2/(2π σg)). These formulas are this page's own derivation, and the checking guide’s 200,000 simulated runs, with the field integrated over each run, give 0.9610 ± 0.0001 for the echo signal at 3 µs and σg = 0.02, against 0.9608 from the formula.",
         ],
         formula: ["Ramsey: exp(−(2π)² (σ² t² + σg² t⁴ / 4) / 2)", "Echo: exp(−(2π σg (t/2)²)² / 2)", "echo 1/e time = √(4√2 / (2π σg))"],
       },
@@ -482,8 +912,8 @@ export const guides: SpinGuide[] = [
       {
         h: "Reading the model honestly",
         p: [
-          "A constant spread plus a linear drift is a toy model. It has two parameters and a closed form, which makes it easy to understand. Real noise has a spectrum, and the loss of coherence under an echo depends on that spectrum. I recall that the noise in many spin-qubit devices is dominated by low frequencies, with a spectrum that rises toward low frequency, and that the echo then recovers much of the signal. I also recall that echo times in silicon are reported to be much longer than T2*, in some purified-silicon devices hundreds of microseconds or more. These statements are from memory, and the lab does not predict any such number.",
-          "The echo shows an idea that holds more generally. If noise is slow compared with the pulse sequence, a sequence of flips can cancel it. This is the basis of dynamical decoupling, in which many flips are applied in a row. As I recall, sequences with more pulses can extend the coherence further, for noise with a spectrum that falls at high frequency. The lab has no sequences beyond the single echo.",
+          "A constant spread plus a linear drift is a toy model. It has two parameters and a closed form, which makes it easy to understand. Real noise has a spectrum, and the loss of coherence under an echo depends on that spectrum. Yoneda and colleagues found that the dephasing in their silicon device came from charge noise with a 1/f spectrum over seven decades of frequency, which is noise dominated by low frequencies, the kind an echo partly cancels. Veldhorst and colleagues, in purified silicon, measured T2* = 120 µs and a Hahn echo time of 1.2 ms. The lab does not predict any such number.",
+          "The echo shows an idea that holds more generally. If noise is slow compared with the pulse sequence, a sequence of flips can cancel it. This is the basis of dynamical decoupling, in which many flips are applied in a row. In the experiment of Veldhorst and colleagues, a CPMG sequence of repeated flips extended the coherence time from 1.2 ms with one echo to 28 ms. The lab has no sequences beyond the single echo.",
         ],
       },
       {
@@ -505,7 +935,7 @@ export const guides: SpinGuide[] = [
     ],
     tryIt: [
       { label: "Lab: Ramsey and echo tab, set drift to 0.002 and 0.02", href: "/spin-qubit-lab" },
-      { label: "Guide: Nuclear spins and dephasing", href: "/spin-qubit-lab/nuclear-spins-and-dephasing" },
+      { label: "Guide: Nuclear spins and dephasing", href: "/spin-qubit-lab#nuclear-spins-and-dephasing" },
       { label: "Dictionary: decoherence", href: "/dictionary/decoherence" },
     ],
     faq: [
@@ -526,20 +956,20 @@ export const guides: SpinGuide[] = [
       {
         h: "A processor needs more than a two-qubit gate",
         p: [
-          "The lab simulates one thing, a pair of spins with exchange. A quantum processor also needs a way to rotate each spin alone, a way to read it out, a way to put it in a known state at the start, and a way to do all of this for many qubits at once. DiVincenzo's list of requirements, which has an entry on this site's research section, makes the same point: the two-qubit gate is only one item of five. This guide describes the other items in outline, using what I recall from the literature, and the lab does not simulate any of it.",
+          "The lab simulates one thing, a pair of spins with exchange. A quantum processor also needs a way to rotate each spin alone, a way to read it out, a way to put it in a known state at the start, and a way to do all of this for many qubits at once. DiVincenzo's list of requirements, which has an entry on this site's research section, makes the same point: the two-qubit gate is only one item of five. This guide describes the other items in outline, from the papers in the sources, and the lab does not simulate any of it.",
         ],
       },
       {
         h: "Rotating a single spin",
         p: [
-          "A single-spin rotation is a resonant microwave pulse at the qubit frequency. There are two common ways to apply it, and both are described in the literature as I recall it. In electron spin resonance, an on-chip antenna carries an oscillating current, which makes an oscillating magnetic field at the spin. In electric-dipole spin resonance, an oscillating voltage on a gate shakes the electron back and forth through a field gradient, and the spin sees an oscillating field in its own frame. The gradient comes from a micromagnet near the dots, and it is the same kind of field difference as the ΔE used in the lab's controlled-Z gate.",
+          "A single-spin rotation is a resonant microwave pulse at the qubit frequency. There are two common ways to apply it. In electron spin resonance, an on-chip line carries an oscillating current, which makes an oscillating magnetic field at the spin, as in the experiment of Veldhorst and colleagues. In electric-dipole spin resonance, an oscillating voltage on a gate shakes the electron back and forth through a field gradient, and the spin sees an oscillating field in its own frame. The gradient comes from a micromagnet near the dots, as in the experiment of Pioro-Ladrière and colleagues, who rotated two electrons individually this way, and it is the same kind of field difference as the ΔE used in the lab's controlled-Z gate.",
           "That gives the field difference two jobs. It makes each qubit's frequency distinct, so a pulse at one frequency rotates only one spin, and it enables the controlled-Z gate of the earlier guide. The same difference that makes addressing easy makes a swap harder. In the lab's numbers, a J of 5 MHz calls for a ΔE of 8.7 MHz, so with n = 1 the frequencies of neighbouring qubits differ by less than twice the exchange. A pulse that is short in time has a wide frequency spread, of the order of 1/t, which is 10 MHz for a 100 ns pulse. A fast single-spin rotation can therefore also disturb a neighbour whose frequency is only a few megahertz away. This crosstalk problem is not modelled in the lab.",
         ],
       },
       {
         h: "Reading a spin out",
         p: [
-          "Spin is hard to measure directly, so most schemes convert it to charge first. In one scheme, called Pauli spin blockade, two electrons in a double dot can move between the dots only when their spins are in a certain pairing, and a nearby charge sensor detects whether they moved. In another, an electron is allowed to leave its dot only if its spin has the higher energy, and the sensor detects the electron leaving. Both are described as I recall, and both turn the spin into a charge signal. The Loss and DiVincenzo paper on this site discusses this idea, spin-to-charge conversion, as the way to read out.",
+          "Spin is hard to measure directly, so most schemes convert it to charge first. In one scheme, called Pauli spin blockade, two electrons in a double dot can move between the dots only when their spins are in a certain pairing, and a nearby charge sensor detects whether they moved. In another, an electron is allowed to leave its dot only if its spin has the higher energy, and the sensor detects the electron leaving. Elzerman and colleagues read out a single spin in one shot with the second kind and a quantum point contact as the sensor, and Zwanenburg and colleagues list Pauli spin blockade among the main advances in silicon dots. Both turn the spin into a charge signal. The Loss and DiVincenzo paper on this site discusses this idea, spin-to-charge conversion, as the way to read out.",
           "Readout takes time, because the charge sensor signal is small and must be averaged, and the readout fidelity is a separate error that adds to the gate error. A two-qubit gate fidelity quoted in a paper usually comes from a protocol that separates the errors of state preparation and measurement from those of the gate, for example the gate set tomography used in the Delft work, as this site's research page describes.",
         ],
       },
@@ -555,8 +985,8 @@ export const guides: SpinGuide[] = [
           "The site's page on silicon spin qubits describes the main hope, that a chip made with transistor processes could hold very many qubits, and the main difficulties: uniform devices, short control lines and local control electronics. A few of these can be put in numbers from the lab's own arithmetic.",
         ],
         list: [
-          "Wiring. Each dot needs several gate lines, and the qubits sit at a very low temperature. The dilution refrigerator in the dictionary has limited space and cooling power, and the number of lines to the room-temperature electronics becomes a bottleneck. Putting control electronics on or near the chip is one idea, as I recall, and its heat load is a problem.",
-          "Uniformity. The lab assumes that J and ΔE can be set to chosen values. In a real array each dot has its own offsets from disorder, and each device is tuned separately. Variation in the energy splitting between silicon's valleys is one such source, as I recall.",
+          "Wiring. Each dot needs several gate lines, and the qubits sit at a very low temperature. The dilution refrigerator in the dictionary has limited space and cooling power, and the number of lines to the room-temperature electronics becomes a bottleneck. Vandersypen and colleagues expect that below 100 mK only very simple electronics can sit near the qubits without too much heat, and argue that operating at 1 to 4 K, with about a thousand times more cooling power, would make room for more.",
+          "Uniformity. The lab assumes that J and ΔE can be set to chosen values. In a real array each dot has its own offsets from disorder, and each device is tuned separately. Variation in the energy splitting between silicon's valleys is one such source: Zwanenburg and colleagues describe it as very sensitive to atomic-scale details of the interface, mostly 0.3 to 1.2 meV in silicon inversion layers, with some values much smaller.",
           "Connectivity. Exchange works only between neighbouring dots, so a spin processor has nearest-neighbour connectivity unless there are links. The dictionary entry on qubit connectivity explains the cost of that.",
           "Calibration. Every gate has the sensitivity shown in the guide on the controlled-Z gate. In the lab's model a 1 percent error in J costs 7 × 10⁻⁵ of fidelity in each gate, and an array of a million spins has a very large number of such parameters to tune, so calibration is itself a large task.",
         ],
@@ -564,7 +994,7 @@ export const guides: SpinGuide[] = [
       {
         h: "Limits of this guide",
         list: [
-          "The descriptions of control and readout are qualitative and are written from memory of the literature. They are not simulated, and the details differ between devices.",
+          "The descriptions of control and readout are qualitative summaries of the papers in the sources. They are not simulated, and the details differ between devices.",
           "No claim is made about any company's roadmap. The Diraq and RIKEN hardware pages on this site describe specific systems.",
           "The comparison of the lab's number with a measured fidelity is for orientation only.",
           "The guide does not say that spin qubits are better or worse than other kinds. The comparison guide on this site sets the main approaches side by side.",
@@ -580,7 +1010,7 @@ export const guides: SpinGuide[] = [
       { q: "Do spin qubits need a micromagnet?", a: "Not always. A micromagnet gives a field gradient for electric driving and addressing. Other devices use microwave magnetic fields from an antenna and different ways to make the qubit frequencies distinct." },
       { q: "Why is readout done through charge?", a: "A single spin has a tiny magnetic moment that is hard to detect directly, while a single electron's charge can be sensed by a nearby transistor-like device." },
       { q: "Is 99.65 percent good enough?", a: "It is close to the level the surface code needs in the usual estimates, as the site's research page says. A useful computation needs far more than that, and the error correction guides discuss why." },
-      { q: "Why are spin qubits small?", a: "A dot is tens of nanometres across, as I recall, much smaller than a superconducting circuit. Smaller qubits give a denser chip but make wiring and uniformity harder." },
+      { q: "Why are spin qubits small?", a: "Vandersypen and colleagues describe dots smaller than 100 nm, with a dot-to-dot pitch of about 50 nm, much smaller than a superconducting circuit. Smaller qubits give a denser chip but make wiring and uniformity harder." },
       { q: "Does the lab show crosstalk?", a: "No. It has two spins and no neighbours." },
     ],
     related: ["what-a-spin-qubit-is", "the-controlled-z-gate-and-the-gradient", "reproduce-the-spin-qubit-lab-in-python"],
@@ -600,14 +1030,14 @@ export const guides: SpinGuide[] = [
       },
       {
         h: "The script",
-        code: DEMO,
+        code: [{ title: "spin.py", code: DEMO, note: "Needs NumPy and SciPy. Run as python3 spin.py. The last block takes a few seconds." }],
       },
       {
         h: "Output from one run",
         p: [
-          "This is the output when the script was run for this guide. The random part uses a fixed seed, so a rerun gives the same number on the same library versions.",
+          "This is the output when the script was run for this guide, and a rerun on 20 December 2026 gave the same output. The random part uses a fixed seed, so a rerun gives the same number on the same library versions.",
         ],
-        code: OUT,
+        code: [{ title: "Output", code: OUT }],
       },
       {
         h: "What each part of the script does",
@@ -652,7 +1082,7 @@ export const guides: SpinGuide[] = [
     tryIt: [
       { label: "Lab: compare with the Controlled-Z gate tab", href: "/spin-qubit-lab" },
       { label: "Lab: compare with the Noise and gate error tab", href: "/spin-qubit-lab" },
-      { label: "Guide: The controlled-Z gate and the gradient", href: "/spin-qubit-lab/the-controlled-z-gate-and-the-gradient" },
+      { label: "Guide: The controlled-Z gate and the gradient", href: "/spin-qubit-lab#the-controlled-z-gate-and-the-gradient" },
     ],
     faq: [
       { q: "Do I need SciPy?", a: "Yes, for the matrix exponential. The four-by-four exponential can also be written by hand, as the lab does, which is what the script checks." },
@@ -662,6 +1092,135 @@ export const guides: SpinGuide[] = [
       { q: "Can I use this for a real device?", a: "Not directly. The script covers two ideal spins and static noise, and a device has more levels and more noise." },
     ],
     related: ["the-controlled-z-gate-and-the-gradient", "noise-and-gate-error-in-spin-qubits", "ramsey-echo-and-the-limits-of-static-noise"],
+  },
+  {
+    slug: "check-the-spin-qubit-lab",
+    title: "Checking every number against Qiskit, NumPy and SciPy",
+    summary: "Two scripts, one that runs the lab’s own engine and one that rebuilds the Hamiltonian in Qiskit and recomputes every table with SciPy, NumPy quadrature and random sampling, and what they found.",
+    minutes: 10,
+    sections: [
+      {
+        h: "Why check, and how",
+        p: [
+          "Every number on this page comes from a short TypeScript engine that runs in your browser. It writes the evolution of two exchange-coupled spins in closed form, searches for the controlled-Z gate that best matches each pulse, averages over nuclear noise on a fixed grid, and evaluates the Ramsey and echo signals from formulas. A sign error in the exchange term, a wrong factor in the grid weights or a misplaced factor of two in the echo formula would still give smooth tables. So the numbers were checked in two independent ways, and both scripts are printed here with their output, unedited.",
+          "The first script, check_lab.mjs, compiles the lab’s own engine with the TypeScript compiler and runs it outside the browser. It prints the exchange oscillation, the controlled-Z table for many ratios ΔE/J, the calibrated pulses, the calibration errors and the tolerances they imply, the noise table, the coefficient of the (σ t)² law, the sweep over J, the exchange noise, the Ramsey and echo signals and the echo’s 1/e times. It also records three evolution matrices and the calibrated target gate, and writes everything to lab.json.",
+          "The second script, check_python.py, reads that file and recomputes each number another way. It builds the Hamiltonian from Pauli operators with Qiskit and exponentiates it with SciPy. It compares the square root of swap with Qiskit’s own SWAP gate raised to the power one half, and computes infidelities with Qiskit’s process_fidelity. It finds the best controlled-Z match with SciPy’s optimizer over Qiskit’s CZ and RZ gates, averages the noise with 40-point Gauss-Hermite quadrature from NumPy, samples 20,000 random nuclear fields, and simulates 200,000 Ramsey and echo runs with the field integrated step by step over each run.",
+        ],
+      },
+      {
+        h: "The lab’s engine, run outside the browser",
+        p: [
+          "The script compiles the engine file and imports it as ordinary JavaScript. It calls the same functions that the tabs and tables call. It runs in a few seconds.",
+        ],
+        code: [
+          { title: "check_lab.mjs", code: CHECK_LAB, note: "Run from the root of the site’s code with node check_lab.mjs. It needs the typescript package, which the site already uses." },
+          { title: "Output", code: CHECK_LAB_OUT },
+        ],
+      },
+      {
+        h: "The independent check",
+        p: [
+          "The Python script imports nothing from the lab. It reads the lab’s numbers from lab.json only to compare them, and stops at the first disagreement beyond its tolerance. It needs Qiskit, NumPy and SciPy, and the quadrature and sampling take a few minutes.",
+        ],
+        code: [
+          { title: "check_python.py", code: CHECK_PY, note: "Run as python3 check_python.py lab.json after the first script. The tolerances are written next to each comparison." },
+          { title: "Output", code: CHECK_PY_OUT },
+        ],
+      },
+      {
+        h: "What agreed exactly",
+        list: [
+          "The evolution. The lab’s closed-form matrices equal the SciPy exponential of the Qiskit Hamiltonian to 7 × 10⁻¹⁶, including two cases with nuclear shifts on both spins.",
+          "The square root of swap. A 25 ns pulse at J = 10 MHz equals Qiskit’s SWAP to the power one half, up to a global phase, to 2.5 × 10⁻¹⁶, and every infidelity in the exchange table matches Qiskit’s process_fidelity to 10⁻¹⁵.",
+          "The controlled-Z gate. For every ratio ΔE/J in the table and every calibration error, SciPy’s search over CZ times single-qubit Z rotations finds the same infidelity as the lab to 10⁻¹⁵. At the calibrated points the conditional phase is 0.5 turn and the swap amplitude is below 4 × 10⁻¹⁶.",
+          "The constants. With g = 2, the Bohr magneton and the Planck constant from SciPy give 27.99 GHz per tesla, 0.31 millitesla for 8.66 MHz, 3.57 microtesla for 0.1 MHz, 0.672 K for 14 GHz and 41.4 nanoelectronvolts for 10 MHz.",
+        ],
+      },
+      {
+        h: "What agreed within a small tolerance",
+        p: [
+          "The lab averages the noise on a grid of 15 points per variable, which is fast enough for a browser. Gauss-Hermite quadrature with 40 points gives every noise number, every coefficient and every exchange-noise value to within 2.5 × 10⁻⁵ of the lab’s values, relative. That is far below the last digit printed anywhere on the page.",
+          "Random sampling agrees within its error. With 20,000 random nuclear fields at σ = 0.1 MHz, the controlled-Z infidelity is 1.712 × 10⁻³ ± 0.012 × 10⁻³, against the lab’s 1.725 × 10⁻³. With 200,000 simulated runs, every Ramsey and echo value up to 5 µs is within four sampling errors of the lab’s formula, for example 0.4541 ± 0.0013 against 0.4540 for Ramsey at 2 µs, and 0.9610 ± 0.0001 against 0.9608 for the echo at 3 µs with a drift spread of 0.02.",
+        ],
+      },
+      {
+        h: "What changed as a result",
+        list: [
+          "No number in the tables or in the guides’ arithmetic needed correcting. The lab’s figures for the swap oscillation, the calibration condition, the error coefficients, the noise sweep and the echo times are all reproduced.",
+          "Three sampling results quoted from earlier unrecorded runs now give the recorded runs of the checking script, so that anyone can repeat them.",
+          "The share of silicon-29 in natural silicon is now given as about 5 percent, from the isotope fractions in the review by Zwanenburg and colleagues, instead of a figure that was not from an opened source.",
+          "Statements about devices that had been written from memory now cite the papers in the sources, with the values those papers give.",
+        ],
+        callout: "Qiskit, SciPy and NumPy reproduce every table on this page. The lab’s noise grid differs from 40-point quadrature by about two parts in a hundred thousand.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab: controlled-Z tab, set ΔE to 8.66 MHz at J = 5 MHz", href: "/spin-qubit-lab" },
+      { label: "Guide: The controlled-Z gate and the gradient", href: "/spin-qubit-lab#the-controlled-z-gate-and-the-gradient" },
+    ],
+    faq: [
+      { q: "Why compare with Qiskit’s SWAP gate?", a: "Because it is defined independently of the lab. If the exchange term had the wrong sign or size, the 25 ns pulse would not equal the square root of Qiskit’s gate." },
+      { q: "Why does the CZ check search over Z rotations?", a: "Because a square exchange pulse gives CZ only up to single-qubit Z rotations, which are free to correct in software. The lab searches the same family, and SciPy’s optimizer finds the same best match." },
+      { q: "Is the lab’s 15-point grid accurate enough?", a: "Yes. It agrees with 40-point Gauss-Hermite quadrature to about 2.5 × 10⁻⁵ relative, so the last printed digit is safe." },
+    ],
+    related: ["exchange-interaction-and-the-swap-gate", "noise-and-gate-error-in-spin-qubits", "what-the-sources-say-about-spin-qubits"],
+  },
+  {
+    slug: "what-the-sources-say-about-spin-qubits",
+    title: "What the sources say about spin qubits",
+    summary: "The papers behind this page, which were opened and read: what each one reports, which statement on the page it supports, and what the lab does not reproduce.",
+    minutes: 8,
+    sections: [
+      {
+        h: "How the sources were used",
+        p: [
+          "An earlier version of this page described devices and experiments from memory and said so. For this version each paper was opened, and the list at the foot of the page says how much of each was read: the full text of the experiments by Petta and by Veldhorst and of the perspective by Vandersypen, parts of the review by Zwanenburg and of the theory paper by Russ, and the abstracts of the others. A value is attributed to a paper only where it appears there. The tables are the lab’s own, checked as the previous part describes.",
+        ],
+      },
+      {
+        h: "The proposal and the first experiments",
+        p: [
+          "Loss and DiVincenzo proposed in 1998 a quantum computer in which gates act by gating the tunnel barrier between neighbouring dots, and computed measures of gate quality with a spin master equation. This site’s research page on the paper describes the square root of swap from exchange, the universal set it forms with single-spin rotations, and readout by converting spin to charge.",
+          "Petta and colleagues controlled two-electron spin states in a gallium arsenide double dot by rapid electrical control of the exchange interaction. They measured a dephasing time T2* of about 10 nanoseconds, limited by hyperfine interactions with the host nuclei, and with spin-echo sequences they observed a coherence time exceeding 1 microsecond. Elzerman and colleagues read out a single electron spin in one shot by spin-to-charge conversion, detecting the charge with a quantum point contact, and observed relaxation times up to 0.85 ms at 8 tesla.",
+        ],
+      },
+      {
+        h: "Silicon",
+        p: [
+          "Zwanenburg and colleagues reviewed silicon quantum electronics in 2013. They give natural silicon as 95 percent non-magnetic nuclei, 92 percent silicon-28 and 3 percent silicon-30, so that about 5 percent is silicon-29, and they note that it can be purified to nearly 100 percent zero-spin isotopes. They describe the valley splitting as very sensitive to atomic-scale details of the interface, with measured values in silicon inversion layers mostly between 0.3 and 1.2 meV and some much smaller, and they note that a second valley can lift Pauli spin blockade.",
+          "Veldhorst and colleagues made a gate-addressable qubit in silicon with 800 ppm of residual silicon-29, driven by ESR pulses from an on-chip transmission line and read out in one shot by spin-to-energy conversion. They measured T2* = 120 µs, a Hahn echo time of 1.2 ms and 28 ms with CPMG dynamical decoupling. A year later they reported a two-qubit logic gate in silicon based on exchange, with over 100 two-qubit gates within an 8 µs coherence time.",
+          "Yoneda and colleagues reported single-qubit gate fidelities above 99.9 percent in isotopically enriched silicon, with fast electrical control and a phase coherence time of 20 microseconds. They found that the free-evolution dephasing came from charge noise rather than magnetic noise, with a 1/f spectrum over seven decades of frequency. Pioro-Ladrière and colleagues had shown earlier how to rotate two electrons individually with electric fields, using the non-uniform field of a micron-sized ferromagnet next to a double dot.",
+        ],
+      },
+      {
+        h: "Two-qubit gates and scaling",
+        p: [
+          "Russ and colleagues analyse two-qubit gates from exchange between spins in neighbouring silicon-germanium dots with a field gradient. A square pulse gives what they call a dc controlled-phase gate, and they present a synchronization method that avoids spin flips during the gate. The calibration condition on this page, ΔE = J√(4n² − 1) with J t = 1/2, is this page’s own derivation, which the checking guide confirms with Qiskit. It was not found in the part of their paper that was read.",
+          "Xue and colleagues reported single- and two-qubit gate fidelities all above 99.5 percent in silicon, from gate set tomography, and used the gates to compute molecular ground-state energies. This site’s research page on the paper gives about 99.65 percent for the two-qubit gate and describes the isotopically purified silicon-28.",
+          "Vandersypen and colleagues argue that spin qubits suit large arrays because dots are smaller than 100 nm, with a pitch of about 50 nm, and because they may operate at 1 to 4 kelvin, where a refrigerator has about a thousand times more cooling power than below 100 mK. They expect only very simple electronics to work near the qubits at the lowest temperatures without excessive heat, and they name wiring as a central challenge for every platform.",
+        ],
+      },
+      {
+        h: "What the lab does not reproduce",
+        list: [
+          "Single-spin rotations, readout and initialisation. The lab simulates the two-spin exchange step only.",
+          "Noise with a spectrum. The lab uses static noise and a linear drift, while Yoneda and colleagues report a 1/f spectrum. The echo and decoupling times of real devices are not predicted.",
+          "Valleys, charge states and leakage. The lab has four spin states and nothing else.",
+          "Device numbers. Every value from a device in this guide comes from the paper named, not from the lab.",
+        ],
+        callout: "Twelve sources, all opened: the proposal, two gallium arsenide experiments, a silicon review, five silicon experiments, a theory paper on the controlled-phase gate, and a perspective on scaling.",
+      },
+    ],
+    tryIt: [
+      { label: "Lab: Ramsey and echo tab, compare T2* with the echo time", href: "/spin-qubit-lab" },
+      { label: "Research: Xue and colleagues, 2022", href: "/research/xue-spin-qubits-surface-code-threshold-2022" },
+    ],
+    faq: [
+      { q: "Is the lab’s T2* of 2.25 µs realistic?", a: "It is a chosen default. Petta and colleagues measured about 10 ns in gallium arsenide, Yoneda and colleagues 20 µs and Veldhorst and colleagues 120 µs in enriched silicon." },
+      { q: "Why does silicon need purifying?", a: "Because about 5 percent of natural silicon is silicon-29, which has a nuclear spin. Veldhorst and colleagues used material with 800 ppm left." },
+      { q: "Where does the calibration formula come from?", a: "It is this page’s derivation, confirmed by the checking guide. Russ and colleagues study the same kind of gate with their own synchronization method." },
+    ],
+    related: ["check-the-spin-qubit-lab", "nuclear-spins-and-dephasing", "control-readout-and-scaling-of-spin-qubits"],
   },
 ];
 

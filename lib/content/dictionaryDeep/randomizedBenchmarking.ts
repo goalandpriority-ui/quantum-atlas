@@ -97,8 +97,8 @@ export const randomizedBenchmarking: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
-    { label: "Guide: what randomized benchmarking is", href: "/randomized-benchmarking-lab/what-randomized-benchmarking-is" },
-    { label: "Guide: interleaved RB", href: "/randomized-benchmarking-lab/interleaved-randomized-benchmarking" },
+    { label: "Guide: what randomized benchmarking is", href: "/randomized-benchmarking-lab#what-randomized-benchmarking-is" },
+    { label: "Guide: interleaved RB", href: "/randomized-benchmarking-lab#interleaved-randomized-benchmarking" },
     { label: "Dictionary: gate fidelity", href: "/dictionary/gate-fidelity" },
   ],
   sources: [

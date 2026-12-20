@@ -115,7 +115,7 @@ export const mirrorCircuits: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Randomized Benchmarking Lab", href: "/randomized-benchmarking-lab" },
-    { label: "Coherent and incoherent noise in RB (guide)", href: "/randomized-benchmarking-lab/coherent-and-incoherent-noise-in-rb" },
+    { label: "Coherent and incoherent noise in RB (guide)", href: "/randomized-benchmarking-lab#coherent-and-incoherent-noise-in-rb" },
     { label: "Quantum Volume Lab", href: "/quantum-volume-lab" },
   ],
   sources: [

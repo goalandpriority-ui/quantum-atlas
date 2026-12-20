@@ -4,11 +4,13 @@ import { SwapTable, CzTable, NoiseTable, CoherenceTable } from "@/components/Spi
 import { guides, references, SPIN_REVIEWED } from "@/lib/content/spinGuides";
 import { czCalib, czInfidelity, noisyInfidelity, swapProb, sqrtSwapInfidelity, t2StarFromSigma, echoDrift } from "@/lib/quantum/spin";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Spin Qubit Lab: exchange, the square root of swap, controlled-Z with a field gradient, nuclear noise and echo",
   description:
-    "Explore electron-spin qubits in quantum dots: the exchange coupling and the swap oscillation, the square-root-of-swap gate, a controlled-Z gate calibrated with a magnetic field difference, how nuclear-spin noise sets T2* and gate error, and what a spin echo recovers. Honest about the idealised two-spin model. 8 in-depth guides.",
+    "Explore electron-spin qubits in quantum dots: the exchange coupling and the swap oscillation, the square-root-of-swap gate, a controlled-Z gate calibrated with a magnetic field difference, how nuclear-spin noise sets T2* and gate error, and what a spin echo recovers. Honest about the idealised two-spin model. A ten-part guide on the page, checked against Qiskit, NumPy and SciPy, with twelve opened sources.",
   alternates: { canonical: "/spin-qubit-lab" },
 };
 
@@ -17,13 +19,13 @@ const faq = [
   { q: "How do two spin qubits interact?", a: "Through the exchange coupling. Lowering the barrier between two neighbouring dots lets the electron wave functions overlap, and this couples the spins with a strength J that is switched by a gate voltage." },
   { q: "What is the square root of swap?", a: "A two-qubit gate that, applied twice, swaps the states of two spins. It entangles the spins, and together with single-spin rotations it makes a universal gate set. In the lab it is a pulse with J t = 1/4 and no field difference." },
   { q: "Why does a field difference between the dots matter?", a: "It makes the two opposite-spin states different in energy, so exchange cannot swap them fully. This spoils the swap but allows a controlled-Z gate, and it also gives each qubit its own frequency so that it can be addressed." },
-  { q: "How is the controlled-Z gate calibrated in the lab?", a: "With J t = 1/2 for a conditional phase of one half turn, and a field difference of J√(4n² − 1), so that the swap oscillation completes n whole turns and leaves nothing behind. This is this page's derivation, checked against a SciPy matrix exponential." },
+  { q: "How is the controlled-Z gate calibrated in the lab?", a: "With J t = 1/2 for a conditional phase of one half turn, and a field difference of J√(4n² − 1), so that the swap oscillation completes n whole turns and leaves nothing behind. This is this page's derivation, checked against Qiskit and a SciPy matrix exponential." },
   { q: "What limits the gate fidelity in the lab?", a: "Quasi-static noise. The nuclear field spread σ and the relative spread in J change the pulse. For the controlled-Z gate the infidelity is close to 17 (σ t)² for the smallest calibrated field difference, an observation from the engine." },
   { q: "What is T2*?", a: "The time over which an unknown but constant frequency error makes a free-precession signal decay. For static Gaussian noise with spread σ it is 1/(√2 π σ), so σ = 0.1 MHz gives 2.25 µs." },
   { q: "What does a spin echo do?", a: "It flips the spin halfway through the wait, so that a constant error cancels. In the lab's model of a constant spread plus a drift, only the drift is left, and the echo lasts several times longer than T2*." },
   { q: "Why silicon?", a: "The common isotope silicon-28 has no nuclear spin, so purified silicon has little nuclear noise, and silicon chips are made in large numbers with existing factories. The site's research page on the 2022 Delft work describes a purified-silicon device." },
   { q: "Does the lab simulate a spin-qubit processor?", a: "No. It simulates two ideal spins with exchange, a field difference and simple static noise. It does not model readout, single-spin control, crosstalk, charge noise spectra or many qubits." },
-  { q: "How accurate is the engine?", a: "The evolution matches a SciPy matrix exponential of the full four-by-four Hamiltonian to about 2 × 10⁻¹⁵. The noise averages match random sampling within the sampling error. The model itself is an idealisation." },
+  { q: "How accurate is the engine?", a: "The evolution matches the SciPy exponential of the Hamiltonian built with Qiskit to about 7 × 10⁻¹⁶, every gate infidelity matches Qiskit to 10⁻¹⁵, and the noise averages agree with 40-point quadrature to two parts in a hundred thousand. The model itself is an idealisation." },
   { q: "Can I compare the lab's errors with measured fidelities?", a: "Only for orientation. Measured fidelities include readout, other noise sources and other errors. The site's research page quotes about 99.65 percent for the two-qubit gate in the 2022 Delft paper, and that is a different measure from the lab's process infidelity." },
 ];
 
@@ -113,12 +115,12 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>The two-spin evolution is solved exactly and matches a SciPy matrix exponential of the full four-by-four Hamiltonian to about 2 × 10⁻¹⁵.</li>
+            <li>The two-spin evolution is solved exactly and matches the SciPy exponential of the Hamiltonian built with Qiskit to about 7 × 10⁻¹⁶.</li>
             <li>The conditional phase 2π J t and the calibration ΔE = J√(4n² − 1) are this page's own derivation, verified numerically.</li>
             <li>Noise averages use a fixed grid and agree with random sampling within the sampling error. The error laws, such as about 17 (σ t)² and 0.93 σJ², are observations from the engine and are not derived.</li>
             <li>The echo model is a constant spread plus a linear drift. It is a toy model, checked against explicit integration, and not a model of a device spectrum.</li>
             <li>There is no readout, no single-spin gate, no leakage, no relaxation and no crosstalk.</li>
-            <li>Values for gallium arsenide, purified silicon and echo times in devices are recalled from memory in the guides and are not used by the lab.</li>
+            <li>Values for gallium arsenide, purified silicon and echo times in devices come from the papers in the sources and are not used by the lab.</li>
             <li>No claim is made about the performance of any named device.</li>
           </ul>
         </div>
@@ -143,23 +145,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. All spins are ideal, with square pulses, and the only noise is the quasi-static noise named in each caption.</p>
-        <div className="space-y-6"><SwapTable /><CzTable /><NoiseTable /><CoherenceTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/spin-qubit-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from one electron spin to a two-qubit gate</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first explains what a spin qubit is, the second covers exchange and the swap gate, and the third the controlled-Z gate and its calibration. The fourth covers nuclear spins and dephasing, the fifth how noise becomes gate error, and the sixth Ramsey and echo. The seventh covers control, readout and scaling, the eighth runs a short program, the ninth checks every number against Qiskit, NumPy and SciPy, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/spin-qubit-lab" tables={{ swap: <SwapTable />, cz: <CzTable />, noise: <NoiseTable />, coherence: <CoherenceTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -199,8 +189,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

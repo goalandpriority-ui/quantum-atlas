@@ -91,7 +91,7 @@ export const qccdArchitecture: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Trapped Ion Lab", href: "/trapped-ion-lab" },
-    { label: "Guide: all-to-all connectivity and moving ions", href: "/trapped-ion-lab/all-to-all-connectivity-and-moving-ions" },
+    { label: "Guide: all-to-all connectivity and moving ions", href: "/trapped-ion-lab#all-to-all-connectivity-and-moving-ions" },
     { label: "Hardware: Quantinuum H2", href: "/hardware/quantinuum-h2" },
     { label: "Dictionary: trapped ion qubit", href: "/dictionary/trapped-ion-qubit" },
   ],

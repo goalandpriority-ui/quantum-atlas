@@ -4,27 +4,29 @@ import { SpectrumTable, DispersionTable, PulseTable, BudgetTable } from "@/compo
 import { guides, references, TRANSMON_REVIEWED } from "@/lib/content/transmonGuides";
 import { spectrum, piPulseErrors, idleFidelity, twoPi } from "@/lib/quantum/transmon";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Transmon Qubit Lab: energy levels, charge noise, drive pulses, leakage and decoherence",
   description:
-    "Explore the transmon, the main superconducting qubit: exact energy levels of the Cooper-pair box, exponential suppression of charge noise, a three-level model of a driven pulse with leakage and DRAG, and the trade-off between gate speed and decoherence. Honest about what a single-qubit model cannot show. 8 in-depth guides.",
+    "Explore the transmon, the main superconducting qubit: exact energy levels of the Cooper-pair box, exponential suppression of charge noise, a three-level model of a driven pulse with leakage and DRAG, and the trade-off between gate speed and decoherence. Honest about what a single-qubit model cannot show. A ten-part guide on the page, checked against scqubits, NumPy and SciPy, with eight opened sources.",
   alternates: { canonical: "/transmon-lab" },
 };
 
 const faq = [
   { q: "What is a transmon?", a: "A superconducting circuit made of a Josephson junction and a large shunt capacitor, whose two lowest energy levels are used as a qubit. Its frequency is nearly independent of stray electrical charge because the Josephson energy is much larger than the charging energy." },
   { q: "Why is the ratio of Josephson energy to charging energy so important?", a: "It sets the trade-off at the heart of the design. A large ratio suppresses charge noise exponentially, and also shrinks the anharmonicity relative to the qubit frequency, which makes fast, selective pulses harder." },
-  { q: "What is anharmonicity?", a: "The difference between the frequency of the 1 to 2 transition and the 0 to 1 transition. For a transmon it is close to minus the charging energy, typically a few hundred megahertz in real devices, as I recall." },
+  { q: "What is anharmonicity?", a: "The difference between the frequency of the 1 to 2 transition and the 0 to 1 transition. For a transmon it is close to minus the charging energy, usually 100 to 300 MHz in real devices, according to the engineering guide of Krantz and colleagues." },
   { q: "What is leakage?", a: "Population that leaves the two qubit levels, here into level 2, because a control pulse also drives the 1 to 2 transition a little." },
   { q: "What does DRAG do?", a: "It adds a second pulse quadrature proportional to the derivative of the first. In this lab's three-level model it reduces leakage only for the shortest pulse and about halves the remaining population error at longer pulses. See the driving guide for the numbers." },
   { q: "Does the lab simulate a quantum computer?", a: "No. It models a single transmon: its levels, one pulse, and a simple decoherence estimate. It does not model coupling between qubits, readout, crosstalk or the control electronics." },
-  { q: "How accurate is the engine?", a: "The spectrum matches NumPy's eigenvalue routine, and the pulse populations match SciPy's adaptive integrator to six digits for the pulses tested. The physics model itself is a simplification." },
+  { q: "How accurate is the engine?", a: "The spectrum matches scqubits to 10⁻¹² in units of E_C, and the pulse populations match SciPy’s adaptive integrator to 4 × 10⁻¹¹. The physics model itself is a simplification." },
   { q: "Are the T1 and T2 values real?", a: "They are sliders. The lab does not quote device values. For published device numbers, see the hardware pages and the manufacturers' own documents." },
   { q: "Why can T2 not exceed twice T1?", a: "Because relaxation alone dephases a superposition at half the rate it relaxes the population. Any extra dephasing only shortens T2. The lab caps T2 at 2 T1." },
   { q: "Is a transmon the only superconducting qubit?", a: "No. Others exist, such as fluxonium and cat-qubit designs, and the hardware section lists one of them. The transmon is the most widely used, as far as I know." },
   { q: "Why does the pulse error fall as the pulse gets longer?", a: "A longer pulse has a narrower frequency spectrum, so it overlaps less with the 1 to 2 transition. Decoherence works the other way, so the best gate time balances the two." },
-  { q: "Where do the formulas come from?", a: "The level formulas are standard results from the 2007 transmon paper and from perturbation theory, as I recall. The exact numbers in the tables come from the lab's own diagonalisation and integration." },
+  { q: "Where do the formulas come from?", a: "The dispersion formula is Eq. (5) of the 2007 transmon paper of Koch and colleagues, and the frequency formula is a perturbation-theory result checked against the exact spectrum. The exact numbers in the tables come from the lab's own diagonalisation and integration." },
 ];
 
 const terms: [string, string][] = [
@@ -58,7 +60,7 @@ const checks = [
   "How was it measured, and by which benchmarking method?",
   "When was it measured, given that parameters drift between calibrations?",
   "What are EJ/EC and the anharmonicity, and is the gate time consistent with them?",
-  "Does the claim count two-qubit gates, which dominate the error budget in most designs, as I recall?",
+  "Does the claim count two-qubit gates and readout, which the 2019 Sycamore figures show dominate the error budget?",
 ];
 
 export default function Page() {
@@ -116,11 +118,11 @@ export default function Page() {
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-serif text-xl font-semibold text-ink mb-3">What the lab does and does not do</h2>
           <ul className="list-disc pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">
-            <li>It diagonalises the exact Cooper-pair-box Hamiltonian in a 31-state charge basis. The levels match NumPy's eigenvalue routine.</li>
-            <li>The drive model has three levels in the rotating frame with a Gaussian envelope, and it matches SciPy's integrator to six digits for the pulses tested.</li>
+            <li>It diagonalises the exact Cooper-pair-box Hamiltonian in a 31-state charge basis. The levels match scqubits to 10⁻¹².</li>
+            <li>The drive model has three levels in the rotating frame with a Gaussian envelope, and it matches SciPy’s adaptive integrator to 4 × 10⁻¹¹.</li>
             <li>The decoherence estimate adds a pulse population error to an idle relaxation and dephasing error. It is not an average gate fidelity.</li>
             <li>It does not model two-qubit gates, readout, crosstalk, flux noise in tunable qubits, quasiparticles or control electronics.</li>
-            <li>The large-ratio dispersion formula is cited as I recall from the original paper, and the tables show how far it is from the exact values.</li>
+            <li>The large-ratio dispersion formula is Eq. (5) of Koch and colleagues, and the tables show how far it is from the exact values.</li>
             <li>The two-qubit discussion in the guides is a two-level derivation of the page's own, not a simulation.</li>
             <li>No claim is made about the performance of any named device.</li>
           </ul>
@@ -146,23 +148,11 @@ export default function Page() {
         <ol className="list-decimal pl-5 text-sm text-ink-muted space-y-2 leading-relaxed">{checks.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-2">Reference tables</h2>
-        <p className="text-sm text-ink-muted max-w-3xl mb-3">Computed by the same code as the lab, so they agree with it. The pulse and budget tables use an anharmonicity of 300 MHz.</p>
-        <div className="space-y-6"><SpectrumTable /><DispersionTable /><PulseTable /><BudgetTable /></div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g2) => (
-            <Link key={g2.slug} href={`/transmon-lab/${g2.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g2.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g2.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g2.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: from the Cooper-pair box to a two-qubit gate</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Ten parts, in order. The first explains what a transmon is, the second its Hamiltonian, and the third charge dispersion and anharmonicity. The fourth covers driving and leakage, the fifth coherence and gate speed, and the sixth two-qubit gates. The seventh covers error sources in real devices, the eighth runs a short program, the ninth checks every number against scqubits, NumPy and SciPy, and the tenth says what each source reports. The tables are computed in your browser by the same code as the lab.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/transmon-lab" tables={{ spectrum: <SpectrumTable />, dispersion: <DispersionTable />, pulse: <PulseTable />, budget: <BudgetTable /> }} />
       </section>
 
       <section className="mt-10">
@@ -200,8 +190,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">{references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}</ul>
-        <p className="text-xs text-ink-soft mt-2">Items marked as cited from memory were written from memory of the original works. Check the originals for exact citations and for exact statements.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

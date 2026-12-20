@@ -77,7 +77,7 @@ export const quantumSupremacy: Partial<DictionaryTerm> = {
   ],
   tryIt: [
     { label: "Random Circuit Sampling Lab", href: "/random-circuit-sampling-lab" },
-    { label: "Guide: what supremacy claims do and do not show", href: "/random-circuit-sampling-lab/what-supremacy-claims-do-and-do-not-show" },
+    { label: "Guide: what supremacy claims do and do not show", href: "/random-circuit-sampling-lab#what-supremacy-claims-do-and-do-not-show" },
     { label: "Boson Sampling Lab", href: "/boson-sampling-lab" },
     { label: "Algorithm: quantum supremacy sampling", href: "/algorithms/quantum-supremacy-sampling" },
     { label: "Dictionary: cross-entropy benchmarking", href: "/dictionary/cross-entropy-benchmarking" },

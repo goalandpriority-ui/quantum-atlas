@@ -124,8 +124,8 @@ export const quantumProcessTomography: DictionaryTerm = {
   ],
   tryIt: [
     { label: "Tomography Lab", href: "/tomography-lab" },
-    { label: "Process tomography and readout error (guide)", href: "/tomography-lab/process-tomography-and-readout-error" },
-    { label: "Statistical error and shot noise (guide)", href: "/tomography-lab/statistical-error-and-shot-noise" },
+    { label: "Process tomography and readout error (guide)", href: "/tomography-lab#process-tomography-and-readout-error" },
+    { label: "Statistical error and shot noise (guide)", href: "/tomography-lab#statistical-error-and-shot-noise" },
   ],
   sources: [
     { label: "I. L. Chuang, M. A. Nielsen, “Prescription for experimental determination of the dynamics of a quantum black box”, arXiv:quant-ph/9610001", note: "arXiv abstract page and PDF opened 9 December 2026. Source of the χ-matrix formulation, the N⁴ − N² parameter count, the input-basis method, the Kraus extraction and the one-qubit Λ construction.", href: "https://arxiv.org/abs/quant-ph/9610001" },
