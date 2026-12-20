@@ -1,22 +1,24 @@
 import Link from "next/link";
 import ConverterLab from "@/components/ConverterLab";
-import { CheatTable, OrderTable } from "@/components/ConverterTables";
+import { CheatTable, OrderTable, ExamplesTable, AnglesTable, BellQiskit, BellCirq, BellPennylane, BellQasm3 } from "@/components/ConverterTables";
 import { guides, references, CONVERTER_REVIEWED } from "@/lib/content/converterGuides";
 import { examples } from "@/lib/content/circuitLibrary";
 import { exportCircuit, bitOrder } from "@/lib/quantum/convert";
 import { SITE_URL, SITE_NAME } from "@/lib/siteInfo";
+import { LabGuideContents, InlineLabGuides } from "@/components/labs/InlineLabGuides";
+import { ReferenceList } from "@/components/guide/GuideBlocks";
 
 export const metadata = {
   title: "Quantum Circuit Converter: Qiskit, Cirq, PennyLane and OpenQASM",
   description:
-    "Convert a quantum circuit between Qiskit, Cirq, PennyLane, OpenQASM 2.0 and OpenQASM 3.0. Start from 13 examples or your Circuit Builder circuit, paste QASM or Qiskit code to read it back, and see the gate and bit-order cheat sheets. With 8 in-depth guides.",
+    "Convert a quantum circuit between Qiskit, Cirq, PennyLane, OpenQASM 2.0 and OpenQASM 3.0. Start from 13 examples or your Circuit Builder circuit, paste QASM or Qiskit code to read it back, and see the gate and bit-order cheat sheets. A twelve-part guide on the page, with every export run in Qiskit, Cirq and PennyLane, and six opened sources.",
   alternates: { canonical: "/quantum-circuit-converter" },
 };
 
 const faq = [
   { q: "What does the converter do?", a: "It writes the same circuit as code for Qiskit, Cirq, PennyLane, OpenQASM 2.0 and OpenQASM 3.0, and reads OpenQASM 2.0 or simple Qiskit code back into a circuit with exact outcome chances." },
   { q: "Does it run Qiskit, Cirq or PennyLane in the browser?", a: "No. It generates text. You run the code in your own installation of the library." },
-  { q: "Has the generated code been tested?", a: "The OpenQASM 2.0 and Qiskit output was read back by the importer and matched the original probabilities for all 13 example circuits. The Cirq, PennyLane and OpenQASM 3.0 code was written from the tools’ documented gate names and was not executed here, so check it against the version you install." },
+  { q: "Has the generated code been tested?", a: "Yes. For this version, all five exports of 33 circuits, the 13 examples and 20 random circuits that use every gate, were run in Qiskit 2.6, Cirq 1.8, PennyLane 0.45 and Qiskit’s OpenQASM 2.0 and 3.0 readers. Every one gives the converter’s outcome chances and final state. The run found one bug, a missing swap definition in OpenQASM 2.0, which is now fixed. The guide on the page shows the scripts and their output." },
   { q: "Why do my Qiskit results look reversed?", a: "Qiskit writes qubit 0 on the right of a bit string, while this site, Cirq and PennyLane write it on the left. Reverse the string." },
   { q: "Which gates are supported?", a: "H, X, Y, Z, S, S†, T, T†, RX, RY, RZ, CNOT, CZ, controlled phase, SWAP and Toffoli, plus measurement." },
   { q: "How many qubits can I convert?", a: "Up to 5 qubits and 16 columns, the same limits as the Circuit Builder." },
@@ -95,17 +97,11 @@ export default function Page() {
         <OrderTable />
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-xl font-semibold text-ink mb-4">Eight guides</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {guides.map((g) => (
-            <Link key={g.slug} href={`/quantum-circuit-converter/${g.slug}`} className="rounded-xl border border-line bg-surface p-4 hover:border-quantum">
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <p className="text-xs text-ink-soft mt-1">{g.minutes} min read</p>
-              <p className="text-xs text-ink-muted mt-2">{g.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <section id="guide" className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink mb-2">The guide: converting circuits between frameworks, and checking the result</h2>
+        <p className="text-sm text-ink-muted max-w-3xl mb-4 leading-relaxed">Twelve parts, in order. The first explains why conversion is needed, the second the bit-order difference that mirrors results, the third how gates and angles are named, and the fourth the two OpenQASM versions. The fifth converts a Bell circuit line by line, the sixth covers measurement and simulation, the seventh how to check a conversion, and the eighth the step to real hardware. The ninth shows what each library prints, the tenth works through the quantum Fourier transform, the eleventh runs every conversion in the real libraries, and the twelfth says what each source reports. The tables and code are produced in your browser by the same functions as the converter.</p>
+        <LabGuideContents guides={guides} />
+        <InlineLabGuides guides={guides} labPath="/quantum-circuit-converter" tables={{ cheat: <CheatTable />, order: <OrderTable />, examples: <ExamplesTable />, angles: <AnglesTable />, bellqiskit: <BellQiskit />, bellcirq: <BellCirq />, bellpennylane: <BellPennylane />, bellqasm3: <BellQasm3 /> }} />
       </section>
 
       <section className="mt-10">
@@ -145,10 +141,7 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink mb-3">Sources and further reading</h2>
-        <ul className="space-y-2 text-sm text-ink-muted">
-          {references.map((r) => <li key={r.label}>{r.href ? <Link href={r.href} className="text-quantum hover:underline">{r.label}</Link> : r.label}. {r.note}</li>)}
-        </ul>
-        <p className="text-xs text-ink-soft mt-2">References were written from memory of the original works. Check the originals for exact citations.</p>
+        <ReferenceList refs={references} />
       </section>
     </div>
   );

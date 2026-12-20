@@ -283,7 +283,10 @@ const QASM_NAME: Record<GateId, string> = {
 
 export function toQasm(circ: Circuit): string {
   const meas = measuredQubits(circ);
-  const lines = ["OPENQASM 2.0;", 'include "qelib1.inc";', `qreg q[${circ.n}];`, `creg c[${meas.length}];`];
+  const lines = ["OPENQASM 2.0;", 'include "qelib1.inc";'];
+  // qelib1.inc has no swap gate, so define it when the circuit uses one
+  if (circ.cols.some((col) => col.some((o) => o.id === "SWAP"))) lines.push("gate swap a, b { cx a, b; cx b, a; cx a, b; }");
+  lines.push(`qreg q[${circ.n}];`, `creg c[${meas.length}];`);
   circ.init.forEach((v, q) => { if (v && q < circ.n) lines.push(`x q[${q}];`); });
   for (const col of circ.cols) {
     for (const op of col) {

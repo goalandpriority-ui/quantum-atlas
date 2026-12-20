@@ -9,7 +9,6 @@ import { researchPapers } from "@/lib/content/research";
 import { learningLevels } from "@/lib/content/learning";
 import { courses } from "@/lib/content/courses";
 import { people } from "@/lib/content/people";
-import { guides as converterGuides } from "@/lib/content/converterGuides";
 import { mythTopics } from "@/lib/content/myths";
 import { futureTopics } from "@/lib/content/future";
 import { calculators } from "@/lib/content/calculators";
@@ -22,11 +21,9 @@ import { programmes } from "@/lib/content/programmes";
 import { institutions } from "@/lib/content/institutions";
 
 import { allLabs } from "@/lib/content/labsRegistry";
-import { guides as lab_converterGuides } from "@/lib/content/converterGuides";
 
 // Guide pages for every lab in the registry. A new lab with guides needs one line here.
 const labGuideSlugs: Record<string, { slug: string }[]> = {
-  "/quantum-circuit-converter": lab_converterGuides,
 };
 
 const BASE_URL = "https://quantumatlas.in";
@@ -179,13 +176,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const converterPages = converterGuides.map((g) => ({
-    url: `${BASE_URL}/quantum-circuit-converter/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
   const peoplePages = people.map((p) => ({
     url: `${BASE_URL}/people/${p.slug}`,
     lastModified: now,
@@ -308,7 +298,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...learnPages,
     ...coursePages,
     ...peoplePages,
-    ...converterPages,
     ...labPages,
     ...labGuidePages,
   ];
