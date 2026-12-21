@@ -132,6 +132,23 @@ import { quantumMonteCarloSpeedupsLesson } from "./lessons/quantum-monte-carlo-s
 import { linearCombinationOfUnitariesLesson } from "./lessons/linear-combination-of-unitaries";
 import { qubitizationLesson } from "./lessons/qubitization-and-hamiltonian-simulation";
 import { quantumSingularValueTransformationLesson } from "./lessons/quantum-singular-value-transformation";
+import { superconductingQubitsLesson } from "./lessons/superconducting-qubits";
+import { theTransmonQubitLesson } from "./lessons/the-transmon-qubit";
+import { trappedIonQubitsLesson } from "./lessons/trapped-ion-qubits";
+import { neutralAtomQubitsLesson } from "./lessons/neutral-atom-qubits";
+import { photonicQubitsLesson } from "./lessons/photonic-qubits";
+import { spinQubitsInSiliconLesson } from "./lessons/spin-qubits-in-silicon";
+import { nvCentresAndOtherDefectQubitsLesson } from "./lessons/nv-centres-and-other-defect-qubits";
+import { topologicalQubitsClaimsAndStatusLesson } from "./lessons/topological-qubits-claims-and-status";
+import { cryogenicsAndDilutionRefrigeratorsLesson } from "./lessons/cryogenics-and-dilution-refrigerators";
+import { controlElectronicsForQubitsLesson } from "./lessons/control-electronics-for-qubits";
+import { t1T2AndDecoherenceLesson } from "./lessons/t1-t2-and-decoherence";
+import { gateFidelityAndBenchmarkingLesson } from "./lessons/gate-fidelity-and-benchmarking";
+import { readoutAndMeasurementErrorsLesson } from "./lessons/readout-and-measurement-errors";
+import { theStabilizerFormalismLesson } from "./lessons/the-stabilizer-formalism";
+import { repetitionCodeAndSteaneCodeLesson } from "./lessons/repetition-code-and-steane-code";
+import { theSurfaceCodeLesson } from "./lessons/the-surface-code";
+import { magicStatesAndDecodersLesson } from "./lessons/magic-states-and-decoders";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -267,6 +284,23 @@ export const lessons: Record<string, Lesson> = {
   "linear-combination-of-unitaries": linearCombinationOfUnitariesLesson,
   "qubitization-and-hamiltonian-simulation": qubitizationLesson,
   "quantum-singular-value-transformation": quantumSingularValueTransformationLesson,
+  "superconducting-qubits": superconductingQubitsLesson,
+  "the-transmon-qubit": theTransmonQubitLesson,
+  "trapped-ion-qubits": trappedIonQubitsLesson,
+  "neutral-atom-qubits": neutralAtomQubitsLesson,
+  "photonic-qubits": photonicQubitsLesson,
+  "spin-qubits-in-silicon": spinQubitsInSiliconLesson,
+  "nv-centres-and-other-defect-qubits": nvCentresAndOtherDefectQubitsLesson,
+  "topological-qubits-claims-and-status": topologicalQubitsClaimsAndStatusLesson,
+  "cryogenics-and-dilution-refrigerators": cryogenicsAndDilutionRefrigeratorsLesson,
+  "control-electronics-for-qubits": controlElectronicsForQubitsLesson,
+  "t1-t2-and-decoherence": t1T2AndDecoherenceLesson,
+  "gate-fidelity-and-benchmarking": gateFidelityAndBenchmarkingLesson,
+  "readout-and-measurement-errors": readoutAndMeasurementErrorsLesson,
+  "the-stabilizer-formalism": theStabilizerFormalismLesson,
+  "repetition-code-and-steane-code": repetitionCodeAndSteaneCodeLesson,
+  "the-surface-code": theSurfaceCodeLesson,
+  "magic-states-and-decoders": magicStatesAndDecodersLesson,
 };
 
 function clip(text: string, max = 155): string {
