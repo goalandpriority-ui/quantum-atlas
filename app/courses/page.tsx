@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { courses, type Course } from "@/lib/content/courses";
-import { getCourseExtra, mathLabels, REVIEW_DATE, type CourseExtra } from "@/lib/content/courseExtras";
+import { getCourseExtra, mathLabels, type CourseExtra } from "@/lib/content/courseExtras";
+import { COURSES_CHECKED } from "@/lib/content/courseGuides";
+import CoursesGuide from "@/components/CoursesGuide";
 
 type Opt = { key: string; label: string };
 
@@ -150,13 +152,14 @@ export default function CoursesPage() {
       <h1 className="font-serif text-3xl md:text-4xl font-semibold text-ink mb-3">Quantum Courses</h1>
       <p className="text-ink-muted max-w-2xl mb-3">
         An independent guide to {courses.length} quantum computing courses from universities, vendors and
-        learning platforms. Every course page has our honest review, who it suits, who should skip it, a
-        prerequisite check you can take in two minutes, and free practice material on this site.
+        learning platforms. Every course page says what the course&apos;s own page shows, what it covers unit by
+        unit, a study plan, who it suits, a two-minute prerequisite check, and the QuantumAtlas lessons and
+        labs to take alongside it.
       </p>
       <p className="text-sm text-ink-soft max-w-2xl mb-8">
-        We do not receive payment from any course provider. Prices, regional availability, financial aid and
-        certificates change, so confirm on the provider&apos;s own site. Entries marked &quot;Check before
-        enrolling&quot; could not be fully confirmed at our {REVIEW_DATE} review. Last reviewed: {REVIEW_DATE}.
+        We do not receive payment from any course provider. Every course was checked against its own page on{" "}
+        {COURSES_CHECKED}. Prices, dates, financial aid and certificates change, so confirm on the provider&apos;s
+        site before you pay.
       </p>
 
       <Link
@@ -195,7 +198,7 @@ export default function CoursesPage() {
               onChange={(e) => setVerifiedOnly(e.target.checked)}
               className="h-4 w-4 accent-[#3454d1]"
             />
-            <span className="text-sm text-ink-muted">Only courses we confirmed</span>
+            <span className="text-sm text-ink-muted">Only courses we could check</span>
           </label>
         </div>
         <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -236,7 +239,7 @@ export default function CoursesPage() {
                     x.status === "confirmed" ? "text-quantum bg-quantum-50" : "text-collapse bg-collapse-50"
                   }`}
                 >
-                  {x.status === "confirmed" ? "Verified" : "Check before enrolling"}
+                  {x.status === "confirmed" ? "Checked" : "Could not be checked"}
                 </span>
               )}
             </div>
@@ -260,33 +263,7 @@ export default function CoursesPage() {
         </div>
       )}
 
-      <section className="prose-quantum max-w-2xl">
-        <h2>How to choose a quantum course</h2>
-        <p>
-          Start with your maths, not the course title. Quantum computing rests on linear algebra and complex
-          numbers, and the biggest reason people drop out is a mismatch between the course and their
-          background. Each course page includes a short prerequisite check that points you to free lessons on
-          this site if you have a gap.
-        </p>
-        <p>
-          If you are new, begin with a free, code-first course, build a few circuits, and only then move to a
-          rigorous university course. If you already know linear algebra, a university course will teach you
-          the theory properly and a vendor course will teach you the tools.
-        </p>
-        <h2>For learners in any country</h2>
-        <p>
-          Most courses here are taught online in English and can be started from anywhere. Availability,
-          pricing in your currency, financial aid and certificate recognition vary by country and change over
-          time, so check the provider&apos;s page before you pay. Free options (open course materials and free
-          textbooks) are marked, and many paid platforms let you audit or preview content before committing.
-        </p>
-        <h2>How we review</h2>
-        <p>
-          We read the provider&apos;s own course page, note what it actually offers, and write our opinion
-          independently. When we cannot confirm a detail, we say so and mark the course instead of guessing.
-          Corrections are welcome through our contact page.
-        </p>
-      </section>
+      <CoursesGuide />
     </div>
   );
 }

@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const c = getCourseBySlug(params.slug);
   if (!c) return {};
   return {
-    title: `${c.title} (${c.provider}): Honest Review`,
+    title: `${c.title} (${c.provider}): What It Covers, Cost and How to Study It`,
     description: c.description.slice(0, 155),
   };
 }
