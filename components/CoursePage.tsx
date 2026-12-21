@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Course, courses } from "@/lib/content/courses";
 import { getCourseExtra, mathLabels } from "@/lib/content/courseExtras";
+import { getCourseGuide, COURSES_CHECKED } from "@/lib/content/courseGuides";
 import CoursePrereqCheck from "@/components/CoursePrereqCheck";
 
 const levelStyles: Record<string, string> = {
@@ -26,6 +27,8 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 export default function CoursePage({ course }: { course: Course }) {
   const extra = getCourseExtra(course.slug);
+  const guide = getCourseGuide(course.slug);
+  const prepare = [...(guide?.prepare ?? []), ...(extra?.practice ?? [])].filter((x, i, a) => a.findIndex((y) => y.href === x.href) === i);
 
   const related = courses
     .filter((c) => c.slug !== course.slug)
@@ -72,7 +75,7 @@ export default function CoursePage({ course }: { course: Course }) {
         <Link href="/courses" className="hover:underline">
           Courses
         </Link>{" "}
-        · Our review
+        · Course guide
       </p>
       <h1 className="font-serif text-4xl md:text-5xl font-semibold text-ink mb-3">{course.title}</h1>
       <p className="text-lg text-quantum font-medium mb-6">{course.provider}</p>
@@ -86,7 +89,7 @@ export default function CoursePage({ course }: { course: Course }) {
               extra.status === "confirmed" ? "border-emerald-500/50 text-emerald-600 dark:text-emerald-300" : "border-amber-500/50 text-amber-600 dark:text-amber-300"
             }`}
           >
-            {extra.status === "confirmed" ? "Verified listing" : "Check before enrolling"}
+            {extra.status === "confirmed" ? `Checked ${COURSES_CHECKED}` : "Could not be checked"}
           </span>
         )}
       </div>
@@ -97,7 +100,7 @@ export default function CoursePage({ course }: { course: Course }) {
             extra.status === "confirmed" ? "border-emerald-500/60" : "border-amber-500/60"
           }`}
         >
-          <p className="font-semibold text-ink mb-1">Last reviewed {extra.lastReviewed}</p>
+          <p className="font-semibold text-ink mb-1">Checked {extra.lastReviewed}</p>
           {extra.statusNote}
         </div>
       )}
@@ -131,9 +134,27 @@ export default function CoursePage({ course }: { course: Course }) {
           <strong>Prerequisites listed:</strong> {course.prerequisites}
         </p>
 
+        {guide &&
+          guide.sections.map((sec) => (
+            <section key={sec.h}>
+              <h2>{sec.h}</h2>
+              {sec.p?.map((x) => (
+                <p key={x.slice(0, 40)}>{x}</p>
+              ))}
+              {sec.list && (
+                <ul>
+                  {sec.list.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+
         {extra && (
           <>
-            <h2>Our verdict</h2>
+            <h2>Our take</h2>
+            <p className="text-sm text-ink-soft">Based on the course&apos;s own page and materials, not on completing it for a grade.</p>
             <p>{extra.verdict}</p>
 
             <h2>Who it is for</h2>
@@ -179,9 +200,9 @@ export default function CoursePage({ course }: { course: Course }) {
             <h2>Are you ready for it?</h2>
             <CoursePrereqCheck courseTitle={course.title} needs={{ math: extra.mathReq, programming: extra.progReq, quantum: extra.quantumReq }} />
 
-            <h2>Practice alongside it on QuantumAtlas</h2>
+            <h2>Prepare and practise on QuantumAtlas</h2>
             <ul>
-              {extra.practice.map((p) => (
+              {prepare.map((p) => (
                 <li key={p.href}>
                   <Link href={p.href} className="text-quantum hover:underline">
                     {p.label}
@@ -189,6 +210,31 @@ export default function CoursePage({ course }: { course: Course }) {
                 </li>
               ))}
             </ul>
+
+            {guide && (
+              <>
+                <h2>How we checked this course</h2>
+                <p>
+                  On {COURSES_CHECKED} we read the{" "}
+                  <a href={guide.checked.url} target="_blank" rel="noopener noreferrer" className="text-quantum hover:underline">
+                    {guide.checked.label}
+                  </a>
+                  . This is what it showed:
+                </p>
+                <ul>
+                  {guide.checked.found.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <p>What we could not confirm:</p>
+                <ul>
+                  {guide.checked.notFound.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <p>Everything else on this page, including the time estimates, study plans and our take, is our own advice.</p>
+              </>
+            )}
 
             <h2>Frequently asked questions</h2>
             {extra.faq.map((f) => (
@@ -207,7 +253,7 @@ export default function CoursePage({ course }: { course: Course }) {
             rel="noopener noreferrer"
             className="inline-block rounded-lg bg-quantum px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
           >
-            Open the course on {course.provider} →
+            Open the official page →
           </a>
           <p className="text-xs text-ink-soft mt-2">
             External site. Prices, dates, and availability are set by the provider and can change. We do not receive payment for these links.

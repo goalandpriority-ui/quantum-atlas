@@ -3,6 +3,12 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // Dec 2026 course check: three course pages described courses that were
+      // wrong or no longer listed, and now describe the right ones.
+      { source: "/courses/harvard-quantum-mechanics-applications", destination: "/courses/berkeley-quantum-mechanics-and-quantum-computation", permanent: true },
+      { source: "/courses/ibm-qiskit-textbook", destination: "/courses/ibm-use-a-quantum-computer-today", permanent: true },
+      { source: "/courses/coursera-quantum-computing", destination: "/courses/fractal-quantum-computing-for-everyone", permanent: true },
+      { source: "/courses/stanford-quantum-computer-science", destination: "/courses", permanent: true },
       // Dec 2026: the short one-gate and one-example pages were merged into
       // single full pages (each item keeps an #anchor there).
       { source: "/circuit-builder/gates/:slug", destination: "/circuit-builder/gates", permanent: true },

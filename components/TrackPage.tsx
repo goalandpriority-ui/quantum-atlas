@@ -269,7 +269,7 @@ export default function TrackPage({ track }: { track: CountryTrack }) {
             ))}
           </div>
           <p className="text-sm text-ink-soft mt-3">
-            Each course page has our honest review and a prerequisite check. <Link href="/courses" className="text-quantum hover:underline">See all courses</Link>.
+            Each course page shows what the course&apos;s own page says, a study plan and a prerequisite check. <Link href="/courses" className="text-quantum hover:underline">See all courses</Link>.
           </p>
         </section>
       )}

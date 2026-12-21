@@ -790,7 +790,7 @@ export const tracks: CountryTrack[] = [
       "Assuming a quantum master's guarantees a job. Employers hire for skills and evidence, not degree names.",
       "Citing the reauthorization bill as law without checking its current status.",
     ],
-    courseSlugs: ["ibm-basics-of-quantum-information", "uchicagox-intro-quantum-computing", "aws-braket-learning-plan", "quantum-country", "mit-quantum-information-science", "stanford-quantum-computer-science"],
+    courseSlugs: ["ibm-basics-of-quantum-information", "uchicagox-intro-quantum-computing", "aws-braket-learning-plan", "quantum-country", "mit-quantum-information-science"],
     faq: [
       { q: "What is the National Quantum Initiative?", a: "A federal programme created by the National Quantum Initiative Act of 2018 to coordinate quantum research and development across agencies such as NSF, DOE, NIST and NASA. A reauthorization is moving through Congress, so check the current status." },
       { q: "Which US centers are funded by DOE?", a: "Five National QIS Research Centers: C2QA (Brookhaven), SQMS (Fermilab), Q-NEXT (Argonne), the Quantum Systems Accelerator (Lawrence Berkeley) and the Quantum Science Center (Oak Ridge). DOE announced $625 million to renew them in November 2025." },
