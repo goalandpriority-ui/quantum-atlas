@@ -1,287 +1,303 @@
 import type { Lesson } from "../lessonTypes";
-import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
-import { C } from "../circuits";
+import { p, h3, ul, example, callout, table, check, circuit, g } from "../lessonBuild";
+
+// Message angle for the teleportation widget: RY(2π/3)|0⟩ has P(1) = sin²(π/3) = 0.75.
+const TELE = (2 * Math.PI) / 3;
 
 export const practiceLesson: Lesson = {
   slug: "practice-problem-set",
   level: 7,
   levelTitle: "Capstone Topics",
   title: "Practice Problem Set",
-  seoTitle: "Quantum Computing Practice Problems with Worked Solutions: Qubits, Gates, Entanglement, Grover, Shor, Error Correction and Cryptography",
+  seoTitle: "Quantum Computing Capstone Practice Problems: Teleportation, Entanglement Swapping, Fibre Loss, Surface-Code Numbers, ML-KEM Key Sizes, Shor Resource Estimates and Stabilizer Simulation, with Worked Solutions",
   description:
-    "Thirty-six quantum computing practice problems with worked solutions, grouped by topic: qubits and measurement, gates and circuits, entanglement, algorithms, error correction, hardware and networking, and cryptography. Every numerical answer was computed and checked with numpy.",
+    "A mixed, cross-level capstone problem set: thirty-two problems that each need two or more parts of the course at once, from teleportation through noisy Werner pairs and entanglement swapping to fibre and satellite links, the quantum Hamming bound and Google’s surface-code figures, ML-KEM sizes from FIPS 203, the Gidney–Ekerå and Gidney RSA-2048 estimates, BB84 detection statistics and Aaronson–Gottesman stabilizer simulation. Every answer is worked in full and checked in NumPy; outside figures come from sources opened on 22 December 2026.",
   intro: [
-    "Reading a lesson and solving a problem use different muscles. This page collects thirty-six problems that cover the whole course, from the Born rule to BB84, each with a worked solution you can reveal after trying it yourself.",
-    "Every numerical answer was computed by me with numpy or plain Python, so you can trust the arithmetic. The problems reuse numbers from the lessons, so if one feels familiar, that is deliberate: seeing the same result from a different direction is how it sticks.",
-    "How to use this page: cover the answer, try the problem on paper, then compare. If you get stuck, the topic line before each group tells you which lesson to revisit.",
+    "This is the fourth practice set in the Learning Centre, and the only one whose problems refuse to stay inside one topic. The other three drill one area each: qubits, gates and entanglement; algorithms; and Qiskit, noise and physics. Here every problem needs at least two levels of the course at once, the way a real question does. A teleportation fidelity depends on a noise model, a fibre link is only useful if its pairs still pass a Bell test, and a resource estimate leans on a number an experiment published.",
+    "There are thirty-two numbered problems in six groups, three longer worked problems, a table of thresholds you can derive yourself, and three circuits you can run in the browser. Every number on the page was computed for this site in NumPy 2.5.3. Every outside figure comes from a source opened on 22 December 2026 and named where it is used, from a satellite experiment and Google Quantum AI’s surface-code paper to NIST’s FIPS 203 and two RSA resource estimates.",
+    "Use it as a test of whether the course holds together in your head. Write your answer before revealing the solution. Every step is shown, so you can find the exact line where your reasoning and mine split. The opening line of each group names the lessons to revisit if the group goes badly.",
   ],
   youWillLearn: [
-    "To apply the Born rule, shot statistics and basic gate identities to concrete numbers.",
-    "To track states through small circuits, including Bell, GHZ and teleportation.",
-    "To compute Grover, phase-estimation and Shor quantities by hand.",
-    "To work with error-correction scaling, loss and key-rate numbers.",
-    "To spot which lesson to revisit for each kind of mistake.",
+    "How noise on a shared pair, written as a Werner weight w, sets teleportation fidelity, CHSH value and the partial-transpose test at once, and why their thresholds differ.",
+    "How entanglement swapping multiplies Werner weights, and how many links a chain can have before the Bell test fails.",
+    "How fibre loss in decibels turns into pair rates, and how to read a satellite experiment’s efficiency claim as a number.",
+    "How the quantum Hamming bound explains why five qubits is the smallest non-degenerate code that corrects any single-qubit error.",
+    "How to recompute Λ, a memory lifetime and an illustrative code distance from Google Quantum AI’s published error rates.",
+    "How to reproduce ML-KEM key and ciphertext sizes from the FIPS 203 formulas and compare RSA-2048 resource estimates six years apart.",
   ],
   prerequisites: [
-    { slug: "quantum-algorithm-design-patterns", title: "Quantum Algorithm Design Patterns" },
-    { slug: "quantum-cryptography-lesson", title: "Quantum Cryptography" },
     { slug: "quantum-teleportation-lesson", title: "Quantum Teleportation" },
+    { slug: "quantum-error-correction", title: "Quantum Error Correction" },
+    { slug: "quantum-cryptography-lesson", title: "Quantum Cryptography" },
   ],
-  next: [],
-  checkedOn: "December 10, 2026",
-  refsNote: "This page's arithmetic was computed in Python with NumPy (QuantumAtlas calculation). On 10 December 2026 the physical facts it uses were re-checked against the primary sources below: the 0.16 dB/km fibre loss (Yin et al. abstract), the surface-code count 2d² − 1 and the suppression factor Λ = 2.14 (Google Quantum AI paper), and the 25% disagreement rate caused by an intercept-and-resend eavesdropper (Bennett and Brassard's BB84 paper).",
+  next: [
+    { slug: "project-bb84-simulation-with-noise", title: "Project: A BB84 Simulation with Noise" },
+    { slug: "fault-tolerant-resource-estimate-worked", title: "A Fault-Tolerant Resource Estimate, Worked" },
+    { slug: "judging-quantum-advantage-claims", title: "Judging Quantum Advantage Claims" },
+  ],
+  checkedOn: "December 22, 2026",
+  refsNote:
+    "The problems, explanations, worked examples and numbers on this page were written and computed for this site. Every probability, fidelity, CHSH value, loss figure, bound, key size, resource count and memory size was checked by direct computation in NumPy 2.5.3, including full density-matrix calculations of teleportation and entanglement swapping with Werner pairs and a numerical search over CHSH measurement settings. Circuit widgets are QuantumAtlas simulations. Each reference below was opened on 22 December 2026, and the note on each says what was checked there. Hardware and experimental figures are the authors’ reported values at the date of the source.",
   sections: [
     {
       id: "how",
-      heading: "How to get the most from this page",
+      heading: "How this set differs from the other three",
       blocks: [
-        p("Work in the order you like, but always write down your own answer before opening the solution. A wrong answer you notice is worth more than a right answer you only read."),
+        p("Each of the other practice sets tests one area in depth. Here a problem usually starts in one lesson and finishes in another: a fidelity from the density-matrix lesson becomes an input to a networking question, or a published error rate becomes an input to a resource estimate. A stall shows you where two parts of your knowledge do not yet connect."),
         table(
-          ["Group", "Problems", "Revisit if you struggle"],
+          ["Group", "Problems", "Draws on"],
           [
-            ["Qubits and measurement", "1 to 6", "What is a qubit, Bit vs qubit, The math of a qubit, Superposition"],
-            ["Gates and circuits", "7 to 12", "Quantum gates, Reading a circuit diagram, Linear algebra"],
-            ["Entanglement and teleportation", "13 to 18", "Multi-qubit systems, Entanglement, Teleportation"],
-            ["Algorithms", "19 to 25", "Quantum algorithms, Grover, Shor, Design patterns"],
-            ["Errors and hardware", "26 to 31", "Error correction, Hardware, Path to fault tolerance"],
-            ["Networking and cryptography", "32 to 36", "Networking, Cryptography"],
+            ["Entanglement as a resource", "1 to 7", "Teleportation, density matrices, Bell states and CHSH"],
+            ["Links and networks", "8 to 12", "Networking fundamentals, photonic qubits"],
+            ["Error correction across levels", "13 to 18", "Error correction, stabilizers, the surface code"],
+            ["Cryptography by the numbers", "19 to 24", "Shor’s algorithm, post-quantum standards, BB84"],
+            ["Simulation and complexity", "25 to 28", "State vectors, the Clifford group, complexity"],
+            ["Checking claims", "29 to 32", "Reading papers, advantage claims, everything above"],
           ],
-          "A map of the problem set. Problems are numbered across groups."
+          "A map of the thirty-two problems. Single-topic drills are in the three sibling practice sets."
         ),
-        callout("Check your units and conventions", "In Qiskit, qubit 0 is the rightmost character of a bitstring. Many wrong answers in circuit problems come from reading the string backwards."),
+        p("Two conventions run through the page. First, a Werner state is the mixture ρ(w) = w|Φ⁺⟩⟨Φ⁺| + (1 − w)I/4, where |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 and w is a weight between 0 and 1. It models a Bell pair hit by depolarising noise, and its fidelity with |Φ⁺⟩ is F = w + (1 − w)/4 = (3w + 1)/4. Second, circuit widgets show results with q0 as the rightmost bit, as Qiskit does, and when only some qubits are measured the displayed string lists them with the highest-numbered on the left."),
+        callout("What counts as an answer", "Each solution states the formula, the inputs and where each input came from: computed, chosen as an illustration, or reported by a named source. Use the same three labels in your own answers."),
       ],
     },
     {
       id: "g1",
-      heading: "Qubits and measurement",
+      heading: "Entanglement as a resource",
       blocks: [
+        p("Revisit the teleportation lesson, the density-matrix lesson and the Bell-states-and-CHSH lesson if this group goes badly. One shared Bell pair is called an e-bit. Teleportation uses one e-bit and two classical bits to move one qubit; superdense coding, its mirror image, uses one e-bit and one transmitted qubit to move two classical bits."),
         check(
-          ["1. A qubit is in the state (3|0⟩ + 4i|1⟩)/5. Find the probabilities of measuring 0 and 1.", "|3/5|² = 0.36 and |4i/5|² = 0.64. These sum to 1, so the state is normalised. The factor i changes the phase and does not change these probabilities."],
-          ["2. You measure a qubit with P(1) = 0.3 in 1,000 shots. What count of 1s should you expect, and how large is the typical spread?", "Expect 300. The spread of the estimated probability is √(0.3 × 0.7 / 1000) = 0.0145, which is about 14.5 counts. A result between 285 and 315 would be unremarkable."],
-          ["3. How many shots do you need to estimate a probability near 0.5 to within ±0.01 (one standard deviation)?", "σ = √(0.25/N) = 0.01 gives N = 0.25 / 0.0001 = 2,500 shots. To halve the error you need four times the shots."],
-          ["4. A qubit is prepared as Ry(π/3)|0⟩ = cos(π/6)|0⟩ + sin(π/6)|1⟩. What is P(1)?", "P(1) = sin²(π/6) = 0.25."],
-          ["5. For the state in problem 4, what is ⟨Z⟩?", "⟨Z⟩ = P(0) − P(1) = 0.75 − 0.25 = 0.5, which equals cos(π/3)."],
-          ["6. Measuring |0⟩ in the X basis (that is, after a Hadamard): what are the probabilities?", "H|0⟩ = |+⟩, so a measurement in the computational basis after H gives 0 and 1 each with probability 0.5."]
+          ["1. Alice must send 1,000 classical bits to Bob, and separately 1,000 qubits. With unlimited shared e-bits, how many qubits must travel for the first job, and how many classical bits for the second? How many e-bits does each use?", "Superdense coding carries two classical bits per transmitted qubit and consumes one e-bit each time, so 1,000 bits need 500 qubits and 500 e-bits. Teleportation carries one qubit per two classical bits and consumes one e-bit each time, so 1,000 qubits need 2,000 classical bits and 1,000 e-bits. The e-bits themselves had to be distributed beforehand by quantum transmission."],
+          ["2. In superdense coding Alice encodes (c, d) = (1, 1) by applying Z and then X to her half of |Φ⁺⟩. Bob applies CNOT (Alice’s qubit as control) and then H on Alice’s qubit. Track the state and give his measurement.", "Write qubits as (A, B). Z on A gives (|00⟩ − |11⟩)/√2. X on A gives (|10⟩ − |01⟩)/√2. CNOT with A as control flips B when A = 1: (|11⟩ − |01⟩)/√2 = ((|1⟩ − |0⟩)/√2) ⊗ |1⟩. H sends (|1⟩ − |0⟩)/√2 to −|1⟩. The state is −|1⟩|1⟩: Bob reads d = 1 from A and c = 1 from B with certainty. The minus sign is a global phase. I simulated all four messages: each decodes with probability 1."],
+          ["3. Alice teleports the state RY(2π/3)|0⟩. What is the probability of each of her four Bell-measurement outcomes, and what is P(1) when Bob measures after his corrections?", "RY(2π/3)|0⟩ = cos(π/3)|0⟩ + sin(π/3)|1⟩ = 0.5|0⟩ + 0.866|1⟩. Each of Alice’s four outcomes has probability 1/4, whatever the input. After the corrections Bob holds the input exactly, so P(1) = sin²(π/3) = 0.75. The first widget below reproduces both numbers."],
+          ["4. Alice and Bob share a Werner pair with w = 0.9 and use it for teleportation with the usual corrections. What is the fidelity F of the pair, and what average teleportation fidelity do they get?", "F = (3w + 1)/4 = (2.7 + 1)/4 = 0.925. The average teleportation fidelity over input states is (2F + 1)/3 = (1.85 + 1)/3 = 0.95, which simplifies to (1 + w)/2. I checked this by running the protocol on the full 8 × 8 density matrix for 2,000 random input states: the average came out at 0.9500. For comparison, Derka, Bužek and Ekert give (N + 1)/(N + 2) as the best mean fidelity for estimating a qubit state from N copies, a result they attribute to Massar and Popescu. With N = 1 that is 2/3, which bounds any scheme that measures the qubit and sends Bob a classical description."],
+          ["5. For a Werner pair with w = 0.6, does the partial-transpose test show entanglement, does the pair beat 2/3 in teleportation, and does it violate the CHSH inequality?", "Partial transpose: the smallest eigenvalue of the partially transposed ρ(w) is (1 − 3w)/4, which is −0.2 at w = 0.6. A negative eigenvalue proves entanglement (the next section shows why). Teleportation: (1 + w)/2 = 0.80, above 2/3. CHSH: the best value is 2√2 w = 1.697, below 2, so no violation. Entangled and useful, yet no Bell violation."],
+          ["6. Two Werner pairs, one with w₁ = 0.9 between Alice and Charlie and one with w₂ = 0.8 between Charlie and Bob, are joined by entanglement swapping: Charlie makes a Bell measurement on his two qubits and sends the result to Bob, who corrects. What is the weight of the Alice–Bob pair, its CHSH value and its teleportation fidelity?", "For Werner inputs and the standard corrections, swapping multiplies weights: w = w₁w₂ = 0.72. I checked this on the full 16 × 16 density matrix, tracing out Charlie’s qubits after each of his four outcomes and applying Bob’s correction: the result has fidelity 0.79 with |Φ⁺⟩, which is (3 × 0.72 + 1)/4. CHSH: 2√2 × 0.72 = 2.036, only just above 2. Teleportation: (1 + 0.72)/2 = 0.86."],
+          ["7. Entanglement swapping links two parties who never interacted. Why can Charlie not use it to send Bob a message faster than light?", "Before Bob hears Charlie’s two-bit result, his description of the Alice–Bob pair must average over Charlie’s four outcomes. I computed that average for two perfect input pairs: it is exactly I/4, the maximally mixed two-qubit state, with no correlation at all. The correlation exists only conditioned on the result, and the result travels by an ordinary channel."]
+        ),
+      ],
+    },
+    {
+      id: "thresholds",
+      heading: "Three thresholds on one noisy pair",
+      blocks: [
+        p("Problems 4 to 6 used three tests on the same family of states. Deriving them side by side shows that entanglement is not one bar but several, each set by what you want the pair to do."),
+        example(
+          "Deriving the thresholds for ρ(w)",
+          "Why partial transposition detects entanglement. A separable state is a mixture Σᵢ pᵢ αᵢ ⊗ βᵢ of product states. Transposing the second factor gives Σᵢ pᵢ αᵢ ⊗ βᵢᵀ, and each βᵢᵀ is still a valid density matrix, so the result has no negative eigenvalue. A negative eigenvalue after partial transposition therefore rules out separability.",
+          "Applying it. Write ρ(w) in the basis |00⟩, |01⟩, |10⟩, |11⟩. The diagonal is ((1 + w)/4, (1 − w)/4, (1 − w)/4, (1 + w)/4) and the only off-diagonal entries are w/2 between |00⟩ and |11⟩. Partial transposition on the second qubit moves the w/2 to the |01⟩–|10⟩ corner, giving the block [[(1 − w)/4, w/2], [w/2, (1 − w)/4]] with eigenvalues (1 − w)/4 ± w/2. The smaller, (1 − 3w)/4, is negative exactly when w > 1/3.",
+          "Teleportation. With the standard corrections the output is the input with weight w and the maximally mixed state otherwise, so the average fidelity is w × 1 + (1 − w) × 1/2 = (1 + w)/2. This exceeds 2/3 exactly when w > 1/3.",
+          "CHSH. The correlations of ρ(w) are ⟨XX⟩ = w, ⟨YY⟩ = −w and ⟨ZZ⟩ = w. With Alice measuring Z and X and Bob measuring (Z + X)/√2 and (Z − X)/√2, the CHSH sum is 4 × w/√2 = 2√2 w. A numerical search over all measurement directions for w = 0.9, 3,000 random starts each refined locally, found no value above 2.5456 = 2√2 × 0.9. So the threshold is w > 1/√2 = 0.7071.",
+          "I computed all three in NumPy for w from 0.3 to 1; they match the closed forms to four decimal places.",
+          "Reading the result: between w = 1/3 and w = 0.7071 a pair is provably entangled and beats classical teleportation, yet fails this Bell test."
+        ),
+        table(
+          ["Weight w", "Fidelity F", "Partial-transpose min", "Best CHSH", "Teleportation fidelity"],
+          [
+            ["1.00", "1.000", "−0.500", "2.828", "1.000"],
+            ["0.90", "0.925", "−0.425", "2.546", "0.950"],
+            ["0.80", "0.850", "−0.350", "2.263", "0.900"],
+            ["0.7071", "0.780", "−0.280", "2.000", "0.854"],
+            ["0.60", "0.700", "−0.200", "1.697", "0.800"],
+            ["1/3", "0.500", "0.000", "0.943", "0.667"],
+            ["0.30", "0.475", "+0.025", "0.849", "0.650"],
+          ],
+          "Werner-pair thresholds, computed in NumPy 2.5.3. Entanglement is proved when the partial-transpose minimum is negative, a CHSH violation needs more than 2, and a teleportation advantage needs more than 0.667."
         ),
       ],
     },
     {
       id: "g2",
-      heading: "Gates and circuits",
+      heading: "Links and networks",
       blocks: [
+        p("Revisit the networking-fundamentals and photonic-qubits lessons if this group goes badly. The loss figure used throughout is 0.16 dB per kilometre, the value Yin and colleagues give in their abstract for commercial telecom fibre when they compare it with their satellite link. A loss of x decibels leaves a fraction 10^(−x/10)."),
         check(
-          ["7. Show that H Z H = X.", "Multiply the matrices: H Z H = X, which I checked numerically. Intuitively, H swaps the Z and X bases, so a Z flip in the H-rotated frame is an X flip."],
-          ["8. What does H do to |1⟩, and why does the sign matter?", "H|1⟩ = (|0⟩ − |1⟩)/√2 = |−⟩. Measuring immediately gives 50/50 as for |+⟩, but a second H sends |−⟩ to |1⟩ and |+⟩ to |0⟩. The sign is invisible until interference reveals it."],
-          ["9. A circuit applies X to qubit 1 only on 3 qubits (Qiskit order). What bitstring do you measure?", "q2 q1 q0 = 0 1 0, so the string is '010'. Qubit 0 is the rightmost character."],
-          ["10. Apply H then CNOT (control 0, target 1) to |00⟩. What is the output state?", "H gives (|00⟩ + |10⟩)/√2, and CNOT flips the target when the control is 1, giving (|00⟩ + |11⟩)/√2, the Bell state. Measuring gives 00 or 11 with probability 0.5 each, never 01 or 10."],
-          ["11. Is H·H equal to the identity? What does that tell you about gates?", "Yes: H² = I. All quantum gates are unitary and reversible, and some, such as H, X and Z, are their own inverses."],
-          ["12. A 30-qubit state vector uses 16 bytes per amplitude. How much memory does it need?", "2³⁰ × 16 bytes = 17.2 GB (16 GiB). Each added qubit doubles this, which is why classical simulation stops around the high 30s to 40s for ordinary machines."]
+          ["8. At 0.16 dB/km, what fraction of photons survives 25 km, 50 km and 100 km? Over what length is exactly half lost?", "Loss is 0.16L dB, so the surviving fraction is 10^(−0.016L): 0.398 at 25 km, 0.158 at 50 km and 0.0251 at 100 km. Half survive when 0.016L = log₁₀2 = 0.30103, so L = 18.8 km. The rule of thumb that 3 dB means one half gives 18.75 km, close but not exact, because 3 dB is a factor of 0.501, not 0.5."],
+          ["9. A source halfway along a 1,200 km fibre sends one photon of each entangled pair in each direction. What fraction of pairs arrives whole? With an illustrative source of 10⁹ pairs per second, how long between delivered pairs?", "Each photon crosses 600 km, 96 dB, so both together lose 192 dB: the pair survives with probability 10^(−19.2) = 6.31 × 10⁻²⁰. At 10⁹ pairs per second that is 6.31 × 10⁻¹¹ pairs per second, one pair every 1.58 × 10¹⁰ seconds, about 502 years. The source rate is my illustration; a source a thousand times faster still leaves half a year between pairs."],
+          ["10. Yin and colleagues state in their abstract that their satellite link, distributing pairs to two stations 1,203 km apart, had an effective efficiency more than 12 orders of magnitude higher than direct bidirectional transmission through fibre at 0.16 dB/km. Reading that baseline as the 600 km plus 600 km fibre of problem 9, what lower bound does it put on the satellite link’s pair efficiency, and what pair rate would the illustrative 10⁹-per-second source give?", "Twelve orders of magnitude above 6.31 × 10⁻²⁰ is 6.31 × 10⁻⁸. At 10⁹ pairs per second that is about 63 delivered pairs per second, against one pair in five centuries through fibre. The two-halves reading of the baseline is mine and the abstract says only more than 12 orders, so 6.3 × 10⁻⁸ is a floor under that reading."],
+          ["11. The same abstract reports a Bell (CHSH) value of 2.37 ± 0.09. How many standard errors is that above the classical bound of 2? If the delivered pairs were Werner states, what weight w would give S = 2.37?", "(2.37 − 2)/0.09 = 4.1 standard errors. For a Werner state S = 2√2 w, so w = 2.37/2.828 = 0.838. The Werner model is my assumption; the abstract gives no state fidelity."],
+          ["12. A chain of n links, each delivering a Werner pair with w = 0.95, is joined by perfect swaps. What is the largest n for which the end-to-end pair still violates CHSH, and the largest for which it still beats 2/3 in teleportation? Repeat the CHSH question for w = 0.99.", "The end-to-end weight is wⁿ. CHSH needs wⁿ > 0.7071: 0.95⁶ = 0.735 passes and 0.95⁷ = 0.698 fails, so six links. Teleportation needs wⁿ > 1/3: 0.95²¹ = 0.341 passes and 0.95²² = 0.324 fails, so 21 links. With w = 0.99, 0.99³⁴ = 0.711 passes and 0.99³⁵ = 0.703 fails, so 34 links. The decay is exponential either way, so swapping alone cannot carry a pair across a long chain: some step must raise the fidelity along the way."],
         ),
       ],
     },
     {
       id: "g3",
-      heading: "Entanglement and teleportation",
+      heading: "Error correction across levels",
       blocks: [
+        p("Revisit the error-correction, stabilizer-formalism and surface-code lessons if this group goes badly. The surface-code numbers come from Google Quantum AI’s paper Quantum error correction below the surface code threshold: its abstract reports Λ = 2.14 ± 0.02, a distance-7 memory on 101 qubits with 0.143% ± 0.003% logical error per cycle, and a distance-5 real-time decoder with 63 µs average latency at a 1.1 µs cycle. The full paper gives 2d² − 1 qubits per logical qubit (49 data and 48 measure qubits at d = 7, plus 4 leakage-removal qubits) and, for its neural-network decoder, 6.50 × 10⁻³ per cycle at d = 3 and 3.03 × 10⁻³ at d = 5."),
         check(
-          ["13. Is (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2 entangled?", "No. It equals |+⟩ ⊗ |+⟩, a product state. Entanglement means a two-qubit state cannot be written as a product."],
-          ["14. In (|000⟩ + |111⟩)/√2, what is the probability that the three outcomes are not all equal?", "Zero. Only 000 and 111 appear, each with probability 0.5."],
-          ["15. What is the purity of one half of a Bell pair?", "The reduced state is I/2, and tr(ρ²) = 0.25 + 0.25 = 0.5, the minimum for one qubit. A maximally entangled pair has maximally mixed halves."],
-          ["16. Two parties share Werner pairs with weight w = 0.9. What is the best CHSH value?", "S = 2√2 × 0.9 = 2.55, above the classical limit 2. It falls to 2 at w = 0.707."],
-          ["17. In teleportation, how likely is each of the four measurement outcomes, and how many classical bits are sent?", "Each has probability 1/4, whatever the state being teleported. Two classical bits are sent."],
-          ["18. Why does teleportation not allow faster-than-light messaging?", "Before Bob receives the two classical bits, his qubit is in the maximally mixed state I/2 averaged over outcomes, so it carries no information about the state. The bits travel at light speed or slower."]
+          ["13. A non-degenerate code that encodes one logical qubit in n physical qubits and corrects every error on up to t qubits must give each such error its own syndrome. With n − 1 stabilizer generators there are 2^(n−1) syndromes, and counting X, Y or Z on each affected qubit gives the quantum Hamming bound 2^(n−1) ≥ Σⱼ₌₀ᵗ C(n, j)3ʲ. What is the smallest n for t = 1?", "For t = 1 the bound reads 2^(n−1) ≥ 1 + 3n. n = 3: 4 against 10, fails. n = 4: 8 against 13, fails. n = 5: 16 against 16, holds with equality. So five qubits is the minimum for a non-degenerate single-error-correcting code, and such a code uses every syndrome value. Laflamme, Miquel, Paz and Zurek describe exactly this in their abstract: one logical qubit in five, the minimal number, with sixteen alternatives (no error plus fifteen one-qubit errors) told apart by measuring four extra qubits, and 2⁴ = 16."],
+          ["14. Using the same bound, what is the smallest n allowed for t = 2?", "Now 2^(n−1) ≥ 1 + 3n + 9n(n − 1)/2. n = 9: 256 against 352, fails. n = 10: 512 against 436, holds. So the bound allows n = 10 and forbids anything smaller for a non-degenerate code. The bound is necessary only: it does not promise a ten-qubit two-error code, and degenerate codes, where different errors act identically on the code space, escape the count."],
+          ["15. A code of distance d corrects t = ⌊(d − 1)/2⌋ arbitrary errors. Give t and the surface-code qubit count 2d² − 1 for d = 3, 5, 7 and 9. Why does Google’s distance-7 device have 101 qubits rather than 97?", "d = 3: t = 1, 17 qubits. d = 5: t = 2, 49 qubits. d = 7: t = 3, 97 qubits. d = 9: t = 4, 161 qubits. The count is d² data qubits plus d² − 1 measure qubits. The paper’s distance-7 memory adds 4 leakage-removal qubits, which are not part of the 2d² − 1 count, giving 97 + 4 = 101."],
+          ["16. From the paper’s per-cycle logical error rates 6.50 × 10⁻³ (d = 3), 3.03 × 10⁻³ (d = 5) and 1.43 × 10⁻³ (d = 7), compute the two suppression ratios and their geometric mean. How does this compare with the reported Λ = 2.14 ± 0.02?", "6.50/3.03 = 2.145 and 3.03/1.43 = 2.119. The geometric mean is √(6.50/1.43) = 2.132, about 0.01 below 2.14 and inside the quoted ±0.02. Two cautions: the d = 3 and d = 5 values are for one decoder (another gives slightly higher rates), and the reported Λ comes from the paper’s own fit, not my three-point ratio."],
+          ["17. With 0.143% logical error per cycle and, as an illustration, the 1.1 µs cycle time the abstract gives for its real-time decoding run, after how many cycles has the memory’s chance of having failed reached 50%? What is the chance it survives 1,000 cycles?", "Survival after k cycles is (1 − 0.00143)ᵏ. Setting this to 0.5 gives k = ln 0.5 / ln 0.99857 = 484 cycles, about 0.53 ms at 1.1 µs per cycle. Survival over 1,000 cycles is 0.99857¹⁰⁰⁰ = 0.239. A useful computation runs for many millions of cycles, which is why distance has to grow."],
+          ["18. Suppose, as an illustration only, that Λ stayed at 2.14 for every step d → d + 2 beyond 7. What distance would bring the logical error per cycle below 10⁻⁹, and how many qubits would one such logical qubit use?", "From 1.43 × 10⁻³ at d = 7 you need 2.14ᵏ > 1.43 × 10⁶, so k > ln(1.43 × 10⁶)/ln 2.14 = 18.6, and k = 19 steps. That gives d = 7 + 38 = 45, a rate of 7.5 × 10⁻¹⁰ (at d = 43 it would still be 1.6 × 10⁻⁹), and 2 × 45² − 1 = 4,049 qubits for one logical qubit. No experiment has shown Λ holding over that range; the worked fault-tolerance lesson builds a full estimate with stated assumptions instead of a straight extrapolation."],
         ),
       ],
     },
     {
       id: "g4",
-      heading: "Algorithms",
+      heading: "Cryptography by the numbers",
       blocks: [
+        p("Revisit the Shor’s algorithm lesson, the post-quantum cryptography lesson and the quantum cryptography lesson if this group goes badly. NIST’s announcement of 13 August 2024 names three finished standards: FIPS 203 (ML-KEM, from CRYSTALS-Kyber) for general encryption by key encapsulation, FIPS 204 (ML-DSA, from CRYSTALS-Dilithium) for signatures, and FIPS 205 (SLH-DSA, from SPHINCS+) as a backup signature method."),
         check(
-          ["19. Grover search on N = 64 with one marked item: how many rounds, and what success probability?", "θ = arcsin(1/8). The optimum is (π/4)√64 − 1/2 ≈ 5.77, so use 6 rounds. P = sin²(13θ) = 0.9966. With 5 rounds P = 0.9635, and with 7 rounds it drops to 0.907."],
-          ["20. Find the order of 2 modulo 15 and the factors this gives.", "Powers of 2 mod 15 are 2, 4, 8, 1, so the order is r = 4. Then gcd(2² − 1, 15) = 3 and gcd(2² + 1, 15) = 5. So 15 = 3 × 5."],
-          ["21. Find the order of 7 mod 15 and the factors.", "Powers: 7, 4, 13, 1, so r = 4. gcd(7² − 1, 15) = gcd(48, 15) = 3 and gcd(7² + 1, 15) = gcd(50, 15) = 5."],
-          ["22. Phase estimation with 3 counting qubits is given φ = 0.375. What is measured?", "0.375 × 8 = 3 exactly, so the outcome is 3 with probability 1."],
-          ["23. For a = 0.04, how many amplification rounds are best, and what is the success probability?", "θ = arcsin(0.2) = 0.2014, the best k is 3, and P = sin²(7θ) = 0.974."],
-          ["24. VQE energy E(θ) = cos θ + 0.5 sin θ. Compute the parameter-shift gradient at θ = π/2.", "[E(π) − E(0)] / 2 = [−1 − 1] / 2 = −1. Direct differentiation gives −sin θ + 0.5 cos θ = −1 at π/2, which agrees."],
-          ["25. A search space has 10⁶ items. About how many Grover rounds, and how many classical checks on average?", "(π/4) × 1,000 = 785 rounds. Classical average is about 500,000 checks. The saving is in the count of oracle calls, not in total running time."]
+          ["19. FIPS 203 gives the encapsulation key as 384k + 32 bytes, the decapsulation key as 768k + 96 bytes and the ciphertext as 32(d_u k + d_v) bytes, with (k, d_u, d_v) = (2, 10, 4), (3, 10, 4) and (4, 11, 5) for ML-KEM-512, ML-KEM-768 and ML-KEM-1024. Compute all nine sizes.", "ML-KEM-512: 384 × 2 + 32 = 800, 768 × 2 + 96 = 1,632, 32 × (20 + 4) = 768. ML-KEM-768: 1,184, 2,400 and 32 × (30 + 4) = 1,088. ML-KEM-1024: 1,568, 3,168 and 32 × (44 + 5) = 1,568. All nine agree with Table 3 of FIPS 203, which also lists a 32-byte shared secret for every set."],
+          ["20. In a key exchange with ML-KEM-768, one side sends an encapsulation key and the other returns a ciphertext. How many bytes cross the wire, and how does that compare with RSA-2048, where a public modulus and a ciphertext are each 2,048 bits?", "1,184 + 1,088 = 2,272 bytes. For RSA-2048, 2,048 bits is 256 bytes each way, 512 bytes in total. The ratio is 2,272/512 = 4.4. Over a million exchanges that is 2.27 GB against 0.51 GB of key material, before certificates, signatures and protocol overhead."],
+          ["21. Gidney and Ekerå’s 2019 abstract gives, for an n-bit RSA modulus, 3n + 0.002n lg n logical qubits, 0.3n³ + 0.0005n³ lg n Toffoli gates and a measurement depth of 500n² + n² lg n, assuming a 10⁻³ physical gate error, a 1 µs surface-code cycle and a 10 µs reaction time. Evaluate these for n = 2,048.", "lg 2,048 = 11. Logical qubits: 6,144 + 0.002 × 2,048 × 11 = 6,144 + 45 = 6,189. Toffolis: 2,048³ = 8.59 × 10⁹, so 0.3 × 8.59 × 10⁹ + 0.0005 × 8.59 × 10⁹ × 11 = 2.58 × 10⁹ + 4.7 × 10⁷ = 2.62 × 10⁹. Measurement depth: 500 × 4.19 × 10⁶ + 4.19 × 10⁶ × 11 = 2.14 × 10⁹. The 20 million physical qubits and 8 hours in the paper’s title come from turning these logical counts into a physical layout, which the abstract does not spell out."],
+          ["22. Gidney’s 2025 abstract states that a 2048-bit RSA integer could be factored in less than a week with less than a million noisy qubits, under a 0.1% uniform gate error, a 1 µs cycle and a 10 µs reaction time, against 20 million qubits and 8 hours in 2019. Compare the two by qubit count, run time and the product of the two.", "Qubits fall by a factor of 20. Run time rises from 8 hours to at most 168 hours, a factor of at most 21. The products are 2 × 10⁷ × 28,800 s = 5.76 × 10¹¹ qubit-seconds in 2019 and at most 10⁶ × 604,800 s = 6.05 × 10¹¹ in 2025, so the new bound is about 1.05 times the 2019 figure. The new estimate trades time for space; the abstract credits the longer run time mainly to more Toffoli gates and fewer magic-state factories."],
+          ["23. Bennett and Brassard showed that an eavesdropper who measures and resends every photon causes disagreements in 1/4 of the bits that Alice and Bob later compare in matching bases. How many compared bits make the chance of missing that attack below 10⁻⁶?", "Each compared bit reveals the attack with probability 1/4, so the attack stays hidden with probability 0.75ᵏ. 0.75⁴⁸ = 1.007 × 10⁻⁶, just above the target, and 0.75⁴⁹ = 7.55 × 10⁻⁷, below it. So 49 bits."],
+          ["24. The reprinted BB84 paper records where it was first presented. Where, and what are its four polarisation states and two bases?", "It was presented at the International Conference on Computers, Systems and Signal Processing in Bangalore, India, on 10 to 12 December 1984. It uses photons polarised at 0°, 45°, 90° and 135°: the rectilinear basis (0° and 90°) and the diagonal basis (45° and 135°), which it calls conjugate, so that a photon prepared in one basis gives a random result when measured in the other. That conjugacy is the source of problem 23’s 1/4: a wrong basis half the time, then a wrong bit half of those times."]
         ),
       ],
     },
     {
       id: "g5",
-      heading: "Errors and hardware",
+      heading: "Simulation and complexity",
       blocks: [
+        p("Revisit the Clifford-group, stabilizer-formalism and complexity lessons if this group goes badly; the state-vector simulator project builds the general simulator priced in problem 25. The stabilizer facts come from Aaronson and Gottesman’s Improved simulation of stabilizer circuits. Their full paper stores a state as a tableau of 2n rows of 2n + 1 bits, simulates each CNOT, Hadamard and phase gate in O(n) time and each measurement in O(n²), and their abstract describes a program, CHP, that handles thousands of qubits easily."),
         check(
-          ["26. A 3-bit repetition code with majority vote has bit-flip probability p = 0.1 per bit. What is the logical error probability?", "The vote fails if 2 or 3 bits flip: 3p² − 2p³ = 0.03 − 0.002 = 0.028. This is lower than 0.1, so coding helps when p is small."],
-          ["27. Repeat problem 26 with a 5-bit code.", "Sum over 3, 4 or 5 flips: 0.0086. Larger codes help further while p is below the break-even point."],
-          ["28. How many physical qubits does a distance-d surface code patch use with the 2d² − 1 count? Give d = 3, 5, 7.", "17, 49 and 97."],
-          ["29. A surface-code logical error rate is 3 × 10⁻³ at d = 3, and each step d → d + 2 divides it by Λ = 2.14. What are the rates at d = 5 and d = 7?", "3 × 10⁻³ / 2.14 = 1.40 × 10⁻³ at d = 5 and 6.55 × 10⁻⁴ at d = 7. This is an illustration with an assumed starting value."],
-          ["30. Why does a larger code distance not always lower the logical error rate?", "Suppression only happens when the physical error rate is below the threshold. Above it, bigger codes have more places to fail and do worse."],
-          ["31. Trotter error: when you double the number of steps r, how does the operator error change?", "It halves for a first-order formula (0.799, 0.362, 0.176 for r = 1, 2, 4 in the lesson’s example, roughly halving each time), at the cost of twice the gates."]
+          ["25. At 16 bytes per complex amplitude, how much memory does a general 50-qubit state vector take? A 1,000-qubit one?", "2⁵⁰ × 16 bytes = 1.80 × 10¹⁶ bytes, which is 18.0 petabytes or exactly 16 pebibytes. For 1,000 qubits the count is 2¹⁰⁰⁰ × 16 bytes, about 10³⁰² bytes, a number with no meaning as storage."],
+          ["26. How many bits does the Aaronson–Gottesman tableau need for 50 qubits, 1,000 qubits and a million qubits?", "2n(2n + 1) bits. n = 50: 10,100 bits, 1,262.5 bytes. n = 1,000: 4,002,000 bits, about 500 kB. n = 10⁶: 4.0 × 10¹² bits, 500 GB."],
+          ["27. Using the paper’s O(n) per gate and O(n²) per measurement, roughly compare the work for a 1,000-qubit GHZ circuit (one H, 999 CNOTs, then 1,000 measurements).", "Gates: about 1,000 gates × n = 10⁶ elementary steps. Measurements: 1,000 × n² = 10⁹ steps. Measurements dominate a thousandfold, and the total is polynomial. A GHZ state on 1,000 qubits is entangled across every cut, yet it is cheap to simulate."],
+          ["28. Which of the three widget circuits below are stabilizer circuits, and what does that say about them?", "Superdense coding and entanglement swapping use only H, X, Z, CNOT and CZ, all Clifford gates, so both are stabilizer circuits that a tableau simulates efficiently at any size. The teleportation widget prepares its message with RY(2π/3), which is not a Clifford gate; everything after the preparation is Clifford. Useful protocols, but no evidence of computational speed-up: entanglement alone does not make a computation hard to simulate."],
         ),
       ],
     },
     {
       id: "g6",
-      heading: "Networking and cryptography",
+      heading: "Checking claims",
       blocks: [
+        p("These problems use everything above to test statements of the kind found in press releases and abstracts. The lessons on judging advantage claims and reading research papers develop the method in full; here the claims are invented unless a source is named."),
         check(
-          ["32. At 0.16 dB/km, what fraction of photons survives 100 km, 50 km and 20 km?", "10^(−0.16 × L / 10): 0.0251 at 100 km, 0.158 at 50 km, 0.479 at 20 km."],
-          ["33. In BB84, what error rate does a full intercept-and-resend attack produce, and why?", "25%. Eve guesses the wrong basis half the time, and when she does, Bob’s result is random, so he errs half of the time: 1/2 × 1/2 = 1/4."],
-          ["34. How many test bits make the chance of missing that attack below 10⁻⁵?", "0.75ᵏ < 10⁻⁵ gives k > 40, so about 41 bits. For reference 0.75²⁰ = 0.0032 and 0.75⁴⁰ = 1.0 × 10⁻⁵."],
-          ["35. Alice sends 20,000 qubits, half are sifted, 1,000 are spent on testing, and the observed error is 2%. How long is the final key with the ideal rate 1 − 2h(Q)?", "Sifted 10,000, minus 1,000 = 9,000, times 0.717 = about 6,450 bits."],
-          ["36. Name one advantage and one limitation of QKD compared with post-quantum cryptography.", "Advantage: security rests on physical law and not on a computational assumption. Limitation: it needs special hardware and loses photons exponentially with distance, and it gives keys but no signatures."]
+          ["29. A vendor claims a 1,000 km quantum key distribution link over fibre at 0.16 dB/km with no repeaters, trusted nodes or satellite. Check it with a 10⁹ pulses-per-second source and a perfect detector.", "The loss is 160 dB, a transmission of 10⁻¹⁶. At 10⁹ pulses per second that is 10⁻⁷ detections per second, one every 10⁷ seconds, or 116 days, before any sifting, error correction or detector noise. Ask which of lower-loss fibre, intermediate nodes or a satellite the claim leaves out."],
+          ["30. A paper reports a CHSH value of 2.10 ± 0.08 for pairs sent over a network. Is that a convincing Bell violation, and what Werner weight would it suggest?", "(2.10 − 2)/0.08 = 1.25 standard errors above 2, too few to claim a violation with confidence; compare problem 11, where 2.37 ± 0.09 was 4.1 standard errors. Under the Werner model the central value suggests w = 2.10/2.828 = 0.742, and the threshold table says such a pair is still entangled. A weak violation is not evidence against entanglement."],
+          ["31. An article states that RSA-2048 will fall to a quantum computer with one million qubits. Using problems 21 and 22, what is missing?", "The run time and the error model. Gidney’s 2025 abstract pairs less than a million noisy qubits with less than a week of running, a 0.1% uniform gate error, 1 µs cycles and a 10 µs reaction time. A machine that matches the qubit count but not the error rate or speed does not meet the estimate. And the estimate states resources that would suffice under those assumptions, not that such a machine exists."],
+          ["32. Combine problems 6, 12 and 17: a network stores each half of a pair in a memory like Google’s distance-7 device while waiting for the next link. Why does problem 17’s lifetime matter for problem 12’s chain?", "Swapping needs both neighbouring links to be ready at once, so pairs wait in memory, and a memory that fails with probability 0.143% per cycle has about a 50% chance of having failed after 484 cycles. Any wait longer than that ruins the pair however good the swap. Worked problem A below puts numbers on the waiting time."]
         ),
       ],
     },
     {
       id: "worked",
-      heading: "Worked multi-step problems",
+      heading: "Three worked problems in full",
       blocks: [
-        p("The short problems above test one idea each. Real questions mix several. Here are four longer ones, solved step by step."),
+        p("The short problems test one connection each. These three make several connections in a row, the way a design question or a referee report would."),
         example(
-          "A. Trace a circuit (Qiskit bit order)",
-          "Circuit on 3 qubits: H on q0, CNOT(q0 → q1), CNOT(q1 → q2), then X on q2. What are the outcomes?",
-          "After H and the two CNOTs the state is (|000⟩ + |111⟩)/√2, the GHZ state.",
-          "X on q2 flips the leftmost character of each bitstring, because q2 is leftmost: 000 becomes 100 and 111 becomes 011.",
-          "So the measurement gives '100' or '011', each with probability 0.5, and never anything else."
+          "A. A two-link entanglement network, with and without memory",
+          "Setup: Alice and Bob are 100 km apart with a node, Charlie, in the middle. Each 50 km link has a pair source at its midpoint, so each photon crosses 25 km, and arriving pairs are Werner states with w = 0.97 (an illustrative value).",
+          "Per-attempt success of one link: each photon loses 25 × 0.16 = 4 dB, so the pair loses 8 dB and survives with p = 10^(−0.8) = 0.158.",
+          "Without memory, Charlie can swap only when both links succeed in the same attempt: probability p² = 0.0251, one success per 39.8 attempts on average. That equals the 100 km direct-fibre figure of problem 8: splitting a link buys nothing if nothing can wait.",
+          "With memory that holds a pair indefinitely, the wait is until both links have succeeded at least once. The expected number of attempts is 2/p − 1/(1 − (1 − p)²) = 12.62 − 3.44 = 9.19, which I confirmed with 200,000 simulated trials (mean 9.18). That is 4.3 times faster than without memory.",
+          "Quality: the swapped pair has w = 0.97² = 0.9409, fidelity 0.956, CHSH 2√2 × 0.9409 = 2.661 and teleportation fidelity 0.970.",
+          "The catch: if each node’s memory were a logical qubit failing at 0.143% per cycle and an attempt took 100 cycles (an illustrative figure), 9.19 attempts would mean about 900 cycles of storage, past the 484-cycle half-life of problem 17."
         ),
         example(
-          "B. Is the device noisy or just unlucky?",
-          "A Bell-state circuit should give only 00 and 11. On hardware you run 2,000 shots and 60 shots show 01 or 10, an error rate of 3%.",
-          "If the true error were zero, any wrong outcome would be impossible, so 60 is not statistical luck.",
-          "To see how far the error rate is from a single fluctuation, use the spread for a true rate of 3%: √(2000 × 0.03 × 0.97) = 7.6 counts. This tells you how precisely 60 pins down the rate (60 ± 7.6, so 3.0% ± 0.4%).",
-          "Conclusion: the device has a real error near 3% on this circuit. Calibration, readout error and gate error all contribute, and the shots alone cannot separate them."
+          "B. Why five, and what two errors would cost",
+          "Question: how small can a non-degenerate code be that corrects any error on one qubit, and on two?",
+          "Each correctable error needs its own syndrome. For one logical qubit in n physical qubits there are n − 1 stabilizer generators, hence 2^(n−1) syndromes.",
+          "Errors on at most one qubit: 1 + 3n of them. The first n with 2^(n−1) ≥ 1 + 3n is n = 5, where both sides equal 16.",
+          "Errors on at most two: 1 + 3n + 9n(n − 1)/2. The first n that fits is n = 10, where 512 ≥ 436.",
+          "Laflamme and colleagues’ five-qubit code meets the first bound with nothing to spare. The second bound only rules sizes out: it shows that a non-degenerate two-error code needs at least ten qubits, not that one with ten exists.",
+          "Compare the surface code of problem 15, which spends 49 qubits on t = 2 at distance 5, nearly five times the bound’s floor of ten. The surface-code lesson explains what that extra cost buys."
+        ),
+        table(
+          ["n", "2^(n−1)", "Errors to label, t = 1", "Fits?", "Errors to label, t = 2", "Fits?"],
+          [
+            ["3", "4", "10", "No", "37", "No"],
+            ["4", "8", "13", "No", "67", "No"],
+            ["5", "16", "16", "Yes", "106", "No"],
+            ["7", "64", "22", "Yes", "211", "No"],
+            ["9", "256", "28", "Yes", "352", "No"],
+            ["10", "512", "31", "Yes", "436", "Yes"],
+          ],
+          "The quantum Hamming bound for one encoded qubit, computed in NumPy 2.5.3."
         ),
         example(
-          "C. A BB84 key budget",
-          "Alice sends 100,000 qubits. Half survive sifting: 50,000. They sacrifice 5,000 of these to test, and find 3% errors.",
-          "Key bits available: 50,000 − 5,000 = 45,000.",
-          "h(0.03) = 0.194, so the ideal secret fraction is 1 − 2 × 0.194 = 0.611.",
-          "Final key: 45,000 × 0.611 = about 27,500 bits. That is 27.5% of the qubits sent.",
-          "Now suppose the link is 50 km of fibre at 0.16 dB/km, so 15.8% of photons arrive. Of 10⁸ pulses per second, only 10⁸ × 0.158 × 0.5 = 7.9 × 10⁶ become sifted bits per second, before the other losses. This is an upper bound under ideal assumptions."
-        ),
-        example(
-          "D. Is a teleportation link good enough?",
-          "Without entanglement, the best average teleportation fidelity (measure and send) is 2/3. With a shared pair of fidelity F, the average is (2F + 1)/3.",
-          "For F = 0.9: (1.8 + 1)/3 = 0.933, clearly above 2/3.",
-          "For F = 0.5: (1 + 1)/3 = 2/3. At that point the quantum link does no better than the classical strategy.",
-          "So any F above 0.5 beats 2/3 on average, but practical claims need the margin to exceed the measurement uncertainty, as in the satellite experiment where 0.80 ± 0.01 was about 13 standard deviations above 2/3."
+          "C. From a Shor estimate to a clock and a calendar",
+          "Question: what do Gidney’s 2025 bounds mean in surface-code cycles, and what logical error rate would such a run need?",
+          "Less than a week at a 1 µs cycle is fewer than 7 × 24 × 3,600 / 10⁻⁶ = 6.05 × 10¹¹ cycles.",
+          "The 2019 run of 8 hours was 2.88 × 10¹⁰ cycles at the same cycle time, 21 times fewer.",
+          "Suppose, as an illustration, that about 6 × 10³ logical qubits (problem 21’s 2019 count, as a stand-in) must all survive about 6 × 10¹¹ cycles with a 10% total chance of any failure. The per-qubit, per-cycle logical error would need to be about 0.1/(6 × 10³ × 6 × 10¹¹) = 2.8 × 10⁻¹⁷. Problem 18’s 10⁻⁹ is nowhere near enough for this job.",
+          "The fault-tolerant resource estimate lesson does the full accounting, with factories and routing."
         ),
       ],
     },
     {
-      id: "challenge1",
-      heading: "Challenge problems 1: combining ideas",
+      id: "run",
+      heading: "Run three of the protocols",
       blocks: [
-        p("The thirty-six problems above test one idea at a time. These challenge problems combine two or three. They are closer to what you meet when you read a paper or plan an experiment. All numbers were computed in Python or NumPy."),
-        check(
-          ["C1. Apply H, then T, then H to |0⟩ and measure. What is P(1)? (T = diag(1, e^(iπ/4)).)", "After the first H the state is |+⟩. T gives (|0⟩ + e^(iπ/4)|1⟩)/√2. The second H turns the relative phase into a probability: P(1) = (1 − cos(π/4))/2 = sin²(π/8) = 0.1464. If you replace T by S the phase is π/2 and P(1) = 0.5. If you replace it by Z the phase is π and P(1) = 1. This is the Hadamard sandwich: P(1) = sin²(φ/2) for a phase φ."],
-          ["C2. Prepare Ry(π/3)|0⟩ and measure in the X basis. What is the probability of the − outcome?", "The Bloch vector is (sin(π/3), 0, cos(π/3)) = (0.8660, 0, 0.5). The probability of − is (1 − ⟨X⟩)/2 = (1 − 0.8660)/2 = 0.0670. The probability of + is 0.9330. A circuit that applies a Hadamard before a Z measurement does exactly this, which is how X-basis measurements are implemented on hardware that can measure only in Z."],
-          ["C3. Grover search on N = 1,024 with one marked item. The optimum is k = 25. What happens if you run 50 iterations?", "θ = arcsin(1/32) = 0.03126 rad. At k = 25 the success probability is sin²(51θ) = 0.9995. At k = 50 it is sin²(101θ) = 0.00023, essentially zero. The state has rotated past the target and almost back to the starting direction, where the marked item has its original tiny amplitude. This is why you must know M (or estimate it) before choosing k, and why a 'run it longer to be safe' instinct is wrong for Grover."],
-          ["C4. Phase estimation with φ = 5/16. Compare t = 3 and t = 4 counting qubits.", "With t = 4, the phase 5/16 is exactly representable, so the output is 0101 with probability 1.0000. With t = 3 the grid is multiples of 1/8, and 5/16 lies exactly halfway between 2/8 and 3/8. The two nearest outcomes, 010 and 011, each get 0.4105, together 0.8210; their neighbours get about 0.05 each. A halfway phase is the worst case for a given t, and it shows why a few extra counting qubits are always added."],
-          ["C5. A Werner state with weight w gives a best CHSH value of 2√2 · w. For what w does the value fall to the classical bound of 2? What is the value at w = 0.9 and w = 0.7?", "Set 2√2 w = 2, so w = 1/√2 = 0.7071. At w = 0.9 the value is 2.5456, which violates the bound. At w = 0.7 it is 1.9799, which does not. So pairs with 70% weight can be explained by a classical model, and pairs with 90% weight cannot. The same threshold reappears in the entanglement-distribution lesson as the point where shared pairs stop being useful for a Bell test."],
-        ),
-      ],
-    },
-    {
-      id: "challenge2",
-      heading: "Challenge problems 2: resources and scaling",
-      blocks: [
-        p("These problems ask how big, how long or how many. Resource estimates are where quantum computing claims are won or lost, so the arithmetic is worth practising."),
-        check(
-          ["D1. How much memory does it take to store a general 45-qubit state at 16 bytes per amplitude?", "2⁴⁵ × 16 bytes = 5.63 × 10¹⁴ bytes, about 563 terabytes (or 512 TiB). This is far beyond a single machine's memory. Classical simulators of larger circuits avoid it by exploiting structure, such as low entanglement, so the figure is the cost of storing the general state, not the limit of all classical simulation."],
-          ["D2. A surface-code logical error rate is 3 × 10⁻³ at distance 3 and falls by a factor Λ = 2.14 each time d increases by 2. At what distance does it first drop below 10⁻⁶, and how many physical qubits does that patch use with the 2d² − 1 count?", "The logical error rate at distance d = 3 + 2k is 3 × 10⁻³ / 2.14ᵏ. Setting this below 10⁻⁶ needs k > ln(3000)/ln(2.14) = 10.52, so k = 11, and d = 3 + 22 = 25. At d = 25 the rate is 6.96 × 10⁻⁷ (at d = 23 it is 1.49 × 10⁻⁶, which is not enough). The patch uses 2 × 625 − 1 = 1,249 physical qubits. A computation with a thousand logical qubits would need over a million physical ones, which explains the scale of the roadmaps. The Λ value is a model input, not a measurement of any specific device."],
-          ["D3. An experiment needs 1,000,000 shots, and the device runs at 10,000 shots per second. How long does the data collection take? If the true error budget requires 100 times more shots, what then?", "1,000,000 / 10,000 = 100 seconds. With 100 times more shots, 100 million, it takes 10,000 seconds, about 2.8 hours. This shows why a 'just take more shots' remedy has a cost: precision grows with the square root of the shots, so ten times better precision costs a hundred times the time."],
-          ["D4. Photons in fibre lose 0.16 dB per km. What fraction survives 20 km, 50 km and 100 km?", "The surviving fraction is 10^(−0.16 L/10). For 20 km it is 0.479, for 50 km it is 0.158 and for 100 km it is 0.0251. After 100 km only about 2.5% of the photons arrive. After 300 km it would be about 1.6 × 10⁻⁵, which is why long-distance quantum links need repeaters or trusted nodes, and why the trusted-node idea appears in the dictionary."],
-          ["D5. A 20-qubit circuit has 400 two-qubit gates, each with error 0.2%. Estimate the chance of no error, ignoring everything else. How does it change if the error is 0.1%?", "The no-error probability is (1 − error)^400. For 0.2% it is 0.998⁴⁰⁰ = 0.449. For 0.1% it is 0.999⁴⁰⁰ = 0.670. Halving the error raised the success chance from about 45% to 67%. For 0.5% it would be 0.995⁴⁰⁰ ≈ 0.135. Two-qubit gate error dominates the budget, as in the hardware practice set."],
-        ),
-      ],
-    },
-    {
-      id: "challenge3",
-      heading: "Challenge problems 3: explain it",
-      blocks: [
-        p("Some problems have no number, only an explanation. They test understanding that a number cannot. Write two or three sentences for each, then compare with the model answer."),
-        check(
-          ["E1. Why can a quantum computer not be used to send messages faster than light through entanglement?", "Each party's measurement results look random on their own. Only when they are compared over an ordinary channel does the correlation appear. Because Bob's outcome has no dependence on what Alice chose to do, he can extract no message from his side alone. Teleportation also needs two classical bits, which travel no faster than light."],
-          ["E2. Why does a quantum algorithm that offers a quadratic speed-up still not guarantee a practical advantage?", "Each quantum step is slower and more error-prone than a classical step, and error correction multiplies the cost. A quadratic saving, such as from N to √N, pays off only when N is very large. For modest N the overheads exceed the saving. This is the argument of the cost section in the Grover lesson."],
-          ["E3. What does it mean to say that a simulator and real hardware give the same ideal answer but different counts?", "The ideal answer is the probability distribution. A simulator samples from it exactly, and hardware samples from a distribution distorted by errors. The difference between the two is a measure of the device noise. If the shot counts are small, sampling noise alone would also make them differ, so you must compare with the standard error before blaming the hardware."],
-          ["E4. A claim says 'this quantum computer solved a problem in 200 seconds that would take a classical supercomputer 10,000 years'. Name three questions you would ask before accepting it.", "First, what was the classical baseline: the best known algorithm, or a brute-force method? Second, was the problem useful, or designed to be hard for classical machines? Third, was the output verified, and how? Additional questions: whether the classical estimate was later improved, and whether the quantum result had a high enough fidelity to be meaningful. These are the same questions asked in the real-or-hype lesson."],
-        ),
-      ],
-    },
-    {
-      id: "check-pset",
-      heading: "Check several answers in the browser",
-      blocks: [
-        p("Use the widgets to confirm a few of the numbers. Predict first. Counts follow Qiskit's bit order."),
-        h3("Challenge C1: the Hadamard sandwich"),
-        C.hth,
-        h3("Challenge C3: Grover on eight items, two and three iterations"),
-        C.grover2,
-        C.grover3,
-        h3("Challenge C4: phase estimation, exact and inexact"),
-        C.qpeExact,
-        C.qpeInexact,
-        h3("Problem 17: teleportation"),
-        C.teleport,
-        p("If a widget result differs from your answer, locate the first step where your reasoning departs from the circuit, and repair that one step."),
+        p("The widget simulator applies only unitary gates and has no mid-circuit measurement, so the teleportation and swapping circuits use the deferred-measurement form: the classically controlled corrections become controlled gates acting before the final readout. The statistics are the same. Predict before you run."),
+        circuit({
+          title: "Teleporting RY(2π/3)|0⟩ with deferred measurement",
+          n: 3,
+          cols: [
+            [g.RY(0, TELE), g.H(1)],
+            [g.CX(1, 2)],
+            [g.CX(0, 1)],
+            [g.H(0)],
+            [g.CX(1, 2)],
+            [g.CZ(0, 2)],
+          ],
+          measure: [2],
+          shots: 1024,
+          predict: "q0 holds the message cos(π/3)|0⟩ + sin(π/3)|1⟩, and q1 and q2 share a Bell pair. After Alice’s CNOT and H, the CNOT from q1 and the CZ from q0 play the roles of Bob’s X and Z corrections. Only Bob’s qubit q2 is measured. What fraction of shots should read 1? (Problem 3.)",
+          explain: "q2 reads 1 with probability 0.75 and 0 with probability 0.25, the message’s own statistics. Measuring all three qubits gives each pattern of q1 q0 a total probability of 0.25 (0.0625 + 0.1875), so Alice’s outcomes reveal nothing about the message. QuantumAtlas simulation.",
+        }),
+        circuit({
+          title: "Entanglement swapping: q0 and q3 end up as a Bell pair",
+          n: 4,
+          cols: [
+            [g.H(0), g.H(2)],
+            [g.CX(0, 1), g.CX(2, 3)],
+            [g.CX(1, 2)],
+            [g.H(1)],
+            [g.CX(2, 3)],
+            [g.CZ(1, 3)],
+          ],
+          measure: [0, 3],
+          shots: 1024,
+          predict: "Two Bell pairs are made, (q0, q1) and (q2, q3). Charlie holds q1 and q2 and makes a Bell measurement (CNOT then H); the controlled X and Z on q3 are Bob’s corrections. Only q0 and q3 are measured, shown as q3 q0. They never interacted. Which outcomes appear? (Problems 6 and 7.)",
+          explain: "Only 00 and 11 appear, each with probability 0.5: q0 and q3 are perfectly correlated. Adding H on both before measuring still gives only 00 and 11, so the correlation holds in the X basis too, as it must for |Φ⁺⟩. Every gate here is Clifford. QuantumAtlas simulation.",
+        }),
+        circuit({
+          title: "Superdense coding: sending the two bits c = 1, d = 0",
+          n: 2,
+          cols: [
+            [g.H(0)],
+            [g.CX(0, 1)],
+            [g.X(0)],
+            [g.CX(0, 1)],
+            [g.H(0)],
+          ],
+          shots: 1024,
+          predict: "q0 is Alice’s half of the e-bit and q1 is Bob’s. Alice encodes c = 1 with X and d = 0 by not applying Z, then sends q0. Bob decodes with CNOT and H; q1 gives c and q0 gives d. The display shows q1 q0. What string appears? (Problems 1 and 2.)",
+          explain: "Every shot reads 10: q1 = 1 is c and q0 = 0 is d. Adding Z on q0 after the X gives 11; leaving out the X gives 00, or 01 with Z alone. Read the string the wrong way round and you decode (0, 1), the usual slip. QuantumAtlas simulation.",
+        }),
       ],
     },
     {
       id: "wrong-answers",
       heading: "Typical wrong answers and what they reveal",
       blocks: [
-        p("When a solution does not match, the wrong answer itself is a clue. The table lists wrong answers I would expect for problems in this set, with the mistake that most likely produced each. This is my own judgement of common slips, not data from a study of learners."),
+        p("These are the wrong answers I would expect, with the step that most likely produced each: my own judgement, not data from a study of learners."),
         table(
           ["Problem", "Typical wrong answer", "Likely cause"],
           [
-            ["1", "P(0) = 3/5", "Forgot to square the amplitude"],
-            ["3", "100 shots", "Used the error 0.01 without squaring the relationship 1/√N"],
-            ["9", "'010' read as qubit 1 = 0", "Reversed bit order"],
-            ["14", "0.5", "Forgot that only 000 and 111 occur, so P(not all equal) = 0"],
-            ["19", "8 rounds", "Used N/8 instead of (π/4)√N ≈ 6"],
-            ["22", "Spread over several outcomes", "Missed that 0.375 = 3/8 is exact for t = 3"],
-            ["26", "p³ = 0.001", "Counted only the all-three-flip event; two flips also fool majority vote"],
-            ["29", "Halved at each step", "Used Λ = 2 where the problem says 2.14"],
-            ["32", "Linear loss", "Treated dB as a linear scale instead of using 10^(−x/10)"],
-            ["35", "20,000 bits", "Forgot sifting, testing and error-correction costs"],
+            ["4", "0.925", "Gave the pair fidelity F instead of the teleportation fidelity (2F + 1)/3"],
+            ["5", "Not entangled, because no CHSH violation", "Treated a Bell violation as the test for entanglement"],
+            ["6", "w = 0.85", "Averaged the two weights instead of multiplying them"],
+            ["9", "One pair every few seconds", "Applied the 600 km loss to one photon only"],
+            ["13", "n = 3", "Counted only bit flips, so 1 + n instead of 1 + 3n"],
+            ["15", "101 = 2 × 7² − 1", "Missed the 4 leakage-removal qubits outside the code"],
+            ["19", "Ciphertext 1,184 for ML-KEM-768", "Used the encapsulation-key formula for the ciphertext"],
+            ["23", "k = 4", "Took 1/4 as the miss probability instead of 3/4"],
           ],
-          "Wrong answers and their usual causes."),
-        p("Look at problem 26 as an example. A three-bit repetition code fails when two or three bits flip, not only when all three do. The probability is 3p²(1 − p) + p³, which equals 3p² − 2p³ = 0.028 at p = 0.1. A student who answers 0.001 has computed p³ and has seen the code as far more powerful than it is. This is the difference between a plausible answer and a correct one: the wrong answer is still small and still looks sensible."),
-        h3("Why error analysis beats more practice"),
-        p("Doing another ten problems without analysing mistakes tends to repeat them. Writing one sentence per mistake takes about a minute and often removes it for good. A short log, with columns for the problem, the wrong answer and the cause, becomes your own version of the table above. After a week it shows a pattern, and the pattern tells you which topic to review."),
-        p("There is also a quality check in the other direction. If you get a problem right but cannot say why, treat it as unfinished. Explain the answer aloud or in writing, as if to a friend who has not seen the lesson. If the explanation falters, the right answer was partly luck."),
-        callout("A final habit", "Before submitting any numerical answer, ask three questions: Is it the right size? Does it have the right sign or range? Do the units make sense? A probability above 1, a negative count of shots or a fidelity of 1.3 is wrong whatever the method looks like."),
-      ],
-    },
-    {
-      id: "revision-plan",
-      heading: "A revision plan using this set",
-      blocks: [
-        p("A problem set is only useful if you use it on a schedule. Here is a plan that takes about a week of short sessions."),
-        table(
-          ["Day", "Do", "Aim"],
-          [
-            ["1", "Problems 1–11 (qubits, measurement, gates)", "Normalisation, Born rule, Hadamard identities"],
-            ["2", "Problems 12–18 (entanglement, teleportation)", "Product test, Bell states, resource counts"],
-            ["3", "Problems 19–25 (algorithms)", "Grover, phase estimation, order finding"],
-            ["4", "Problems 26–31 (error correction, simulation)", "Binomial sums, code scaling"],
-            ["5", "Problems 32–36 (networking, cryptography)", "Loss, BB84 statistics"],
-            ["6", "Challenge problems C and D", "Combining ideas, scaling"],
-            ["7", "Challenge E and a re-do of every problem you missed", "Explaining in your own words"],
-          ],
-          "A one-week plan for the practice set."),
-        p("Keep a list of the problems you missed and their cause. After the week, the list shows which lesson to reread. Most people find that three or four causes account for nearly all the misses."),
-        h3("What to do when you are stuck"),
-        ol(
-          "Write the question in one sentence of your own words.",
-          "Identify which lesson the problem comes from, using the topic line before each group.",
-          "Try a smaller case. If a problem about 1,024 items is hard, do it for 4 or 8 first.",
-          "Run a widget to see a similar circuit in action.",
-          "Only then open the solution, and read it as a method, not as a number.",
+          "Wrong answers and their usual causes."
+        ),
+        p("Look at problem 6 as an example. Averaging w₁ = 0.9 and w₂ = 0.8 gives 0.85, which sounds reasonable and leads to a confident CHSH value of 2.40. The true weight is 0.72 and the true value 2.036, barely a violation. The error is a wrong model, not a slip: each swap passes on the noise of both links."),
+        h3("Three checks before you accept any answer here"),
+        ul(
+          "Range: a probability, fidelity or Werner weight outside 0 to 1, or a CHSH value above 2√2 = 2.828, is wrong whatever the method.",
+          "Direction: more distance, more swaps or more cycles must make things worse; if your number improves, a sign or an exponent is reversed.",
+          "Source: say whether each input was computed, chosen as an illustration or reported by a named source. An answer that mixes the three without saying so cannot be checked by anyone else."
         ),
       ],
     },
@@ -289,17 +305,21 @@ export const practiceLesson: Lesson = {
       id: "close",
       heading: "Where to go next",
       blocks: [
-        p("If you got most of these right, you have the core of the subject. If some groups felt weak, go back to the lessons in the table at the top. The problems reuse the lessons’ numbers on purpose, so the revisit is quick."),
-        p("To go further, try writing your own circuits in a simulator, change the numbers in a worked example and predict the outcome before running it, or pick one lesson and explain it aloud to someone else. Teaching is the hardest test of whether something has stuck."),
+        p("If most of these came out right, you can move a number from one lesson into another and know what it means when it arrives. The projects are the natural next step. The BB84 simulation project turns problem 23 into a working key-distillation pipeline, the surface-code simulation project produces its own version of problem 16’s ratios, and the fault-tolerant resource estimate lesson does problem 18 and worked problem C properly."),
+        p("If one group went badly, return to the lessons named in its opening line and try the group again a few days later, without looking at the solutions first."),
       ],
     },
   ],
   refs: [
-    { title: "Course lessons referenced by this problem set", url: "https://quantumatlas.in/learn", publisher: "QuantumAtlas Learning Centre", note: "Sources for the underlying facts are listed at the end of each lesson. No new external sources are used on this page." },
-    { title: "Satellite-based entanglement distribution over 1200 kilometers", url: "https://arxiv.org/abs/1707.01339", publisher: "J. Yin et al., arXiv:1707.01339 (Science 2017)", note: "Opened 10 December 2026. Abstract: compares with direct transmission through the best commercial telecom fibres with a loss of 0.16 dB/km." },
-    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "Google Quantum AI and collaborators, arXiv:2408.13687", note: "Opened 10 December 2026. Abstract: logical error suppressed by Λ = 2.14 ± 0.02 per increase of code distance by two; 101-qubit distance-7 code with 0.143% error per cycle. PDF: a distance-d code uses 2d² − 1 physical qubits (49 data plus 48 measure qubits at d = 7, plus 4 leakage-removal qubits)." },
-    { title: "Quantum cryptography: Public key distribution and coin tossing", url: "https://arxiv.org/abs/2003.06557", publisher: "C. H. Bennett and G. Brassard, arXiv:2003.06557 (reprint of the 1984 paper)", note: "Opened 10 December 2026. PDF: an eavesdropper who measures and resends every photon in the rectilinear basis induces disagreements in 1/4 of the photons later re-measured in the original basis." },
-    { title: "A fast quantum mechanical algorithm for database search", url: "https://arxiv.org/abs/quant-ph/9605043", publisher: "L. K. Grover, arXiv:quant-ph/9605043", note: "Opened 10 December 2026. Abstract: an item among N is found in O(√N) steps, against about N/2 classical look-ups for a 50% chance." },
-    { title: "Basics of quantum information: Single systems, Quantum information", url: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information", publisher: "IBM Quantum Learning, John Watrous", note: "Opened 10 December 2026. Checked quantum state vectors, the Euclidean-norm condition, unitary operations and the standard single-qubit gates used in the problems." },
+    { title: "Satellite-based entanglement distribution over 1200 kilometers", url: "https://arxiv.org/abs/1707.01339", publisher: "J. Yin et al., arXiv:1707.01339 (Science 356, 1140, 2017)", note: "Opened 22 December 2026. Abstract checked: entangled pairs sent from a satellite to two ground stations 1,203 km apart; Bell value 2.37 ± 0.09; effective link efficiency more than 12 orders of magnitude higher than direct bidirectional transmission through telecom fibre with 0.16 dB/km loss." },
+    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "Google Quantum AI and collaborators, arXiv:2408.13687", note: "Opened 22 December 2026, abstract and full text (arxiv.org/pdf/2408.13687). Abstract: Λ = 2.14 ± 0.02; distance-7 memory on 101 qubits at 0.143% ± 0.003% per cycle; 2.4 ± 0.3 beyond the best physical qubit; distance-5 real-time decoding with 63 µs average latency and a 1.1 µs cycle. Full text: 2d² − 1 qubits per logical qubit, 49 data plus 48 measure plus 4 leakage-removal qubits at d = 7, and neural-network-decoder rates of 6.50 × 10⁻³ (d = 3) and 3.03 × 10⁻³ (d = 5) per cycle." },
+    { title: "Quantum cryptography: Public key distribution and coin tossing", url: "https://arxiv.org/abs/2003.06557", publisher: "C. H. Bennett and G. Brassard, arXiv:2003.06557 (reprint of the 1984 paper)", note: "Opened 22 December 2026, full text (arxiv.org/pdf/2003.06557). Checked: presented at the International Conference on Computers, Systems and Signal Processing, Bangalore, 10 to 12 December 1984; photons polarised at 0°, 45°, 90° and 135° in two conjugate bases; a measure-and-resend eavesdropper induces disagreement in 1/4 of the photons later re-measured in the original basis." },
+    { title: "NIST Releases First 3 Finalized Post-Quantum Encryption Standards", url: "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards", publisher: "National Institute of Standards and Technology", note: "Opened 22 December 2026. Checked: dated 13 August 2024; FIPS 203 (ML-KEM, from CRYSTALS-Kyber) for general encryption, FIPS 204 (ML-DSA, from CRYSTALS-Dilithium) for signatures, FIPS 205 (SLH-DSA, from SPHINCS+) as a backup signature method." },
+    { title: "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard", url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf", publisher: "National Institute of Standards and Technology", note: "Opened 22 December 2026. Checked: size formulas 384k + 32 (encapsulation key), 768k + 96 (decapsulation key) and 32(d_u k + d_v) (ciphertext); Table 2 values of k, d_u and d_v for the three parameter sets; Table 3 sizes (800/1,632/768, 1,184/2,400/1,088 and 1,568/3,168/1,568 bytes, with a 32-byte shared secret); security categories 1, 3 and 5." },
+    { title: "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", url: "https://arxiv.org/abs/1905.09749", publisher: "C. Gidney and M. Ekerå, arXiv:1905.09749", note: "Opened 22 December 2026. Abstract checked: 10⁻³ physical gate error, 1 µs surface-code cycle, 10 µs reaction time; 3n + 0.002n lg n logical qubits, 0.3n³ + 0.0005n³ lg n Toffolis and 500n² + n² lg n measurement depth. The 20 million qubits and 8 hours appear in the title, not in the abstract." },
+    { title: "How to factor 2048 bit RSA integers with less than a million noisy qubits", url: "https://arxiv.org/abs/2505.15917", publisher: "C. Gidney, arXiv:2505.15917 (May 2025)", note: "Opened 22 December 2026. Abstract checked: less than a million noisy qubits and less than a week, against 20 million qubits and 8 hours in 2019; 0.1% uniform gate error, 1 µs cycle, 10 µs reaction time; the longer run time attributed mainly to more Toffoli gates and fewer magic-state factories." },
+    { title: "Improved simulation of stabilizer circuits", url: "https://arxiv.org/abs/quant-ph/0406196", publisher: "S. Aaronson and D. Gottesman, arXiv:quant-ph/0406196", note: "Opened 22 December 2026, abstract and full text (arxiv.org/pdf/quant-ph/0406196). Checked: a tableau of 2n rows of 2n + 1 bits (destabilizers and stabilizers, each with a phase bit); O(n) time per CNOT, Hadamard or phase gate and O(n²) per measurement; the CHP program handles thousands of qubits easily." },
+    { title: "Perfect quantum error correcting code", url: "https://arxiv.org/abs/quant-ph/9602019", publisher: "R. Laflamme, C. Miquel, J. P. Paz and W. H. Zurek, arXiv:quant-ph/9602019", note: "Opened 22 December 2026. Abstract checked: one qubit encoded in five, described as the minimal number; sixteen alternatives (no error plus fifteen one-qubit errors) identified by measuring four extra qubits." },
+    { title: "Universal algorithm for optimal estimation of quantum states from finite ensembles", url: "https://arxiv.org/abs/quant-ph/9707028", publisher: "R. Derka, V. Bužek and A. K. Ekert, arXiv:quant-ph/9707028", note: "Opened 22 December 2026, full text (arxiv.org/pdf/quant-ph/9707028). Checked: for spin-1/2 the optimal mean fidelity from N copies is (N + 1)/(N + 2), attributed to Massar and Popescu; N = 1 gives the 2/3 classical teleportation benchmark used here (my arithmetic)." },
   ],
 };
