@@ -1,5 +1,5 @@
 import type { Lesson } from "../lessonTypes";
-import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { p, h3, ul, ol, math, example, callout, diagram, table, check, circuit, g } from "../lessonBuild";
 
 export const complexityLesson: Lesson = {
   slug: "quantum-complexity-theory",
@@ -8,226 +8,314 @@ export const complexityLesson: Lesson = {
   title: "Quantum Complexity Theory",
   seoTitle: "Quantum Complexity Theory Explained: BQP, BPP, NP, Oracle Separations and What Is Proven",
   description:
-    "A careful guide to what quantum computers can and cannot do in principle: the classes P, NP, BPP and BQP, error reduction, the proven inclusions up to PSPACE, query complexity and oracle separations from Deutsch–Jozsa to Raz–Tal, why factoring is not believed NP-complete, and how to separate proof from evidence from belief.",
+    "A careful guide to what quantum computers can and cannot do in principle: the classes P, NP, BPP and BQP, error reduction with exact numbers, the proven chain up to PSPACE, path sums, query complexity and oracle separations from Deutsch–Jozsa to Raz–Tal, why factoring is not believed NP-complete, sampling arguments, and how to separate proof from evidence from belief.",
   intro: [
     "Complexity theory asks how the resources needed to solve a problem, usually time, grow with the size of the input. Quantum complexity theory asks the same question for quantum computers, and its main question is the one everyone wants answered: which problems become easy on a quantum computer, and which do not?",
-    "The honest answer is subtle. A few things are proven. Many are believed on strong evidence. Many headline claims, such as ‘quantum computers solve NP-complete problems instantly’, are simply false. This lesson separates the three levels carefully, using the proven inclusions between classes, the oracle results that show where speed-ups are real, and the open questions that nobody can answer yet.",
-    "You need the Level 3 algorithm lessons, especially Grover’s optimality and Simon’s problem. No prior complexity theory is assumed; every class used is defined.",
+    "The honest answer has three layers. A few things are proven. Many are believed on strong evidence. Many headline claims, such as ‘quantum computers solve NP-complete problems instantly’, are false as stated. This lesson keeps the three layers apart, using the proven inclusions between classes, the oracle results that show where speed-ups are real, and the open questions that nobody can answer yet.",
+    "You need the Level 3 algorithm lessons, especially Grover’s algorithm, Simon’s algorithm and Shor’s algorithm. No prior complexity theory is assumed; every class used is defined, and the worked examples use small inputs you can check by hand.",
   ],
   youWillLearn: [
     "What a complexity class is, and the definitions of P, NP, BPP and BQP.",
-    "How to reduce the error of a bounded-error algorithm, with numbers.",
-    "The proven chain BPP ⊆ BQP ⊆ PP ⊆ P^#P ⊆ PSPACE, and what it implies.",
-    "Query complexity: Deutsch–Jozsa, Simon, Grover, and why oracle separations are evidence, not proof.",
-    "The Raz–Tal oracle separation of BQP from the polynomial hierarchy, and what it does not show.",
-    "Why factoring is in BQP but is not believed to be NP-complete.",
-    "A scale for how much to trust any claim of quantum advantage.",
+    "How repetition and majority vote shrink the error of a bounded-error algorithm, with exact binomial numbers.",
+    "The proven chain BPP ⊆ BQP ⊆ PP ⊆ P^#P ⊆ PSPACE, and why proving BPP ≠ BQP is out of reach.",
+    "How a path sum computes an amplitude in polynomial memory, with signed path counts on a two-qubit circuit.",
+    "Query complexity: Deutsch–Jozsa, Simon and Grover, and why oracle separations are evidence, not proof.",
+    "What the Raz–Tal oracle separation of BQP from the polynomial hierarchy says and does not say.",
+    "Why factoring is in BQP but sits in NP ∩ coNP and is not believed NP-complete, and what sampling arguments add.",
+    "A five-level scale for how much to trust any claim of quantum advantage.",
   ],
   prerequisites: [
     { slug: "quantum-algorithms", title: "Quantum Algorithms" },
     { slug: "grovers-algorithm", title: "Grover’s Algorithm" },
+    { slug: "simons-algorithm-explained", title: "Simon’s Algorithm" },
     { slug: "shors-algorithm", title: "Shor’s Algorithm" },
   ],
   next: [
+    { slug: "tensor-networks", title: "Tensor Networks" },
+    { slug: "resource-estimation", title: "Resource Estimation" },
+    { slug: "annealing-versus-gate-models", title: "Annealing versus Gate Models" },
     { slug: "quantum-algorithm-design-patterns", title: "Quantum Algorithm Design Patterns" },
-    { slug: "quantum-simulation-deep-dive", title: "Quantum Simulation Deep Dive" },
-    { slug: "adiabatic-quantum-computing", title: "Adiabatic Quantum Computing" },
   ],
-  checkedOn: "December 2, 2026",
+  checkedOn: "December 22, 2026",
   refsNote:
-    "I opened the Fortnow and Rogers paper (arXiv cs/9811023), the abstract of Raz and Tal’s oracle separation (ECCC report 2018/107), and the Bennett–Bernstein–Brassard–Vazirani abstract and Montanaro’s survey earlier in this course. Statements attributed to Bernstein and Vazirani come from how the Fortnow–Rogers paper describes them; I did not open the Bernstein–Vazirani paper itself. Simon’s problem, Kitaev’s QMA result, and the facts about NP, coNP and factoring are standard textbook material that I did not reopen. All numerical examples were computed directly.",
+    "Explanations, examples and numbers on this page were written and computed for QuantumAtlas (NumPy 2.5.3); the circuit widgets are QuantumAtlas simulations. Each reference below was opened on 22 December 2026, and its note says what was checked on that page. Where a reference is an arXiv abstract page, only the abstract was used; where a full text was opened, the note says so. Statements about papers are the authors’ own results as their pages present them, at the date of each source.",
   sections: [
     {
       id: "what",
       heading: "What a complexity class is",
       blocks: [
-        p("A decision problem is a question with a yes or no answer, for example ‘is this number prime?’ or ‘does this graph have a path visiting every vertex exactly once?’. A complexity class is a collection of such problems that can be solved within a given resource budget. Theorists group problems this way because a class tells you something that does not depend on the machine: if a problem is in a class, every reasonable computer can solve it in roughly that budget, up to a polynomial factor."),
-        p("The key divide is between polynomial and exponential growth. If the running time is a polynomial in the input length n, such as n² or n³, doubling the input makes the work grow by a fixed factor. If it is exponential, such as 2ⁿ, adding a few more bits of input doubles the work again and again. ‘Efficient’ in theory means polynomial time."),
+        p("A decision problem is a question with a yes or no answer, for example ‘does this formula have a satisfying assignment?’ or ‘does N have a prime factor no larger than k?’. A complexity class is a collection of such problems that can be solved within a given resource budget. Classes are useful because membership does not depend on the details of one machine: a problem that one reasonable model solves in polynomial time, another solves in polynomial time too, up to a polynomial change in the exponent."),
+        p("The key divide is between polynomial and exponential growth. If the running time is a polynomial in the input length n, such as n² or n³, doubling the input multiplies the work by a fixed factor (8 for n³). If it is exponential, such as 2ⁿ, every extra bit doubles the work again. ‘Efficient’ in complexity theory means polynomial time."),
         table(
           ["Class", "Informal meaning", "Example"],
           [
-            ["P", "Solvable in polynomial time by a deterministic classical computer", "Is this number divisible by 7? Is a graph connected?"],
+            ["P", "Solvable in polynomial time by a deterministic classical computer", "Is a graph connected? Is N prime? (The Cornell course notes record that primality testing was placed in P by the AKS algorithm in 2002.)"],
             ["NP", "A claimed yes-answer can be checked in polynomial time", "Does this formula have a satisfying assignment? Given one, checking it is easy."],
-            ["BPP", "Solvable in polynomial time by a classical randomised computer that errs with probability at most 1/3", "Testing whether a number is prime by randomised tests."],
-            ["BQP", "Solvable in polynomial time by a quantum computer that errs with probability at most 1/3", "Factoring (Shor’s algorithm), simulating quantum systems."],
-            ["PSPACE", "Solvable using a polynomial amount of memory, with unlimited time", "Many perfect-play game questions."],
+            ["BPP", "Solvable in polynomial time by a classical randomised computer that errs with probability at most 1/3", "Everything in P, since a deterministic algorithm is a randomised one that ignores its coins."],
+            ["BQP", "Solvable in polynomial time by a quantum circuit family that errs with probability at most 1/3", "Decision versions of factoring and discrete logarithm (Shor)."],
+            ["PSPACE", "Solvable using a polynomial amount of memory, with no limit on time", "Evaluating every amplitude of a polynomial-size quantum circuit, one path at a time (see below)."],
           ]
         ),
-        p("The letters B, P and Q stand for bounded-error, probabilistic and quantum. The definition of BQP is: a problem is in BQP if there is a family of polynomial-size quantum circuits, generated by an efficient classical procedure, that on every input outputs the right answer with probability at least 2/3."),
+        p("The letters stand for bounded-error (B), probabilistic (P) and quantum (Q). Watrous’s survey ‘Quantum Computational Complexity’ defines BQP with ‘polynomial-time generated’ circuit families: an efficient classical procedure prints the circuit for each input length, each circuit outputs one qubit, yes-instances are accepted with probability at least 2/3 and no-instances with probability at most 1/3. Montanaro’s survey gives the same informal reading in its Table 1. Requiring a classical procedure to generate the circuits stops a family from hiding answers in its design."),
         example(
           "Polynomial against exponential, in numbers",
-          "Compare a polynomial cost n³ with an exponential cost 2ⁿ. At n = 10: 1,000 against 1,024, almost the same. At n = 50: 125,000 against about 1.1 × 10¹⁵. At n = 100: 1,000,000 against about 1.3 × 10³⁰.",
-          "On a machine doing 10⁹ operations per second, 10⁶ operations take a millisecond. But 2¹⁰⁰ operations take about 1.3 × 10²¹ seconds, which is about 4 × 10¹³ years, roughly three thousand times the age of the universe.",
-          "The crossover is not gradual. The two curves look similar for small n and then separate completely, which is why theorists draw the line at polynomial and not at a particular constant."
+          "Compare a polynomial cost n³ with an exponential cost 2ⁿ. At n = 10: 1,000 against 1,024, almost the same. At n = 50: 125,000 against about 1.13 × 10¹⁵. At n = 100: 1,000,000 against about 1.27 × 10³⁰.",
+          "At an illustrative 10⁹ operations per second, 10⁶ operations take a millisecond. But 2¹⁰⁰ operations take about 1.27 × 10²¹ seconds, which is about 4.0 × 10¹³ years.",
+          "The curves look alike for small n and then separate completely, which is why the line is drawn at polynomial versus exponential."
         ),
         example(
           "Checking versus finding: the NP idea",
-          "Take the formula (x₁ OR x₂) AND (NOT x₁ OR x₃) AND (NOT x₂ OR NOT x₃) from the Grover lesson. Someone claims x = (0, 1, 0) satisfies it.",
-          "Checking takes one pass through the three clauses: (0 OR 1) = true, (1 OR 0) = true, (0 OR 1) = true. All three hold, so the claim is verified in a number of steps proportional to the formula size.",
-          "Finding a satisfying assignment from scratch means searching up to 2³ = 8 assignments here, and 2ⁿ in general. NP is the class where checking is fast. Whether finding is also fast, the P versus NP question, is open.",
-          "Grover’s algorithm attacks the finding step and reduces 2ⁿ to about 2^(n/2), which is still exponential."
+          "Take the formula (x₁ OR x₂) AND (NOT x₁ OR x₃) AND (NOT x₂ OR NOT x₃). Someone claims (x₁, x₂, x₃) = (0, 1, 0) satisfies it.",
+          "Checking takes one pass through the three clauses: (0 OR 1) = true, (1 OR 0) = true, (0 OR 1) = true. All three hold, so the claim is verified in a number of steps proportional to the size of the formula.",
+          "Finding a satisfying assignment from scratch means searching up to 2³ = 8 assignments here, and 2ⁿ in general. Running all 8 shows exactly two satisfy it: (0, 1, 0) and (1, 0, 1).",
+          "NP is the class where checking is fast. Whether finding is also fast, the P versus NP question, is open. Grover-type search attacks the finding step and replaces 2ⁿ by about 2^(n/2), which is still exponential."
         ),
-        callout("What BQP is not", "BQP is not the class of problems quantum computers solve ‘instantly’, and it is not a class of NP-complete problems. It is a class of problems solvable in polynomial time with a small chance of error. Where it sits relative to NP is the central open question."),
+        callout("What BQP is not", "BQP is not the class of problems quantum computers solve ‘instantly’, and it is not known to contain any NP-complete problem. It is the class of decision problems a quantum computer solves in polynomial time with a small, fixed chance of error. Watrous’s survey lists whether NP ⊆ BQP among the open problems, and describes it as unlikely but unresolved."),
       ],
     },
     {
       id: "error",
       heading: "Why ‘2/3’ does not matter: error reduction",
       blocks: [
-        p("The constants 1/3 and 2/3 in the definition look arbitrary, and they are. Any fixed bound strictly between 1/2 and 1 gives the same class, because errors can be driven down by repeating the computation and taking a majority vote. The Fortnow and Rogers paper notes that Bernstein and Vazirani showed the error in BQP can be made exponentially small."),
+        p("The constants 1/3 and 2/3 in the definition look arbitrary, and they are. Watrous’s survey proves (its Proposition 3) that the constants can be changed without changing the class, by running the circuit many times and taking the majority. Fortnow and Rogers, citing Bernstein and Vazirani, note in the full text of their paper that, as with BPP, the error of a BQP algorithm can be assumed exponentially small. The calculation behind this is an exact binomial sum, and it is worth doing once."),
+        math([
+          "P(majority wrong) = Σ_{j = (k+1)/2}^{k} C(k, j) · pʲ · (1 − p)^(k − j),   k odd",
+          "p = 1/3:  k = 1 → 0.333,  k = 3 → 0.259,  k = 11 → 0.122,  k = 21 → 0.0557",
+          "          k = 51 → 0.00689,  k = 101 → 0.000272,  k = 193 → 9.03 × 10⁻⁷",
+        ], "Majority-vote error for k independent runs, each wrong with probability p. Computed exactly in NumPy."),
         example(
-          "Majority vote on a quantum algorithm",
+          "How many runs to reach one in a million?",
           "Start from an algorithm that is wrong with probability p = 1/3 on each run. Run it k times (k odd) and output the majority answer. The majority is wrong only if more than half of the runs are wrong.",
-          "k = 1: error 0.333. k = 3: error 0.259. k = 11: error 0.122. k = 21: error 0.056. k = 51: error 0.0069. k = 101: error 0.00027.",
-          "To get below 10⁻⁶ the number of repetitions needed is k = 193 (I counted exactly using the binomial formula).",
-          "The error falls exponentially in k, so a few hundred repetitions suffice for any practical purpose. For this reason the exact 1/3 is a convention, not a feature.",
-          "In the real world there is one more caveat. The repetitions are only useful if the errors are independent, which is true for the algorithmic randomness in measurement but not for systematic hardware faults."
+          "Scanning odd k, the first value with error below 10⁻⁶ is k = 193 (error 9.03 × 10⁻⁷); at k = 191 the error is still 1.02 × 10⁻⁶.",
+          "Now weaken the algorithm. With p = 0.40 the first k below 10⁻⁶ is 553. With p = 0.45 it is 2,249. The closer p is to 1/2, the more runs you need, but for any fixed p below 1/2 the count is a constant that does not grow with the input size.",
+          "So a bounded-error polynomial-time algorithm stays polynomial-time after amplification: 193 times a polynomial is still a polynomial. That is the formal reason the exact 1/3 is a convention.",
+          "The binomial formula assumes the runs fail independently. A fault that repeats the same way on every run, such as a miscalibrated gate that always tilts the answer, is not reduced by voting. Complexity classes assume an ideal machine; real hardware needs error correction for that assumption to hold."
         ),
-        p("This is the same trick that the classical class BPP uses, and it is the reason BPP is a sensible class and not a fragile one. Both classes allow a small, controllable error. The class EQP, the quantum analogue of P with no error allowed, appears stronger than P according to the Fortnow–Rogers paper’s summary of Bernstein and Vazirani, but it is a more fragile class that depends on exactly which gate set is used."),
+        p("Fortnow and Rogers also define EQP, exact quantum polynomial time, where the error must be zero. Deutsch–Jozsa is the classic exact algorithm: de Wolf’s lecture notes state that it decides its promise problem with certainty using one quantum query. Zero error is a demanding requirement, and most of this lesson uses the bounded-error class BQP."),
       ],
     },
     {
       id: "inclusions",
       heading: "What is proven: the chain of inclusions",
       blocks: [
-        p("Classical computers can simulate quantum circuits, only slowly. That simple fact already pins BQP between two classical classes. The strongest results I opened are stated in the Fortnow and Rogers paper (arXiv cs/9811023), which restates a result of Adleman, DeMarrais and Huang in the form BQP ⊆ PP ⊆ P^#P ⊆ PSPACE, and shows BQP is contained in a class called AWPP."),
-        diagram("complexity-map", "The proven chain of inclusions. NP is drawn overlapping BQP because neither containment is known."),
+        p("A classical computer can simulate a quantum circuit, only slowly, and a quantum computer can run any classical randomised computation. These two facts pin BQP between classical classes. In the full text of their paper, Fortnow and Rogers state the bound BQP ⊆ PP ⊆ P^#P ⊆ PSPACE as a result of Adleman, DeMarrais and Huang (their Corollary 3.5), and improve it by proving BQP ⊆ AWPP (their Theorem 3.1)."),
+        diagram("complexity-map", "Nested boxes for P, BPP, BQP, PP, P^#P and PSPACE, with NP drawn as a dashed box overlapping BQP because neither containment is known. The proven chain is printed underneath."),
         ul(
-          "P ⊆ BPP ⊆ BQP. Every classical randomised computation can be run on a quantum computer, since quantum circuits can generate random bits and compute reversibly. So quantum computers do at least what classical ones do.",
-          "BQP ⊆ PP ⊆ P^#P ⊆ PSPACE. A classical computer can compute each amplitude of a quantum circuit by summing over paths, using polynomial memory but exponential time. Hence anything in BQP is solvable in polynomial space.",
-          "BQP is low for PP (PP^BQP = PP), according to the same paper. In plain words, giving a PP machine a free BQP subroutine adds no power."
+          "P ⊆ BPP: a deterministic algorithm is a randomised one that ignores its random bits.",
+          "BPP ⊆ BQP: Watrous’s survey (Section IV.3) builds NAND, FANOUT and random-bit gates from quantum gates, so a BPP circuit family can be simulated gate by gate.",
+          "BQP ⊆ PP ⊆ P^#P ⊆ PSPACE: the Adleman–DeMarrais–Huang chain as Fortnow and Rogers state it. The next section shows the idea behind it.",
+          "BQP is low for PP, PP^BQP = PP: proven by Fortnow and Rogers (their Corollary 3.4) and restated as Theorem 6 in Watrous’s survey. Giving a PP machine a free BQP subroutine adds no power."
         ),
-        p("There are two big consequences. First, a quantum computer cannot solve anything that classical computers cannot solve at all: BQP is inside PSPACE, so every problem it solves is classically computable, only possibly slowly. The theory of computability is unchanged. Second, proving that BQP is strictly larger than BPP, the formal statement that quantum computers are more powerful than classical randomised ones, would also prove that BPP is strictly smaller than PSPACE, which is, in the words of the Fortnow–Rogers paper, ‘presumably difficult’. We cannot prove such a separation without a breakthrough in classical complexity theory."),
-        callout("The consequence for ‘quantum supremacy’ proofs", "An unconditional proof that quantum computers beat classical ones for some decision problem would settle a question in classical complexity that has resisted decades of effort. This is why all evidence for quantum advantage is conditional: it holds relative to an oracle, or assuming a conjecture, or on a specific experiment."),
-        p("Fortnow and Rogers also conjecture, as their paper states, that BQP contains no interesting complexity classes outside BPP. This is a conjecture. Factoring is a problem in BQP that is not known to be in BPP, and it is the main example in the other direction, which is discussed below."),
+        p("Two consequences follow. First, everything a quantum computer decides is classically decidable: BQP sits inside PSPACE, so the theory of computability is unchanged, and only the cost changes. Second, an unconditional proof that quantum computers beat classical randomised ones for decision problems would prove BPP ≠ PSPACE, because BPP ⊆ BQP ⊆ PSPACE. Fortnow and Rogers call that separation ‘a presumably difficult task’."),
+        math([
+          "If BPP ≠ BQP and BQP ⊆ PSPACE, then BPP ≠ PSPACE.",
+          "Contrapositive: until someone proves BPP ≠ PSPACE, nobody can prove BPP ≠ BQP.",
+        ], "Why every unconditional quantum-advantage theorem for decision problems would also be a classical separation."),
+        callout("The consequence for advantage claims", "An unconditional proof that quantum computers beat classical ones for some decision problem would settle a question in classical complexity at the same time. That is why all current evidence for quantum advantage is conditional: it holds relative to an oracle, or assuming a conjecture, or for a specific experiment at a specific size."),
+        p("Fortnow and Rogers end their paper with a conjecture in the other direction: that BQP contains no interesting complexity classes outside BPP. That is a conjecture, not a theorem, and it is compatible with BQP containing individual hard problems such as factoring. The paper itself notes that quantum computers ‘can quickly solve some problems not known complete such as factoring’."),
       ],
     },
     {
       id: "paths",
       heading: "Why BQP fits inside PSPACE: summing over paths",
       blocks: [
-        p("The inclusion BQP ⊆ PSPACE has a simple core. The amplitude of any outcome of a quantum circuit is a sum over computational paths, and the sum can be evaluated one path at a time, reusing the same memory. This takes exponential time but only polynomial space."),
+        p("The inclusion in PSPACE has a short core. The amplitude of any output of a quantum circuit is a sum over computational paths, one term per sequence of intermediate basis states. The sum can be evaluated one path at a time, reusing the same memory. That takes exponential time but only polynomial space."),
         example(
           "A path sum on one qubit",
-          "Apply H twice to |0⟩. The Hadamard matrix has entries ±1/√2. The amplitude of ending in |0⟩ is the sum over the two possible intermediate values m ∈ {0, 1} of ⟨0|H|m⟩⟨m|H|0⟩.",
-          "m = 0: (1/√2)(1/√2) = 1/2. m = 1: (1/√2)(1/√2) = 1/2. Total: 1/2 + 1/2 = 1.",
+          "Apply H twice to |0⟩. The Hadamard matrix has entries ±1/√2. The amplitude of ending in |0⟩ is the sum over the intermediate value m ∈ {0, 1} of ⟨0|H|m⟩⟨m|H|0⟩.",
+          "m = 0: (1/√2)(1/√2) = 1/2. m = 1: (1/√2)(1/√2) = 1/2. Total: 1.",
           "The amplitude of ending in |1⟩: m = 0 gives (1/√2)(1/√2) = 1/2, and m = 1 gives (−1/√2)(1/√2) = −1/2. Total: 0.",
-          "The two paths to |1⟩ cancel, which is interference. The two paths to |0⟩ add. This is exactly the mechanism used in every algorithm.",
-          "In a circuit with h Hadamard gates there can be 2ʰ paths, each with magnitude 2^(−h/2). A classical program can add them one at a time, keeping only a running total and the current path, so it needs little memory but time up to about 2ʰ."
+          "The two paths to |1⟩ cancel; the two paths to |0⟩ add. NumPy gives H·H = identity, as it must. This cancellation is the mechanism every quantum algorithm exploits."
         ),
-        p("That trade, little memory for much time, is the heart of the proof that BQP is in PSPACE. The stronger inclusion in PP, in the Fortnow–Rogers paper’s chain, comes from counting paths with signs, which is what PP-type computations do. The path picture also explains why classical simulation of general quantum circuits seems hard: cancellations between exponentially many paths cannot be skipped without knowing structure."),
+        example(
+          "Signed path counts on two qubits",
+          "Take |00⟩, apply H to both qubits, then CZ, then H to both qubits again. There are four Hadamards, so every path has magnitude (1/√2)⁴ = 1/4 and a sign of +1 or −1. A path is fixed by the intermediate state x after the first layer (four choices), and its sign is (−1) for CZ when x = 11, times (−1)^(x·y) for the second layer ending in y.",
+          "Counting signs for each output y: y = 00 has 3 positive and 1 negative path, so amplitude (3 − 1)/4 = 1/2. y = 01 and y = 10 also have 3 positive and 1 negative, amplitude 1/2. y = 11 has 1 positive and 3 negative, amplitude −1/2.",
+          "Multiplying the 4 × 4 matrices directly in NumPy gives the state (1/2, 1/2, 1/2, −1/2), the same as the path count.",
+          "Each amplitude is (number of positive paths − number of negative paths) / 2^(h/2), with h the number of Hadamards. A difference of two counts is exactly what counting classes such as #P and its signed relative GapP compute; Watrous’s survey covers these GapP functions in its Section IV.5. A PP machine only needs to tell whether the accept probability is above or below 1/2, which it can do from such counts."
+        ),
+        table(
+          ["Method", "Memory for n qubits", "Time", "At n = 50"],
+          [
+            ["Store the full state vector (16 bytes per complex amplitude)", "2ⁿ × 16 bytes", "About (number of gates) × 2ⁿ", "1.80 × 10¹⁶ bytes, about 18 petabytes"],
+            ["Path sum, one path at a time", "Polynomial: the current path and a running total", "Up to about 2ʰ for h branching gates", "A few kilobytes of memory; time is the problem"],
+          ],
+          "Memory figures computed: 2³⁰ × 16 B ≈ 1.72 × 10¹⁰ B, 2⁴⁰ × 16 B ≈ 1.76 × 10¹³ B, 2⁵⁰ × 16 B ≈ 1.80 × 10¹⁶ B."
+        ),
+        p("That trade, little memory for much time, is the heart of BQP ⊆ PSPACE. It also explains why general classical simulation seems hard: the cancellations between exponentially many paths cannot be skipped without knowing structure. Practical simulators sit between the two rows of the table, for example by contracting a network of small tensors in a clever order. The Tensor Networks lesson covers that middle ground; here the point is only the worst case."),
       ],
     },
     {
       id: "queries",
       heading: "Query complexity: where speed-ups can be proven",
       blocks: [
-        p("Because separating the real classes is out of reach, theorists study a simpler model in which proofs are possible. In the query model, the input is a black box (an oracle) and the only cost counted is the number of times the black box is called. Everything else is free. Lower bounds in this model can be proven for real, because there is no way to cheat by finding structure in a program."),
-        p("The three algorithms you met in Level 3 are query-model results."),
+        p("Because separating the real classes is out of reach, theorists study a simpler model in which lower bounds can be proven. In the query model the input is a black box (an oracle) and the only cost counted is the number of times the box is called. Everything else is free. Lower bounds here are real theorems, because an algorithm cannot shortcut the box by reading its code."),
         table(
-          ["Problem", "Classical queries", "Quantum queries", "Gap"],
+          ["Problem", "Classical queries", "Quantum queries", "What kind of gap"],
           [
-            ["Deutsch–Jozsa: constant or balanced on n bits (promise)", "2ⁿ⁻¹ + 1 for certainty", "1", "Exponential versus deterministic; not versus randomised"],
-            ["Simon: find a hidden XOR mask on n bits", "About 2^(n/2)", "About n", "Exponential, with a promise"],
-            ["Grover: find one marked item among N", "About N", "About √N", "Quadratic, proven optimal"],
+            ["Deutsch–Jozsa: constant or balanced on n bits (promise)", "N/2 + 1 = 2ⁿ⁻¹ + 1 for a deterministic algorithm (de Wolf)", "1, with certainty (de Wolf)", "Exponential against deterministic algorithms only"],
+            ["Simon: find a hidden XOR mask s on n bits (promise)", "Order √(2ⁿ) for a randomised algorithm (de Wolf)", "Expected O(n) (de Wolf)", "Exponential against randomised algorithms"],
+            ["Unstructured search: one marked item among N", "Order N", "Order √N; BBBV prove this cannot be beaten", "Quadratic, provably optimal"],
           ],
-          "Counts are orders of magnitude, from the Level 3 lessons."
+          "Sources: de Wolf’s lecture notes for the first two rows; the BBBV abstract and Montanaro’s survey for the third."
         ),
         example(
           "How big is the Deutsch–Jozsa gap?",
-          "Deterministic classical algorithms need, in the worst case, 2ⁿ⁻¹ + 1 queries. For n = 10 that is 513. For n = 20 it is 524,289. For n = 50 it is 562,949,953,421,313.",
+          "A deterministic classical algorithm needs, in the worst case, 2ⁿ⁻¹ + 1 queries: after seeing half the inputs give the same value it still cannot rule out ‘balanced’. For n = 3 that is 5. For n = 10, 513. For n = 20, 524,289. For n = 50, 562,949,953,421,313.",
           "A quantum computer uses 1 query for any n.",
-          "But a randomised classical algorithm that accepts a small error is far better: query 12 random inputs, and if all agree, answer ‘constant’. The chance of being wrong is about 2⁻¹¹ = 0.0005. So against the right classical competitor, the gap for Deutsch–Jozsa disappears.",
-          "This is why Deutsch–Jozsa is a teaching example and not a practical speed-up. The comparison with randomised algorithms is the one that counts."
+          "Now allow a small error. Query 12 inputs chosen uniformly at random and answer ‘constant’ if all 12 values agree. If f is constant this is always right. If f is balanced, each query is 0 or 1 with probability 1/2, so all 12 agree with probability 2 × (1/2)¹² = 2⁻¹¹ ≈ 0.00049. With 20 queries the error is 2⁻¹⁹ ≈ 1.9 × 10⁻⁶.",
+          "De Wolf’s notes make the same point: against randomised algorithms the Deutsch–Jozsa separation disappears, and it survives only for error-free algorithms. It is a teaching example, not evidence that BQP is larger than BPP."
         ),
-        p("Simon’s problem is different. Even randomised classical algorithms need about 2^(n/2) queries, and the quantum algorithm needs about n. This is an exponential separation against bounded-error randomised algorithms, in the query model, with a promise about the input. It was the direct inspiration for Shor’s algorithm."),
+        circuit({
+          title: "Deutsch–Jozsa with n = 2 and a balanced f(x) = x₀ ⊕ x₁",
+          n: 3,
+          cols: [[g.X(2)], [g.H(0), g.H(1), g.H(2)], [g.CX(0, 2)], [g.CX(1, 2)], [g.H(0), g.H(1), g.H(2)]],
+          shots: 1024,
+          predict: "q0 and q1 form the input register; q2 is the answer qubit, prepared in |−⟩ by X then H. The two CNOTs are the single oracle call for f(x) = x₀ ⊕ x₁, which is balanced (two inputs give 0, two give 1). Results show q0 as the rightmost bit. For a balanced f, can the input register come back as 00?",
+          explain: "Every shot reads 111: probability 1.000, computed in NumPy for this exact circuit. The input register reads 11, not 00, which certifies ‘balanced’ after one query; q2 reads 1 because the final H turns |−⟩ back into |1⟩. With the two CNOTs removed (a constant f = 0) the same circuit returns 100 every time, so the input register reads 00. QuantumAtlas simulation.",
+        }),
+        p("Simon’s problem is different. There the classical lower bound holds even for randomised algorithms: de Wolf’s notes state that any classical randomised algorithm that finds s with high probability needs on the order of √(2ⁿ) queries, while the quantum algorithm uses an expected O(n). This is an exponential separation against bounded-error classical algorithms, in the query model, with a promise on the input."),
         example(
-          "Simon’s gap in numbers",
-          "Using the orders of magnitude from the table: for n = 20 a classical algorithm needs about 2¹⁰ = 1,024 queries and the quantum one about 20. For n = 40, about 2²⁰ = 1,048,576 against about 40. For n = 100, about 2⁵⁰ ≈ 1.1 × 10¹⁵ against about 100.",
-          "The quantum cost grows linearly in n while the classical cost doubles for every two extra bits. This is what an exponential separation looks like: at n = 100 the classical side is out of reach, and the quantum side is trivial.",
-          "These are query counts in an idealised model with a promise. They show the shape of the separation, not the run time of a useful computation."
+          "Where Simon’s classical bound comes from",
+          "Simon’s function satisfies f(x) = f(y) exactly when y = x ⊕ s, so the inputs come in 2ⁿ⁻¹ colliding pairs. A classical algorithm learns s only by finding a collision; any two distinct random queries collide with probability 1/(2ⁿ − 1).",
+          "For n = 20 there are 2²⁰ − 1 = 1,048,575 possible partners. With q random queries the expected number of colliding pairs is q(q − 1)/2 divided by 1,048,575. At q = 1,024 = 2¹⁰ that is 0.4995; at q = 2,048 it is 1.999.",
+          "So about 2^(n/2) queries are needed before a collision is even expected: the birthday bound. At n = 40 that is about 2²⁰ = 1,048,576 queries; at n = 100, about 2⁵⁰ ≈ 1.13 × 10¹⁵. The quantum algorithm needs about 20, 40 and 100 queries respectively.",
+          "These are query counts in an idealised model with a promise. They show the shape of an exponential separation, not the running time of a useful computation."
         ),
         h3("Why a promise matters"),
-        p("Simon’s function is promised to have a particular structure, and the algorithm exploits that structure. The Fortnow–Rogers paper reports, citing Bernstein and Vazirani, a superpolynomial query gap in the decision-tree setting but only for restricted subsets of inputs. As far as is known, an exponential quantum speed-up in the query model needs such a promise. For inputs with no structure, such as a fully general Boolean function, the known gap is polynomial, and Grover’s square root is the clearest case."),
+        p("Fortnow and Rogers point out, in their full text, that both the Bernstein–Vazirani superpolynomial gap and Simon’s exponential gap ‘require that there are particular subsets of the inputs’ to which the function is restricted. That is the role of the promise. Simon’s algorithm uses the XOR structure that the promise guarantees; on an arbitrary function with no such structure it has nothing to grip."),
         h3("Why square root is the limit for search"),
-        p("The result of Bennett, Bernstein, Brassard and Vazirani, covered in the Grover lesson, proves that any quantum algorithm for unstructured search needs about √N queries. It also implies that, relative to a random oracle, NP-complete problems cannot be solved in less than about 2^(n/2) quantum queries. This is the strongest available statement that quantum computers do not solve NP-complete problems efficiently by brute-force methods."),
+        p("Bennett, Bernstein, Brassard and Vazirani state in their abstract that relative to a random oracle, with probability 1, NP cannot be solved on a quantum Turing machine in time o(2^(n/2)), and that relative to a random permutation oracle NP ∩ coNP cannot be solved in time o(2^(n/3)). They note the first bound is tight because Grover’s algorithm achieves O(2^(n/2)). Montanaro’s survey adds the sharper statement, citing Zalka, that Grover’s algorithm cannot be improved by even one query at the same success probability, and applies Grover search to Circuit SAT with m-bit certificates in time O(2^(m/2) poly(m)) against O(2^m poly(m)) classically."),
       ],
     },
     {
       id: "oracles",
       heading: "Oracle separations and what they show",
       blocks: [
-        p("An oracle separation constructs an imaginary black box O such that, relative to O, two classes provably differ. It proves that no argument that treats the machines as black boxes can show the classes are equal. It does not prove that the classes differ in the real world, because real problems come with structure that oracles hide."),
-        p("The Fortnow–Rogers paper contains several such results that cut in the direction of caution. As stated in its abstract, there is a relativized world where P = BQP and the polynomial-time hierarchy is infinite, a relativized world where BQP has no complete sets, and one where P = BQP while one-way functions exist. The point of the first is that relative to some oracles, quantum computers give no advantage at all."),
+        p("An oracle separation constructs a black box O such that, relative to O, two classes provably differ. It proves that no argument which treats the machines as black boxes can show the classes are equal. It does not prove that the classes differ for ordinary problems, because real problems come with structure that an oracle hides."),
+        p("The Fortnow–Rogers abstract lists results that cut in the direction of caution: a relativised world where P = BQP and the polynomial-time hierarchy is infinite, a relativised world where BQP has no complete sets, and one where P = BQP while P ≠ UP ∩ coUP and one-way functions exist. The point of the first is that relative to some oracles quantum computers give no advantage at all, while classical complexity remains rich."),
         h3("Raz and Tal: BQP outside the polynomial hierarchy, relative to an oracle"),
-        p("The polynomial hierarchy (PH) is a tower of classes above NP, built by allowing alternations of ‘there exists’ and ‘for all’ in the definition. Many theorists consider it a good measure of ‘classical power’ beyond NP. Raz and Tal, in a 2018 report whose abstract I opened, proved that there is an oracle O with BQP^O ⊄ PH^O. In other words, relative to this oracle, quantum computers do something no level of the polynomial hierarchy can do."),
+        p("The polynomial hierarchy (PH) is a tower of classes above NP, built by allowing alternations of ‘there exists’ and ‘for all’. Raz and Tal’s paper ‘Oracle Separation of BQP and PH’, published at STOC 2019 (full text opened via the NSF public-access repository), proves that there is an oracle O with BQP^O ⊄ PH^O. Their introduction credits Bernstein and Vazirani with proving that BQP is not contained in BPP, and then not in MA, in the black-box model, and with conjecturing that BQP is not contained in PH."),
         ul(
-          "The quantum side: a distribution over inputs that a quantum algorithm can tell apart from uniform with a single query in O(log N) time, with advantage Ω(1/log N).",
-          "The classical side: no Boolean circuit of quasipolynomial size and constant depth can distinguish that distribution from uniform with advantage better than polylog(N)/√N.",
-          "Through well-known reductions, this gives the separation of the promise versions of the classes."
+          "The quantum side: an explicit distribution D on inputs in {±1}^(2N), which a quantum algorithm distinguishes from uniform with one query, in time O(log N), with advantage Ω(1/log N).",
+          "The classical side: no Boolean circuit of quasipolynomial size and constant depth distinguishes D from uniform with advantage better than polylog(N)/√N.",
+          "The step to complexity classes: through standard reductions this separates Promise-BQP from Promise-PH in the black-box model and gives the oracle O.",
+          "The construction: the paper describes D as a variant of Aaronson’s Forrelation distribution, with a modification it calls crucial to the analysis."
         ),
-        callout("What Raz–Tal does not show", "Read the abstract as the authors state it: it is a statement about an oracle and about promise classes, with a modest quantum advantage. It does not show that BQP differs from PH in the real, unrelativised world, and it does not resolve whether quantum computers beat classical computers on any natural problem. It does close an old question: before 2018 it was not known whether an oracle even existed that separates BQP from the polynomial hierarchy."),
-        p("The pattern to remember is that oracle results come in two flavours. Positive ones (Simon, Raz–Tal) show that quantum computers can beat any classical method that does not look inside the box. Negative ones (the relativised worlds where P = BQP) show that no black-box argument can prove the advantage is universal. Both are evidence about what to expect, and neither is a proof about the real classes."),
+        example(
+          "When does a 1/log N advantage beat polylog(N)/√N?",
+          "The paper’s bounds hide constants and the exponent of the polylog. For illustration only, set every constant to 1 and take polylog(N) = (log₂ N)², and write L = log₂ N.",
+          "Quantum advantage: 1/L. Classical bound: L²/2^(L/2). At L = 20 (N ≈ 10⁶): 0.050 against 0.39, so the illustrative classical bound is the larger one and nothing is separated yet. At L = 30: 0.0333 against 0.0275. At L = 40: 0.025 against 0.0015. At L = 60: 0.0167 against 3.4 × 10⁻⁶.",
+          "Scanning L from 2 upward shows the crossover at L = 30, where L³ = 27,000 first falls below 2^(L/2) = 32,768, and the inequality holds for every larger L checked up to 400.",
+          "The lesson: an asymptotic separation is a statement about large N. A small quantum advantage of order 1/log N wins only because the classical bound shrinks like 1/√N."
+        ),
+        callout("What Raz–Tal does not show", "Read it as the authors state it: a statement about an oracle and about promise classes, with a modest quantum advantage that can be amplified (the paper’s Theorems 1.2 and 1.3 give amplified variants). It does not show that BQP differs from PH without an oracle, and it does not give a useful algorithm for any natural problem."),
+        p("Oracle results come in two flavours. Positive ones (Simon, Raz–Tal) show that quantum computers beat every classical method that does not look inside the box. Negative ones (the Fortnow–Rogers worlds where P = BQP, and the BBBV bound for NP) show that no black-box argument can make the advantage universal. Both are evidence about what to expect, and neither is a proof about the unrelativised classes."),
       ],
     },
     {
       id: "factoring",
       heading: "Factoring, NP-completeness and why the difference matters",
       blocks: [
-        p("Shor’s algorithm puts factoring in BQP. Is that the same as solving NP-complete problems on a quantum computer? No, and the reason is a standard piece of complexity theory."),
-        p("The decision version of factoring is ‘given N and k, does N have a factor between 2 and k?’. This problem is in NP, because a factor is a certificate that can be checked by division. It is also in coNP, because the prime factorisation, with a proof that each factor is prime, certifies a ‘no’ answer. A problem in both NP and coNP cannot be NP-complete unless NP = coNP, which almost everyone believes is false. So factoring is very unlikely to be NP-complete. It is, as this reasoning suggests, an intermediate problem: probably not in P, and probably not NP-complete."),
+        p("Shor’s abstract presents polynomial-time quantum algorithms for integer factoring and discrete logarithms, two problems it describes as generally thought hard on classical computers and as the basis of several proposed cryptosystems. Is that the same as solving NP-complete problems on a quantum computer? No, and the reason is a short argument from classical complexity."),
+        p("Use the decision version as the Indian Institute of Science course slides on coNP write it: FACT is the set of pairs (N, U) such that some prime no larger than U divides N. A yes-answer has a short certificate, the prime itself, so FACT is in NP. A no-answer also has one: the full prime factorisation of N, which can be multiplied out and whose primes can each be checked; the Cornell course notes do the primality check with the polynomial-time PRIMES algorithm. So FACT is in coNP too. Both sources state FACT ∈ NP ∩ coNP."),
+        math([
+          "If an NP-complete problem L is in coNP, then every A ∈ NP reduces to L, so A ∈ coNP: NP ⊆ coNP, hence NP = coNP.",
+          "FACT ∈ NP ∩ coNP.  So: FACT NP-complete ⇒ NP = coNP.",
+        ], "The argument as the IISc slides and the Cornell notes give it. A proof that factoring is NP-complete would therefore also settle NP = coNP, a major open question; the Cornell notes put it as ‘not NP-complete unless NP is equal to coNP’."),
+        example(
+          "Both certificates for a small number",
+          "Take N = 391 and ask: is there a prime factor no larger than U = 20?",
+          "Yes-certificate: the prime 17. Check: 391 ÷ 17 = 23 exactly, and 17 ≤ 20.",
+          "Now ask with U = 16. No-certificate: the factorisation 391 = 17 × 23 with both factors prime. Check: 17 × 23 = 391, both are prime, and neither is at most 16, so no prime factor at most 16 exists.",
+          "Both checks take polynomial time in the number of digits. Neither tells you how to find 17 quickly for a 600-digit N, which is the hard part."
+        ),
         table(
-          ["Problem type", "Where it sits", "What quantum computers do"],
+          ["Problem type", "Where it sits", "What quantum algorithms offer"],
           [
-            ["Factoring, discrete logarithm", "In NP ∩ coNP, believed outside P, not believed NP-complete", "Polynomial time (Shor). Real speed-up, rich structure."],
-            ["NP-complete problems (SAT, travelling salesman)", "NP-complete", "At best a quadratic speed-up from Grover-type search; no known polynomial algorithm."],
-            ["Simulating quantum systems", "BQP-complete in a suitable form", "Natural fit; classical cost grows exponentially in general."],
-            ["Unstructured search", "Query problem", "Quadratic, provably optimal."],
+            ["Factoring, discrete logarithm (decision versions)", "In NP ∩ coNP; in BQP by Shor; de Wolf’s notes say factoring is not known to be in BPP", "Polynomial time. Exponential over the best known classical method, which is not the same as over all classical methods."],
+            ["NP-complete problems (SAT, travelling salesman in decision form)", "NP-complete", "Grover-type search gives a square-root speed-up; BBBV rule out better black-box algorithms."],
+            ["Simulating quantum dynamics", "Polynomial on a quantum computer", "Montanaro: exponential speed-up over the best general classical algorithms known."],
+            ["Ground-state energy of local Hamiltonians", "QMA-complete", "Not expected to be efficient even on a quantum computer in the worst case."],
           ]
         ),
-        p("This explains the shape of the whole field. Quantum speed-ups come from structure, such as periodicity (Shor), the algebraic structure of a hidden group (Simon), or the physics of quantum systems themselves. For problems that have no structure to exploit, the gain is at most a square root."),
+        example(
+          "Shor against the number field sieve, as an illustration",
+          "Montanaro’s survey gives the heuristic running time of the general number field sieve as exp(O((log N)^(1/3)(log log N)^(2/3))), noting its worst case is not rigorously determined, and Shor’s algorithm as O((log N)³).",
+          "Setting the hidden constant to 1 for illustration and using natural logarithms, the sieve’s expression is about 1.0 × 10¹⁰ for a 512-bit N, 3.8 × 10¹³ for 1,024 bits and 2.0 × 10¹⁸ for 2,048 bits. The cube of the bit length is 1.3 × 10⁸, 1.1 × 10⁹ and 8.6 × 10⁹.",
+          "Going from 1,024 to 2,048 bits multiplies the illustrative sieve cost by about 52,000 but the cube by only 8. That widening ratio is what ‘superpolynomial versus polynomial’ looks like.",
+          "These are not run times: true constants, step costs and error-correction overhead are missing; the Resource Estimation lesson covers those."
+        ),
+        p("The shape of the whole field follows. Known exponential quantum speed-ups come from structure: periodicity in Shor’s algorithm, the hidden XOR mask in Simon’s, the physics of the simulated system itself. For problems with no structure to exploit, the black-box bound limits the gain to a square root."),
         h3("Quantum analogues of NP"),
-        p("There is a quantum version of NP, called QMA (Quantum Merlin–Arthur), where the certificate is a quantum state. The local Hamiltonian problem, deciding whether a system with local interactions has ground-state energy below a threshold, is QMA-complete, a result due to Kitaev. This ties complexity to physics: finding ground states of quantum systems is believed hard even for quantum computers in the worst case, which is why the simulation and adiabatic lessons that follow have to be careful about what they claim. I give this as a standard result that I did not reopen."),
+        p("QMA (Quantum Merlin–Arthur) is the quantum analogue of NP: a quantum verifier receives a quantum state as its certificate. Watrous’s survey defines QMA this way, attributes the local Hamiltonian problem to Kitaev, and states as its Theorem 8 that already the 2-local Hamiltonian problem is QMA-complete. Montanaro’s survey, citing Kitaev and co-authors, states that approximating the ground-state energy of a local Hamiltonian is QMA-complete and that QMA-complete problems are considered unlikely to have efficient quantum or classical algorithms. This ties complexity to physics: preparing arbitrary ground states is not expected to be easy even with a quantum computer, which is why adiabatic and variational methods make no worst-case promises. The Annealing versus Gate Models lesson follows that thread on real devices."),
       ],
     },
     {
-      id: "scenarios",
-      heading: "What each possible discovery would mean",
+      id: "sampling",
+      heading: "Sampling problems and conditional hardness",
       blocks: [
-        p("Because the status of many statements is open, it helps to think through what each outcome would imply. The reasoning below follows from the inclusions above and from standard beliefs, and is not a prediction."),
-        table(
-          ["If someone showed…", "It would imply", "Likelihood judged by experts"],
-          [
-            ["A polynomial-time classical algorithm for factoring", "RSA would fall without any quantum computer. It would not by itself say anything about BQP versus BPP in general.", "Considered unlikely after decades of attempts, though not ruled out."],
-            ["BQP ⊆ BPP", "Quantum computers give no advantage for decision problems in the standard model. Shor’s algorithm would be classically simulable in effect, with factoring in BPP.", "Considered very unlikely."],
-            ["BPP ≠ BQP", "A major result: it would also give BPP ≠ PSPACE, a classical separation.", "Believed true, but hard to prove."],
-            ["NP ⊆ BQP", "Quantum computers solve NP-complete problems in polynomial time; the world of cryptography and optimisation changes.", "Considered unlikely, and the oracle evidence points the other way."],
-            ["P = PSPACE", "All of the classes in the chain collapse to P, and classical and quantum computers have the same power for these problems.", "Considered extremely unlikely."],
-          ],
-          "The right column reflects general expert opinion as I understand it, not a measured statistic."
+        p("A different kind of evidence asks a quantum device not to decide a yes/no question but to sample from a probability distribution believed hard for classical computers. Aaronson and Arkhipov’s 2010 abstract sets out the template with linear optics: identical photons pass through a network of beam splitters and are counted at the outputs, a model the abstract says is not known or believed to be universal for quantum computation."),
+        ul(
+          "Exact sampling: their abstract states that if a polynomial-time classical algorithm could sample exactly from the same distribution, then P^#P = BPP^NP and the polynomial hierarchy would collapse to its third level.",
+          "Approximate sampling: the extension to noisy or approximate classical simulation rests on two conjectures about permanents of random Gaussian matrices, which the abstract names the Permanent-of-Gaussians and Permanent Anti-Concentration conjectures.",
+          "Status: Montanaro’s survey describes boson sampling as conjectured to be hard classically and reports small demonstrations with a few photons."
         ),
-        p("These scenarios show why the first two rows are the most interesting for the field. Factoring has been studied for centuries, and the fact that no classical polynomial algorithm is known is real evidence, though not proof. The advantage of Shor’s algorithm is exactly as strong as the belief that factoring is classically hard."),
-        callout("A way to hold these ideas", "Complexity theory deals in worst-case, asymptotic statements about large inputs. Real hardware deals in specific sizes, constants and noise. A problem can be exponentially hard in theory and easy at the size you care about, and the reverse. The theory tells you what is possible in principle. The resource estimates in earlier lessons tell you what it costs in practice."),
+        p("The logic is worth noticing. The theorem is conditional on a widely believed statement (the hierarchy does not collapse), and the practically relevant version adds further conjectures. A real experiment is noisy and only approximately samples, so it also needs an argument that the noise does not make the task classically easy. None of this computes a useful answer. Sampling experiments therefore sit on the ‘conditional result’ rung of the scale below, not the ‘theorem’ rung."),
+      ],
+    },
+    {
+      id: "evidence",
+      heading: "Proof, evidence and belief",
+      blocks: [
+        p("A useful habit is to attach a level of confidence to every statement about quantum computing. The scale below is used throughout this course."),
+        table(
+          ["Level", "Meaning", "Examples from this lesson"],
+          [
+            ["Theorem", "Proven unconditionally", "BQP ⊆ PP ⊆ PSPACE. Search needs order √N quantum queries in the black-box model. Shor’s algorithm factors in polynomial time on an ideal quantum computer."],
+            ["Relative theorem", "Proven relative to an oracle", "Simon’s exponential gap. Raz–Tal: BQP^O ⊄ PH^O. Fortnow–Rogers worlds where P = BQP."],
+            ["Conditional result", "True if a stated conjecture holds", "Exact boson sampling is classically hard unless PH collapses."],
+            ["Strong belief", "Widely held, no proof", "Factoring is not in P. NP ⊄ BQP. BPP ≠ BQP."],
+            ["Open", "Unknown", "Is BQP = BPP? Does BQP contain NP? How do BQP and PH relate without an oracle?"],
+          ]
+        ),
+        example(
+          "A claim under the microscope",
+          "Claim: ‘Because a quantum computer can try all 2ⁿ possibilities at once, it solves NP-complete problems in polynomial time.’",
+          "Step 1, the mechanism: a uniform superposition over 2ⁿ inputs is easy to make, but measuring it returns one input at random, each with probability 2⁻ⁿ. Interference is needed to concentrate probability on the answer.",
+          "Step 2, the black-box bound: BBBV show that relative to a random oracle, NP needs time Ω(2^(n/2)) on a quantum computer; for n = 100 that is about 1.13 × 10¹⁵ oracle calls.",
+          "Step 3, the status: no polynomial-time quantum algorithm for an NP-complete problem is known, and Watrous lists NP ⊆ BQP as open and unlikely. The claim is wrong in its mechanism and unsupported in its conclusion.",
+          "A defensible version: ‘A quantum computer can take the square root of the cost of brute-force search for such problems, and no black-box method does better.’"
+        ),
       ],
     },
     {
       id: "glossary",
-      heading: "A small glossary of classes you will meet",
+      heading: "Classes you will meet, and common misunderstandings",
       blocks: [
         table(
-          ["Class", "Meaning", "Relation"],
+          ["Class", "Meaning", "Relation used in this lesson"],
           [
-            ["coNP", "Problems whose ‘no’ answers can be checked quickly", "Factoring’s decision version lies in NP and coNP."],
-            ["NP-hard", "At least as hard as every problem in NP", "May lie outside NP itself."],
-            ["NP-complete", "In NP and NP-hard", "SAT, travelling salesman (decision form)."],
-            ["PH", "The polynomial hierarchy: NP, coNP and alternations above them", "Raz–Tal: BQP is not in PH relative to some oracle."],
-            ["#P", "Counting problems: how many solutions?", "P^#P is P with a counting oracle; contains PH by a known theorem (Toda)."],
-            ["PP", "Probabilistic polynomial time, correct with probability above 1/2 but possibly barely", "BQP ⊆ PP."],
-            ["PSPACE", "Polynomial memory, any time", "Upper bound for BQP."],
-            ["QMA", "Quantum analogue of NP, with a quantum certificate", "The local Hamiltonian problem is QMA-complete (Kitaev)."],
-            ["EQP", "Exact quantum polynomial time, no error allowed", "Appears stronger than P; sensitive to the gate set."],
-          ],
-          "Toda’s theorem and Kitaev’s theorem are standard results that I did not reopen for this page."
+            ["coNP", "Problems whose ‘no’ answers have short checkable certificates", "FACT ∈ NP ∩ coNP (IISc slides, Cornell notes)."],
+            ["NP-complete", "In NP and NP-hard", "SAT; an NP-complete problem in coNP would give NP = coNP."],
+            ["PH", "The polynomial hierarchy: NP, coNP and alternations above them", "BQP^O ⊄ PH^O for some oracle O (Raz–Tal)."],
+            ["#P", "Counting problems: how many accepting paths?", "P^#P sits between PP and PSPACE in the chain."],
+            ["PP", "Polynomial time, correct with probability above 1/2, possibly only barely", "BQP ⊆ PP, and PP^BQP = PP."],
+            ["AWPP", "A counting class inside PP", "BQP ⊆ AWPP (Fortnow–Rogers)."],
+            ["QMA", "Quantum analogue of NP, with a quantum certificate", "2-local Hamiltonian is QMA-complete (Watrous, Theorem 8)."],
+            ["EQP", "Exact quantum polynomial time, zero error", "Deutsch–Jozsa is exact with one query."],
+          ]
+        ),
+        table(
+          ["Misunderstanding", "Correction"],
+          [
+            ["BQP contains NP", "Not known, and Watrous calls it unlikely. BQP and NP are both inside PSPACE, which says nothing about how they relate to each other."],
+            ["Shor’s algorithm shows quantum computers solve NP-complete problems", "Factoring is in NP ∩ coNP and would be NP-complete only if NP = coNP."],
+            ["Deutsch–Jozsa shows an exponential speed-up", "Only against deterministic algorithms. Twelve random classical queries give error 2⁻¹¹."],
+            ["An oracle separation proves quantum advantage", "It proves a black-box statement. Fortnow and Rogers also build oracles where P = BQP."],
+            ["Proving quantum advantage is just a matter of more experiments", "An unconditional proof for decision problems would separate BPP from PSPACE. Experiments give evidence, not proofs."],
+            ["Sampling experiments prove classical hardness", "The hardness is conditional on PH not collapsing and, for approximate sampling, on further conjectures."],
+          ]
         ),
       ],
     },
@@ -237,65 +325,13 @@ export const complexityLesson: Lesson = {
       blocks: [
         p("Complexity results are compressed into dense abstracts. Reading them well is a skill, and the Raz–Tal abstract is a good practice case because it is precise about its limits."),
         ol(
-          "Find the model. The result is about a black-box (oracle) model, not about real problems or real machines.",
-          "Find the classes. It concerns promise versions of BQP and PH, in which the input is guaranteed to have a certain form. Promise classes can behave differently from the ordinary language classes.",
-          "Find the size of the effect. The quantum advantage is Ω(1/log N), which is small, against a classical bound of polylog(N)/√N. It is enough for a separation of the classes, but it is not a large practical margin.",
-          "Find the ‘well-known reductions’. The abstract passes from a distribution-distinguishing problem to a class separation through standard steps it does not restate. That step is taken on trust from the references.",
-          "State what it does not say. It does not say BQP differs from PH in the real world, and it does not give a useful algorithm."
+          "Find the model. The result is about a black-box (oracle) model, not about ordinary problems or physical machines.",
+          "Find the classes. It concerns promise versions of BQP and PH, where the input is guaranteed to have a certain form, and then an oracle version of the language classes.",
+          "Find the size of the effect. The quantum advantage is Ω(1/log N), against a classical bound of polylog(N)/√N. That is enough for a separation, but the illustrative crossover above needed N around 2³⁰ before the bounds even ordered correctly.",
+          "Find the unstated steps. The abstract passes from a distinguishing problem to a class separation through standard reductions it does not restate. A reader takes those from the references.",
+          "State what it does not say. It does not separate BQP from PH without an oracle, and it does not give a useful algorithm."
         ),
-        p("The same five questions apply to any paper claiming a quantum advantage: what is the model, what are the classes, how large is the gap, which steps are assumed, and what is not claimed. A claim that cannot answer these is not yet a result."),
-      ],
-    },
-    {
-      id: "sampling",
-      heading: "Sampling problems and the advantage claims",
-      blocks: [
-        p("A third way to get evidence is to ask a quantum computer to sample from a probability distribution that is believed to be hard for classical computers to sample from. Random circuit sampling, used in recent hardware benchmarks, is of this kind. Complexity arguments for such tasks typically show that if a classical computer could sample the same distribution efficiently, then some widely believed conjecture would fail, such as the polynomial hierarchy collapsing. These arguments hold for ideal noiseless sampling, and the connection to a noisy real device, which is only approximately sampling, requires further assumptions."),
-        p("The honest status is that sampling experiments give strong but conditional evidence that classical simulation is hard. They do not compute a useful answer, they are difficult to verify directly, and improved classical simulation methods have in some cases narrowed the gap. The Quantinuum abstract opened in the hardware lesson, for example, claims a scale that ‘appears to exceed’ state-of-the-art classical simulation, which is a careful phrasing for the same reason. I have not opened the underlying complexity-theoretic papers for these arguments, so I describe them in outline only."),
-      ],
-    },
-    {
-      id: "evidence",
-      heading: "Proof, evidence and belief",
-      blocks: [
-        p("A useful habit is to attach a level of confidence to every statement about quantum computing. The following scale is used throughout this course."),
-        table(
-          ["Level", "Meaning", "Examples"],
-          [
-            ["Theorem", "Proven unconditionally", "BQP ⊆ PSPACE. Grover needs about √N queries in the black-box model. Shor’s algorithm factors in polynomial time (assuming an ideal quantum computer)."],
-            ["Relative theorem", "Proven relative to an oracle", "Simon’s exponential gap. Raz–Tal: BQP not in PH relative to an oracle. Worlds where P = BQP."],
-            ["Conditional result", "True if a standard conjecture holds", "Hardness of exact sampling from random circuits, if the polynomial hierarchy does not collapse."],
-            ["Strong belief", "Widely held, no proof", "Factoring is not in P. NP-complete problems are not in BQP. BQP is strictly larger than BPP."],
-            ["Open", "Unknown", "Is BQP = BPP? Does BQP contain NP? Is P = PSPACE?"],
-          ]
-        ),
-        p("When you read a claim, ask where it falls on this scale. ‘Quantum computers will solve NP-hard problems’ is false as stated and not even a belief. ‘Quantum computers solve factoring in polynomial time’ is a theorem about an algorithm, together with a belief that classical computers cannot. ‘Quantum computers are exponentially more powerful in general’ is not a theorem, not a relative theorem, and is contradicted by the oracle worlds where there is no advantage."),
-        example(
-          "A claim under the microscope",
-          "Claim: ‘Because a quantum computer can try all 2ⁿ possibilities at once, it solves NP-complete problems in polynomial time.’",
-          "Step 1, the mechanism: a superposition of all 2ⁿ inputs exists, but a measurement returns only one at random. Extra structure, such as interference, is needed to concentrate probability on the answer.",
-          "Step 2, the black-box bound: for unstructured search, interference can concentrate probability only at the rate that gives about √N queries (BBBV). For N = 2ⁿ that is about 2^(n/2), still exponential.",
-          "Step 3, the status: no polynomial-time quantum algorithm for any NP-complete problem is known, and relative to a random oracle none exists. The claim is false as a statement about what is known, and false in its mechanism.",
-          "The better statement is: ‘A quantum computer can square-root the cost of brute-force search for such problems, at best.’"
-        ),
-      ],
-    },
-    {
-      id: "mistakes",
-      heading: "Common misunderstandings",
-      blocks: [
-        table(
-          ["Misunderstanding", "Correction"],
-          [
-            ["BQP contains NP", "Not known, and not believed. The only evidence is that BQP is contained in PSPACE, which is far above both."],
-            ["Quantum computers can solve problems no classical computer can", "BQP ⊆ PSPACE, so everything is classically computable, only possibly far slower."],
-            ["Shor’s algorithm shows quantum computers solve NP-complete problems", "Factoring is in NP ∩ coNP and is not believed NP-complete."],
-            ["Deutsch–Jozsa shows an exponential speed-up", "Only against deterministic algorithms. A randomised classical algorithm uses a dozen queries and a tiny error."],
-            ["An oracle separation proves quantum advantage", "It proves a black-box statement. Real problems may have structure that closes the gap."],
-            ["The error bound 1/3 is a weakness of BQP", "Any fixed error below 1/2 gives the same class, and the error can be made exponentially small by repetition."],
-            ["Proving quantum advantage is just a matter of enough experiments", "A proof for decision problems would separate BPP from PSPACE, a hard classical question. Experiments give evidence, not proofs."],
-          ]
-        ),
+        p("The same five questions work for any advantage claim, including the Aaronson–Arkhipov sampling result above: what is the model, what are the classes, how large is the gap, which steps are assumed, and what is not claimed."),
       ],
     },
     {
@@ -303,25 +339,32 @@ export const complexityLesson: Lesson = {
       heading: "Practice problems",
       blocks: [
         check(
-          ["List the proven inclusions from P up to PSPACE for the classes in this lesson.", "P ⊆ BPP ⊆ BQP ⊆ PP ⊆ P^#P ⊆ PSPACE. Whether any is strict is open."],
-          ["Why does showing BPP ≠ BQP require a breakthrough in classical complexity?", "Because BQP ⊆ PSPACE: if BPP ≠ BQP then BPP ≠ PSPACE, and no one can prove that."],
-          ["An algorithm is right with probability 2/3. About how many repetitions with majority vote bring the error below 10⁻⁶?", "193, by the exact binomial calculation. The error falls exponentially in the number of runs."],
-          ["For n = 20, how many queries does a deterministic classical algorithm need in the worst case for Deutsch–Jozsa?", "2¹⁹ + 1 = 524,289. The quantum algorithm uses 1."],
-          ["Why is Deutsch–Jozsa not a convincing demonstration of quantum advantage?", "A randomised classical algorithm solves it with a handful of queries and a tiny error probability, so against that comparison there is no exponential gap."],
-          ["Why is factoring unlikely to be NP-complete?", "The decision version is in both NP and coNP. A problem in NP ∩ coNP that is NP-complete would force NP = coNP, which is widely disbelieved."],
-          ["What did Raz and Tal prove, and what did they not prove?", "An oracle O with BQP^O ⊄ PH^O for the promise classes. They did not prove the unrelativised separation."],
-          ["What does BBBV imply for solving an NP-complete problem on n variables by search?", "At least about 2^(n/2) queries relative to a random oracle, so still exponential."],
-          ["Where on the evidence scale is ‘factoring is not in P’?", "Strong belief. It is not a theorem."],
-          ["Give one reason a sampling-advantage experiment is weaker evidence than a proof.", "The hardness arguments are for ideal sampling under conjectures. Real devices are noisy, and the task is hard to verify and may be matched by improved classical simulation."]
+          ["List the proven inclusions from P up to PSPACE for the classes in this lesson, and say which are known to be strict.", "P ⊆ BPP ⊆ BQP ⊆ PP ⊆ P^#P ⊆ PSPACE, with BQP ⊆ AWPP ⊆ PP as a sharper step. None of these inclusions is known to be strict."],
+          ["Why does an unconditional proof of BPP ≠ BQP require a breakthrough in classical complexity?", "Because BQP ⊆ PSPACE. If BPP ≠ BQP then BPP is strictly inside a subset of PSPACE, so BPP ≠ PSPACE, which nobody can currently prove."],
+          ["An algorithm is right with probability 2/3. How many repetitions with majority vote bring the error below 10⁻⁶? What if it is right with probability 0.6?", "193 runs for p = 1/3 (error 9.03 × 10⁻⁷; 191 runs still give 1.02 × 10⁻⁶). For p = 0.4 the first odd k is 553. Both are constants independent of input size."],
+          ["For n = 20, how many queries does a deterministic classical algorithm need in the worst case for Deutsch–Jozsa? How small is the error of a 20-query randomised test?", "2¹⁹ + 1 = 524,289 queries. The randomised test errs only on balanced functions, with probability 2 × 2⁻²⁰ = 2⁻¹⁹ ≈ 1.9 × 10⁻⁶."],
+          ["In Simon’s problem with n = 20, about how many random classical queries give one expected collision, and why?", "Each pair of distinct queries collides with probability 1/(2²⁰ − 1). With q queries the expected number of colliding pairs is q(q − 1)/2 / 1,048,575, which is 0.4995 at q = 1,024 and 1.999 at q = 2,048. So about 2^(n/2) ≈ 1,000 to 1,500 queries: the birthday bound."],
+          ["Compute the amplitudes of H ⊗ H, then CZ, then H ⊗ H on |00⟩ by counting signed paths.", "Four Hadamards, so each path has magnitude 1/4. Outputs 00, 01 and 10 each have 3 positive and 1 negative path: amplitude 1/2. Output 11 has 1 positive and 3 negative: amplitude −1/2. Probabilities 1/4 each, summing to 1."],
+          ["How much memory does a full state vector of 40 qubits need at 16 bytes per amplitude, and how does the path-sum method avoid it?", "2⁴⁰ × 16 B ≈ 1.76 × 10¹³ bytes, about 17.6 terabytes. The path sum keeps only the current path and a running total, polynomial memory, at the cost of time up to 2ʰ for h branching gates."],
+          ["Why is factoring unlikely to be NP-complete? Give both certificates for N = 391 with bounds 20 and 16.", "FACT is in NP ∩ coNP, and an NP-complete problem in coNP would force NP = coNP. For U = 20 the yes-certificate is 17 (391 = 17 × 23). For U = 16 the no-certificate is the prime factorisation 17 × 23: neither prime is at most 16."],
+          ["What did Raz and Tal prove, and what did they not prove?", "An explicit distribution that one quantum query distinguishes from uniform with advantage Ω(1/log N), while constant-depth quasipolynomial-size circuits get at most polylog(N)/√N; hence an oracle O with BQP^O ⊄ PH^O. They did not separate BQP from PH without an oracle."],
+          ["With every constant set to 1 and polylog(N) = (log₂ N)², for L = log₂ N from 2 upward, where does 1/L first exceed L²/2^(L/2)?", "At L = 30: 1/30 = 0.0333 against 900/32,768 = 0.0275. For every L from 2 to 29 the classical expression is larger; at L = 29, for example, 29³ = 24,389 exceeds 2^14.5 ≈ 23,170."],
+          ["What does the BBBV result imply for brute-force search over 100 Boolean variables?", "Relative to a random oracle, time Ω(2^(n/2)): about 2⁵⁰ ≈ 1.13 × 10¹⁵ oracle calls, which Grover’s algorithm matches. Still exponential in n."],
+          ["Give two reasons a boson-sampling experiment is weaker evidence than a theorem.", "The exact-sampling hardness holds only if PH does not collapse, and the approximate version needs two further permanent conjectures. A real device is noisy and its output is hard to verify, so a device-specific argument is also needed."]
         ),
       ],
     },
   ],
   refs: [
-    { title: "Complexity Limitations on Quantum Computation", url: "https://arxiv.org/abs/cs/9811023", publisher: "arXiv cs/9811023, L. Fortnow and J. Rogers", note: "Opened. BQP ⊆ AWPP, the chain BQP ⊆ PP ⊆ P^#P ⊆ PSPACE, BQP low for PP, relativised worlds with P = BQP." },
-    { title: "Oracle Separation of BQP and PH", url: "https://eccc.weizmann.ac.il/report/2018/107/", publisher: "ECCC report 2018/107, R. Raz and A. Tal", note: "Abstract opened. An oracle with BQP not contained in PH, for the promise classes." },
-    { title: "Strengths and Weaknesses of Quantum Computing", url: "https://arxiv.org/abs/quant-ph/9701001", publisher: "arXiv quant-ph/9701001, Bennett, Bernstein, Brassard, Vazirani", note: "Opened earlier in this course. Basis of the √N search bound." },
-    { title: "Quantum algorithms: an overview", url: "https://arxiv.org/abs/1511.04206", publisher: "npj Quantum Information, A. Montanaro, 2016", note: "Opened earlier. Survey of proven and conjectured speed-ups." },
-    { title: "Physics 219 Quantum Computation: lecture notes", url: "https://preskill.caltech.edu/ph219/", publisher: "John Preskill, Caltech", note: "Free notes covering quantum complexity classes and QMA. Not reopened for this page." },
+    { title: "Complexity Limitations on Quantum Computation", url: "https://arxiv.org/pdf/cs/9811023", publisher: "arXiv cs/9811023, L. Fortnow and J. D. Rogers (Computational Complexity 1998 conference paper)", note: "Opened 22 December 2026 (full text and the abstract page). Checked: BQP ⊆ AWPP (Theorem 3.1), BQP low for PP (Corollary 3.4), the Adleman–DeMarrais–Huang chain BQP ⊆ PP ⊆ P^#P ⊆ PSPACE (Corollary 3.5), exponentially small error citing Bernstein–Vazirani, EQP as zero error, the remark that the Bernstein–Vazirani and Simon gaps need restricted input subsets, the phrase ‘a presumably difficult task’, the closing conjecture about BPP, and the relativised worlds in the abstract." },
+    { title: "Oracle Separation of BQP and PH", url: "https://par.nsf.gov/servlets/purl/10121211", publisher: "R. Raz and A. Tal, STOC 2019 (NSF Public Access Repository copy)", note: "Opened 22 December 2026 (full text). Checked: the distribution on {±1}^(2N), one query, time O(log N), advantage Ω(1/log N); the polylog(N)/√N bound for quasipolynomial-size constant-depth circuits; Promise-BQP versus Promise-PH and the oracle O; amplified variants in Theorems 1.2 and 1.3; the Forrelation variant; the credit to Bernstein and Vazirani in the introduction." },
+    { title: "Strengths and Weaknesses of Quantum Computing", url: "https://arxiv.org/abs/quant-ph/9701001", publisher: "arXiv quant-ph/9701001, C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani", note: "Opened 22 December 2026 (abstract page). Checked: relative to a random oracle NP is not solvable in time o(2^(n/2)) with probability 1; relative to a random permutation oracle NP ∩ coNP is not solvable in o(2^(n/3)); the first bound is tight because of Grover’s algorithm." },
+    { title: "Quantum algorithms: an overview", url: "https://arxiv.org/pdf/1511.04206", publisher: "A. Montanaro, arXiv 1511.04206 (DOI 10.1038/npjqi.2015.23)", note: "Opened 22 December 2026 (full text). Checked: Table 1 of complexity classes; Grover cannot be improved by one query (citing Zalka); Grover on Circuit SAT, O(2^(m/2) poly(m)); number field sieve heuristic time exp(O((log N)^(1/3)(log log N)^(2/3))) against Shor’s O((log N)³); simulation’s exponential speed-up over known classical methods; QMA-completeness of local Hamiltonian ground energies; boson sampling described as conjectured hard." },
+    { title: "Quantum Computational Complexity", url: "https://arxiv.org/pdf/0804.3401", publisher: "J. Watrous, arXiv 0804.3401 (2008)", note: "Opened 22 December 2026 (full text). Checked: the definition of BQP with polynomial-time generated circuit families and 2/3, 1/3 bounds; Proposition 3 on changing the constants; BPP ⊆ BQP by gate-by-gate simulation (Section IV.3); PP^BQP = PP (Theorem 6); GapP functions (Section IV.5); QMA definition and Theorem 8, 2-local Hamiltonian is QMA-complete, problem attributed to Kitaev; NP ⊆ BQP listed as open and unlikely." },
+    { title: "Quantum Computing: Lecture Notes", url: "https://arxiv.org/pdf/1907.09415", publisher: "R. de Wolf, QuSoft, CWI and University of Amsterdam, arXiv 1907.09415", note: "Opened 22 December 2026 (full text, first part). Checked: Deutsch–Jozsa needs N/2 + 1 deterministic queries and one exact quantum query, and the separation holds only against error-free algorithms; Simon’s problem needs order √(2ⁿ) randomised classical queries against expected O(n) quantum queries; factoring’s decision version is in BQP and not known to be in BPP." },
+    { title: "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer", url: "https://arxiv.org/abs/quant-ph/9508027", publisher: "P. W. Shor, arXiv quant-ph/9508027", note: "Opened 22 December 2026 (abstract page). Checked: polynomial-time quantum algorithms for factoring and discrete logarithms; both problems generally thought hard classically; they underlie several proposed cryptosystems." },
+    { title: "The Computational Complexity of Linear Optics", url: "https://arxiv.org/abs/1011.3245", publisher: "S. Aaronson and A. Arkhipov, arXiv 1011.3245 (2010)", note: "Opened 22 December 2026 (abstract page). Checked: the linear-optics model, not believed universal; exact efficient classical sampling would give P^#P = BPP^NP and collapse PH to the third level; the approximate case rests on the Permanent-of-Gaussians and Permanent Anti-Concentration conjectures." },
+    { title: "Lecture 7: Nondeterministic TMs; Class co-NP (Computational Complexity Theory)", url: "https://www.csa.iisc.ac.in/~chandan/courses/complexity24/lectures/lec7.pdf", publisher: "Indian Institute of Science, course slides", note: "Opened 22 December 2026 (slides). Checked: the decision problem FACT = {(N, U): a prime at most U divides N}; the statement FACT ∈ NP ∩ co-NP; an NP-complete language in co-NP gives NP = co-NP, so FACT NP-complete would imply NP = co-NP." },
+    { title: "Course notes on good characterizations: NP ∩ coNP and factoring", url: "https://courses.cs.cornell.edu/cs4814/2020sp/lectures/goodcharacterization.pdf", publisher: "Cornell University course page (cs4814, spring 2020 in the address)", note: "Opened 22 December 2026 (notes). Checked: FACTORING ∈ NP ∩ coNP for the decision version, with the prime factorisation as the no-certificate and primality checked by the polynomial-time PRIMES algorithm (AKS, 2002); factoring is not NP-complete unless NP = coNP." },
   ],
 };

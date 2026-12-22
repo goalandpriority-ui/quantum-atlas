@@ -148,6 +148,16 @@ import { readoutAndMeasurementErrorsLesson } from "./lessons/readout-and-measure
 import { theStabilizerFormalismLesson } from "./lessons/the-stabilizer-formalism";
 import { repetitionCodeAndSteaneCodeLesson } from "./lessons/repetition-code-and-steane-code";
 import { theSurfaceCodeLesson } from "./lessons/the-surface-code";
+import { quantumChannelsAndKrausOperatorsLesson } from "./lessons/quantum-channels-and-kraus-operators";
+import { entropyAndEntanglementMeasuresLesson } from "./lessons/entropy-and-entanglement-measures";
+import { tensorNetworksLesson } from "./lessons/tensor-networks";
+import { measurementBasedQuantumComputingLesson } from "./lessons/measurement-based-quantum-computing";
+import { annealingVersusGateModelsLesson } from "./lessons/annealing-versus-gate-models";
+import { errorMitigationMethodsLesson } from "./lessons/error-mitigation-methods";
+import { resourceEstimationLesson } from "./lessons/resource-estimation";
+import { qramAndDataLoadingLesson } from "./lessons/qram-and-data-loading";
+import { variationalCircuitExpressivityLesson } from "./lessons/variational-circuit-expressivity";
+import { qldpcCodesLesson } from "./lessons/qldpc-codes";
 import { magicStatesAndDecodersLesson } from "./lessons/magic-states-and-decoders";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
@@ -300,6 +310,16 @@ export const lessons: Record<string, Lesson> = {
   "the-stabilizer-formalism": theStabilizerFormalismLesson,
   "repetition-code-and-steane-code": repetitionCodeAndSteaneCodeLesson,
   "the-surface-code": theSurfaceCodeLesson,
+  "quantum-channels-and-kraus-operators": quantumChannelsAndKrausOperatorsLesson,
+  "entropy-and-entanglement-measures": entropyAndEntanglementMeasuresLesson,
+  "tensor-networks": tensorNetworksLesson,
+  "measurement-based-quantum-computing": measurementBasedQuantumComputingLesson,
+  "annealing-versus-gate-models": annealingVersusGateModelsLesson,
+  "error-mitigation-methods": errorMitigationMethodsLesson,
+  "resource-estimation": resourceEstimationLesson,
+  "qram-and-data-loading": qramAndDataLoadingLesson,
+  "variational-circuit-expressivity": variationalCircuitExpressivityLesson,
+  "qldpc-codes": qldpcCodesLesson,
   "magic-states-and-decoders": magicStatesAndDecodersLesson,
 };
 

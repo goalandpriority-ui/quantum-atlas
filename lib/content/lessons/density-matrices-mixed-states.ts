@@ -1,53 +1,54 @@
 import type { Lesson } from "../lessonTypes";
-import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { p, h3, ul, ol, math, example, callout, diagram, table, check, circuit, g } from "../lessonBuild";
 
 export const densityLesson: Lesson = {
   slug: "density-matrices-mixed-states",
   level: 5,
   levelTitle: "Advanced Topics",
   title: "Density Matrices & Mixed States",
-  seoTitle: "Density Matrices and Mixed States Explained: Purity, Partial Trace, Entropy and Noise Channels",
+  seoTitle: "Density Matrices and Mixed States Explained: Purity, Partial Trace, T₁, T₂ and Fidelity",
   description:
-    "The density matrix formalism from the ground up: pure and mixed states, ensembles that give the same state, measurement and evolution, the Bloch ball and purity, partial trace and entanglement entropy, and the dephasing, amplitude damping and depolarising channels with Kraus operators and worked numbers.",
+    "The density matrix from the ground up: pure and mixed states, ensembles that give the same state, measurement and evolution, the Bloch ball and purity, partial trace and purification, a short tour of noise channels and entropy, T₁ and T₂ with published device numbers, Ramsey experiments, fidelity and trace distance, and the memory cost of noisy simulation, all with worked numbers.",
   intro: [
     "State vectors describe a qubit that is perfectly isolated and perfectly known. Real qubits are neither. They are prepared imperfectly, they leak information into their surroundings, and they are usually entangled with something else. To describe them honestly we need a bigger object than the state vector: the density matrix.",
-    "The density matrix handles three situations in one framework. It describes ordinary quantum states, it describes classical uncertainty about which state you have, and it describes a part of an entangled system whose partner you are ignoring. It is also the language of noise: every decoherence process, from T₁ decay to the errors that quantum error correction fights, is a map from density matrices to density matrices.",
-    "You need the linear algebra and tensor-product lessons from Level 0 and the Level 2 lessons on superposition, entanglement and gates. Every number in this lesson was computed by direct matrix calculation.",
+    "The density matrix handles three situations in one framework. It describes ordinary quantum states, it describes classical uncertainty about which state you have, and it describes a part of an entangled system whose partner you are ignoring. It is also the language of noise: T₁ decay, dephasing and the errors that quantum error correction fights are all maps from density matrices to density matrices.",
+    "You need the linear algebra and tensor-product lessons from Level 0 and the Level 2 lessons on superposition, entanglement and gates. Two newer Level 5 lessons take parts of this story much further: Quantum Channels and Kraus Operators, and Entropy and Entanglement Measures. This lesson gives the foundations they build on, and every matrix, eigenvalue and probability in it was computed for this page with NumPy.",
   ],
   youWillLearn: [
-    "The definition of a density matrix and its three defining properties.",
-    "Why different ensembles can give exactly the same state, and what that means physically.",
-    "How to compute measurement probabilities and expectation values with the trace.",
+    "The definition of a density matrix and a quick test for whether a 2 × 2 matrix is one.",
+    "Why different ensembles can give exactly the same state, and how to find the eigen-ensemble.",
+    "How to compute probabilities, expectation values and the effect of gates with the trace.",
     "Purity, the Bloch ball and eigenvalues of a qubit density matrix.",
-    "Partial trace, and why half of a Bell pair is maximally mixed.",
-    "Von Neumann entropy and entanglement entropy.",
-    "Noise as channels: Kraus operators, dephasing, amplitude damping and depolarising, with T₁ and T₂.",
+    "Partial trace by index sums, purification, and why Bob cannot signal to Alice.",
+    "How T₁, T₂ and pure dephasing fit together, checked against published device numbers.",
+    "Fidelity and trace distance, and what they say about telling two states apart.",
+    "Why exact density-matrix simulation runs out of memory, and how trajectory sampling avoids it.",
   ],
   prerequisites: [
     { slug: "linear-algebra-for-quantum-computing", title: "Linear Algebra for Quantum Computing" },
     { slug: "entanglement", title: "Entanglement" },
-    { slug: "quantum-gates", title: "Quantum Gates" },
+    { slug: "the-bloch-sphere", title: "The Bloch Sphere" },
   ],
   next: [
-    { slug: "quantum-error-correction", title: "Quantum Error Correction" },
-    { slug: "quantum-networking-fundamentals", title: "Quantum Networking Fundamentals" },
-    { slug: "quantum-simulation-deep-dive", title: "Quantum Simulation Deep Dive" },
+    { slug: "quantum-channels-and-kraus-operators", title: "Quantum Channels and Kraus Operators" },
+    { slug: "entropy-and-entanglement-measures", title: "Entropy and Entanglement Measures" },
+    { slug: "error-mitigation-methods", title: "Error Mitigation Methods" },
   ],
-  checkedOn: "December 2, 2026",
+  checkedOn: "December 22, 2026",
   refsNote:
-    "I opened the tutorial “The modern tools of quantum mechanics” (arXiv 1110.6815) and confirmed its statements on density operators, purity, the Bloch representation, partial trace, Kraus operators and the depolarising channel. It does not cover amplitude damping or dephasing, so those two channels are written from standard textbook knowledge and checked here by direct calculation. Every matrix, eigenvalue, entropy and channel output in this lesson was computed with numerical linear algebra. The relation T₂ ≤ 2T₁ is a standard result that I did not reopen.",
+    "The explanations, examples and numbers on this page were written and computed for this site with NumPy 2.5.3; the circuit widget is a QuantumAtlas simulation. Each reference below was opened on 22 December 2026, and its note says what was checked on that page. Hardware figures (T₁, T₂, gate durations) are the authors’ reported values at the date of their paper, not current specifications of any device.",
   sections: [
     {
       id: "why",
       heading: "Why a state vector is not enough",
       blocks: [
-        p("A state vector |ψ⟩ describes a pure state: the system is in one definite quantum state, and any uncertainty is the intrinsic uncertainty of quantum measurement. But two common situations do not fit."),
+        p("A state vector |ψ⟩ describes a pure state: the system is in one definite quantum state, and any uncertainty is the intrinsic uncertainty of quantum measurement. Three common situations do not fit."),
         ol(
-          "Classical ignorance. A source prepares |0⟩ half the time and |1⟩ half the time, and you do not know which. There is no state vector for ‘one or the other, I don’t know which’. A superposition (|0⟩ + |1⟩)/√2 is something different: it gives certain results when measured in another basis.",
+          "Classical ignorance. A source prepares |0⟩ half the time and |1⟩ half the time, and you do not know which. There is no state vector for ‘one or the other, I don’t know which’. The superposition (|0⟩ + |1⟩)/√2 is something different: it gives a certain result when measured in the ± basis.",
           "Part of an entangled system. Two qubits are in a Bell state. Neither qubit alone has a state vector, even though the pair does. Yet you can measure one of them and get sensible statistics. What describes that single qubit?",
           "Noise. A qubit interacts with its environment in ways you cannot track. After a while its behaviour is a blend of many possible evolutions."
         ),
-        p("All three are handled by the density matrix, also called the density operator, written ρ (rho). It is a single matrix that encodes every statistic you can ever extract from the system. In the tutorial I opened (arXiv 1110.6815), a density operator is defined as a positive operator with unit trace, and the next section shows what that means."),
+        p("All three are handled by the density matrix, also called the density operator, written ρ (rho). It is a single matrix that encodes every statistic you can extract from the system. Matteo Paris’s tutorial on the tools of quantum mechanics defines a density operator as a positive operator with unit trace, and John Preskill’s Caltech notes (chapter 2) arrive at the same object by asking what describes one part of a two-part system. The next section unpacks that definition."),
       ],
     },
     {
@@ -64,31 +65,46 @@ export const densityLesson: Lesson = {
           "Positive semidefinite: all eigenvalues are at least 0. They can be read as probabilities.",
           "Unit trace: Tr ρ = 1. The probabilities sum to 1."
         ),
-        p("The diagonal entries in a chosen basis are the probabilities of the outcomes in that basis. The off-diagonal entries record how much quantum coherence, that is, superposition, the state has between the basis states. A classical mixture has zero off-diagonals in some basis. A pure superposition has the largest off-diagonals allowed."),
+        p("For a 2 × 2 Hermitian matrix with trace 1 there is a quick test. The two eigenvalues add to 1 and multiply to the determinant, so both are non-negative exactly when the determinant is at least 0. You never need to solve for the eigenvalues to check validity."),
+        example(
+          "Three candidates",
+          "[[0.6, 0.5], [0.5, 0.4]]: trace 1, determinant 0.24 − 0.25 = −0.01. Negative, so one eigenvalue is negative (NumPy gives −0.0099 and 1.0099). Not a density matrix: its off-diagonals are too large for its diagonals.",
+          "[[0.7, 0.4], [0.4, 0.3]]: determinant 0.21 − 0.16 = 0.05 ≥ 0. Valid, with eigenvalues 0.947 and 0.053. It is mixed, because neither eigenvalue is 1.",
+          "[[0.5, 0.3i], [−0.3i, 0.5]]: Hermitian because the off-diagonals are complex conjugates. Determinant 0.25 − 0.09 = 0.16. Valid, eigenvalues 0.8 and 0.2. Complex off-diagonals are allowed; they encode a phase between |0⟩ and |1⟩.",
+          "The rule of thumb: |ρ₀₁|² can never exceed ρ₀₀ × ρ₁₁. Coherence is capped by the populations."
+        ),
         example(
           "Four density matrices",
           "|0⟩⟨0| = [[1, 0], [0, 0]]. Definite 0, pure.",
-          "|+⟩⟨+| = [[1/2, 1/2], [1/2, 1/2]]. Equal superposition. Diagonals say 50/50, off-diagonals 1/2 say the superposition is fully coherent. Pure.",
-          "A 50/50 mixture of |0⟩ and |1⟩: ½|0⟩⟨0| + ½|1⟩⟨1| = [[1/2, 0], [0, 1/2]] = I/2. Diagonals also say 50/50 but the off-diagonals are 0: no coherence. This is the maximally mixed state.",
+          "|+⟩⟨+| = [[1/2, 1/2], [1/2, 1/2]]. Equal superposition. Diagonals say 50/50, and off-diagonals of 1/2 hit the cap √(1/2 × 1/2). Pure.",
+          "A 50/50 mixture of |0⟩ and |1⟩: ½|0⟩⟨0| + ½|1⟩⟨1| = [[1/2, 0], [0, 1/2]] = I/2. Diagonals also say 50/50 but the off-diagonals are 0. This is the maximally mixed state.",
           "A 70/30 mixture of |0⟩ and |1⟩: [[0.7, 0], [0, 0.3]]. Mixed, with a bias towards 0.",
           "The first test of understanding: |+⟩⟨+| and I/2 both give 50/50 for a measurement in the 0/1 basis. They differ only in the off-diagonals, and the difference shows up when you measure in the ± basis: the first always gives +, the second gives + or − at random."
         ),
+        diagram("pure-vs-mixed", "Bar charts for the superposition |+⟩ and the 50/50 mixture of |0⟩ and |1⟩: identical in the Z basis, completely different in the X basis."),
       ],
     },
     {
       id: "ensembles",
       heading: "Different ensembles, the same state",
       blocks: [
-        p("A striking fact: many different ensembles produce exactly the same density matrix, and therefore exactly the same statistics for every possible measurement. So the ensemble is not physically meaningful by itself; only ρ is."),
+        p("Many different ensembles produce exactly the same density matrix, and therefore exactly the same statistics for every possible measurement. Paris’s tutorial states this directly and concludes that such ensembles cannot be told apart. So the ensemble is not physically meaningful by itself; only ρ is."),
         example(
-          "Two recipes for the same state",
+          "Two recipes for the maximally mixed state",
           "Recipe A: prepare |0⟩ or |1⟩, each with probability 1/2. Density matrix ½|0⟩⟨0| + ½|1⟩⟨1| = I/2.",
           "Recipe B: prepare |+⟩ or |−⟩, each with probability 1/2. ½|+⟩⟨+| + ½|−⟩⟨−| = ½[[1/2, 1/2], [1/2, 1/2]] + ½[[1/2, −1/2], [−1/2, 1/2]] = [[1/2, 0], [0, 1/2]] = I/2.",
-          "I checked both by matrix arithmetic. They give the identical matrix I/2.",
-          "So no experiment can tell whether the source was preparing 0 and 1 or + and −. Whatever you measure, in any basis, the two recipes give identical statistics.",
-          "This has an important consequence for communication: you cannot use a mixed state to send information about which ensemble it came from. It is one reason that entanglement cannot be used to signal faster than light, which we use again below."
+          "Both give the identical matrix I/2. Whatever you measure, in any basis, the two recipes give identical statistics."
         ),
-        p("Mathematically, the freedom comes from the eigendecomposition. A density matrix has a unique spectral decomposition into orthogonal eigenvectors with eigenvalue weights, but infinitely many other decompositions into non-orthogonal states. All of them are valid recipes for the same ρ."),
+        example(
+          "A non-orthogonal recipe and its eigen-recipe",
+          "Recipe C: prepare |0⟩ or |+⟩, each with probability 1/2. These two states are not orthogonal (|⟨0|+⟩|² = 1/2). The density matrix is ½[[1, 0], [0, 0]] + ½[[1/2, 1/2], [1/2, 1/2]] = [[3/4, 1/4], [1/4, 1/4]].",
+          "Diagonalise it. The eigenvalues are (1 ± 1/√2)/2 = 0.854 and 0.146, and the eigenvectors are |a⟩ = cos(π/8)|0⟩ + sin(π/8)|1⟩ = 0.924|0⟩ + 0.383|1⟩ and the orthogonal |b⟩ = −0.383|0⟩ + 0.924|1⟩.",
+          "Recipe D: prepare |a⟩ with probability 0.854 and |b⟩ with probability 0.146. Multiplying out 0.854|a⟩⟨a| + 0.146|b⟩⟨b| returns [[0.75, 0.25], [0.25, 0.25]] exactly.",
+          "So the same ρ comes from two equally likely non-orthogonal states or from two unequally likely orthogonal states. Recipe D is special: when the eigenvalues differ, it is the only recipe that uses orthogonal states, and its weights are the eigenvalues.",
+          "This ρ returns several times in this lesson, so remember it as the |0⟩/|+⟩ mixture."
+        ),
+        p("Preskill’s chapter 2 states the general rule as the HJW theorem, after Hughston, Jozsa and Wootters: ensembles that realise the same ρ correspond to purifications related by a unitary acting on a partner system. You can read it as a recipe book. Pick a purification of ρ (a later section shows what that is), measure the partner in some basis, and the outcomes sort the system into one of the valid ensembles."),
+        callout("Why this matters for communication", "If a sender could choose between recipe A and recipe B and the receiver could tell which, the choice would carry a bit. Because both give I/2, no measurement reveals it. The same fact stops entanglement from sending messages, as the partial-trace section shows."),
       ],
     },
     {
@@ -97,233 +113,237 @@ export const densityLesson: Lesson = {
       blocks: [
         p("Everything observable is computed with the trace. If a measurement outcome corresponds to a projector P, the probability of that outcome is Tr(Pρ). The expected value of an observable O is Tr(Oρ). For a pure state these reduce to the familiar |⟨φ|ψ⟩|² and ⟨ψ|O|ψ⟩."),
         example(
-          "A mixed state measured in two bases",
-          "Take ρ = ½|0⟩⟨0| + ½|+⟩⟨+|. Compute: ρ = ½[[1, 0], [0, 0]] + ½[[1/2, 1/2], [1/2, 1/2]] = [[3/4, 1/4], [1/4, 1/4]].",
-          "Check the three properties: it is symmetric, its trace is 3/4 + 1/4 = 1, and its eigenvalues are about 0.854 and 0.146, both positive. ✓",
-          "Probability of measuring 0: the (0, 0) entry, 3/4. Probability of 1: 1/4.",
-          "Probability of measuring + (projector |+⟩⟨+|): ⟨+|ρ|+⟩ = ½(3/4 + 1/4 + 1/4 + 1/4) = 3/4. Probability of − is 1/4.",
+          "The |0⟩/|+⟩ mixture measured in two bases",
+          "ρ = [[3/4, 1/4], [1/4, 1/4]]. Probability of measuring 0: the (0, 0) entry, 3/4. Probability of 1: 1/4.",
+          "Probability of + (projector |+⟩⟨+|): ⟨+|ρ|+⟩ = ½(3/4 + 1/4 + 1/4 + 1/4) = 3/4. Probability of − is 1/4.",
           "Expectation values: ⟨Z⟩ = Tr(Zρ) = 3/4 − 1/4 = 1/2. ⟨X⟩ = Tr(Xρ) = 1/4 + 1/4 = 1/2. ⟨Y⟩ = 0.",
-          "These three numbers, (1/2, 0, 1/2) for (X, Y, Z), are the Bloch vector of the state, used in the next section."
+          "Sanity check against the recipe: half the time the state is |0⟩ (⟨Z⟩ = 1, ⟨X⟩ = 0), half the time |+⟩ (⟨Z⟩ = 0, ⟨X⟩ = 1). Averages: ⟨Z⟩ = 1/2, ⟨X⟩ = 1/2. Expectation values are linear in ρ, so averaging over the recipe always works."
         ),
-        h3("Evolution and measurement update"),
-        p("A unitary gate U acts on a density matrix as ρ → UρU†. For a pure state this is the familiar |ψ⟩ → U|ψ⟩. After a measurement with outcome corresponding to projector P, and you learn the outcome, the state updates to PρP / Tr(Pρ). If you do not learn the outcome, it becomes the mixture Σ PₖρPₖ over outcomes k, which is exactly the dephasing in the measurement basis."),
-        p("Notice that unitary evolution never changes the eigenvalues of ρ, because UρU† has the same eigenvalues as ρ. A mixed state stays mixed and a pure state stays pure under gates. Only measurement without readout, coupling to an environment, or discarding part of the system changes how mixed a state is."),
+        h3("Gates and measurement update"),
+        p("A unitary gate U acts as ρ → UρU†. After a measurement with projector P, if you learn the outcome the state updates to PρP / Tr(Pρ). If you do not learn the outcome, it becomes the mixture Σₖ PₖρPₖ over outcomes k. Measuring |+⟩ in the 0/1 basis and forgetting the result gives ½|0⟩⟨0| + ½|1⟩⟨1| = I/2: the off-diagonals are deleted and the diagonals stay."),
+        example(
+          "Three gates on the same mixed state",
+          "Apply X to ρ = [[3/4, 1/4], [1/4, 1/4]]: XρX = [[1/4, 1/4], [1/4, 3/4]]. The populations swap. Bloch vector (1/2, 0, 1/2) becomes (1/2, 0, −1/2).",
+          "Apply S = diag(1, i): SρS† = [[3/4, −i/4], [i/4, 1/4]]. The coherence picks up a phase. Bloch vector becomes (0, 1/2, 1/2), a quarter turn about z.",
+          "Apply H: HρH = [[3/4, 1/4], [1/4, 1/4]], unchanged. Hadamard swaps the x and z components, and this state has equal x and z components, so it lies on the Hadamard axis.",
+          "In all three cases NumPy gives eigenvalues 0.854 and 0.146 again. Unitaries rotate the state; they never change how mixed it is."
+        ),
+        p("That last point is general: UρU† has the same eigenvalues as ρ. Only measurement without readout, coupling to an environment, or discarding part of a system changes the eigenvalues."),
       ],
     },
     {
       id: "bloch",
       heading: "Purity and the Bloch ball",
       blocks: [
-        p("How mixed is a state? The standard measure is the purity, Tr(ρ²), which equals the sum of the squared eigenvalues. The tutorial I opened states that purity ranges from 1/d to 1 for a d-dimensional system, with 1 exactly for pure states."),
+        p("How mixed is a state? The standard measure is the purity, Tr(ρ²), the sum of the squared eigenvalues. Paris’s tutorial gives its range as 1/d ≤ Tr(ρ²) ≤ 1 for a d-dimensional system, with 1 exactly for pure states."),
         ul(
-          "Pure state: eigenvalues (1, 0, …), purity 1.",
+          "Pure state: eigenvalues (1, 0), purity 1.",
           "Maximally mixed qubit I/2: eigenvalues (1/2, 1/2), purity 1/2.",
           "Anything else for a qubit: purity strictly between 1/2 and 1."
         ),
-        p("Every qubit density matrix can be written in terms of the Pauli matrices as"),
-        math(["ρ = ½ (I + r_x X + r_y Y + r_z Z) = ½ (I + r · σ)"], "The Bloch vector r = (⟨X⟩, ⟨Y⟩, ⟨Z⟩). The source I opened gives this form and states the bound |r| ≤ 1."),
-        p("The three numbers (r_x, r_y, r_z) are the expectation values of X, Y and Z. The requirement that eigenvalues be non-negative translates into |r| ≤ 1. Pure states have |r| = 1 and lie on the surface of the Bloch sphere. Mixed states lie strictly inside the ball. The centre, r = 0, is the maximally mixed state I/2."),
-        diagram("pure-vs-mixed", "Pure states on the surface, mixed states inside, the maximally mixed state at the centre."),
-        p("Two useful formulas for a qubit follow directly. The eigenvalues are (1 ± |r|)/2, and the purity is (1 + |r|²)/2."),
+        p("Every qubit density matrix can be written with the Pauli matrices as"),
+        math(["ρ = ½ (I + r_x X + r_y Y + r_z Z) = ½ (I + r · σ)"], "The Bloch vector r = (⟨X⟩, ⟨Y⟩, ⟨Z⟩). Preskill’s chapter 2 gives this form and states that the valid states fill the ball |r| ≤ 1."),
+        p("Pure states have |r| = 1 and sit on the surface. Mixed states lie strictly inside. The centre, r = 0, is I/2. Two formulas follow from the Pauli form: the eigenvalues are (1 ± |r|)/2, and the purity is (1 + |r|²)/2. The determinant test from earlier is the same statement, since det ρ = (1 − |r|²)/4."),
         example(
-          "From the earlier example",
-          "The state ρ = [[3/4, 1/4], [1/4, 1/4]] has Bloch vector r = (1/2, 0, 1/2), so |r|² = 1/4 + 1/4 = 1/2 and |r| = 0.707.",
-          "Eigenvalues: (1 ± 0.707)/2 = 0.854 and 0.146, matching the direct computation.",
-          "Purity: (1 + 1/2)/2 = 0.75. Direct check: Tr(ρ²) = (3/4)² + 2(1/4)² + (1/4)² = 9/16 + 2/16 + 1/16 = 12/16 = 0.75. ✓",
-          "This state is neither pure nor maximally mixed. It sits at distance 0.707 from the centre, partway to the surface along the direction between +z and +x."
+          "The |0⟩/|+⟩ mixture in the ball",
+          "r = (1/2, 0, 1/2), so |r|² = 1/2 and |r| = 0.707.",
+          "Eigenvalues: (1 ± 0.707)/2 = 0.854 and 0.146, matching the diagonalisation above.",
+          "Purity: (1 + 1/2)/2 = 0.75. Direct check: Tr(ρ²) = (3/4)² + 2(1/4)² + (1/4)² = 12/16 = 0.75.",
+          "Determinant: 3/16 − 1/16 = 1/8, and (1 − 1/2)/4 = 1/8.",
+          "The state sits 0.707 of the way from the centre to the surface, along the direction halfway between +z and +x."
         ),
-        diagram("bloch-shrink", "Noise shrinks the Bloch vector. The length of r measures how much coherent information is left."),
+        diagram("bloch-shrink", "A pure state on the surface (|r| = 1) and a noisy state inside (|r| < 1); the centre is I/2. Noise shortens the Bloch vector."),
       ],
     },
     {
       id: "composite",
-      heading: "Composite systems and the partial trace",
+      heading: "Composite systems, partial trace and purification",
       blocks: [
-        p("Suppose two qubits A and B are in a joint state ρ_AB, and you can only access A. What is A’s state? The answer is the reduced density matrix, obtained by the partial trace over B, written ρ_A = Tr_B(ρ_AB). The tutorial states this is the unique operation that preserves the Born rule for the subsystem, which means that every statistic of A computed from ρ_A matches the statistic computed from the joint state."),
-        p("Concretely, you sum over the basis states of B: the entry (i, j) of ρ_A is Σ_k ⟨i k|ρ_AB|j k⟩."),
+        p("Suppose two qubits A and B are in a joint state ρ_AB and you can only access A. A’s state is the reduced density matrix, the partial trace over B: ρ_A = Tr_B(ρ_AB). Paris’s tutorial proves that the partial trace is the unique operation that keeps the Born rule consistent between the whole and the part, so every statistic of A computed from ρ_A matches the one computed from the joint state."),
+        math(["(ρ_A)ᵢⱼ = Σₖ ⟨i k| ρ_AB |j k⟩", "for a pure joint state Σ aᵢₖ |i k⟩:  (ρ_A)ᵢⱼ = Σₖ aᵢₖ a*ⱼₖ"], "Sum over the basis of B with the B index equal on both sides."),
         example(
           "Half of a Bell pair",
-          "The Bell state is |Φ⁺⟩ = (|00⟩ + |11⟩)/√2. Its density matrix is ½(|00⟩⟨00| + |00⟩⟨11| + |11⟩⟨00| + |11⟩⟨11|).",
-          "Trace out B. The terms with different B values, |00⟩⟨11| and |11⟩⟨00|, give ⟨k|k′⟩ with k ≠ k′, which is 0. They vanish.",
-          "The surviving terms are ½|0⟩⟨0| (from B = 0) and ½|1⟩⟨1| (from B = 1). So ρ_A = ½|0⟩⟨0| + ½|1⟩⟨1| = I/2. I verified this by computing the partial trace numerically.",
-          "The reduced state is maximally mixed, with purity 1/2 and Bloch vector 0, although the pair as a whole is pure.",
-          "This is the signature of entanglement: the whole is in a definite pure state, while each part is as random as it can be. All the information is in the correlations between the parts."
+          "|Φ⁺⟩ = (|00⟩ + |11⟩)/√2 has a₀₀ = a₁₁ = 1/√2 and a₀₁ = a₁₀ = 0.",
+          "(ρ_A)₀₀ = a₀₀² + a₀₁² = 1/2. (ρ_A)₁₁ = a₁₀² + a₁₁² = 1/2. (ρ_A)₀₁ = a₀₀a₁₀ + a₀₁a₁₁ = 0.",
+          "So ρ_A = I/2: maximally mixed, purity 1/2, Bloch vector 0, although the pair is pure. All the information is in the correlations."
         ),
-        callout("No signalling", "Whatever Bob does to his half of a Bell pair, Alice’s reduced state stays I/2, because partial trace over B of any operation on B alone leaves ρ_A unchanged. That is why entanglement cannot send messages by itself. Compare the earlier point that two ensembles with the same ρ cannot be told apart."),
+        example(
+          "A less symmetric state",
+          "Take |ψ⟩ = (|00⟩ + |01⟩ + |10⟩)/√3, so a₀₀ = a₀₁ = a₁₀ = 1/√3 and a₁₁ = 0.",
+          "(ρ_A)₀₀ = 1/3 + 1/3 = 2/3. (ρ_A)₁₁ = 1/3 + 0 = 1/3. (ρ_A)₀₁ = a₀₀a₁₀ + a₀₁a₁₁ = 1/3 + 0 = 1/3.",
+          "ρ_A = [[2/3, 1/3], [1/3, 1/3]]. Bloch vector (2/3, 0, 1/3), |r|² = 5/9.",
+          "Purity (1 + 5/9)/2 = 7/9 = 0.778. Eigenvalues (1 ± √5/3)/2 = 0.873 and 0.127. NumPy agrees on all four numbers, and tracing out A instead gives the same matrix for B, because this state is symmetric under swapping the qubits.",
+          "Unlike the Bell case, the reduced state keeps some coherence: A is partly entangled with B, not maximally."
+        ),
+        callout("No signalling, with numbers", "Whatever Bob does to his half of |Φ⁺⟩, Alice’s reduced state stays I/2. I checked two cases: Bob applying X with probability 0.3, and Bob measuring Z without telling Alice. Both give ρ_A = I/2 exactly. Preskill’s chapter 2 makes the same argument in its section on faster-than-light signalling: Alice’s density operator is identical for each of Bob’s choices, so no measurement of hers can reveal what he did."),
         h3("Purification"),
-        p("The Bell example runs backwards as well. Any mixed state can be seen as one half of a pure state on a larger system, called a purification. Noise in a qubit can be thought of as entanglement with an environment that we are not tracking. This viewpoint is what turns decoherence from a mystery into ordinary quantum mechanics: the qubit and environment together obey a unitary evolution, and the density matrix of the qubit alone is what is left when the environment is traced out."),
+        p("The Bell example runs backwards. Any mixed state ρ_A can be written as the partial trace of a pure state on a larger system; Paris and Preskill both call such a pure state a purification, and Paris notes that there are infinitely many of them. For ρ = Σᵢ λᵢ|eᵢ⟩⟨eᵢ| one purification is Σᵢ √λᵢ |eᵢ⟩|i⟩. For the |0⟩/|+⟩ mixture this is √0.854 |a⟩|0⟩ + √0.146 |b⟩|1⟩. Noise on a qubit can always be pictured this way: the qubit and its environment evolve together unitarily, and ρ for the qubit is what remains after tracing the environment out."),
       ],
     },
     {
       id: "entropy",
-      heading: "Von Neumann entropy and entanglement entropy",
+      heading: "Entropy, and classical correlation versus entanglement",
       blocks: [
-        p("Entropy measures uncertainty. For a density matrix with eigenvalues λᵢ, the von Neumann entropy is"),
-        math(["S(ρ) = − Σᵢ λᵢ log₂ λᵢ = − Tr(ρ log₂ ρ)"], "In bits when the logarithm is base 2."),
-        p("It reduces to the Shannon entropy of the eigenvalue distribution. It is 0 for a pure state and reaches its maximum log₂ d for the maximally mixed state of dimension d."),
-        example(
-          "Entropies of the states so far",
-          "Pure state: eigenvalues (1, 0), S = 0 bits.",
-          "Maximally mixed qubit: eigenvalues (1/2, 1/2), S = 1 bit.",
-          "The 70/30 mixture: S = −0.7 log₂ 0.7 − 0.3 log₂ 0.3 = 0.881 bits.",
-          "The mixed state with eigenvalues 0.854 and 0.146 from the previous section: S = 0.601 bits.",
-          "Half of a Bell pair: S = 1 bit. For a pure two-party state, this entropy of one half is a measure of how entangled the two parts are, called the entanglement entropy. A Bell pair has one bit of entanglement, which is why it is called an ebit.",
-          "A product state has entanglement entropy 0."
+        p("The von Neumann entropy S(ρ) = −Σᵢ λᵢ log₂ λᵢ is the Shannon entropy of the eigenvalues: 0 for a pure state, log₂ d for the maximally mixed state. For a pure two-part state, the entropy of either half measures how entangled the parts are. The lesson Entropy and Entanglement Measures develops this properly, with the Schmidt decomposition, mutual information, concurrence and negativity. Here are only the numbers this lesson’s states need."),
+        table(
+          ["State", "Eigenvalues", "Purity", "Entropy (bits)"],
+          [
+            ["|0⟩⟨0|", "1, 0", "1", "0"],
+            ["70/30 mixture", "0.7, 0.3", "0.58", "0.881"],
+            ["Bloch vector (0, 0, 0.6)", "0.8, 0.2", "0.68", "0.722"],
+            ["|0⟩/|+⟩ mixture", "0.854, 0.146", "0.75", "0.601"],
+            ["ρ_A of (|00⟩ + |01⟩ + |10⟩)/√3", "0.873, 0.127", "0.778", "0.550"],
+            ["I/2, or half of |Φ⁺⟩", "0.5, 0.5", "0.5", "1"],
+          ],
+          "All values computed in NumPy."
         ),
-        p("Entanglement entropy is a clean way to say how much entanglement a state has when the whole is pure. It is also one way to see why large entangled states are hard to simulate classically: states with high entanglement entropy across a cut need many parameters to describe."),
-      ],
-    },
-    {
-      id: "correlated",
-      heading: "Classical correlation versus entanglement",
-      blocks: [
-        p("A good test of the formalism is to compare two states that look alike in the 0/1 basis. State C is a classical mixture: with probability 1/2 both qubits are 0, with probability 1/2 both are 1, so ρ_C = ½|00⟩⟨00| + ½|11⟩⟨11|. State B is the Bell state (|00⟩ + |11⟩)/√2. Measured in the 0/1 basis, both give 00 or 11 with equal probability and never 01 or 10."),
+        p("For a qubit, purity and entropy both depend only on |r|, so they always rank states in the same order. In larger systems they can disagree. Two qutrit states show it: eigenvalues (0.7, 0.15, 0.15) give purity 0.535 and entropy 1.181 bits, while (0.5, 0.5, 0) gives purity 0.5 and entropy 1 bit. The first is purer by one measure and more uncertain by the other."),
+        p("A good test of the formalism is to compare two states that look alike in the 0/1 basis. State C is a classical mixture, ρ_C = ½|00⟩⟨00| + ½|11⟩⟨11|. State B is the Bell state (|00⟩ + |11⟩)/√2. Measured in the 0/1 basis, both give 00 or 11 with equal probability and never 01 or 10."),
         example(
           "Telling them apart",
-          "Measure the observable X⊗X, which asks whether the two qubits agree in the ± basis. For the Bell state, ⟨X⊗X⟩ = 1: the answer is always yes. For the classical mixture, ⟨X⊗X⟩ = 0: the outcome is random. I computed both traces numerically.",
-          "Measure Z⊗Z: both states give ⟨Z⊗Z⟩ = 1, so this measurement cannot tell them apart.",
-          "Purity: the Bell state has Tr(ρ²) = 1 (pure). The classical mixture has Tr(ρ²) = 0.5.",
-          "Reduced states: tracing out either qubit gives I/2 for both. So looking at one qubit alone also fails to distinguish them.",
-          "The difference lives entirely in the off-diagonal coherence between |00⟩ and |11⟩, which the Bell state has and the mixture lacks. It is detected only by joint measurements in a different basis. This is the same structure that CHSH tests exploit in the entanglement lesson."
+          "⟨Z⊗Z⟩ = 1 for both. This measurement cannot separate them.",
+          "⟨X⊗X⟩ = 1 for the Bell state and 0 for the mixture: in the ± basis the Bell pair always agrees, the mixture agrees at random.",
+          "Purity: 1 for the Bell state, 0.5 for the mixture.",
+          "Reduced states: I/2 for both. Looking at one qubit alone also fails.",
+          "The difference is entirely in the coherence between |00⟩ and |11⟩, which only joint measurements in another basis detect. The lesson Bell States and the CHSH Test builds a full test from this idea."
         ),
-        h3("Partial entanglement and mixed reduced states"),
-        p("A product state has a pure reduced state, a Bell state has a maximally mixed one, and in between lies a continuum. Take |ψ⟩ = cos θ |00⟩ + sin θ |11⟩. Tracing out B gives ρ_A = diag(cos²θ, sin²θ)."),
-        example(
-          "A partially entangled pair",
-          "Take θ = π/8 (22.5°). Then cos²θ = 0.854 and sin²θ = 0.146, so ρ_A = diag(0.854, 0.146).",
-          "These are exactly the eigenvalues of the mixed state found earlier in this lesson from the 50/50 mixture of |0⟩ and |+⟩. That state is therefore the reduced state of a partially entangled pair: any mixed state is half of some pure state on a larger system.",
-          "Entanglement entropy: S = −0.854 log₂ 0.854 − 0.146 log₂ 0.146 = 0.601 bits, between 0 for a product state (θ = 0) and 1 for a Bell state (θ = π/4).",
-          "So the same density matrix can be read two ways: as ignorance about a preparation, or as a trace of entanglement with a partner. The mathematics does not distinguish them, and this is the point of the formalism."
-        ),
+        p("A partially entangled pair cos θ|00⟩ + sin θ|11⟩ has ρ_A = diag(cos²θ, sin²θ). At θ = π/8 this is diag(0.854, 0.146), the same spectrum as the |0⟩/|+⟩ mixture. One density matrix, two readings: ignorance about a preparation, or the trace of entanglement with a partner. The mathematics does not distinguish them."),
       ],
     },
     {
       id: "channels",
-      heading: "Noise as quantum channels",
+      heading: "Noise as channels: a short tour",
       blocks: [
-        p("Noise, measurement without readout and everything else that happens to a qubit in an environment can be described by a quantum channel, a map from density matrices to density matrices. The standard way to write one is with Kraus operators:"),
-        math(["ε(ρ) = Σₖ Mₖ ρ Mₖ†,     Σₖ Mₖ† Mₖ = I"], "The second condition keeps the trace equal to 1. The tutorial I opened states this form as its theorem on quantum operations."),
-        p("A unitary gate is the special case with a single operator M = U. A channel with several operators describes a random or environment-driven change: the state is ‘sent through’ operator M₁ with some weight, M₂ with another, and so on. Three channels cover most of what one needs for a qubit."),
-        h3("Dephasing (phase flip)"),
-        p("With probability p a Z is applied: ε(ρ) = (1 − p)ρ + p ZρZ. The Kraus operators are √(1 − p)·I and √p·Z, and I checked that Σ M†M = I. The diagonal entries do not change. The off-diagonal entries are multiplied by (1 − 2p)."),
-        example(
-          "Dephasing a superposition",
-          "Start with |+⟩, ρ = [[1/2, 1/2], [1/2, 1/2]], purity 1.",
-          "p = 0.1: off-diagonals become 0.5 × 0.8 = 0.4, and purity falls to 0.82.",
-          "p = 0.25: off-diagonals 0.25, purity 0.625.",
-          "p = 0.5: off-diagonals 0, the state is I/2, purity 0.5. All superposition is gone.",
-          "The Bloch vector of |+⟩ is along x. Dephasing shrinks the x and y components by the factor (1 − 2p) and leaves z alone, squeezing the Bloch ball into a thin ellipsoid. This destroys phase information but leaves the 0/1 probabilities alone."
+        p("A quantum channel maps density matrices to density matrices. Paris’s tutorial states the operator-sum (Kraus) form, ε(ρ) = Σₖ MₖρMₖ† with Σₖ Mₖ†Mₖ = I, and proves the dilation theorem that ties completely positive maps to this form. The lesson Quantum Channels and Kraus Operators covers complete positivity, the Choi matrix, Stinespring dilation and the Pauli transfer matrix. Here we need just three channels and what they do to a density matrix."),
+        table(
+          ["Channel", "Kraus operators", "Effect on ρ", "Effect on Bloch vector"],
+          [
+            ["Dephasing, p", "√(1 − p) I, √p Z", "Diagonals fixed, off-diagonals × (1 − 2p)", "x, y × (1 − 2p); z fixed"],
+            ["Amplitude damping, γ", "[[1, 0], [0, √(1 − γ)]], [[0, √γ], [0, 0]]", "Population of |1⟩ × (1 − γ); off-diagonals × √(1 − γ)", "x, y × √(1 − γ); z → γ + (1 − γ)z"],
+            ["Depolarising, q", "Four Pauli terms", "ρ → (1 − q)ρ + q I/2", "All components × (1 − q)"],
+          ],
+          "Preskill’s chapter 3 writes phase damping with a different Kraus set and parametrises depolarising by the probability of a Pauli error; after relabelling the parameters, the effects on ρ are the same."
         ),
-        h3("Amplitude damping (energy loss, T₁ decay)"),
-        p("The excited state |1⟩ decays to |0⟩ with probability γ. The Kraus operators are M₀ = [[1, 0], [0, √(1 − γ)]] and M₁ = [[0, √γ], [0, 0]]. Population in |1⟩ is multiplied by (1 − γ), and the coherences by √(1 − γ). For a decay with time constant T₁, γ = 1 − e^(−t/T₁)."),
         example(
-          "Decay with T₁ = 100 µs",
-          "Start in |1⟩. After t = 50 µs, γ = 1 − e^(−0.5) = 0.393, so the population in |1⟩ is 0.607 and in |0⟩ is 0.393.",
-          "After t = 100 µs = T₁: γ = 0.632, population in |1⟩ is e^(−1) = 0.368.",
-          "After t = 200 µs: γ = 0.865, population in |1⟩ is 0.135.",
-          "Now start in |+⟩ and wait t = T₁. The off-diagonal element falls from 0.5 to 0.5 × √(1 − γ) = 0.5 × e^(−1/2) = 0.303. The state ends up with density matrix [[0.816, 0.303], [0.303, 0.184]]: more weight on |0⟩ and less coherence.",
-          "In the Bloch picture the whole ball shrinks and is dragged toward the ground state |0⟩, shown below."
+          "One number from each channel",
+          "Dephasing |+⟩ with p = 0.1: off-diagonals 0.5 × 0.8 = 0.4, purity 0.82. With p = 0.5: off-diagonals 0, the state is I/2.",
+          "Amplitude damping |+⟩ with γ = 1 − e⁻¹ = 0.632: ρ = [[0.816, 0.303], [0.303, 0.184]]. Bloch vector (0.607, 0, 0.632): shorter in x, pulled toward |0⟩ in z. Purity 0.884.",
+          "Depolarising |0⟩ with q = 0.3: ρ = [[0.85, 0], [0, 0.15]], Bloch vector (0, 0, 0.7), purity 0.745. A 30% depolarising probability gives only a 15% bit-flip rate, because half the replacements return 0 anyway."
         ),
-        h3("Depolarising"),
-        p("With probability q the qubit is replaced by the maximally mixed state: ε(ρ) = (1 − q)ρ + q I/2. The tutorial I opened gives the depolarising channel in this form, with equivalent Kraus operators built from the Pauli matrices. Every component of the Bloch vector shrinks by the same factor (1 − q)."),
-        example(
-          "Depolarising |0⟩",
-          "Take q = 0.3. ρ = 0.7 |0⟩⟨0| + 0.3 I/2 = [[0.85, 0], [0, 0.15]].",
-          "Bloch vector (0, 0, 0.7), purity 0.745, eigenvalues 0.85 and 0.15.",
-          "The qubit reads 0 with probability 0.85 and 1 with 0.15. An error of 15%, from a depolarising probability of 30%, because half the time the replacement state returns the correct 0 anyway."
-        ),
-        diagram("bloch-channels", "Three channels act on the Bloch ball. Dephasing squeezes it sideways, amplitude damping shrinks it and moves it to |0⟩, depolarising shrinks it evenly."),
+        p("Because each channel scales the Bloch vector, repeated doses compose by multiplying factors. Two dephasing steps with p = 0.1 multiply coherence by 0.8² = 0.64, which equals one step with p = 0.18, not 0.2. Two depolarising steps with q = 0.3 equal one with q = 0.51. Two amplitude-damping waits of T₁/2 equal one wait of T₁, since e^(−1/2) × e^(−1/2) = e^(−1). What multiplies is the surviving signal, not the error."),
+        diagram("bloch-channels", "The x–z section of the Bloch ball after dephasing, amplitude damping and depolarising: the dashed circle is all pure states, and the shaded region is where the channel sends the full ball."),
       ],
     },
     {
       id: "t1t2",
-      heading: "T₁, T₂ and what the numbers on a datasheet mean",
+      heading: "T₁, T₂ and pure dephasing on real devices",
       blocks: [
-        p("Hardware papers quote coherence times T₁ and T₂. They are exactly the time constants of the two channels above."),
-        ul(
-          "T₁ is the energy relaxation time: the population of |1⟩ decays as e^(−t/T₁). It is amplitude damping.",
-          "T₂ is the dephasing or coherence time: the off-diagonal elements of ρ decay as e^(−t/T₂). It includes the dephasing from the previous channel plus the contribution from T₁ decay.",
-          "In the standard theory T₂ cannot exceed 2T₁, because T₁ decay by itself already reduces coherences by e^(−t/2T₁), the factor √(1 − γ) found above. I give this as a standard result that I did not reopen."
+        p("Hardware papers quote two coherence times, and both are statements about the density matrix. Krantz and colleagues’ engineering review of superconducting qubits defines T₁ as the longitudinal relaxation time, the 1/e decay time of the excited-state population, and T₂ as the transverse relaxation time, the decay of the off-diagonal coherence. Their decay rates obey"),
+        math(["Γ₂ = Γ₁/2 + Γ_φ,    with Γ₁ = 1/T₁, Γ₂ = 1/T₂, Γ_φ = 1/T_φ"], "Γ_φ is the pure dephasing rate. Relation as given in Krantz et al., section III B."),
+        p("Amplitude damping alone shrinks coherences by √(1 − γ) = e^(−t/2T₁), which is the Γ₁/2 term. Pure dephasing adds Γ_φ on top. Since Γ_φ ≥ 0, T₂ ≤ 2T₁, and both Krantz et al. and Preskill’s chapter 3 state this bound, with equality only when there is no pure dephasing."),
+        example(
+          "Pure dephasing from published numbers",
+          "Krantz et al. show measurements on one transmon with T₁ = 85 µs and a Hahn-echo T₂ of 120 µs (their figure 5, the authors’ reported values). Check the bound: 120 ≤ 2 × 85 = 170.",
+          "Pure dephasing rate: Γ_φ = 1/120 − 1/170 = 0.00245 per µs, so T_φ ≈ 408 µs.",
+          "Google Quantum AI’s 2024 surface-code paper reports a mean T₁ of 68 µs and a mean T₂ (CPMG) of 89 µs on its 105-qubit processor. Bound: 89 ≤ 136. Then Γ_φ = 1/89 − 1/136 = 0.00388 per µs, T_φ ≈ 258 µs.",
+          "In both cases relaxation (the Γ₁/2 term) is the larger part of the coherence loss. These T_φ values are derived here from the published numbers; the papers fit their own decay curves, so treat them as estimates."
         ),
         example(
-          "From a coherence time to an error per gate",
-          "Take T₂ = 100 µs and a gate that takes 50 ns, which are illustrative values, not those of a particular device.",
-          "During one gate the off-diagonal elements shrink by e^(−0.05/100) = e^(−0.0005) ≈ 0.9995. In the Bloch picture, the ball shrinks in x and y by 0.05%.",
-          "The resulting error per gate from decoherence is of order 0.05%, or 5 × 10⁻⁴, matching what one expects from the ratio (gate time)/(coherence time).",
-          "After 2,000 gates (100 µs of operation) the coherences have shrunk to e^(−1) ≈ 0.37 of their starting size.",
-          "This is the link between the physics of decoherence and the fidelity numbers that appear in the hardware lesson."
+          "Idle error during one gate, from the Google numbers",
+          "The same Google paper’s supplement gives 25 ns for single-qubit XY rotations and 42 ns for CZ gates on the 105-qubit device.",
+          "During a 42 ns CZ, a qubit that should sit in |1⟩ loses population 1 − e^(−0.042/68) = 6.2 × 10⁻⁴.",
+          "Its coherence is multiplied by e^(−0.042/89) = 0.99953, a loss of 4.7 × 10⁻⁴.",
+          "For a 25 ns rotation the two numbers are 3.7 × 10⁻⁴ and 2.8 × 10⁻⁴.",
+          "Coherence falls to 1/e after 89 µs / 42 ns ≈ 2,100 back-to-back CZ durations. These are only the decoherence contributions during the gate; real gate errors also include control errors, leakage and crosstalk, which this estimate leaves out."
         ),
-        callout("Why density matrices are the language of error correction", "In the error-correction lesson a physical error was a random Pauli applied with some probability. From the point of view of someone who does not know which error occurred, the qubit is in a mixed state, a weighted sum of the correct state and the errored states. Syndrome measurement projects that mixture onto one branch, which is why correction can work."),
+        callout("Which T₂?", "Krantz et al. distinguish T₂* from a Ramsey experiment, T₂E from a Hahn echo, and longer values from CPMG sequences that refocus slow noise. For their transmon the Ramsey value is about 95 to 98 µs (text and figure caption differ slightly) and the echo value 120 µs. Check which sequence a quoted T₂ came from before comparing two devices."),
       ],
     },
     {
       id: "ramsey",
-      heading: "A complete example: measuring dephasing with a Ramsey sequence",
+      heading: "Following ρ through a Ramsey experiment",
       blocks: [
-        p("Here is how the pieces combine in a real experiment. A Ramsey sequence measures T₂: prepare |0⟩, apply a Hadamard to make |+⟩, wait, apply a second Hadamard, and measure. Without noise, the second Hadamard returns the qubit exactly to |0⟩. With dephasing during the wait, the coherence has shrunk and the qubit comes back only partly."),
+        p("A Ramsey sequence measures dephasing: a π/2 pulse, a wait, a second π/2 pulse, then a measurement. The Qiskit Experiments documentation lists its T₂* Ramsey circuit as SX, a delay, an RZ phase rotation, SX and measure, and fits the data to a e^(−t/T₂*) cos(2πft + φ) + b. The RZ adds a deliberate oscillation so the decay is easier to fit. Here we keep the idealised on-resonance version, with Hadamards in place of the π/2 pulses, so the density matrix is easy to follow."),
         example(
-          "Following the density matrix through the circuit",
-          "Start with ρ = |0⟩⟨0|. After the first H: ρ = |+⟩⟨+| = [[1/2, 1/2], [1/2, 1/2]].",
-          "Wait, with dephasing probability p during the delay. The off-diagonals become (1 − 2p)/2. For p = 0.1 that is 0.4, as in the earlier example.",
-          "Apply the second H and compute the probability of 0. The result is P(0) = 1 − p. For p = 0.1, P(0) = 0.9, which I confirmed by multiplying the matrices.",
-          "In terms of the coherence factor c = 1 − 2p, the probability is P(0) = (1 + c)/2. With c = 1 (no noise) P(0) = 1. With c = 0 (fully dephased) P(0) = 0.5.",
-          "If the coherence decays as c = e^(−t/T₂), then P(0) = (1 + e^(−t/T₂))/2. At t = T₂ it is 0.684. At t = 2T₂ it is 0.568. At t = 0.5 T₂ it is 0.803.",
-          "Measuring P(0) for several waiting times and fitting this curve gives T₂. Experiments do exactly this, and the number it returns is the T₂ quoted in hardware papers."
+          "The density matrix step by step",
+          "Start with ρ = |0⟩⟨0|. After the first H: ρ = [[1/2, 1/2], [1/2, 1/2]].",
+          "During the wait the coherence is multiplied by a factor c: ρ = [[1/2, c/2], [c/2, 1/2]].",
+          "After the second H: P(0) = (1 + c)/2. Check: c = 1 gives 1, c = 0.8 (dephasing p = 0.1) gives 0.9, c = 0 gives 0.5.",
+          "If c = e^(−t/T₂), then P(0) = (1 + e^(−t/T₂))/2: 0.803 at t = T₂/2, 0.684 at t = T₂, 0.568 at t = 2T₂.",
+          "With Google’s reported mean T₂ of 89 µs, a wait of 44.5 µs would give P(0) ≈ 0.803 on this idealised model. That T₂ came from a CPMG sequence, and a Ramsey run measures T₂*, which Krantz et al.’s transmon shows can be shorter, so this is an illustration, not a prediction."
         ),
-        p("The same experiment with the qubit prepared in |1⟩ and no Hadamards, measuring the probability of 1 after a delay, gives e^(−t/T₁) and so measures T₁. Together the two experiments determine the main decoherence numbers of a qubit."),
-      ],
-    },
-    {
-      id: "composition",
-      heading: "Composing noise and choosing the right picture",
-      blocks: [
-        p("Errors accumulate, and channels compose by applying one after the other. For the three channels above the composition rules are simple, because each acts as a scaling of the Bloch vector."),
-        example(
-          "Two doses of noise",
-          "Dephasing twice, each with p = 0.1. Each step multiplies the coherence by (1 − 2p) = 0.8, so after two steps the factor is 0.64. That equals a single dephasing with p = (1 − 0.64)/2 = 0.18, not 0.2. Errors of this kind compound slightly less than they add.",
-          "Depolarising twice with q = 0.3. Each step shrinks the Bloch vector by 0.7, so after two steps by 0.49, equivalent to a single depolarising with q = 0.51.",
-          "Amplitude damping for 50 µs twice with T₁ = 100 µs. Each step has 1 − γ = e^(−0.5), and two steps give e^(−1), the same as one wait of 100 µs. Exponential decay composes cleanly in time.",
-          "The lesson: errors from successive gates multiply in the surviving signal, not add. This is the density-matrix version of the (1 − ε)ⁿ budget in the hardware lesson."
-        ),
-        table(
-          ["Picture", "Best for", "Limits"],
-          [
-            ["State vector |ψ⟩", "Ideal, isolated, pure states; reasoning about algorithms", "Cannot describe noise, subsystems of entangled states or classical uncertainty."],
-            ["Bloch vector r", "A single qubit; building geometric intuition for gates and noise", "Does not extend to many qubits in a simple way."],
-            ["Density matrix ρ", "Noise, subsystems, mixed states, entropy, any number of qubits", "Memory grows as 4ⁿ; the ensemble behind ρ is not unique."],
+        p("Where does c come from physically? From entanglement with something you do not measure. The widget below makes that concrete with a second qubit playing the environment. Qubit q0 is put in |+⟩. A controlled rotation, built from RY(π/3), CNOT, RY(−π/3), CNOT, turns the environment qubit q1 to RY(2π/3)|0⟩ only if q0 is 1. The environment now holds partial which-path information: its two possible states overlap by cos(π/3) = 0.5, and that overlap is exactly the surviving coherence c of q0. I computed q0’s reduced state before the last H as [[0.5, 0.25], [0.25, 0.5]], so c = 0.5 and P(q0 = 0) = (1 + 0.5)/2 = 0.75."),
+        circuit({
+          title: "Dephasing as entanglement with an environment qubit",
+          n: 2,
+          cols: [
+            [g.H(0)],
+            [g.RY(1, Math.PI / 3)],
+            [g.CX(0, 1)],
+            [g.RY(1, -Math.PI / 3)],
+            [g.CX(0, 1)],
+            [g.H(0)],
           ],
-          "Use the simplest picture that handles the question."
-        ),
+          shots: 1024,
+          predict: "Results show q1q0, with q0 as the rightmost bit. Without the environment qubit, H then H would return q0 to 0 every time. Predict how often q0 reads 0 when q1 has picked up partial information about it.",
+          explain: "NumPy gives exact probabilities 00: 0.5625, 01: 0.0625, 10: 0.1875, 11: 0.1875. Adding the outcomes with q0 = 0 (00 and 10) gives 0.75, the Ramsey value (1 + c)/2 for coherence c = 0.5. Every gate here is unitary and noiseless: the lost coherence has moved into correlations with q1, which is what a dephasing channel describes once q1 is traced out. QuantumAtlas simulation.",
+        }),
+        p("Change the angles in your head: with RY(π/2) and RY(−π/2) the controlled rotation is RY(π), the environment states become orthogonal, c = 0 and P(q0 = 0) = 0.5. With RY(π/4) and RY(−π/4), c = cos(π/4) = 0.707 and P(q0 = 0) = 0.854. With no rotation, c = 1 and q0 returns to 0 every time. NumPy confirms all three. The same density-matrix bookkeeping measures T₁ if you replace the Hadamards with a single X and look at P(1) after the wait; Krantz et al. describe exactly that π-pulse, wait, measure sequence."),
+        diagram("t1-decay", "Left: excited-state population decaying to 37% at t = T₁. Right: a Ramsey signal oscillating inside an envelope that decays with T₂, which is at most 2T₁."),
       ],
     },
     {
       id: "distance",
-      heading: "How close are two states? Fidelity",
+      heading: "How close are two states? Fidelity and trace distance",
       blocks: [
-        p("Experiments constantly ask whether the state that was made is the state that was wanted. For a target pure state |φ⟩ and an actual state ρ, the fidelity is F = ⟨φ|ρ|φ⟩, the probability that a measurement checking for |φ⟩ finds it. F = 1 means a perfect match."),
-        example(
-          "Fidelity of a noisy preparation",
-          "Target: |0⟩. Actual state after depolarising with q = 0.3: ρ = [[0.85, 0], [0, 0.15]]. Then F = ⟨0|ρ|0⟩ = 0.85.",
-          "Actual state after dephasing a |+⟩ target with p = 0.1: ρ = [[1/2, 0.4], [0.4, 1/2]]. F = ⟨+|ρ|+⟩ = ½(0.5 + 0.4 + 0.4 + 0.5) = 0.9.",
-          "In the second case the fidelity is 0.9, which equals 1 − p. This is the sense in which the fidelities quoted for gates and state preparation are measures of how far ρ is from the ideal."
+        p("Experiments constantly ask whether the state that was made is the state that was wanted. Preskill’s chapter 2 defines the fidelity of two density matrices as F(ρ, σ) = (Tr √(√ρ σ √ρ))², and notes that some authors use its square root instead. When one state is pure, F reduces to ⟨ψ|σ|ψ⟩, the probability that a check for |ψ⟩ passes. The trace distance D(ρ, σ) = ½ Tr|ρ − σ| is half the sum of the absolute eigenvalues of ρ − σ; Preskill works with the norm without the ½, so watch the convention. For qubits, D is half the straight-line distance between Bloch vectors."),
+        math(["1 − √F ≤ D ≤ √(1 − F)"], "The two-sided bound between trace distance and fidelity, as stated in Preskill’s chapter 2 (section 2.6.2), written here with D including the ½."),
+        table(
+          ["Pair", "F", "D", "1 − √F", "√(1 − F)"],
+          [
+            ["|0⟩ vs depolarised |0⟩, q = 0.3", "0.85", "0.15", "0.078", "0.387"],
+            ["|+⟩ vs dephased |+⟩, p = 0.1", "0.90", "0.10", "0.051", "0.316"],
+            ["|+⟩ vs I/2", "0.50", "0.50", "0.293", "0.707"],
+            ["|0⟩ vs |+⟩", "0.50", "0.707", "0.293", "0.707"],
+            ["|0⟩/|+⟩ mixture vs I/2", "0.854", "0.354", "0.076", "0.383"],
+          ],
+          "Computed in NumPy with the square-root formula for F. Every row satisfies the bound. For two pure states the upper bound is met exactly; NumPy confirms D = √(1 − F) for |0⟩ vs |+⟩ and for five random pairs of pure states."
         ),
-        p("Gate fidelities such as the 99.843% in the hardware lesson are averages of this kind over input states. They are a compressed summary of the channel that the real gate applies instead of the ideal unitary."),
+        p("Notice that |+⟩ vs I/2 and |0⟩ vs |+⟩ have the same fidelity, 0.5, but different trace distances. Fidelity alone does not tell you how distinguishable two states are."),
+        example(
+          "What trace distance buys you",
+          "Suppose you are handed ρ or σ with equal probability and make one projective measurement to guess which. I searched over measurement directions on the Bloch sphere numerically (a 721 × 721 grid) and recorded the best success probability.",
+          "|0⟩ vs |+⟩: best 0.854. |0⟩ vs depolarised |0⟩: best 0.575. |+⟩ vs I/2: best 0.75.",
+          "In every row of the table the best value equals ½ + ½D to the precision of the grid. Preskill’s notes describe the trace norm as the distance between the outcome distributions produced by the best measurement for telling the states apart; these numbers show that statement in action.",
+          "So if a gate’s output has trace distance 0.01 from the ideal, a single-shot test tells the two apart at most 50.5% of the time on this rule. Small errors are hard to see one shot at a time, which is why benchmarking repeats circuits many times."
+        ),
+        p("Average gate fidelity and process fidelity, which compare whole channels rather than single states, are treated in the channels lesson."),
       ],
     },
     {
       id: "cost",
-      heading: "The cost of using density matrices in simulation",
+      heading: "The cost of density matrices in simulation",
       blocks: [
-        p("State vectors for n qubits have 2ⁿ complex entries. A density matrix has 2ⁿ × 2ⁿ = 4ⁿ entries, which squares the memory. Simulating noise exactly with density matrices therefore reaches fewer qubits than noiseless simulation with state vectors."),
-        example(
-          "Memory for exact simulation",
-          "Assume 16 bytes per complex number (two 64-bit floats).",
-          "10 qubits: a state vector has 1,024 entries, 16 kilobytes. A density matrix has 4¹⁰ = 1,048,576 entries, about 16.8 megabytes.",
-          "20 qubits: a state vector has about a million entries, 16.8 megabytes. A density matrix has 2⁴⁰ ≈ 1.1 × 10¹² entries, about 17.6 terabytes.",
-          "30 qubits: a state vector is 2³⁰ × 16 bytes, about 17 gigabytes. A density matrix is out of any computer’s reach.",
-          "So noisy simulation of more than about 15 qubits usually uses a different method: random sampling of noisy circuits (trajectories), where each run is a state vector with randomly chosen errors, and the average over many runs reproduces the density matrix. I give this as a standard technique and did not open a source on it."
+        p("A state vector for n qubits has 2ⁿ complex entries. A density matrix has 4ⁿ, which squares the memory. Assuming 16 bytes per complex number (two 64-bit floats):"),
+        table(
+          ["Qubits", "State vector", "Density matrix"],
+          [
+            ["10", "16.4 kB", "16.8 MB"],
+            ["12", "65.5 kB", "268 MB"],
+            ["20", "16.8 MB", "17.6 TB"],
+            ["30", "17.2 GB", "about 1.8 × 10¹⁹ bytes"],
+          ],
+          "Computed as 2ⁿ × 16 and 4ⁿ × 16 bytes, in decimal units."
         ),
-        p("Common simulators offer density-matrix classes for small noisy systems, and noise models built from the channels in this lesson. The reason these three channels (dephasing, amplitude damping, depolarising) appear everywhere in simulation toolkits is that they match the main physical processes and are simple to write in Kraus form."),
+        p("Simulators offer both routes. The Qiskit Aer documentation lists a density_matrix method, a dense density-matrix simulation, and a statevector method that handles noise by drawing one randomly sampled noisy circuit per shot. Its noise module provides ready-made depolarizing_error, amplitude_damping_error and phase_damping_error functions, a thermal_relaxation_error built from T₁, T₂ and a gate time, and a kraus_error for any user-supplied Kraus set."),
+        p("Sampling noisy pure states is the quantum trajectories idea. Andrew Daley’s review of the method makes the trade explicit: propagating a density matrix means handling an object of size N², while each trajectory is a state vector of size N; the price is that many samples are needed, and the statistical error of an averaged expectation value falls as one over the square root of the number of trajectories."),
+        example(
+          "Trajectories for dephased |+⟩",
+          "Channel: dephasing with p = 0.1. Each trajectory applies Z with probability 0.1 and nothing otherwise, giving |−⟩ or |+⟩, with ⟨X⟩ = −1 or +1.",
+          "The exact density matrix gives ⟨X⟩ = 1 − 2p = 0.8.",
+          "The single-trajectory standard deviation is √(1 − 0.8²) = 0.6, so with N = 1,000 trajectories the statistical error is 0.6/√1000 ≈ 0.019. A seeded NumPy run with 1,000 trajectories gave 0.794, within that error.",
+          "To reach an error of 0.01 you need (0.6/0.01)² = 3,600 trajectories. Each costs one state vector, so for 20 qubits that is 16.8 MB per trajectory instead of 17.6 TB for the density matrix."
+        ),
       ],
     },
     {
@@ -334,12 +354,12 @@ export const densityLesson: Lesson = {
           ["Misunderstanding", "Correction"],
           [
             ["A mixed state is a superposition", "A superposition is pure and has coherences. A mixed state is classical uncertainty over states, or a part of an entangled whole. |+⟩ and I/2 differ in the off-diagonals."],
-            ["The ensemble tells you what the state is", "Different ensembles can give the same ρ, as with {|0⟩, |1⟩} and {|+⟩, |−⟩}. Only ρ has physical content."],
+            ["The ensemble tells you what the state is", "Different ensembles can give the same ρ, as with {|0⟩, |1⟩} and {|+⟩, |−⟩}, or the |0⟩/|+⟩ mixture and its eigen-ensemble. Only ρ has physical content."],
             ["Half of an entangled pair has no state", "It has a perfectly good state, the reduced density matrix, which for a Bell pair is I/2."],
             ["Unitary gates can make a pure state mixed", "Unitaries preserve eigenvalues. Mixedness comes from noise, discarding part of a system, or measurement without readout."],
-            ["Off-diagonal elements are small corrections", "They are the quantum coherence. A pure superposition has off-diagonals as large as the diagonals allow."],
-            ["T₁ and T₂ are the same thing", "T₁ is population decay. T₂ is coherence decay, and is at most 2T₁."],
-            ["Density matrices are only needed for noise", "They are also the correct way to describe subsystems of entangled states, which matters in every multi-qubit algorithm."],
+            ["Any matrix with trace 1 and non-negative diagonals is a state", "The off-diagonals are capped: for a qubit |ρ₀₁|² ≤ ρ₀₀ρ₁₁. [[0.6, 0.5], [0.5, 0.4]] fails."],
+            ["T₁ and T₂ are the same thing", "T₁ is population decay, T₂ is coherence decay, and T₂ ≤ 2T₁ (Krantz et al.; Preskill)."],
+            ["Equal fidelities mean equally distinguishable", "|+⟩ vs I/2 and |0⟩ vs |+⟩ both have F = 0.5 but trace distances 0.5 and 0.707."],
           ]
         ),
       ],
@@ -349,23 +369,32 @@ export const densityLesson: Lesson = {
       heading: "Practice problems",
       blocks: [
         check(
-          ["Is [[0.6, 0.5], [0.5, 0.4]] a valid density matrix?", "It is symmetric with trace 1. Its determinant is 0.24 − 0.25 = −0.01 < 0, so one eigenvalue is negative. Not valid."],
-          ["Find the purity of ρ = diag(0.9, 0.1).", "0.81 + 0.01 = 0.82."],
-          ["Find the Bloch vector of ρ = ½[[1, 1], [1, 1]] and of ρ = I/2.", "|+⟩⟨+| has Bloch vector (1, 0, 0). I/2 has (0, 0, 0)."],
-          ["A qubit has Bloch vector (0, 0, 0.6). What are its eigenvalues and purity?", "Eigenvalues (1 ± 0.6)/2 = 0.8 and 0.2. Purity (1 + 0.36)/2 = 0.68."],
-          ["Compute the entropy of the state with eigenvalues 0.8 and 0.2.", "−0.8 log₂ 0.8 − 0.2 log₂ 0.2 = 0.258 + 0.464 = 0.722 bits."],
-          ["Trace out qubit B from the state (|00⟩ + |11⟩)/√2. What is ρ_A?", "I/2, maximally mixed, with entropy 1 bit."],
-          ["Apply dephasing with p = 0.2 to |+⟩. What are the off-diagonal elements and the purity?", "Off-diagonals 0.5 × (1 − 0.4) = 0.3. Purity = 0.25 + 0.25 + 2(0.09) = 0.68."],
-          ["A qubit starts in |1⟩ with T₁ = 50 µs. What is the population in |1⟩ after 75 µs?", "e^(−1.5) = 0.223."],
-          ["Why does the same maximally mixed state arise from preparing {|0⟩, |1⟩} and from {|+⟩, |−⟩}?", "Both ensembles average to I/2. Only the density matrix is physical, so no measurement can tell them apart."],
-          ["How much memory does an exact 12-qubit density matrix need at 16 bytes per entry?", "4¹² = 16,777,216 entries × 16 bytes ≈ 268 megabytes."]
+          ["Is [[0.6, 0.5], [0.5, 0.4]] a valid density matrix?", "It is Hermitian with trace 1, but its determinant is 0.24 − 0.25 = −0.01 < 0, so one eigenvalue is negative. Not valid."],
+          ["Find the purity of ρ = diag(0.9, 0.1).", "0.9² + 0.1² = 0.81 + 0.01 = 0.82."],
+          ["A qubit has Bloch vector (0, 0, 0.6). What are its eigenvalues, purity and entropy?", "Eigenvalues (1 ± 0.6)/2 = 0.8 and 0.2. Purity (1 + 0.36)/2 = 0.68. Entropy −0.8 log₂ 0.8 − 0.2 log₂ 0.2 = 0.258 + 0.464 = 0.722 bits."],
+          ["Find the Bloch vector, purity and eigenvalues of ρ = [[1/2, (1 − i)/4], [(1 + i)/4, 1/2]].", "r_x = 2 Re ρ₁₀ = 1/2, r_y = 2 Im ρ₁₀ = 1/2, r_z = ρ₀₀ − ρ₁₁ = 0. |r|² = 1/2, purity 0.75, eigenvalues 0.854 and 0.146. It has the same spectrum as the |0⟩/|+⟩ mixture, with its Bloch vector in the x–y plane instead."],
+          ["Write an eigen-ensemble of I/2 and explain why it is not unique.", "Both eigenvalues are 1/2, so any orthonormal basis is an eigenbasis: {|0⟩, |1⟩}, {|+⟩, |−⟩} and infinitely many others each give I/2 with weights 1/2. The orthogonal recipe is unique only when the eigenvalues differ."],
+          ["Compute ρ_A for |ψ⟩ = (|00⟩ + |01⟩ + |10⟩)/√3 using the index formula, and its purity.", "(ρ_A)₀₀ = 2/3, (ρ_A)₁₁ = 1/3, (ρ_A)₀₁ = a₀₀a₁₀ + a₀₁a₁₁ = 1/3. Purity 4/9 + 2/9 + 1/9 = 7/9 ≈ 0.778."],
+          ["Apply dephasing with p = 0.2 to |+⟩. What are the off-diagonals and the purity?", "Off-diagonals 0.5 × (1 − 0.4) = 0.3. Purity 0.25 + 0.25 + 2 × 0.09 = 0.68."],
+          ["A qubit starts in |1⟩ with T₁ = 50 µs. What is the population in |1⟩ after 75 µs?", "e^(−75/50) = e^(−1.5) = 0.223."],
+          ["Krantz et al. report T₁ = 85 µs and a Ramsey T₂* of about 98 µs for one transmon. Estimate the pure dephasing time from Γ₂ = Γ₁/2 + Γ_φ.", "Γ_φ = 1/98 − 1/170 = 0.00432 per µs, so T_φ ≈ 231 µs. It is shorter than the 408 µs found from the echo T₂, because the echo removes slow noise that the Ramsey sequence still sees."],
+          ["In the Ramsey model, what coherence factor c gives P(0) = 0.75, and what dephasing probability p is that?", "(1 + c)/2 = 0.75 gives c = 0.5. Since c = 1 − 2p, p = 0.25. This is the same c as in the environment-qubit circuit."],
+          ["Compute the fidelity and trace distance between |0⟩ and |+⟩, and check the bound 1 − √F ≤ D ≤ √(1 − F).", "F = |⟨0|+⟩|² = 0.5. Bloch vectors (0, 0, 1) and (1, 0, 0) are √2 apart, so D = √2/2 = 0.707. Bounds: 0.293 ≤ 0.707 ≤ 0.707. The upper bound is met, as it is for any two pure states."],
+          ["How many trajectories are needed to estimate ⟨X⟩ = 0.8 for dephased |+⟩ to a statistical error of 0.005, and how much memory does an exact 12-qubit density matrix need?", "Single-shot standard deviation 0.6, so N = (0.6/0.005)² = 14,400. A 12-qubit density matrix has 4¹² = 16,777,216 entries × 16 bytes ≈ 268 MB."]
         ),
       ],
     },
   ],
   refs: [
-    { title: "The modern tools of quantum mechanics: a tutorial on quantum states, measurements, and operations", url: "https://arxiv.org/abs/1110.6815", publisher: "arXiv 1110.6815", note: "Opened. Density operators, purity, Bloch representation, partial trace, Kraus operators, the depolarising channel. Amplitude damping and dephasing are not covered there." },
-    { title: "Physics 219 Quantum Computation: lecture notes", url: "https://preskill.caltech.edu/ph219/", publisher: "John Preskill, Caltech", note: "Free notes with a full treatment of density operators, channels and decoherence. Not reopened for this page." },
-    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "arXiv 2408.13687, Google Quantum AI, 2024", note: "Opened earlier in this course; context for the error and lifetime figures." },
+    { title: "The modern tools of quantum mechanics (A tutorial on quantum states, measurements, and operations)", url: "https://arxiv.org/pdf/1110.6815", publisher: "Matteo G. A. Paris, arXiv 1110.6815", note: "Opened 22 December 2026. Full text (PDF) checked: density operator as a positive unit-trace operator, different ensembles giving the same density operator, and the partial trace as the unique operation keeping the Born rule (Sec. 2.1); purity range 1/d to 1, the qubit Bloch form and purification (Sec. 2.2); the Kraus operator-sum form with Σ M†M = I and the dilation theorem (Sec. 4.1); the depolarising channel (Sec. 4.2). It does not treat amplitude damping or dephasing." },
+    { title: "Physics 219/CS 219 Quantum Computation, Chapter 2: Foundations I: States and Ensembles", url: "http://www.preskill.caltech.edu/ph219/chap2_15.pdf", publisher: "John Preskill, Caltech (July 2015 version)", note: "Opened 22 December 2026. Checked: partial trace for a bipartite system (Sec. 2.3.1); Bloch ball ρ = ½(I + P·σ) with |P| ≤ 1 and pure states on the boundary (Sec. 2.3.2); the faster-than-light argument that Bob’s choices leave Alice’s density operator unchanged (Sec. 2.5.3); the HJW theorem and purification (Sec. 2.5.5); fidelity defined with the square, its pure-state form, and the bounds between fidelity and the L1 distance (Sec. 2.6)." },
+    { title: "Physics 219/CS 219 Quantum Computation, Chapter 3: Foundations II: Measurement and Evolution", url: "http://www.preskill.caltech.edu/ph219/chap3_15.pdf", publisher: "John Preskill, Caltech (July 2015 version)", note: "Opened 22 December 2026. Checked: depolarising channel and uniform Bloch-ball contraction (Sec. 3.4.1); phase damping Kraus operators with diagonals fixed and off-diagonals damped (Sec. 3.4.2); amplitude damping Kraus operators, populations decaying as e^(−Γt) and coherences as e^(−Γt/2), giving T₂ = 2T₁ for pure amplitude damping (Sec. 3.4.3); non-uniqueness of the operator-sum representation (Sec. 3.2.1)." },
+    { title: "Physics 219/CS 219 Quantum Computation: course page and lecture notes", url: "https://preskill.caltech.edu/ph219/", publisher: "John Preskill, Caltech", note: "Opened 22 December 2026. Checked the list of typeset chapters and their dates, including chapter 2 (States and Ensembles) and chapter 3 (Measurement and Evolution), both dated July 2015 and linked above." },
+    { title: "A quantum engineer’s guide to superconducting qubits", url: "https://www.arxiv.org/pdf/1904.06560", publisher: "P. Krantz, M. Kjaergaard, F. Yan, T. P. Orlando, S. Gustavsson, W. D. Oliver, arXiv 1904.06560 (v5, 2021)", note: "Opened 22 December 2026. Full text (PDF) checked: definitions of T₁ and T₂ and the relation Γ₂ = Γ₁/2 + Γ_φ (Sec. III B 2); the statement that T₂ can never be larger than 2T₁ (Sec. III B 3); T₁, Ramsey and Hahn-echo sequences with the transmon values T₁ = 85 µs, Ramsey T₂* of 98 µs in the text and 95 µs in the caption, and echo T₂ = 120 µs (Fig. 5); CPMG pushing T₂ toward 2T₁ (Fig. 7)." },
+    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/pdf/2408.13687", publisher: "Google Quantum AI and Collaborators, arXiv 2408.13687 (2024)", note: "Opened 22 December 2026. Full text (PDF) checked: mean operating T₁ of 68 µs and T₂,CPMG of 89 µs for the 105-qubit processor (Sec. II); supplement gate durations of 25 ns for XY rotations and 42 ns for CZ on that processor." },
+    { title: "Noise Models (qiskit_aer.noise)", url: "https://qiskit.github.io/qiskit-aer/apidocs/aer_noise.html", publisher: "Qiskit Aer documentation, version 0.18.4", note: "Opened 22 December 2026. Checked the list of standard error functions: pauli_error, depolarizing_error, amplitude_damping_error, phase_damping_error, phase_amplitude_damping_error, thermal_relaxation_error (from T₁, T₂ and gate time) and kraus_error." },
+    { title: "Simulators (AerSimulator tutorial)", url: "https://qiskit.github.io/qiskit-aer/tutorials/1_aersimulator.html", publisher: "Qiskit Aer documentation, version 0.18.4", note: "Opened 22 December 2026. Checked the simulation methods: density_matrix as a dense density-matrix simulation that can sample noisy circuits, and statevector handling noise by running one randomly sampled noisy circuit per shot." },
+    { title: "T2* Ramsey Characterization", url: "https://qiskit-community.github.io/qiskit-experiments/manuals/characterization/t2ramsey", publisher: "Qiskit Experiments documentation, version 0.14.2", note: "Opened 22 December 2026. Checked the circuit (SX, delay, RZ, SX, measure), the fit function a e^(−t/T₂*) cos(2πft + φ) + b, and the statement that T₂* is sensitive to inhomogeneous broadening, unlike the Hahn-echo T₂." },
+    { title: "Quantum trajectories and open many-body quantum systems", url: "https://arxiv.org/pdf/1405.6694", publisher: "Andrew J. Daley, arXiv 1405.6694 (2014)", note: "Opened 22 December 2026. Full text (PDF) checked: Section III contrasts propagating a density matrix of size N² with sampling state vectors of size N; averaging over trajectories reproduces the master equation, and the statistical error falls as one over the square root of the number of trajectories (Eq. 30)." },
   ],
 };

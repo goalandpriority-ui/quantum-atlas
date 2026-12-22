@@ -1,94 +1,150 @@
 import type { Lesson } from "../lessonTypes";
-import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { p, h3, ul, ol, math, example, callout, diagram, table, check, circuit, g } from "../lessonBuild";
 
 export const pathLesson: Lesson = {
   slug: "path-to-fault-tolerance",
   level: 5,
   levelTitle: "Advanced Topics",
   title: "The Path to Fault Tolerance",
-  seoTitle: "Path to Fault-Tolerant Quantum Computing: Error Rates, qLDPC Codes, Resource Estimates and Honest Timelines",
+  seoTitle: "Path to Fault-Tolerant Quantum Computing: Milestones, Roadmaps, Error Budgets and What Has Been Shown",
   description:
-    "What stands between today’s quantum devices and a fault-tolerant computer: the measured gap in logical error rates, the qubit-count arithmetic, IBM’s qLDPC roadmap compared with surface codes, Google’s milestones, falling resource estimates for factoring, magic states, decoding, and how to read a timeline without being misled.",
+    "An overview of the road from today’s quantum processors to a fault-tolerant computer: the measured gap in logical error rates, Google’s six milestones and IBM’s Starling roadmap as the companies state them, the qubit and time arithmetic, falling factoring estimates, and a scorecard of what has and has not been demonstrated.",
   intro: [
-    "Earlier lessons showed that error correction works in principle and that one experiment has seen the logical error fall as the code grows. This lesson asks the practical question: how far is that from a machine that can run a long, useful computation, and what has to improve to close the gap?",
-    "We keep to numbers that can be checked. The gap between measured and required logical error rates is computed from published values. The IBM and Google plans are described as plans, with their own stated dates. The resource estimates for factoring are compared to show how fast the requirements have fallen, and the last section explains how to read any timeline claim, including the ones here.",
-    "You need the error-correction and hardware lessons first, since this page reuses their numbers. The lesson is deliberately about engineering arithmetic and not about predictions.",
+    "Earlier lessons built the parts: the surface code, magic states, decoders, qLDPC codes and resource estimation. This lesson steps back and asks how far the parts, as measured on real hardware, are from a machine that can run a long and useful computation, and what each company says it will build next.",
+    "Every number here is one of three kinds and is labelled as such: a measurement reported in a paper opened for this page, a company’s stated plan taken from its own page, or arithmetic computed in NumPy for this site on stated assumptions. Roadmap items are treated as claims, not as results.",
+    "The lesson is an overview. Where a topic has its own lesson, it gets a short summary and a link, and the space goes instead to the questions this page owns: the size of the gap, the order of the milestones, and how to tell a demonstration from a plan.",
   ],
   youWillLearn: [
-    "The gap between a measured logical error rate and the rate a long computation needs.",
-    "A status ladder from physical qubits to a full fault-tolerant machine.",
-    "Why a computation with 100 million operations needs a logical error rate near 10⁻⁹ or lower.",
-    "What qLDPC codes promise compared with surface codes, with the arithmetic.",
-    "What IBM and Google have said about their roadmaps, and what I could and could not verify.",
-    "How resource estimates for factoring RSA-2048 fell from 20 million to under 1 million qubits.",
-    "Why magic states and decoding are separate bottlenecks.",
-    "How to read a timeline claim critically.",
+    "How far the best measured logical error rate is from what a long computation needs, as a factor and as code distance.",
+    "Google Quantum AI’s six roadmap milestones and which ones its page marks as achieved.",
+    "IBM’s Starling plan and the processors that are meant to lead to it, labelled as company claims.",
+    "Why a run of 10⁸ logical operations needs about 10⁻⁹ error per operation, and how that becomes a per-cycle target.",
+    "How the suppression factor Λ controls the qubit cost, with a table at measured and hypothetical values.",
+    "How the published qubit estimate for factoring RSA-2048 fell from about 20 million to under one million, and what it traded for that.",
+    "What has been shown for logical memories, logical gates and real-time decoding, and what has not.",
+    "A checklist for reading any fault-tolerance headline or timeline.",
   ],
   prerequisites: [
     { slug: "quantum-error-correction", title: "Quantum Error Correction" },
-    { slug: "quantum-hardware", title: "Quantum Hardware" },
-    { slug: "quantum-complexity-theory", title: "Quantum Complexity Theory" },
+    { slug: "the-surface-code", title: "The Surface Code" },
+    { slug: "magic-states-and-decoders", title: "Magic States and Decoders" },
   ],
   next: [
-    { slug: "from-simulator-to-real-hardware", title: "From Simulator to Real Hardware" },
-    { slug: "quantum-algorithm-design-patterns", title: "Quantum Algorithm Design Patterns" },
+    { slug: "resource-estimation", title: "Resource Estimation" },
+    { slug: "qldpc-codes", title: "qLDPC Codes" },
+    { slug: "error-mitigation-methods", title: "Error Mitigation Methods" },
   ],
-  checkedOn: "December 2, 2026",
+  checkedOn: "December 22, 2026",
   refsNote:
-    "I opened the Google Quantum AI below-threshold paper (arXiv 2408.13687), the 2019 and 2025 Gidney resource-estimate papers (1905.09749 and 2505.15917), the abstract of the Harvard logical processor paper (2312.03982) and IBM’s June 2025 announcement and roadmap blog. The Starling and gross-code numbers come from IBM’s own statements, which are plans and not measurements. I could not retrieve Google’s full list of six milestones, so only the milestone I confirmed is named. The success-probability calculations, the qubit-count comparison and the distance estimates are my own arithmetic on stated assumptions. I did not reopen the bivariate bicycle code paper, so its details are background. Dates on this page are the companies’ own targets, and I did not check whether the 2026 milestone devices have been delivered.",
+    "Explanations, worked examples and numbers on this page were written and computed for QuantumAtlas (NumPy 2.5.3); the circuit widget is a QuantumAtlas simulation. Each reference below was opened on 22 December 2026, and its note says what was checked on that page; where only an arXiv abstract page was opened, only the abstract is relied on. Hardware figures are the authors’ reported values at the date of each source, and roadmap dates and targets are the companies’ own statements of plans.",
   sections: [
     {
       id: "gap",
-      heading: "Where we are and where we need to be",
+      heading: "Three kinds of progress, and the size of the gap",
       blocks: [
-        p("Three kinds of progress are needed at once, and it is easy to confuse them."),
+        p("A fault-tolerant computer needs three kinds of progress at the same time, and news stories often mix them up."),
         ul(
-          "Better physical qubits: lower error per operation, which makes every code work better.",
-          "Better codes and decoders: more logical qubits per physical qubit, and faster classical processing of the syndrome data.",
-          "Scale and engineering: enough qubits, wiring and cooling to hold thousands of logical qubits, and logic operations between them, not only a memory."
+          "Better physical qubits: lower error per gate and per measurement, which makes every code work better.",
+          "Better codes and decoders: more logical qubits per physical qubit, and classical processing of syndrome data that is both accurate and fast.",
+          "Scale and engineering: enough qubits, wiring, cooling and control electronics to hold many logical qubits and to run gates between them, not only to store them."
         ),
-        p("Experiments so far demonstrate the first two in small form. The Google experiment reached a distance-7 surface code with a logical error of 1.43 × 10⁻³ per cycle and an error suppression factor Λ = 2.14, so that each step of two in the code distance divides the logical error by about 2.14. That is a genuine below-threshold result, and it is also far from the logical error rates that long computations require."),
+        p("The best-documented anchor for the first two is Google Quantum AI’s 2024 below-threshold experiment. Its abstract reports a distance-7 surface code on 101 qubits with a logical error of 0.143% ± 0.003% per error-correction cycle, and a suppression factor Λ = 2.14 ± 0.02: each time the distance grows by two, the logical error falls by that factor. The full text explains the 101: 49 data qubits, 48 measure qubits and 4 extra qubits used for leakage removal, where the textbook rotated patch alone would be 2d² − 1 = 97. The logical memory outlived the best physical qubit on the chip by a factor of 2.4 ± 0.3, according to the abstract."),
         example(
-          "The size of the gap",
-          "Measured: 1.43 × 10⁻³ per cycle at distance 7 (Google, as in the error-correction lesson).",
-          "Target used for factoring-size computations: about 10⁻¹² per cycle, the figure that appears in the earlier budget.",
-          "Ratio: 10⁻¹² / 1.43 × 10⁻³ = 7.0 × 10⁻¹⁰, so the logical error must fall by a factor of 1.4 billion.",
-          "With Λ = 2.14, each step of 2 in distance buys a factor of 2.14, so we need ln(1.43 × 10⁹)/ln(2.14) = 27.7 steps. That means about 55 more units of distance, from 7 to about 63.",
-          "A distance-63 surface-code patch uses 2 × 63² − 1 = 7,937 physical qubits per logical qubit.",
-          "This is an extrapolation of an idealised scaling law, and it assumes Λ stays at 2.14 as the code grows. Real devices may behave differently, which is exactly why experiments at larger distance matter."
+          "How big is the gap to 10⁻¹²?",
+          "Measured: ε₇ = 1.43 × 10⁻³ per cycle at d = 7 (Google, 2024).",
+          "Target: 10⁻¹² per cycle, a level often used as a round figure for very long computations. It is an illustrative target here, not a number taken from a source.",
+          "Factor needed: 1.43 × 10⁻³ / 10⁻¹² = 1.43 × 10⁹.",
+          "Steps of two in distance at Λ = 2.14: ln(1.43 × 10⁹) / ln(2.14) = 27.7, so 28 steps, taking d from 7 to 7 + 56 = 63.",
+          "Qubits per logical qubit at d = 63: 2 × 63² − 1 = 7,937.",
+          "This is an extrapolation of an idealised law. It assumes Λ stays at 2.14 over 28 more steps, which no experiment has tested."
         ),
-        p("This calculation is the central reason that the field’s attention is on raising Λ. At Λ = 10 the same target needs distance 27 and 1,457 qubits per logical qubit, 5.4 times fewer. Raising Λ means lower physical error rates, and fewer correlated errors and leakage events, and better decoders."),
+        p("The Google paper makes its own, more modest projection in the full text: reaching 10⁻⁶ at the measured Λ would need a distance-27 logical qubit using 1,457 physical qubits. The simple law above agrees. At d = 25 it gives 1.43 × 10⁻³ / 2.14⁹ = 1.5 × 10⁻⁶, just above the target, and at d = 27 it gives 7.1 × 10⁻⁷, below it, with 2 × 27² − 1 = 1,457 qubits. The same full text states that doubling component fidelity would allow 10⁻⁶ with a distance-13 code of 337 qubits, which shows how strongly the cost depends on the physical error rate rather than on distance alone."),
+        math([
+          "ε_d ≈ ε₇ / Λ^((d − 7)/2)",
+          "d needed = 7 + 2 · ⌈ ln(ε₇ / ε_target) / ln Λ ⌉",
+          "physical qubits per patch ≈ 2d² − 1",
+        ], "The scaling law used throughout this lesson, anchored at the measured distance-7 point. The surface-code lesson derives where it comes from."),
       ],
     },
     {
       id: "ladder",
       heading: "A status ladder",
       blocks: [
-        p("It helps to place results on a ladder, because headlines often compare things from different rungs."),
-        diagram("ft-ladder", "A five-step ladder from good physical qubits to a useful fault-tolerant computer. Each step has been reached in some systems and not in others."),
+        p("Results are easier to compare when each is placed on a rung of a ladder. A headline that says “fault tolerance demonstrated” may describe the second rung while a requirement such as “enough to factor RSA-2048” belongs to the fifth."),
         ol(
-          "Good physical qubits and gates: two-qubit fidelities around 99.8% have been reported in some trapped-ion systems, and superconducting devices are somewhat lower. This is the base layer.",
-          "Error detection or small codes: encoded qubits whose errors are detected and discarded. The Harvard processor reported up to 48 logical qubits using error detection (abstract opened). Detection throws away runs, and that does not scale to long computations.",
-          "A single logical qubit below threshold: the Google result, where bigger codes gave lower logical errors. One memory, not a computation.",
-          "Logical operations and many logical qubits: gates between encoded qubits with errors suppressed, which requires lattice surgery or similar methods, plus magic states for non-Clifford gates.",
-          "Useful fault-tolerant computation: thousands of logical qubits, billions of operations, with decoding fast enough to keep up in real time."
+          "Good physical qubits and gates. Every platform works here, and better numbers on this rung lift every rung above it.",
+          "Error detection and small encoded experiments. Harvard and collaborators reported, in the abstract of their 2023 logical-processor paper, up to 48 logical qubits in sampling circuits on a neutral-atom array with up to 280 physical qubits, with the encoding improving algorithmic performance under error detection. Detection flags runs that went wrong so they can be discarded. That is useful for experiments, but a long computation cannot throw away almost every run.",
+          "A logical memory below threshold. Google’s 2024 result: bigger codes gave lower logical error, Λ = 2.14, with one logical qubit stored, not computed on.",
+          "Logical gates with error suppression. Gates between encoded qubits, and non-Clifford gates through magic states, with errors that fall as the code grows. Partial results exist (covered in the section on logical operations below); suppression with distance for a full set of logical gates has not been reported in the sources used here.",
+          "A useful fault-tolerant computation. Hundreds to thousands of logical qubits, 10⁸ or more operations, and decoding fast enough to keep up. Not yet shown on any platform."
         ),
-        p("Each rung is a different kind of problem. A statement that a company has “demonstrated fault tolerance” may refer to rung 2 or 3, while a requirement such as “enough for Shor” refers to rung 5."),
+        p("Each rung is a different kind of problem. The second is mostly about qubit quality and clever post-processing, the third about whether a code really suppresses errors, the fourth about operations between codes, and the fifth about scale and classical engineering. A result can be excellent on its own rung and still say little about the next one."),
+      ],
+    },
+    {
+      id: "detect",
+      heading: "Detection versus correction, in five qubits",
+      blocks: [
+        p("The difference between rung 2 and rung 3 starts with what a syndrome is. A syndrome measurement asks a parity question about several data qubits without asking for their values. The circuit below uses the three-qubit bit-flip repetition code, the smallest example, to show that a parity check can locate a flip while leaving an encoded superposition intact."),
+        circuit({
+          title: "Three-qubit repetition code with a deliberate X on q1, and two parity checks",
+          n: 5,
+          cols: [
+            [g.H(0)],
+            [g.CX(0, 1)],
+            [g.CX(0, 2)],
+            [g.X(1)],
+            [g.CX(0, 3)],
+            [g.CX(1, 3)],
+            [g.CX(1, 4)],
+            [g.CX(2, 4)],
+          ],
+          shots: 1024,
+          predict: "H and two CNOTs encode (|000⟩ + |111⟩)/√2 on q0, q1 and q2. An X gate on q1 stands for a bit-flip error. Ancilla q3 then records the parity of q0 and q1, and q4 the parity of q1 and q2. Results show q0 as the rightmost bit. Which bitstrings appear, and what do q4 and q3 read?",
+          explain: "Two outcomes, each with probability 0.5: 11010 and 11101. The data part is 010 or 101, the two halves of the damaged superposition, and in both the ancillas read q4 = 1 and q3 = 1, which points to q1, the only qubit in both checks. Without the X gate the outcomes would be 00000 and 00111, with both ancillas at 0. The parity checks never learn whether the data is 000 or 111, which is why they do not destroy the superposition. A detection experiment would discard this run; a correcting code applies X to q1 instead. The simulator is noiseless, so the error here is a gate placed on purpose. QuantumAtlas simulation.",
+        }),
+        p("I checked these probabilities with a NumPy state-vector simulation of the same gate sequence and bit order. In a real surface code the same idea runs on thousands of checks every cycle, the checks themselves can be wrong, and a decoder has to turn the pattern of fired checks into a correction. That is why the step from detecting errors in small codes to suppressing them in growing codes is a separate rung."),
+      ],
+    },
+    {
+      id: "google",
+      heading: "Google’s six milestones, as its roadmap page states them",
+      blocks: [
+        p("Google Quantum AI’s roadmap page lays out six milestones. The table lists them as the page names them and marks what the page itself says has been reached. These are the company’s own goals and its own assessment of progress."),
+        table(
+          ["#", "Milestone (Google’s wording, shortened)", "What the page says"],
+          [
+            ["1", "Beyond-classical computation", "Marked achieved in 2019"],
+            ["2", "Quantum error correction: a logical qubit prototype", "Marked achieved in 2023"],
+            ["3", "A long-lived logical qubit", "Goal: fewer than one error in a million steps; not marked achieved"],
+            ["4", "A logical gate", "Goal: low-error gates between logical qubits; not marked achieved"],
+            ["5", "Engineering scale-up", "Goal: about 100 logical qubits tiled together with high-fidelity gates; not marked achieved"],
+            ["6", "A large error-corrected quantum computer", "Goal: about one million physical qubits; not marked achieved"],
+          ],
+          "Google Quantum AI roadmap page, opened 22 December 2026. Targets and achievement marks are the company’s statements."
+        ),
+        example(
+          "Milestone 3 against the 2024 measurement",
+          "“Fewer than one error in a million steps” means a logical error below about 10⁻⁶ per step.",
+          "The 2024 paper’s own projection for 10⁻⁶ at the measured Λ = 2.14 is d = 27 and 1,457 physical qubits, as quoted above.",
+          "The experiment ran d = 7 on 101 qubits. So the milestone needs roughly 14 times as many qubits in one patch (1,457 / 101 = 14.4) at the same error rate per component, or better components and a smaller patch.",
+          "The same paper reports that doubling component fidelity would bring the requirement to d = 13 and 337 qubits, only about 3.3 times the size of the experiment."
+        ),
+        example(
+          "What a million physical qubits buys, as memory only",
+          "Milestone 6 names about one million physical qubits.",
+          "At Λ = 2.14 and a 10⁻¹² target (d = 63, 7,937 qubits per logical qubit): 10⁶ / 7,937 = 126 logical qubits.",
+          "At a hypothetical Λ = 10 (d = 27, 1,457 qubits per logical qubit): 10⁶ / 1,457 = 686 logical qubits.",
+          "Milestone 5’s 100 logical qubits at d = 27 would use 145,700 physical qubits for memory alone.",
+          "These counts leave out routing space, magic-state factories and spare qubits, so a real machine would hold fewer logical qubits. The point is how much Λ moves the answer: a factor of about 5.4 here."
+        ),
       ],
     },
     {
       id: "budget",
       heading: "How low must the logical error be?",
       blocks: [
-        p("A long computation fails if any operation fails. If each of N operations fails independently with probability ε, the chance that the whole run succeeds is about (1 − ε)ᴺ ≈ exp(−Nε). This simple formula sets the required logical error rate."),
-        example(
-          "A 100-million-operation computation",
-          "IBM’s stated Starling target is 100 million logical operations on 200 logical qubits. Take N = 10⁸.",
-          "If ε = 10⁻⁷ per operation, the success chance is exp(−10) = 4.5 × 10⁻⁵, which is hopeless.",
-          "If ε = 10⁻⁸, it is exp(−1) = 0.37. If ε = 10⁻⁹, it is exp(−0.1) = 0.905. If ε = 10⁻¹⁰, it is 0.990.",
-          "So a 10⁸-operation run needs a logical error of about 10⁻⁹ per operation for a high success chance. Repetition can help for some algorithms, but each failed run costs the full run time.",
-          "This ignores that “operation” and “cycle” differ: one logical operation takes many error-correction cycles, so the per-cycle rate must be lower than the per-operation rate by roughly the number of cycles per operation."
-        ),
+        p("A long computation fails if any operation fails. If each of N operations fails independently with probability ε, the run succeeds with probability (1 − ε)ᴺ ≈ exp(−Nε). That one formula turns a size of computation into a target error rate. The resource-estimation lesson builds a full budget that splits failure among memory, magic states and rotation synthesis; here only the headline is needed."),
         table(
           ["Logical error per operation", "Success chance for 10⁸ operations"],
           [
@@ -97,78 +153,30 @@ export const pathLesson: Lesson = {
             ["10⁻⁹", "0.90"],
             ["10⁻¹⁰", "0.99"],
           ],
-          "Success chance exp(−Nε) for N = 10⁸. My arithmetic."
+          "exp(−Nε) for N = 10⁸. QuantumAtlas arithmetic in NumPy."
         ),
-        p("The measured 1.43 × 10⁻³ is therefore about six orders of magnitude above what a 10⁸-operation program needs, and about nine above the 10⁻¹² used for the largest factoring estimates. The ratio is the reason for the multi-year timelines that follow."),
-      ],
-    },
-    {
-      id: "qldpc",
-      heading: "Fewer qubits per logical qubit: qLDPC codes",
-      blocks: [
-        p("The surface code needs about 2d² − 1 physical qubits for one logical qubit at distance d, and it uses only local connections. Its cost grows as d², and a low rate (one logical qubit per patch) is the price of its simplicity. Quantum low-density parity-check (qLDPC) codes aim to store several logical qubits in one block with fewer physical qubits, at the cost of needing longer-range connections between qubits."),
-        p("IBM’s roadmap uses a family called bivariate bicycle codes. The best-known member, which IBM calls the gross code, is written [[144, 12, 12]]: 144 data qubits encode 12 logical qubits with distance 12. IBM counts 144 additional check qubits, so one block uses 288 physical qubits for 12 logical qubits. A larger two-gross code, [[288, 12, 18]], raises the distance to 18. These details are from IBM’s own statements; I did not independently verify the code parameters."),
+        p("So a 10⁸-operation run needs about 10⁻⁹ per operation to succeed nine times in ten. Precisely, a 90% success chance needs ε = −ln(0.9)/10⁸ = 1.05 × 10⁻⁹. Repeating a failed run is possible for algorithms whose answers can be checked, but each repeat costs the full run time."),
+        h3("From per operation to per cycle"),
+        p("A logical operation is not one error-correction cycle. Horsman and colleagues’ lattice-surgery paper states that a merge needs d rounds of error correction for a distance-d code, and that their logical CNOT can be done in d rounds in total. If an operation takes d cycles, its error is roughly d times the per-cycle error, so the per-cycle target is smaller by a factor of about d."),
         example(
-          "Comparing with the surface code at the same distance",
-          "Twelve separate surface-code patches at distance 12 need 12 × (2 × 12² − 1) = 12 × 287 = 3,444 physical qubits.",
-          "The gross code stores the same 12 logical qubits at distance 12 in 288 physical qubits.",
-          "Ratio: 3,444 / 288 = 11.96, about 12 times fewer. IBM’s own summary is a factor of about 10 fewer physical qubits for a similar logical error rate, which is consistent with this count.",
-          "Caveats: (1) distance alone does not determine the logical error rate, since the number of minimum-weight logical errors and the decoder also matter; (2) the gross code needs connections that are not nearest-neighbour on a plane, which is a hardware challenge; (3) a memory holds qubits, but computing needs logical gates between blocks, which adds extra qubits and complexity."
+          "Turning 10⁻⁹ per operation into a per-cycle target",
+          "Take d = 27 and d cycles per operation, following Horsman and colleagues’ count for lattice surgery.",
+          "Per-cycle target: 10⁻⁹ / 27 = 3.7 × 10⁻¹¹.",
+          "At the measured Λ = 2.14, the scaling law gives 7.1 × 10⁻⁷ at d = 27, about 19,000 times too high.",
+          "At a hypothetical Λ = 10 it gives 1.4 × 10⁻¹³ at d = 27, which meets the target with room to spare.",
+          "The Λ that would reach exactly 10⁻¹² at d = 27 from the measured d = 7 point is (1.43 × 10⁹)^(1/10) = 8.2."
         ),
-        diagram("qldpc-compare", "Physical qubits for 12 logical qubits at distance 12: twelve surface patches against one gross-code block. Bars are my arithmetic from the stated parameters."),
-        h3("What 200 logical qubits would take"),
-        example(
-          "Sizing the Starling target",
-          "200 logical qubits at 12 per block need ⌈200/12⌉ = 17 blocks.",
-          "17 × 288 = 4,896 physical qubits for the memory blocks alone.",
-          "The same 200 logical qubits as surface-code patches at distance 12 would be 200 × 287 = 57,400 physical qubits, 11.7 times more.",
-          "IBM’s plan includes extra hardware for logical operations, magic states and decoding that this count excludes, so this is a lower bound on the machine size, not its total."
-        ),
-        p("The trade-off is connectivity. The surface code was chosen partly because it needs only neighbouring qubits on a 2D grid. qLDPC codes need qubits to interact over longer distances, which on a chip means extra wiring layers or couplers, and in a larger machine means links between modules. This is why the hardware lesson’s section on modular systems and this lesson’s codes belong together."),
-      ],
-    },
-    {
-      id: "ibm",
-      heading: "IBM’s stated roadmap",
-      blocks: [
-        p("IBM announced in June 2025 a plan for a fault-tolerant system called Starling, targeted for 2029, with the stated goal of 100 million operations on 200 logical qubits. According to the roadmap, intermediate devices test the components: a processor named Loon in 2025, Kookaburra in 2026 and Cockatoo in 2027. IBM describes these as tests of the long-range couplers, the qLDPC memory and the logical processing units in turn. IBM also describes a real-time decoder, called Relay-BP, intended to run on dedicated hardware, and a system of up to 12 cryogenic modules."),
-        table(
-          ["Item", "IBM’s stated plan", "How to treat it"],
-          [
-            ["Target machine", "Starling, 2029", "A target date, not a measurement"],
-            ["Logical qubits / operations", "200 / 100 million", "A design goal"],
-            ["Code", "Bivariate bicycle (gross) qLDPC", "Parameters from IBM"],
-            ["Qubit saving", "About 10× versus surface code", "Consistent with my count: 12×"],
-            ["Intermediate chips", "Loon 2025, Kookaburra 2026, Cockatoo 2027", "I did not check delivery"],
-            ["Decoder", "Relay-BP on dedicated hardware", "Described, not independently tested here"],
-          ],
-          "IBM’s roadmap as announced in 2025. All entries are company statements."
-        ),
-        callout("Plans versus results", "A roadmap shows what a team intends to build and when. It is useful because the steps are concrete and checkable, and it is not evidence that the steps will be met on time. The proper test for each stage is a published measurement, such as a logical error rate for a given code on real hardware."),
-      ],
-    },
-    {
-      id: "google",
-      heading: "Google’s milestones",
-      blocks: [
-        p("Google Quantum AI describes its path as a sequence of six milestones. I could confirm one placement: the first logical qubit prototype is its Milestone 2, and the Willow below-threshold experiment is the work it presents for that step. I could not retrieve the full list of six milestones from a source, so I do not reproduce the others here."),
-        p("What the Willow paper does provide is a set of measured numbers that anchor the arithmetic of this lesson: the 105-qubit chip, the distance-3, 5 and 7 codes, Λ = 2.14 (2.04 with the matching decoder), a logical error of 1.43 × 10⁻³ per cycle at distance 7, and a real-time decoding result at distance 5. These are the values used in the gap calculation above."),
-        example(
-          "Google versus IBM: different bets",
-          "Google’s published result is a surface-code memory with nearest-neighbour connections and a measured Λ. The cost of going to low logical error is the d² growth: 7,937 qubits per logical qubit at Λ = 2.14.",
-          "IBM’s plan bets on a code with a much lower qubit cost but long-range connections that are still to be demonstrated at scale.",
-          "Neither is clearly ahead on all counts: one has a measured below-threshold memory, the other a design with lower projected overhead. Both must still show logical operations at scale.",
-          "Other platforms, trapped ions and neutral atoms, can connect distant qubits more easily, so they may suit qLDPC-like codes well, and their challenge is speed and scale."
-        ),
+        callout("Operations or cycles?", "Papers and roadmaps quote error per cycle, per logical operation, per logical time step or per gate. These differ by factors of about d or more. Before comparing two numbers, convert them to the same unit, or the comparison can be off by a factor of tens."),
       ],
     },
     {
       id: "distance-table",
       heading: "Distance, error and cost in one table",
       blocks: [
-        p("The scaling law behind the gap calculation is simple enough to tabulate. Anchor it on the measured point, 1.43 × 10⁻³ per cycle at distance 7, and divide by Λ for every step of 2 in distance. The qubit count is 2d² − 1. Only the Λ = 2.14 column is based on a measurement. The Λ = 4 and Λ = 10 columns are what-if columns that keep the same starting point, to show what better hardware would buy."),
+        p("The scaling law is simple enough to tabulate. Anchor it at the measured point, 1.43 × 10⁻³ per cycle at d = 7, divide by Λ for each step of two in distance, and count 2d² − 1 qubits per patch. Only the Λ = 2.14 column rests on a measurement. The other two columns keep the same starting point and ask what better hardware or decoding would buy."),
+        diagram("lambda-scaling", "Logical error per cycle against code distance for three suppression factors, all anchored at the measured distance-7 point. Only the Λ = 2.14 line is based on a measurement; the Λ = 4 and Λ = 10 lines are hypothetical."),
         table(
-          ["Distance d", "Physical qubits", "Error, Λ = 2.14 (measured)", "Error, Λ = 4 (what-if)", "Error, Λ = 10 (what-if)"],
+          ["Distance d", "Physical qubits", "Λ = 2.14 (measured)", "Λ = 4 (what-if)", "Λ = 10 (what-if)"],
           [
             ["7", "97", "1.4 × 10⁻³", "1.4 × 10⁻³", "1.4 × 10⁻³"],
             ["15", "449", "6.8 × 10⁻⁵", "5.6 × 10⁻⁶", "1.4 × 10⁻⁷"],
@@ -176,151 +184,205 @@ export const pathLesson: Lesson = {
             ["45", "4,049", "7.5 × 10⁻¹⁰", "5.2 × 10⁻¹⁵", "1.4 × 10⁻²²"],
             ["63", "7,937", "8.0 × 10⁻¹³", "2.0 × 10⁻²⁰", "1.4 × 10⁻³¹"],
           ],
-          "Logical error per cycle from ε_d = 1.43 × 10⁻³ / Λ^((d−7)/2). My arithmetic on an idealised law."
+          "Logical error per cycle from ε_d = 1.43 × 10⁻³ / Λ^((d−7)/2). QuantumAtlas arithmetic on an idealised law."
         ),
-        p("Three lessons can be read from the table. First, at the measured Λ the 10⁻¹² target is reached only at about d = 63, matching the earlier estimate. Second, at Λ = 10 the target is passed at d = 27, and at d = 63 the formula gives a value so small that it would never matter, which shows how steeply the cost depends on Λ. Third, the numbers below about 10⁻¹⁵ are not credible predictions for any real device: the idealised law ignores rare correlated events such as cosmic-ray strikes, which would set a floor. Treat those cells as arithmetic only."),
+        p("Three things can be read off. At the measured Λ, 10⁻¹² arrives only near d = 63. At Λ = 10 it is passed by d = 27, with 5.4 times fewer qubits per logical qubit (7,937 / 1,457). And the tiny numbers in the lower right are arithmetic, not predictions: the law assumes independent errors, and real devices also have rare events that hit many qubits at once."),
+        p("The Google paper gives a measured example of such a floor. Its abstract reports repetition codes up to distance 29 whose logical performance was limited by rare correlated error events, occurring about once an hour, or roughly 3 × 10⁹ cycles. As a check, one hour at a 1.1 µs cycle is 3,600 s / 1.1 µs = 3.3 × 10⁹ cycles. An event at that rate sets a floor near 1/(3 × 10⁹) ≈ 3 × 10⁻¹⁰ per cycle for that experiment, far above the cells at the bottom of the table, unless the cause is removed."),
         example(
-          "Per-cycle versus per-operation, with times",
-          "A logical operation by lattice surgery is commonly described as taking on the order of d cycles. This is standard background, and I did not extract it from a source here, so treat the factor as approximate.",
-          "At d = 27 and a 1 µs cycle, one operation takes about 27 µs. A run of 10⁸ operations done one after another takes 27 µs × 10⁸ = 2,700 s, which is 45 minutes. At d = 63 and a 1.1 µs cycle, one operation takes about 69 µs, so 10⁸ operations take about 6,930 s, nearly two hours.",
-          "To keep 10⁻⁹ per operation at d = 27, the error per cycle must be about 10⁻⁹/27 = 3.7 × 10⁻¹¹. Only the Λ = 10 column of the table gets there, at d = 27 with 1.4 × 10⁻¹³.",
-          "A different way of seeing the 10⁻¹² target: at one cycle per microsecond, 10¹² cycles is 10⁶ seconds, about 11.6 days. A memory with 10⁻¹² error per cycle would survive on average for that long.",
-          "Real machines run many operations in parallel, so the wall-clock time could be shorter, and routing and factories could make it longer."
+          "Per-cycle error turned into wall-clock time",
+          "At d = 27 with a 1 µs cycle and d cycles per operation, one operation takes 27 µs. Run one after another, 10⁸ operations take 27 µs × 10⁸ = 2,700 s, which is 45 minutes.",
+          "At d = 63 with the 1.1 µs cycle reported by Google, one operation takes 63 × 1.1 µs = 69.3 µs, and 10⁸ operations take 6,930 s, about 1.9 hours.",
+          "Another way to read 10⁻¹² per cycle: at one cycle per microsecond, 10¹² cycles is 10⁶ s, about 11.6 days. A memory with that error rate would on average last that long between logical failures.",
+          "Real programs run many operations in parallel, which shortens the time, while routing and waiting for magic states lengthen it. These figures are illustrations of the scale, not runtime estimates."
         ),
+      ],
+    },
+    {
+      id: "qldpc",
+      heading: "Fewer qubits per logical qubit: the qLDPC bet in brief",
+      blocks: [
+        p("The surface code stores one logical qubit per patch, with a cost that grows as d². Quantum low-density parity-check (qLDPC) codes store several logical qubits in one block, at the price of connections that are not limited to nearest neighbours on a flat grid. The qLDPC-codes lesson explains why flat local codes cannot do better and works through the counting; this section keeps only what the roadmap discussion needs."),
+        p("Bravyi and colleagues’ 2023 abstract reports a family of high-rate codes with a threshold of 0.8% under the standard circuit noise model, a syndrome cycle that is a depth-7 circuit, and qubits with up to six connections drawn from two planar layers. Its example preserves 12 logical qubits for nearly one million syndrome cycles using 288 physical qubits in total at a physical error rate of 0.1%, and the authors estimate that the surface code would need nearly 3,000 physical qubits for the same task. IBM’s June 2025 blog calls the 144-data-qubit member of this family, [[144,12,12]], the gross code, counts 144 check qubits alongside the data, and says it corrects errors as well as the surface code with 10 times fewer qubits. That last sentence is IBM’s claim."),
+        example(
+          "Reading the comparison as a ratio",
+          "Bravyi and colleagues’ own estimate: about 3,000 / 288 = 10.4 times fewer qubits for 12 logical qubits at matched performance.",
+          "A cruder equal-distance count: twelve distance-12 rotated patches use 12 × (2 × 12² − 1) = 3,444 qubits, 12.0 times more than 288. The qLDPC lesson explains why equal distance is a rough yardstick.",
+          "Lifetime as a rate: lasting about 10⁶ cycles means a block failure chance of roughly 10⁻⁶ per cycle for all 12 logical qubits together. At an illustrative 1 µs cycle, 10⁶ cycles is one second.",
+          "Compared with the 3.7 × 10⁻¹¹ per-cycle target computed in the budget section, that example memory would need to improve by a factor of tens of thousands for a 10⁸-operation program. Larger codes in the same family, such as the [[288,12,18]] two-gross code IBM names, are meant to close part of that distance."
+        ),
+        example(
+          "A lower bound on Starling’s memory",
+          "IBM’s goal is 200 logical qubits. At 12 per gross-code block that is ⌈200/12⌉ = 17 blocks.",
+          "17 × 288 = 4,896 physical qubits for memory blocks alone.",
+          "The same 200 logical qubits as distance-12 surface patches would be 200 × 287 = 57,400, 11.7 times more.",
+          "IBM’s plan adds logical processing units, adapters between modules, magic-state factories and decoders. None of those are in this count, so 4,896 is a floor, not a machine size. IBM’s blog does not give a total qubit count for Starling."
+        ),
+        p("The trade-off is connectivity. A surface code needs only a square grid; a bivariate bicycle code needs each qubit to reach some partners across the chip. Whether those long links can be made with low enough error is exactly what IBM’s intermediate processors are meant to test."),
+      ],
+    },
+    {
+      id: "ibm",
+      heading: "IBM’s stated roadmap",
+      blocks: [
+        p("IBM’s blog post of 10 June 2025 on its fault-tolerance plan describes a system called Starling, targeted for 2029, intended to run 100 million gates on 200 logical qubits, with magic-state injection across several modules planned for 2028. Intermediate processors test the parts in turn. A press release of 12 November 2025 then reported the first of them, Loon, as an experimental processor."),
+        table(
+          ["Step", "Year IBM gives", "Stated purpose (IBM’s words, shortened)", "Status in the pages used here"],
+          [
+            ["Loon", "2025", "More connectivity and c-couplers for proof-of-concept high-rate qLDPC experiments", "Announced 12 November 2025 as an experimental processor with c-couplers; no qubit count in the release"],
+            ["Kookaburra", "2026", "First module storing information in qLDPC memory with an attached logical processing unit", "A plan; no IBM page reporting it was found in a search on 22 December 2026"],
+            ["Cockatoo", "2027", "Entanglement between modules through a universal adapter", "A plan"],
+            ["Starling", "2028–2029", "Magic-state injection across modules (2028); 100 million gates on 200 logical qubits (2029)", "A plan"],
+            ["Relay-BP decoder", "—", "Fast, compact decoder for FPGA or ASIC; IBM states a 5 to 10 times reduction over other leading decoders", "November 2025 release: real-time qLDPC decoding in under 480 ns, which IBM says came a year ahead of schedule"],
+          ],
+          "IBM roadmap items from its June 2025 blog and November 2025 press release. All entries are company statements."
+        ),
+        example(
+          "What Starling’s stated numbers imply",
+          "100 million gates is N = 10⁸. For a 90% chance that no logical gate fails, each needs ε ≤ −ln(0.9)/10⁸ = 1.05 × 10⁻⁹.",
+          "200 logical qubits held for the whole run must also stay correct; their idling errors share the same budget, so the per-step target for memory is tighter still.",
+          "IBM’s November 2025 decoding claim, under 480 ns, is less than half of a 1 µs cycle (0.48 of it). A 1 µs cycle is the assumption in both Gidney factoring estimates; IBM’s release does not state a cycle time, so this comparison only shows the scale.",
+          "Google’s 2024 abstract reports a real-time decoder latency of 63 µs on average at distance 5 with a 1.1 µs cycle, about 57 cycles of delay. The two numbers come from different codes, hardware and definitions of latency, so they should not be read as a ranking."
+        ),
+        callout("Plans versus results", "A roadmap is useful because its steps are concrete and can be checked one by one. It is not evidence that the steps will arrive on time. The test for each step is a published measurement, such as a logical error rate for a stated code on real hardware, ideally with the decoder and any post-selection described."),
+      ],
+    },
+    {
+      id: "bets",
+      heading: "Two bets side by side",
+      blocks: [
+        p("The two roadmaps place different bets, and it helps to state them plainly without ranking them."),
+        table(
+          ["Question", "Google (as published and stated)", "IBM (as stated)"],
+          [
+            ["Code", "Surface code, measured below threshold up to d = 7", "Bivariate bicycle qLDPC codes (gross, two-gross)"],
+            ["Connectivity", "Nearest neighbours on a square grid", "Up to six partners per qubit, with long-range c-couplers"],
+            ["Strongest result in the sources here", "Λ = 2.14, 0.143% per cycle at d = 7 (measured)", "Real-time qLDPC decoding under 480 ns (company claim)"],
+            ["Main risk", "Qubit count grows as d²; needs much higher Λ or many qubits", "Long links must reach low error; qLDPC memory not yet reported on hardware"],
+            ["Stated large-machine goal", "About one million physical qubits (milestone 6)", "200 logical qubits, 10⁸ gates (Starling, 2029)"],
+          ],
+          "Comparison drawn from Google’s 2024 paper and roadmap page and IBM’s 2025 blog and press release. Not a ranking."
+        ),
+        p("Other platforms place their own bets. The Harvard neutral-atom paper reports hypercube connectivity among its logical qubits on reconfigurable atom arrays, the kind of non-local connection qLDPC codes need. Its abstract also reports that a logical two-qubit gate on surface codes improved as the distance went from 3 to 7, a step towards rung 4 for that platform. Cycle speed for atom arrays is an open question that this lesson’s sources do not quantify, so no figure is given here."),
       ],
     },
     {
       id: "estimates",
-      heading: "How fast the requirements have fallen",
+      heading: "The finish line moved: factoring estimates",
       blocks: [
-        p("A less obvious part of the path is that the finish line itself has moved closer. Resource estimates for breaking RSA-2048 with Shor’s algorithm, using the same family of hardware assumptions (a square grid of qubits, surface code, physical error of 10⁻³, a 1 µs cycle), have dropped sharply through better algorithms and better code constructions."),
+        p("A less visible part of the path is that the requirement itself has come down. Two estimates for factoring a 2048-bit RSA number with Shor’s algorithm share one set of hardware assumptions, stated in both abstracts: a square grid with nearest-neighbour connections, 0.1% gate error, a 1 µs surface-code cycle and a 10 µs control reaction time. The resource-estimation lesson takes such estimates apart layer by layer; here only the headline comparison matters."),
         table(
-          ["Estimate", "Physical qubits", "Run time", "Source"],
+          ["Estimate", "Physical qubits", "Run time", "Main reasons given"],
           [
-            ["Gidney and Ekerå, 2019", "About 20 million", "About 8 hours", "arXiv 1905.09749"],
-            ["Gidney, 2025", "Under 1 million", "Under 1 week", "arXiv 2505.15917"],
+            ["Gidney and Ekerå, 2019", "About 20 million", "About 8 hours", "Spacetime volume a hundredfold below earlier estimates, per the abstract"],
+            ["Gidney, 2025", "Under 1 million", "Under 1 week", "Approximate residue arithmetic, yoked surface codes for idle qubits, magic-state cultivation"],
           ],
-          "Two published estimates for factoring RSA-2048 under similar hardware assumptions."
+          "Headline figures from the two papers’ titles and abstracts."
         ),
         example(
-          "Reading the change",
-          "Qubits: 20 million to under 1 million, a drop of more than a factor of 20.",
-          "Time: from 8 hours to under a week. A week is 168 hours, so the run is at least 21 times longer. The estimate traded time for space.",
-          "A fair summary is that fewer qubits are needed if one is willing to wait, and the space-time cost, qubits multiplied by time, did not fall by as much as the qubit count alone suggests. I computed this from the two headline numbers and did not recompute the papers’ own space-time costs.",
-          "The point for this lesson is the direction: the requirement moved from far beyond any plausible near-term device to a figure that is large but conceivable, and it did so through algorithm and code design, not through new hardware."
+          "Space traded for time",
+          "Qubits fell from about 20 million to under 1 million, more than a factor of 20.",
+          "Time rose from about 8 hours to under 168 hours, up to 21 times longer. The 2025 abstract says why: the design performs more Toffoli gates and uses fewer magic-state factories.",
+          "Space-time volume from the headlines: 2 × 10⁷ × 8 = 1.6 × 10⁸ qubit-hours in 2019, and at most 10⁶ × 168 = 1.68 × 10⁸ in 2025. Both are about 10⁸ qubit-hours.",
+          "So the 2025 result is best read as fitting a similar amount of work onto a machine 20 times smaller that runs longer. Because the 2025 figures are upper bounds, its true volume may be lower.",
+          "For the roadmap question, the drop matters more than the exact volume: a machine of under a million qubits is in the range Google names for milestone 6."
         ),
-        p("This is why estimates should always be quoted with their assumptions. A million qubits at 10⁻³ error with a 1 µs cycle is a different machine from a million qubits at 10⁻² error, and neither is the same as a machine with 10⁻⁴ error where fewer qubits would suffice."),
-        callout("Assumptions to look for", "Physical error rate, cycle time, connectivity, which code, whether magic states are included, how long the decoder takes, and whether the run time includes the retries needed for a probabilistic success."),
+        callout("Assumptions to look for in any estimate", "Physical error rate, cycle time, reaction time, connectivity, which code, how magic states are made, whether routing is counted, and whether the run time includes repeats for a probabilistic algorithm. Change any of these and the headline changes."),
       ],
     },
     {
-      id: "magic",
-      heading: "Magic states: the non-Clifford cost",
+      id: "bottlenecks",
+      heading: "Magic states and decoding: two bottlenecks in brief",
       blocks: [
-        p("Most of what a surface code does cheaply belongs to the Clifford group. Clifford gates alone can be simulated efficiently on a classical computer, so a useful computation needs at least one non-Clifford gate, usually the T gate. These cannot be applied transversally in the surface code. The standard solution is to prepare special states, called magic states, in noisy form, purify them to high quality, and consume them to apply the gate. This is called magic state distillation, or cultivation in newer proposals."),
-        p("The cost matters because algorithms like Shor’s need a very large number of T-type operations, and each one requires a distilled state. The factories that make the states occupy space on the chip and take time. In the resource estimates above, a large share of the qubits and run time goes to these factories and to moving data, not only to the memory patches. I give this as background from the estimate papers’ general structure and did not extract a numerical breakdown here."),
+        p("Clifford gates are cheap in the surface code, but a universal computer also needs non-Clifford gates such as T, which the code cannot apply directly. They are made by preparing and purifying magic states and consuming them; the magic-states-and-decoders lesson covers distillation and cultivation in detail. For the roadmap, the point is that factories take space and time. The 2025 factoring abstract credits part of its qubit saving to magic-state cultivation, which needs less space than distillation, and gives fewer factories as one reason its run is longer than the 2019 estimate. IBM’s blog places magic-state injection across modules in 2028, a year before Starling’s full target."),
+        p("Decoding is the classical side of the machine. Every cycle produces syndrome bits that a decoder must turn into corrections, and the companion lesson shows how a decoder that is even slightly too slow builds a backlog. Here the useful number is the raw data rate, because it shows why decoders have become a hardware topic."),
         example(
-          "Why factories change the qubit count",
-          "Suppose a computation needs 200 logical qubits at 4,896 physical qubits for memory, as in the gross-code count above.",
-          "If the same chip also needs factories producing states at a rate that keeps pace with the algorithm, the factory area is added on top. The size of that area depends on how many T operations per second are needed.",
-          "A machine that has the memory for the computation but too few factories will run slowly, because the logic stalls waiting for states.",
-          "So the qubit count alone does not determine the capability. The mix of memory, factories and routing space determines the speed, which is why headline qubit numbers are not enough."
+          "Syndrome data from one large patch",
+          "A rotated distance-63 patch has 63² − 1 = 3,968 measure qubits, each giving one bit per cycle.",
+          "At Google’s reported 1.1 µs cycle: 3,968 / 1.1 µs = 3.6 × 10⁹ bits per second for one logical qubit.",
+          "For 1,000 logical qubits at that distance: 3.6 × 10¹² bits per second, which must be processed with low delay.",
+          "This is an illustration with an assumed distance and cycle time; it shows the scale, not any company’s design."
         ),
+        p("Two reported points frame the problem. Google’s 2024 abstract reports real-time decoding at distance 5 with 63 µs average latency over runs of up to a million cycles, while staying below threshold. IBM’s November 2025 release claims real-time decoding of qLDPC codes in under 480 ns on classical hardware. Neither is yet a decoder running inside a large fault-tolerant computation."),
       ],
     },
     {
-      id: "decoding",
-      heading: "Decoding is a classical bottleneck",
+      id: "logical-ops",
+      heading: "Computing, not just storing: logical operations so far",
       blocks: [
-        p("Every cycle, the code produces syndrome bits, and a classical decoder must infer the errors from them. If the decoder falls behind, unprocessed data accumulates, and the computation must wait. This means the classical side of the machine must scale with the quantum side."),
+        p("A memory holds a logical qubit; a computer acts on it. Rung 4 needs logical gates whose errors fall as the code grows. A July 2026 paper from the University of Science and Technology of China and collaborators, on a 107-qubit processor named Zuchongzhi 3.2, shows where this stands for superconducting surface codes. Using distance-3 rotated patches, lattice surgery (merge and split) and code deformation, the authors report logical routing, CNOT, Hadamard and S gates, decoded by a neural network with no post-selection, from 100,000 shots per circuit."),
+        table(
+          ["Logical operation (d = 3)", "Reported average gate fidelity", "Infidelity"],
+          [
+            ["CNOT", "0.643(2)", "0.357"],
+            ["Hadamard", "0.854(1)", "0.146"],
+            ["S", "0.846(1)", "0.154"],
+          ],
+          "Values reported by Lin, Guo, Ma, Yi and colleagues (arXiv 2607.01473), including state-preparation and measurement errors. Infidelity is 1 minus the reported value."
+        ),
         example(
-          "How much data a large surface code produces",
-          "A distance-63 patch has 63² − 1 = 3,968 check qubits (half of the 7,937 total, up to the boundary count).",
-          "With the 1.1 µs cycle of the Google device, that is 3,968 / 1.1 µs ≈ 3.6 × 10⁹ syndrome bits per second for one logical qubit.",
-          "For 1,000 logical qubits it is 3.6 × 10¹² bits per second, which is 3.6 terabits per second, to be processed with a delay short enough not to stall the logic.",
-          "This is an illustration with an assumed distance and cycle time, but it shows why decoder design has become a hardware problem, with specialised chips such as the one IBM describes."
+          "How far is a 0.643 logical CNOT from a 10⁸-gate budget?",
+          "Infidelity 1 − 0.643 = 0.357.",
+          "Target from the budget section: about 10⁻⁹ per operation.",
+          "Ratio: 0.357 / 10⁻⁹ = 3.6 × 10⁸, more than eight orders of magnitude.",
+          "The comparison is unfair to the experiment in one way: its numbers include preparation and measurement errors, which the authors list as something a later benchmark should separate out. It is fair in another: these are the measured logical gate numbers on that platform, and the authors state that suppression with growing distance for these operations is not yet demonstrated and would need physical errors roughly halved."
         ),
-        p("The Google paper showed a real-time decoder keeping up at distance 5 with a measured latency, and also showed that more accurate but slower decoders gave a better Λ. That trade-off, accuracy against speed, will remain until decoders improve. It is one more reason to treat the logical error rate quoted in an experiment as depending on the decoder that was used."),
-      ],
-    },
-    {
-      id: "timelines",
-      heading: "How to read a timeline",
-      blocks: [
-        p("Dates for fault-tolerant machines appear often. A few habits help in reading them."),
-        ul(
-          "Check which rung of the ladder the claim refers to. A logical-qubit demonstration is not a logical computer.",
-          "Separate targets from measurements. “Planned for 2029” is a statement of intent. A published logical error rate is data.",
-          "Look for the metric: logical error per cycle or per operation, the code distance, the number of logical qubits, and the number of operations completed.",
-          "Ask what was post-selected. Error detection throws away runs with detected errors, and that is not the same as correction.",
-          "Check whether the claim concerns a memory (storing qubits) or a processor (computing with them).",
-          "Notice dependence on the decoder and on assumptions about the noise, since results can change with both."
-        ),
-        callout("My own caution", "Every number in this lesson is either a measurement, a company target, or my own arithmetic. They are labelled as such, and the targets could slip in either direction. The honest summary of the field is that the physics of error correction has been shown to work in small cases, and the engineering to scale it by several orders of magnitude has not yet been demonstrated."),
-      ],
-    },
-    {
-      id: "spacetime",
-      heading: "Space-time volume: qubits times time",
-      blocks: [
-        p("Comparing two machines by qubit count alone can hide a trade between space and time. A more honest measure is the space-time volume, the number of physical qubits multiplied by how long they are in use. It is a rough measure of total work and is how resource-estimate papers often discuss trade-offs."),
-        example(
-          "The two factoring estimates by volume",
-          "2019: 20 million qubits for about 8 hours is 20 × 10⁶ × 8 = 1.6 × 10⁸ qubit-hours.",
-          "2025: under 1 million qubits for under a week, which is at most 10⁶ × 168 = 1.68 × 10⁸ qubit-hours.",
-          "As upper bounds from the headline figures, the two volumes are the same order of magnitude, about 10⁸ qubit-hours. The 2025 result is best read as moving the same work onto a much smaller machine that runs longer, with some of the algorithmic improvements also reducing the work.",
-          "I computed these from the headline numbers only. The papers give detailed cost breakdowns that I did not extract, so the true volumes may differ, and the 2025 figure is a ceiling since the paper says under a million and under a week.",
-          "Why does this matter? A machine that can hold fewer qubits is easier to build, and a week-long run needs a memory that stays correct for a week, which makes the 10⁻¹² logical error and the decoder’s steady operation requirements, not just the qubit count."
-        ),
-        h3("What can go wrong at scale"),
-        ul(
-          "Correlated errors: events that hit many qubits at once break the independence assumed by the scaling law and may set an error floor. Experiments check for this by testing at larger distances.",
-          "Leakage: a qubit leaves the two computational states. Codes need active ways to remove it, and unremoved leakage spreads errors.",
-          "Yield and uniformity: a chip with a million qubits will have a spread of quality, and a few bad qubits or couplers can force a layout to avoid them.",
-          "Wiring and cooling: every qubit needs control lines, and in superconducting systems the cryogenic hardware is a major constraint, as the hardware lesson showed.",
-          "Classical control: the data rate computed in the decoding section must be handled by electronics operating at low latency."
-        ),
-        p("None of these is a law of physics against fault tolerance. They are engineering problems of different sizes. The reason it is hard to give a single date is that they must all be solved together, and a delay in any one delays the whole."),
+        p("The same authors list what is still missing: non-Clifford operations through distilled or cultivated magic states, scalable real-time decoding with feed-forward, and benchmarks insensitive to preparation and measurement errors. That list is a good summary of rung 4 as a whole, and it agrees with the Google milestone page, which does not mark its logical-gate milestone as achieved."),
       ],
     },
     {
       id: "scorecard",
-      heading: "A scorecard of the gaps",
+      heading: "What has and has not been shown",
       blocks: [
-        p("The pieces above can be gathered into one table. Each row names a requirement, what has been shown or stated, and the size of the gap using the numbers in this lesson. Nothing in it is a forecast."),
+        p("The pieces above fit in one table. Each row names a requirement, the best result or statement found in this lesson’s sources, and the gap in this lesson’s arithmetic. Nothing in it is a forecast."),
         table(
           ["Requirement", "Shown or stated", "Gap, from this lesson’s arithmetic"],
           [
-            ["Logical error per cycle", "1.43 × 10⁻³ at d = 7, Λ = 2.14 (measured)", "Factor 1.4 × 10⁹ to reach 10⁻¹²; about 27.7 further steps of Λ"],
-            ["Error suppression Λ", "2.14 (measured)", "About 5× to reach the Λ ≈ 10 assumed in older budgets"],
-            ["Qubits per logical qubit", "97 at d = 7 (measured code size)", "7,937 at d = 63 and Λ = 2.14; 1,457 at d = 27 and Λ = 10"],
-            ["Logical qubits", "Up to 48 with error detection (Harvard); one below-threshold memory (Google)", "Hundreds to thousands of corrected logical qubits"],
-            ["Operations", "Memory experiments", "10⁸ operations at about 10⁻⁹ each, per the budget table"],
-            ["Qubit overhead", "Surface code: 3,444 for 12 logical at d = 12", "qLDPC plan: 288 for the same, about 12× fewer, not yet shown at scale"],
-            ["Decoder throughput", "Real-time at d = 5 (Google)", "About 3.6 × 10⁹ bits/s per distance-63 patch"],
-            ["Run time", "Not applicable yet", "Hours to a week for factoring estimates"],
+            ["Logical error per cycle", "0.143% at d = 7, Λ = 2.14 (Google, measured)", "Factor 1.4 × 10⁹ to 10⁻¹²; about 28 more steps of two in d at that Λ"],
+            ["Error suppression Λ", "2.14 ± 0.02 (measured)", "About 8.2 would reach 10⁻¹² by d = 27"],
+            ["Logical lifetime", "2.4 times the best physical qubit (Google)", "Milestone 3 asks for below one error per million steps"],
+            ["Many logical qubits", "Up to 48 with error detection (Harvard, abstract)", "Hundreds to thousands, corrected rather than post-selected"],
+            ["Logical gates", "d = 3 CNOT 0.643, H 0.854, S 0.846, no suppression with d yet (USTC)", "About 10⁻⁹ per operation for 10⁸ operations"],
+            ["Qubit overhead", "288 qubits for 12 logical in simulation (Bravyi and colleagues)", "qLDPC memory with long links still to be reported on hardware"],
+            ["Real-time decoding", "63 µs latency at d = 5 (Google); under 480 ns for qLDPC (IBM claim)", "Inside a full logical computation, at scale"],
+            ["Correlated errors", "About one per hour in d = 29 repetition codes (Google)", "A floor near 3 × 10⁻¹⁰ per cycle unless removed"],
           ],
-          "Where each requirement stands. Measured values come from the cited papers, targets from company statements, gaps from my arithmetic."
-        ),
-        example(
-          "Sanity-checking a headline",
-          "Suppose a headline says a company has “reached fault tolerance with 100 logical qubits”. Run the checklist.",
-          "Which rung? If it uses error detection, runs with detected errors are discarded. The Harvard result was of that kind, with up to 48 logical qubits, so the figure should be accompanied by the discard rate.",
-          "Which metric? Ask for the logical error per cycle or per operation and the code distance. A logical error near 10⁻³ is the measured level, and a computation of 10⁸ operations needs about 10⁻⁹.",
-          "Memory or processor? Storing 100 logical qubits is not the same as running gates among them.",
-          "Which decoder, and at what speed? The result may rely on offline decoding that could not run in real time.",
-          "If the headline does not answer these, the safest conclusion is that it describes progress on a lower rung than the words suggest. That is not a criticism of the work, only a way to place it on the ladder."
+          "Measured values from the cited papers, claims from company pages, gaps from QuantumAtlas arithmetic."
         ),
         h3("What to watch next"),
         ul(
-          "Logical error rates at distances larger than 7 on any platform, which test whether Λ holds as codes grow.",
-          "A measured Λ well above 2.14, from lower physical errors or better decoders.",
-          "Logical gates and magic states with error rates reported, not only memories.",
-          "Any qLDPC code demonstrated on hardware with its logical error rate, rather than a design or a chip with the couplers alone.",
-          "Decoders that run in real time at larger distances.",
-          "Updated resource estimates that state their assumptions, as the Gidney papers do."
+          "A surface-code memory at distance 9 or more, which tests whether Λ holds as codes grow.",
+          "A measured Λ well above 2.14, from lower physical error or better decoders.",
+          "Logical gates whose error falls as distance rises, reported with the decoder used and without post-selection.",
+          "A qLDPC memory on hardware with its measured logical error rate, not only a chip with the couplers.",
+          "Magic states made at the logical level with a measured error rate.",
+          "Updated resource estimates that state their assumptions as clearly as the two Gidney abstracts do."
         ),
-        p("These are checkable events. Each will be reported in a paper or a technical release, and each can be compared with the numbers in this lesson. That is a better way to follow the field than tracking dates."),
+        p("Each of these will appear as a paper or technical release with numbers that can be set against the tables above. Following those events tells you more than following dates."),
+      ],
+    },
+    {
+      id: "timelines",
+      heading: "How to read a timeline claim",
+      blocks: [
+        p("Dates for fault-tolerant machines appear often. A few habits keep them in proportion."),
+        ul(
+          "Place the claim on the ladder. A logical-qubit demonstration is not a logical computer.",
+          "Separate targets from measurements. “Planned for 2029” is intent; a logical error rate with an error bar is data.",
+          "Find the metric and its unit: per cycle, per operation or per gate, the code distance, the number of logical qubits and the number of operations completed.",
+          "Ask what was post-selected. Detection discards runs; correction keeps them all.",
+          "Check whether the result is a memory or a processor.",
+          "Note which decoder was used and whether it ran in real time, since both change the quoted error."
+        ),
+        example(
+          "Checking an invented headline",
+          "Suppose a headline says a company “reached fault tolerance with 100 logical qubits”. This is a made-up example for practice.",
+          "Rung: were errors detected and discarded, or corrected? The Harvard abstract reports 48 logical qubits under error detection, so a larger count of that kind would sit on rung 2.",
+          "Metric: what logical error per cycle or per operation, at what distance? The best measured memory in this lesson is 1.43 × 10⁻³ per cycle, and a 10⁸-operation run needs about 10⁻⁹ per operation.",
+          "Memory or processor: were gates run between the 100 logical qubits, and with what fidelity? The d = 3 logical CNOT in this lesson’s sources has fidelity 0.643.",
+          "Decoder: real time or offline?",
+          "If the release does not answer these, the safe reading is that it describes progress on a lower rung than the words suggest. That is not a criticism of the work, only a way to place it."
+        ),
+        callout("The honest summary", "Error correction has been shown to work: codes below threshold get better as they grow. What has not been shown is the scale-up by many orders of magnitude in logical error, logical gates with suppression, and the real-time classical machinery for a long computation. Company roadmaps put dates on these steps; the dates are plans and could move either way."),
       ],
     },
     {
@@ -330,12 +392,13 @@ export const pathLesson: Lesson = {
         table(
           ["Mistake", "Correction"],
           [
-            ["“Below threshold means the problem is solved.”", "Below threshold means bigger codes help. The measured logical error is still about nine orders of magnitude above the 10⁻¹² used for factoring-size estimates."],
-            ["“A logical qubit is a logical computer.”", "A memory holds qubits. A computer applies gates between them, needs magic states, and must decode in real time."],
-            ["“Qubit counts alone measure progress.”", "Error rates, connectivity, code type and cycle time can matter more than the raw count."],
-            ["“A company roadmap is a prediction.”", "It is a plan. Only a published measurement shows a stage was reached."],
-            ["“qLDPC codes are strictly better.”", "They save qubits but need long-range connections and are less proven. Distance alone does not give the whole comparison."],
-            ["“Estimates only go down.”", "They fell for RSA-2048 under stated assumptions, but they depend on those assumptions. Worse noise or slower decoders raise them."],
+            ["“Below threshold means the problem is solved.”", "It means bigger codes help. The best measured memory is about nine orders of magnitude above a 10⁻¹² per-cycle target."],
+            ["“A logical qubit is a logical computer.”", "A memory stores qubits. A computer also needs logical gates, magic states and real-time decoding."],
+            ["“Qubit counts measure progress.”", "Error rates, Λ, connectivity, cycle time and the decoder can matter more than the raw count."],
+            ["“A roadmap is a forecast.”", "It is a plan. A step counts as done when a measurement is published."],
+            ["“qLDPC codes are simply better.”", "They save qubits in simulation but need long links and have not yet been reported as hardware memories in the sources here."],
+            ["“Estimates only go down.”", "The RSA-2048 estimate fell under fixed assumptions. Worse noise, slower cycles or slower decoders raise it."],
+            ["“Per-cycle and per-operation errors are the same.”", "An operation takes about d cycles, so the units differ by a factor of tens."],
           ],
           "Misreadings of fault-tolerance news."
         ),
@@ -346,26 +409,32 @@ export const pathLesson: Lesson = {
       heading: "Practice problems",
       blocks: [
         check(
-          ["Starting from 1.43 × 10⁻³ at d = 7 with Λ = 2.14, what is the logical error at d = 11?", "Two steps of 2: divide by 2.14² = 4.58, giving about 3.1 × 10⁻⁴."],
-          ["How many physical qubits does a distance-15 surface-code patch use?", "2 × 15² − 1 = 449."],
-          ["Twelve distance-12 surface patches versus one 288-qubit gross-code block: what is the ratio?", "12 × 287 = 3,444, and 3,444/288 = 11.96, about 12."],
-          ["How many gross-code blocks hold 100 logical qubits, and how many physical qubits?", "⌈100/12⌉ = 9 blocks, 9 × 288 = 2,592."],
-          ["Success chance of a run of 10⁸ operations with 10⁻⁹ error per operation?", "exp(−0.1) = 0.905."],
-          ["For a run of 10⁹ operations, what per-operation error gives a success chance of about 0.9?", "ε ≈ 0.105/10⁹ ≈ 10⁻¹⁰."],
-          ["By what factor did the headline qubit estimate for RSA-2048 fall from 2019 to 2025?", "From 20 million to under 1 million, more than a factor of 20."],
-          ["Why is a 10⁸-operation program’s error budget per cycle smaller than per operation?", "One logical operation takes many error-correction cycles, so the per-cycle error must be correspondingly lower."],
-          ["A distance-31 patch with a 1 µs cycle has how many check qubits, and how many syndrome bits per second?", "31² − 1 = 960 checks, and 960/10⁻⁶ s = 9.6 × 10⁸ bits per second."],
-          ["Name two reasons a roadmap date can slip even if the physics works.", "Decoder speed at scale, wiring and cooling, magic-state factory size, yield and the cost of connectivity."]
+          ["Starting from 1.43 × 10⁻³ at d = 7 with Λ = 2.14, what does the scaling law give at d = 11?", "Two steps of two, so divide by 2.14² = 4.58: 1.43 × 10⁻³ / 4.58 = 3.1 × 10⁻⁴."],
+          ["How many physical qubits does a rotated distance-15 patch use, and why did Google’s distance-7 code use 101 rather than 97?", "2 × 15² − 1 = 449. The paper’s supplement lists 49 data, 48 measure and 4 leakage-removal qubits; 49 + 48 = 97 is the textbook patch and the extra 4 make 101."],
+          ["Google’s milestone 3 asks for under one error in a million steps. At Λ = 2.14, which odd distance first meets 10⁻⁶, and how many qubits is that?", "d = 25 gives 1.5 × 10⁻⁶, too high; d = 27 gives 7.1 × 10⁻⁷. That is 2 × 27² − 1 = 1,457 qubits, matching the paper’s own projection."],
+          ["What Λ would bring the measured d = 7 point down to 10⁻¹² by d = 27?", "Ten steps of two: Λ¹⁰ = 1.43 × 10⁻³ / 10⁻¹² = 1.43 × 10⁹, so Λ = (1.43 × 10⁹)^(1/10) = 8.2."],
+          ["What is the success chance of 10⁸ operations at 10⁻⁹ each, and what error per operation gives 90% for 10⁹ operations?", "exp(−0.1) = 0.905. For 10⁹ operations, ε = −ln(0.9)/10⁹ = 1.05 × 10⁻¹⁰."],
+          ["With d cycles per lattice-surgery operation, what per-cycle error matches 10⁻⁹ per operation at d = 27?", "10⁻⁹ / 27 = 3.7 × 10⁻¹¹ per cycle."],
+          ["How many gross-code blocks and memory qubits hold 100 logical qubits?", "⌈100/12⌉ = 9 blocks, 9 × 288 = 2,592 physical qubits, before logic, adapters and factories."],
+          ["A machine has 10⁶ physical qubits used only as memory. How many logical qubits at d = 63, and at d = 27?", "10⁶ / 7,937 = 126 and 10⁶ / 1,457 = 686, rounded down."],
+          ["Using the headline figures, compare the space-time volumes of the 2019 and 2025 RSA-2048 estimates.", "2019: 2 × 10⁷ × 8 h = 1.6 × 10⁸ qubit-hours. 2025: at most 10⁶ × 168 h = 1.68 × 10⁸. Same order; the 2025 design is far smaller and runs up to 21 times longer."],
+          ["A rotated distance-31 patch with a 1 µs cycle has how many measure qubits, and how many syndrome bits per second?", "31² − 1 = 960 measure qubits, and 960 / 10⁻⁶ s = 9.6 × 10⁸ bits per second."],
+          ["Google reports correlated errors about once per hour at a 1.1 µs cycle. Roughly what floor does that set per cycle?", "One hour is 3,600 s / 1.1 µs = 3.3 × 10⁹ cycles, so the floor is about 1/(3 × 10⁹) ≈ 3 × 10⁻¹⁰ per cycle for that experiment."],
+          ["The 2026 d = 3 logical CNOT had average fidelity 0.643. By what factor must its error fall to reach 10⁻⁹, and what two caveats apply?", "0.357 / 10⁻⁹ = 3.6 × 10⁸. The figure includes preparation and measurement errors, and it was measured at one distance, so it says nothing yet about suppression with growing d."]
         ),
       ],
     },
   ],
   refs: [
-    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "arXiv 2408.13687, Google Quantum AI, 2024", note: "Opened. Λ = 2.14, logical error 1.43 × 10⁻³ per cycle at d = 7, 1.1 µs cycle, real-time decoding at d = 5." },
-    { title: "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", url: "https://arxiv.org/abs/1905.09749", publisher: "arXiv 1905.09749, C. Gidney and M. Ekerå, 2019", note: "Opened. The 20 million qubit, 8 hour estimate." },
-    { title: "How to factor 2048 bit RSA integers with less than a million noisy qubits", url: "https://arxiv.org/abs/2505.15917", publisher: "arXiv 2505.15917, C. Gidney, 2025", note: "Opened. Under 1 million qubits, under a week." },
-    { title: "Logical quantum processor based on reconfigurable atom arrays", url: "https://arxiv.org/abs/2312.03982", publisher: "arXiv 2312.03982, Bluvstein et al., Nature 2023", note: "Abstract opened. Up to 48 logical qubits using error detection." },
-    { title: "IBM Sets the Course to Build World’s First Large-Scale, Fault-Tolerant Quantum Computer", url: "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center", publisher: "IBM Newsroom, June 10, 2025", note: "Starling target and dates. A company statement of plans." },
-    { title: "High-threshold and low-overhead fault-tolerant quantum memory", url: "https://arxiv.org/abs/2308.07915", publisher: "arXiv 2308.07915, S. Bravyi et al., 2023", note: "The bivariate bicycle code paper behind IBM’s gross code. Not reopened for this page." },
+    { title: "Quantum error correction below the surface code threshold", url: "https://arxiv.org/abs/2408.13687", publisher: "Google Quantum AI and collaborators, arXiv:2408.13687 (2024)", note: "Opened 22 December 2026 (abstract page and full text PDF at arxiv.org/pdf/2408.13687). Checked in the abstract: a 101-qubit distance-7 code at 0.143% ± 0.003% per cycle, Λ = 2.14 ± 0.02, lifetime 2.4 ± 0.3 times the best physical qubit, real-time decoding at distance 5 with 63 µs average latency and a 1.1 µs cycle, repetition codes to distance 29 limited by correlated events about once an hour (about 3 × 10⁹ cycles). Checked in the full text: 49 data, 48 measure and 4 leakage-removal qubits; 10⁻⁶ would need d = 27 and 1,457 qubits; doubled component fidelity would allow d = 13 and 337 qubits; a 105-qubit processor for d = 7 and a 72-qubit processor for real-time decoding." },
+    { title: "Our quantum computing roadmap", url: "https://quantumai.google/frame/root_b9c49010497461f2a74a86cccd3f6169fd80a8921ed1087d13e67f9daec84155.frame", publisher: "Google Quantum AI", note: "Opened 22 December 2026. Checked the six milestones and their wording: beyond-classical (marked achieved 2019), error correction with a logical qubit prototype (marked achieved 2023), a long-lived logical qubit with fewer than one error in a million steps, a logical gate, engineering scale-up to about 100 logical qubits, and a large error-corrected computer of about one million physical qubits. The page gives no logical error numbers for milestones 4 to 6." },
+    { title: "How IBM will build the world’s first large-scale, fault-tolerant quantum computer", url: "https://www.ibm.com/quantum/blog/large-scale-ftqc", publisher: "IBM Quantum blog, 10 June 2025", note: "Opened 22 December 2026. Checked IBM’s statements: the gross code [[144,12,12]] with 144 data and 144 check qubits (288 per block); the two-gross code [[288,12,18]]; the claim of 10 times fewer qubits than the surface code; Loon 2025, Kookaburra 2026, Cockatoo 2027, magic-state injection across modules in 2028 and Starling in 2029 with 100 million gates on 200 logical qubits; the Relay-BP decoder for FPGA or ASIC with a stated 5 to 10 times reduction. All are company plans and claims." },
+    { title: "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance", url: "https://newsroom.ibm.com/2025-11-12-IBM-Delivers-New-Quantum-Processors,-Software,-and-Algorithm-Breakthroughs-on-Path-to-Advantage-and-Fault-Tolerance", publisher: "IBM Newsroom, 12 November 2025", note: "Opened 22 December 2026. Checked IBM’s claims: Loon announced as an experimental processor with c-couplers linking distant qubits on one chip (no qubit count given); real-time qLDPC decoding in under 480 ns, which IBM says came a year ahead of schedule; a fault-tolerant computer targeted by 2029. Kookaburra is not mentioned in this release." },
+    { title: "High-threshold and low-overhead fault-tolerant quantum memory", url: "https://arxiv.org/abs/2308.07915", publisher: "S. Bravyi, A. W. Cross, J. M. Gambetta, D. Maslov, P. Rall, T. J. Yoder, arXiv:2308.07915 (2023)", note: "Opened 22 December 2026 (abstract page). Checked: a 0.8% threshold under circuit noise; a depth-7 syndrome cycle; degree-6 connectivity from two planar layers; 12 logical qubits preserved for nearly one million syndrome cycles with 288 physical qubits at 0.1% error; the authors’ estimate of nearly 3,000 physical qubits for the surface code to do the same." },
+    { title: "Logical quantum processor based on reconfigurable atom arrays", url: "https://arxiv.org/abs/2312.03982", publisher: "D. Bluvstein et al., arXiv:2312.03982 (2023)", note: "Opened 22 December 2026 (abstract page). Checked: up to 280 physical qubits; up to 48 logical qubits in sampling circuits with hypercube connectivity; improved algorithmic performance with error detection; a surface-code logical two-qubit gate that improved from d = 3 to d = 7; color-code qubits at break-even fidelities." },
+    { title: "Surface code logical operations on a superconducting quantum processor", url: "https://arxiv.org/pdf/2607.01473", publisher: "W. Lin, S. Guo, Y. Ma, Z. Yi et al., arXiv:2607.01473 (2026)", note: "Opened 22 December 2026 (full text PDF). Checked: a 107-qubit Zuchongzhi 3.2 processor; distance-3 rotated patches with lattice surgery and code deformation; neural-network decoding with no post-selection and 100,000 shots per circuit; average logical gate fidelities 0.643(2) CNOT, 0.854(1) Hadamard and 0.846(1) S, including preparation and measurement errors; the authors’ list of what is not yet shown (suppression with distance, which they say needs roughly halved physical errors; non-Clifford magic states; scalable real-time decoding with feed-forward)." },
+    { title: "Surface code quantum computing by lattice surgery", url: "https://arxiv.org/pdf/1111.4022", publisher: "C. Horsman, A. G. Fowler, S. Devitt, R. Van Meter, arXiv:1111.4022 (2012)", note: "Opened 22 December 2026 (full text PDF). Checked: Sections 3.1 and 4.1 state that a merge needs d rounds of error correction for a distance-d code; Section 6 concludes the logical CNOT can be done in d rounds in total." },
+    { title: "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", url: "https://arxiv.org/abs/1905.09749", publisher: "C. Gidney and M. Ekerå, arXiv:1905.09749 (2019)", note: "Opened 22 December 2026 (abstract page). Checked: the 20 million qubit and 8 hour figures in the title; assumptions of 10⁻³ gate error, a 1 µs surface-code cycle, a 10 µs reaction time and a planar nearest-neighbour grid; a spacetime volume a hundredfold below earlier estimates." },
+    { title: "How to factor 2048 bit RSA integers with less than a million noisy qubits", url: "https://arxiv.org/abs/2505.15917", publisher: "C. Gidney, arXiv:2505.15917 (2025)", note: "Opened 22 December 2026 (abstract page). Checked: fewer than one million noisy qubits and under a week; the same assumptions as 2019 (0.1% gate error, 1 µs cycle, 10 µs reaction time, square nearest-neighbour grid); savings from approximate residue arithmetic, yoked surface codes and magic-state cultivation; a longer runtime because of more Toffoli gates and fewer magic-state factories." },
   ],
 };
