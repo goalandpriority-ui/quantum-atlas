@@ -159,6 +159,15 @@ import { qramAndDataLoadingLesson } from "./lessons/qram-and-data-loading";
 import { variationalCircuitExpressivityLesson } from "./lessons/variational-circuit-expressivity";
 import { qldpcCodesLesson } from "./lessons/qldpc-codes";
 import { magicStatesAndDecodersLesson } from "./lessons/magic-states-and-decoders";
+import { theQiskitTranspilerLesson } from "./lessons/the-qiskit-transpiler";
+import { samplerAndEstimatorPrimitivesLesson } from "./lessons/sampler-and-estimator-primitives";
+import { noiseModelsInSimulationLesson } from "./lessons/noise-models-in-simulation";
+import { readingBackendCalibrationDataLesson } from "./lessons/reading-backend-calibration-data";
+import { errorMitigationInPracticeLesson } from "./lessons/error-mitigation-in-practice";
+import { testingQuantumCodeLesson } from "./lessons/testing-quantum-code";
+import { otherSdksAndCloudServicesLesson } from "./lessons/other-sdks-and-cloud-services";
+import { projectBellTestOnRealHardwareLesson } from "./lessons/project-bell-test-on-real-hardware";
+import { projectGroverEndToEndLesson } from "./lessons/project-grover-end-to-end";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -321,6 +330,15 @@ export const lessons: Record<string, Lesson> = {
   "variational-circuit-expressivity": variationalCircuitExpressivityLesson,
   "qldpc-codes": qldpcCodesLesson,
   "magic-states-and-decoders": magicStatesAndDecodersLesson,
+  "the-qiskit-transpiler": theQiskitTranspilerLesson,
+  "sampler-and-estimator-primitives": samplerAndEstimatorPrimitivesLesson,
+  "noise-models-in-simulation": noiseModelsInSimulationLesson,
+  "reading-backend-calibration-data": readingBackendCalibrationDataLesson,
+  "error-mitigation-in-practice": errorMitigationInPracticeLesson,
+  "testing-quantum-code": testingQuantumCodeLesson,
+  "other-sdks-and-cloud-services": otherSdksAndCloudServicesLesson,
+  "project-bell-test-on-real-hardware": projectBellTestOnRealHardwareLesson,
+  "project-grover-end-to-end": projectGroverEndToEndLesson,
 };
 
 function clip(text: string, max = 155): string {
