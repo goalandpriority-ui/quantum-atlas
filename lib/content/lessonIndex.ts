@@ -178,6 +178,18 @@ import { projectBb84SimulationWithNoiseLesson } from "./lessons/project-bb84-sim
 import { howToReadAResearchPaperLesson } from "./lessons/how-to-read-a-research-paper";
 import { judgingQuantumAdvantageClaimsLesson } from "./lessons/judging-quantum-advantage-claims";
 import { faultTolerantResourceEstimateWorkedLesson } from "./lessons/fault-tolerant-resource-estimate-worked";
+import { theSchrodingerEquationLesson } from "./lessons/the-schrodinger-equation";
+import { theWavefunctionAndTheBornRuleLesson } from "./lessons/the-wavefunction-and-the-born-rule";
+import { particleInABoxLesson } from "./lessons/particle-in-a-box";
+import { theQuantumHarmonicOscillatorLesson } from "./lessons/the-quantum-harmonic-oscillator";
+import { theHydrogenAtomLesson } from "./lessons/the-hydrogen-atom";
+import { angularMomentumInQuantumMechanicsLesson } from "./lessons/angular-momentum-in-quantum-mechanics";
+import { identicalParticlesAndSpinStatisticsLesson } from "./lessons/identical-particles-and-spin-statistics";
+import { perturbationTheoryLesson } from "./lessons/perturbation-theory";
+import { bellsTheoremLesson } from "./lessons/bells-theorem";
+import { decoherenceAndTheQuantumToClassicalTransitionLesson } from "./lessons/decoherence-and-the-quantum-to-classical-transition";
+import { blackbodyRadiationAndThePhotoelectricEffectLesson } from "./lessons/blackbody-radiation-and-the-photoelectric-effect";
+import { atomicSpectraLesson } from "./lessons/atomic-spectra";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -359,6 +371,18 @@ export const lessons: Record<string, Lesson> = {
   "how-to-read-a-research-paper": howToReadAResearchPaperLesson,
   "judging-quantum-advantage-claims": judgingQuantumAdvantageClaimsLesson,
   "fault-tolerant-resource-estimate-worked": faultTolerantResourceEstimateWorkedLesson,
+  "the-schrodinger-equation": theSchrodingerEquationLesson,
+  "the-wavefunction-and-the-born-rule": theWavefunctionAndTheBornRuleLesson,
+  "particle-in-a-box": particleInABoxLesson,
+  "the-quantum-harmonic-oscillator": theQuantumHarmonicOscillatorLesson,
+  "the-hydrogen-atom": theHydrogenAtomLesson,
+  "angular-momentum-in-quantum-mechanics": angularMomentumInQuantumMechanicsLesson,
+  "identical-particles-and-spin-statistics": identicalParticlesAndSpinStatisticsLesson,
+  "perturbation-theory": perturbationTheoryLesson,
+  "bells-theorem": bellsTheoremLesson,
+  "decoherence-and-the-quantum-to-classical-transition": decoherenceAndTheQuantumToClassicalTransitionLesson,
+  "blackbody-radiation-and-the-photoelectric-effect": blackbodyRadiationAndThePhotoelectricEffectLesson,
+  "atomic-spectra": atomicSpectraLesson,
 };
 
 function clip(text: string, max = 155): string {

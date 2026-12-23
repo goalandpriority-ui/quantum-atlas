@@ -1,0 +1,331 @@
+import type { Lesson } from "../lessonTypes";
+import { p, h3, ul, math, example, callout, diagram, table, check, circuit, g } from "../lessonBuild";
+
+export const theSchrodingerEquationLesson: Lesson = {
+  slug: "the-schrodinger-equation",
+  level: 8,
+  levelTitle: "Quantum Physics Foundations",
+  title: "The Schrödinger Equation",
+  seoTitle: "The Schrödinger Equation: Hamiltonians, Stationary States, Unitary Time Evolution, Gaussian Wavepacket Spreading in NumPy, and Rabi Oscillations as RX Gates",
+  description:
+    "The equation that moves quantum states in time, worked from first principles with numbers: what each term means, the Hamiltonian as the energy operator, separation of variables and stationary states, e^(−iEt/ħ) phases and energy beats, the time-evolution operator U = e^(−iHt/ħ) and why it conserves probability (Euler versus Crank–Nicolson in NumPy), plane waves, the spreading law σ(t) = σ₀√(1 + (ħt/2mσ₀²)²) derived and checked with a split-step FFT run (an electron with σ₀ = 1 nm doubles its width in 29.9 fs), finite-difference eigenvalues, and the qubit Hamiltonian (ħω/2)σz with Rabi oscillations that become RX gates.",
+  intro: [
+    "Every gate on a quantum computer is a physical system obeying one equation for a fixed length of time. A microwave pulse on a superconducting qubit and the free drift of an electron through a vacuum follow the same rule: the rate of change of the state is set by the energy operator, the Hamiltonian, acting on that state. That rule is the Schrödinger equation, and quantum computing inherits from it both its linear algebra and its insistence that, between measurements, no probability is lost.",
+    "This lesson builds the equation up piece by piece. It starts with the meaning of each symbol, shows how separating space from time leads to stationary states that only rotate a phase, and explains why superpositions of different energies change in time while single energies do not. It then writes the solution as an operator, U = e^(−iHt/ħ), and shows numerically why it must be unitary and what goes wrong with a naive time step.",
+    "Two worked physics problems follow: a free electron whose position spread grows in a way you can derive in half a page and check with a 28-line NumPy program, and a recipe for finding allowed energies on a grid. The lesson ends where quantum computing begins: the two-level Hamiltonian of a qubit, the precession it causes, and the Rabi oscillations under a resonant drive that become the RX gate in a circuit. You need the lessons on eigenvalues and eigenvectors and on what quantum mechanics is; every number here was computed for this page.",
+  ],
+  youWillLearn: [
+    "What each term of the time-dependent Schrödinger equation means, with units checked on a real electron.",
+    "Why the Hamiltonian is the energy operator, and how its eigenvalues set the allowed energies.",
+    "How separation of variables gives stationary states that change only by the phase e^(−iEt/ħ), and why superpositions of different energies beat at (E₂ − E₁)/ħ.",
+    "Why the time-evolution operator U = e^(−iHt/ħ) is unitary, and why forward Euler time-stepping breaks probability conservation while Crank–Nicolson keeps it.",
+    "How a free Gaussian wavepacket spreads, with σ(t) = σ₀√(1 + (ħt/2mσ₀²)²) derived and confirmed with a split-step FFT simulation.",
+    "How to find stationary-state energies with finite differences and matrix diagonalisation.",
+    "How the qubit Hamiltonian (ħω/2)σz produces precession, and how a resonant drive produces Rabi oscillations that act as RX(θ) gates.",
+  ],
+  prerequisites: [
+    { slug: "what-is-quantum-mechanics", title: "What Is Quantum Mechanics?" },
+    { slug: "eigenvalues-and-eigenvectors", title: "Eigenvalues and Eigenvectors" },
+  ],
+  next: [
+    { slug: "the-wavefunction-and-the-born-rule", title: "The Wavefunction and the Born Rule" },
+    { slug: "particle-in-a-box", title: "Particle in a Box" },
+  ],
+  checkedOn: "December 22, 2026",
+  refsNote:
+    "The explanations, derivations, worked examples and numbers on this page were written and computed for this site. Every energy, period, width, norm, eigenvalue and probability was computed with NumPy 2.5.3 (SciPy 1.18.1 for Airy-function zeros only), and every code listing shown was run on 22 December 2026 with its output quoted exactly; circuit widgets are QuantumAtlas simulations. Physical constants are the CODATA 2022 values listed by NIST. Each reference below was opened on 22 December 2026, and its note says what was checked there. Device numbers, such as typical qubit frequencies, are the authors’ reported values at the date of their source, not measurements made for this page.",
+  sections: [
+    {
+      id: "equation",
+      heading: "The equation, term by term",
+      blocks: [
+        p("For one particle of mass m moving along a line in a potential energy V(x), the time-dependent Schrödinger equation reads iħ ∂Ψ/∂t = −(ħ²/2m) ∂²Ψ/∂x² + V(x)Ψ. The unknown is the wavefunction Ψ(x, t), a complex number at every point and every time. The left side is the rate of change of Ψ, multiplied by iħ. The right side is the Hamiltonian Ĥ acting on Ψ: a kinetic part that involves the curvature of Ψ, and a potential part that multiplies Ψ by V at each point."),
+        math([
+          "iħ ∂Ψ/∂t = ĤΨ",
+          "Ĥ = p̂²/2m + V(x),   p̂ = −iħ ∂/∂x",
+          "so   iħ ∂Ψ/∂t = −(ħ²/2m) ∂²Ψ/∂x² + V(x)Ψ",
+        ], "The general form, the Hamiltonian for one particle in one dimension, and the resulting partial differential equation."),
+        p("Three features matter from the start. The equation is first order in time, so Ψ at one moment fixes it at every later moment until a measurement. The factor i makes solutions oscillate rather than decay, so states keep their size. And it is linear: if Ψ₁ and Ψ₂ are solutions, so is aΨ₁ + bΨ₂, the origin of superposition."),
+        p("The constant ħ, the reduced Planck constant, sets the scale. In the 2019 SI the Planck constant is fixed at exactly h = 6.62607015 × 10⁻³⁴ J s, and NIST’s CODATA 2022 listing gives ħ = h/2π = 1.054571817… × 10⁻³⁴ J s, also exact, along with the electron mass mₑ = 9.1093837139 × 10⁻³¹ kg. These are the values used for every electron number on this page."),
+        example(
+          "Checking the units on a real electron",
+          "Take a plane wave Ψ = e^(i(kx − ωt)) for an electron with wavelength λ = 1 nm, so k = 2π/λ = 6.2832 × 10⁹ m⁻¹.",
+          "Left side: ∂Ψ/∂t = −iωΨ, so iħ ∂Ψ/∂t = ħωΨ. Right side with V = 0: ∂²Ψ/∂x² = −k²Ψ, so the kinetic term gives (ħ²k²/2m)Ψ.",
+          "The equation holds only if ħω = ħ²k²/2m. Putting in numbers: ħ²k²/2mₑ = (1.0546 × 10⁻³⁴)² × (6.2832 × 10⁹)² / (2 × 9.1094 × 10⁻³¹) = 2.4099 × 10⁻¹⁹ J.",
+          "Dividing by the exact elementary charge e = 1.602176634 × 10⁻¹⁹ C gives 1.5041 eV. Both sides have units of energy times Ψ, and ω = E/ħ = 2.2852 × 10¹⁵ rad/s, so the phase turns about 3.6 × 10¹⁴ times per second. QuantumAtlas calculation.",
+        ),
+        h3("Where the equation came from"),
+        p("Schrödinger’s English-language paper ‘An Undulatory Theory of the Mechanics of Atoms and Molecules’, published in The Physical Review in December 1926 (volume 28, pages 1049–1070), treats material particles as wave systems, obtains the allowed energies as characteristic values of a wave equation, and applies the result to hydrogen, the harmonic oscillator, the rotator and the Stark effect. His time-independent equation, numbered (16) in that paper, is written Δψ + (8π²m/h²)(E − V)ψ = 0, where Δ is the Laplacian. Since 8π²/h² = 2/ħ², this is the same equation as −(ħ²/2m)Δψ + Vψ = Eψ used below. Later he assumes a time factor exp(±2πiEt/h) and eliminates E to get an equation for any time dependence. He states that relativity and magnetic fields are left out, which is still true of the equation in this lesson."),
+        callout("What the equation does not contain", "The equation describes how a state changes between measurements; what a measurement does is a separate rule, the Born rule, covered in the next lesson. It is also non-relativistic, valid for speeds far below the speed of light. For the 1.5 eV electron above, the group velocity is 7.27 × 10⁵ m/s, about 0.24% of c, comfortably inside that range."),
+      ],
+    },
+    {
+      id: "hamiltonian",
+      heading: "The Hamiltonian is the energy operator",
+      blocks: [
+        p("In classical mechanics the Hamiltonian is the total energy written as a function of position and momentum, p²/2m + V(x). Quantum mechanics keeps the same formula but replaces the momentum by the operator p̂ = −iħ ∂/∂x, so Ĥ becomes an operator that acts on wavefunctions. Three facts make Ĥ the energy operator rather than just a convenient symbol."),
+        ul(
+          "Its eigenvalues are the possible results of an energy measurement. A state ψ with Ĥψ = Eψ has energy exactly E, with zero spread.",
+          "It is Hermitian, Ĥ = Ĥ†, so its eigenvalues are real and its eigenvectors form an orthonormal basis, as the eigenvalues lesson proved for matrices.",
+          "The expectation value ⟨Ĥ⟩ = ∫ Ψ* ĤΨ dx is the average energy over many identical preparations, and it is constant in time when V does not depend on time.",
+        ),
+        p("‘Solving a quantum system’ usually means writing down Ĥ and then finding its eigenvalues and eigenvectors. The table collects the Hamiltonians that the next lessons solve. The last two rows are 2 × 2 matrices, because a qubit’s ‘wavefunction’ is a column of two complex numbers."),
+        table(
+          ["System", "Hamiltonian", "Allowed energies", "Lesson"],
+          [
+            ["Free particle", "p̂²/2m", "E = ħ²k²/2m, any k (a continuum)", "This lesson"],
+            ["Particle in a box of length L", "p̂²/2m, walls at 0 and L", "Eₙ = n²π²ħ²/(2mL²), n = 1, 2, 3…", "Particle in a Box"],
+            ["Harmonic oscillator", "p̂²/2m + mω²x²/2", "Eₙ = (n + ½)ħω", "The Quantum Harmonic Oscillator"],
+            ["Hydrogen atom", "p̂²/2m − e²/(4πε₀r)", "Eₙ ≈ −13.606 eV/n²", "The Hydrogen Atom"],
+            ["Qubit at rest", "(ħω/2)σz", "±ħω/2, a gap of ħω", "This lesson"],
+            ["Driven qubit (rotating frame)", "(ħ/2)(Δσz + Ωσx)", "±(ħ/2)√(Δ² + Ω²)", "This lesson"],
+          ],
+          "Box and oscillator formulas were confirmed by finite-difference diagonalisation in NumPy (ħ = m = 1: box E₁ = 4.93480 against π²/2 = 4.93480; oscillator 0.49999688, 1.49998, 2.49996 against 0.5, 1.5, 2.5). The hydrogen value uses NIST’s CODATA 2022 Rydberg energy hcR∞ = 13.605693122990 eV and ignores the small reduced-mass correction. Schrödinger’s 1926 paper gives the oscillator levels in the form (n + ½)hν₀."
+        ),
+        p("The qubit rows matter most for computing: a physical qubit has many energy levels, but only two are used. Krantz and colleagues, in their review ‘A Quantum Engineer’s Guide to Superconducting Qubits’, describe exactly this reduction: the transmon is treated as a two-level system, simplifying its Hamiltonian to ω_q σz/2 in units where ħ = 1, and they give ω_q/2π ≈ 5 GHz as a typical design frequency. The Schrödinger equation then involves a 2 × 2 matrix."),
+        diagram("energy-levels", "An energy ladder with the lowest two levels, E0 and E1, chosen as the qubit states |0⟩ and |1⟩ and the higher levels left unused. The transition frequency is f₀₁ = (E1 − E0)/h, and the spacing shrinks further up the ladder, so a pulse at f₀₁ does not drive E1 to E2."),
+      ],
+    },
+    {
+      id: "stationary",
+      heading: "Separation of variables and stationary states",
+      blocks: [
+        p("When V does not depend on time, the equation can be split into a spatial problem and a trivial time problem. Guess a product Ψ(x, t) = ψ(x)·f(t), substitute it, and divide both sides by ψ(x)·f(t). The left side becomes iħ f′(t)/f(t), which depends only on t. The right side becomes (Ĥψ)(x)/ψ(x), which depends only on x. A function of t alone can equal a function of x alone for every x and t only if both are the same constant. Call that constant E."),
+        math([
+          "iħ f′(t)/f(t) = (Ĥψ)(x)/ψ(x) = E",
+          "time part:   f(t) = e^(−iEt/ħ)",
+          "space part:  Ĥψ = E ψ,   i.e.  −(ħ²/2m) ψ″ + V(x) ψ = E ψ",
+          "stationary state:   Ψ(x, t) = ψ(x) · e^(−iEt/ħ)",
+        ], "Separation of variables. The space part is the time-independent Schrödinger equation, an eigenvalue problem for Ĥ."),
+        p("The space part is the time-independent Schrödinger equation, and it is exactly the eigenvalue problem Ĥψ = Eψ. Its solutions are called stationary states, and the name is earned: the probability density |Ψ(x, t)|² = |ψ(x)|²·|e^(−iEt/ħ)|² = |ψ(x)|² does not change at all, because the time factor has modulus 1. The MIT 8.04 lecture notes by Barton Zwiebach make the same point in a slightly stronger form: the expectation value of any time-independent operator is constant in a stationary state, because the phase e^(−iEt/ħ) from Ψ and its conjugate from Ψ* cancel inside the integral."),
+        p("Why must E be real? The same notes give a short argument. If E had an imaginary part, the time factor would have modulus e^(Im(E)·t/ħ), so the total probability ∫|Ψ|²dx would grow or shrink as e^(2·Im(E)·t/ħ). Probability must stay equal to 1 at all times, so Im(E) = 0. Hermiticity of Ĥ gives the same conclusion from the algebra side."),
+        diagram("phase-circle", "The unit circle with the phase factors 1, i, −1 and −i marked at φ = 0, π/2, π and 3π/2. A stationary state’s time factor e^(−iEt/ħ) travels around this circle at angular rate E/ħ (clockwise for positive E), always with modulus 1, so it never changes a probability."),
+        example(
+          "How fast does a stationary phase turn?",
+          "For E = 1 eV = 1.602176634 × 10⁻¹⁹ J, the angular rate is E/ħ = 1.5193 × 10¹⁵ rad/s.",
+          "One full turn takes 2πħ/E = h/E. With NIST’s Planck constant in eV/Hz, 4.135667696 × 10⁻¹⁵ eV s, the period for 1 eV is 4.1357 fs.",
+          "For a qubit level splitting of h × 5 GHz, the energy is 2.0678 × 10⁻⁵ eV (20.68 µeV) and the relative phase turns once every 0.2 ns.",
+          "Neither phase is visible on its own; only phase differences between components can be measured. QuantumAtlas calculation.",
+        ),
+        callout("The zero of energy is a convention", "Add a constant c to V everywhere. Every eigenvalue shifts to E + c, and every stationary state picks up an extra factor e^(−ict/ħ), the same for all of them. That is a global phase, which no measurement can detect. So only energy differences have physical consequences, which is why a qubit Hamiltonian can be written symmetrically as ±ħω/2 instead of 0 and ħω."),
+      ],
+    },
+    {
+      id: "superposition",
+      heading: "Linearity: superpositions and beating phases",
+      blocks: [
+        p("Because the equation is linear, any combination of stationary states is also a solution, with each component keeping its own phase. If ψ₁ and ψ₂ have energies E₁ and E₂, then Ψ(x, t) = c₁ψ₁(x)e^(−iE₁t/ħ) + c₂ψ₂(x)e^(−iE₂t/ħ) solves the equation for any constants c₁ and c₂. Since the stationary states form a complete set, solving the time-independent problem once solves the time-dependent problem for every starting state."),
+        math([
+          "Ψ(x, 0) = Σₙ cₙ ψₙ(x)   with   cₙ = ∫ ψₙ*(x) Ψ(x, 0) dx",
+          "Ψ(x, t) = Σₙ cₙ ψₙ(x) e^(−iEₙt/ħ)",
+          "|Ψ|² = |c₁ψ₁|² + |c₂ψ₂|² + 2·Re[c₁*c₂ ψ₁*ψ₂ e^(−i(E₂ − E₁)t/ħ)]",
+        ], "Expanding in stationary states. For two components, the cross term oscillates at ω₂₁ = (E₂ − E₁)/ħ."),
+        p("The probability density of a superposition is not constant. Its first two terms are fixed, but the cross term carries the phase difference, which rotates at the angular frequency ω₂₁ = (E₂ − E₁)/ħ. What you can observe moving is set by energy gaps, never by absolute energies; the MIT 8.04 notes likewise point out that expectation values depend on time only through such cross terms."),
+        example(
+          "A qubit superposition that beats at 5 GHz",
+          "Take a two-level system with energies +ħω/2 and −ħω/2 and ω/2π = 5 GHz, the typical design value quoted by Krantz and colleagues. Start in (|0⟩ + |1⟩)/√2.",
+          "After a time t the state is (e^(−iωt/2)|0⟩ + e^(iωt/2)|1⟩)/√2. The populations of |0⟩ and |1⟩ stay at 0.5 each, because each component only gains a phase.",
+          "The relative phase is ωt. The expectation of the Pauli X operator is ⟨X⟩ = cos(ωt), and the probability of the outcome + in a measurement of X is cos²(ωt/2).",
+          "At t = 0.05 ns, ωt = π/2 and P(+) = 0.5. At 0.1 ns, ωt = π and P(+) = 0. At 0.2 ns, a full turn, P(+) = 1 again. NumPy evolution of the two phases gives exactly these values. QuantumAtlas calculation.",
+        ),
+        p("The same energy sets a temperature scale. The gap h × 5 GHz divided by Boltzmann’s constant (exactly 1.380649 × 10⁻²³ J/K in the SI) is 0.240 K, or 240 mK. Krantz and colleagues mention qubits operated near 20 mK, more than ten times colder than the gap, which is why such a qubit sits overwhelmingly in its lower level before a computation starts."),
+      ],
+    },
+    {
+      id: "unitary",
+      heading: "The time-evolution operator and why probability is conserved",
+      blocks: [
+        p("For a time-independent Hamiltonian, the formal solution of iħ ∂Ψ/∂t = ĤΨ is Ψ(t) = U(t)Ψ(0) with U(t) = e^(−iĤt/ħ). In the eigenbasis of Ĥ this is the expansion of the previous section written as one operator: U multiplies each stationary component by its own phase e^(−iEₙt/ħ). On a computer, where Ĥ is a matrix, U is computed by diagonalising Ĥ = VDV† and forming V·diag(e^(−iEₙt/ħ))·V†."),
+        math([
+          "U(t) = e^(−iĤt/ħ) = Σₙ e^(−iEₙt/ħ) |ψₙ⟩⟨ψₙ|",
+          "U†U = e^(+iĤt/ħ) e^(−iĤt/ħ) = I      (needs Ĥ = Ĥ†)",
+          "U(t₁ + t₂) = U(t₂) U(t₁),    U(−t) = U(t)†",
+          "d/dt ⟨Ψ|Ψ⟩ = (1/iħ) [⟨Ψ|ĤΨ⟩ − ⟨ĤΨ|Ψ⟩] = 0",
+        ], "Unitarity follows from Hermiticity, and the total probability is constant. The last line is the conservation law in derivative form."),
+        p("The last line is the argument the MIT 8.04 notes call conservation of probability: differentiating the norm with the Schrödinger equation leaves the condition ∫(ĤΨ)*Ψ dx = ∫Ψ*(ĤΨ) dx, which is exactly the statement that Ĥ is Hermitian. The same notes derive the local version, a continuity equation ∂ρ/∂t + ∂J/∂x = 0 with probability density ρ = |Ψ|² and current J = (ħ/m)·Im(Ψ* ∂Ψ/∂x): probability can flow from place to place, but it cannot appear or vanish."),
+        p("This is why quantum gates are unitary matrices: a gate is U(t) for some Hamiltonian applied for some time, so it inherits U†U = I, and applying U† retraces the evolution. A measurement cannot be written this way, which is why it is a separate rule."),
+        h3("What goes wrong if you step naively"),
+        p("Numerical solvers advance Ψ by small steps Δt. The most obvious step, forward Euler, replaces the derivative by a difference: Ψ(t + Δt) ≈ (I − iĤΔt/ħ)Ψ(t). That matrix is not unitary. Its product with its adjoint is I + Ĥ²Δt²/ħ², whose eigenvalues 1 + (EₙΔt/ħ)² all exceed 1, so every step inflates the norm. The Crank–Nicolson step averages the right side between the start and end of the step, giving (I + iĤΔt/2ħ)Ψ(t + Δt) = (I − iĤΔt/2ħ)Ψ(t). Its matrix is a Cayley transform of Ĥ, and each eigenvalue (1 − iλ/2)/(1 + iλ/2), with λ = EₙΔt/ħ, has modulus exactly 1."),
+        math(["import numpy as np", "# Units hbar = m = 1: a box of length 20 on 200 grid points, with a bump inside", "N, L = 200, 20.0", "dx = L / (N + 1)", "x = -L / 2 + dx * np.arange(1, N + 1)", "V = 2.0 * np.exp(-x**2)                       # a smooth bump, illustrative", "T = (np.diag(np.full(N, 1.0)) - 0.5 * np.diag(np.ones(N - 1), 1)", "     - 0.5 * np.diag(np.ones(N - 1), -1)) / dx**2", "H = T + np.diag(V)                             # -(1/2) d2/dx2 + V", "E, vecs = np.linalg.eigh(H)", "psi0 = np.exp(-(x + 4)**2 + 2j * x); psi0 /= np.linalg.norm(psi0)", "", "dt = 0.01", "U_exact = vecs @ np.diag(np.exp(-1j * E * dt)) @ vecs.conj().T", "I = np.eye(N)", "U_euler = I - 1j * H * dt", "U_cn = np.linalg.solve(I + 0.5j * H * dt, I - 0.5j * H * dt)", "for name, U in [('exact', U_exact), ('Euler', U_euler), ('Crank-Nicolson', U_cn)]:", "    psi, norms = psi0.copy(), []", "    for n in range(1, 101):", "        psi = U @ psi", "        if n in (1, 10, 50, 100):", "            norms.append(f'{np.linalg.norm(psi):.6g}')", "    dev = np.linalg.norm(U.conj().T @ U - I, 2)", "    print(f'{name:15s} norms after 1/10/50/100 steps: {norms}  ||U^dag U - I|| = {dev:.2e}')", "print('largest eigenvalue of H:', round(E[-1], 2))"], "Run on 22 December 2026 with NumPy 2.5.3. A grid version of a particle in a box of length 20 with a smooth bump inside, in units ħ = m = 1; the starting state is a Gaussian moving to the right."),
+        math(["exact           norms after 1/10/50/100 steps: ['1', '1', '1', '1']  ||U^dag U - I|| = 7.55e-15", "Euler           norms after 1/10/50/100 steps: ['1.00053', '1.00536', '12.1065', '4.19713e+18']  ||U^dag U - I|| = 4.13e+00", "Crank-Nicolson  norms after 1/10/50/100 steps: ['1', '1', '1', '1']  ||U^dag U - I|| = 7.59e-16", "largest eigenvalue of H: 203.19"], "Output of the listing above, quoted exactly."),
+        p("The exact propagator and Crank–Nicolson both keep the norm at 1 to ten decimal places, and both satisfy U†U = I to rounding error. Forward Euler gains half a part in a thousand per step at first, then blows up: by step 100 the norm is 4.2 × 10¹⁸. The culprit is the top of the spectrum. The grid Hamiltonian’s largest eigenvalue is 203.19, so for that component λ = 2.032 and each Euler step multiplies its size by √(1 + 2.032²) = 2.265; the starting Gaussian has a tiny weight there, but 2.265¹⁰⁰ overwhelms it. The printed deviation 4.13 is λ² = 2.032² for that top component."),
+        example(
+          "Unitary is not the same as accurate",
+          "Crank–Nicolson keeps the norm exactly, but it does not get every phase right. A component with λ = EΔt/ħ is rotated by 2·arctan(λ/2) per step instead of λ.",
+          "For the top grid mode, λ = 2.032 but Crank–Nicolson rotates it by 1.587 radians. For low-energy components the two agree closely.",
+          "The starting state has mean energy ⟨Ĥ⟩ = 2.482, so λ ≈ 0.025 for its bulk, and after 100 steps |⟨exact|CN⟩|² = 0.999998. The exact evolution keeps ⟨Ĥ⟩ at 2.48237 throughout. QuantumAtlas calculation.",
+        ),
+      ],
+    },
+    {
+      id: "free-particle",
+      heading: "The free particle: plane waves and wavepackets",
+      blocks: [
+        p("With V = 0 the stationary states are plane waves ψ_k(x) = e^(ikx), with energy E = ħ²k²/2m, as the units check in the first section showed. A plane wave has definite momentum p = ħk but |ψ_k|² = 1 everywhere, so it cannot be normalised; a localised particle is a superposition of many plane waves, a wavepacket."),
+        p("The relation ω(k) = ħk²/2m between frequency and wavenumber is called the dispersion relation, and its curvature is what makes free packets spread. Each plane wave crest moves at the phase velocity ω/k = ħk/2m, but a packet built from wavenumbers near k₀ moves at the group velocity dω/dk = ħk₀/m = p/m, twice as fast and equal to the classical velocity. Because the group velocity depends on k, the faster components of a packet run ahead of the slower ones and the packet widens."),
+        table(
+          ["Electron with", "k (m⁻¹)", "Energy", "Group velocity p/m", "Phase velocity ω/k"],
+          [
+            ["λ = 1 nm", "6.283 × 10⁹", "1.504 eV", "7.274 × 10⁵ m/s", "3.637 × 10⁵ m/s"],
+            ["E = 1 eV", "5.123 × 10⁹", "1 eV (λ = 1.226 nm)", "5.931 × 10⁵ m/s", "2.965 × 10⁵ m/s"],
+            ["k = 5 nm⁻¹", "5.000 × 10⁹", "0.953 eV", "5.788 × 10⁵ m/s", "2.894 × 10⁵ m/s"],
+          ],
+          "Free-electron plane waves with CODATA 2022 ħ and mₑ. The phase velocity is always half the group velocity for a free non-relativistic particle. QuantumAtlas calculation."
+        ),
+        h3("Deriving the spreading law"),
+        p("Start with a Gaussian packet of position spread σ₀ and mean wavenumber k₀: Ψ(x, 0) = (2πσ₀²)^(−1/4)·exp(−x²/4σ₀² + ik₀x). Its probability density is a normal distribution with standard deviation σ₀. Its Fourier transform is also Gaussian, proportional to exp(−σ₀²(k − k₀)²), so the momentum spread is σ_p = ħ/(2σ₀) and the product σ₀σ_p = ħ/2 is the smallest the uncertainty principle allows."),
+        p("Each plane-wave component gains its own phase e^(−iħk²t/2m). The Gaussian integral over k returns a Gaussian with a complex width: 4σ₀² becomes 4σ₀²(1 + it/τ), with τ = 2mσ₀²/ħ, and the centre moves to v_g·t. The density depends only on Re[1/(1 + it/τ)] = 1/(1 + t²/τ²)."),
+        math([
+          "|Ψ(x, t)|² ∝ exp(−(x − v_g t)² / 2σ(t)²),    v_g = ħk₀/m",
+          "σ(t) = σ₀ √(1 + (t/τ)²) = σ₀ √(1 + (ħt/2mσ₀²)²),    τ = 2mσ₀²/ħ",
+          "σ(t)² = σ₀² + (σ_v t)²,    σ_v = σ_p/m = ħ/(2mσ₀)",
+          "width doubles when 1 + (t/τ)² = 4,  i.e.  t₂ = √3 τ",
+        ], "The free Gaussian spreading law. The third line reads it physically: the initial width plus the spread of velocities times time, added in quadrature."),
+        p("The MIT 8.04 notes set up the same Gaussian and define the same shape-change time τ ≡ 2ma²/ħ, where their a equals σ₀ here, leaving a(t) as an exercise that the lines above complete. At long times the width grows like σ_v·t, the spread of velocities present from the start; the momentum distribution itself never changes."),
+        example(
+          "An electron that starts 1 nm wide",
+          "τ = 2mₑσ₀²/ħ = 2 × 9.1094 × 10⁻³¹ × (10⁻⁹)² / 1.0546 × 10⁻³⁴ = 1.7276 × 10⁻¹⁴ s, or 17.28 fs.",
+          "The width doubles at t₂ = √3 × 17.28 fs = 29.92 fs. After 100 fs it is 5.874 nm; after 1 ps, 57.89 nm.",
+          "The velocity spread is σ_v = ħ/(2mₑσ₀) = 5.79 × 10⁴ m/s, so at 1 ps the formula is already close to σ_v·t = 57.88 nm.",
+          "With k₀ = 5 nm⁻¹ the packet’s centre moves at 5.788 × 10⁵ m/s, so it travels 17.32 nm while its width doubles. QuantumAtlas calculation.",
+        ),
+      ],
+    },
+    {
+      id: "split-step",
+      heading: "Checking the spreading law with a split-step FFT run",
+      blocks: [
+        p("The split-step Fourier method is a standard way to integrate the time-dependent equation on a grid. Y. D. Chong’s computational physics notes describe it for a Hamiltonian with kinetic and potential parts that do not commute: each time step applies half a kinetic step, done in wavenumber space where the kinetic operator is diagonal, then a full potential step in position space, then another half kinetic step. The notes state that this symmetric ordering reduces the error per step to third order in the step size, and that the Fourier transforms make each step cost O(N log N). Dion, Hashemloo and Rahali’s program for wave-packet dynamics uses the split-operator method in one, two or three dimensions. For a free particle the potential step is absent and the kinetic step is exact, so the run below tests the grid, not the splitting."),
+        math(["import numpy as np", "hbar = 1.054571817e-34            # J s, CODATA 2022 (exact)", "m = 9.1093837139e-31              # kg, electron mass, CODATA 2022", "s0, k0 = 1e-9, 5e9                # initial width 1 nm, mean wavenumber 5 per nm", "N, L = 4096, 400e-9", "x = (np.arange(N) - N // 2) * (L / N)", "k = 2 * np.pi * np.fft.fftfreq(N, d=L / N)", "psi = np.exp(-x**2 / (4 * s0**2) + 1j * k0 * x)", "psi /= np.sqrt(np.sum(abs(psi)**2) * (L / N))", "dt = 1e-17                        # 0.01 fs per step", "kick = np.exp(-1j * hbar * k**2 * dt / (2 * m))   # free particle: V = 0", "", "def stats(psi):", "    P = abs(psi)**2 * (L / N)", "    mean = np.sum(x * P)", "    return np.sum(P), mean, np.sqrt(np.sum((x - mean)**2 * P))", "", "tau = 2 * m * s0**2 / hbar", "t, out = 0.0, []", "for target in [0, 10, 20, 29.92, 50, 100]:      # femtoseconds", "    while t < target * 1e-15 - dt / 2:", "        psi = np.fft.ifft(kick * np.fft.fft(psi)); t += dt", "    norm, mean, s = stats(psi)", "    exact = s0 * np.sqrt(1 + (t / tau)**2)", "    out.append((t * 1e15, norm, mean * 1e9, s * 1e9, exact * 1e9))", "print(f'tau = {tau*1e15:.3f} fs, doubling time = {np.sqrt(3)*tau*1e15:.3f} fs')", "for r in out:", "    print('t = %6.2f fs  norm = %.12f  <x> = %6.3f nm  sigma = %.5f nm  formula = %.5f nm' % r)"], "Run on 22 December 2026 with NumPy 2.5.3: a free electron, σ₀ = 1 nm, k₀ = 5 nm⁻¹, on a 400 nm grid of 4,096 points with 0.01 fs steps."),
+        math(["tau = 17.276 fs, doubling time = 29.923 fs", "t =   0.00 fs  norm = 1.000000000000  <x> = -0.000 nm  sigma = 1.00000 nm  formula = 1.00000 nm", "t =  10.00 fs  norm = 1.000000000000  <x> =  5.788 nm  sigma = 1.15545 nm  formula = 1.15545 nm", "t =  20.00 fs  norm = 1.000000000000  <x> = 11.577 nm  sigma = 1.52978 nm  formula = 1.52978 nm", "t =  29.92 fs  norm = 1.000000000000  <x> = 17.319 nm  sigma = 1.99986 nm  formula = 1.99986 nm", "t =  50.00 fs  norm = 1.000000000000  <x> = 28.942 nm  sigma = 3.06208 nm  formula = 3.06208 nm", "t = 100.00 fs  norm = 1.000000000001  <x> = 57.884 nm  sigma = 5.87413 nm  formula = 5.87413 nm"], "Output of the listing above, quoted exactly. The 29.92 fs row is just short of √3τ = 29.923 fs, so the width there is just under 2 nm."),
+        p("The simulated width matches the formula to all five printed decimals, the norm stays at 1 to within 10⁻¹², and the centre moves at the group velocity, 5.788 × 10⁵ m/s. Each step multiplies by the unit-modulus factor e^(−iħk²Δt/2m) between two Fourier transforms, so the propagator is unitary by construction."),
+        p("The doubling time grows with mass and with the square of the initial width, which is why spreading is invisible for heavy or wide objects."),
+        table(
+          ["Particle and initial width σ₀", "τ = 2mσ₀²/ħ", "Doubling time √3 τ"],
+          [
+            ["Electron, 0.1 nm (atom-sized)", "1.73 × 10⁻¹⁶ s", "0.30 fs"],
+            ["Electron, 1 nm", "1.73 × 10⁻¹⁴ s", "29.9 fs"],
+            ["Electron, 1 µm", "1.73 × 10⁻⁸ s", "29.9 ns"],
+            ["Proton, 1 nm", "3.17 × 10⁻¹¹ s", "54.9 ps"],
+            ["1 µg grain, 1 µm (illustration)", "1.90 × 10¹³ s", "about 1.04 million years"],
+          ],
+          "Free-particle doubling times from CODATA 2022 masses; the 1 µg grain is an illustrative mass chosen for this page. The proton row is 1,836 times the electron row, the mass ratio. QuantumAtlas calculation."
+        ),
+        callout("Spreading is not loss of the particle", "A spreading packet loses no probability; what grows is the range of positions consistent with the momenta present from the start. The MIT 8.04 notes give a rough estimate of the same scale: an electron localised to 10⁻¹⁰ m stays localised for only about 10⁻¹⁶ s, while one localised to 10⁻² m stays so for about a second."),
+      ],
+    },
+    {
+      id: "numerical-recipe",
+      heading: "A recipe for stationary states: finite differences and diagonalisation",
+      blocks: [
+        p("Most potentials have no closed-form solution, but the time-independent equation is easy to solve numerically. Put the wavefunction on grid points xⱼ spaced Δx apart and replace the second derivative by (ψⱼ₊₁ − 2ψⱼ + ψⱼ₋₁)/Δx². The operator Ĥ becomes a tridiagonal matrix: 1/Δx² + V(xⱼ) on the diagonal and −1/(2Δx²) beside it, in units ħ = m = 1. Setting ψ = 0 beyond the last grid points imposes hard walls. A Hermitian eigensolver returns energies and states at once."),
+        p("A good test needs an exact answer that later lessons do not use. The ‘quantum bouncer’ fits: a particle above a hard floor at x = 0 in a uniform force, V = Fx. Its exact energies are set by the zeros aₙ of the Airy function Ai, Eₙ = −aₙ/2^(1/3) in units ħ = m = F = 1, which SciPy can supply."),
+        math(["import numpy as np, scipy", "from scipy.special import ai_zeros", "# Dimensionless quantum bouncer: -(1/2) psi'' + x psi = E psi for x > 0, psi(0) = 0", "# Exact energies: E_n = -a_n / 2**(1/3), where a_n are zeros of the Airy function Ai", "exact = -ai_zeros(5)[0] / 2**(1 / 3)", "for N in [100, 200, 400, 800]:", "    Lmax = 12.0                                  # wall far beyond the 5th state", "    dx = Lmax / (N + 1)", "    x = dx * np.arange(1, N + 1)", "    main = 1.0 / dx**2 + x                       # kinetic diagonal + potential", "    off = -0.5 / dx**2 * np.ones(N - 1)", "    H = np.diag(main) + np.diag(off, 1) + np.diag(off, -1)", "    E = np.linalg.eigvalsh(H)[:5]", "    print(N, np.round(E, 5), 'max error', f'{np.max(abs(E - exact)):.2e}')", "print('exact', np.round(exact, 5), 'SciPy', scipy.__version__)"], "Run on 22 December 2026 with NumPy 2.5.3 and SciPy 1.18.1 (scipy.special.ai_zeros supplies the exact values)."),
+        math(["100 [1.85414 3.23964 4.37259 5.37287 6.28641] max error 1.88e-02", "200 [1.85535 3.24336 4.37939 5.38316 6.30053] max error 4.73e-03", "400 [1.85565 3.24429 4.3811  5.38575 6.30408] max error 1.19e-03", "800 [1.85573 3.24453 4.38153 5.3864  6.30497] max error 2.97e-04", "exact [1.85576 3.24461 4.38167 5.38661 6.30526] SciPy 1.18.1"], "Output of the listing above, quoted exactly: the five lowest energies for 100 to 800 grid points, then the exact values."),
+        p("Each doubling of the number of points cuts the worst error by a factor of 3.97, 3.97 and then 4.0, the signature of the 3-point formula’s error, which shrinks as Δx². The next doubling, to 1,600 points, should therefore give about 2.97 × 10⁻⁴/4 = 7.4 × 10⁻⁵, and running it gives 7.45 × 10⁻⁵. The same loop with V = 0 or V = x²/2 reproduces the box and oscillator rows of the Hamiltonian table."),
+        example(
+          "Putting units back: an electron above a wall in a 1 MV/m field",
+          "The force is F = eE = 1.602 × 10⁻¹³ N. The natural length is (ħ²/mₑF)^(1/3) = 4.24 nm and the natural energy is (ħ²F²/mₑ)^(1/3) = 4.24 meV. Illustrative field chosen for this page.",
+          "The ground state is E₁ = 1.85576 × 4.24 meV = 7.87 meV, and the classical turning point E₁/F sits 7.87 nm above the wall.",
+          "The recipe works the same way for any V(x) once units are chosen. QuantumAtlas calculation.",
+        ),
+      ],
+    },
+    {
+      id: "qubit",
+      heading: "The qubit Hamiltonian: precession",
+      blocks: [
+        p("For a qubit the Schrödinger equation is a pair of coupled ordinary differential equations for two complex amplitudes. With H = (ħω/2)σz, the matrix is diagonal, so |0⟩ and |1⟩ are the stationary states with energies +ħω/2 and −ħω/2, and the solution is immediate."),
+        math([
+          "H = (ħω/2) σz = (ħω/2) [[1, 0], [0, −1]]",
+          "U(t) = e^(−iωtσz/2) = diag(e^(−iωt/2), e^(+iωt/2)) = RZ(ωt)",
+          "a|0⟩ + b|1⟩  →  a e^(−iωt/2)|0⟩ + b e^(iωt/2)|1⟩",
+        ], "Free evolution of a qubit is a z-rotation by the angle ωt. RZ is the Qiskit convention, diag(e^(−iθ/2), e^(iθ/2))."),
+        p("On the Bloch sphere this is precession: the state turns about the z axis at angular frequency ω while the populations of |0⟩ and |1⟩ stay fixed, the 5 GHz beat seen geometrically. Sign conventions differ between sources; writing H with the opposite sign, which makes |0⟩ the lower level, only reverses the direction of precession. Krantz and colleagues write the transmon Hamiltonian in the same ω_q σz/2 form."),
+        p("Control is usually described in a frame rotating at the drive frequency, where only the detuning Δ between qubit and drive frequencies remains. A wait of time t then appears as RZ(Δt), which the widget models with one RZ gate."),
+        circuit({
+          title: "Ramsey sequence: half-flip, precess, half-flip",
+          n: 1,
+          cols: [[g.RX(0, Math.PI / 2)], [g.RZ(0, Math.PI / 3)], [g.RX(0, Math.PI / 2)]],
+          shots: 1024,
+          predict: "RX(π/2) puts |0⟩ on the equator, RZ(φ) with φ = π/3 stands for free precession during a wait, and a second RX(π/2) converts the accumulated phase into population. The exact rule is P(1) = cos²(φ/2). What fraction of shots should read 1?",
+          explain: "About 75% read 1, since cos²(π/6) = 0.75; a Qiskit Statevector run of the same three gates gives 0.7500. With φ = 0 every shot would read 1, and with φ = π none would. On hardware the phase comes from real precession during a wait; here it is a single RZ gate in a noiseless simulator. QuantumAtlas simulation.",
+        }),
+      ],
+    },
+    {
+      id: "rabi",
+      heading: "Driving the qubit: Rabi oscillations become RX gates",
+      blocks: [
+        p("To flip a qubit, add an oscillating transverse field. The Qiskit Dynamics tutorial on Rabi oscillations uses H = ½·2πν_z·Z + 2πν_x·cos(2πν_d t)·X, with ħ = 1, ν_z = 10, ν_x = 1 and a drive frequency ν_d = 9.98 just below resonance, in the tutorial’s own units. In the frame rotating at the drive frequency, half of the cosine becomes a constant and half oscillates at about 2ν_d; dropping the fast half, the rotating-wave approximation, leaves a time-independent Hamiltonian."),
+        math([
+          "H_rot ≈ (ħ/2)(Δ σz + Ω σx),    Δ = ω_q − ω_d,   Ω = drive amplitude",
+          "on resonance (Δ = 0):   U(t) = e^(−iΩtσx/2) = RX(Ωt),   P(1) = sin²(Ωt/2)",
+          "detuned:   P(1) = (Ω²/Ω_eff²) · sin²(Ω_eff t/2),   Ω_eff = √(Ω² + Δ²)",
+        ], "The Rabi formulas. The sign of the Δ term depends on the choice of frame and does not affect P(1)."),
+        p("On resonance the drive generates exactly the RX gate: the IBM Quantum documentation for Qiskit’s GRX gate defines it as exp(−i·Σ Xᵢ·θ/2), which for one qubit reduces to RX(θ), and Krantz and colleagues write the same RX(θ) = e^(−iθσx/2). The rotation angle is the pulse area θ = Ωt. With an illustrative Rabi frequency Ω/2π = 25 MHz, a π pulse (an X gate) takes 20 ns and a π/2 pulse 10 ns. The listing integrates the full time-dependent Hamiltonian in small steps, each an exact 2 × 2 exponential at the step’s midpoint, and compares it with the rotating-wave formula, with Ω = 2πν_x and Δ = 2π(ν_z − ν_d)."),
+        math(["import numpy as np", "X = np.array([[0, 1], [1, 0]], complex); Z = np.diag([1.0, -1.0]).astype(complex)", "nu_z, nu_x, nu_d = 10.0, 1.0, 9.98            # parameters of the Qiskit Dynamics tutorial", "def H(t):                                      # hbar = 1, time in tutorial units", "    return 0.5 * 2 * np.pi * nu_z * Z + 2 * np.pi * nu_x * np.cos(2 * np.pi * nu_d * t) * X", "def step(Hm, dt):                              # exact exp(-i Hm dt) for a 2x2 Hermitian Hm", "    w, v = np.linalg.eigh(Hm)", "    return v @ np.diag(np.exp(-1j * w * dt)) @ v.conj().T", "dt, psi, t = 1e-5, np.array([1, 0], complex), 0.0", "for target in [0.125, 0.25, 0.5]:", "    while t < target - dt / 2:", "        psi = step(H(t + dt / 2), dt) @ psi; t += dt", "    Om, Dl = 2 * np.pi * nu_x, 2 * np.pi * (nu_z - nu_d)", "    W = np.hypot(Om, Dl)", "    rwa = (Om / W)**2 * np.sin(W * t / 2)**2", "    print(f't = {t:.3f}  P(1) full = {abs(psi[1])**2:.4f}  rotating-wave formula = {rwa:.4f}')"], "Run on 22 December 2026 with NumPy 2.5.3. Parameters are those of the Qiskit Dynamics Rabi tutorial; a step ten times larger, 10⁻⁴, changes P(1) at t = 0.5 only in the eighth decimal."),
+        math(["t = 0.125  P(1) full = 0.1490  rotating-wave formula = 0.1464", "t = 0.250  P(1) full = 0.4987  rotating-wave formula = 0.5000", "t = 0.500  P(1) full = 1.0000  rotating-wave formula = 0.9996"], "Output of the listing above, quoted exactly."),
+        p("At t = 0.5 the qubit is in |1⟩ with probability 0.99997: the tutorial’s description, ‘almost exactly a π-rotation of the qubit Bloch vector about the x axis’, is reproduced. The rotating-wave formula agrees to within 0.003 at every time shown. The small gaps come from the dropped fast terms, whose relative size is set by ν_x/ν_z = 0.1 here. For the illustrative 25 MHz Rabi frequency on a 5 GHz qubit the ratio would be 0.005, and the dropped terms correspondingly smaller."),
+        table(
+          ["Detuning Δ/Ω", "Ω_eff/Ω", "Largest P(1)", "Reading"],
+          [
+            ["0", "1", "1", "Full flips: an ideal RX gate"],
+            ["0.02 (tutorial)", "1.0002", "0.9996", "Essentially resonant"],
+            ["0.5", "1.118", "0.800", "Faster but incomplete oscillations"],
+            ["1", "1.414", "0.500", "Never more than half flipped"],
+            ["3", "3.162", "0.100", "Drive mostly ineffective"],
+          ],
+          "Detuned Rabi oscillations from P(1)max = Ω²/(Ω² + Δ²). This is why the drive must be tuned to the qubit frequency, and why spacing that shrinks up the energy ladder keeps the drive away from E1 → E2. QuantumAtlas calculation."
+        ),
+        circuit({
+          title: "A Rabi pulse of area 2π/3",
+          n: 1,
+          cols: [[g.RX(0, (2 * Math.PI) / 3)]],
+          shots: 1024,
+          predict: "A resonant pulse of area θ = Ωt acts as RX(θ), and P(1) = sin²(θ/2). For θ = 2π/3, what fraction of shots should read 1?",
+          explain: "About 75% read 1, since sin²(π/3) = 0.75 exactly; a Qiskit Statevector run gives 0.7500. On hardware the angle would be set by the pulse’s amplitude and duration. QuantumAtlas simulation.",
+        }),
+        circuit({
+          title: "Time-slicing a π pulse: four RX(π/4) steps",
+          n: 1,
+          cols: [[g.RX(0, Math.PI / 4)], [g.RX(0, Math.PI / 4)], [g.RX(0, Math.PI / 4)], [g.RX(0, Math.PI / 4)]],
+          shots: 1024,
+          predict: "Because the rotating-frame Hamiltonian is constant, U(t₁ + t₂) = U(t₂)U(t₁) and four quarter-pulses equal one full π pulse. After each slice P(1) would be 0.146, 0.5, 0.854 and then what?",
+          explain: "Every shot reads 1: the four slices compose to RX(π), which maps |0⟩ to |1⟩ up to a phase. This is the same composition rule the split-step and Rabi listings use when they advance time in small exact steps. QuantumAtlas simulation.",
+        }),
+      ],
+    },
+    {
+      id: "practice",
+      heading: "Practice problems",
+      blocks: [
+        p("Each answer is worked in full. Constants are the CODATA 2022 values used throughout; every number was recomputed in NumPy."),
+        check(
+          ["An electron plane wave has λ = 0.5 nm. What is its kinetic energy?", "E = ħ²k²/2m with k = 2π/λ, so E scales as 1/λ². Halving λ from 1 nm (1.5041 eV) multiplies E by 4: E = 6.016 eV."],
+          ["What is the period of the phase factor e^(−iEt/ħ) for E = 2 eV?", "T = h/E = 4.135667696 × 10⁻¹⁵ eV s / 2 eV = 2.068 × 10⁻¹⁵ s, about 2.07 fs. No measurement on a single stationary state can see it."],
+          ["Show that adding a constant V₀ to the potential does not change any probability.", "Every eigenvalue shifts to Eₙ + V₀ with the same eigenfunctions, so Ψ(t) = Σ cₙψₙe^(−i(Eₙ + V₀)t/ħ) = e^(−iV₀t/ħ)·[original Ψ(t)]. A global phase cancels in |Ψ|² and in every expectation value."],
+          ["Why does forward Euler fail for the Schrödinger equation while Crank–Nicolson does not?", "Euler’s step matrix I − iĤΔt/ħ satisfies U†U = I + Ĥ²Δt²/ħ², so each eigencomponent grows by √(1 + (EΔt/ħ)²) per step. Crank–Nicolson’s (I + iĤΔt/2ħ)⁻¹(I − iĤΔt/2ħ) has eigenvalues of modulus exactly 1. For EΔt/ħ = 0.1, Euler grows a component by 1.00499 per step and by 1.645 after 100 steps."],
+          ["An electron packet starts with σ₀ = 2 nm. When has its width doubled?", "τ = 2mσ₀²/ħ scales as σ₀², so τ = 4 × 17.276 fs = 69.10 fs and t₂ = √3τ = 119.7 fs."],
+          ["Estimate the width of the σ₀ = 1 nm electron packet after 1 ps without the full formula.", "At t ≫ τ the width is about σ_v·t with σ_v = ħ/(2mₑσ₀) = 5.788 × 10⁴ m/s, giving 57.88 nm. The exact formula gives 57.89 nm."],
+          ["The bouncer’s worst error is 2.97 × 10⁻⁴ with 800 points. Predict it for 1,600 points.", "The 3-point second derivative has error proportional to Δx², so doubling the points divides the error by about 4: 7.4 × 10⁻⁵. The run gave 7.45 × 10⁻⁵."],
+          ["A qubit has Ω/2π = 10 MHz on resonance. How long is a π pulse, and what gate is it?", "θ = Ωt = π gives t = π/(2π × 10⁷ s⁻¹) = 50 ns. U = RX(π) = −iX, which is the X gate up to a global phase."],
+          ["The drive is detuned by Δ = Ω. What is the largest P(1), and when is it first reached with Ω/2π = 25 MHz?", "P(1)max = Ω²/(Ω² + Δ²) = 0.5. It is reached when Ω_eff t = π with Ω_eff = √2Ω, so t = π/(√2 × 2π × 25 × 10⁶ s⁻¹) = 14.1 ns."],
+          ["In a Ramsey sequence the detuning is Δ/2π = 1 MHz and the wait is 250 ns. What is P(1)?", "The accumulated phase is φ = Δt = 2π × 10⁶ × 250 × 10⁻⁹ = π/2. With the sequence RX(π/2), RZ(φ), RX(π/2), P(1) = cos²(φ/2) = cos²(π/4) = 0.5."],
+        ),
+      ],
+    },
+  ],
+  refs: [
+    { title: "An Undulatory Theory of the Mechanics of Atoms and Molecules", url: "https://www.ub.edu/hcub/hfq/sites/default/files/Schrödinger_1926_eng.pdf", publisher: "E. Schrödinger, The Physical Review 28(6), 1049–1070 (December 1926); scan hosted by Història de la Física Quàntica, Universitat de Barcelona", note: "Opened 22 December 2026 (full scanned text). Checked: title, journal, volume 28, number 6, December 1926, pages 1049–1070, dated Zurich, 3 September 1926; the time-independent equation (16) in the form Δψ + 8π²m(E − V)ψ/h² = 0; the assumed time factor exp(±2πiEt/h) in section 9; treatment of hydrogen, the oscillator with levels (n + ½)hν₀, the rotator and the Stark effect; the statement that relativity and magnetic fields are left out." },
+    { title: "Fundamental Physical Constants: Complete Listing (2022 CODATA adjustment)", url: "https://physics.nist.gov/cuu/Constants/Table/allascii.txt", publisher: "NIST Physical Measurement Laboratory, CODATA 2022", note: "Opened 22 December 2026. Checked the listed values: reduced Planck constant 1.054 571 817… × 10⁻³⁴ J s (exact); Planck constant 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ (exact); electron mass 9.109 383 7139 × 10⁻³¹ kg; proton mass 1.672 621 925 95 × 10⁻²⁷ kg; electron volt 1.602 176 634 × 10⁻¹⁹ J (exact); Rydberg constant times hc 13.605 693 122 990 eV; Planck constant in eV/Hz 4.135 667 696… × 10⁻¹⁵." },
+    { title: "Lecture Note 6: normalization, time evolution and probability current (8.04 Quantum Physics I, Spring 2016)", url: "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/d87c768c4e1181fde8d4366112169719_MIT8_04S16_LecNotes6.pdf", publisher: "B. Zwiebach, MIT OpenCourseWare", note: "Opened 22 December 2026 (PDF). Checked: the requirement dN/dt = 0, called conservation of probability; the condition ∫(ĤΨ)*Ψ dx = ∫Ψ*(ĤΨ) dx satisfied when Ĥ is Hermitian; the continuity equation ∂ρ/∂t + ∂J/∂x = 0 with J = (ħ/m)·Im(Ψ* ∂Ψ/∂x)." },
+    { title: "Lecture Note 7: wavepackets (8.04 Quantum Physics I, Spring 2016)", url: "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/6ca5bd79a2121967796f7c0b8f6f48c9_MIT8_04S16_LecNotes7.pdf", publisher: "B. Zwiebach, MIT OpenCourseWare", note: "Opened 22 December 2026 (PDF). Checked: the normalised Gaussian (2πa²)^(−1/4)·e^(−x²/4a²); the statement that |Ψ|² stays Gaussian with a time-dependent width a(t), left for the reader to compute; the shape-change time τ ≡ 2ma²/ħ; the estimates that an electron localised to 10⁻¹⁰ m stays localised for about 10⁻¹⁶ s and one localised to 10⁻² m for about 1 s." },
+    { title: "Lecture Note 10: stationary states and the time-independent Schrödinger equation (8.04 Quantum Physics I, Spring 2016)", url: "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/01b09433137651bedbbfe4f039b0c5be_MIT8_04S16_LecNotes10.pdf", publisher: "B. Zwiebach, MIT OpenCourseWare", note: "Opened 22 December 2026 (PDF). Checked: the separation Ψ = g(t)ψ(x) giving g = e^(−iEt/ħ); Ĥψ = Eψ as an eigenvalue equation; the argument that normalisation forces Im(E) = 0; constant expectation values of time-independent operators in a stationary state, with time dependence in superpositions coming from cross terms." },
+    { title: "The Split-Step Fourier Method (Computational Physics, section 11.3)", url: "https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Computational_Physics_(Chong)/11%3A_Discrete_Fourier_Transforms/11.03%3A_The_Split-Step_Fourier_Method", publisher: "Y. D. Chong, Nanyang Technological University, on LibreTexts (CC BY-SA 4.0)", note: "Opened 22 December 2026. Checked: the symmetric splitting exp(A + B) ≈ exp(A/2)exp(B)exp(A/2) into kinetic, potential, kinetic steps because the two parts do not commute; the kinetic step done with a DFT and phase factors, costing O(N log N); the potential step as a diagonal phase; the statement that the symmetric form reduces the error per step to third order." },
+    { title: "Program for quantum wave-packet dynamics with time-dependent potentials", url: "https://arxiv.org/abs/1306.3247", publisher: "C. M. Dion, A. Hashemloo, G. Rahali, arXiv:1306.3247, DOI 10.1016/j.cpc.2013.09.012", note: "Opened 22 December 2026 (abstract page only). Checked: a program that solves the time-dependent Schrödinger equation for a wave packet in a time-dependent potential on a one-, two- or three-dimensional grid using the split-operator method, on one processor or a distributed-memory parallel computer." },
+    { title: "A Quantum Engineer’s Guide to Superconducting Qubits", url: "https://www.arxiv.org/pdf/1904.06560", publisher: "P. Krantz, M. Kjaergaard, F. Yan, T. P. Orlando, S. Gustavsson, W. D. Oliver, arXiv:1904.06560, DOI 10.1063/1.5089550", note: "Opened 22 December 2026 (full-text PDF, read through section IV C; author list and DOI checked on the abstract page). Checked: the two-level approximation of the transmon with Hamiltonian ω_q σz/2 (Eq. 19); typical qubits designed at ω_q/2π ≈ 5 GHz and operated near 20 mK; the rotation RX(θ) = e^(−iθσx/2) = cos(θ/2)·1 − i sin(θ/2)·σx (Eq. 62), with the X gate as a π rotation about x." },
+    { title: "Simulating Rabi oscillations with noise and decoherence (Qiskit Dynamics 0.4 tutorial)", url: "https://qiskit-community.github.io/qiskit-dynamics/stable/0.4/tutorials/Rabi_oscillations.html", publisher: "Qiskit Dynamics documentation, qiskit-community", note: "Opened 22 December 2026. Checked: the Hamiltonian H = ½·2πν_z·Z + 2πν_x·cos(2πν_d t)·X with ν_z = 10, ν_x = 1, ν_d = 9.98 and a closed-system run to t = 0.5/ν_x; the description of the result as almost exactly a π-rotation of the Bloch vector about the x axis, realising an X gate." },
+    { title: "GRX (Qiskit circuit library)", url: "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.GRX.md", publisher: "IBM Quantum, Qiskit API documentation (latest version, stable/2.6 source)", note: "Opened 22 December 2026. Checked: GRX(θ) defined as exp(−i·Σᵢ Xᵢ·θ/2), stated to reduce to RX for one qubit and to be a direct sum of RX operations. The RX matrix [[cos(θ/2), −i sin(θ/2)], [−i sin(θ/2), cos(θ/2)]] was also confirmed by running Qiskit 2.6.3." },
+  ],
+};

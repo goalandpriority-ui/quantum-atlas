@@ -1,379 +1,384 @@
 import type { Lesson } from "../lessonTypes";
-import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { p, h3, ul, ol, math, example, callout, table, check, circuit, g } from "../lessonBuild";
 
 export const uncertaintyLesson: Lesson = {
   slug: "uncertainty-principle",
   level: 8,
   levelTitle: "Quantum Physics Foundations",
   title: "The Uncertainty Principle",
-  seoTitle: "The Heisenberg Uncertainty Principle Explained: Δx Δp, Worked Numbers, Why Atoms Are Stable, and Qubit Examples",
+  seoTitle: "The Heisenberg Uncertainty Principle Explained: Δx Δp ≥ ħ/2, Robertson’s Proof, Qubits, Ozawa and Worked Numbers",
   description:
-    "The uncertainty principle explained correctly: what Δx·Δp ≥ ħ/2 does and does not say, worked numbers for an electron and a baseball, the wave-packet reason behind it, the general rule for any two observables, and a qubit example.",
+    "The uncertainty principle stated and proved: Kennard’s Δx Δp ≥ ħ/2 with CODATA numbers, FFT checks of five wave packets, Robertson’s inequality derived step by step, the qubit variance budget and the 1-bit entropic bound, the Ozawa error–disturbance relation tested with neutrons, energy–time as a quantum speed limit, and BB84 and LIGO as applications.",
   intro: [
-    "The uncertainty principle is often described as “you cannot measure something without disturbing it”. That is a real effect, but it is not what the principle says. The principle is a statement about the states themselves: a particle prepared in a state cannot have both a sharply defined position and a sharply defined momentum, and the product of the two spreads has a minimum.",
-    "This lesson states the principle precisely, explains it from the wave nature of states (so it stops looking like a mysterious rule), computes what it means for an electron in an atom and for a baseball, shows the general version for any pair of observables, and applies it to qubits. All numbers are calculated with SciPy’s physical constants.",
-    "The lesson assumes the earlier lessons in this level. The mathematics is limited to multiplication and a little calculus-free reasoning about waves.",
+    "The uncertainty principle is often summed up as “you cannot measure something without disturbing it”. Disturbance is real, but it is not what the inequality Δx Δp ≥ ħ/2 says. That inequality is a statement about states: no preparation of a particle gives a population of copies whose position results and momentum results are both arbitrarily narrow. Measurement disturbance obeys a different inequality, and in 2012 two groups reported experiments in which the naive disturbance version fails while a corrected one holds.",
+    "This lesson separates those ideas. It starts from the history, shows with an FFT run why a narrow wave must contain many wavelengths, derives Robertson’s general inequality line by line, and applies it to qubits. The numbers use the CODATA 2022 constants from NIST, and every figure is computed in NumPy or taken from a paper opened for this page.",
+    "You should be comfortable with wavefunctions, expectation values and the Pauli matrices. The particle in a box, the harmonic oscillator and the hydrogen atom have their own Level 8 lessons and appear here only as short summaries.",
   ],
   youWillLearn: [
-    "The exact statement Δx Δp ≥ ħ/2, and what Δ means here.",
-    "Why it follows from the wave description rather than being a separate law.",
-    "Numbers for an electron confined to an atom and for a baseball, to see when it matters.",
-    "The general form for any two observables, and why only some pairs conflict.",
-    "A concrete qubit version using Pauli operators.",
-    "What the principle does not say: it is not about clumsy instruments.",
+    "The exact Kennard statement Δx Δp ≥ ħ/2, what the Δs are, and who proved what between 1927 and 1930.",
+    "Why the bound comes from Fourier analysis, checked with an FFT on five wave-packet shapes.",
+    "A line-by-line derivation of Robertson’s inequality ΔA ΔB ≥ ½|⟨[A, B]⟩| and Schrödinger’s stronger form.",
+    "Worked numbers for an electron, a proton, a dust grain and a ball, using CODATA 2022 constants.",
+    "The qubit version: a fixed variance budget of 2, where Robertson’s bound goes blank, and the 1-bit entropic relation that fixes it.",
+    "How error and disturbance differ from preparation spreads, with Ozawa’s inequality and the 2012 neutron test.",
+    "What energy–time uncertainty means as a speed limit and as a linewidth, and how BB84 and squeezed light use the principle.",
   ],
   prerequisites: [
     { slug: "what-is-quantum-mechanics", title: "What Is Quantum Mechanics?" },
+    { slug: "the-wavefunction-and-the-born-rule", title: "The Wavefunction and the Born Rule" },
     { slug: "wave-particle-duality-double-slit", title: "Waves, Particles and the Double-Slit Experiment" },
   ],
   next: [
-    { slug: "quantum-tunnelling", title: "Quantum Tunnelling" },
+    { slug: "particle-in-a-box", title: "The Particle in a Box" },
+    { slug: "the-quantum-harmonic-oscillator", title: "The Quantum Harmonic Oscillator" },
     { slug: "spin-and-stern-gerlach", title: "Spin and the Stern–Gerlach Experiment" },
-    { slug: "the-math-of-a-qubit", title: "The Math of a Qubit" },
+    { slug: "quantum-tunnelling", title: "Quantum Tunnelling" },
   ],
-  checkedOn: "December 2, 2026",
+  checkedOn: "December 23, 2026",
   refsNote:
-    "All numbers in this lesson are my own calculations with SciPy’s CODATA constants (ħ = 1.0546 × 10⁻³⁴ J·s, electron mass 9.109 × 10⁻³¹ kg). The Gaussian-packet product was checked numerically. The history (Heisenberg 1927, the general inequality usually credited to Robertson) and the distinction between preparation and measurement-disturbance readings are standard background that I did not look up; the Stanford Encyclopedia of Philosophy entry on quantum mechanics, opened in an earlier lesson, covers the formalism.",
+    "The explanations, examples and numbers on this page were written and computed for this site: the FFT spreads, the Robertson and Schrödinger checks, the Ozawa table, the speed-limit and linewidth runs and every worked example were computed in NumPy 2.5.3 (QuantumAtlas calculations), and the circuit widget is a QuantumAtlas simulation. Physical constants are the exact SI values and the CODATA 2022 values printed on the NIST wall card. Each reference below was opened on 23 December 2026, and its note says what was checked there. Experimental and hardware figures (neutron beam data, squeezing levels) are the authors’ reported values at the date of the source.",
   sections: [
     {
       id: "statement",
       heading: "The statement, exactly",
       blocks: [
-        p("Take many identical copies of a particle, all prepared in the same state. Measure the position of each and compute the spread (standard deviation) of the results, Δx. On other, identical copies measure the momentum and compute its spread, Δp. Then, always,"),
-        math(["Δx · Δp ≥ ħ / 2"], "The position–momentum uncertainty relation. ħ = h / 2π = 1.0546 × 10⁻³⁴ J·s."),
-        p("Three points are easy to miss. First, Δx and Δp are spreads over a population of identical preparations, not errors of a single instrument. Second, the two measurements are made on different copies, so one measurement does not disturb the other. Third, the inequality is a property of the state: it holds even for perfect instruments."),
-        callout("Not the “observer effect”", "Disturbance by measurement is a separate topic. The uncertainty relation above would hold even if you could make each measurement without any disturbance, because it describes how spread out the prepared state is."),
+        p("Prepare a large number of identical copies of a particle, all in the same state ψ. On some copies measure position, and compute the standard deviation of the results: that is Δx. On other copies, prepared the same way, measure momentum along the same axis and compute its standard deviation Δp. Then, for every state,"),
+        math(["Δx · Δp ≥ ħ / 2,     ħ = h / 2π = 1.054 571 817 × 10⁻³⁴ J·s"], "The position–momentum relation in Kennard’s form. The value of ħ is the CODATA 2022 value on the NIST wall card; h = 6.626 070 15 × 10⁻³⁴ J·s is exact in the SI."),
+        p("Three features of this statement are easy to lose. First, Δx and Δp are spreads over a population, defined as Δx² = ⟨x²⟩ − ⟨x⟩², not the error bar of one instrument. Second, the two quantities are measured on different copies, so neither measurement disturbs the other. Third, the bound holds for perfect instruments. If your detector adds noise, the measured spreads get larger, never smaller, so a noisy apparatus cannot be used to beat the bound."),
+        p("Read it as a rule about preparations. A narrow slit gives a narrow Δx, and momentum results on copies prepared that way are then widely spread. Position can be measured as precisely as you like; what no laboratory can do is prepare a state narrow in both."),
+        callout("Not the observer effect", "Interaction with a measuring device can change a system, and that has its own trade-off law (the section on error and disturbance below). The inequality on this page would hold even if measurements caused no disturbance at all, because it describes how spread out the prepared state already is."),
+      ],
+    },
+    {
+      id: "history",
+      heading: "Who proved what: 1927 to 1930",
+      blocks: [
+        p("The Stanford Encyclopedia of Philosophy entry on the uncertainty principle, by Jan Hilgevoord and Jos Uffink, sets out the early history. Heisenberg’s paper appeared in 1927 in Zeitschrift für Physik, volume 43, under the title “Ueber den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik”. It argued through a thought experiment: to locate an electron with a microscope you use light of short wavelength, and the shorter the wavelength, the larger the recoil the light gives the electron. Heisenberg’s own relation was an order-of-magnitude statement in this disturbance language, not a theorem with standard deviations."),
+        p("The same entry credits Earle Kennard, also in 1927, with the first exact version: Δp Δq ≥ ħ/2 for standard deviations in any normalised state. Howard Robertson generalised it in 1929 to any two observables through their commutator, and Erwin Schrödinger strengthened Robertson’s form in 1930 by adding a term built from the anticommutator. Niels Bohr, in his 1928 Como lecture, derived relations of the same kind from Fourier analysis of waves rather than from disturbance, and read them as an expression of complementarity."),
+        p("The Nobel Prize page for Heisenberg records that he was awarded the 1932 Nobel Prize in Physics, received in 1933, “for the creation of quantum mechanics”, and names the uncertainty relation of 1927 among his contributions. So the familiar name attaches to Heisenberg, while the precise inequality most textbooks write is Kennard’s, and the general form is Robertson’s."),
       ],
     },
     {
       id: "waves",
-      heading: "Why it follows from waves",
+      heading: "Why it follows from waves: an FFT check on five shapes",
       blocks: [
-        p("A state of a particle is described by a wave. A wave with one exact wavelength, a pure sine wave, has a definite momentum (p = ħk, with k = 2π/λ) but extends forever, so its position is completely undetermined. To make a wave localised to a small region you must add up sine waves of many different wavelengths, so that they cancel away from the region. Many wavelengths means many momenta."),
-        p("This is not special to quantum mechanics. A short radio pulse also needs a wide range of frequencies, and a musical note that lasts a very short time cannot have a precisely defined pitch. What quantum mechanics adds is that momentum is the wave number of the state, so the same trade-off applies to a particle."),
-        p("For the most compact packet, a Gaussian shape, the spreads satisfy σₓ · σₖ = ½ exactly, which gives Δx Δp = ħ/2, the minimum allowed. I checked this numerically by sampling a Gaussian wave and computing both spreads, and the product came out at 0.500. Any other shape gives a larger product."),
+        p("A state of a free particle is a wave ψ(x). A pure sine wave of wave number k has a single momentum p = ħk but fills all of space. To build a wave confined to a small region you must add sine waves of many wave numbers so that they cancel outside the region. The momentum-space wavefunction φ(k) is the Fourier transform of ψ(x), and the question becomes purely mathematical: how narrow can a function and its Fourier transform be at the same time? Writing σₓ and σₖ for the two standard deviations, the answer is σₓ σₖ ≥ ½, and multiplying by ħ gives Kennard’s inequality."),
+        p("The listing below checks this on a grid. It samples five shapes, computes σₓ from |ψ|², takes an FFT to get φ(k), computes σₖ from |φ|², and prints the product. Lengths are in units of an arbitrary scale a, so wave numbers are in units of 1/a."),
+        math([
+          "import numpy as np",
+          "N = 2**18; L = 200.0                      # grid points, box length (units of a)",
+          "x = (np.arange(N) - N//2) * (L / N)",
+          "k = 2*np.pi*np.fft.fftshift(np.fft.fftfreq(N, d=L/N))",
+          "",
+          "def spreads(psi):",
+          "    psi = psi / np.sqrt(np.sum(abs(psi)**2))",
+          "    px = abs(psi)**2",
+          "    sx = np.sqrt(np.sum(px*x**2) - np.sum(px*x)**2)",
+          "    phi = np.fft.fftshift(np.fft.fft(np.fft.ifftshift(psi)))",
+          "    pk = abs(phi)**2 / np.sum(abs(phi)**2)",
+          "    sk = np.sqrt(np.sum(pk*k**2) - np.sum(pk*k)**2)",
+          "    return sx, sk, sx*sk",
+          "",
+          "shapes = {",
+          "    \"Gaussian exp(-x^2/4)\":      np.exp(-x**2/4),",
+          "    \"Gaussian, 3x narrower\":     np.exp(-(3*x)**2/4),",
+          "    \"exponential exp(-|x|)\":     np.exp(-abs(x)),",
+          "    \"sech(x)\":                   1/np.cosh(x),",
+          "    \"two Gaussians, d = 6\":      np.exp(-(x-3)**2/4) + np.exp(-(x+3)**2/4),",
+          "}",
+          "for name, psi in shapes.items():",
+          "    sx, sk, prod = spreads(psi)",
+          "    print(f\"{name:24s} sx={sx:.4f} sk={sk:.4f} product={prod:.4f}\")",
+          "",
+          "# Output:",
+          "# Gaussian exp(-x^2/4)     sx=1.0000 sk=0.5000 product=0.5000",
+          "# Gaussian, 3x narrower    sx=0.3333 sk=1.5000 product=0.5000",
+          "# exponential exp(-|x|)    sx=0.7071 sk=1.0002 product=0.7073",
+          "# sech(x)                  sx=0.9069 sk=0.5774 product=0.5236",
+          "# two Gaussians, d = 6     sx=3.1466 sk=0.4746 product=1.4935",
+        ], "Run on 23 December 2026 with Python 3 and NumPy 2.5.3."),
+        p("The two Gaussians show the trade-off directly: making the packet three times narrower makes σₖ three times wider, and the product stays at exactly 0.5. Only the Gaussian reaches the minimum. For ψ = e^(−|x|), the density e^(−2|x|) gives σₓ = 1/√2, and the mean of k², ∫|ψ′|²dx divided by ∫|ψ|²dx, is 1, so the exact product is 1/√2 = 0.7071. The FFT’s σₖ = 1.0002 is slightly high because the cusp at x = 0 makes |φ(k)|² fall only as 1/k⁴, so the k² moment converges slowly; a coarser 65,536-point grid gave 1.0018. For sech(x), σₓ = π/(2√3) = 0.9069 and σₖ = 1/√3 = 0.5774, and their product π/6 = 0.5236 sits just above the minimum."),
+        p("The last shape is the instructive one. Two Gaussians 6 units apart have σₖ = 0.4746, below the 0.5 of a single Gaussian of the same width, because the two parts interfere and put fringes in φ(k). That does not break the bound: σₓ has grown to 3.1466, and the product is 1.49. A narrow momentum distribution can always be bought with a wide position distribution, never for free."),
         table(
-          ["Packet", "Position spread", "Wave-number spread", "Product σₓσₖ"],
+          ["Shape ψ(x)", "σₓ (units of a)", "σₖ (units of 1/a)", "σₓσₖ exact", "FFT result"],
           [
-            ["Wide Gaussian", "large", "small", "0.50"],
-            ["Narrow Gaussian", "small", "large", "0.50"],
-            ["Non-Gaussian shapes", "any", "any", "greater than 0.50"],
+            ["e^(−x²/4)", "1", "1/2", "0.5", "0.5000"],
+            ["e^(−9x²/4)", "1/3", "3/2", "0.5", "0.5000"],
+            ["e^(−|x|)", "1/√2 = 0.7071", "1", "0.7071", "0.7073"],
+            ["sech(x)", "π/(2√3) = 0.9069", "1/√3 = 0.5774", "π/6 = 0.5236", "0.5236"],
+            ["Two Gaussians, separation 6", "3.1466", "0.4746", "1.4935", "1.4935"],
           ],
-          "The trade-off: squeezing one spread widens the other. The Gaussian is the best compromise."
+          "Exact values derived by hand (the two-Gaussian row from the overlap e^(−4.5)); FFT values from the run above. Only Gaussians reach the minimum ½."
         ),
+        p("A short radio pulse needs a wide band of frequencies for the same reason. Quantum mechanics adds only p = ħk, which turns a fact about Fourier transforms into a fact about particles."),
       ],
     },
     {
       id: "numbers",
-      heading: "Numbers: an electron in an atom, and a baseball",
+      heading: "Worked numbers with CODATA constants",
       blocks: [
+        p("To see when the bound matters, compare the minimum momentum spread ħ/(2Δx) with the momentum scale of the system. All constants below are from the NIST CODATA 2022 wall card: ħ = 1.054 571 817 × 10⁻³⁴ J·s, mₑ = 9.109 383 7139 × 10⁻³¹ kg, mₚ = 1.672 621 925 95 × 10⁻²⁷ kg, and 1 eV = 1.602 176 634 × 10⁻¹⁹ J. The sizes and masses chosen for each object are illustrations."),
         example(
-          "An electron confined to an atom",
-          "An atom is about 0.1 nm across, so take the electron’s position uncertainty to be Δx = 0.05 nm = 5 × 10⁻¹¹ m.",
-          "Δp ≥ ħ / (2 Δx) = 1.0546 × 10⁻³⁴ / (2 × 5 × 10⁻¹¹) = 1.05 × 10⁻²⁴ kg·m/s.",
-          "Dividing by the electron mass, Δv ≥ 1.05 × 10⁻²⁴ / 9.109 × 10⁻³¹ = 1.16 × 10⁶ m/s.",
-          "For comparison, the electron’s speed in the lowest Bohr orbit of hydrogen is about 2.19 × 10⁶ m/s. So the spread forced by confinement is the same order as the speed itself. This is why you cannot picture an electron in an atom as a tiny ball in a definite small orbit: confining it that tightly forces it to move fast."
+          "An electron confined to an atom-sized region",
+          "Take Δx = 0.05 nm = 5 × 10⁻¹¹ m, an illustrative atom-scale value.",
+          "Δp ≥ ħ/(2Δx) = 1.0546 × 10⁻³⁴ / (1 × 10⁻¹⁰) = 1.05 × 10⁻²⁴ kg·m/s.",
+          "Dividing by mₑ: Δv ≥ 1.05 × 10⁻²⁴ / 9.109 × 10⁻³¹ = 1.16 × 10⁶ m/s.",
+          "For scale, the product αc of the fine-structure constant (7.297 × 10⁻³ on the NIST card) and the speed of light is 2.19 × 10⁶ m/s, and the hydrogen estimate later in this lesson shows that ħ/(mₑa₀) equals exactly this speed. Confinement alone forces a spread of the same order as the atom’s own speed scale, so a small sharp orbit is impossible."
         ),
         example(
-          "A baseball",
-          "Mass 0.145 kg, and let its position be known to Δx = 1 mm = 10⁻³ m.",
-          "Δp ≥ 1.0546 × 10⁻³⁴ / (2 × 10⁻³) = 5.3 × 10⁻³² kg·m/s.",
-          "Δv ≥ 5.3 × 10⁻³² / 0.145 = 3.6 × 10⁻³¹ m/s.",
-          "This is far below anything measurable. The relation is true for the baseball too, but the minimum spread is irrelevant for everyday objects."
+          "A proton confined to a nucleus",
+          "Take Δx = 10⁻¹⁵ m as an illustrative nuclear size.",
+          "Δp ≥ 1.0546 × 10⁻³⁴ / (2 × 10⁻¹⁵) = 5.27 × 10⁻²⁰ kg·m/s.",
+          "Setting p ≈ Δp, the kinetic energy is p²/(2mₚ) = (5.27 × 10⁻²⁰)² / (2 × 1.6726 × 10⁻²⁷) = 8.31 × 10⁻¹³ J.",
+          "Dividing by 1.602 × 10⁻¹⁹ J/eV gives 5.19 × 10⁶ eV, about 5 MeV. Confinement fifty thousand times tighter than in the atom example, for a particle 1,836 times heavier, pushes the energy scale from electronvolts to millions of electronvolts."
         ),
-        p("The pattern is that the relation matters when ħ/(2Δx) is comparable to the momentum scale of the system. For atoms, that is the case. For visible objects, it is not."),
-      ],
-    },
-    {
-      id: "stable",
-      heading: "A consequence: why atoms do not collapse",
-      blocks: [
-        p("A classical electron orbiting a nucleus would radiate and spiral in. The uncertainty relation gives a rough quantum answer. Squeezing the electron closer to the nucleus lowers its potential energy (it falls into the attractive well), but by the relation it raises its momentum spread and hence its kinetic energy, which grows as 1/Δx². The total energy has a minimum at some size, and that size sets the size of the atom. This standard argument gives the right order of magnitude for hydrogen, about 0.05 nm for the scale of the lowest orbit, which I give as an estimate, not a derivation."),
-        p("This is a typical use of the principle: not as a limit on measuring, but as a reason that the ground state of a system has a minimum size and a minimum energy (the zero-point energy)."),
-      ],
-    },
-    {
-      id: "two-readings",
-      heading: "Two different things people call “uncertainty”",
-      blocks: [
-        p("The popular story starts with Heisenberg’s thought experiment of looking at an electron with a gamma-ray microscope: a photon short enough to pin down the position kicks the electron and changes its momentum. That story is historically important (I give it as background, not from a source I opened) but it mixes up two separate statements."),
         table(
-          ["Statement", "What it says", "Where it holds"],
+          ["Object", "Mass", "Δx", "Minimum Δv = ħ/(2mΔx)"],
           [
-            ["Preparation uncertainty", "No state has arbitrarily small spreads in both x and p. Measured on separate copies of the same state, Δx Δp ≥ ħ/2.", "Always. It is a theorem of the formalism."],
-            ["Measurement disturbance", "A measurement of x necessarily changes the state, so a later measurement of p on the same particle is affected.", "True in a certain sense, but the exact trade-off between error and disturbance is a different inequality from the one above, and it is subtle."],
+            ["Electron in an atom", "9.109 × 10⁻³¹ kg", "5 × 10⁻¹¹ m", "1.16 × 10⁶ m/s"],
+            ["Electron in a 1 nm region", "9.109 × 10⁻³¹ kg", "10⁻⁹ m", "5.79 × 10⁴ m/s"],
+            ["Electron located to 1 µm", "9.109 × 10⁻³¹ kg", "10⁻⁶ m", "57.9 m/s"],
+            ["Proton in a nucleus", "1.673 × 10⁻²⁷ kg", "10⁻¹⁵ m", "3.15 × 10⁷ m/s"],
+            ["1 µg dust grain", "10⁻⁹ kg", "10⁻⁶ m", "5.27 × 10⁻²⁰ m/s"],
+            ["145 g ball", "0.145 kg", "10⁻³ m", "3.64 × 10⁻³¹ m/s"],
           ],
-          "Two different claims share one name. This lesson is about the first."
+          "QuantumAtlas calculation with CODATA 2022 constants. Sizes and masses are illustrative choices."
         ),
-        p("Keeping them apart avoids a lot of confusion. The first is a fact about waves: the more a wave is squeezed in space, the wider its range of wave numbers. The second is about what a measuring device does. You can see the first without any microscope at all, which is what the next sections do with a diffraction pattern and with the way a squeezed wave spreads."),
+        p("The proton’s 3.15 × 10⁷ m/s is about a tenth of the speed of light, which is a warning that the non-relativistic p²/2m used above is only an estimate at that scale. At the other end, the 145 g ball’s 3.64 × 10⁻³¹ m/s is far below anything a speed gun could resolve, and the dust grain would drift only 1.66 × 10⁻¹² m in a year. The electron located to 1 µm is the most practical row: a velocity spread of 57.9 m/s means an electron prepared in a micrometre-wide spot spreads sideways by tens of micrometres per microsecond unless something focuses it."),
+      ],
+    },
+    {
+      id: "general",
+      heading: "The general rule, derived line by line",
+      blocks: [
+        p("Robertson’s inequality covers any two observables A and B, with commutator [A, B] = AB − BA:"),
+        math(["ΔA · ΔB ≥ ½ |⟨[A, B]⟩|"], "Robertson’s inequality (1929). For A = x, B = p, [x, p] = iħ and the right side is ħ/2."),
+        p("The proof uses nothing beyond vectors and inner products, so it is worth doing once in full."),
+        ol(
+          "Shift the operators so their means are zero: A′ = A − ⟨A⟩ and B′ = B − ⟨B⟩. Both are still Hermitian, and their commutator is unchanged, [A′, B′] = [A, B], because numbers commute with everything.",
+          "Define the vectors |a⟩ = A′|ψ⟩ and |b⟩ = B′|ψ⟩. Their squared lengths are ⟨a|a⟩ = ⟨ψ|A′²|ψ⟩ = ΔA² and ⟨b|b⟩ = ΔB².",
+          "The Cauchy–Schwarz inequality for any two vectors says ⟨a|a⟩⟨b|b⟩ ≥ |⟨a|b⟩|². So ΔA² ΔB² ≥ |⟨A′B′⟩|².",
+          "Split the operator product into Hermitian and anti-Hermitian halves: A′B′ = ½{A′, B′} + ½[A′, B′], where {A′, B′} = A′B′ + B′A′. The expectation of the first half is real; the expectation of the second half is purely imaginary, because the commutator of two Hermitian operators is i times a Hermitian operator.",
+          "For a complex number with real part u and imaginary part v, |u + iv|² = u² + v². Therefore |⟨A′B′⟩|² = ¼⟨{A′, B′}⟩² + ¼|⟨[A, B]⟩|².",
+          "Dropping the first, non-negative term gives ΔA² ΔB² ≥ ¼|⟨[A, B]⟩|², and taking square roots gives Robertson’s inequality.",
+        ),
+        p("Keeping the dropped term gives the stronger form that the SEP entry credits to Schrödinger in 1930:"),
+        math([
+          "ΔA² ΔB² ≥ ( ½⟨{A, B}⟩ − ⟨A⟩⟨B⟩ )² + ( ½ |⟨[A, B]⟩| )²",
+        ], "The Robertson–Schrödinger inequality. The first bracket is the covariance of A and B in the state, since ½⟨{A′, B′}⟩ = ½⟨{A, B}⟩ − ⟨A⟩⟨B⟩."),
+        p("Steps 2 and 3 are geometry valid in any inner-product space; the only physics is the commutator in step 5. If A and B commute, only the covariance term is left, which can be zero, and both spreads can vanish together."),
+        h3("Checking it on 100,000 random qubit states"),
+        p("For one qubit the Pauli matrices satisfy [X, Y] = 2iZ and {X, Y} = 0, so Robertson’s inequality reads ΔX ΔY ≥ |⟨Z⟩| and Schrödinger’s adds a covariance term (⟨X⟩⟨Y⟩)². The listing draws random pure states and measures how much room each inequality leaves."),
+        math([
+          "import numpy as np",
+          "X = np.array([[0, 1], [1, 0]], complex)",
+          "Y = np.array([[0, -1j], [1j, 0]])",
+          "Z = np.diag([1.0, -1.0]).astype(complex)",
+          "rng = np.random.default_rng(2026)",
+          "",
+          "def ev(op, psi):",
+          "    return np.vdot(psi, op @ psi).real",
+          "",
+          "rob, sch = [], []",
+          "for _ in range(100000):",
+          "    psi = rng.normal(size=2) + 1j * rng.normal(size=2)",
+          "    psi /= np.linalg.norm(psi)",
+          "    x, y, z = ev(X, psi), ev(Y, psi), ev(Z, psi)",
+          "    lhs = (1 - x**2) * (1 - y**2)          # (ΔX ΔY)^2",
+          "    rob.append(lhs - z**2)                 # Robertson slack",
+          "    sch.append(lhs - z**2 - (x * y)**2)    # Schrödinger slack ({X,Y} = 0)",
+          "print(\"commutator XY-YX equals 2iZ:\", np.allclose(X@Y - Y@X, 2j*Z))",
+          "print(\"Robertson   min slack:\", round(min(rob), 6), \" mean:\", round(np.mean(rob), 4))",
+          "print(\"Schrödinger max |slack|:\", f\"{max(abs(s) for s in sch):.1e}\")",
+          "",
+          "# Output:",
+          "# commutator XY-YX equals 2iZ: True",
+          "# Robertson   min slack: 0.0  mean: 0.0663",
+          "# Schrödinger max |slack|: 1.3e-15",
+        ], "Run on 23 December 2026 with Python 3 and NumPy 2.5.3, seed 2026."),
+        p("Robertson’s inequality is never violated, and on average it leaves a slack of 0.0663. Schrödinger’s form is satisfied with equality, to rounding error, in every one of the 100,000 states. For a pure qubit x² + y² + z² = 1, so (1 − x²)(1 − y²) = z² + x²y² identically: every pure qubit state is a minimum-uncertainty state for X and Y in Schrödinger’s sense. The average Robertson slack is the average of x²y² over the sphere, which is 1/15 = 0.0667; the sample mean 0.0663 agrees within sampling error."),
+      ],
+    },
+    {
+      id: "pairs",
+      heading: "Which pairs conflict, and why x and p need infinite dimensions",
+      blocks: [
+        p("The general rule sorts pairs of observables into those that can be sharp together and those that cannot. The right side depends on the commutator and, except for x and p, also on the state."),
+        table(
+          ["Pair", "Commutator", "Both sharp?"],
+          [
+            ["x and p_x", "iħ (a constant)", "Never: ΔxΔp ≥ ħ/2 in every state"],
+            ["x and p_y", "0", "Yes"],
+            ["x and y", "0", "Yes"],
+            ["Pauli X and Y", "2iZ", "Not when ⟨Z⟩ ≠ 0; the bound depends on the state"],
+            ["Pauli X and Z", "−2iY", "Bound is blank when ⟨Y⟩ = 0, though both still cannot be sharp"],
+            ["Z on qubit 1 and X on qubit 2", "0", "Yes: they act on different qubits"],
+          ],
+          "Commutators of common pairs. The X and Z row is discussed in the qubit section."
+        ),
+        p("The constant commutator [x, p] = iħ has a consequence worth deriving. Suppose x and p were N × N matrices for some finite N. The trace of any commutator is zero, since Tr(AB) = Tr(BA). The trace of iħ times the identity is iħN, which is not zero. So no pair of finite matrices can satisfy [x, p] = iħ, and position and momentum need an infinite-dimensional space. Truncating them to finite matrices always spoils the commutator somewhere; the harmonic oscillator lesson shows where, on its truncated ladder operators."),
+      ],
+    },
+    {
+      id: "consequences",
+      heading: "Three consequences, each covered in its own lesson",
+      blocks: [
+        p("As an estimating tool, confinement to a size L forces a momentum spread of order ħ/L and a kinetic energy of order ħ²/(2mL²). Three Level 8 lessons develop the exact versions."),
+        ul(
+          "Zero-point energy. A confined particle cannot have zero energy, since that needs Δp = 0 with finite Δx. Box energies scale as 1/L² (particle-in-a-box lesson); the oscillator ground state is a minimum-uncertainty Gaussian with energy ħω/2 (harmonic oscillator lesson).",
+          "Wave-packet spreading. A free Gaussian packet of starting width σ₀ widens as σ(t) = σ₀√(1 + (t/τ)²) with τ = 2mσ₀²/ħ. For an electron with σ₀ = 1 nm, τ = 1.73 × 10⁻¹⁴ s; for the 145 g ball with σ₀ = 1 mm, τ = 2.75 × 10²⁷ s, about 8.7 × 10¹⁹ years. The Schrödinger equation lesson derives and simulates this law.",
+          "The size of atoms. Confinement energy against Coulomb attraction fixes the size of hydrogen: estimated below, solved exactly in the hydrogen atom lesson.",
+        ),
+        example(
+          "Estimating the hydrogen atom from Δx Δp alone",
+          "Put the electron at a distance r from the proton and take its momentum to be about ħ/r. The energy is then E(r) ≈ ħ²/(2mₑr²) − e²/(4πε₀r).",
+          "The first term falls as 1/r² and the second as 1/r, so E(r) has a minimum. Setting dE/dr = −ħ²/(mₑr³) + e²/(4πε₀r²) = 0 gives r = 4πε₀ħ²/(mₑe²).",
+          "With ε₀ = 8.854 187 8188 × 10⁻¹² F/m from the NIST card, r = 5.2918 × 10⁻¹¹ m, the card’s Bohr radius a₀, and E = −13.6057 eV, the card’s Rydberg energy of 13.605 693 eV. A scan of E(r) on a 200,001-point grid agreed.",
+          "The speed ħ/(mₑa₀) is 2.1877 × 10⁶ m/s, which equals αc. The exact agreement is partly luck, since factors of 2 were dropped in p ≈ ħ/r; trust the order of magnitude, not the six digits."
+        ),
       ],
     },
     {
       id: "slit",
       heading: "The same rule in a single slit",
       blocks: [
-        p("A beam of particles or light passes through a slit of width a. Right after the slit, the sideways position is known to within about a, so the sideways momentum must have a spread of at least the order of h/a. A sideways momentum spread means the beam fans out. For waves of wavelength λ the first dark fringe is at an angle θ ≈ λ/a, which is the same statement written as a diffraction angle (the single-slit minimum, introduced in the double-slit lesson)."),
+        p("A beam of light or particles passing a slit of width a has its sideways position fixed to within about a. Its sideways momentum must then spread by at least the order of h/a, and a sideways momentum spread means the beam fans out. For a wave of wavelength λ, the first dark fringe of single-slit diffraction lies at θ ≈ λ/a. Since p = h/λ, the sideways momentum at that angle is p θ = h/a: the diffraction formula and the uncertainty estimate are the same statement."),
         example(
-          "The red laser through a 0.05 mm slit",
-          "Take λ = 633 nm and a = 0.05 mm = 5 × 10⁻⁵ m.",
-          "The first minimum is at θ ≈ λ / a = 633 × 10⁻⁹ / 5 × 10⁻⁵ = 0.01266 rad.",
-          "On a screen 1.0 m away, that is 12.66 mm from the centre, exactly the envelope zero found in the double-slit lesson.",
-          "In momentum terms, a photon has p = h/λ, and the sideways kick it can receive is of order p × θ = h / a = 6.626 × 10⁻³⁴ / 5 × 10⁻⁵ = 1.3 × 10⁻²⁹ kg·m/s.",
-          "Narrow the slit to 0.01 mm and the angle becomes 0.0633 rad (63.3 mm at 1 m) and the sideways kick scales up fivefold to 6.6 × 10⁻²⁹ kg·m/s. A narrower slit pins the position more tightly and so spreads the momentum more."
+          "A 633 nm beam through slits of two widths",
+          "With λ = 633 nm and a = 0.05 mm = 5 × 10⁻⁵ m (illustrative values), θ ≈ λ/a = 633 × 10⁻⁹ / 5 × 10⁻⁵ = 0.01266 rad.",
+          "On a screen 1.0 m away the first minimum sits 12.66 mm from the centre.",
+          "The sideways momentum scale is h/a = 6.626 × 10⁻³⁴ / 5 × 10⁻⁵ = 1.33 × 10⁻²⁹ kg·m/s.",
+          "Narrow the slit to 0.01 mm: θ = 0.0633 rad (63.3 mm at 1 m) and h/a = 6.63 × 10⁻²⁹ kg·m/s, five times larger. Tightening the position spread by five widens the momentum spread by five."
         ),
-        p("This is why you can check the uncertainty principle on a lab bench with a laser pointer and a slit. Close the slit and the spot grows wider, not narrower. It is the clearest everyday demonstration that squeezing in space spreads in direction."),
-      ],
-    },
-    {
-      id: "spreading",
-      heading: "Wave packets spread out: how fast?",
-      blocks: [
-        p("If a free particle starts as a narrow Gaussian packet of width σ₀, its momentum spread is at least ħ/(2σ₀), so its velocity spread is at least ħ/(2mσ₀). A velocity spread means that the different parts of the packet drift apart, and the packet widens. For a free Gaussian packet the width at time t is exactly"),
-        math(["σ(t) = σ₀ √( 1 + (t / τ)² ),     τ = 2 m σ₀² / ħ"], "Spreading of a free Gaussian packet that starts at the minimum uncertainty. τ is the characteristic spreading time."),
-        table(
-          ["Object", "Initial width σ₀", "Spreading time τ", "What it means"],
-          [
-            ["Electron", "1 nm", "1.7 × 10⁻¹⁴ s", "After 1 ns its width is about 58 μm, about 58,000 times larger"],
-            ["Electron", "0.1 nm", "1.7 × 10⁻¹⁶ s", "Spreads a hundred times faster: confinement to an atom’s size is unstable without a force"],
-            ["Baseball (0.145 kg)", "1 mm", "2.7 × 10²⁷ s", "About 9 × 10¹⁹ years, roughly six billion times the age of the universe (a figure I give as background)"],
-          ],
-          "Computed from τ = 2mσ₀²/ħ with SciPy constants. After a time much longer than τ, the width grows linearly as σ₀ t/τ."
-        ),
-        p("The table shows, with one formula, why the electron is a spreading wave and the baseball is a point with a path. The same arithmetic with ħ set to zero gives τ → ∞, which is classical mechanics. Nothing special is added for large objects: the equation simply gives a spreading time much longer than anything we can observe."),
-      ],
-    },
-    {
-      id: "zero-point",
-      heading: "Zero-point energy: a minimum size means a minimum energy",
-      blocks: [
-        p("If a particle is confined to a region of size L, then its momentum spread is at least of order ħ/L, and so its kinetic energy is at least of order ħ²/(2mL²). So the smaller the box, the higher the minimum energy. The exact solution for a particle in a one-dimensional box with hard walls is E₁ = h² / (8 m L²), which is the same scaling."),
-        table(
-          ["Electron in a box of width L", "Lowest energy E₁ = h² / 8mL²"],
-          [
-            ["1 nm", "0.376 eV"],
-            ["0.1 nm (atomic size)", "37.6 eV"],
-          ],
-          "Computed with SciPy constants. Shrinking L tenfold raises E₁ by a factor of 100."
-        ),
-        p("An electron squeezed to atomic size has a minimum kinetic energy of tens of eV, which is the scale of atomic binding energies (hydrogen’s is 13.6 eV). This is no accident. Binding is a competition between the attraction that wants the electron close and this “confinement energy” that resists it."),
-        example(
-          "A rough estimate that gets hydrogen right",
-          "Let the electron be at distance r from the proton. Take its momentum to be about ħ/r (from the uncertainty relation, ignoring factors of 2). Then",
-          "E(r) ≈ ħ² / (2 m r²) − e² / (4π ε₀ r).",
-          "The first term (confinement) falls with r like 1/r², and the second (attraction) like 1/r. Their sum has a minimum. Setting dE/dr = 0 gives r = 4π ε₀ ħ² / (m e²) = 5.29 × 10⁻¹¹ m, the Bohr radius.",
-          "At that radius the energy is E = −13.6 eV. I confirmed the minimum numerically by scanning r, finding it at 5.28 × 10⁻¹¹ m with E = −13.606 eV.",
-          "The value of this estimate is that it uses only the uncertainty relation and the Coulomb energy, yet it reproduces the known size of the hydrogen atom and its binding energy. It works as a heuristic because of the choice p ≈ ħ/r, and the agreement with the exact answer should not be oversold: the factors that were ignored happen to cancel."
-        ),
-      ],
-    },
-    {
-      id: "bloch",
-      heading: "Uncertainty for a qubit on the Bloch sphere",
-      blocks: [
-        p("For any pure single-qubit state, the Bloch vector (⟨X⟩, ⟨Y⟩, ⟨Z⟩) has length 1. Each Pauli measurement gives ±1, so its variance is 1 − ⟨P⟩², and the spread is ΔP = √(1 − ⟨P⟩²). Adding the three variances gives"),
-        math(["ΔX² + ΔY² + ΔZ² = 3 − (⟨X⟩² + ⟨Y⟩² + ⟨Z⟩²) = 2"], "For every pure state the three Pauli variances add up to exactly 2."),
-        table(
-          ["State", "(⟨X⟩, ⟨Y⟩, ⟨Z⟩)", "ΔX", "ΔY", "ΔZ"],
-          [
-            ["|0⟩", "(0, 0, 1)", "1.000", "1.000", "0.000"],
-            ["|+⟩", "(1, 0, 0)", "0.000", "1.000", "1.000"],
-            ["Tilted 45° from z toward x", "(0.707, 0, 0.707)", "0.707", "1.000", "0.707"],
-            ["Equal along all three axes", "(0.577, 0.577, 0.577)", "0.816", "0.816", "0.816"],
-          ],
-          "Computed from ΔP = √(1 − ⟨P⟩²). The sum of squares is 2 in every row."
-        ),
-        p("This is the qubit version of the principle in its starkest form. There is a fixed budget of 2 units of variance to be shared among three directions. You can make one direction perfectly sharp (a variance of 0), but then the other two share a total variance of 2. There is no state with all three sharp."),
-        p("It also explains why learning a qubit’s state, called tomography, needs measurements in three bases, each on many identically prepared copies. One measurement tells you only one component of the Bloch vector."),
-      ],
-    },
-    {
-      id: "bb84",
-      heading: "Putting it to work: why an eavesdropper is caught",
-      blocks: [
-        p("In the BB84 key distribution protocol, a sender encodes each bit in a randomly chosen basis, Z or X. An eavesdropper must guess the basis to measure. The states in one basis are completely random in the other, which is exactly the Z–X trade-off above."),
-        example(
-          "The error rate caused by an intercept-and-resend attacker",
-          "Suppose the eavesdropper guesses the basis correctly half the time and wrongly half the time, then resends what she saw.",
-          "When she guesses correctly (probability 1/2), the receiver sees no error.",
-          "When she guesses wrongly (probability 1/2), the resent state is in the wrong basis, so if the receiver then measures in the sender’s basis, the result is random: a 1/2 chance of error.",
-          "So the error rate on the bits where sender and receiver used the same basis is 1/2 × 1/2 = 25%.",
-          "A 25% error rate on the compared bits is huge compared with the typical error of a good channel, so even a modest sample of compared bits reveals her. The security rests on the uncertainty relation: she cannot know both bases’ answers at once."
-        ),
-      ],
-    },
-    {
-      id: "linewidth",
-      heading: "Energy and time: lifetimes and linewidths",
-      blocks: [
-        p("There is a related statement for how long something lasts and how sharply its energy is defined. A state that exists only for a time τ cannot have a perfectly sharp energy: its energy spread is at least about ħ/(2τ). In frequency terms the spread is about Δf = 1/(4πτ). I use this as a working rule for linewidths, with the caveat from earlier that time is not an operator, so this is a statement about decay and Fourier transforms rather than the commutator rule."),
-        table(
-          ["Lifetime τ", "Frequency spread Δf ≈ 1/(4πτ)", "Example context"],
-          [
-            ["10 ns", "8.0 MHz", "An excited atomic state decaying quickly (illustrative value)"],
-            ["100 μs", "796 Hz", "A qubit whose coherence lasts about 100 μs (illustrative value)"],
-          ],
-          "Computed from Δf = 1/(4πτ). Both lifetimes are illustrative, not measured values from any source."
-        ),
-        p("This tells you something practical. A qubit that decoheres in 100 μs can only be addressed with a frequency precision of the order of a kilohertz, and the longer the coherence time, the narrower the resonance. It is the same mathematics as the packet: a short event has a broad spectrum."),
-      ],
-    },
-    {
-      id: "faq",
-      heading: "Questions people ask",
-      blocks: [
-        h3("Does the principle mean the world is random?"),
-        p("It means that the state does not have sharp values for all quantities at once. The outcomes of individual measurements are random in a precise sense (Born’s rule), while the probabilities are exactly predictable. Whether there is something underneath, such as hidden variables, is an interpretation question covered in a later lesson."),
-        h3("Why is the bound ħ/2 and not ħ?"),
-        p("It comes from the mathematics of the commutator, [x, p] = iħ, which gives ½|⟨[x, p]⟩| = ħ/2. Different authors define the spreads differently, and then a different constant appears, but with standard deviations the minimum is ħ/2 and the Gaussian reaches it."),
-        h3("Can a particle have sharp position?"),
-        p("In the idealisation, yes, but then its momentum spread is infinite. Real states are always wave packets of finite width, and the packet starts spreading immediately, as the table of spreading times showed."),
-        h3("Does the principle limit what technology can do?"),
-        p("It sets design limits. Atomic clocks need long observation times to narrow the linewidth, microscopes have resolution limits tied to wavelength, and quantum sensors can squeeze one quantity at the expense of another. Squeezed states of light, for example, reduce the noise in one variable below the symmetric value while increasing it in the other (background: used in gravitational wave detectors, which I did not look up here)."),
-        h3("How is this different from the observer effect?"),
-        p("The observer effect says that interacting with a system changes it. The uncertainty relation is about the spreads of a state, which exist before any measurement and would exist even if a measurement caused no disturbance at all."),
-      ],
-    },
-    {
-      id: "why-half",
-      heading: "Where the exact bound comes from (a sketch)",
-      blocks: [
-        p("You do not need this derivation to use the principle, but it shows that nothing mysterious is hidden in the ħ/2. Here is the logic in four steps, without the full algebra."),
-        ol(
-          "Take any state. Define the shifted operators A′ = A − ⟨A⟩ and B′ = B − ⟨B⟩, so that their mean values are zero and their spreads are ΔA and ΔB.",
-          "Treat the states A′|ψ⟩ and B′|ψ⟩ as two vectors. The length of the first is ΔA and the length of the second is ΔB.",
-          "For any two vectors, the Cauchy–Schwarz inequality says that the product of their lengths is at least the size of their inner product. This gives ΔA · ΔB ≥ |⟨A′B′⟩|.",
-          "The inner product ⟨A′B′⟩ has an imaginary part equal to ½i⟨[A, B]⟩ times a sign, and the size of a complex number is at least the size of its imaginary part, so |⟨A′B′⟩| ≥ ½|⟨[A, B]⟩|."
-        ),
-        p("Putting these together gives ΔA · ΔB ≥ ½|⟨[A, B]⟩|. For position and momentum [x, p] = iħ, so ½|iħ| = ħ/2. The inequality is therefore a consequence of two facts: vectors obey Cauchy–Schwarz, and x and p do not commute. The first is pure geometry. The second is the quantum input, and it is the same non-commutation that makes the order of gates matter in a circuit."),
-        callout("What the sketch shows", "The principle is not an extra postulate. It follows from describing states as vectors and observables as operators. Any theory with that structure and a non-zero commutator has an uncertainty relation."),
-      ],
-    },
-    {
-      id: "worked",
-      heading: "More worked problems, with full solutions",
-      blocks: [
-        example(
-          "A proton in a nucleus",
-          "A proton is confined to a region of about Δx = 10⁻¹⁵ m. What is its minimum momentum spread, and the kinetic energy scale it implies?",
-          "Δp ≥ ħ / (2Δx) = 1.0546 × 10⁻³⁴ / (2 × 10⁻¹⁵) = 5.27 × 10⁻²⁰ kg·m/s.",
-          "Taking p about equal to Δp, the kinetic energy is p² / 2m = (5.27 × 10⁻²⁰)² / (2 × 1.673 × 10⁻²⁷) = 8.3 × 10⁻¹³ J = 5.2 MeV.",
-          "So confinement to the size of a nucleus implies energies in the MeV range, a million times the eV scale of atoms. This matches the general fact (background) that nuclear energy scales are of the order of MeV, and it follows from the same relation with a much smaller Δx and a heavier particle."
-        ),
-        example(
-          "A dust grain",
-          "A grain of mass 1 μg (10⁻⁹ kg) has its position known to 1 μm. What is the velocity spread forced by the principle?",
-          "Δv ≥ ħ / (2 m Δx) = 1.0546 × 10⁻³⁴ / (2 × 10⁻⁹ × 10⁻⁶) = 5.3 × 10⁻²⁰ m/s.",
-          "In a year (3.16 × 10⁷ s) that would shift the position by about 1.7 × 10⁻¹² m, about 1/60 of an atom’s diameter (taking 10⁻¹⁰ m), so even over a year nothing observable happens."
-        ),
-        example(
-          "An electron located to a micrometre",
-          "Now the same position knowledge for an electron.",
-          "Δv ≥ 1.0546 × 10⁻³⁴ / (2 × 9.109 × 10⁻³¹ × 10⁻⁶) = 57.9 m/s.",
-          "That is about 17% of the speed of sound in air (340 m/s). Even a loosely confined electron has a noticeable velocity spread, and the packet spreads accordingly, which is why electron beams need focusing."
-        ),
-        example(
-          "A Gaussian packet specified by its width",
-          "An electron has a Gaussian wave of position spread σₓ = 2 nm. What are σₖ and Δp for the minimum-uncertainty case?",
-          "For a Gaussian σₓ σₖ = 1/2, so σₖ = 1/(2 × 2 nm) = 0.25 nm⁻¹.",
-          "Δp = ħ σₖ = 1.0546 × 10⁻³⁴ × 0.25 × 10⁹ = 2.64 × 10⁻²⁶ kg·m/s, and Δx Δp = 2 × 10⁻⁹ × 2.64 × 10⁻²⁶ = 5.27 × 10⁻³⁵ = ħ/2, as required."
-        ),
-        example(
-          "A slit and a screen",
-          "Light of wavelength 500 nm passes through a slit 0.02 mm wide onto a screen 2.0 m away. Where is the first dark fringe?",
-          "θ ≈ λ / a = 500 × 10⁻⁹ / 2 × 10⁻⁵ = 0.025 rad.",
-          "y = L θ = 2.0 × 0.025 = 0.050 m = 50 mm from the centre. So the central bright band is about 100 mm wide, five thousand times the slit’s width."
-        ),
-      ],
-    },
-    {
-      id: "algorithms",
-      heading: "Where non-commuting measurements show up in algorithms",
-      blocks: [
-        p("The qubit version of the principle is not only a curiosity. Several standard algorithmic ideas rest on it."),
-        ul(
-          "Hadamard gates change basis. A state that is sharp in Z (|0⟩) becomes sharp in X (|+⟩) and fully random in Z. Interference-based algorithms use exactly this: they spread information into a basis where it can interfere, then rotate back.",
-          "Phase information is invisible to Z measurements. The states |+⟩ and |−⟩ give the same Z statistics (a 50–50 split), yet they are perfectly distinguishable in X. Algorithms such as Deutsch–Jozsa and phase estimation encode the answer in phase and rotate it into the measured basis at the end.",
-          "Readout errors and basis choice. Measuring in the wrong basis gives randomness, a common source of confusing results for beginners, and one of the first things to check when a circuit gives a flat histogram.",
-          "State tomography needs all three Pauli bases, as the Bloch table showed. The number of measurement settings grows with the number of qubits, which is one reason full tomography is only practical for a few qubits."
-        ),
-        example(
-          "How many copies to distinguish |+⟩ from |−⟩ in the Z basis?",
-          "Both states give 0 and 1 with probability ½ each when measured in Z.",
-          "No number of Z measurements can tell them apart, because the statistics are identical.",
-          "A single X measurement tells them apart with certainty: |+⟩ always gives +1 and |−⟩ always gives −1.",
-          "So the information was there all along, just in a variable that does not commute with the one being measured. This is the practical meaning of ΔX = 0 and ΔZ = 1 for |+⟩."
-        ),
-      ],
-    },
-    {
-      id: "summary",
-      heading: "Summary table",
-      blocks: [
-        table(
-          ["Idea", "Statement", "Number to remember"],
-          [
-            ["Position–momentum", "Δx Δp ≥ ħ/2", "ħ = 1.0546 × 10⁻³⁴ J·s"],
-            ["Wave packets", "Gaussian σₓσₖ = 1/2 (the minimum)", "Squeezing one spread widens the other"],
-            ["Spreading time", "τ = 2mσ₀²/ħ", "Electron at 1 nm: 1.7 × 10⁻¹⁴ s; baseball at 1 mm: about 10²⁷ s"],
-            ["General rule", "ΔA ΔB ≥ ½|⟨[A, B]⟩|", "Only non-commuting pairs trade off"],
-            ["Qubit", "ΔX² + ΔY² + ΔZ² = 2", "Fixed budget shared among three axes"],
-            ["Zero-point energy", "Confinement raises the minimum energy", "Electron in 0.1 nm box: 37.6 eV"],
-            ["Eavesdropping", "Wrong basis gives a random result", "25% error for intercept-and-resend"],
-          ],
-          "The main results of the lesson in one table."
-        ),
-        p("If you remember one thing, remember that the principle is about states and spreads, that it comes from describing states as waves (or vectors), and that it matters exactly when ħ/(2Δx) is comparable to the momentum scale of the system. Everything else is that statement applied to particular cases."),
-      ],
-    },
-    {
-      id: "more-practice",
-      heading: "More practice",
-      blocks: [
-        check(
-          ["An electron is in a Gaussian packet with σₓ = 0.5 nm. What are the minimum σₖ and Δv?", "σₖ = 1 nm⁻¹. Δp = ħσₖ = 1.05 × 10⁻²⁵ kg·m/s, so Δv = 1.16 × 10⁵ m/s."],
-          ["How long does it take a 1 nm electron packet to double in width? (Use σ(t) = σ₀√(1 + (t/τ)²).)", "Doubling needs √(1 + (t/τ)²) = 2, so t = √3 τ = 1.73 × 1.73 × 10⁻¹⁴ s = 3.0 × 10⁻¹⁴ s."],
-          ["A qubit has Bloch vector (0.6, 0, 0.8). Find ΔX, ΔY and ΔZ, and check the sum of squares.", "ΔX = √(1 − 0.36) = 0.8, ΔY = 1, ΔZ = √(1 − 0.64) = 0.6. Squares: 0.64 + 1 + 0.36 = 2."],
-          ["In intercept-and-resend with an eavesdropper who guesses the basis at random, what error rate appears on sifted bits?", "25%."],
-          ["A slit narrows from 0.1 mm to 0.05 mm. What happens to the angle of the first diffraction minimum?", "It doubles, since θ ≈ λ/a."],
-          ["An electron is confined in a 0.5 nm box. Is E₁ larger or smaller than for 1 nm, and by what factor?", "Larger, by a factor of 4, because E₁ ∝ 1/L²: 0.376 × 4 = 1.50 eV."],
-          ["Why does the baseball’s spreading time of about 10²⁷ s mean ‘no spreading’ in practice?", "That is about 10¹⁹ years, far longer than any experiment or the age of the universe, so the width stays at its starting value."],
-          ["A state of lifetime 1 μs has what minimum frequency spread by Δf = 1/(4πτ)?", "1/(4π × 10⁻⁶) = 79.6 kHz."],
-        ),
-      ],
-    },
-    {
-      id: "general",
-      heading: "The general rule for any two observables",
-      blocks: [
-        p("The position–momentum relation is one case of a general inequality. For two observables A and B, with commutator [A, B] = AB − BA,"),
-        math(["ΔA · ΔB ≥ ½ |⟨[A, B]⟩|"], "General uncertainty relation (usually credited to Robertson, a fact I give as background)."),
-        p("If the two observables commute, [A, B] = 0, the right side is zero and there is no such trade-off. They can be sharp together. This is why position and position-in-another-direction can both be known, but position and momentum along the same axis, where [x, p] = iħ, cannot."),
-        table(
-          ["Pair", "Commutator", "Can both be sharp?"],
-          [
-            ["x and p (same axis)", "iħ", "No"],
-            ["x and y", "0", "Yes"],
-            ["Spin along x and along z", "2i × (spin along y), in Pauli units", "Not in general"],
-            ["Energy and time-evolution of a stationary state", "0", "Yes, for energy eigenstates"],
-          ],
-          "Only non-commuting pairs trade off."
-        ),
-        p("Some people state “energy–time uncertainty”. Time is not an operator in the same way, and the relation has several different meanings, so I do not use it as a rule here."),
+        p("Close a slit in front of a laser and the spot gets wider; the double-slit lesson works through the full pattern."),
       ],
     },
     {
       id: "qubit",
-      heading: "A qubit example",
+      heading: "The qubit version: a variance budget and an entropic bound",
       blocks: [
-        p("For a qubit, the Pauli matrices X, Y, Z satisfy [X, Y] = 2iZ. The general inequality then gives ΔX · ΔY ≥ |⟨Z⟩|."),
-        example(
-          "A qubit in |0⟩",
-          "The state |0⟩ has ⟨Z⟩ = 1, so the bound says ΔX · ΔY ≥ 1.",
-          "Measuring X on |0⟩ gives +1 or −1 with equal probability, so ⟨X⟩ = 0 and ΔX = 1. The same holds for Y, giving ΔY = 1.",
-          "So ΔX · ΔY = 1, exactly the minimum. The state |0⟩ is perfectly sharp for Z (ΔZ = 0) but as uncertain as possible for X and Y."
+        p("For a qubit the measured observables are Pauli operators with outcomes ±1. If ⟨P⟩ is the expectation value, the variance is ⟨P²⟩ − ⟨P⟩² = 1 − ⟨P⟩², because P² = I. For a pure state the Bloch vector (⟨X⟩, ⟨Y⟩, ⟨Z⟩) has length 1, so"),
+        math(["ΔX² + ΔY² + ΔZ² = 3 − (⟨X⟩² + ⟨Y⟩² + ⟨Z⟩²) = 2"], "For every pure qubit state, the three Pauli variances add to exactly 2."),
+        table(
+          ["State", "(⟨X⟩, ⟨Y⟩, ⟨Z⟩)", "ΔX", "ΔY", "ΔZ", "Sum of squares"],
+          [
+            ["|0⟩", "(0, 0, 1)", "1.000", "1.000", "0.000", "2"],
+            ["|+⟩", "(1, 0, 0)", "0.000", "1.000", "1.000", "2"],
+            ["Tilted 45° from z toward x", "(0.707, 0, 0.707)", "0.707", "1.000", "0.707", "2"],
+            ["Equal on all three axes", "(0.577, 0.577, 0.577)", "0.816", "0.816", "0.816", "2"],
+            ["Bloch vector (0.6, 0, 0.8)", "(0.6, 0, 0.8)", "0.800", "1.000", "0.600", "2"],
+          ],
+          "QuantumAtlas calculation from ΔP = √(1 − ⟨P⟩²)."
         ),
-        p("This is the same fact as the Bloch-sphere picture: a state pointing along z has no information about x or y, so measuring those gives random results. Preparing a qubit that is sharp in all three directions is impossible, which is why the three Pauli measurements together are needed to learn a state (tomography)."),
-        callout("Why this matters for quantum computing", "Algorithms rely on states that are sharp in one basis and spread out in another. Measuring in the wrong basis gives random results, and this is exactly the uncertainty relation at work. It is also why quantum key distribution can detect eavesdropping: an eavesdropper cannot measure in two incompatible bases at once."),
+        p("There is a fixed budget of 2 units of variance. A state can make one direction perfectly sharp, but then the other two directions carry a variance of 1 each. No pure state makes all three sharp, and this is the reason single-qubit tomography needs measurements in three bases on many copies."),
+        h3("Seeing the trade-off on a circuit"),
+        p("The widget prepares the same state RY(π/3)|0⟩ on two qubits. Qubit 0 is measured directly, which is a Z measurement. Qubit 1 gets a Hadamard first, which turns the Z measurement into an X measurement. The state has ⟨Z⟩ = cos(π/3) = 0.5 and ⟨X⟩ = sin(π/3) = 0.866, so ΔZ = 0.866 and ΔX = 0.5: sharper in X than in Z, with ΔY = 1 making up the budget."),
+        circuit({
+          title: "One state, measured in Z (q0) and in X (q1)",
+          n: 2,
+          cols: [[g.RY(0, Math.PI / 3), g.RY(1, Math.PI / 3)], [g.H(1)]],
+          measure: [0, 1],
+          shots: 1024,
+          predict: "Before running: what fraction of shots give 0 on q0, and on q1? Remember that q0 is the rightmost bit.",
+          explain: "In NumPy, with q0 as the rightmost bit, the exact probabilities are 00: 0.6998, 01: 0.2333, 10: 0.0502, 11: 0.0167. So q0 (Z basis) gives 0 with probability 0.75 = (1 + ⟨Z⟩)/2, and q1 (X basis) gives 0 with probability 0.933 = (1 + ⟨X⟩)/2. The X result is more predictable than the Z result because this state leans toward the x axis. Sampled counts scatter around these values. QuantumAtlas simulation.",
+        }),
+        h3("Where Robertson goes blank, and the 1-bit fix"),
+        p("Now apply Robertson to X and Z: [X, Z] = −2iY, so ΔX ΔZ ≥ |⟨Y⟩|. For every state on the xz great circle ⟨Y⟩ = 0, and the bound says only ΔX ΔZ ≥ 0, even though no such state is sharp in both. Coles, Berta, Tomamichel and Wehner make this point in their review of entropic uncertainty relations, noting that the state dependence of Robertson’s bound was raised by Deutsch in 1983 and motivated a different kind of relation."),
+        p("The relation they describe as the best known is due to Maassen and Uffink in 1988. For two measurements with outcome bases {|xᵢ⟩} and {|zⱼ⟩}, it bounds the Shannon entropies of the outcomes: H(X) + H(Z) ≥ log₂(1/c), where c is the largest overlap |⟨xᵢ|zⱼ⟩|². For Pauli X and Z on a qubit every overlap is ½, so the bound is exactly 1 bit, for every state."),
+        table(
+          ["Tilt from z toward x", "H(Z) bits", "H(X) bits", "H(Z) + H(X)", "Robertson bound on ΔXΔZ", "Actual ΔXΔZ"],
+          [
+            ["0°", "0", "1", "1.0000", "0", "0"],
+            ["22.5°", "0.2333", "0.8916", "1.1249", "0", "0.3536"],
+            ["45°", "0.6009", "0.6009", "1.2018", "0", "0.5"],
+            ["60°", "0.8113", "0.3546", "1.1659", "0", "0.4330"],
+            ["90°", "1", "0", "1.0000", "0", "0"],
+          ],
+          "QuantumAtlas calculation for states in the xz plane. Robertson’s bound is zero throughout; the entropy sum never drops below 1 bit."
+        ),
+        p("At 0° the Z outcome is certain and the X outcome is a fair coin. The product ΔXΔZ is zero, so Robertson cannot tell this state from an impossible one sharp in both, while the entropy sum is exactly 1 bit and rises to 1.2018 at 45°."),
+      ],
+    },
+    {
+      id: "disturbance",
+      heading: "Error and disturbance: Ozawa’s inequality and a neutron test",
+      blocks: [
+        p("Heisenberg’s microscope was about something different from Kennard’s inequality: if you measure A with some error ε(A), how much must you disturb B, by an amount η(B)? It is tempting to write ε(A) η(B) ≥ ½|⟨[A, B]⟩| by analogy. That inequality is not a theorem, and it can fail."),
+        p("Erhart, Sponar, Sulyok, Badurek, Ozawa and Hasegawa tested it with neutron spins. In the arXiv version of their paper, dated 10 January 2012, they write Ozawa’s universally valid relation as"),
+        math(["ε(A)η(B) + ε(A)σ(B) + σ(A)η(B) ≥ ½ |⟨ψ|[A, B]|ψ⟩|"], "Ozawa’s error–disturbance relation as written by Erhart and colleagues. σ(A) and σ(B) are the standard deviations in the initial state."),
+        p("Their set-up, as the full text describes it, used A = σx and B = σy on neutrons prepared in |+z⟩. A first apparatus measured σ along a direction rotated from x by a detuning angle φ, and a second measured σy. Their theory predicts ε(A) = 2 sin(φ/2) and η(B) = √2 cos φ. In this state σ(A) = σ(B) = 1 and the right side is |⟨σz⟩| = 1. The listing evaluates both inequalities across the scanned angles."),
+        math([
+          "import numpy as np",
+          "# Erhart et al. (2012): A = σx, B = σy, state |+z>, so σ(A) = σ(B) = 1",
+          "# and ½|<[A,B]>| = |<σz>| = 1. Their predicted error and disturbance:",
+          "for deg in [0, 20, 40, 60, 80, 90]:",
+          "    phi = np.radians(deg)",
+          "    eps = 2 * np.sin(phi / 2)              # error of the σx measurement",
+          "    eta = np.sqrt(2) * np.cos(phi)         # disturbance of σy",
+          "    print(f\"{deg:2d}°  ε={eps:.4f}  η={eta:.4f}  εη={eps*eta:.4f}\"",
+          "          f\"  εη+ε+η={eps*eta + eps + eta:.4f}\")",
+          "phi = np.linspace(0, np.pi / 2, 100001)",
+          "prod = 2 * np.sin(phi / 2) * np.sqrt(2) * np.cos(phi)",
+          "print(f\"largest εη = {prod.max():.4f} at {np.degrees(phi[prod.argmax()]):.1f}°\")",
+          "",
+          "# Output:",
+          "#  0°  ε=0.0000  η=1.4142  εη=0.0000  εη+ε+η=1.4142",
+          "# 20°  ε=0.3473  η=1.3289  εη=0.4615  εη+ε+η=2.1378",
+          "# 40°  ε=0.6840  η=1.0834  εη=0.7411  εη+ε+η=2.5084",
+          "# 60°  ε=1.0000  η=0.7071  εη=0.7071  εη+ε+η=2.4142",
+          "# 80°  ε=1.2856  η=0.2456  εη=0.3157  εη+ε+η=1.8469",
+          "# 90°  ε=1.4142  η=0.0000  εη=0.0000  εη+ε+η=1.4142",
+          "# largest εη = 0.7698 at 48.2°",
+        ], "Run on 23 December 2026 with Python 3 and NumPy 2.5.3, using the error and disturbance formulas given by Erhart and colleagues."),
+        p("The naive product εη never reaches the bound of 1; its largest value is 0.7698, near 48°. Ozawa’s three-term sum never falls below √2 = 1.414. This matches what the authors report from their data: the Heisenberg-type product stayed below the limit across the scanned range, and the three-term relation was always satisfied. The trade-off is still there, in their words “when one observable is measured more precisely, the other is more disturbed”, but its correct form has three terms."),
+        p("Per the full text, the neutrons came from the TRIGA Mark II research reactor at the Vienna University of Technology, with a mean wavelength of 1.96 Å, a polarisation of about 99% and a final count rate of about 90 neutrons per second. These are the authors’ reported values."),
+        p("A second test came the same year from Rozema, Darabi, Mahler, Hayat, Soudagar and Steinberg (DOI 10.1103/PhysRevLett.109.100404). Their abstract reports a violation of Heisenberg’s measurement–disturbance relationship, using weak measurements to characterise a quantum system before and after it interacts with the measuring apparatus, and describes the work as implementing a 2010 proposal by Lund and Wiseman to confirm the revised relation Ozawa derived in 2003. Neither experiment touches Kennard’s inequality, a theorem about preparations."),
+      ],
+    },
+    {
+      id: "energy-time",
+      heading: "Energy and time: a speed limit and a linewidth",
+      blocks: [
+        p("Popular accounts often list ΔE Δt ≥ ħ/2 next to Δx Δp ≥ ħ/2. The SEP entry notes that such relations are not straightforward, because time is not an operator for most systems. Deffner and Campbell’s review of quantum speed limits agrees that time cannot in general be a Hermitian operator, and reads the relation as a statement about the intrinsic time scale of unitary dynamics."),
+        p("The sharp version they present is the Mandelstam–Tamm bound, which they place almost twenty years after Heisenberg’s paper. Here Δt is the time a system needs to evolve from its initial state to an orthogonal one, and ΔE is the spread of the Hamiltonian in the initial state:"),
+        math(["τ ≥ π ħ / (2 ΔE)"], "The Mandelstam–Tamm quantum speed limit, as given in Deffner and Campbell’s review. The review also gives the Margolus–Levitin form τ ≥ πħ/(2⟨E⟩), with the mean energy assumed non-negative."),
+        example(
+          "How fast can a 5 GHz qubit turn |+⟩ into |−⟩?",
+          "Take H = (ħω/2)Z with ω/2π = 5 GHz, an illustrative frequency for a superconducting qubit.",
+          "In |+⟩, ⟨Z⟩ = 0 and ⟨Z²⟩ = 1, so ΔE = (ħω/2) × 1 = ħω/2.",
+          "The bound is τ ≥ πħ/(2 × ħω/2) = π/ω = 1/(2 × 5 × 10⁹ s⁻¹) = 1.00 × 10⁻¹⁰ s = 100 ps.",
+          "The state evolves as (e^(−iωt/2)|0⟩ + e^(iωt/2)|1⟩)/√2, and its overlap with |+⟩ is cos²(ωt/2), which first reaches zero at t = π/ω. The bound is met exactly. A NumPy run of this evolution on a 200,001-point time grid (23 December 2026, NumPy 2.5.3) found the overlap first below 10⁻⁹ at 100.0 ps."
+        ),
+        h3("Lifetimes and linewidths"),
+        p("The other common meaning of energy–time uncertainty is spectroscopic: a state that decays cannot have a perfectly sharp energy. This is Fourier analysis again. If the probability of still being excited falls as e^(−t/τ), the amplitude falls as e^(−t/2τ), and the power spectrum of that amplitude is a Lorentzian whose full width at half maximum is Δf = 1/(2πτ). A numerical FFT of e^(−t/2τ) over 2,000 lifetimes, with time step 0.01τ, gave a width of 0.15900/τ against the exact 1/(2π) = 0.15915/τ, agreeing within the run’s frequency step of 0.0005/τ."),
+        table(
+          ["Lifetime τ (illustrative)", "Linewidth Δf = 1/(2πτ)", "What the number says"],
+          [
+            ["10 ns", "15.9 MHz", "A fast-decaying excited state has a line megahertz wide"],
+            ["1 µs", "159 kHz", "A hundred times longer life, a hundred times narrower line"],
+            ["100 µs", "1.59 kHz", "A transition with this lifetime cannot be resolved more finely than about a kilohertz"],
+          ],
+          "QuantumAtlas calculation. The lifetimes are illustrations, not values from any device."
+        ),
+        p("The speed limit and the linewidth are both exact statements, but neither is a commutator inequality like Δx Δp ≥ ħ/2, so it is safest to say which one you mean."),
+      ],
+    },
+    {
+      id: "applications",
+      heading: "Putting it to work: BB84 and squeezed light at LIGO",
+      blocks: [
+        p("Bennett and Brassard presented their key distribution protocol in Bangalore, at the International Conference on Computers, Systems and Signal Processing, 10 to 12 December 1984. Their rectilinear and diagonal polarisation bases are conjugate: a photon measured in the wrong one gives a random answer. That is the X–Z trade-off of the qubit section, with H(X) + H(Z) ≥ 1 bit."),
+        example(
+          "The error rate an intercept-and-resend eavesdropper causes",
+          "The eavesdropper measures each photon in a basis she picks at random and resends what she saw. Consider only the bits where sender and receiver later find they used the same basis.",
+          "With probability ½ she picks the right basis and causes no error. With probability ½ she picks the wrong one, her resent photon is in the conjugate basis, and the receiver’s result is a fair coin: an error with probability ½.",
+          "The error rate is ½ × ½ = ¼ = 25%. Bennett and Brassard state the same figure: the eavesdropper induces disagreements in 1/4 of the bits that are later re-measured in the original basis.",
+          "If sender and receiver compare n such bits, the chance that she causes no error on any of them is 0.75ⁿ: 0.0032 for n = 20, and below 10⁻⁶ from n = 49 (0.75⁴⁸ = 1.007 × 10⁻⁶, 0.75⁴⁹ = 7.6 × 10⁻⁷). Bennett and Brassard suggest comparing about a third of the bits."
+        ),
+        p("The quantum cryptography lesson develops the full protocol."),
+        h3("Squeezed light: moving uncertainty, not removing it"),
+        p("The LIGO Scientific Collaboration’s paper “Enhancing the sensitivity of the LIGO gravitational wave detector by using squeezed states of light” explains the idea in the language of this lesson. Laser light has equal uncertainty in its two quadratures, with the product at the minimum allowed; a squeezed state shrinks one quadrature’s uncertainty and grows the other’s, still obeying the inequality, and injected squeezed vacuum shrinks the quadrature that sets shot noise."),
+        p("The authors report injecting 10.3 ± 0.2 dB of squeezing into the LIGO Hanford detector H1 toward the end of 2011, and a shot-noise reduction of 2.15 dB, which they also express as 28%, in the band where shot noise limits the detector. Their detection efficiency was 44% ± 2%. These are their reported values. Two quick checks connect the numbers. A 2.15 dB improvement in amplitude sensitivity is a factor 10^(2.15/20) = 1.281, matching their 28%. And a simple loss model, in which a fraction η = 0.44 of the squeezed noise survives and the rest is replaced by ordinary vacuum noise, gives a noise variance of 0.44 × 10^(−1.03) + 0.56 = 0.601 of the vacuum level, or −2.21 dB, consistent with the roughly 2.2 dB the paper says could be detected given the losses. Most of the injected squeezing was lost to imperfect optics, not to quantum limits; the harmonic oscillator lesson gives the squeeze-parameter formulas."),
       ],
     },
     {
@@ -383,34 +388,45 @@ export const uncertaintyLesson: Lesson = {
         table(
           ["Misconception", "Better statement"],
           [
-            ["“It is about clumsy instruments disturbing the particle”", "It is a property of the state. Even perfect instruments obey it, because the spreads are over identical preparations."],
-            ["“The particle really has a position and momentum, we just can’t know them”", "That is one interpretation. In standard theory the state does not have sharp values for both."],
-            ["“It means everything is fuzzy”", "For large objects the minimum spreads are far below anything measurable, as the baseball shows."],
-            ["“It forbids measuring position very precisely”", "You can measure position as precisely as you like. The momentum spread of the state afterwards is then large."],
-            ["“Energy can be borrowed for short times”", "That is a loose popular phrase that I do not endorse. Use the commutator rule instead."],
+            ["“It is about clumsy instruments disturbing the particle”", "Kennard’s inequality is about spreads over identically prepared copies and holds for perfect instruments. Disturbance has its own relation, Ozawa’s, with three terms."],
+            ["“Heisenberg proved Δx Δp ≥ ħ/2”", "Heisenberg’s 1927 paper gave an order-of-magnitude argument; the exact inequality with standard deviations is Kennard’s, from the same year, and the general form is Robertson’s (1929)."],
+            ["“Everything is fuzzy”", "For a 145 g ball located to 1 mm the minimum velocity spread is 3.6 × 10⁻³¹ m/s. The bound is universal but usually negligible."],
+            ["“The error–disturbance product εη ≥ ½|⟨[A, B]⟩| is a law”", "It is not. With the formulas Erhart and colleagues give for their neutron set-up, εη ranges from 0 to 0.77 against a bound of 1, while Ozawa’s three-term relation holds."],
+            ["“ΔE Δt ≥ ħ/2 works exactly like Δx Δp”", "Time is not an operator. The exact statements are the Mandelstam–Tamm speed limit and the Fourier linewidth."],
           ],
-          "Misconceptions about uncertainty."
+          "Frequent misreadings and what the opened sources and calculations support."
         ),
+        h3("Why is the bound ħ/2 and not ħ or h?"),
+        p("With standard deviations as the measure of spread, Robertson’s derivation gives ½|⟨[x, p]⟩| = ½|iħ| = ħ/2, and the Gaussian reaches it, as the FFT run showed. Other measures of width, such as full width at half maximum, give other constants."),
       ],
     },
     {
-      id: "problems",
+      id: "practice",
       heading: "Practice problems",
       blocks: [
         check(
-          ["A proton is confined to Δx = 10⁻¹⁵ m (the size of a nucleus). What is the minimum Δp?", "Δp ≥ 1.0546 × 10⁻³⁴ / (2 × 10⁻¹⁵) = 5.3 × 10⁻²⁰ kg·m/s."],
-          ["If you halve Δx, what happens to the minimum Δp?", "It doubles."],
-          ["A 1 g bead has Δx = 1 μm. What is the minimum Δv?", "Δp ≥ 5.3 × 10⁻²⁹, so Δv ≥ 5.3 × 10⁻²⁶ m/s."],
-          ["Why can x and y be both sharp but x and p_x cannot?", "x and y commute, so the commutator is zero. [x, p_x] = iħ."],
-          ["A qubit is in |0⟩. What is the minimum ΔX · ΔY, and what is the actual value?", "1 and 1."],
-          ["What is the product σₓσₖ for a Gaussian packet?", "0.5."],
-          ["Does the uncertainty relation depend on how good the detector is?", "No. It is about the spread of results over identically prepared states."],
+          ["An electron is prepared in a Gaussian packet with σₓ = 0.5 nm. What are the minimum σₖ, Δp and Δv?", "For a Gaussian σₓσₖ = ½, so σₖ = 1/(2 × 0.5 nm) = 1 nm⁻¹ = 10⁹ m⁻¹. Then Δp = ħσₖ = 1.0546 × 10⁻³⁴ × 10⁹ = 1.05 × 10⁻²⁵ kg·m/s, and Δv = Δp/mₑ = 1.0546 × 10⁻²⁵ / 9.109 × 10⁻³¹ = 1.16 × 10⁵ m/s."],
+          ["A Gaussian packet has σₓ = 2 nm. Show that it saturates Kennard’s bound.", "σₖ = 1/(2 × 2 × 10⁻⁹ m) = 2.5 × 10⁸ m⁻¹, so Δp = ħσₖ = 2.64 × 10⁻²⁶ kg·m/s. The product ΔxΔp = 2 × 10⁻⁹ × 2.636 × 10⁻²⁶ = 5.27 × 10⁻³⁵ J·s, which is ħ/2 = 1.0546 × 10⁻³⁴ / 2 = 5.27 × 10⁻³⁵ J·s."],
+          ["Use Robertson’s inequality to find the minimum ΔX·ΔY for a qubit in |0⟩, and compare with the actual value.", "[X, Y] = 2iZ, so ΔXΔY ≥ ½|⟨2iZ⟩| = |⟨Z⟩| = 1 for |0⟩. In |0⟩, ⟨X⟩ = ⟨Y⟩ = 0, so ΔX = √(1 − 0) = 1 and ΔY = 1. The product is 1, exactly the minimum."],
+          ["A qubit has Bloch vector (0.6, 0, 0.8). Find ΔX, ΔY, ΔZ, check the variance budget, and evaluate Robertson’s bound for X and Z.", "ΔX = √(1 − 0.36) = 0.8, ΔY = √(1 − 0) = 1, ΔZ = √(1 − 0.64) = 0.6. Squares: 0.64 + 1 + 0.36 = 2. For X and Z, [X, Z] = −2iY, so the bound is |⟨Y⟩| = 0, while the actual product is 0.8 × 0.6 = 0.48: Robertson’s bound is blank here, as for every state in the xz plane."],
+          ["For the same state, compute H(Z) + H(X) and compare with the Maassen–Uffink bound.", "P(Z = +1) = (1 + 0.8)/2 = 0.9, so H(Z) = −0.9 log₂0.9 − 0.1 log₂0.1 = 0.1368 + 0.3322 = 0.4690 bits. P(X = +1) = (1 + 0.6)/2 = 0.8, so H(X) = −0.8 log₂0.8 − 0.2 log₂0.2 = 0.2575 + 0.4644 = 0.7219 bits. The sum is 1.1909 bits, above the 1-bit bound for X and Z."],
+          ["Show that every pure qubit state satisfies Schrödinger’s form of the X–Y inequality with equality.", "With {X, Y} = 0 the inequality reads ΔX²ΔY² ≥ ⟨X⟩²⟨Y⟩² + ⟨Z⟩². Write x, y, z for the Bloch components. The left side is (1 − x²)(1 − y²) = 1 − x² − y² + x²y². For a pure state 1 − x² − y² = z², so the left side is z² + x²y², which is the right side exactly."],
+          ["In the Erhart et al. set-up, at what detuning angle does ε(A) equal η(B), and do the two inequalities hold there?", "Set 2 sin(φ/2) = √2 cos φ. Using cos φ = 1 − 2 sin²(φ/2) and s = sin(φ/2): 2s = √2(1 − 2s²), so 2√2 s² + 2s − √2 = 0, giving s = (−2 + √(4 + 16))/(4√2) = (−2 + 4.4721)/5.6569 = 0.4370. Then φ = 2 arcsin(0.4370) = 51.8°, where ε = η = 0.874. The naive product is 0.874² = 0.764, below 1, so it fails; Ozawa’s sum is 0.764 + 0.874 + 0.874 = 2.51, above 1."],
+          ["A qubit with H = (ħω/2)Z starts in |+⟩. With ω/2π = 2 GHz (illustrative), what is the Mandelstam–Tamm time to reach an orthogonal state, and is it reached?", "ΔE = ħω/2, so τ ≥ πħ/(2ΔE) = π/ω = 1/(2 × 2 × 10⁹ s⁻¹) = 2.5 × 10⁻¹⁰ s = 250 ps. The overlap with |+⟩ is cos²(ωt/2), which is zero at t = π/ω = 250 ps, so the bound is reached exactly."],
+          ["In BB84 with intercept-and-resend, how many compared bits are needed to push the chance of missing the eavesdropper below 1%?", "Each compared bit shows no error with probability 0.75, so all n pass with probability 0.75ⁿ. Solve 0.75ⁿ < 0.01: n > ln 0.01 / ln 0.75 = 4.6052 / 0.2877 = 16.01, so n = 17 (0.75¹⁷ = 0.0075, while 0.75¹⁶ = 0.0100, just above 1%)."],
         ),
       ],
     },
   ],
   refs: [
-    { title: "Quantum Mechanics", url: "https://plato.stanford.edu/Entries/qm/", publisher: "Stanford Encyclopedia of Philosophy", note: "Opened in an earlier lesson. Formalism for states, observables and commutation." },
-    { title: "SciPy physical constants (CODATA)", url: "https://docs.scipy.org/doc/scipy/reference/constants.html", publisher: "SciPy documentation", note: "Source of the constants used in the calculations; the values were obtained by running scipy.constants locally, not by quoting the page." },
+    { title: "The Uncertainty Principle (Stanford Encyclopedia of Philosophy, Summer 2016 archive)", url: "https://plato.stanford.edu/archives/sum2016/entries/qt-uncertainty/", publisher: "Stanford Encyclopedia of Philosophy (Jan Hilgevoord and Jos Uffink)", note: "Opened 23 December 2026. Checked: Heisenberg’s 1927 paper in Zeitschrift für Physik vol. 43 and its title; the gamma-ray microscope argument; Kennard 1927 as the first exact inequality with standard deviations; Robertson 1929 generalisation; Schrödinger 1930 anticommutator term; Bohr’s 1928 Como lecture deriving relations from Fourier analysis; the caution that energy–time relations are not straightforward because time is not an operator, and Jordan’s 1927 remark." },
+    { title: "CODATA Recommended Values of the Fundamental Physical Constants: 2022 (wall card)", url: "https://www.physics.nist.gov/cuu/pdf/wall_2022.pdf", publisher: "NIST", note: "Opened 23 December 2026. Checked the printed values of h (exact), ħ = 1.054 571 817 × 10⁻³⁴ J s, mₑ = 9.109 383 7139 × 10⁻³¹ kg, mₚ = 1.672 621 925 95 × 10⁻²⁷ kg, e (exact), ε₀ = 8.854 187 8188 × 10⁻¹² F/m, a₀ = 5.291 772 105 44 × 10⁻¹¹ m, α = 7.297 352 5643 × 10⁻³, c (exact) and the Rydberg energy 13.605 693 122 990 eV." },
+    { title: "Werner Heisenberg – Facts", url: "https://www.nobelprize.org/prizes/physics/1932/heisenberg/facts/", publisher: "Nobel Prize Outreach", note: "Opened 23 December 2026. Checked the prize motivation (“for the creation of quantum mechanics…”), that the 1932 prize was received in 1933, and that the page names the uncertainty relation of 1927." },
+    { title: "Experimental demonstration of a universally valid error-disturbance uncertainty relation in spin-measurements", url: "https://arxiv.org/pdf/1201.1833", publisher: "arXiv (Erhart, Sponar, Sulyok, Badurek, Ozawa, Hasegawa)", note: "Opened 23 December 2026 (full-text PDF, dated 10 January 2012). Checked Ozawa’s three-term inequality as written there; A = σx, B = σy, state |+z⟩; the detuning angle φ; predicted ε(A) = 2 sin(φ/2) and η(B) = √2 cos φ; the reported result that the Heisenberg-type product stays below the limit while the three-term relation holds; TRIGA Mark II reactor at TU Vienna, 1.96 Å mean wavelength, about 99% polarisation, about 90 neutrons per second." },
+    { title: "Violation of Heisenberg’s Measurement-Disturbance Relationship by Weak Measurements", url: "https://arxiv.org/abs/1208.0034", publisher: "arXiv (Rozema, Darabi, Mahler, Hayat, Soudagar, Steinberg)", note: "Opened 23 December 2026 (abstract page only). Checked the authors, the DOI 10.1103/PhysRevLett.109.100404, and the abstract’s statements: weak measurements before and after the interaction, a reported violation of Heisenberg’s measurement-disturbance relationship, and the implementation of Lund and Wiseman’s 2010 proposal to confirm Ozawa’s 2003 relation." },
+    { title: "Entropic uncertainty relations and their applications", url: "https://www.arxiv.org/pdf/1511.04857", publisher: "arXiv (Coles, Berta, Tomamichel, Wehner)", note: "Opened 23 December 2026 (full-text PDF, first 100,000 characters read). Checked the Maassen–Uffink 1988 relation H(X) + H(Z) ≥ log(1/c) with c the largest overlap; c = ½ and a 1-bit bound for qubit X and Z; the point that Robertson’s bound is trivial for states in the xz plane; Deutsch 1983 on its state dependence." },
+    { title: "Quantum speed limits: from Heisenberg’s uncertainty principle to optimal quantum control", url: "https://arxiv.org/pdf/1705.08023", publisher: "arXiv (Deffner, Campbell)", note: "Opened 23 December 2026 (full-text PDF, first 100,000 characters read). Checked the Mandelstam–Tamm bound πħ/(2ΔH) for evolution to an orthogonal state, the Margolus–Levitin bound πħ/(2⟨H⟩), the statement that time cannot generally be a Hermitian operator, the reading of Δt as the time to evolve between states, and the remark that the bound came almost twenty years after 1927." },
+    { title: "Quantum cryptography: Public key distribution and coin tossing", url: "https://arxiv.org/pdf/2003.06557", publisher: "arXiv reprint (Bennett, Brassard)", note: "Opened 23 December 2026 (full-text PDF). Checked the conference (Computers, Systems and Signal Processing, Bangalore, 10–12 December 1984), the conjugate rectilinear and diagonal bases, the statement that measuring in the wrong basis gives a random answer, the 1/4 disagreement rate from a measure-and-resend eavesdropper, and the suggestion to compare about one third of the bits." },
+    { title: "Enhancing the sensitivity of the LIGO gravitational wave detector by using squeezed states of light", url: "https://arxiv.org/pdf/1310.0383v1", publisher: "arXiv (LIGO Scientific Collaboration)", note: "Opened 23 December 2026 (full-text PDF). Checked 10.3 ± 0.2 dB of injected squeezing, a 2.15 dB (28%) shot-noise reduction, 44% ± 2% detection efficiency and about 2.2 dB detectable, the LIGO Hanford H1 detector, the end-of-2011 timing, and the paper’s explanation of squeezing in terms of quadrature uncertainties and the Heisenberg inequality." },
   ],
 };
