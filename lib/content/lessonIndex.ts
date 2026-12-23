@@ -168,6 +168,16 @@ import { testingQuantumCodeLesson } from "./lessons/testing-quantum-code";
 import { otherSdksAndCloudServicesLesson } from "./lessons/other-sdks-and-cloud-services";
 import { projectBellTestOnRealHardwareLesson } from "./lessons/project-bell-test-on-real-hardware";
 import { projectGroverEndToEndLesson } from "./lessons/project-grover-end-to-end";
+import { projectFactor15And21WithShorLesson } from "./lessons/project-factor-15-and-21-with-shor";
+import { projectPhaseEstimationFromScratchLesson } from "./lessons/project-phase-estimation-from-scratch";
+import { projectVqeForH2Lesson } from "./lessons/project-vqe-for-h2";
+import { projectMaxCutWithQaoaLesson } from "./lessons/project-max-cut-with-qaoa";
+import { projectStateVectorSimulatorInNumpyLesson } from "./lessons/project-state-vector-simulator-in-numpy";
+import { projectSmallSurfaceCodeSimulationLesson } from "./lessons/project-small-surface-code-simulation";
+import { projectBb84SimulationWithNoiseLesson } from "./lessons/project-bb84-simulation-with-noise";
+import { howToReadAResearchPaperLesson } from "./lessons/how-to-read-a-research-paper";
+import { judgingQuantumAdvantageClaimsLesson } from "./lessons/judging-quantum-advantage-claims";
+import { faultTolerantResourceEstimateWorkedLesson } from "./lessons/fault-tolerant-resource-estimate-worked";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -339,6 +349,16 @@ export const lessons: Record<string, Lesson> = {
   "other-sdks-and-cloud-services": otherSdksAndCloudServicesLesson,
   "project-bell-test-on-real-hardware": projectBellTestOnRealHardwareLesson,
   "project-grover-end-to-end": projectGroverEndToEndLesson,
+  "project-factor-15-and-21-with-shor": projectFactor15And21WithShorLesson,
+  "project-phase-estimation-from-scratch": projectPhaseEstimationFromScratchLesson,
+  "project-vqe-for-h2": projectVqeForH2Lesson,
+  "project-max-cut-with-qaoa": projectMaxCutWithQaoaLesson,
+  "project-state-vector-simulator-in-numpy": projectStateVectorSimulatorInNumpyLesson,
+  "project-small-surface-code-simulation": projectSmallSurfaceCodeSimulationLesson,
+  "project-bb84-simulation-with-noise": projectBb84SimulationWithNoiseLesson,
+  "how-to-read-a-research-paper": howToReadAResearchPaperLesson,
+  "judging-quantum-advantage-claims": judgingQuantumAdvantageClaimsLesson,
+  "fault-tolerant-resource-estimate-worked": faultTolerantResourceEstimateWorkedLesson,
 };
 
 function clip(text: string, max = 155): string {
