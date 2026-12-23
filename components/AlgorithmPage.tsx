@@ -115,10 +115,52 @@ export default function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
                   ))}
                 </ul>
               ) : null}
+              {sec.table ? (
+                <div className="rounded-xl border border-line overflow-x-auto not-prose my-4">
+                  <table className="w-full text-sm">
+                    <caption className="text-left text-xs text-ink-soft p-2">{sec.table.caption}</caption>
+                    <thead>
+                      <tr>
+                        {sec.table.headers.map((h, i) => (
+                          <th key={i} className="text-left font-normal text-ink-soft py-1 px-2">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((r, i) => (
+                        <tr key={i}>
+                          {r.map((c, j) => (
+                            <td key={j} className="py-1 px-2 border-t border-line">{c}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+              {sec.code ? (
+                <figure className="not-prose my-4">
+                  <pre className="rounded-xl border border-line bg-line/30 p-3 text-xs text-ink overflow-x-auto whitespace-pre font-mono">{sec.code.lines.join("\n")}</pre>
+                  <figcaption className="text-xs text-ink-soft mt-1">{sec.code.caption}</figcaption>
+                </figure>
+              ) : null}
+              {sec.after
+                ? sec.after.map((p, i) => (
+                    <p key={`a${i}`}>{p}</p>
+                  ))
+                : null}
             </section>
           ))}
         <Faq items={algorithm.faq} />
         <Related title="Related algorithms" links={related} />
+        <Related
+          title="Lessons that go further"
+          links={(algorithm.lessonLinks ?? []).map((l) => ({ href: `/learn/${l.slug}`, label: l.title }))}
+        />
+        <Related
+          title="Dictionary entries"
+          links={(algorithm.termLinks ?? []).map((l) => ({ href: `/dictionary/${l.slug}`, label: l.title }))}
+        />
         {deep && deep.refs.length > 0 ? (
           <section>
             <h2>References and further reading</h2>
