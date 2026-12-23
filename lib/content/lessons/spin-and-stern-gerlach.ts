@@ -1,5 +1,5 @@
 import type { Lesson } from "../lessonTypes";
-import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { p, h3, ul, ol, math, example, callout, diagram, table, check, circuit, g } from "../lessonBuild";
 
 export const spinLesson: Lesson = {
   slug: "spin-and-stern-gerlach",
@@ -8,108 +8,226 @@ export const spinLesson: Lesson = {
   title: "Spin and the Stern–Gerlach Experiment",
   seoTitle: "Quantum Spin and the Stern–Gerlach Experiment Explained: Sequential Measurements, cos²(θ/2), MRI and Qubits",
   description:
-    "Quantum spin explained through the Stern–Gerlach experiment: why a spin gives only two outcomes, what happens when you measure along different axes in sequence, the formula cos²(θ/2), a chain of small rotations, and how spin connects to MRI and to qubits.",
+    "Quantum spin explained through the Stern–Gerlach experiment: the 1922 silver-beam result and its numbers, why a spin gives only two outcomes, chained measurements and the rule cos²(θ/2), spin frequencies from CODATA 2022, Rabi and Ramsey control, and how all of it becomes a qubit.",
   intro: [
-    "Spin is the quantum property that most directly becomes a qubit. It is a kind of intrinsic angular momentum, and it is peculiar in two ways: a measurement along any chosen axis gives only two possible results, and measurements along different axes interfere with each other. Both facts appear clearly in the Stern–Gerlach experiment.",
-    "This lesson describes the experiment, shows what happens when several such measurements are chained, derives the probability rule P = cos²(θ/2) as a table of numbers, computes how a series of small steps can rotate a spin with high probability, and links spin to magnetic resonance and to the qubit picture used in the rest of the course.",
-    "Numbers are computed with SciPy’s CODATA constants. The historical details of the 1922 experiment are background, which I give without having opened a source for this lesson.",
+    "Spin is the quantum property that most directly becomes a qubit. A measurement of a spin-½ particle along any axis you choose gives one of exactly two results, and measurements along different axes disturb each other in a precise, calculable way. The Stern–Gerlach experiment of 1922 was the first to show the two-result behaviour, using a beam of silver atoms and a magnet only 3.5 cm long.",
+    "This lesson starts from the reported numbers of that experiment and recomputes the size of the splitting from CODATA constants. It then chains measurements along different axes, derives the probability rule P = cos²(θ/2) from the spin matrices, simulates the chain with NumPy and with Qiskit Aer, and follows spin into magnetic resonance: the frequencies of electron and proton spins per tesla, Rabi flipping, and Ramsey interference.",
+    "Every number comes from an opened source (NIST’s CODATA 2022 table, the 2003 Physics Today history, Nobel Prize pages) or is computed in NumPy. Angular momentum algebra, the exclusion principle and Bell’s theorem now have their own Level 8 lessons and are summarised here with links.",
   ],
   youWillLearn: [
-    "What a Stern–Gerlach apparatus does and why it gives two spots rather than a smear.",
-    "What sequential measurements along different axes show, and the 1/4 result.",
-    "The rule P = cos²(θ/2) for measuring along an axis tilted by θ.",
-    "How a chain of small rotations can steer a spin, with computed probabilities.",
-    "The resonance frequencies of electron and proton spins in a magnetic field, and a link to MRI.",
-    "How all of this maps onto the Bloch-sphere picture of a qubit.",
+    "What Stern and Gerlach measured in 1922, with the apparatus numbers reported in the Physics Today history, and why it took until 1927 for the splitting to be attributed to spin.",
+    "How to estimate the splitting of a silver beam from the Bohr magneton, the field gradient and the atom’s speed.",
+    "What chained measurements along z, x and z show, and how to simulate them with mid-circuit measurements in Qiskit Aer.",
+    "Where the rule P = cos²(θ/2) comes from, and why a chain of N small steps succeeds with probability close to 1 − π²/(16N).",
+    "The resonance frequencies of electron, proton and neutron spins per tesla from CODATA 2022, and what they mean for MRI and for spin-qubit temperatures.",
+    "How Rabi oscillations and Ramsey fringes turn spin resonance into single-qubit gates and clocks.",
+    "How spin-½ maps onto the Bloch-sphere qubit used in the rest of the course.",
   ],
   prerequisites: [
     { slug: "what-is-quantum-mechanics", title: "What Is Quantum Mechanics?" },
     { slug: "uncertainty-principle", title: "The Uncertainty Principle" },
+    { slug: "the-wavefunction-and-the-born-rule", title: "The Wavefunction and the Born Rule" },
   ],
   next: [
+    { slug: "angular-momentum-in-quantum-mechanics", title: "Angular Momentum in Quantum Mechanics" },
+    { slug: "identical-particles-and-spin-statistics", title: "Identical Particles and Spin Statistics" },
+    { slug: "bells-theorem", title: "Bell’s Theorem" },
     { slug: "the-math-of-a-qubit", title: "The Math of a Qubit" },
-    { slug: "quantum-interpretations", title: "Interpretations of Quantum Mechanics" },
-    { slug: "superposition", title: "Superposition" },
   ],
-  checkedOn: "December 2, 2026",
+  checkedOn: "December 23, 2026",
   refsNote:
-    "The numbers here are my own calculations with SciPy’s CODATA constants and numpy. The description of the Stern–Gerlach experiment (a beam of atoms in a non-uniform magnetic field splitting into two beams) and its 1922 date are standard background that I did not look up for this lesson. The Stanford Encyclopedia of Philosophy entry on quantum mechanics, opened in an earlier lesson, covers states and measurement in general.",
+    "Explanations, worked examples and numbers in this lesson were written and computed for this site with NumPy 2.5.3 (SciPy 1.18.1 for one matrix exponential, Qiskit 2.6.3 and Qiskit Aer 0.18.4 for two listings); the circuit widgets are QuantumAtlas simulations. Physical constants are the CODATA 2022 values on NIST’s table, and the silver atomic weight is NIST’s. Each reference below was opened on 23 December 2026, and its note says what was checked on that page. Apparatus figures for the 1922 experiment are the values reported in the cited Physics Today article; dates and prize citations come only from the opened pages. Hardware and experiment figures are reported values at the date of the source, and illustrative numbers chosen for the examples are labelled as illustrations.",
   sections: [
     {
       id: "experiment",
-      heading: "The experiment",
+      heading: "The 1922 experiment and what it was meant to test",
       blocks: [
-        p("A particle with spin behaves like a tiny magnet. In a magnetic field that changes strongly with position, such a magnet is pushed by a force that depends on how it is oriented. In the Stern–Gerlach experiment (carried out in 1922, as background), a beam of atoms passes through such a field and lands on a screen."),
-        p("If the little magnets could point in any direction, the force would vary continuously and the beam would smear into a line. What was seen is two separate spots. For a spin-½ particle, the measurement along the field’s axis gives only two results, conventionally called “up” and “down”, and each atom lands in one of two places."),
-        callout("The key fact", "For a spin-½ particle, a measurement along any axis you choose gives one of exactly two outcomes. The axis is your choice, but the number of outcomes is always two."),
-      ],
-    },
-    {
-      id: "sequence",
-      heading: "Chaining measurements",
-      blocks: [
-        p("Now put apparatus in sequence and keep only some beams. Let Z be the vertical axis and X the horizontal one."),
-        ol(
-          "Pass atoms through a Z-measurement, and keep only the “up” beam. All remaining atoms are up along Z.",
-          "Pass this beam through an X-measurement. It splits into two beams, “right” and “left”, with half the atoms in each. Keep only “right”.",
-          "Pass the “right” beam through a second Z-measurement. A classical magnet that was up would remain up. Here, the beam splits again, half up and half down."
-        ),
+        p("A particle with a magnetic moment behaves like a tiny bar magnet, and in a field that changes strongly from place to place it is pushed by an amount that depends on its orientation. Otto Stern proposed using this push to sort atoms by orientation, and he and Walter Gerlach carried out the experiment in Frankfurt in 1922. The Nobel Prize page for Stern’s 1943 physics prize describes it in one line: a beam of silver atoms passed through an inhomogeneous magnetic field and formed two distinct beams instead of the spread that classical physics predicted. The prize itself was awarded “for his contribution to the development of the molecular ray method and his discovery of the magnetic moment of the proton”."),
+        p("The 2003 Physics Today article by Bretislav Friedrich and Dudley Herschbach gives the apparatus numbers. Silver vapour effused from an oven heated to 1000 °C, two slits 0.03 mm wide collimated the beam, and the deflecting magnet was 3.5 cm long, with a field of about 0.1 tesla and a gradient of about 10 tesla per centimetre. The splitting achieved was only 0.2 mm, misalignments of more than 0.01 mm could spoil a run, and the apparatus usually worked for only a few hours between breakdowns. A postcard from Gerlach to Niels Bohr reporting the result is dated 8 February 1922."),
         table(
-          ["Stage", "Fraction of the original atoms left"],
+          ["Quantity (as reported by Friedrich and Herschbach)", "Value"],
           [
-            ["After first Z filter (keep up)", "1/2 of the source, or all of this beam"],
-            ["After X filter (keep right)", "1/2 of the beam"],
-            ["After second Z, outcome up", "1/2 of those, so 1/4 of the beam"],
+            ["Atom", "Silver"],
+            ["Oven temperature", "1000 °C"],
+            ["Collimating slits", "0.03 mm wide"],
+            ["Magnet length", "3.5 cm"],
+            ["Field and gradient", "about 0.1 T and 10 T/cm"],
+            ["Mean speed of silver atoms at 1000 °C (from Stern’s separate 1920 measurement)", "about 660 m/s"],
+            ["Splitting achieved", "0.2 mm"],
           ],
-          "The 1/4: of the atoms that were up along Z, a quarter are still up along Z after a detour through X."
+          "Apparatus figures as reported in the Physics Today article; they are the authors’ values, not measurements of mine."
         ),
-        p("Without the middle X filter, every atom that passed the first Z filter as “up” would also pass a second Z filter as “up”, so the fraction is 1, not 1/4. The middle measurement erased the earlier information. This is the uncertainty relation of the previous lesson seen in an experiment: the state cannot be sharp along both Z and X, so forcing it to be sharp along X makes Z random again."),
-      ],
-    },
-    {
-      id: "rule",
-      heading: "The probability rule for a tilted axis",
-      blocks: [
-        p("Suppose a spin is “up” along an axis and you measure along an axis tilted by an angle θ from it. The probability of “up” along the new axis is"),
-        math(["P(up) = cos²(θ / 2),     P(down) = sin²(θ / 2)"], "The rule for spin-½, in terms of the angle θ between the axes."),
-        table(
-          ["Angle θ between axes", "P(same direction)", "Comment"],
-          [
-            ["0°", "1.000", "Same axis: certain"],
-            ["60°", "0.750", "cos²(30°)"],
-            ["90°", "0.500", "Perpendicular axes: a coin flip, as in the X-then-Z example"],
-            ["180°", "0.000", "Opposite axis: certain to get the opposite"],
-          ],
-          "Computed from cos²(θ/2). Note the half angle, which is characteristic of spin-½."
-        ),
-        p("The half-angle is the same factor that appears on the Bloch sphere: a qubit state at polar angle θ is cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩. A spin pointing along some direction on the sphere is exactly such a state, which is why the spin-½ particle is the model for the qubit."),
+        p("What was the experiment testing? According to the same article, the Bohr model of the atom implied that the angular momentum of a silver atom could point only two ways relative to a field, a prediction called space quantization, while classical mechanics predicted a beam broadened into a continuous band. Stern wrote beforehand that the experiment, if it worked, would decide between the quantum and classical views. The two spots on the collecting plate supported space quantization. As the next sections show, the reason for the two spots later turned out to be different from the one Bohr’s model gave."),
+        callout("The key fact", "For a spin-½ particle, a measurement of the spin component along any axis you choose gives one of exactly two outcomes, conventionally +ħ/2 (“up”) and −ħ/2 (“down”). The axis is your choice; the number of outcomes is always two."),
       ],
     },
     {
       id: "force",
-      heading: "How the apparatus works: a force on a tiny magnet",
+      heading: "Why the beam splits: estimating 0.2 mm from constants",
       blocks: [
-        p("It helps to see why the beam splits at all. A magnetic moment μ in a magnetic field has energy −μ·B. If the field changes with position, there is a force on the moment equal to the gradient of this energy, so the component along the field direction is F = μz · dB/dz. The two possible values of μz for a spin-½ particle, plus and minus, give two forces of opposite sign, and so two beams."),
+        p("A magnetic moment μ in a field B has energy −μ·B. When the field varies in space, the moment feels a force equal to the gradient of μ·B. Zwiebach’s MIT notes on spin write this as F = ∇(μ·B) and, for a field and gradient that both point mainly along z, approximate it as F ≈ μz ∂Bz/∂z. A spin-½ atom has two possible values of μz, plus and minus about one Bohr magneton, so it feels one of two equal and opposite forces."),
+        math([
+          "F = μz · ∂Bz/∂z          (force along z)",
+          "a = F / m                (acceleration of the atom)",
+          "t = L / v                (time spent inside a magnet of length L)",
+          "d = ½ a t² = μz (∂Bz/∂z) L² / (2 m v²)",
+        ], "Deflection at the exit of the magnet for an atom moving at constant speed v along the beam."),
         example(
-          "An illustrative deflection",
-          "Take a moment of one Bohr magneton, μ = 9.274 × 10⁻²⁴ J/T, a field gradient of 10⁴ T/m (10 T per millimetre), a silver atom of mass 107.87 u = 1.79 × 10⁻²⁵ kg, a speed of 500 m/s and a magnet 3.5 cm long. These are values I chose for illustration, not the numbers of the 1922 apparatus.",
-          "The force is F = 9.274 × 10⁻²⁴ × 10⁴ = 9.27 × 10⁻²⁰ N, so the acceleration is a = F/m = 5.2 × 10⁵ m/s².",
-          "The atom spends t = 0.035 / 500 = 7.0 × 10⁻⁵ s in the magnet, so it is deflected by ½ a t² = 1.27 mm up or down.",
-          "The two beams therefore end about 2.5 mm apart. A millimetre-scale separation is easy to see, which is why a purely quantum effect could be seen with a tabletop instrument."
+          "Recomputing the 1922 splitting",
+          "Take μz = one Bohr magneton, 9.274 010 0657 × 10⁻²⁴ J/T (CODATA 2022), the reported gradient of 10 T/cm = 1000 T/m, magnet length L = 0.035 m and speed v = 660 m/s. The mass of a silver atom is its standard atomic weight 107.8682 (NIST) times the atomic mass constant 1.660 539 068 92 × 10⁻²⁷ kg, which is 1.791 × 10⁻²⁵ kg.",
+          "Force: F = 9.274 × 10⁻²⁴ × 1000 = 9.27 × 10⁻²¹ N. Acceleration: a = F/m = 5.18 × 10⁴ m/s², about five thousand times the acceleration of gravity.",
+          "Time in the magnet: t = 0.035 / 660 = 5.30 × 10⁻⁵ s. Deflection: d = ½ × 5.18 × 10⁴ × (5.30 × 10⁻⁵)² = 0.0728 mm, up for one spin value and down for the other.",
+          "The two beams therefore leave the magnet about 0.146 mm apart. The reported splitting was 0.2 mm, so this crude estimate lands within a factor of 1.4 of it.",
+          "The estimate ignores two things that both matter: atoms in a thermal beam have a spread of speeds, and d grows as 1/v², so slow atoms are deflected much more; and it stops at the magnet’s exit, while any flight path between the magnet and the plate adds more separation. With only the numbers in the table, a 0.2 mm splitting at the exit would need atoms of 563 m/s."
         ),
-        p("The important point is not the size of the deflection but the number of spots. A classical magnet could have any value of μz between −μ and +μ and the beam would smear over the whole range. A beam that lands in just two places says that only two values of μz occur."),
-        callout("Spin is not a spinning ball", "If the electron were a tiny ball spinning like a top, its surface speed would have to exceed the speed of light to reproduce its measured magnetic moment, according to the usual textbook argument (background, not looked up here). Spin is best regarded as an intrinsic property with the mathematics of angular momentum, not as literal rotation."),
+        math([
+          "import numpy as np",
+          "muB = 9.2740100657e-24          # J/T, CODATA 2022 (NIST)",
+          "u = 1.66053906892e-27           # kg, atomic mass constant (NIST)",
+          "m = 107.8682 * u                # silver, standard atomic weight (NIST)",
+          "grad = 10 / 0.01                # 10 T/cm in T/m (Physics Today)",
+          "L, v = 0.035, 660.0             # magnet length (m), mean speed (m/s)",
+          "F = muB * grad",
+          "a = F / m",
+          "t = L / v",
+          "d = 0.5 * a * t**2",
+          "print(f\"F = {F:.3e} N, a = {a:.3e} m/s^2\")",
+          "print(f\"t = {t:.3e} s, deflection = {d*1e3:.4f} mm\")",
+          "print(f\"splitting at magnet exit = {2*d*1e3:.4f} mm\")",
+          "for v2 in (400, 660, 900):",
+          "    print(v2, f\"{2*0.5*a*(L/v2)**2*1e3:.3f} mm\")",
+          "",
+          "# output:",
+          "# F = 9.274e-21 N, a = 5.178e+04 m/s^2",
+          "# t = 5.303e-05 s, deflection = 0.0728 mm",
+          "# splitting at magnet exit = 0.1456 mm",
+          "# 400 0.396 mm",
+          "# 660 0.146 mm",
+          "# 900 0.078 mm",
+        ], "Run on 23 December 2026 with Python 3 and NumPy 2.5.3. Constants are CODATA 2022 values from NIST; apparatus numbers are those reported by Friedrich and Herschbach; the speeds 400 and 900 m/s are illustrations of the spread. The output lines are what the run printed."),
+        p("The speed loop shows why a real silver beam does not land as two sharp dots: an atom at 400 m/s is split by 0.40 mm, one at 900 m/s by only 0.08 mm. Each half of the beam is smeared by the speed spread, but no atom lands in the middle, because no μz value is near zero. A classical magnet could have any μz between −μ and +μ, and its deflections would fill the whole band from the top beam to the bottom one."),
       ],
     },
     {
-      id: "math",
-      heading: "The mathematics: states, operators, and the cos⁴ rule",
+      id: "silver",
+      heading: "Why silver gives two spots, and why spin came later",
       blocks: [
-        p("A spin-½ state is a two-component vector. Measuring along z has the two outcomes |↑⟩ = (1, 0) and |↓⟩ = (0, 1), with spin values +ħ/2 and −ħ/2. Measuring along x uses the states |→⟩ = (1, 1)/√2 and |←⟩ = (1, −1)/√2. The operators are the Pauli matrices times ħ/2."),
-        p("A state pointing along a direction at polar angle θ and azimuth φ is cos(θ/2)|↑⟩ + e^(iφ) sin(θ/2)|↓⟩, the Bloch-sphere formula. The probability of finding it “up” along z is cos²(θ/2), which is the rule from the previous section, now with its source visible."),
-        p("The three-filter experiment generalises. Prepare up along z, pass through a filter along an axis at angle θ from z, keeping the “up” outcome, then measure along z again. The first step has probability cos²(θ/2). The second step is the same geometry in reverse, also cos²(θ/2). So the overall fraction is cos⁴(θ/2)."),
+        p("Zwiebach’s notes explain why silver behaves as a single spin-½ magnet: its magnetic moment comes from its last electron, which sits in a 5s state with no orbital angular momentum. So the silver beam was, in effect, a beam of electron spins carried by heavy, neutral atoms that the magnet could push without the complications a free charged electron would bring."),
+        p("That explanation was not available in 1922. Friedrich and Herschbach note that electron spin was postulated in 1925, and that the earliest attribution of the silver splitting to spin they found was a 1927 remark by Ronald Fraser that silver’s ground-state orbital angular momentum is zero. The splitting had matched Bohr’s prediction of two orientations, but for the wrong reason: the moment comes from half a unit of spin, not from an orbit. The moment is still very close to one Bohr magneton because the electron’s g-factor is close to 2, a point the article ties to the Thomas factor of two recognised in 1926. CODATA 2022 lists the electron g-factor as −2.002 319 304 360 92; its magnitude, just above 2, is the factor that makes the electron’s spin moment almost exactly one Bohr magneton."),
+        example(
+          "Why the electron is not a spinning ball",
+          "Zwiebach’s notes state that the electron’s spin is intrinsic and the electron cannot be a spinning ball of charge. A quick calculation shows the problem with the ball picture. Suppose, as an illustration, that the electron were a ring of radius equal to the classical electron radius, rₑ = 2.817 940 3205 × 10⁻¹⁵ m (CODATA 2022), carrying angular momentum ħ/2.",
+          "For a ring, L = mₑ v r, so v = (ħ/2)/(mₑ rₑ) = (1.0546 × 10⁻³⁴ / 2) / (9.109 × 10⁻³¹ × 2.818 × 10⁻¹⁵) = 2.05 × 10¹⁰ m/s.",
+          "That is 68.5 times the speed of light. A uniform solid sphere, with L = (2/5) mₑ v r at its equator, does worse: 171 times the speed of light.",
+          "A bigger ball would spin more slowly, but the calculation shows how strained the rotating-ball picture is from the start. Spin is best treated as an intrinsic property with the mathematics of angular momentum, as the angular momentum lesson develops."
+        ),
+      ],
+    },
+    {
+      id: "sequence",
+      heading: "Chaining measurements: z, then x, then z",
+      blocks: [
+        p("The most instructive version of the experiment uses several magnets in a row, with some output beams blocked. Zwiebach’s notes describe three arrangements, which I summarise with z as the vertical axis and x as a horizontal one."),
+        ol(
+          "z then z. Keep only the up beam from a first z-magnet and send it into a second z-magnet. Everything comes out up. Nothing comes out down.",
+          "z then x. Send the z-up beam into an x-magnet. It splits into two equal beams, x-right and x-left. A state with a definite z-value has amplitude for both x-values.",
+          "z then x then z. Keep only one of the x beams and send it into a third z-magnet. It splits equally into up and down again, even though every atom entering the x-magnet had been up along z."
+        ),
         table(
-          ["Angle θ of the middle filter", "cos²(θ/2) per step", "Fraction that finally exit up along z"],
+          ["Stage", "Fraction of the z-up beam left"],
+          [
+            ["After the first z filter (keep up)", "1"],
+            ["After the x filter (keep right)", "1/2"],
+            ["After the second z filter (keep up)", "1/2 × 1/2 = 1/4"],
+            ["Same, with the x filter removed", "1"],
+          ],
+          "Of the atoms that were up along z, a quarter are still up along z after a detour through an x filter."
+        ),
+        p("A classical magnet that had been up would stay up. Here, the middle measurement leaves no record of the earlier z result: the state after the x filter is exactly x-right, whatever came before. This is the uncertainty relation of the previous lesson seen in an experiment. A spin-½ state cannot be sharp along both z and x, so making it sharp along x makes z random again."),
+        p("A qubit simulator can perform the same three measurements on one qubit. Measuring z is an ordinary measurement; measuring x is a Hadamard, a measurement, and a Hadamard back. The listing below records all three outcomes for 100,000 runs and then keeps only the runs that a pair of beam blocks would let through."),
+        math([
+          "from qiskit import QuantumCircuit",
+          "from qiskit_aer import AerSimulator",
+          "",
+          "qc = QuantumCircuit(1, 3)",
+          "qc.measure(0, 0)        # first Stern-Gerlach box: z",
+          "qc.h(0)                 # rotate so that a z measurement reads x",
+          "qc.measure(0, 1)        # second box: x (0 = right, 1 = left)",
+          "qc.h(0)                 # rotate back",
+          "qc.measure(0, 2)        # third box: z again",
+          "",
+          "sim = AerSimulator(seed_simulator=7)",
+          "counts = sim.run(qc, shots=100_000).result().get_counts()",
+          "print(dict(sorted(counts.items())))",
+          "# bit strings read c2 c1 c0; keep c0 = 0 (z up) and c1 = 0 (x right)",
+          "kept = {k: v for k, v in counts.items() if k[1:] == \"00\"}",
+          "n = sum(kept.values())",
+          "print(\"kept after z-up and x-right:\", n)",
+          "print(\"fraction z-up at the end:\", round(kept.get(\"000\", 0) / n, 4))",
+          "",
+          "# output:",
+          "# {'000': 25312, '010': 24845, '100': 25017, '110': 24826}",
+          "# kept after z-up and x-right: 50329",
+          "# fraction z-up at the end: 0.5029",
+        ], "Run on 23 December 2026 with Qiskit 2.6.3 and Qiskit Aer 0.18.4, simulator seed 7. Aer performs the mid-circuit measurements and collapses the state each time. The output lines are what the run printed."),
+        p("The qubit starts in |0⟩, so the first measurement always reads 0 and no run is discarded there. Of the 100,000 runs, 50,329 pass the x-right block, and 25,312 of those read up at the end: 25.3% of the original beam, against the exact 25%."),
+      ],
+    },
+    {
+      id: "rule",
+      heading: "States, matrices and the tilted-axis rule",
+      blocks: [
+        p("A spin-½ state is a two-component complex vector. In Zwiebach’s notation the z basis states are |z;+⟩ = (1, 0) and |z;−⟩ = (0, 1), and the spin operators are Ŝᵢ = (ħ/2)σᵢ, with the Pauli matrices σx, σy, σz. The x eigenstates are |x;±⟩ = (1, ±1)/√2. For a unit vector n = (sin θ cos φ, sin θ sin φ, cos θ), the spin along n is (ħ/2) n·σ, and its up state is"),
+        math([
+          "|n;+⟩ = cos(θ/2) |z;+⟩ + e^(iφ) sin(θ/2) |z;−⟩",
+          "P(up along n | prepared up along z) = |⟨n;+|z;+⟩|² = cos²(θ/2)",
+          "P(down along n | prepared up along z) = sin²(θ/2)",
+        ], "The tilted-axis rule follows from the eigenvector of n·σ. The half angle is characteristic of spin-½."),
+        p("The same formula is the Bloch-sphere parametrisation of a qubit: polar angle θ, azimuth φ. A spin pointing along n is a qubit state at the point n on the sphere, which is why spin-½ is the standard model of a qubit. The listing below finds the eigenvector of n·σ numerically for several tilts and checks the rule, rather than assuming it."),
+        math([
+          "import numpy as np",
+          "sx = np.array([[0, 1], [1, 0]]); sy = np.array([[0, -1j], [1j, 0]])",
+          "sz = np.array([[1, 0], [0, -1]])",
+          "",
+          "def up_along(theta, phi=0.0):",
+          "    n = [np.sin(theta)*np.cos(phi), np.sin(theta)*np.sin(phi), np.cos(theta)]",
+          "    S = n[0]*sx + n[1]*sy + n[2]*sz          # n.sigma",
+          "    w, V = np.linalg.eigh(S)",
+          "    return w, V[:, np.argmax(w)]             # eigenvalue +1 state",
+          "",
+          "up = np.array([1, 0])",
+          "for deg in (0, 60, 90, 120, 180):",
+          "    w, n_up = up_along(np.radians(deg))",
+          "    p = abs(np.vdot(n_up, up))**2",
+          "    print(deg, w.round(6), round(p, 4), round(p**2, 4))",
+          "print(\"[sx,sy] = 2i sz:\", np.allclose(sx@sy - sy@sx, 2j*sz))",
+          "",
+          "# output:",
+          "# 0 [-1.  1.] 1.0 1.0",
+          "# 60 [-1.  1.] 0.75 0.5625",
+          "# 90 [-1.  1.] 0.5 0.25",
+          "# 120 [-1.  1.] 0.25 0.0625",
+          "# 180 [-1.  1.] 0.0 0.0",
+          "# [sx,sy] = 2i sz: True",
+        ], "Run on 23 December 2026 with Python 3 and NumPy 2.5.3. The third column is cos²(θ/2), the fourth its square (used in the next section). The output lines are what the run printed."),
+        p("The eigenvalues of n·σ are −1 and +1 for every direction, so the measured component is ±ħ/2 along any axis: the two-spot result in matrix form. And the commutator [σx, σy] = 2iσz is not zero, which is why the x and z measurements in the previous section disturb each other."),
+        circuit({
+          title: "Measuring a spin along an axis tilted by 120°",
+          n: 1,
+          cols: [[g.RY(0, (2 * Math.PI) / 3)]],
+          shots: 1024,
+          predict: "The qubit starts as spin-up along z. RY(2π/3) turns the state by 120° about y before an ordinary z measurement, which gives the same statistics as measuring the original state along an axis tilted by 120°. How often should you see 0?",
+          explain: "The amplitude of |0⟩ is cos(60°) = 0.5, so P(0) = 0.25 and P(1) = 0.75: about 256 zeros and 768 ones in 1,024 shots, give or take about 14. Try 2π/3 replaced by π/3 to get the 60° row of the table, P(0) = 0.75. QuantumAtlas simulation.",
+        }),
+      ],
+    },
+    {
+      id: "cos4",
+      heading: "Three filters and the cos⁴ rule",
+      blocks: [
+        p("The z–x–z experiment generalises. Prepare up along z, pass the beam through a filter along an axis tilted by θ, keeping its up output, and then measure along z again. The first step succeeds with probability cos²(θ/2). The second step is the same geometry in reverse and also has probability cos²(θ/2). So the fraction that finally exits up along z is cos⁴(θ/2)."),
+        table(
+          ["Tilt θ of the middle filter", "cos²(θ/2) per step", "Fraction exiting up along z"],
           [
             ["0°", "1.000", "1.000"],
             ["30°", "0.933", "0.871"],
@@ -120,197 +238,31 @@ export const spinLesson: Lesson = {
             ["150°", "0.067", "0.0045"],
             ["180°", "0.000", "0.000"],
           ],
-          "Computed from cos⁴(θ/2). The 90° row is the 1/4 result of the earlier section. A tilt of 45° passes 73%."
+          "Computed from cos²(θ/2) and its square. The 90° row is the 1/4 of the previous section."
         ),
-        p("There is a striking comparison. At 0° the middle filter is harmless and every atom gets through. At 180° the middle filter is the opposite of the original and the answer is zero. At 90° you lose three quarters of the beam. It is not that the middle filter “blocks” atoms in any ordinary sense; it re-prepares the state in a new direction, and the final measurement is against the original direction."),
-      ],
-    },
-    {
-      id: "pauli",
-      heading: "Spin and the structure of matter",
-      blocks: [
-        p("Spin-½ has a consequence that shapes the whole periodic table. Electrons are particles of this kind, and the Pauli exclusion principle (background) says no two of them can occupy exactly the same state. Each orbital has room for one spin-up and one spin-down electron, and so for two electrons in all."),
-        p("For hydrogen-like atoms, the number of orbitals in shell n is n², so the number of electrons that fit in shell n is 2n²."),
-        table(
-          ["Shell n", "Orbitals (n²)", "Electrons that fit (2n²)"],
-          [["1", "1", "2"], ["2", "4", "8"], ["3", "9", "18"], ["4", "16", "32"]],
-          "Computed from 2n². These numbers, 2, 8, 18 and 32, are the same as the row lengths one gets by counting the filling of shells in the periodic table, with the usual caveat that real atoms fill subshells in a more complex order (background)."
-        ),
-        p("The ‘two’ in 2n² is the two outcomes of a spin-½ measurement. Without spin, each orbital would hold one electron, the shells would fill twice as slowly, and chemistry would look entirely different. So the two-outcome nature of spin is more than an abstract qubit property: it is the reason atoms have the structure they do."),
+        p("The middle filter does not “block” atoms in any ordinary sense: it re-prepares every atom it passes in a new direction, and the final measurement is against the original direction. Set the final filter to down instead: with no middle filter no atoms reach z-down, but with a 90° middle filter a quarter of the beam does. Inserting a filter lets more atoms through."),
       ],
     },
     {
       id: "chain",
       heading: "Steering a spin with many small steps",
       blocks: [
-        p("Going straight from an up-spin to a measurement along a perpendicular axis gives a probability of only ½. But you can reach the same target more reliably by tilting the measurement axis in N small steps, each by 90°/N, and keeping only the “same direction” outcome at each stage. Each step succeeds with probability cos²(45°/N), and all N steps must succeed."),
-        diagram("spin-chain", "Probability that the spin ends up aligned with the target 90° away, as a function of the number of steps."),
+        p("Going straight from z-up to a measurement along x gives a probability of only ½. But the spin can be steered to x more reliably by tilting the measurement axis in N equal steps of 90°/N and keeping only the up outcome at each stage. Each step succeeds with probability cos²(45°/N), and all N must succeed."),
+        diagram("spin-chain", "The bars show the probability that a spin prepared up along z is found up along the target axis 90° away after N equal steps with a measurement at each step: 0.50 for N = 1, 0.73 for 2, 0.88 for 5, 0.94 for 10 and 0.99 for 100."),
         table(
-          ["Steps N", "Step angle", "Total success probability"],
+          ["Steps N", "Step angle", "Total success probability [cos²(45°/N)]^N"],
           [
-            ["1", "90°", "0.500"],
-            ["2", "45°", "0.729"],
-            ["5", "18°", "0.883"],
-            ["10", "9°", "0.940"],
-            ["100", "0.9°", "0.994"],
+            ["1", "90°", "0.5000"],
+            ["2", "45°", "0.7286"],
+            ["5", "18°", "0.8835"],
+            ["10", "9°", "0.9401"],
+            ["100", "0.9°", "0.9939"],
+            ["1000", "0.09°", "0.9994"],
           ],
-          "Computed as [cos²(45°/N)]^N. As N grows the probability approaches 1."
+          "Computed in NumPy. As N grows the probability approaches 1."
         ),
-        p("This is a clean example of a general fact about quantum measurement: many weak, gentle steps can change a state far more reliably than one abrupt step, and repeated measurement can hold or steer a state. The same arithmetic appears in the quantum Zeno effect, which I mention without further claims, and in how gradual rotations of a qubit are implemented as sequences of small gate pulses."),
-      ],
-    },
-    {
-      id: "resonance",
-      heading: "Spins in magnetic fields: resonance and MRI",
-      blocks: [
-        p("A spin in a magnetic field B has two energy levels, and the gap between them corresponds to a frequency f proportional to B. Radiation at that frequency flips the spin, a process called magnetic resonance. This is how spins are controlled in many qubit designs and how MRI works."),
-        table(
-          ["Spin", "Frequency per tesla", "At 3 T"],
-          [
-            ["Electron (free)", "28.02 GHz/T", "about 84 GHz"],
-            ["Proton (hydrogen nucleus)", "42.577 MHz/T", "127.7 MHz"],
-          ],
-          "Computed from CODATA values in SciPy: electron g-factor 2.00232 times the Bohr magneton, and the proton gyromagnetic ratio."
-        ),
-        example(
-          "Proton resonance in a 3 T MRI scanner",
-          "A 3 tesla scanner holds the hydrogen nuclei (protons) of the body in a strong field.",
-          "f = 42.577 MHz/T × 3 T = 127.7 MHz.",
-          "The vacuum wavelength of a 127.7 MHz wave is c / f = 299,792,458 / 127.7 × 10⁶ = 2.35 m.",
-          "This radio frequency pulse flips the spins, and the signal they emit as they relax is what MRI images are built from. I give this as an illustration of the spin frequencies, and not as a description of scanner engineering."
-        ),
-        p("Notice the difference in scale. Electron spin frequencies at a few tesla are in the tens of gigahertz, in the microwave range, while proton frequencies are in the radio range. Because the nucleus is thousands of times heavier, its magnetic moment is much smaller."),
-      ],
-    },
-    {
-      id: "qubit",
-      heading: "From spin to qubit",
-      blocks: [
-        ul(
-          "The two outcomes of a spin-½ measurement are the two basis states |0⟩ and |1⟩ of a qubit.",
-          "Measuring along a different axis is measuring in a different basis. The probabilities cos²(θ/2) are what you get when you apply a rotation before a standard measurement.",
-          "Sequential measurement, as in the 1/4 example, is the reason a measurement in the middle of a circuit changes what later measurements show.",
-          "Single-spin qubits (electron spins in quantum dots, nuclear spins, nitrogen-vacancy centres) are controlled by the resonance mechanism above."
-        ),
-        p("You do not need to believe spin is literal rotation to use any of this. For computing, a spin-½ is simply the best-understood physical system with exactly two outcomes per measurement axis and with a smooth set of axes."),
-      ],
-    },
-    {
-      id: "rabi",
-      heading: "Flipping a spin on purpose: Rabi oscillations",
-      blocks: [
-        p("A spin in a steady field B along z has two energy levels. Now add a weak oscillating field at the matching frequency, perpendicular to z. The spin does not simply flip once; its probability of being found flipped oscillates smoothly in time, a pattern called Rabi oscillation. If the oscillating field’s strength gives a Rabi frequency Ω, then at exact resonance"),
-        math(["P(flipped) = sin²(Ω t / 2)"], "Rabi oscillation at resonance."),
-        example(
-          "A π-pulse for a 10 MHz Rabi frequency",
-          "Let Ω = 2π × 10 MHz, a value typical of the order of magnitude for spin and superconducting qubit control (an illustrative choice).",
-          "A full flip needs Ωt/2 = π/2, so t = π/Ω = 1 / (2 × 10 MHz) = 50 ns.",
-          "This is the π-pulse, the operation that turns |0⟩ into |1⟩ (an X gate). A pulse half as long, a π/2-pulse of 25 ns, puts the spin in an equal superposition, which is the Hadamard-like step that starts most algorithms."
-        ),
-        p("If the oscillating field is slightly off resonance by a detuning Δ, the oscillation gets faster but incomplete. The maximum flip probability is Ω² / (Ω² + Δ²)."),
-        table(
-          ["Detuning Δ (in units of Ω)", "Maximum flip probability"],
-          [["0", "1.00"], ["0.5", "0.80"], ["1", "0.50"], ["2", "0.20"], ["5", "0.038"]],
-          "Computed from Ω²/(Ω² + Δ²). A detuning equal to the Rabi frequency already halves the achievable flip."
-        ),
-        p("The table is the reason qubit control hardware needs precisely tuned frequencies: a 10 MHz Rabi drive that is 10 MHz off resonance flips only half the time at best. It is also the basis of selectivity. Two qubits with frequencies differing by more than a few times Ω can be addressed independently, because the drive is nearly ineffective on the other."),
-      ],
-    },
-    {
-      id: "singlet",
-      heading: "Two spins: correlations along any axis",
-      blocks: [
-        p("The most important use of spin in this course is with two particles. Prepare two spin-½ particles in the singlet state, (|↑↓⟩ − |↓↑⟩)/√2. If both spins are measured along the same axis, the results are always opposite: one is up and the other down, though each on its own is a coin flip. If they are measured along axes that differ by an angle θ, the correlation, defined as the average of the product of the two results (each ±1), is −cos θ."),
-        table(
-          ["Angle between axes", "Correlation −cos θ", "Meaning"],
-          [
-            ["0°", "−1.000", "Always opposite"],
-            ["45°", "−0.707", "Mostly opposite"],
-            ["90°", "0.000", "No correlation"],
-            ["135°", "+0.707", "Mostly equal"],
-            ["180°", "+1.000", "Always equal"],
-          ],
-          "Computed from −cos θ."
-        ),
-        p("Choose axes at 0° and 90° for one particle (a and a′) and at 45° and 135° for the other (b and b′). Combining four correlations as S = E(a, b) − E(a, b′) + E(a′, b) + E(a′, b′) gives |S| = 2.828 = 2√2 with these angles. I computed this value from the formula above. No theory in which the results were fixed in advance by local hidden values can exceed S = 2, which is the content of Bell’s theorem (background, covered in the entanglement lessons). Experiments with spins and photons have found values above 2, consistent with quantum mechanics."),
-        callout("Why this matters here", "The Stern–Gerlach measurement and its two outcomes per axis are exactly the ingredients of Bell tests. The numbers 0.707 and 2.828 come directly from the cos²(θ/2) rule of this lesson."),
-      ],
-    },
-    {
-      id: "mri-more",
-      heading: "More numbers: MRI field strengths",
-      blocks: [
-        p("The proton resonance frequency is proportional to the field, so the table of common clinical and research field strengths follows at once. I computed these from the proton gyromagnetic ratio of 42.577 MHz/T."),
-        table(
-          ["Field B", "Proton frequency", "Vacuum wavelength c/f"],
-          [
-            ["0.5 T", "21.3 MHz", "14.1 m"],
-            ["1.5 T", "63.9 MHz", "4.69 m"],
-            ["3 T", "127.7 MHz", "2.35 m"],
-            ["7 T", "298.0 MHz", "1.01 m"],
-          ],
-          "Computed with CODATA values. The field strengths listed are for illustration, not a survey of equipment."
-        ),
-        p("The wavelengths in the last column are those in vacuum. Inside the body the wavelength is shorter, a complication of high-field imaging that I do not quantify here. For the qubit story, the important thing is that the same relation f = γB / 2π connects the field and the frequency in every case."),
-      ],
-    },
-    {
-      id: "summary",
-      heading: "Summary",
-      blocks: [
-        table(
-          ["Idea", "Result"],
-          [
-            ["Stern–Gerlach", "A spin-½ beam splits into exactly two, because μz takes two values"],
-            ["Sequential measurement", "Z-up then X-right then Z: 1/4 end up. Without the middle step: 1"],
-            ["Tilted axis", "P = cos²(θ/2) (60° gives 0.75)"],
-            ["Three-filter chain", "Fraction up at the end is cos⁴(θ/2)"],
-            ["Many small steps", "N = 1, 2, 5, 10, 100 give 0.500, 0.729, 0.883, 0.940, 0.994"],
-            ["Resonance", "Proton: 42.577 MHz/T. Electron: 28.02 GHz/T"],
-            ["Rabi flipping", "P = sin²(Ωt/2); a π-pulse at Ω = 2π × 10 MHz takes 50 ns"],
-            ["Singlet pair", "Correlation −cos θ, and S = 2√2 for the standard angles"],
-          ],
-          "Everything the lesson computed."
-        ),
-      ],
-    },
-    {
-      id: "faq",
-      heading: "Questions people ask",
-      blocks: [
-        h3("Why only two outcomes and not a continuous range?"),
-        p("For spin-½ the state space is two-dimensional, so any measurement along an axis has two outcomes. Other particles have larger spin (spin-1 has three outcomes along an axis, for example), but the electron, proton and neutron are spin-½."),
-        h3("Is the electron really spinning?"),
-        p("No in the sense of a rotating ball. Spin has the mathematics of angular momentum and produces a magnetic moment, but it is an intrinsic property with no classical picture."),
-        h3("What decides which beam an individual atom goes into?"),
-        p("Quantum mechanics gives only the probabilities. Which interpretation, if any, provides more is the subject of the interpretations lesson."),
-        h3("Does the Stern–Gerlach apparatus ‘measure’ the spin that was there?"),
-        p("The experiment sorts atoms by the spin component along the chosen axis. When the atoms were prepared along another axis, the result is random, so the apparatus gives a result that the prepared state did not already contain. This is the point of the chained experiments."),
-        h3("Are spin qubits real?"),
-        p("Yes. Electron spins in semiconductor quantum dots, nuclear spins and defects in diamond have been used as qubits, controlled by exactly the resonance method above. I do not give coherence figures, since I did not look them up."),
-      ],
-    },
-    {
-      id: "more-practice",
-      heading: "More practice",
-      blocks: [
-        check(
-          ["A spin is prepared up along z and passes through a filter tilted 45° and then a z-filter. What fraction exits up?", "cos⁴(22.5°) = 0.729."],
-          ["What is the single-step probability for an axis 120° away, and what does it mean?", "cos²(60°) = 0.25. A spin prepared along one axis has only a 25% chance of ‘up’ along an axis 120° away."],
-          ["With Ω = 2π × 5 MHz, how long is a π-pulse?", "1 / (2 × 5 MHz) = 100 ns."],
-          ["What fraction flips at best if the detuning is 2Ω?", "1/(1 + 4) = 0.20."],
-          ["For the singlet, what is the correlation at 45°?", "−cos 45° = −0.707."],
-          ["How many electrons fit in the n = 3 shell?", "2 × 9 = 18."],
-          ["What is the proton frequency at 7 T?", "42.577 × 7 = 298 MHz."],
-          ["Why do two beams, not a smear, come out of the magnet?", "μz can have only two values for a spin-½ particle."],
-        ),
-      ],
-    },
-    {
-      id: "simulate",
-      heading: "Simulating the experiments",
-      blocks: [
-        p("Probabilities are easier to trust when you have watched them emerge from random outcomes. I ran a short Monte Carlo simulation of the two experiments of this lesson. In each case every atom is given an independent random outcome with the probability from the cos²(θ/2) rule."),
+        p("A short derivation shows how fast. Write x = π/(4N) for the half-angle of each step. For small x, cos²x ≈ 1 − x², so the product is (1 − x²)^N ≈ 1 − N x² = 1 − π²/(16N). For N = 10 this gives 0.9383 against the exact 0.9401, and for N = 100 it gives 0.99383 against 0.99385. The loss per step falls as 1/N², while the number of steps grows only as N, so the total loss falls as 1/N."),
+        p("Probabilities are easier to trust when you watch them emerge from random outcomes. The Monte Carlo listing below gives each atom an independent random outcome at every stage, using the probabilities from the cos²(θ/2) rule. This is legitimate here because each filter re-prepares the atom in a fresh state, so successive stages are independent."),
         math([
           "import numpy as np",
           "rng = np.random.default_rng(11)",
@@ -327,84 +279,187 @@ export const spinLesson: Lesson = {
           "    survive = np.ones(20_000, bool)",
           "    for _ in range(n):",
           "        survive &= rng.random(20_000) < p",
-          "    print(n, survive.mean(), p ** n)",
-        ], "Monte Carlo simulation of the sequential Stern–Gerlach experiments. The random numbers come from numpy with seed 11."),
+          "    print(n, survive.mean(), round(p ** n, 4))",
+          "",
+          "# output:",
+          "# 50059 24934 0.24934",
+          "# 1 0.5012 0.5",
+          "# 2 0.72375 0.7286",
+          "# 5 0.8831 0.8835",
+          "# 10 0.9411 0.9401",
+          "# 100 0.99375 0.9939",
+        ], "Run on 23 December 2026 with Python 3 and NumPy 2.5.3, random seed 11. The output lines are what the run printed."),
+        p("The statistical uncertainty of a probability near 0.5 estimated from 20,000 atoms is √(0.25/20,000) = 0.0035, and every simulated value sits within about 1.5 of these standard errors of the exact one. In qubit language, the chain is a sequence of projective measurements along slowly turning axes: many gentle steps move a state far more reliably than one abrupt step."),
+      ],
+    },
+    {
+      id: "resonance",
+      heading: "Spin frequencies from CODATA 2022",
+      blocks: [
+        p("A spin-½ in a steady field B has two energy levels, separated by ΔE = 2μB for a moment of size μ. The corresponding frequency f = ΔE/h is proportional to B, and radiation at that frequency can flip the spin. CODATA lists the proportionality constants directly as gyromagnetic ratios in MHz per tesla. They can also be rebuilt from the moments, which is a good check that the picture of two levels is right."),
         table(
-          ["Experiment", "Simulated result", "Exact value"],
+          ["Spin", "Frequency per tesla (CODATA 2022)", "At 1 T", "At 3 T"],
           [
-            ["Z-up → X-right → Z-up (100,000 atoms)", "50,059 pass the X filter; 24,934 end up (0.2493)", "0.5; 0.25"],
-            ["Chain, N = 1 (20,000 atoms)", "0.5012", "0.5000"],
-            ["Chain, N = 2", "0.7238", "0.7286"],
-            ["Chain, N = 5", "0.8831", "0.8835"],
-            ["Chain, N = 10", "0.9411", "0.9401"],
-            ["Chain, N = 100", "0.9938", "0.9939"],
+            ["Electron (free)", "28 024.951 3861 MHz/T", "28.02 GHz", "84.07 GHz"],
+            ["Proton", "42.577 478 461 MHz/T", "42.58 MHz", "127.73 MHz"],
+            ["Neutron", "29.164 6935 MHz/T", "29.16 MHz", "87.49 MHz"],
           ],
-          "Simulation output with seed 11. The statistical uncertainty on a probability near 0.5 with 20,000 atoms is about 0.0035, so the differences from the exact values are within the expected noise."
+          "Gyromagnetic ratios from NIST’s CODATA 2022 table; the frequencies at 1 T and 3 T are computed by multiplication."
         ),
-        p("The simulation is deliberately simple. It treats each stage as an independent random draw, which is correct here because after each filter the atom is re-prepared in a fresh state. It does not model the physics of the magnet at all, only the quantum probabilities that the apparatus produces, and it is a good template for simulating more complicated sequences."),
+        example(
+          "Rebuilding the frequencies from the moments",
+          "Electron: CODATA lists the Bohr magneton as 1.399 624 491 71 × 10¹⁰ Hz/T and the electron g-factor as −2.002 319 304 360 92. The electron spin frequency per tesla is |g| μB/h = 2.002 319 304 36 × 1.399 624 491 71 × 10¹⁰ = 2.802 495 1386 × 10¹⁰ Hz/T, which matches the listed 28 024.951 3861 MHz/T to the last digit.",
+          "Proton: CODATA lists the proton magnetic moment as 1.410 606 795 45 × 10⁻²⁶ J/T. The level splitting per tesla is 2μp, so f/B = 2μp/h = 2 × 1.410 606 795 45 × 10⁻²⁶ / 6.626 070 15 × 10⁻³⁴ = 4.257 747 846 × 10⁷ Hz/T, again the listed 42.577 478 461 MHz/T.",
+          "The ratio of the two is 28 024.95 / 42.577 = 658.2. The electron’s spin frequency is 658 times the proton’s, because the proton’s moment is that much smaller."
+        ),
+        p("NIST’s explainer on how an MRI machine works describes the medical use of proton spins in these terms: protons, mostly from water in the body, act as tiny magnets; the scanner’s field lines some of them up; a radiofrequency pulse tips them out of alignment; and as they relax back they emit signals that the machine detects. The page stresses that the radio wave must have a particular frequency, and that this frequency matching is the “resonance” in MRI."),
+        table(
+          ["Field B (illustrative)", "Proton frequency", "Vacuum wavelength c/f"],
+          [
+            ["0.5 T", "21.29 MHz", "14.08 m"],
+            ["1.5 T", "63.87 MHz", "4.69 m"],
+            ["3 T", "127.73 MHz", "2.35 m"],
+            ["7 T", "298.04 MHz", "1.01 m"],
+          ],
+          "Computed from the CODATA proton gyromagnetic ratio and the exact speed of light. The field values are illustrations, not a survey of equipment."
+        ),
+        example(
+          "How small is the alignment? Spin polarisation and temperature",
+          "For a spin-½ in thermal equilibrium, the excess of lower-level over upper-level spins, as a fraction of all spins, is tanh(hf / 2k_BT). With h and k_B exact in the SI, this needs no further data.",
+          "Proton at 3 T and an illustrative 310 K: hf/(2k_BT) = 6.626 × 10⁻³⁴ × 127.73 × 10⁶ / (2 × 1.380 649 × 10⁻²³ × 310) = 9.89 × 10⁻⁶. Only about 10 protons per million are net aligned, which is why NIST’s wording, that the field lines up “some” of the magnets, is apt.",
+          "Electron at 1 T: hf/k_B = 1.34 K. At 300 K the polarisation is 0.0022; at 1 K it is 0.587; at 0.1 K it is 0.999 997.",
+          "This is the arithmetic behind a practical fact about electron-spin qubits: to start a spin reliably in its lower state by simply letting it cool, the temperature must be well below hf/k_B, which for fields of order a tesla means below about a kelvin."
+        ),
+      ],
+    },
+    {
+      id: "larmor",
+      heading: "A spin in a field precesses",
+      blocks: [
+        p("A spin that is not aligned with the field does not swing into line. Its Bloch vector rotates about the field direction at the same frequency f = γB/2π that appears in the resonance table, called the Larmor frequency. In qubit language, waiting in a field along z applies the gate RZ(2πft): a z-rotation produced by doing nothing."),
+        example(
+          "Spins in the Earth’s field",
+          "NOAA’s geomagnetism FAQ gives the Earth’s field intensity as roughly 25,000 to 65,000 nT, that is 25 to 65 μT. Take 50 μT, inside that range.",
+          "The free electron precesses at 28 024.95 MHz/T × 50 × 10⁻⁶ T = 1.40 MHz, and the proton at 42.577 MHz/T × 50 × 10⁻⁶ T = 2.13 kHz.",
+          "A half-turn (an RZ(π) rotation) takes half a period: 357 ns for the electron and 0.235 ms for the proton. Across NOAA’s range the electron half-turn runs from 714 ns at 25 μT to 274 ns at 65 μT.",
+          "So even the weak field of the Earth turns an electron spin’s phase by π in well under a microsecond. Controlling a spin qubit means controlling the field it sits in, or at least tracking the phase that the field adds."
+        ),
+        p("Precession gives rotations about z; the resonant pulses of the next section give rotations about axes in the xy-plane. Together they can carry a spin to any point on the sphere."),
+      ],
+    },
+    {
+      id: "rabi",
+      heading: "Flipping a spin on purpose: Rabi oscillations",
+      blocks: [
+        p("The Nobel Prize page for Isidor Rabi’s 1944 physics prize, awarded “for his resonance method for recording the magnetic properties of atomic nuclei”, describes the 1938 experiment: a beam of molecules passed through a magnetic field, and radio waves could reverse the direction of the nuclear spins, but only at specific frequencies. The modern version is a weak oscillating field at the spin frequency, perpendicular to the steady field. Viewed in a frame rotating with the drive, the Hamiltonian is H/ħ = (Δ/2)σz + (Ω/2)σx, where Ω (the Rabi frequency) measures the drive strength and Δ is the detuning between the drive and the spin frequency."),
+        math([
+          "P(flipped, t) = [Ω² / (Ω² + Δ²)] · sin²(√(Ω² + Δ²) · t / 2)",
+          "at resonance (Δ = 0):  P(flipped, t) = sin²(Ω t / 2)",
+          "π-pulse:  Ω t = π   →   t = π / Ω",
+        ], "Rabi oscillation in the rotating frame. Off resonance the oscillation is faster and never complete."),
+        example(
+          "A π-pulse for a 10 MHz Rabi frequency",
+          "Let Ω = 2π × 10 MHz, a value I chose for illustration.",
+          "A full flip needs Ωt = π, so t = 1 / (2 × 10 MHz) = 50 ns. This π-pulse turns |0⟩ into |1⟩ up to a phase: an X gate.",
+          "Half as long, a π/2-pulse of 25 ns, leaves the spin on the equator of the Bloch sphere, an equal superposition of up and down."
+        ),
+        p("Rather than trust the formula, the listing below integrates the Schrödinger equation exactly with a matrix exponential for several detunings and records the largest flip probability reached in 200 ns and when it first occurs."),
+        math([
+          "import numpy as np",
+          "from scipy.linalg import expm",
+          "sx = np.array([[0, 1], [1, 0]]); sz = np.array([[1, 0], [0, -1]])",
+          "Om = 2 * np.pi * 10e6                    # Rabi frequency, rad/s (illustration)",
+          "t = np.linspace(0, 200e-9, 4001)         # 0 to 200 ns",
+          "for d in (0, 0.5, 1, 2, 5):              # detuning in units of Omega",
+          "    H = 0.5 * (d * Om * sz + Om * sx)    # rotating frame, hbar = 1",
+          "    P = [abs((expm(-1j * H * ti) @ [1, 0])[1])**2 for ti in t]",
+          "    k = int(np.argmax(np.array(P) > max(P) - 1e-6))   # first peak",
+          "    print(f\"D = {d} Om: max P = {max(P):.4f} at t = {t[k]*1e9:.1f} ns,\"",
+          "          f\" formula {1/(1+d*d):.4f}\")",
+          "",
+          "# output:",
+          "# D = 0 Om: max P = 1.0000 at t = 50.0 ns, formula 1.0000",
+          "# D = 0.5 Om: max P = 0.8000 at t = 44.7 ns, formula 0.8000",
+          "# D = 1 Om: max P = 0.5000 at t = 35.3 ns, formula 0.5000",
+          "# D = 2 Om: max P = 0.2000 at t = 22.3 ns, formula 0.2000",
+          "# D = 5 Om: max P = 0.0385 at t = 9.8 ns, formula 0.0385",
+        ], "Run on 23 December 2026 with NumPy 2.5.3 and SciPy 1.18.1. The time grid has 0.05 ns steps. The output lines are what the run printed."),
+        table(
+          ["Detuning Δ (in units of Ω)", "Maximum flip probability Ω²/(Ω² + Δ²)", "First peak for Ω = 2π × 10 MHz"],
+          [["0", "1.000", "50.0 ns"], ["0.5", "0.800", "44.7 ns"], ["1", "0.500", "35.4 ns"], ["2", "0.200", "22.4 ns"], ["5", "0.038", "9.8 ns"]],
+          "Peak times computed exactly as π/√(Ω² + Δ²); the listing’s grid values (0.05 ns steps, printed to 0.1 ns) agree within that resolution."
+        ),
+        p("The table has two consequences. Drive frequencies must be tuned precisely: a 10 MHz Rabi drive that is 10 MHz off resonance flips the spin at most half the time. And detuning gives selectivity: a drive tuned to one spin barely affects a second spin whose frequency differs by several times Ω, so spins with different frequencies can be addressed separately."),
       ],
     },
     {
       id: "ramsey",
       heading: "Ramsey fringes: using spin as a clock",
       blocks: [
-        p("Rabi pulses can be combined into an interferometer for time. Apply a π/2-pulse to put the spin on the equator of the Bloch sphere. Let it precess freely for a time T while the drive and the spin’s natural frequency differ by a detuning Δ. Then apply a second π/2-pulse and measure. If the drive and the spin are in perfect agreement the second pulse completes a flip, and if they have drifted apart by half a cycle the second pulse undoes the first. The probability of finding the spin flipped is P = cos²(ΔT/2), with the sign convention that P = 1 means the two pulses added to a full flip when Δ = 0."),
-        table(
-          ["Detuning Δ/2π", "ΔT/2 (with T = 1 μs)", "P = cos²(ΔT/2)"],
-          [["0", "0", "1.00"], ["0.25 MHz", "π/4", "0.50"], ["0.5 MHz", "π/2", "0.00"], ["1.0 MHz", "π", "1.00"]],
-          "Computed for T = 1 μs. The fringes repeat every 1/T = 1 MHz of detuning."
-        ),
-        p("This is the principle behind atomic clocks and many sensors. The longer the free evolution time T, the narrower the fringe, so the finer the frequency resolution. A fringe period of 1 MHz for T = 1 μs becomes 1 kHz for T = 1 ms. The limit is how long the spin stays coherent, which links back to the decoherence discussion in the lesson on the cat. It is the double-slit experiment again: two paths through time, one pulse apart, interfering."),
+        p("The Nobel Prize page for Norman Ramsey’s share of the 1989 physics prize gives the citation “for the invention of the separated oscillatory fields method and its use in the hydrogen maser and other atomic clocks”, and says that in 1949 he improved Rabi’s beam method by using the interference of two electromagnetic fields. In Bloch-sphere terms the method is simple. A π/2-pulse puts the spin on the equator. The spin then precesses freely for a time T, during which it drifts relative to the drive by a phase ΔT. A second π/2-pulse converts that phase into a population."),
+        math([
+          "sequence:  RX(π/2) → RZ(ΔT) → RX(π/2) → measure",
+          "P(flipped) = cos²(ΔT / 2)",
+          "fringe spacing in detuning:  Δ/2π = 1/T",
+        ], "Ramsey interference with ideal short pulses. At Δ = 0 the two π/2-pulses add to a full flip."),
+        math([
+          "import numpy as np",
+          "from qiskit import QuantumCircuit",
+          "from qiskit.quantum_info import Statevector",
+          "",
+          "T = 1e-6                                   # free precession time, 1 microsecond",
+          "for df in (0, 0.25e6, 0.5e6, 0.75e6, 1.0e6):   # detuning Delta/2pi in Hz",
+          "    phase = 2 * np.pi * df * T             # Delta * T",
+          "    qc = QuantumCircuit(1)",
+          "    qc.rx(np.pi / 2, 0)                    # first pi/2 pulse",
+          "    qc.rz(phase, 0)                        # free precession at detuning Delta",
+          "    qc.rx(np.pi / 2, 0)                    # second pi/2 pulse",
+          "    p1 = Statevector(qc).probabilities()[1]",
+          "    print(f\"{df/1e6:.2f} MHz  P(flipped) = {p1:.4f}  cos^2 = {np.cos(phase/2)**2:.4f}\")",
+          "",
+          "# output:",
+          "# 0.00 MHz  P(flipped) = 1.0000  cos^2 = 1.0000",
+          "# 0.25 MHz  P(flipped) = 0.5000  cos^2 = 0.5000",
+          "# 0.50 MHz  P(flipped) = 0.0000  cos^2 = 0.0000",
+          "# 0.75 MHz  P(flipped) = 0.5000  cos^2 = 0.5000",
+          "# 1.00 MHz  P(flipped) = 1.0000  cos^2 = 1.0000",
+        ], "Run on 23 December 2026 with Qiskit 2.6.3 and NumPy 2.5.3, using the exact Statevector class. The output lines are what the run printed."),
+        p("The fringe repeats every 1/T = 1 MHz of detuning for T = 1 μs. Lengthen T to 1 ms and the spacing shrinks to 1 kHz, so the same pulses resolve a frequency a thousand times more finely. The limit is how long the spin keeps a definite phase, the subject of the decoherence lesson. Structurally it is a two-path interferometer in time."),
+        circuit({
+          title: "A Ramsey sequence with a precession phase of π/3",
+          n: 1,
+          cols: [[g.RX(0, Math.PI / 2)], [g.RZ(0, Math.PI / 3)], [g.RX(0, Math.PI / 2)]],
+          shots: 1024,
+          predict: "Two π/2-pulses about x surround a free precession that adds a phase ΔT = π/3. With no phase the result would always be 1. What fraction of shots should read 1 now?",
+          explain: "P(1) = cos²(π/6) = 0.75 and P(0) = 0.25, so expect about 768 ones in 1,024 shots, give or take about 14. A phase of π gives all zeros: the second pulse undoes the first. The widget applies ideal gates; it stands for a sequence of real pulses and does not model their errors. QuantumAtlas simulation.",
+        }),
       ],
     },
     {
-      id: "polarizers",
-      heading: "The same mathematics with light: polarisers",
+      id: "qubit",
+      heading: "From spin to qubit, and where the newer lessons go deeper",
       blocks: [
-        p("Photon polarisation is also a two-state system, and the formula for passing through a polariser at an angle α to the polarisation is the Malus-law factor cos²α. Notice that the angle is α in real space, while the spin angle θ is on the Bloch sphere, with a half-angle in the formula. For photons the physical angle between two polarisation directions maps to 2α on the sphere, so cos²(θ/2) becomes cos²α."),
-        example(
-          "Three polarisers",
-          "Unpolarised light of intensity I₀ falls on a vertical polariser, then one at 45°, then a horizontal one.",
-          "After the first polariser, half the intensity remains: I₀/2.",
-          "After the 45° polariser: × cos²45° = ½, so I₀/4.",
-          "After the horizontal polariser: another × cos²45° = ½, so I₀/8 = 0.125 I₀.",
-          "Without the middle polariser, the vertical and horizontal polarisers in sequence would block all the light. The middle one, by re-preparing the polarisation, lets 1/8 through. This is the exact analogue of the Stern–Gerlach chain, where the middle filter turned a blocked beam into a transmitted one."
+        ul(
+          "The two outcomes of a spin-½ measurement along z are the basis states |0⟩ and |1⟩ of a qubit.",
+          "Measuring along another axis is measuring in another basis: rotate, then measure along z. The probabilities cos²(θ/2) are what that rotation produces.",
+          "The z–x–z experiment is the reason a measurement in the middle of a circuit changes what later measurements show.",
+          "Larmor precession is an RZ gate, a resonant pulse is an RX or RY gate, and a Ramsey sequence is RX(π/2), RZ, RX(π/2)."
         ),
-        p("This is a safe experiment to do at home with three polarising filters, and it is a good way to feel that the result in the Stern–Gerlach chain is not a quirk of atoms. It is the way two-level quantum systems behave."),
+        p("Loss and DiVincenzo’s 1997 proposal, “Quantum Computation with Quantum Dots”, turned this correspondence into a hardware plan: its abstract proposes a universal set of one- and two-qubit gates built from the spin states of coupled single-electron quantum dots, with two-qubit operations controlled by the tunnelling barrier between neighbouring dots, and it models decoherence from a magnetic environment."),
+        p("Related topics now have their own lessons. The angular momentum lesson derives the 2s + 1 beams of a spin-s particle, the Pauli commutators, the 4π rotation of a spinor and the singlet and triplet states. The identical-particles lesson covers why spin-½ electrons cannot share a state, with shell structure in the hydrogen-atom lesson. Two spins in a singlet, measured by magnets at different angles, give the correlation −cos θ and the CHSH value 2√2; the Bell’s theorem lesson explains why no local hidden-variable model reaches it."),
+        callout("What to carry forward", "Every later Level 8 lesson that mentions a two-level system uses the same three tools as this one: an eigenvector of n·σ for the state, cos²(θ/2) for the probability, and a rotation about some axis for the dynamics."),
       ],
     },
     {
-      id: "larmor",
-      heading: "A spin in a field precesses: the Larmor frequency",
+      id: "faq",
+      heading: "Questions people ask",
       blocks: [
-        p("A spin that is not aligned with a magnetic field does not simply settle into line. Its Bloch vector rotates around the field direction at the Larmor frequency, which is the same frequency as the resonance frequency used in the earlier sections (42.577 MHz per tesla for protons, 28.02 GHz per tesla for electrons). A rotation by an angle ωt around z is the quantum gate Rz, and it can be produced by simply waiting."),
-        example(
-          "Spins in the Earth’s magnetic field",
-          "Take a field of 50 μT, a typical order of magnitude for the Earth’s field at the surface (background).",
-          "The electron precesses at 28.02 GHz/T × 50 × 10⁻⁶ T = 1.40 MHz, and the proton at 42.577 MHz/T × 50 × 10⁻⁶ T = 2.13 kHz.",
-          "A half-turn (a π rotation about z) takes half a period: 1 / (2 × 1.40 MHz) = 357 ns for the electron and 1 / (2 × 2.13 kHz) = 0.235 ms for the proton.",
-          "So a spin left alone in even the weak Earth’s field changes its phase noticeably in less than a microsecond, in the electron’s case. That is why controlling a spin qubit means controlling the magnetic field and keeping track of the phase it has accumulated."
-        ),
-        p("Waiting in a field is therefore a z-rotation, and a Rabi pulse is a rotation around an axis in the xy-plane. Together, these two kinds of rotation can steer a spin to any point on the sphere, which is how single-qubit gates are built from spin resonance."),
-      ],
-    },
-    {
-      id: "beams",
-      heading: "Beyond spin-½: how many beams?",
-      blocks: [
-        p("The Stern–Gerlach apparatus works for any particle with spin s. A measurement of the spin component along a chosen axis gives 2s + 1 possible values, so the beam splits into 2s + 1 beams (background). The qubit is the case s = ½."),
-        table(
-          ["Spin s", "Number of beams 2s + 1", "Values of the spin component (units of ħ)"],
-          [
-            ["½", "2", "−½, +½"],
-            ["1", "3", "−1, 0, +1"],
-            ["3/2", "4", "−3/2, −½, +½, +3/2"],
-            ["2", "5", "−2, −1, 0, +1, +2"],
-          ],
-          "From the rule 2s + 1. Particles with integer spin are called bosons and those with half-integer spin fermions (background)."
-        ),
-        p("The distinction between integer and half-integer spin is not a technicality. Fermions such as electrons obey the exclusion principle discussed earlier, and bosons such as photons do not. This difference underlies the stability of matter and the existence of lasers, in which many photons occupy the same state."),
-        p("Quantum computing mostly uses the two-level case. When a physical system has more levels, such as a transmon qubit with its higher excited states, engineers work to keep the extra levels from interfering, which is the reason for the detuning table in the Rabi section."),
+        h3("Why only two outcomes and not a continuous range?"),
+        p("The state space of a spin-½ is two-dimensional, and the operator n·σ has exactly two eigenvalues, +1 and −1, for every direction n, as the eigenvector listing showed. Larger spins have more outcomes along an axis, as the angular momentum lesson shows."),
+        h3("What decides which beam an individual atom goes into?"),
+        p("Quantum mechanics gives only the probabilities, cos²(θ/2) and sin²(θ/2). Whether anything more determines the individual result is the subject of the interpretations lesson, and Bell’s theorem limits what that something could be."),
+        h3("Does the magnet reveal a spin direction the atom already had?"),
+        p("Not in general. For atoms prepared along x and measured along z, the result is random, and a later x measurement shows that the original x information has gone. The z–x–z sequence is the cleanest demonstration."),
       ],
     },
     {
@@ -412,19 +467,32 @@ export const spinLesson: Lesson = {
       heading: "Practice problems",
       blocks: [
         check(
-          ["A spin is up along Z. What is the probability of “up” when measured along an axis 60° away?", "cos²(30°) = 0.75."],
-          ["A beam is Z-up, then X-right, then measured along Z. What fraction is up?", "1/2."],
-          ["Why does the middle X filter change the result?", "A state sharp along X is not sharp along Z, so the Z information is lost."],
-          ["For N = 5 steps of 18°, what is the total probability?", "[cos²(9°)]^5 = 0.883."],
-          ["What happens to the success probability as N grows large?", "It tends to 1."],
-          ["What is the proton resonance frequency at 1.5 T?", "42.577 × 1.5 = 63.9 MHz."],
-          ["How many outcomes does a spin-½ measurement have along any axis?", "Two."],
+          ["A spin is up along z. What is the probability of up when it is measured along an axis 60° away, and of down?", "P(up) = cos²(60°/2) = cos²30° = 0.75, and P(down) = sin²30° = 0.25. The two add to 1, as they must for a two-outcome measurement."],
+          ["A z-up beam passes a filter tilted by 45° (keeping up) and then a z filter. What fraction of the beam exits up, and what fraction exits down?", "Each step passes cos²(22.5°) = 0.8536. Up at the end: 0.8536² = 0.729. Down at the end: the middle step passes 0.8536, then the down probability is sin²(22.5°) = 0.1464, giving 0.8536 × 0.1464 = 0.125. The remaining 0.146 of the beam was removed by the middle filter."],
+          ["In the Aer listing, why does the first measurement never discard any runs?", "The circuit starts in |0⟩, which is z-up, so the first z measurement reads 0 with probability 1. Only the x block (keeping c1 = 0) removes runs: 50,329 of 100,000 survived, close to the expected 50,000 with a standard deviation of √(100,000 × 0.25) = 158."],
+          ["Using the deflection formula, by what factor does the splitting change if the atoms are twice as fast? If the magnet is twice as long?", "d = μz (∂Bz/∂z) L² / (2 m v²). Doubling v divides d by 4; doubling L multiplies d by 4. At 660 m/s the exit splitting is 0.146 mm, so at 1320 m/s it would be 0.036 mm, and with a 7 cm magnet at 660 m/s it would be 0.582 mm."],
+          ["Estimate the speed needed for the 1922 parameters to give a 0.2 mm splitting at the magnet exit.", "Set 2d = a (L/v)² = 0.2 × 10⁻³ m with a = 5.178 × 10⁴ m/s² and L = 0.035 m. Then v = L √(a / 0.2 × 10⁻³) = 0.035 × √(2.589 × 10⁸) = 563 m/s."],
+          ["For N = 5 equal steps from z to x, what is the success probability, and what does the 1 − π²/(16N) approximation give?", "Exact: [cos²(9°)]⁵ = 0.9755⁵ = 0.8835. Approximation: 1 − π²/80 = 1 − 0.1234 = 0.877. The approximation is a little low because it drops terms of order 1/N²."],
+          ["Rebuild the proton’s frequency at 1.5 T from its magnetic moment, and give the vacuum wavelength.", "f = 2μp B / h = 2 × 1.410 606 795 45 × 10⁻²⁶ × 1.5 / 6.626 070 15 × 10⁻³⁴ = 63.87 MHz. Wavelength: 299,792,458 / 63.866 × 10⁶ = 4.69 m."],
+          ["With Ω = 2π × 5 MHz, how long is a π-pulse and a π/2-pulse?", "t(π) = π/Ω = 1 / (2 × 5 MHz) = 100 ns, and t(π/2) = 50 ns."],
+          ["A drive is detuned by Δ = 2Ω. What is the best flip probability, and how long does it take to reach it for Ω = 2π × 10 MHz?", "Maximum: Ω² / (Ω² + 4Ω²) = 1/5 = 0.20. It is first reached when √(Ω² + Δ²) t = π, so t = π / (√5 Ω) = 50 ns / √5 = 22.4 ns."],
+          ["In a Ramsey experiment with T = 1 μs, which detunings give P(flipped) = 0, and what is the fringe spacing with T = 0.2 ms?", "P = cos²(ΔT/2) = 0 when ΔT = π, 3π, …, that is Δ/2π = 0.5 MHz, 1.5 MHz, …. With T = 0.2 ms the spacing is 1/T = 5 kHz."],
+          ["What is the electron precession half-period in a 30 μT field, and is that inside NOAA’s range for the Earth?", "f = 28 024.95 MHz/T × 30 × 10⁻⁶ T = 0.8407 MHz, so the half-period is 1 / (2 × 0.8407 MHz) = 595 ns. Yes: 30 μT lies inside the 25 to 65 μT range NOAA gives."],
+          ["Using tanh(hf/2k_BT), at what temperature is a free electron spin at 1 T polarised to 0.9?", "Solve tanh(x) = 0.9, giving x = 1.472. Then T = hf / (2 k_B x) = 1.345 K / (2 × 1.472) = 0.457 K, where hf/k_B = 1.345 K at 1 T."],
         ),
       ],
     },
   ],
   refs: [
-    { title: "Quantum Mechanics", url: "https://plato.stanford.edu/Entries/qm/", publisher: "Stanford Encyclopedia of Philosophy", note: "Opened in an earlier lesson. States, measurement, and spin as a two-level system." },
-    { title: "SciPy physical constants (CODATA)", url: "https://docs.scipy.org/doc/scipy/reference/constants.html", publisher: "SciPy documentation", note: "Values for the Bohr magneton, electron g-factor and proton gyromagnetic ratio were obtained by running scipy.constants locally." },
+    { title: "Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics", url: "https://physicstoday.aip.org/features/stern-and-gerlach-how-a-bad-cigar-helped-reorient-atomic-physics", publisher: "Physics Today (B. Friedrich and D. Herschbach, 2003)", note: "Opened 23 December 2026. Checked the apparatus figures used here: silver vapour from an oven at 1000 °C, two 0.03 mm slits, a 3.5 cm magnet with about 0.1 T and a gradient of 10 T/cm, a splitting of 0.2 mm, misalignments over 0.01 mm spoiling runs, and about 660 m/s mean speed at 1000 °C from Stern’s 1920 measurement. Also checked the 8 February 1922 postcard to Bohr, Bohr-model space quantization versus classical broadening, spin postulated in 1925, Fraser’s 1927 attribution of the splitting to spin, and the Thomas factor recognised in 1926." },
+    { title: "Otto Stern: Facts", url: "https://www.nobelprize.org/prizes/physics/1943/stern/facts/", publisher: "Nobel Prize Outreach", note: "Opened 23 December 2026. Checked the 1943 prize motivation quoted in the text and the page’s description of the 1922 experiment with Walter Gerlach: a silver beam in an inhomogeneous field forming two distinct beams where classical physics predicted a spread." },
+    { title: "Spin One-Half, Bras, Kets, and Operators (8.05 Quantum Physics II, Fall 2013, chapter 2)", url: "https://www.ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/a56c316e4ec548d8bd0a554fac9a74e8_MIT8_05F13_Chap_02.pdf", publisher: "MIT OpenCourseWare (B. Zwiebach)", note: "Opened 23 December 2026. Checked section 1 on the experiment: silver’s moment from its 5s electron with no orbital angular momentum, the force F = ∇(μ·B) ≈ μz ∂Bz/∂z, the statement that the electron cannot be a spinning ball, and the cascaded z–z, z–x and z–x–z arrangements and their results; and sections 2 to 4 for Ŝ = (ħ/2)σ, |x;±⟩ = (|z;+⟩ ± |z;−⟩)/√2 and the eigenstate cos(θ/2)|z;+⟩ + e^(iφ) sin(θ/2)|z;−⟩ of the spin along n." },
+    { title: "Fundamental Physical Constants: Complete Listing (2022 CODATA adjustment)", url: "https://physics.nist.gov/cuu/Constants/Table/allascii.txt", publisher: "NIST", note: "Opened 23 December 2026. Took these values from the table: Bohr magneton (J/T and Hz/T), electron g-factor, electron, proton, shielded proton and neutron gyromagnetic ratios in MHz/T, proton magnetic moment, classical electron radius, electron mass, atomic mass constant, and the exact Planck constant, reduced Planck constant, Boltzmann constant and speed of light." },
+    { title: "Atomic Weights and Isotopic Compositions for Silver", url: "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ag", publisher: "NIST", note: "Opened 23 December 2026. Checked the standard atomic weight of silver, 107.8682(2), used for the mass of a silver atom in the deflection estimate." },
+    { title: "How Does an MRI Machine Work?", url: "https://www.nist.gov/how-do-you-measure-it/how-does-mri-machine-work", publisher: "NIST", note: "Opened 23 December 2026. Checked the description used here: protons, mostly from water in the body, act as tiny magnets; the field lines some of them up; a radiofrequency pulse tips them; their relaxation releases signals the machine detects; and the radio wave must have a particular frequency, the “resonance”. The page gives no field strengths or frequencies, so all numbers in the MRI table are computed here." },
+    { title: "Isidor Isaac Rabi: Facts", url: "https://www.nobelprize.org/prizes/physics/1944/rabi/facts/", publisher: "Nobel Prize Outreach", note: "Opened 23 December 2026. Checked the 1944 prize motivation quoted in the text and the description of the 1938 molecular-beam experiment in which radio waves reversed nuclear spins only at specific frequencies." },
+    { title: "Norman F. Ramsey: Facts", url: "https://www.nobelprize.org/prizes/physics/1989/ramsey/facts/", publisher: "Nobel Prize Outreach", note: "Opened 23 December 2026. Checked the 1989 prize motivation quoted in the text and the statement that in 1949 Ramsey improved Rabi’s method using the interference of two electromagnetic fields, the basis of the atomic clock." },
+    { title: "Quantum Computation with Quantum Dots", url: "https://arxiv.org/abs/cond-mat/9701055", publisher: "arXiv (D. Loss and D. P. DiVincenzo, 1997)", note: "Opened 23 December 2026. Abstract page only: checked the title, authors, January 1997 submission, and the abstract’s proposal of one- and two-qubit gates from spin states of coupled single-electron quantum dots, with gates controlled by the tunnelling barrier and decoherence from a magnetic environment modelled." },
+    { title: "Geomagnetism Frequently Asked Questions", url: "https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions", publisher: "NOAA National Centers for Environmental Information", note: "Opened 23 December 2026. Checked the statement that Earth’s magnetic field intensity is roughly between 25,000 and 65,000 nT, used for the precession example." },
   ],
 };
