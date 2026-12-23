@@ -1,469 +1,385 @@
 import type { Lesson } from "../lessonTypes";
-import { p, h3, ul, ol, math, example, callout, diagram, table, check } from "../lessonBuild";
+import { p, h3, ul, ol, math, example, callout, table, check } from "../lessonBuild";
 
 export const costQcLesson: Lesson = {
   slug: "cost-of-a-quantum-computer",
   level: 9,
   levelTitle: "Plain-English Explainers",
   title: "How Much Does a Quantum Computer Cost?",
-  seoTitle: "How Much Does a Quantum Computer Cost? System Prices, Cloud Pricing per Minute, and Where the Money Goes",
+  seoTitle: "How Much Does a Quantum Computer Cost? Official System Prices, Cloud Prices per Minute and per Shot, and a Buy-or-Rent Sketch",
   description:
-    "What a quantum computer costs, with sourced figures: median and quartile system prices from a tracked dataset of 175 deals, average price by hardware type, IBM’s published cloud plans (free, $96, $72 and $48 per minute), what drives the cost, and a buy-versus-rent calculation.",
+    "What a quantum computer costs, using only official figures: four European public procurements (EUR 8.5 million to EUR 25 million), a company’s USD 22 million deal and a USD 900,000 processor kit, IBM’s cloud plans ($96, $72 and $48 per minute, plus a free plan), Amazon Braket’s per-task and per-shot prices, and a buy-versus-rent calculation with every step shown.",
   intro: [
-    "There is no single price for a quantum computer, because there is no single kind. A two-qubit teaching unit for a classroom and a flagship machine installed in a national computing centre are as different as a pocket calculator and a supercomputer. This page gives the figures I could find from sources I opened, says how reliable each is, and explains where the money goes.",
-    "It has two halves. The first covers buying or installing a machine, using a dataset of tracked deals. The second covers renting time on one through the cloud, using IBM’s published plans. Between them there is a short calculation that compares the two, with all its caveats.",
-    "I quote prices as the sources state them. Prices change, many of these are estimates, and a quoted ‘starting’ price is not what everyone pays. Check the source pages before relying on a number.",
+    "There is no price tag on a quantum computer the way there is on a laptop. Most machines are sold through contracts that are never published, and the few figures that are public cover very different things: a whole system with installation and support, two systems in one deal, or only the chip and its wiring. This page collects figures from official pages that I opened, says exactly what each one covers, and works through the arithmetic so you can see what the numbers do and do not tell you.",
+    "The page has three parts. The first looks at buying: four public procurements by the European High Performance Computing Joint Undertaking, a deal announced by IonQ, and the launch price of Rigetti’s Novera processor kit. The second looks at renting time through the cloud, using IBM’s published plans and Amazon Braket’s published prices, including how the time you pay for is measured. The third compares the two, with an ownership sketch whose assumptions are clearly marked as mine.",
+    "Every price here is the source’s own figure, in the source’s own currency, at the date of the source. I do not convert euros to dollars, because exchange rates move and none of the sources gives one. Read each figure as a snapshot, and check the source before you budget.",
   ],
   youWillLearn: [
-    "The median, quartile and top-end prices of tracked quantum computer deals.",
-    "How average prices differ between hardware types, and why those averages are fragile.",
-    "What IBM lists for cloud access: the free plan and three paid tiers, with the arithmetic of what they imply per year.",
-    "What actually costs money inside the machine.",
-    "How to compare buying with renting, and what the comparison leaves out.",
-    "What a hobbyist or student can do for nothing.",
+    "What official procurement pages say four quantum computers cost, and what each total includes.",
+    "Why a headline price and a price per qubit can mislead, shown with real figures.",
+    "What IBM lists for cloud access, and how its free plan, Pay-As-You-Go, Flex and Premium compare in yearly cost.",
+    "How IBM measures the processor time you pay for, and how to estimate a job’s time from the number of shots.",
+    "How Amazon Braket’s per-task and per-shot prices work, and why splitting shots into many tasks costs more.",
+    "Why error rates matter as much as price when comparing machines.",
+    "How to sketch the cost of owning a machine per minute actually used, and why utilisation decides buy versus rent.",
   ],
   prerequisites: [{ slug: "how-a-quantum-computer-works", title: "How a Quantum Computer Works" }],
   next: [
-    { slug: "why-we-need-quantum-computers", title: "Why We Need Quantum Computers" },
-    { slug: "quantum-hardware", title: "Quantum Hardware" },
+    { slug: "why-quantum-computers-must-be-so-cold", title: "Why Quantum Computers Must Be So Cold" },
+    { slug: "the-global-quantum-race-us-china-india", title: "The US, China and India in the Quantum Race" },
+    { slug: "quantum-startups-explained", title: "Quantum Startups, Explained" },
     { slug: "from-simulator-to-real-hardware", title: "From Simulator to Real Hardware" },
   ],
-  checkedOn: "December 2, 2026",
+  checkedOn: "December 23, 2026",
   refsNote:
-    "System-price figures are from The Quantum Insider’s ‘How much does a quantum computer cost?’ guide, which I opened; it reports its own dataset (as of Q3 2026, published September 15 and updated September 30, 2026) and says many prices are estimates. Cloud prices are from IBM’s Quantum pricing page and its plans documentation, which I opened. The cost stack (components, staffing, downtime, national programmes) is from an article on PostQuantum.com by Marin Ivezic, which I opened, and which gives list-price estimates and has a few internal inconsistencies that I note. All arithmetic (per-year totals, per-qubit averages, the buy-versus-rent comparison) is mine. The two sources are not independent audits, and the caveats the first page gives about small samples are repeated below.",
+    "The explanations, worked examples and numbers on this page were written and computed for this site; every product, quotient, break-even point, share and probability was checked in NumPy 2.5.3. There are no circuit widgets or code listings on this page. Each reference below was opened on 23 December 2026, and the note on each says what was checked there. Prices, procurement totals and deal values are the sources’ own figures, in their own currencies, at the date of each source; hardware figures such as qubit counts are the reported values at the date of the source. Numbers chosen by me for illustration, such as running costs and utilisation in the ownership sketch, are labelled as illustrations.",
   sections: [
     {
       id: "range",
-      heading: "The short answer: from tens of thousands to over a hundred million dollars",
+      heading: "The short answer: what official pages actually disclose",
       blocks: [
-        p("The Quantum Insider’s market-intelligence team tracks priced quantum computer deals. In its guide, updated as of the third quarter of 2026, the dataset covers 175 deals, and the figures it gives are these."),
+        p("A good way to start is with the figures that organisations have put on their own official pages. They are few, but they are firm: each one is a total that a public body or a company chose to publish, with a date. Here are the six I found and opened, in date order."),
         table(
-          ["Measure", "Price"],
+          ["Date", "What was bought or launched", "Figure on the official page", "What the figure covers"],
           [
-            ["Median of 175 tracked deals", "$10.1 million"],
-            ["Lower quartile (a quarter of deals were cheaper)", "$4.95 million"],
-            ["Upper quartile (a quarter were dearer)", "$26 million"],
-            ["Top decile starts at", "$43.6 million"],
-            ["Largest single tracked deal", "$145.7 million"],
-            ["Two-qubit desktop teaching units", "‘tens of thousands of dollars’"],
+            ["6 December 2023", "Rigetti Novera processor kit (a 9-qubit chip and a 5-qubit test chip)", "Starting at USD 900,000", "Only the hardware that sits below the coldest plate of a refrigerator; the buyer integrates it with a refrigerator and control system"],
+            ["10 July 2024", "EuroQCS-Poland, a trapped-ion machine from AQT with 20-plus qubits", "EUR 12.28 million total acquisition cost", "The system for the Poznan Supercomputing and Networking Center; installation from mid-2025"],
+            ["26 September 2024", "Lucy, a photonic machine from Quandela and attocube with 12 physical qubits", "Around EUR 8.5 million total", "The system for France’s national computing centre TGCC; installation from 2025"],
+            ["15 October 2024", "Euro-Q-Exa, two superconducting systems from IQM (54 qubits, then 150 qubits)", "EUR 25 million for the two systems", "Both systems, hosted at the Leibniz Supercomputing Centre and integrated with its supercomputers"],
+            ["28 January 2025", "MareNostrum Ona, a quantum annealer from Qilimanjaro with at least 10 qubits", "EUR 8.5 million total acquisition cost", "The system for the Barcelona Supercomputing Center; installation from 2025"],
+            ["25 April 2025", "IonQ and the utility EPB in Chattanooga", "USD 22 million deal (headline figure)", "An IonQ Forte Enterprise machine shared by both companies, a local IonQ office, training, and joint work on energy-grid algorithms"],
           ],
-          "From the guide I opened (TQI Market Intelligence, as of Q3 2026). The page itself says many prices are estimates and that bundled extras make published prices hard to compare."
+          "Figures as stated on the official pages: the EuroHPC Joint Undertaking’s procurement announcements, IonQ’s investor-relations release and Rigetti’s investor-relations release. Currencies as the pages give them; not converted."
         ),
-        p("The spread is wide: the middle half of the deals falls between about $5 million and $26 million, and the top few are an order of magnitude above the median. The page frames flagship installations in national computing centres as costing between $10 million and $100 million, and elsewhere says ‘more than $100 million’ for the largest. I would treat the figures as ‘order of magnitude’ guidance, not quotations."),
+        p("So the honest short answer is this. A processor kit, without the refrigerator and electronics needed to run it, was offered from about USD 900,000 at launch. Complete machines bought by public supercomputing centres in Europe have published totals between EUR 8.5 million and EUR 25 million. A company deal that bundles a machine with an office, training and joint research was announced at USD 22 million."),
+        p("A few simple statistics on the four European totals give a feel for the middle of that range. The four totals are 8.5, 8.5, 12.28 and 25 million euros. They add up to EUR 54.28 million. Their average is 54.28 ÷ 4 = EUR 13.57 million. Their median, the middle value, is the average of the two middle numbers when sorted: (8.5 + 12.28) ÷ 2 = EUR 10.39 million. The average is higher than the median because one large total, Euro-Q-Exa, pulls it up, and Euro-Q-Exa is two machines, not one."),
+        callout("What this does not mean", "Four procurements are not a market survey. They were bought by one public body under its own rules, with installation, integration and maintenance written into each contract in ways the pages do not fully spell out. They tell you the order of magnitude of a complete machine for a national computing centre, not what the next buyer will pay."),
       ],
     },
     {
-      id: "types",
-      heading: "Average price by hardware type",
+      id: "covers",
+      heading: "What a headline figure covers, and why price per qubit misleads",
       blocks: [
-        p("The same guide breaks the dataset down by the physical technology, with the number of priced systems, the average price and the average qubit count."),
-        table(
-          ["Hardware type", "Systems priced", "Average price", "Average qubits"],
-          [
-            ["Superconducting", "11", "$26.1 million", "74"],
-            ["Trapped ion", "8", "$19.2 million", "74"],
-            ["Quantum annealing", "5", "$14.6 million", "1,088"],
-            ["Neutral atom", "4", "$17.7 million", "147"],
-            ["Photonics", "2", "$11.5 million", "12"],
-            ["NV diamond, room temperature", "2", "$1.0 million", "‘small’ (no number given)"],
-            ["NMR, room temperature", "3", "$0.04 million (about $40,000)", "2"],
-          ],
-          "From the same guide. The page says five more rows exist in its dataset but does not show them."
+        p("Each figure in the table covers something different, and this matters more than the size of the number. Three questions sort them out."),
+        ol(
+          "Is it one machine or several? Euro-Q-Exa’s EUR 25 million buys two systems, a 54-qubit machine in the second half of 2025 and a 150-qubit machine by the end of 2026, according to the EuroHPC page.",
+          "Is it a whole machine or a part? Rigetti’s release says the Novera includes all the hardware below the mixing chamber plate of a dilution refrigerator, and that it is designed to be integrated with commercially available refrigerators and control systems. The refrigerator and control electronics are not in the USD 900,000.",
+          "What else is bundled? IonQ’s release puts the USD 22 million in its headline, and the body describes a shared machine, a new local office for support and training, and joint algorithm work. The release gives no breakdown, so you cannot tell how much of the 22 million is hardware."
         ),
-        callout("Read the sample sizes", "Photonics rests on 2 priced systems, NV diamond on 2 and NMR on 3. The page itself calls these modality averages fragile. An average of two deals says very little about what the next buyer will pay."),
-        p("It is tempting to divide price by qubits to find the cost per qubit. I did that arithmetic, and I want to be clear about how weak it is."),
-        table(
-          ["Hardware type", "Average price ÷ average qubits (my arithmetic)"],
-          [
-            ["Quantum annealing", "about $13,000 per qubit"],
-            ["NMR (2 qubits)", "about $20,000 per qubit"],
-            ["Neutral atom", "about $120,000 per qubit"],
-            ["Trapped ion", "about $259,000 per qubit"],
-            ["Superconducting", "about $353,000 per qubit"],
-            ["Photonics", "about $958,000 per qubit"],
-          ],
-          "Computed from the table above. Treat these as a curiosity. Averages of different small samples do not divide cleanly, and the page itself states that photonic and trapped-ion systems are the most expensive per qubit, while my division puts superconducting above trapped ion. The disagreement is a sign of how fragile this calculation is."
+        p("A dilution refrigerator is the cooling system that superconducting chips run in, and the mixing chamber plate is the part from which, in Rigetti’s description, a tower hangs down carrying cables and cooling to the chips. How such refrigerators work, and why the chips need them, is explained in Cryogenics and Dilution Refrigerators and in Why Quantum Computers Must Be So Cold. Here the point is only about money: a kit that stops at that plate leaves the buyer to supply the refrigerator and the electronics."),
+        h3("Dividing by the number of qubits"),
+        p("It is tempting to divide a price by the number of qubits and call the result the cost per qubit. Here is that arithmetic for two of the procurements, done honestly, followed by the reasons not to trust it."),
+        example(
+          "Euro-Q-Exa: price per qubit",
+          "The EuroHPC page gives EUR 25 million for two systems, of 54 and 150 qubits.",
+          "Total qubits across both systems: 54 + 150 = 204.",
+          "Price per qubit: 25,000,000 ÷ 204 = about EUR 122,549.",
+          "But the 54-qubit machine is delivered first and the 150-qubit machine later, so at no moment does the buyer have 204 qubits in one computer. Counting only the larger machine gives 25,000,000 ÷ 150 = about EUR 166,667 per qubit, and that wrongly charges the first machine to the second."
         ),
-        p("The more important caution is that a ‘qubit’ is not the same unit across technologies. An annealer’s thousand-plus qubits are used in a different way from the qubits of a gate-based machine, so a low price per annealing qubit does not mean a cheap route to the same computation."),
+        example(
+          "Lucy: price per qubit",
+          "The EuroHPC page gives around EUR 8.5 million for a photonic machine with 12 physical qubits.",
+          "Price per qubit: 8,500,000 ÷ 12 = about EUR 708,333.",
+          "This is almost six times the Euro-Q-Exa figure (708,333 ÷ 122,549 = 5.8). That does not mean photonic qubits are six times dearer in any useful sense, for the reasons listed below."
+        ),
+        ul(
+          "Qubits are not the same unit across technologies. A photonic qubit, a trapped-ion qubit, a superconducting qubit and an annealer’s qubit are built differently, connected differently and used differently. EuroHPC describes MareNostrum Ona as an analogue quantum computer in the form of an annealer, unlike the digital machines in the table, so its qubits cannot be compared one for one with theirs.",
+          "Qubit quality differs. Two machines with the same count can have very different error rates, and the section on quality below shows how much that changes what a machine can run.",
+          "The contracts cover different things: installation dates, integration with a supercomputer, maintenance and support are bundled in ways the pages do not itemise.",
+          "A phrase like ‘20-plus qubits’ gives only a lower bound. For EuroQCS-Poland, 12,280,000 ÷ 20 = EUR 614,000 is an upper limit on the price per qubit; with more qubits the figure would be lower."
+        ),
+        callout("Not a ranking", "None of these divisions ranks vendors or technologies. They are shown so you can see why a single ‘price per qubit’ figure, which often appears in headlines, cannot carry the weight people put on it."),
       ],
     },
     {
       id: "where",
-      heading: "Where the money goes",
+      heading: "Where the money goes inside a machine",
       blocks: [
-        p("The guide names the main cost components, and they depend on the technology."),
+        p("The pages I opened do not itemise any machine’s cost. They do tell you what the parts are, and that is enough to see why a complete machine costs far more than a chip."),
         table(
-          ["Technology", "Main cost drivers named in the source"],
+          ["Part", "What the official pages say about it"],
           [
-            ["Superconducting", "Dilution refrigerator, control electronics, shielding. The guide says these are ‘close to fixed regardless of processor size’."],
-            ["Trapped ion and neutral atom", "Laser systems and vacuum infrastructure, in place of cryogenics"],
-            ["Often bundled into headline prices", "Integration with high-performance computing systems, on-site support, software licences"],
+            ["The processor chip", "Rigetti’s Novera contains a 9-qubit chip arranged as a 3 × 3 grid, plus a separate 5-qubit chip for testing single-qubit operations."],
+            ["Hardware at the bottom of the refrigerator", "The Novera also includes a mounting puck with circuit boards, a tower that carries cables and cooling down to the chips, shields against infrared light and stray magnetic fields, and a signal chain of isolators, filters and optional amplifiers."],
+            ["The refrigerator and control electronics", "Not included in the Novera; the release says it is designed to be integrated with commercially available refrigerators and control systems."],
+            ["Integration with a computing centre", "Euro-Q-Exa will be integrated into the Leibniz Supercomputing Centre’s supercomputer architecture, including SuperMUC-NG; each EuroHPC page also gives an installation start in 2025, so installation is part of the purchase."],
+            ["Servicing and maintenance", "IBM’s On-Prem plan is described as a dedicated system that is serviced and maintained by IBM Quantum, with the price given only on request."],
+            ["People and training", "IonQ’s deal with EPB includes a local office for support and training."],
           ],
-          "Cost components as listed in the guide I opened."
+          "What each part is, as described on the official pages listed in the references. None of these pages gives a separate price for any part except the Novera kit as a whole."
         ),
-        p("The first row has an interesting consequence. If the refrigerator and control electronics cost about the same whether the chip has 50 qubits or 150, then a machine with more qubits spreads that fixed cost over more qubits, and the cost per qubit falls as the chip gets bigger. That is a reasoning from the source’s statement, not a number the source gives, and it may not hold if larger chips need bigger refrigerators or more wiring."),
-        p("Another cost is not in the table at all: the people. A machine needs a team to calibrate it, keep it cold or aligned, and develop software for it. The guide mentions on-site support and software licences as bundled items, but I could not find a figure for the staffing cost, so I give none."),
+        p("Read the table from top to bottom. The chip is a small object; around it sits a stack of cold hardware, a refrigerator, racks of electronics, a connection to a classical computing centre, and people to keep it running. Only the first two rows are in the Novera’s USD 900,000. The complete European machines, which include delivery, installation and integration, have published totals roughly 9 to 28 times that figure (8.5 million and 25 million against 0.9 million), although the currencies differ and the machines are different designs, so this is a rough sense of scale only."),
+        p("Different technologies need different supporting equipment; the lesson Why Quantum Computers Must Be So Cold explains which need extreme cold. None of the pages I opened gives a price for a refrigerator, a laser system or a rack of control electronics, so I give none."),
+        callout("A note on running costs", "A purchase price is paid once; a machine also has to be powered, cooled, calibrated, repaired and staffed every year. The official pages I opened mention maintenance and support as part of contracts but give no yearly figure. The ownership sketch later on this page therefore uses running costs that I chose as illustrations, and says so."),
       ],
     },
     {
-      id: "stack",
-      heading: "The cost stack: what a lab actually pays for",
+      id: "who-pays",
+      heading: "Who pays: shared machines and public money",
       blocks: [
-        p("The dataset above gives headline prices. To see what is inside them I opened a second source: an article by Marin Ivezic on PostQuantum.com (May 23, 2026) that tries to price the whole stack of building and operating a machine. It says its figures are list-price estimates from vendor disclosures and the author’s field experience, and that negotiated prices vary by 20–40%. It is one author’s estimate, not an audit, and I found a few inconsistencies in it, which I list at the end of this section."),
+        p("Most of the complete machines in the first table were not bought by a single company for its own use. They were bought by a public body, the EuroHPC Joint Undertaking, together with national governments, and placed in national supercomputing centres so that many researchers can use them. The pages state how the cost is split."),
         table(
-          ["Tier (as the article defines it)", "System cost", "Annual operations", "Five-year total cost of ownership"],
+          ["Machine", "Total", "Who pays, per the official page", "Each half (my arithmetic)"],
           [
-            ["Educational / desktop", "$5K–$50K", "$20K–$100K", "–"],
-            ["Entry research (5–9 qubits)", "$1M–$3M", "$200K–$400K", "about $5 million"],
-            ["Mid-range research (17–64 qubits)", "$3M–$15M", "$400K–$800K", "about $10 million (ten-year about $17 million)"],
-            ["Industrial (100–1,000+ qubits)", "$15M–$500M+", "$2M–$30M", "$30M–$80M (ten-year $50M–$150M)"],
+            ["EuroQCS-Poland", "EUR 12.28 million", "EuroHPC JU 50%, Poland’s Ministry of Digital Affairs 50%", "12.28 ÷ 2 = EUR 6.14 million each"],
+            ["Lucy (France)", "Around EUR 8.5 million", "EuroHPC JU 50%, France 50%", "8.5 ÷ 2 = EUR 4.25 million each"],
+            ["MareNostrum Ona (Spain)", "EUR 8.5 million", "EuroHPC JU 50%, Spain’s Ministry for Digital Transformation and the Civil Service 50%", "EUR 4.25 million each"],
+            ["Euro-Q-Exa (Germany)", "EUR 25 million", "Co-funded by EuroHPC JU, Germany’s federal research ministry and the Bavarian science ministry", "The page gives no split, so I give none"],
           ],
-          "From the article. The only named educational example was a roughly 2-qubit desktop unit at about $5,000. A named large example was the Euro-Q-Exa machine at the LRZ computing centre (54 qubits, with a 150-qubit upgrade), with a total acquisition cost of €25 million."
+          "Cost shares as stated on the EuroHPC pages. The halves are my arithmetic from the stated percentages."
         ),
-        p("The annual-operations column is the part people forget. For the entry tier, the article’s model has about $1.96 million spent up front and about $610,000 each year afterwards. Adding five years of operations gives 1.96 + 5 × 0.61 = $5.0 million, which matches its five-year total. The running costs, in other words, are about as large as the purchase price over five years."),
-        h3("The components, at list price"),
-        table(
-          ["Component", "Price as listed in the article"],
-          [
-            ["Small QPU chip (QuantWare Soprano-D5)", "about €60K"],
-            ["Larger QPU chip (QuantWare Contralto-D21)", "about €300K"],
-            ["Rigetti Novera, QPU only (9 qubits)", "about $900K"],
-            ["Rigetti Novera, complete system with upgrades", "about $2.85M (from a September 2025 purchase order, per the article)"],
-            ["Dilution refrigerator, Bluefors LD450sl", "$700K–$1M"],
-            ["Larger dilution refrigerators", "$1.5M–$2.5M (XLD1000sl class); $5M–$10M (KIDE class)"],
-            ["Control electronics (one rack-scale unit)", "$200K–$500K each, with 8–16 week lead times"],
-            ["Cryogenic wiring", "$50K–$200K for mid-range; about $30K for conventional coax for 5 qubits"],
-            ["Helium-3 for the refrigerator (about 40 L at $2,500/L, plus recovery system and a spare charge)", "about $280K in total"],
-            ["Calibration software", "$50K–$80K to start, then $30K–$50K a year"],
-            ["Facility retrofit", "$200K–$400K"],
-            ["Integration services", "$200K–$400K for a mid-range build, plus $50K–$100K a year of support"],
-          ],
-          "List prices from the article. Currencies are as the article gives them, and are not converted here."
-        ),
-        p("Two comparisons fall out of this table, both my own arithmetic and both rough because of the mixed currencies. First, the Novera QPU alone ($900K) is about 32% of the complete system price ($2.85M): the chip is not the main cost. Second, a single refrigerator ($700K to $1M) costs on the order of 10 times a small QPU chip (about €60K), which is consistent with the earlier source’s statement that cryogenic costs are ‘close to fixed regardless of processor size’."),
-        callout("A check on the helium-3 figure", "40 litres at $2,500 per litre is $100,000. Adding the roughly $80,000 recovery system and a roughly $100,000 spare charge gives $280,000, which matches the article’s total."),
+        p("The pages also say who owns the result. Euro-Q-Exa, EuroQCS-Poland and MareNostrum Ona are each described as owned by the EuroHPC Joint Undertaking and hosted by a national centre. This sharing is part of why the purchase figures, while large, are spread over many users."),
+        p("Governments elsewhere fund quantum work too, mostly through multi-year programmes that pay for research, people and laboratories rather than one machine. Those programme budgets are covered, from official pages, in The US, China and India in the Quantum Race, and India’s programme in detail in India’s National Quantum Mission Explained. A programme budget is not a machine price, so I keep the two apart on this page. How private companies raise money for hardware is covered in Quantum Startups, Explained."),
       ],
     },
     {
-      id: "people",
-      heading: "People, downtime and the cost of things going wrong",
-      blocks: [
-        p("The article’s staffing model is simple: about $150,000 per person per year, fully loaded. For an entry-level machine it assumes 3 full-time staff, which is $450,000 a year, or $2.25 million over five years. That is 2.25 ÷ 5 = 45% of the roughly $5 million five-year total (the article says 44%). For a mid-range machine it assumes 5 staff, which is $3.75 million over five years, about 37% of a $10 million total."),
-        table(
-          ["Operating cost item", "Figure in the article"],
-          [
-            ["Helium-3 handling per warm-up", "$15K–$30K"],
-            ["Annual helium-3 operating cost", "$15K–$50K"],
-            ["Unplanned downtime", "$10K–$50K per day, over 5 to 10 days of recovery"],
-            ["Spare parts inventory", "$80K–$150K"],
-            ["QPU upgrade", "€60K–€300K+ per chip, plus 5 to 10 days of downtime"],
-            ["Software licence renewals", "$30K–$80K a year"],
-          ],
-          "From the article. Its own caveat applies: negotiated prices vary."
-        ),
-        p("Multiplying out the downtime line gives a feel for the risk: 5 to 10 days at $10K to $50K a day is between $50,000 and $500,000 for one serious outage. That is my arithmetic from the article’s ranges. It means that for a research lab, the reliability of the machine is a major part of the cost, not only the purchase price."),
-        h3("What the article says about other technologies"),
-        p("For neutral-atom machines, the article lists costs that are avoided compared with a superconducting system: a cryogenic engineer at about $150K a year, the helium-3 purchase of $180K–$280K, and chilled water and vibration and shielding items in the range of $50K–$150K each (the vibration and shielding items are reduced, not eliminated). It states that the system price of one named neutral-atom vendor’s machine is not publicly disclosed, so I give no figure for it."),
-        h3("Where the article is inconsistent"),
-        ul(
-          "The entry-model annual costs it lists add up to $620K, not the stated $610K.",
-          "It mixes euros and dollars (one chip is about €60K in one section and $70K in the cost model).",
-          "It labels a ‘20-qubit’ mid-range model, which is inside its 17–64 qubit tier, so the label is only an example.",
-          "A $4.4 million mid-range purchase figure is quoted without a breakdown."
-        ),
-        p("None of these changes the broad picture, but they are a reminder that this is a worked estimate, not a price list. I use it for the shape of the cost stack, which is what the two sources agree on: a machine is mostly infrastructure, people and upkeep, with the chip a minor part."),
-      ],
-    },
-    {
-      id: "plans-detail",
-      heading: "How IBM measures usage, in more detail",
-      blocks: [
-        p("I also opened IBM’s documentation page on its plans. It adds details that matter for anyone planning to use the cloud service."),
-        ul(
-          "All plans measure usage in resource units (RUs). For standard quantum processor workloads, one RU equals one minute of processor time.",
-          "‘Processor time’ means the time the processor is locked to run your workload. It depends on whether you run single jobs, sessions or batches.",
-          "The Open plan gives the RU equivalent of 10 minutes in each rolling 28-day window, and instances can only be created in the us-east region, according to the page. It adds that, as of March 16, 2026, active Open users can opt in to an extra 180 minutes’ worth over 12 months.",
-          "Flex means pre-purchasing at least 400 minutes’ worth of RUs, usable within a year. The page suggests Pay-As-You-Go for needs below 400 minutes and Premium above 10,000 minutes.",
-          "Classical computing time used by the service is metered per second at other rates, and ‘dry-run’ jobs, which only check a job, use no RUs on the plans that offer them (Flex, Premium and On-Prem).",
-          "The page does not describe queue or priority differences between plans."
-        ),
-        p("One difference to note: the pricing page says the Open plan is 10 minutes ‘per month’, while the documentation says 10 minutes per rolling 28-day window. The documentation is more specific, so use that, and check both pages when you sign up."),
-        p("The practical meaning is that your cost depends on how long the processor is busy with your job, not how long your program is. Small circuits with a few thousand shots may use only seconds of processor time, so the 10 free minutes can cover many experiments. I have no figure for how many seconds a typical job takes, so I do not claim one."),
-        table(
-          ["Plan", "Good for (as the documentation suggests)"],
-          [
-            ["Open", "Learning quantum computing"],
-            ["Pay-As-You-Go", "Utility research and flexible access, under 400 minutes a year"],
-            ["Flex", "At least 400 minutes in the next year"],
-            ["Premium", "Needs above 10,000 minutes; enterprise features"],
-            ["On-Prem", "A dedicated machine serviced by IBM, for high control over resources and data"],
-          ],
-          "From IBM’s plans documentation."
-        ),
-        p("The article above also lists another cloud route: AWS Braket at $0.30 to $0.75 per task, plus per-shot charges, and ‘initial cloud access’ budgets of $20K to $100K for organisations. I did not check Braket’s own pricing page, so treat those as the article’s figures."),
-      ],
-    },
-    {
-      id: "nations",
-      heading: "Who pays: national programmes",
-      blocks: [
-        p("Much of the money behind machines in the millions comes from governments. The PostQuantum.com article lists national programme totals (not the price of any one machine). I did not check these against official announcements, so I give them as the article reports them."),
-        table(
-          ["Country or region", "Programme total, as reported in the article"],
-          [
-            ["India (National Quantum Mission, 2023–2031)", "₹6,003 crore (about $700M)"],
-            ["South Korea (announced 2024)", "₩3 trillion (about $2.2B)"],
-            ["Germany", "€3 billion action plan"],
-            ["France (2021–2025)", "€1.8 billion strategy"],
-            ["Canada", "C$360M National Quantum Strategy"],
-            ["Netherlands (Quantum Delta NL)", "€615 million"],
-            ["Australia", "AU$940M for a PsiQuantum facility in Brisbane"],
-            ["UK (March 2026)", "£2 billion for procurement and scaling, within a £2.5 billion ten-year programme"],
-          ],
-          "Reported in the article. These are programme budgets, covering research, people and infrastructure, and are not machine prices."
-        ),
-        p("For a reader in India, the National Quantum Mission figure is the relevant one: ₹6,003 crore is 60,030,000,000 rupees (my arithmetic, since 1 crore is 10 million), and the article’s dollar equivalent is about $700 million. It also shows why a single machine at $10 million is a small item inside such a programme."),
-      ],
-    },
-    {
-      id: "cloud",
+      id: "ibm-plans",
       heading: "Renting time: what IBM lists",
       blocks: [
-        p("Most people never buy a quantum computer. They rent time on one through the cloud. IBM’s Quantum pricing page, which I opened, lists four plans."),
+        p("Most people who run programs on real quantum hardware never buy a machine. They rent processor time through the cloud. IBM’s Quantum pricing page lists five plans."),
         table(
-          ["Plan", "Listed price", "Time included or minimum", "Conditions"],
+          ["Plan", "Listed price", "Minimum or allowance", "Terms on the page"],
           [
-            ["Open", "Free", "Up to 10 minutes of runtime per month", "‘Active users may be eligible to request additional time’"],
-            ["Pay-As-You-Go", "Starts at $96 per minute", "1-second minimum purchase", "Billed per second of usage"],
-            ["Flex", "Starts at $72 per minute", "400 minutes per year", "Pre-purchased time; requires a contract and contacting IBM"],
-            ["Premium", "Starts at $48 per minute", "5,200 minutes per year", "Annual subscription; requires a contract and contacting IBM"],
+            ["Open", "Free", "Up to 10 minutes of runtime per month", "Active users may be eligible to request more time"],
+            ["Pay-As-You-Go", "Starts at USD 96 per minute", "1-second minimum purchase", "Billed per second of usage"],
+            ["Flex", "Starts at USD 72 per minute", "400-minute minimum purchase", "Prepaid; requires a contract"],
+            ["Premium", "Starts at USD 48 per minute", "5,200-minute minimum purchase", "Subscription on a rolling window; requires a contract"],
+            ["On-Prem", "Contact for a quote", "Not stated", "A dedicated system serviced and maintained by IBM Quantum"],
           ],
-          "From IBM’s pricing page as I opened it. The page gives no exact per-second rate, and Flex and Premium are ‘starting’ prices, so the final cost is not stated. An on-premises plan exists but has no listed price and requires a quote."
+          "From IBM’s pricing page as opened on 23 December 2026. Flex and Premium are ‘starting’ prices, so the final price under contract is not stated."
         ),
-        p("The quoted prices are per minute of quantum processor runtime, not per minute of your own time. A program that runs for a few seconds on the processor uses only those seconds. The arithmetic below turns the listed figures into amounts, and it is mine, not IBM’s."),
+        p("The prices are per minute of quantum processor time, not per minute of your own time. Writing and testing a program on your laptop costs nothing; you pay only while the processor is busy with your job. The arithmetic below turns the listed prices into amounts. It is mine, not IBM’s."),
+        math(
+          [
+            "Pay-As-You-Go per second = 96 ÷ 60 = 1.60 dollars",
+            "Flex minimum = 400 × 72 = 28,800 dollars",
+            "Premium minimum = 5,200 × 48 = 249,600 dollars",
+          ],
+          "Yearly or per-second amounts from IBM’s listed starting prices. Checked in NumPy."
+        ),
+        p("Notice the shape. A bigger commitment brings a lower price per minute, from 96 to 72 to 48 dollars, but you must commit to more minutes. Premium’s minimum is 13 times Flex’s in minutes (5,200 ÷ 400 = 13) at two-thirds of the price per minute (48 ÷ 72 = 0.667)."),
+        h3("When does Flex beat Pay-As-You-Go?"),
+        example(
+          "The Flex break-even point",
+          "Flex costs at least USD 28,800 for 400 minutes, paid up front. Pay-As-You-Go costs USD 96 for each minute you actually use.",
+          "Pay-As-You-Go reaches 28,800 dollars at 28,800 ÷ 96 = 300 minutes.",
+          "So if you will use fewer than 300 minutes in the year, Pay-As-You-Go is cheaper; above 300 minutes, the prepaid Flex block is cheaper, provided you really use the minutes.",
+          "At the full 400 minutes, Pay-As-You-Go would cost 400 × 96 = USD 38,400, so Flex saves 38,400 − 28,800 = USD 9,600, which is 25% of the Pay-As-You-Go cost."
+        ),
+        p("IBM’s plans documentation gives a matching rule of thumb in words: it recommends Flex if you expect at least 400 minutes in the next year and suggests Pay-As-You-Go below that. My break-even of 300 minutes is lower because it treats the 400-minute block as bought and partly unused; IBM’s rule simply describes who each plan suits."),
+        h3("When does Premium beat Flex?"),
+        p("The same method works one step up. Premium’s minimum of USD 249,600 buys 5,200 minutes. At the Flex starting price, 249,600 dollars buys 249,600 ÷ 72 = about 3,467 minutes. So if you need more than about 3,467 minutes a year, Premium’s minimum package costs less than buying the same minutes on Flex, at starting prices. The plans documentation instead suggests considering Premium above 10,000 minutes, and Premium also includes features that Flex does not, so the price comparison is only one part of the decision."),
+      ],
+    },
+    {
+      id: "ibm-metering",
+      heading: "What you actually pay for: how IBM measures processor time",
+      blocks: [
+        p("A price per minute is only useful if you know how many minutes your work uses. IBM’s documentation is specific about this."),
+        ul(
+          "All plans count usage in resource units. For standard processor workloads, one resource unit equals one minute of processor time.",
+          "Processor time means the time the processor is locked to run your work. In a session, the whole time the session is active counts, including the classical processing in between, because the processor is reserved for you. In batch mode and for single jobs, classical pre-processing does not count.",
+          "Jobs that fail because of a system error report zero usage. Jobs that you cancel, or that fail because of your own mistake, are charged for the time used up to that point.",
+          "On the Flex, Premium and On-Prem plans, a ‘dry run’ reports the resource units a job would use on a real processor, without charging for it.",
+          "The Open plan’s allowance is the equivalent of up to 10 minutes per rolling 28-day window, and Open plan instances can only be created in IBM’s us-east region."
+        ),
+        p("One small difference between IBM’s two pages is worth noting. The pricing page says the Open plan gives up to 10 minutes ‘per month’; the plans documentation says per rolling 28-day window. The documentation is more precise, so I use it for the arithmetic below."),
+        h3("Estimating a job’s time from its shots"),
+        p("A ‘shot’ is one run of a circuit followed by one measurement. Because quantum results are random, you repeat a circuit many times and count the outcomes. IBM’s page on estimating job run time gives a quick formula for jobs without advanced error mitigation and with the default settings."),
+        math(
+          ["processor time in seconds ≈ 2 + 0.00035 × (number of executions)"],
+          "IBM’s quick estimate. The 2 seconds is a fixed overhead per sub-job; the number of executions is circuits × shots."
+        ),
+        p("The page explains the parts. The fixed overhead of about 2 seconds covers steps such as loading the job into the control electronics. Each execution then takes the repetition delay (250 microseconds by default on most machines) plus the length of the circuit itself, which the page says is likely between 50 and 100 microseconds for a typical circuit. That is how 0.00035 seconds, or 350 microseconds, per execution arises."),
         table(
-          ["Calculation", "Result"],
+          ["Job", "Executions", "Estimated time", "Pay-As-You-Go cost at USD 1.60 per second"],
           [
-            ["Pay-As-You-Go per second ($96 ÷ 60)", "$1.60 per second"],
-            ["Minimum purchase (1 second)", "$1.60"],
-            ["A job that uses 10 seconds of runtime", "$16"],
-            ["A job that uses 5 minutes of runtime", "$480"],
-            ["The free monthly allowance (10 min) valued at the Pay-As-You-Go rate", "$960"],
-            ["Flex plan: 400 minutes × $72", "$28,800 per year (starting)"],
-            ["Premium plan: 5,200 minutes × $48", "$249,600 per year (starting)"],
+            ["1 circuit, 1,000 shots", "1,000", "2 + 0.35 = 2.35 s", "2.35 × 1.60 = USD 3.76"],
+            ["3 circuits, 3,000 shots each", "9,000", "2 + 3.15 = 5.15 s", "5.15 × 1.60 = USD 8.24"],
+            ["10 circuits, 2,000 shots each", "20,000", "2 + 7 = 9 s", "9 × 1.60 = USD 14.40"],
+            ["50 circuits, 1,000 shots each", "50,000", "2 + 17.5 = 19.5 s", "19.5 × 1.60 = USD 31.20"],
           ],
-          "Computed from the listed starting prices. Real contracts may differ."
+          "Estimated with IBM’s quick formula and the listed Pay-As-You-Go starting price. Real usage can differ; the dry run or the usage reported after a job is the true figure."
         ),
-        p("Notice the structure: a bigger commitment brings a lower price per minute (from $96 to $72 to $48) but means committing to hundreds or thousands of minutes. Premium works out to 13 times the minutes of Flex (5,200 against 400) at two-thirds the unit price."),
-        callout("For a student or hobbyist", "The Open plan is free, with up to 10 minutes of runtime a month. A typical learning circuit uses a few seconds, so ten minutes goes a long way. Check the current terms on IBM’s site, since plans change."),
+        p("Two things stand out. First, small jobs are dominated by the fixed overhead. The shot term equals the 2-second overhead only when 0.00035 × N = 2, that is N = 2 ÷ 0.00035 = about 5,714 executions; below that, more than half the time is overhead. Second, the free allowance goes further than it sounds. Ten minutes is 600 seconds, and 600 ÷ 2.35 = about 255 single-circuit jobs of 1,000 shots each, in every 28-day window."),
+        h3("How much does the free plan give in a year?"),
+        p("A year has 365 ÷ 28 = about 13.04 windows of 28 days, so the Open plan gives about 13.04 × 10 = 130 minutes of processor time a year. Valued at the Pay-As-You-Go starting price, that is 130 × 96 = USD 12,480 of list-price time. The plans documentation adds that, as of 16 March 2026, active Open plan users could opt in to the equivalent of 180 more minutes over the following 12 months, which would take a year’s total to about 130 + 180 = 310 minutes. For the deeper version of this arithmetic, with a real circuit compiled for a real device, see From Simulator to Real Hardware."),
+      ],
+    },
+    {
+      id: "braket",
+      heading: "Renting time another way: per task and per shot",
+      blocks: [
+        p("Amazon Braket, Amazon’s quantum cloud service, prices processor access differently. Instead of a price per minute, its pricing page lists a fee per task (one submitted job) plus a fee per shot, and the per-shot fee depends on the machine. The page lists these on-demand prices."),
+        table(
+          ["Provider and device (in the page’s order)", "Per task", "Per shot", "One task of 2,000 shots (my arithmetic)"],
+          [
+            ["AQT IBEX-Q1", "USD 0.30", "USD 0.02350", "0.30 + 2,000 × 0.0235 = USD 47.30"],
+            ["IonQ Forte", "USD 0.30", "USD 0.08000", "0.30 + 2,000 × 0.08 = USD 160.30"],
+            ["IQM Emerald", "USD 0.30", "USD 0.00160", "0.30 + 2,000 × 0.0016 = USD 3.50"],
+            ["IQM Garnet", "USD 0.30", "USD 0.00145", "0.30 + 2,000 × 0.00145 = USD 3.20"],
+            ["QuEra Aquila", "USD 0.30", "USD 0.01000", "0.30 + 2,000 × 0.01 = USD 20.30"],
+            ["Rigetti Cepheus", "USD 0.30", "USD 0.000425", "0.30 + 2,000 × 0.000425 = USD 1.15"],
+          ],
+          "Prices from Amazon Braket’s pricing page as opened on 23 December 2026. The 2,000-shot column is my arithmetic, checked in NumPy."
+        ),
+        callout("Not a ranking", "A lower per-shot price does not make a machine better value. These devices use different technologies and can have different numbers of qubits and different error rates, so they may need different numbers of shots for the same accuracy. Compare on what your experiment needs, not on the last column."),
+        p("The pricing page gives its own worked example, which makes a useful self-check: one task of 10,000 shots on Rigetti Cepheus costs 0.30 + 10,000 × 0.000425 = 0.30 + 4.25 = USD 4.55. My calculation gives the same figure. A second example on the page notes that IonQ tasks using error mitigation need at least 2,500 shots, so the smallest such task costs 0.30 + 2,500 × 0.08 = USD 200.30."),
+        h3("Why splitting shots costs more"),
+        example(
+          "Fifty small tasks or one large one?",
+          "Suppose you need 5,000 shots on IQM Garnet in total.",
+          "As 50 tasks of 100 shots: 50 × 0.30 = USD 15.00 in task fees, plus 5,000 × 0.00145 = USD 7.25 in shot fees. Total USD 22.25.",
+          "As 1 task of 5,000 shots: USD 0.30 in task fees, plus the same USD 7.25 in shot fees. Total USD 7.55.",
+          "The shots cost the same either way. The difference, USD 14.70, is entirely task fees. If your experiment allows it, send fewer, larger tasks."
+        ),
+        p("IBM’s formula teaches the same lesson for a different reason: there the fixed cost is the 2-second overhead per sub-job, here the 30-cent fee per task."),
+        h3("Reserved time and simulators"),
+        p("Braket also lists reserved access, billed by the hour, for example USD 3,000 an hour for IQM Garnet and USD 2,500 an hour for QuEra Aquila. Dividing by 60 gives USD 50 and about USD 41.67 per minute of reservation. These are not directly comparable with IBM’s per-minute prices, because a reservation is a block of time on the whole device, used or not, while IBM charges for the time the processor is locked to your job."),
+        p("For practice, the same page lists a classical simulator, SV1, at USD 0.075 per minute, with a free tier of one hour of simulation a month for the first twelve months. Four minutes of simulation therefore costs 4 × 0.075 = USD 0.30 once the free tier is used up, and a full hour would cost 60 × 0.075 = USD 4.50."),
       ],
     },
     {
       id: "quality",
-      heading: "Why price alone tells you little: quality matters more than quantity",
+      heading: "Why price alone tells you little: quality matters",
       blocks: [
-        p("Two machines with the same number of qubits and the same price can be very different in value, because their qubits differ in quality. The most important quality number is the error rate per gate: the chance that a gate does something wrong. If each gate fails independently with probability ε, a circuit with n gates works with probability (1 − ε)ⁿ. This is a simplified model (real errors are not always independent), but it shows the shape."),
+        p("Two machines with the same price and the same number of qubits can be worth very different amounts, because their qubits make different numbers of mistakes. The key quality number is the error rate per gate: the chance that one operation goes wrong. A simple model shows why it matters so much. If each gate fails independently with probability ε (the Greek letter epsilon), then a circuit of n gates runs without any error with probability"),
+        math(["P(no error) = (1 − ε)ⁿ"], "A simplified model: real errors are not always independent, and some errors do not spoil the answer. It shows the shape, not exact figures."),
         table(
-          ["Gates in the circuit", "Success chance at 0.1% error per gate", "Success chance at 1% error per gate"],
+          ["Gates in the circuit", "Error-free chance at ε = 0.1%", "Error-free chance at ε = 1%"],
           [
             ["10", "0.990", "0.904"],
             ["100", "0.905", "0.366"],
             ["1,000", "0.368", "0.00004"],
-            ["10,000", "0.00005", "essentially 0"],
+            ["10,000", "0.00005", "about 2 × 10⁻⁴⁴, effectively zero"],
           ],
-          "Computed from (1 − ε)ⁿ. The 0.1% error rate is the one used in the 2025 factoring estimate quoted on the previous page; I use 1% as a contrast."
+          "Computed from (1 − ε)ⁿ in NumPy. The two error rates are illustrations chosen for this page, not figures for any named machine."
         ),
-        p("A tenfold difference in error rate is a difference between a circuit of 1,000 gates working about a third of the time and almost never. A buyer who looked only at price per qubit would miss this. The error-correction methods that fix the problem need many physical qubits for each reliable one, which is why the factoring estimate runs to hundreds of thousands of qubits."),
-        p("The same point applies to cloud time. A minute of processor time on a machine with low error rates is worth more than a minute on a noisier one, and the price lists I opened do not say how the two compare. When comparing providers, ask about error rates and circuit sizes, not only price per minute."),
+        p("Read across the 1,000-gate row. At an error rate of 0.1%, the circuit runs cleanly about 37% of the time. At 1%, it almost never does: 4 times in 100,000. Another way to put it: the error-free chance falls to one half after about 693 gates at 0.1%, but after only about 69 gates at 1%. A tenfold change in error rate means a tenfold change in how big a circuit the machine can usefully run."),
+        p("For buyers, this means a price per qubit says nothing about how much useful computation the qubits can do. For cloud users, it means a minute or a shot on one machine is not worth the same as on another. Before comparing prices, ask what error rates the provider reports for the device and how large a circuit your experiment needs. The site’s lessons on noise and error correction go further into what limits circuit size."),
+      ],
+    },
+    {
+      id: "own-or-rent",
+      heading: "Buy or rent? An ownership sketch",
+      blocks: [
+        p("To compare owning with renting, you need the cost of owning per minute you actually use. The purchase price alone is not enough, for two reasons: a machine costs money to run every year, and it is not busy every minute. Here is a sketch built from one official figure and two assumptions of my own."),
+        ul(
+          "Purchase price: EUR 12.28 million, the total acquisition cost of EuroQCS-Poland from the EuroHPC page.",
+          "Running cost: my illustration, tried at EUR 0.5 million, 1 million and 2 million a year. No page I opened gives a running cost, so these are not sourced figures; they are there to show how the answer moves.",
+          "Lifetime: my illustration of five years.",
+          "Utilisation: the share of all minutes in which the machine runs useful work, tried at 100%, 25% and 10%."
+        ),
+        p("Five years hold 5 × 525,600 = 2,628,000 minutes (ignoring leap days). The cost per used minute is the five-year total divided by the minutes actually used."),
+        math(
+          [
+            "five-year total = purchase + 5 × running cost per year",
+            "cost per used minute = five-year total ÷ (utilisation × 2,628,000)",
+          ],
+          "The ownership sketch. All inputs except the purchase price are illustrations."
+        ),
+        table(
+          ["Running cost per year (illustration)", "Five-year total", "Per minute at 100% use", "At 25% use", "At 10% use"],
+          [
+            ["EUR 0.5 million", "EUR 14.78 million", "EUR 5.62", "EUR 22.50", "EUR 56.24"],
+            ["EUR 1 million", "EUR 17.28 million", "EUR 6.58", "EUR 26.30", "EUR 65.75"],
+            ["EUR 2 million", "EUR 22.28 million", "EUR 8.48", "EUR 33.91", "EUR 84.78"],
+          ],
+          "Computed in NumPy from the EuroHPC purchase figure and my illustrative running costs and utilisation."
+        ),
+        p("Two lessons come out of the table. First, utilisation moves the answer far more than the running cost does. Going from 100% to 10% use multiplies the cost per used minute by ten; doubling the running cost from 1 to 2 million euros a year raises it by only about 29% (8.48 ÷ 6.58 = 1.29). Second, even the worst case in the table is a cost per minute of tens of euros, not thousands. That sounds cheap next to a cloud price of USD 96 per minute, but the comparison is shaky: the currencies differ, the machines differ, my running costs are guesses, and a shared public machine has costs such as integration and support that the sketch leaves out."),
+        h3("Turning a purchase price into cloud minutes"),
+        example(
+          "How much IBM Pay-As-You-Go time equals the IonQ–EPB deal?",
+          "IonQ’s release headlines a USD 22 million deal. IBM’s Pay-As-You-Go starts at USD 96 per minute. Both are in US dollars, so they can be divided directly.",
+          "22,000,000 ÷ 96 = about 229,167 minutes.",
+          "229,167 ÷ 60 = about 3,819 hours, and 3,819 ÷ 24 = about 159 days.",
+          "So the deal’s headline figure equals about 159 days, or 0.44 years, of round-the-clock processor time at IBM’s starting Pay-As-You-Go price.",
+          "Caveats: the deal covers an office, training and joint research as well as a machine, and gives no breakdown; IBM’s processors and IonQ’s machine are different technologies; and almost nobody needs a processor running non-stop. The division shows scale, not value."
+        ),
+        example(
+          "And the Novera kit?",
+          "Rigetti’s Novera started at USD 900,000.",
+          "900,000 ÷ 96 = 9,375 minutes, which is 9,375 ÷ 60 = about 156 hours, or about 6.5 days of continuous processor time at IBM’s starting price.",
+          "But the kit still needs a refrigerator, control electronics, a room and people before it can run a single circuit, none of which is in that figure."
+        ),
+        p("The pattern is clear even with all the caveats. For anyone who wants to learn or run occasional experiments, renting is far cheaper than owning, because rented time is paid for only when used. Owning can make sense for an organisation that will keep a machine busy, has staff to run it, or has reasons that are not about price per minute: control of its own data, training local experts, research on the hardware itself, or sharing one machine across many users, as the European centres do."),
       ],
     },
     {
       id: "scenarios",
       heading: "Four people, four budgets",
       blocks: [
-        p("To make the numbers concrete, here are four situations, with the cheapest sensible route in each. The amounts come from the sources above, and the choices are my reading of them."),
+        p("To make the figures concrete, here are four situations and the cheapest sensible route for each. The prices come from the sources above; the choice of route is my reading of them."),
         table(
           ["Who", "What they want", "Sensible route", "Cost from the sources"],
           [
-            ["A student or hobbyist", "Learn, run small circuits", "A simulator on a laptop, plus IBM’s Open plan on real hardware", "Free (10 minutes per 28-day window, per IBM’s documentation)"],
-            ["A developer testing an idea", "Run a few real jobs, occasionally", "Pay-As-You-Go, billed per second", "From $1.60 per second of processor time; 10 seconds is $16"],
-            ["A research group with steady needs", "Hundreds of minutes a year", "Flex plan", "From $28,800 for 400 minutes (starting price)"],
-            ["A university or national centre", "Own a machine and a programme", "Buy or lease a system", "Mid-range tier $3M–$15M plus $400K–$800K a year, per the PostQuantum article"],
+            ["A student", "Learn the ideas and run small circuits", "A simulator on a laptop, then IBM’s Open plan for real hardware", "Free; up to 10 minutes per 28-day window on IBM"],
+            ["A developer testing an idea", "A handful of real jobs a month", "Pay-As-You-Go on IBM, or on-demand tasks on Braket", "About USD 3.76 for a 1,000-shot IBM job by the quick formula; USD 1.15 to 160.30 for a 2,000-shot Braket task, depending on device"],
+            ["A research group", "Steady use, several hundred minutes a year", "A prepaid block such as IBM Flex", "From USD 28,800 for 400 minutes (starting price, contract required)"],
+            ["A national computing centre", "A machine shared by many users", "Buy a system through public procurement", "EUR 8.5 million to EUR 25 million in the four EuroHPC procurements, plus running costs not stated on those pages"],
           ],
-          "A summary built from the sources above. All starting prices, and none of these is a quotation."
+          "A summary built from the official pages in the references. None of these is a quotation."
         ),
-        p("The first two rows are where nearly all readers of this site will be. A classical simulator costs nothing to run for small circuits: as the earlier explainer showed, 30 qubits need about 17 gigabytes of memory in the naive method, which is within reach of a well-equipped laptop or a rented classical server. So the cost of learning quantum computing is, for most people, the cost of time and curiosity."),
-        callout("A rule of thumb for beginners", "Do the maths and the circuits on a simulator first, since it is free and deterministic. Move to real hardware when you want to see noise for yourself, using the free plan. Only pay for processor time when you have a specific experiment that needs it."),
+        p("Nearly every reader of this site is in the first two rows. A classical simulator stores 2ⁿ complex numbers for n qubits, at 16 bytes each in the usual double-precision format, so 30 qubits need 16 × 2³⁰ = about 17.2 gigabytes of memory. That is within reach of a well-equipped workstation, and most learning circuits use far fewer qubits. The lesson Quantum Computers Versus GPUs works through this memory rule in detail."),
+        callout("A rule of thumb for beginners", "Do the maths and the circuits on a simulator first: it is free and has no noise, so you can check you understand the ideal answer. Move to real hardware when you want to see noise for yourself, using a free allowance. Pay for processor time only when you have a specific experiment that needs it, and estimate its cost first with the formulas above."),
       ],
     },
     {
       id: "claims",
-      heading: "How to read a price claim",
+      heading: "How to read a price claim, and common questions",
       blocks: [
+        p("When you meet a headline about what a quantum computer costs, six questions will tell you how much it means."),
         ol(
-          "Is it a system price, a chip price or a cloud price? The numbers differ by orders of magnitude: about €60K for a small chip, millions for a system, and $1.60 a second for cloud access.",
-          "Is it a list price, an estimate or a contract value? The PostQuantum article says negotiated prices vary 20–40% from list, and the Quantum Insider guide says many prices are estimates.",
-          "What is bundled in? Both sources say headline prices often include integration, support and software.",
-          "What does the sample look like? An average of two deals, as for photonics in the dataset above, is not a market price.",
-          "Is the running cost included? In the entry-tier model, five years of operations cost about as much as the machine.",
-          "What quality of qubit does the price buy? As the table above shows, error rate can matter more than count."
+          "Is it a system, a part, or cloud time? A processor kit, a complete machine and a minute of processor time differ by many orders of magnitude: USD 900,000, EUR 8.5 million and up, and USD 1.60 a second in this lesson’s examples.",
+          "Who published it? A figure on a procurement page, a company filing or a provider’s own price list is firmer than an estimate repeated by others.",
+          "Is it one machine or several? Euro-Q-Exa’s EUR 25 million is for two systems.",
+          "What is bundled in? Installation, integration, maintenance, an office or joint research can all sit inside one headline number.",
+          "Is it a starting price? IBM’s Flex and Premium and Rigetti’s Novera were all given as ‘starting’ prices.",
+          "What quality does it buy? As the quality section showed, the error rate can matter more than the number of qubits."
         ),
-        p("With those six questions you can sanity-check most headlines about what quantum computers cost, including the ones on this page."),
-      ],
-    },
-    {
-      id: "cloud-arithmetic",
-      heading: "Cloud pricing arithmetic: when does each plan win?",
-      blocks: [
-        p("The sources above give three cloud price points: IBM's free Open plan (10 minutes per 28-day window), Pay-As-You-Go at $1.60 per second of processor time, and the Flex plan starting at $28,800 for 400 minutes. All three are starting prices from the documentation I opened, and they may change. With them you can do some useful arithmetic. The calculations below are my own."),
-        table(
-          ["Plan", "Price per second", "Price per minute", "Notes"],
-          [
-            ["Pay-As-You-Go", "$1.60", "$96.00", "Billed per second used"],
-            ["Flex (starting price)", "$1.20", "$72.00", "$28,800 ÷ 400 minutes = $72 per minute"],
-            ["Open plan", "free", "free", "10 minutes per 28-day window"],
-          ],
-          "Effective prices from the starting prices quoted in the sources. My own division."),
-        p("Flex costs 25% less per minute than pay-as-you-go ($72 against $96), but you pay the full $28,800 up front for 400 minutes. Break-even is at 28,800 ÷ 96 = 300 minutes: if you expect to use fewer than 300 minutes, pay-as-you-go is cheaper, and above 300 minutes Flex is cheaper (assuming you really use them). At the full 400 minutes, pay-as-you-go would cost 400 × $96 = $38,400, so Flex saves $9,600."),
-        h3("How much does the free plan give?"),
-        p("Ten minutes per 28-day window is about 13 windows a year (365 ÷ 28 = 13.0), so roughly 130 minutes of free processor time a year. At the pay-as-you-go rate, that has a list value of about 130 × $96 = $12,480. That puts the free plan in perspective for a student: it provides a significant amount of real-hardware time, as long as jobs are short."),
-        h3("How many circuit runs is that?"),
-        p("Processor time depends on the circuit and shots, so I cannot give a general figure without an assumption. If one job of 1,000 shots took 5 seconds of processor time (an illustrative guess, not a measured value), then 10 free minutes (600 seconds) would give 120 such jobs. At the pay-as-you-go rate each such job would cost 5 × $1.60 = $8. Check the actual time reported for your own jobs to calibrate."),
-        callout("A caution about the numbers", "These prices come from documentation on the dates I opened it. Providers change plans. Always read the current page before budgeting."),
-      ],
-    },
-    {
-      id: "ownership-arithmetic",
-      heading: "Buying a machine: a five-year cost sketch",
-      blocks: [
-        p("The ownership figures in the sources include a mid-range tier of $3 million to $15 million for the system, plus running costs of $400,000 to $800,000 a year (per the PostQuantum article I used). The total cost over five years then ranges from the low end, $3 million + 5 × $0.4 million = $5.0 million, to the high end, $15 million + 5 × $0.8 million = $19.0 million. These ranges are my addition of the quoted figures, and they leave out staff, building work and upgrades."),
-        table(
-          ["Case", "Purchase", "Running cost per year", "Five-year total"],
-          [
-            ["Low end of the mid-range tier", "$3.0M", "$0.4M", "$5.0M"],
-            ["High end of the mid-range tier", "$15.0M", "$0.8M", "$19.0M"],
-          ],
-          "Five-year cost from the quoted ranges. My own addition. The sources give the ranges; the totals are mine."),
-        p("To compare with the cloud, convert the total into cost per available minute. A year has 525,600 minutes. If a machine ran 24 hours a day for five years it would offer 2.63 million minutes, and the low-end total of $5.0 million would be about $1.90 per minute and the high-end total of $19.0 million about $7.22 per minute. These figures look tiny next to $96 a minute for cloud processor time. They are not comparable: real utilisation is much lower than 100%, maintenance and calibration take time, and the machines in the cloud price are not necessarily of the same kind. If utilisation were 10%, the cost per used minute would be ten times larger: $19 to $72."),
-        p("The comparison shows why the decision between buying and renting depends on utilisation. A group that will keep a machine busy most of the time, and has the staff to run it, can find ownership cheaper. A group with occasional needs pays far less per useful minute by renting. A university or national centre may also buy for reasons other than cost per minute, such as training, control of the data or building local capability, which the nations section discusses."),
-        h3("A rule for your own sums"),
-        ol(
-          "Write the total cost over the whole period, not the headline price.",
-          "Divide by the minutes you will actually use, not the minutes available.",
-          "Add the cost of the people needed to run and use the machine.",
-          "Compare with the cheapest option that meets your need, usually a simulator or the free plan.",
-        ),
-      ],
-    },
-    {
-      id: "buy-rent",
-      heading: "Buy or rent? A calculation, with caveats",
-      blocks: [
-        p("It is natural to ask how much renting time would cost compared with buying a machine. I can do the arithmetic, but the two things being compared are not the same, so read the result as an illustration of scale."),
-        example(
-          "How much Pay-As-You-Go time equals the median system price?",
-          "The median tracked system price is $10.1 million. IBM’s Pay-As-You-Go price starts at $96 per minute.",
-          "$10,100,000 ÷ $96 = 105,208 minutes.",
-          "105,208 minutes is 1,753 hours, or about 73 days of continuous use (0.20 years).",
-          "So, at the starting Pay-As-You-Go rate, the purchase price of the median system would buy about 73 days of round-the-clock access to an IBM processor.",
-          "Caveats: a purchased machine has running costs and staff, which I have no figures for. IBM’s processor is a particular machine, not a median one. A buyer may value the privacy, the control and the local access. Most users do not need continuous use. None of this is captured in a single division."
-        ),
-        p("What the calculation does show is that for almost anyone who wants to run experiments or learn, renting time is vastly cheaper than owning. Buying a machine makes sense for institutions with a sustained programme, national-security or data-sovereignty reasons, or a need to modify the hardware itself."),
-      ],
-    },
-    {
-      id: "future",
-      heading: "What might change the price",
-      blocks: [
-        p("I can only say what the sources and the physics suggest, and I do not predict prices."),
-        ul(
-          "Fixed costs shared over more qubits. If the guide is right that cryogenic and control costs are close to fixed for a superconducting chip, bigger chips lower the cost per qubit.",
-          "The size of a useful machine. The factoring estimate on the previous page, under a million noisy qubits, is a reminder that machines for large problems need far more qubits than today’s, and so far more hardware. Nothing in my sources gives the cost of such a machine, so I give none.",
-          "Competition between hardware types. The table of averages shows a spread of nearly three orders of magnitude between the cheapest and dearest types, mostly reflecting different goals, not a race to the bottom."
-        ),
-        p("In short: the cost of access is falling as a practical matter for learners, since a free plan exists, while the cost of the machines a data centre would want to own remains in the millions of dollars."),
-      ],
-    },
-    {
-      id: "price-checklist",
-      heading: "A worksheet for pricing your own quantum plan",
-      blocks: [
-        p("Use this worksheet to turn the numbers in the lesson into a plan for your own situation. Fill in the blanks with your needs, then compare."),
-        table(
-          ["Question", "Example answer", "Your answer"],
-          [
-            ["What do I want to do?", "Learn circuits and run a few real jobs", ""],
-            ["How many processor minutes per year do I need?", "About 20", ""],
-            ["Free plan covers (about 130 min a year)?", "Yes, with margin", ""],
-            ["If not, pay-as-you-go cost at $96 per minute", "20 × $96 = $1,920", ""],
-            ["Would Flex be cheaper (break-even 300 minutes)?", "No, below break-even", ""],
-            ["Do I need to own hardware?", "No", ""],
-          ],
-          "A worksheet using the plan prices from this lesson. The example column is an illustration."),
-        p("For a learner the answer is nearly always the free plan and a simulator. The cost question becomes serious only for groups with steady, large needs, where the break-even arithmetic and the ownership sketch in this lesson apply. If your needs fall between those cases, ask the provider for a current quote, because prices in documentation are starting prices that change."),
-        h3("Three hidden costs"),
-        ul(
-          "Time to learn the tools, which is often larger than the machine time you pay for.",
-          "Queue time, which can turn a ten-minute job into a day's wait on busy devices.",
-          "Staff, which dominates ownership costs and is easy to forget.",
-        ),
-      ],
-    },
-    {
-      id: "summary",
-      heading: "Summary",
-      blocks: [
-        table(
-          ["Item", "Figure", "Source status"],
-          [
-            ["Median tracked system", "$10.1 million", "Opened; dataset of 175 deals, many estimates"],
-            ["Middle half of deals", "$4.95 million to $26 million", "Opened"],
-            ["Largest tracked deal", "$145.7 million", "Opened"],
-            ["Teaching units", "Tens of thousands of dollars", "Opened"],
-            ["IBM Open plan", "Free, up to 10 minutes a month", "Opened"],
-            ["IBM Pay-As-You-Go", "From $96 per minute, billed per second", "Opened"],
-            ["IBM Flex / Premium", "From $72 / $48 per minute, with minute commitments", "Opened; contracts required"],
-          ],
-          "The page in one table."
-        ),
-      ],
-    },
-    {
-      id: "faq",
-      heading: "Questions people ask",
-      blocks: [
         h3("Can I buy a quantum computer?"),
-        p("Small teaching units cost tens of thousands of dollars, according to the guide. Machines with tens of qubits cost millions. I would check with vendors for current quotations."),
+        p("Organisations do, through contracts. The public examples on this page are a processor kit from USD 900,000 that still needs a refrigerator and electronics, and complete machines for computing centres at EUR 8.5 million to EUR 25 million. IBM also lists an on-premises plan, priced only on request."),
         h3("Is cloud access really free?"),
-        p("IBM lists a free Open plan with up to 10 minutes of runtime per month. Terms can change, so check their page."),
-        h3("Why is the price per minute so high?"),
-        p("The listed price covers access to an expensive machine that is scarce and heavily used. I did not find a breakdown of how IBM sets it, so I cannot explain it further."),
-        h3("Why do prices differ so much between types of machine?"),
-        p("They use different physical systems, with different infrastructure (cryogenics, lasers, vacuum) and a different number and quality of qubits. The guide notes that bundled items make comparisons hard."),
+        p("IBM lists a free Open plan with up to 10 minutes of processor time per 28-day window, according to its documentation. Amazon Braket lists a free tier for its simulators, not its processors, for the first twelve months. Terms change, so check the pages when you sign up."),
+        h3("Why does one minute cost USD 96?"),
+        p("IBM’s page lists the price but does not explain how it is set, and I found no official breakdown, so I cannot say. What the arithmetic does show is that a minute of processor time covers many runs: by IBM’s quick formula, one minute is enough for about 60 ÷ 2.35 = 25 single-circuit jobs of 1,000 shots each."),
         h3("Will it get cheaper?"),
-        p("I do not know. The sources describe today’s prices, not forecasts."),
+        p("I do not predict prices. The sources describe prices at their own dates, and none of them gives a forecast."),
       ],
     },
     {
-      id: "problems",
+      id: "practice",
       heading: "Practice problems",
       blocks: [
+        p("Each answer shows the arithmetic in words. All results were checked in NumPy."),
         check(
-          ["What is IBM’s Pay-As-You-Go starting price per second?", "$96 ÷ 60 = $1.60."],
-          ["A job uses 25 seconds of runtime at the starting Pay-As-You-Go price. What does it cost?", "25 × $1.60 = $40."],
-          ["What does the Flex plan’s listed minimum commitment cost per year at its starting price?", "400 × $72 = $28,800."],
-          ["How many minutes of Pay-As-You-Go time would $1 million buy at $96 per minute?", "1,000,000 ÷ 96 = 10,417 minutes, about 174 hours."],
-          ["Why is dividing average price by average qubits an unreliable measure of cost per qubit?", "The averages come from small, different samples, and qubits are not comparable units across technologies."],
-          ["The median system price is $10.1 million and the lower quartile is $4.95 million. Roughly what fraction of the median is the lower quartile?", "4.95 ÷ 10.1 = 0.49, about half."],
+          ["1. IBM’s Pay-As-You-Go starts at USD 96 per minute. What is that per second, and what does a job using 45 seconds of processor time cost?", "Per second: 96 ÷ 60 = USD 1.60. For 45 seconds: 45 × 1.60 = USD 72."],
+          ["2. Below how many minutes a year is Pay-As-You-Go cheaper than buying the minimum Flex block?", "The Flex minimum costs 400 × 72 = USD 28,800. Pay-As-You-Go reaches that at 28,800 ÷ 96 = 300 minutes, so below 300 minutes Pay-As-You-Go is cheaper."],
+          ["3. What does IBM’s Premium minimum cost at its starting price, and how many Flex minutes would the same money buy?", "Premium: 5,200 × 48 = USD 249,600. At the Flex starting price, 249,600 ÷ 72 = about 3,467 minutes."],
+          ["4. By IBM’s quick formula, how long does a job of 3 circuits with 3,000 shots each take, and what does it cost on Pay-As-You-Go?", "Executions: 3 × 3,000 = 9,000. Time: 2 + 0.00035 × 9,000 = 2 + 3.15 = 5.15 seconds. Cost: 5.15 × 1.60 = USD 8.24."],
+          ["5. On Amazon Braket, what does one task of 3,000 shots on IQM Garnet cost?", "Task fee USD 0.30 plus 3,000 × 0.00145 = USD 4.35 in shot fees, so USD 4.65 in total."],
+          ["6. On Rigetti Cepheus through Braket, compare 10 tasks of 300 shots with 1 task of 3,000 shots.", "Shot fees are the same: 3,000 × 0.000425 = USD 1.275. Ten tasks add 10 × 0.30 = USD 3.00 in task fees, total USD 4.275 (about USD 4.28). One task adds USD 0.30, total USD 1.575 (about USD 1.58). Splitting costs USD 2.70 more, all in task fees."],
+          ["7. EuroQCS-Poland’s total acquisition cost is EUR 12.28 million, half from the EuroHPC JU. How much does each side pay?", "12.28 ÷ 2 = EUR 6.14 million each."],
+          ["8. Euro-Q-Exa costs EUR 25 million for a 54-qubit and a 150-qubit system. Why is 25,000,000 ÷ 204 a poor ‘price per qubit’?", "The 204 qubits never exist in one computer, since the two systems are delivered at different times; the total includes integration with a supercomputer; and qubits of different machines differ in quality. The division (about EUR 122,549) is arithmetic, not a meaningful unit price."],
+          ["9. Using illustrative figures, a machine costs EUR 8.5 million and EUR 0.8 million a year to run for five years, and is busy 20% of the time. What is its cost per used minute?", "Five-year total: 8.5 + 5 × 0.8 = EUR 12.5 million. Used minutes: 0.2 × 2,628,000 = 525,600. Cost per used minute: 12,500,000 ÷ 525,600 = about EUR 23.78."],
+          ["10. In the simple error model, what is the chance that a 200-gate circuit runs without error if each gate fails with probability 0.5%?", "(1 − 0.005)²⁰⁰ = 0.995²⁰⁰ = about 0.367, so roughly 37%."],
+          ["11. About how many minutes of free processor time does IBM’s Open plan give in a year, and what would they cost at the Pay-As-You-Go starting price?", "365 ÷ 28 = about 13.04 windows, times 10 minutes = about 130 minutes. At USD 96 a minute: 130 × 96 = USD 12,480."],
+          ["12. How many 2,000-shot tasks on Braket’s Rigetti Cepheus could you run for the same money as one 2,000-shot task on IonQ Forte, and why is this not a fair comparison of the machines?", "One Forte task costs USD 160.30 and one Cepheus task costs USD 1.15, so 160.30 ÷ 1.15 = about 139 tasks. It is not a fair comparison because the machines use different technologies, have different error rates and connectivity, and may need different numbers of shots for the same accuracy."],
         ),
       ],
     },
   ],
   refs: [
-    { title: "How much does a quantum computer cost?", url: "https://thequantuminsider.com/how-much-does-a-quantum-computer-cost/", publisher: "The Quantum Insider (TQI Market Intelligence, as of Q3 2026)", note: "Opened. Median $10.1M of 175 tracked deals, quartiles, price by hardware type, cost components and the page’s own caveats about estimates and small samples." },
-    { title: "What a Quantum Computer Actually Costs to Build and Operate", url: "https://postquantum.com/building-quantum-computers/quantum-computer-cost-procurement/", publisher: "Marin Ivezic, PostQuantum.com, May 23, 2026", note: "Opened. List-price estimates for tiers, components, staffing, downtime and national programmes. The article itself says negotiated prices vary by 20–40%, and I list inconsistencies I found in it." },
-    { title: "IBM Quantum Platform: plans overview", url: "https://quantum.cloud.ibm.com/docs/guides/plans-overview", publisher: "IBM documentation", note: "Opened. Resource units, the Open plan’s 10 minutes per 28-day window, Flex of 400 or more minutes, and what the page does not state." },
-    { title: "IBM Quantum pricing", url: "https://www.ibm.com/quantum/pricing", publisher: "IBM", note: "Opened. Open (free, up to 10 minutes per month), Pay-As-You-Go (from $96 per minute), Flex (from $72, 400 minutes per year) and Premium (from $48, 5,200 minutes per year)." },
-    { title: "How to factor 2048 bit RSA integers with less than a million noisy qubits", url: "https://arxiv.org/abs/2505.15917", publisher: "Craig Gidney (arXiv:2505.15917, 2025)", note: "Abstract opened. Used only for the scale of qubit numbers mentioned in ‘What might change the price’." },
+    { title: "IBM Quantum pricing", url: "https://www.ibm.com/quantum/pricing", publisher: "IBM", note: "Opened 23 December 2026. Checked the plan table: Open free with up to 10 minutes of runtime per month; Pay-As-You-Go starts at USD 96 per minute, 1-second minimum, billed per second; Flex starts at USD 72 per minute with a 400-minute minimum and requires a contract; Premium starts at USD 48 per minute with a 5,200-minute minimum; On-Prem is contact for quote and described as serviced and maintained by IBM Quantum." },
+    { title: "Plans overview", url: "https://quantum.cloud.ibm.com/docs/guides/plans-overview", publisher: "IBM Quantum documentation", note: "Opened 23 December 2026. Checked that 1 resource unit equals 1 minute of processor time for standard workloads; usage is the time the processor is locked for the workload; the Open plan allowance of up to 10 minutes per 28-day rolling window and its us-east restriction; the opt-in of 180 extra minutes over 12 months as of 16 March 2026; Flex at 400 or more minutes used within a year; the suggestions of Pay-As-You-Go below 400 minutes and Premium above 10,000; dry runs on Flex, Premium and On-Prem." },
+    { title: "Estimate job run time", url: "https://quantum.cloud.ibm.com/docs/guides/estimate-job-run-time", publisher: "IBM Quantum documentation", note: "Opened 23 December 2026. Checked the quick formula 2 + 0.00035 × executions, the roughly 2-second overhead per sub-job, the default repetition delay of 250 microseconds, a typical circuit length of 50 to 100 microseconds, how usage is counted in session, batch and single-job modes, and the treatment of failed and cancelled jobs." },
+    { title: "Amazon Braket pricing", url: "https://aws.amazon.com/braket/pricing/", publisher: "Amazon Web Services", note: "Opened 23 December 2026. Checked the USD 0.30 per-task fee and the per-shot prices for AQT IBEX-Q1, IonQ Forte, IQM Emerald and Garnet, QuEra Aquila and Rigetti Cepheus; the hourly reservation prices for Garnet (USD 3,000) and Aquila (USD 2,500); the SV1 simulator at USD 0.075 per minute and the one-hour monthly free tier for 12 months; the worked example of USD 4.55 for 10,000 shots on Cepheus; and the 2,500-shot minimum for IonQ error-mitigated tasks." },
+    { title: "IonQ Announces $22M Deal with EPB Establishing Chattanooga, Tennessee as the First Quantum Computing & Networking Hub in the U.S.", url: "https://investors.ionq.com/news/news-details/2025/IonQ-Announces-22M-Deal-with-EPB-Establishing-Chattanooga-Tennessee-as-the-First-Quantum-Computing--Networking-Hub-in-the-U-S-/default.aspx", publisher: "IonQ investor relations, April 25, 2025", note: "Opened 23 December 2026. Checked the USD 22 million figure in the headline (the body gives no breakdown), the IonQ Forte Enterprise machine to be shared by IonQ and EPB, the new Chattanooga office for support and training, and the joint work on energy-grid algorithms." },
+    { title: "Rigetti Launches the Novera QPU, the Company’s First Commercially Available QPU", url: "https://investors.rigetti.com/news-releases/news-release-details/rigetti-launches-novera-qpu-companys-first-commercially", publisher: "Rigetti Computing investor relations, December 6, 2023", note: "Opened 23 December 2026. Checked the price ‘starting at $900,000’, the 9-qubit chip in a 3 × 3 grid and the separate 5-qubit test chip, the list of hardware below the mixing chamber plate that is included, and the statement that it is designed to be integrated with commercially available dilution refrigerators and control systems." },
+    { title: "Signature of the procurement contract for the EuroHPC quantum computer located in Germany", url: "https://eurohpc-ju.europa.eu/signature-procurement-contract-eurohpc-quantum-computer-located-germany-2024-10-15_en", publisher: "EuroHPC Joint Undertaking, 15 October 2024", note: "Opened 23 December 2026. Checked Euro-Q-Exa from IQM at the Leibniz Supercomputing Centre: a 54-qubit system in the second half of 2025 and a 150-qubit system by the end of 2026, a total cost of EUR 25 million for the two systems, co-funding by the EuroHPC JU, Germany’s federal research ministry and the Bavarian science ministry, and integration with SuperMUC-NG." },
+    { title: "Signature of the procurement contract for Lucy, the new EuroHPC quantum computer located in France", url: "https://www.eurohpc-ju.europa.eu/signature-procurement-contract-lucy-new-eurohpc-quantum-computer-located-france-2024-09-26_en", publisher: "EuroHPC Joint Undertaking, 26 September 2024", note: "Opened 23 December 2026. Checked Lucy, a photonic machine with 12 physical qubits from a Quandela-led consortium with attocube, installed at TGCC, with a total cost of around EUR 8.5 million co-funded 50% by the EuroHPC JU and 50% by France, and installation from 2025." },
+    { title: "Signature of the procurement contract for the EuroHPC quantum computer located in Spain", url: "https://eurohpc-ju.europa.eu/signature-procurement-contract-eurohpc-quantum-computer-located-spain-2025-01-28_en", publisher: "EuroHPC Joint Undertaking, 28 January 2025", note: "Opened 23 December 2026. Checked MareNostrum Ona, a quantum annealer from Qilimanjaro with at least 10 physical qubits in its first generation, hosted at the Barcelona Supercomputing Center, a total acquisition cost of EUR 8.5 million funded 50% by the EuroHPC JU and 50% by Spain’s Ministry for Digital Transformation and the Civil Service, and EuroHPC JU ownership." },
+    { title: "Advancing European quantum computing: signature of the procurement contract for EuroQCS-Poland", url: "https://eurohpc-ju.europa.eu/advancing-european-quantum-computing-signature-procurement-contract-euroqcs-poland-2024-07-10_en", publisher: "EuroHPC Joint Undertaking, 10 July 2024", note: "Opened 23 December 2026. Checked EuroQCS-Poland, a trapped-ion system from AQT with 20-plus physical qubits hosted at PSNC, a total acquisition cost of EUR 12.28 million co-funded 50% by the EuroHPC JU and 50% by Poland’s Ministry of Digital Affairs, EuroHPC JU ownership, and installation from mid-2025." },
   ],
 };

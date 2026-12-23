@@ -190,6 +190,16 @@ import { bellsTheoremLesson } from "./lessons/bells-theorem";
 import { decoherenceAndTheQuantumToClassicalTransitionLesson } from "./lessons/decoherence-and-the-quantum-to-classical-transition";
 import { blackbodyRadiationAndThePhotoelectricEffectLesson } from "./lessons/blackbody-radiation-and-the-photoelectric-effect";
 import { atomicSpectraLesson } from "./lessons/atomic-spectra";
+import { whyQuantumComputersMustBeSoColdLesson } from "./lessons/why-quantum-computers-must-be-so-cold";
+import { theQuantumInternetExplainedSimplyLesson } from "./lessons/the-quantum-internet-explained-simply";
+import { quantumSensingExplainedSimplyLesson } from "./lessons/quantum-sensing-explained-simply";
+import { postQuantumCryptographyExplainedSimplyLesson } from "./lessons/post-quantum-cryptography-explained-simply";
+import { quantumComputingInFinanceLesson } from "./lessons/quantum-computing-in-finance";
+import { quantumComputingInMedicineAndChemistryLesson } from "./lessons/quantum-computing-in-medicine-and-chemistry";
+import { theGlobalQuantumRaceUsChinaIndiaLesson } from "./lessons/the-global-quantum-race-us-china-india";
+import { quantumStartupsExplainedLesson } from "./lessons/quantum-startups-explained";
+import { quantumComputersVersusGpusLesson } from "./lessons/quantum-computers-versus-gpus";
+import { commonQuantumMythsExplainedLesson } from "./lessons/common-quantum-myths-explained";
 
 // Full lessons for the Learning Center, keyed by slug. Add each new lesson here.
 export const lessons: Record<string, Lesson> = {
@@ -383,6 +393,16 @@ export const lessons: Record<string, Lesson> = {
   "decoherence-and-the-quantum-to-classical-transition": decoherenceAndTheQuantumToClassicalTransitionLesson,
   "blackbody-radiation-and-the-photoelectric-effect": blackbodyRadiationAndThePhotoelectricEffectLesson,
   "atomic-spectra": atomicSpectraLesson,
+  "why-quantum-computers-must-be-so-cold": whyQuantumComputersMustBeSoColdLesson,
+  "the-quantum-internet-explained-simply": theQuantumInternetExplainedSimplyLesson,
+  "quantum-sensing-explained-simply": quantumSensingExplainedSimplyLesson,
+  "post-quantum-cryptography-explained-simply": postQuantumCryptographyExplainedSimplyLesson,
+  "quantum-computing-in-finance": quantumComputingInFinanceLesson,
+  "quantum-computing-in-medicine-and-chemistry": quantumComputingInMedicineAndChemistryLesson,
+  "the-global-quantum-race-us-china-india": theGlobalQuantumRaceUsChinaIndiaLesson,
+  "quantum-startups-explained": quantumStartupsExplainedLesson,
+  "quantum-computers-versus-gpus": quantumComputersVersusGpusLesson,
+  "common-quantum-myths-explained": commonQuantumMythsExplainedLesson,
 };
 
 function clip(text: string, max = 155): string {
