@@ -62,6 +62,16 @@ import { quantumDigitalSignatures } from "./deepAlgo/quantum-digital-signatures"
 import { quantumOptimalTransport } from "./deepAlgo/quantum-optimal-transport";
 import { quantumPagerank } from "./deepAlgo/quantum-pagerank";
 import { quantumZenoEffectAlgorithms } from "./deepAlgo/quantum-zeno-effect-algorithms";
+import { hiddenSubgroupProblem } from "./deepAlgo/hidden-subgroup-problem";
+import { shorsDiscreteLogarithm } from "./deepAlgo/shors-discrete-logarithm";
+import { regevFactoring } from "./deepAlgo/regev-factoring";
+import { kuperbergDihedralHsp } from "./deepAlgo/kuperberg-dihedral-hsp";
+import { hallgrenPellsEquation } from "./deepAlgo/hallgren-pells-equation";
+import { quantumElementDistinctness } from "./deepAlgo/quantum-element-distinctness";
+import { quantumTriangleFinding } from "./deepAlgo/quantum-triangle-finding";
+import { quantumBacktracking } from "./deepAlgo/quantum-backtracking";
+import { gluedTreesQuantumWalk } from "./deepAlgo/glued-trees-quantum-walk";
+import { nandTreeEvaluation } from "./deepAlgo/nand-tree-evaluation";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -128,4 +138,14 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "quantum-optimal-transport": quantumOptimalTransport,
   "quantum-pagerank": quantumPagerank,
   "quantum-zeno-effect-algorithms": quantumZenoEffectAlgorithms,
+  "hidden-subgroup-problem": hiddenSubgroupProblem,
+  "shors-discrete-logarithm": shorsDiscreteLogarithm,
+  "regev-factoring": regevFactoring,
+  "kuperberg-dihedral-hsp": kuperbergDihedralHsp,
+  "hallgren-pells-equation": hallgrenPellsEquation,
+  "quantum-element-distinctness": quantumElementDistinctness,
+  "quantum-triangle-finding": quantumTriangleFinding,
+  "quantum-backtracking": quantumBacktracking,
+  "glued-trees-quantum-walk": gluedTreesQuantumWalk,
+  "nand-tree-evaluation": nandTreeEvaluation,
 };
