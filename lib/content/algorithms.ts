@@ -73,6 +73,16 @@ import { quantumTriangleFindingAlgorithm } from "./algos/quantum-triangle-findin
 import { quantumBacktrackingAlgorithm } from "./algos/quantum-backtracking";
 import { gluedTreesQuantumWalkAlgorithm } from "./algos/glued-trees-quantum-walk";
 import { nandTreeEvaluationAlgorithm } from "./algos/nand-tree-evaluation";
+import { qubitizationAlgorithm } from "./algos/qubitization";
+import { qdriftAlgorithm } from "./algos/qdrift";
+import { quantumKrylovMethodsAlgorithm } from "./algos/quantum-krylov-methods";
+import { robustPhaseEstimationAlgorithm } from "./algos/robust-phase-estimation";
+import { adaptVqeAlgorithm } from "./algos/adapt-vqe";
+import { unitaryCoupledClusterAlgorithm } from "./algos/unitary-coupled-cluster";
+import { variationalQuantumDeflationAlgorithm } from "./algos/variational-quantum-deflation";
+import { quantumSubspaceExpansionAlgorithm } from "./algos/quantum-subspace-expansion";
+import { variationalQuantumSimulationAlgorithm } from "./algos/variational-quantum-simulation";
+import { quantumDifferentialEquationSolversAlgorithm } from "./algos/quantum-differential-equation-solvers";
 
 export const algorithms: Algorithm[] = [
   shorsAlgorithmAlgorithm,
@@ -148,6 +158,16 @@ export const algorithms: Algorithm[] = [
   quantumBacktrackingAlgorithm,
   gluedTreesQuantumWalkAlgorithm,
   nandTreeEvaluationAlgorithm,
+  qubitizationAlgorithm,
+  qdriftAlgorithm,
+  quantumKrylovMethodsAlgorithm,
+  robustPhaseEstimationAlgorithm,
+  adaptVqeAlgorithm,
+  unitaryCoupledClusterAlgorithm,
+  variationalQuantumDeflationAlgorithm,
+  quantumSubspaceExpansionAlgorithm,
+  variationalQuantumSimulationAlgorithm,
+  quantumDifferentialEquationSolversAlgorithm,
 ];
 
 export function getAlgorithmBySlug(slug: string) {
