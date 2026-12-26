@@ -63,6 +63,16 @@ import { quantumRejectionSamplingAlgorithm } from "./algos/quantum-rejection-sam
 import { quantumGibbsSamplingAlgorithm } from "./algos/quantum-gibbs-sampling";
 import { quantumRandomAccessCodingAlgorithm } from "./algos/quantum-random-access-coding";
 import { quantumMetropolisSamplingAlgorithm } from "./algos/quantum-metropolis-sampling";
+import { hiddenSubgroupProblemAlgorithm } from "./algos/hidden-subgroup-problem";
+import { shorsDiscreteLogarithmAlgorithm } from "./algos/shors-discrete-logarithm";
+import { regevFactoringAlgorithm } from "./algos/regev-factoring";
+import { kuperbergDihedralHspAlgorithm } from "./algos/kuperberg-dihedral-hsp";
+import { hallgrenPellsEquationAlgorithm } from "./algos/hallgren-pells-equation";
+import { quantumElementDistinctnessAlgorithm } from "./algos/quantum-element-distinctness";
+import { quantumTriangleFindingAlgorithm } from "./algos/quantum-triangle-finding";
+import { quantumBacktrackingAlgorithm } from "./algos/quantum-backtracking";
+import { gluedTreesQuantumWalkAlgorithm } from "./algos/glued-trees-quantum-walk";
+import { nandTreeEvaluationAlgorithm } from "./algos/nand-tree-evaluation";
 
 export const algorithms: Algorithm[] = [
   shorsAlgorithmAlgorithm,
@@ -128,6 +138,16 @@ export const algorithms: Algorithm[] = [
   quantumGibbsSamplingAlgorithm,
   quantumRandomAccessCodingAlgorithm,
   quantumMetropolisSamplingAlgorithm,
+  hiddenSubgroupProblemAlgorithm,
+  shorsDiscreteLogarithmAlgorithm,
+  regevFactoringAlgorithm,
+  kuperbergDihedralHspAlgorithm,
+  hallgrenPellsEquationAlgorithm,
+  quantumElementDistinctnessAlgorithm,
+  quantumTriangleFindingAlgorithm,
+  quantumBacktrackingAlgorithm,
+  gluedTreesQuantumWalkAlgorithm,
+  nandTreeEvaluationAlgorithm,
 ];
 
 export function getAlgorithmBySlug(slug: string) {
