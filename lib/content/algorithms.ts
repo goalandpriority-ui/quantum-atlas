@@ -93,6 +93,16 @@ import { variationalQuantumClassifierAlgorithm } from "./algos/variational-quant
 import { quantumHamiltonianLearningAlgorithm } from "./algos/quantum-hamiltonian-learning";
 import { classicalShadowsAlgorithm } from "./algos/classical-shadows";
 import { shadowTomographyAlgorithm } from "./algos/shadow-tomography";
+import { superdenseCodingAlgorithm } from "./algos/superdense-coding";
+import { entanglementSwappingAlgorithm } from "./algos/entanglement-swapping";
+import { entanglementPurificationAlgorithm } from "./algos/entanglement-purification";
+import { b92ProtocolAlgorithm } from "./algos/b92-protocol";
+import { mdiQkdAlgorithm } from "./algos/mdi-qkd";
+import { twinFieldQkdAlgorithm } from "./algos/twin-field-qkd";
+import { continuousVariableQkdAlgorithm } from "./algos/continuous-variable-qkd";
+import { wiesnerQuantumMoneyAlgorithm } from "./algos/wiesner-quantum-money";
+import { quantumCoinFlippingAlgorithm } from "./algos/quantum-coin-flipping";
+import { blindQuantumComputationAlgorithm } from "./algos/blind-quantum-computation";
 
 export const algorithms: Algorithm[] = [
   shorsAlgorithmAlgorithm,
@@ -188,6 +198,16 @@ export const algorithms: Algorithm[] = [
   quantumHamiltonianLearningAlgorithm,
   classicalShadowsAlgorithm,
   shadowTomographyAlgorithm,
+  superdenseCodingAlgorithm,
+  entanglementSwappingAlgorithm,
+  entanglementPurificationAlgorithm,
+  b92ProtocolAlgorithm,
+  mdiQkdAlgorithm,
+  twinFieldQkdAlgorithm,
+  continuousVariableQkdAlgorithm,
+  wiesnerQuantumMoneyAlgorithm,
+  quantumCoinFlippingAlgorithm,
+  blindQuantumComputationAlgorithm,
 ];
 
 export function getAlgorithmBySlug(slug: string) {

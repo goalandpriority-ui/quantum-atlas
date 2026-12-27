@@ -92,6 +92,16 @@ import { variationalQuantumClassifier } from "./deepAlgo/variational-quantum-cla
 import { quantumHamiltonianLearning } from "./deepAlgo/quantum-hamiltonian-learning";
 import { classicalShadows } from "./deepAlgo/classical-shadows";
 import { shadowTomography } from "./deepAlgo/shadow-tomography";
+import { superdenseCoding } from "./deepAlgo/superdense-coding";
+import { entanglementSwapping } from "./deepAlgo/entanglement-swapping";
+import { entanglementPurification } from "./deepAlgo/entanglement-purification";
+import { b92Protocol } from "./deepAlgo/b92-protocol";
+import { mdiQkd } from "./deepAlgo/mdi-qkd";
+import { twinFieldQkd } from "./deepAlgo/twin-field-qkd";
+import { continuousVariableQkd } from "./deepAlgo/continuous-variable-qkd";
+import { wiesnerQuantumMoney } from "./deepAlgo/wiesner-quantum-money";
+import { quantumCoinFlipping } from "./deepAlgo/quantum-coin-flipping";
+import { blindQuantumComputation } from "./deepAlgo/blind-quantum-computation";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -188,4 +198,14 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "quantum-hamiltonian-learning": quantumHamiltonianLearning,
   "classical-shadows": classicalShadows,
   "shadow-tomography": shadowTomography,
+  "superdense-coding": superdenseCoding,
+  "entanglement-swapping": entanglementSwapping,
+  "entanglement-purification": entanglementPurification,
+  "b92-protocol": b92Protocol,
+  "mdi-qkd": mdiQkd,
+  "twin-field-qkd": twinFieldQkd,
+  "continuous-variable-qkd": continuousVariableQkd,
+  "wiesner-quantum-money": wiesnerQuantumMoney,
+  "quantum-coin-flipping": quantumCoinFlipping,
+  "blind-quantum-computation": blindQuantumComputation,
 };
