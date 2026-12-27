@@ -72,6 +72,16 @@ import { quantumTriangleFinding } from "./deepAlgo/quantum-triangle-finding";
 import { quantumBacktracking } from "./deepAlgo/quantum-backtracking";
 import { gluedTreesQuantumWalk } from "./deepAlgo/glued-trees-quantum-walk";
 import { nandTreeEvaluation } from "./deepAlgo/nand-tree-evaluation";
+import { qubitization } from "./deepAlgo/qubitization";
+import { qdrift } from "./deepAlgo/qdrift";
+import { quantumKrylovMethods } from "./deepAlgo/quantum-krylov-methods";
+import { robustPhaseEstimation } from "./deepAlgo/robust-phase-estimation";
+import { adaptVqe } from "./deepAlgo/adapt-vqe";
+import { unitaryCoupledCluster } from "./deepAlgo/unitary-coupled-cluster";
+import { variationalQuantumDeflation } from "./deepAlgo/variational-quantum-deflation";
+import { quantumSubspaceExpansion } from "./deepAlgo/quantum-subspace-expansion";
+import { variationalQuantumSimulation } from "./deepAlgo/variational-quantum-simulation";
+import { quantumDifferentialEquationSolvers } from "./deepAlgo/quantum-differential-equation-solvers";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -148,4 +158,14 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "quantum-backtracking": quantumBacktracking,
   "glued-trees-quantum-walk": gluedTreesQuantumWalk,
   "nand-tree-evaluation": nandTreeEvaluation,
+  "qubitization": qubitization,
+  "qdrift": qdrift,
+  "quantum-krylov-methods": quantumKrylovMethods,
+  "robust-phase-estimation": robustPhaseEstimation,
+  "adapt-vqe": adaptVqe,
+  "unitary-coupled-cluster": unitaryCoupledCluster,
+  "variational-quantum-deflation": variationalQuantumDeflation,
+  "quantum-subspace-expansion": quantumSubspaceExpansion,
+  "variational-quantum-simulation": variationalQuantumSimulation,
+  "quantum-differential-equation-solvers": quantumDifferentialEquationSolvers,
 };
