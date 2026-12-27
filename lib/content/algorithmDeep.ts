@@ -82,6 +82,16 @@ import { variationalQuantumDeflation } from "./deepAlgo/variational-quantum-defl
 import { quantumSubspaceExpansion } from "./deepAlgo/quantum-subspace-expansion";
 import { variationalQuantumSimulation } from "./deepAlgo/variational-quantum-simulation";
 import { quantumDifferentialEquationSolvers } from "./deepAlgo/quantum-differential-equation-solvers";
+import { quantumConvolutionalNeuralNetwork } from "./deepAlgo/quantum-convolutional-neural-network";
+import { quantumAutoencoder } from "./deepAlgo/quantum-autoencoder";
+import { quantumBornMachine } from "./deepAlgo/quantum-born-machine";
+import { dataReuploadingClassifier } from "./deepAlgo/data-reuploading-classifier";
+import { quantumReservoirComputing } from "./deepAlgo/quantum-reservoir-computing";
+import { quantumRecommendationSystems } from "./deepAlgo/quantum-recommendation-systems";
+import { variationalQuantumClassifier } from "./deepAlgo/variational-quantum-classifier";
+import { quantumHamiltonianLearning } from "./deepAlgo/quantum-hamiltonian-learning";
+import { classicalShadows } from "./deepAlgo/classical-shadows";
+import { shadowTomography } from "./deepAlgo/shadow-tomography";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -168,4 +178,14 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "quantum-subspace-expansion": quantumSubspaceExpansion,
   "variational-quantum-simulation": variationalQuantumSimulation,
   "quantum-differential-equation-solvers": quantumDifferentialEquationSolvers,
+  "quantum-convolutional-neural-network": quantumConvolutionalNeuralNetwork,
+  "quantum-autoencoder": quantumAutoencoder,
+  "quantum-born-machine": quantumBornMachine,
+  "data-reuploading-classifier": dataReuploadingClassifier,
+  "quantum-reservoir-computing": quantumReservoirComputing,
+  "quantum-recommendation-systems": quantumRecommendationSystems,
+  "variational-quantum-classifier": variationalQuantumClassifier,
+  "quantum-hamiltonian-learning": quantumHamiltonianLearning,
+  "classical-shadows": classicalShadows,
+  "shadow-tomography": shadowTomography,
 };

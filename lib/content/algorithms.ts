@@ -83,6 +83,16 @@ import { variationalQuantumDeflationAlgorithm } from "./algos/variational-quantu
 import { quantumSubspaceExpansionAlgorithm } from "./algos/quantum-subspace-expansion";
 import { variationalQuantumSimulationAlgorithm } from "./algos/variational-quantum-simulation";
 import { quantumDifferentialEquationSolversAlgorithm } from "./algos/quantum-differential-equation-solvers";
+import { quantumConvolutionalNeuralNetworkAlgorithm } from "./algos/quantum-convolutional-neural-network";
+import { quantumAutoencoderAlgorithm } from "./algos/quantum-autoencoder";
+import { quantumBornMachineAlgorithm } from "./algos/quantum-born-machine";
+import { dataReuploadingClassifierAlgorithm } from "./algos/data-reuploading-classifier";
+import { quantumReservoirComputingAlgorithm } from "./algos/quantum-reservoir-computing";
+import { quantumRecommendationSystemsAlgorithm } from "./algos/quantum-recommendation-systems";
+import { variationalQuantumClassifierAlgorithm } from "./algos/variational-quantum-classifier";
+import { quantumHamiltonianLearningAlgorithm } from "./algos/quantum-hamiltonian-learning";
+import { classicalShadowsAlgorithm } from "./algos/classical-shadows";
+import { shadowTomographyAlgorithm } from "./algos/shadow-tomography";
 
 export const algorithms: Algorithm[] = [
   shorsAlgorithmAlgorithm,
@@ -168,6 +178,16 @@ export const algorithms: Algorithm[] = [
   quantumSubspaceExpansionAlgorithm,
   variationalQuantumSimulationAlgorithm,
   quantumDifferentialEquationSolversAlgorithm,
+  quantumConvolutionalNeuralNetworkAlgorithm,
+  quantumAutoencoderAlgorithm,
+  quantumBornMachineAlgorithm,
+  dataReuploadingClassifierAlgorithm,
+  quantumReservoirComputingAlgorithm,
+  quantumRecommendationSystemsAlgorithm,
+  variationalQuantumClassifierAlgorithm,
+  quantumHamiltonianLearningAlgorithm,
+  classicalShadowsAlgorithm,
+  shadowTomographyAlgorithm,
 ];
 
 export function getAlgorithmBySlug(slug: string) {
