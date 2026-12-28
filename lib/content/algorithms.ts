@@ -103,6 +103,16 @@ import { continuousVariableQkdAlgorithm } from "./algos/continuous-variable-qkd"
 import { wiesnerQuantumMoneyAlgorithm } from "./algos/wiesner-quantum-money";
 import { quantumCoinFlippingAlgorithm } from "./algos/quantum-coin-flipping";
 import { blindQuantumComputationAlgorithm } from "./algos/blind-quantum-computation";
+import { hadamardTestAlgorithm } from "./algos/hadamard-test";
+import { dqc1TraceEstimationAlgorithm } from "./algos/dqc1-trace-estimation";
+import { solovayKitaevAlgorithmAlgorithm } from "./algos/solovay-kitaev-algorithm";
+import { quantumStatePreparationAlgorithm } from "./algos/quantum-state-preparation";
+import { quantumArithmeticAddersAlgorithm } from "./algos/quantum-arithmetic-adders";
+import { quantumCircuitCuttingAlgorithm } from "./algos/quantum-circuit-cutting";
+import { measurementBasedQuantumComputationAlgorithm } from "./algos/measurement-based-quantum-computation";
+import { magicStateDistillationAlgorithm } from "./algos/magic-state-distillation";
+import { latticeSurgeryAlgorithm } from "./algos/lattice-surgery";
+import { randomizedBenchmarkingAlgorithm } from "./algos/randomized-benchmarking";
 
 export const algorithms: Algorithm[] = [
   shorsAlgorithmAlgorithm,
@@ -208,6 +218,16 @@ export const algorithms: Algorithm[] = [
   wiesnerQuantumMoneyAlgorithm,
   quantumCoinFlippingAlgorithm,
   blindQuantumComputationAlgorithm,
+  hadamardTestAlgorithm,
+  dqc1TraceEstimationAlgorithm,
+  solovayKitaevAlgorithmAlgorithm,
+  quantumStatePreparationAlgorithm,
+  quantumArithmeticAddersAlgorithm,
+  quantumCircuitCuttingAlgorithm,
+  measurementBasedQuantumComputationAlgorithm,
+  magicStateDistillationAlgorithm,
+  latticeSurgeryAlgorithm,
+  randomizedBenchmarkingAlgorithm,
 ];
 
 export function getAlgorithmBySlug(slug: string) {

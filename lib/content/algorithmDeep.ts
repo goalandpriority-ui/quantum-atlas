@@ -102,6 +102,16 @@ import { continuousVariableQkd } from "./deepAlgo/continuous-variable-qkd";
 import { wiesnerQuantumMoney } from "./deepAlgo/wiesner-quantum-money";
 import { quantumCoinFlipping } from "./deepAlgo/quantum-coin-flipping";
 import { blindQuantumComputation } from "./deepAlgo/blind-quantum-computation";
+import { hadamardTest } from "./deepAlgo/hadamard-test";
+import { dqc1TraceEstimation } from "./deepAlgo/dqc1-trace-estimation";
+import { solovayKitaevAlgorithm } from "./deepAlgo/solovay-kitaev-algorithm";
+import { quantumStatePreparation } from "./deepAlgo/quantum-state-preparation";
+import { quantumArithmeticAdders } from "./deepAlgo/quantum-arithmetic-adders";
+import { quantumCircuitCutting } from "./deepAlgo/quantum-circuit-cutting";
+import { measurementBasedQuantumComputation } from "./deepAlgo/measurement-based-quantum-computation";
+import { magicStateDistillation } from "./deepAlgo/magic-state-distillation";
+import { latticeSurgery } from "./deepAlgo/lattice-surgery";
+import { randomizedBenchmarking } from "./deepAlgo/randomized-benchmarking";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -208,4 +218,14 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "wiesner-quantum-money": wiesnerQuantumMoney,
   "quantum-coin-flipping": quantumCoinFlipping,
   "blind-quantum-computation": blindQuantumComputation,
+  "hadamard-test": hadamardTest,
+  "dqc1-trace-estimation": dqc1TraceEstimation,
+  "solovay-kitaev-algorithm": solovayKitaevAlgorithm,
+  "quantum-state-preparation": quantumStatePreparation,
+  "quantum-arithmetic-adders": quantumArithmeticAdders,
+  "quantum-circuit-cutting": quantumCircuitCutting,
+  "measurement-based-quantum-computation": measurementBasedQuantumComputation,
+  "magic-state-distillation": magicStateDistillation,
+  "lattice-surgery": latticeSurgery,
+  "randomized-benchmarking": randomizedBenchmarking,
 };
