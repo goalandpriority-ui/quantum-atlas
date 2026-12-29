@@ -1,0 +1,103 @@
+import type { Algorithm } from "../algorithmTypes";
+
+export const quantumObliviousTransferAlgorithm: Algorithm = {
+  slug: "quantum-oblivious-transfer",
+  name: "Quantum Oblivious Transfer",
+  year: "1988 (Crépeau–Kilian, all-or-nothing); 1991 (BBCS, 1-out-of-2); 1997 (Lo’s impossibility proof); 2005–2012 (bounded and noisy storage); 2021 (from one-way functions)",
+  inventor: "C. Crépeau and J. Kilian (1988); C. H. Bennett, G. Brassard, C. Crépeau and M.-H. Skubiszewska (1991). Later security models: I. Damgård, S. Fehr, L. Salvail and C. Schaffner; S. Wehner, C. Schaffner and B. Terhal; R. König, S. Wehner and J. Wullschleger; A. B. Grilo, H. Lin, F. Song and V. Vaikuntanathan; J. Bartusek, A. Coladangelo, D. Khurana and F. Ma",
+  category: "cryptography",
+  speedupType: "none-proven",
+  difficulty: 4,
+  summary: "Quantum oblivious transfer lets a sender offer two messages so that the receiver gets exactly one of them and the sender cannot tell which. No protocol can make it secure by quantum mechanics alone (Lo, 1997), but the BB84-based protocol becomes provably secure if a cheater’s quantum memory is small or noisy, or if quantum-secure one-way functions exist, an assumption under which classical oblivious transfer is not known to be possible.",
+  problem: "In 1-out-of-2 oblivious transfer (OT), Alice holds two messages m₀ and m₁ of ℓ bits each, and Bob holds a choice bit c. At the end Bob should know m_c and nothing about m₁₋c, while Alice should learn nothing about c. The task matters because OT is complete for two-party computation: as the 2022 Santos review summarises Kilian’s 1988 result, any function of two private inputs can be computed securely with OT as the building block. Classically, OT cannot be had with information-theoretic security, and it is believed to need public-key assumptions rather than just one-way functions. The question for quantum OT is which assumptions, if any, quantum communication can remove.",
+  howItWorks: "Alice sends n BB84 qubits (random bits in random + or × bases). Bob measures each in a random basis. After a waiting time Alice announces her bases, so Bob knows a “good” set of positions where his bits equal hers and a “bad” set where they are coin flips. He sends both index sets, good one at position c; Alice cannot tell which is which. She hashes her bits on each set and uses the two hashes as one-time pads for m₀ and m₁. Bob can remove only the pad from his good set, unless he stored the qubits until the announcement, in which case he reads both messages. Each security model is a way of stopping that memory attack.",
+  realWorldImpact: "Quantum OT has been run only in laboratory demonstrations, and only in the noisy-storage model. Erven and colleagues (Nature Communications, 2014) produced a 1,366-bit random OT string in about three minutes with entangled photons, assuming a dishonest party could store at most 0.2% of the transmitted qubits in a memory that keeps each one with probability 0.75. Furrer and colleagues (Nature Communications, 2018) ran a continuous-variable version with squeezed light. None of the sources on this page describes a product using quantum OT. Its larger influence is on theory: it marks which two-party tasks quantum mechanics cannot secure on its own, and, since 2021, that quantum communication lowers the assumption needed for secure two-party computation from public-key cryptography to one-way functions.",
+  lastUpdated: "December 29, 2026",
+  overview: [
+    "Oblivious transfer is a two-party primitive in which a sender hands over information without knowing what the receiver took. Rabin proposed the first version in 1981: the receiver gets a single message with probability 1/2, and the sender does not learn whether it arrived (all-or-nothing, or Rabin, OT). The 1-out-of-2 form used on this page lets the receiver pick one of two messages. Both are defined in the review by Santos, Mateus and Pinto (Entropy, 2022), which is the most recent survey this page draws on.",
+    "Quantum OT asks whether sending qubits can give OT security that classical messages cannot. The answer has three layers. With quantum communication alone, no: Hoi-Kwong Lo proved in 1997 that every “one-sided” two-party computation, including 1-out-of-2 OT, is insecure against an unbounded cheater. With a physical limit on the cheater, yes: if the adversary’s quantum memory is bounded or noisy, the BB84-style protocol is secure, and the honest parties need no quantum memory at all. With a computational assumption, also yes: since 2021 it is known that quantum-secure one-way functions plus quantum communication suffice, which is a weaker assumption than classical OT is believed to need.",
+    "The worked example runs a 32-qubit transfer and shows what an honest Bob, a Bob with perfect quantum memory and a Bob with no memory can extract. The BB84 page covers key distribution against an outsider, and the quantum coin flipping page covers the bit-commitment no-go in depth.",
+  ],
+  history: [
+    "The Santos review notes that Stephen Wiesner had a similar idea in work rejected for publication more than a decade before Rabin’s 1981 proposal; his “Conjugate Coding” appeared in 1983. Crépeau and Kilian proposed the first quantum all-or-nothing OT in 1988. Bennett, Brassard, Crépeau and Skubiszewska presented “Practical quantum oblivious transfer” at CRYPTO ’91 (pages 351–366 of the proceedings), the 1-out-of-2 protocol now called BBCS, designed for attenuated laser pulses and imperfect detectors.",
+    "BBCS needs Bob to measure before Alice reveals her bases, so Bob commits to his bases and results and Alice checks a random subset. The Santos review credits Yao (1995) with proving this secure against coherent measurements, making quantum OT and quantum bit commitment equivalent. Then Mayers and, independently, Lo and Chau showed in 1997 that unconditionally secure quantum bit commitment is impossible, and Lo’s 1997 paper in Physical Review A showed directly that 1-out-of-2 OT is impossible.",
+    "Security was restored by limiting the cheater: bounded quantum storage (Damgård, Fehr, Salvail and Schaffner, FOCS 2005), noisy storage (Wehner, Schaffner and Terhal, Physical Review Letters, 2008) and noisy storage against fully general attacks (König, Wehner and Wullschleger, IEEE Transactions on Information Theory, 2012). Experiments followed in 2014 and 2018. In 2020 two groups showed that quantum-secure one-way functions are enough: Grilo, Lin, Song and Vaikuntanathan (EUROCRYPT 2021) and Bartusek, Coladangelo, Khurana and Ma (CRYPTO 2021).",
+  ],
+  intuition: [
+    "A BB84 qubit is a lockbox with two possible keys, the + basis and the × basis. Measuring with the right key reveals Alice’s bit; measuring with the wrong key gives a fair coin and destroys the bit for good. Bob can open each box once. After Alice announces which key fits each box, Bob knows which boxes he opened correctly. He sorts them into a pile he can read and a pile he cannot, and asks Alice to encrypt one message with each pile. Because his choice of keys was secret, Alice cannot tell which pile is which.",
+    "Everything rests on Bob having to open the boxes before he learns the keys. If he can keep them closed, which in quantum terms means storing the qubits coherently, he waits for the announcement and opens every box correctly. No law of physics forbids that, which is the heart of Lo’s impossibility proof. A waiting time Δt before the announcement turns the problem into an engineering bet: keeping thousands of qubits coherent for Δt must be beyond the cheater.",
+  ],
+  steps: [
+    "Quantum phase: Alice picks random bits x₁…x_n and random bases θ₁…θ_n ∈ {+, ×} and sends each x_i encoded in basis θ_i.",
+    "Bob picks random bases and measures every qubit at once, getting bits y_i. In the commitment variant he now commits to each (basis, bit) pair, and Alice asks him to open a random subset of about n/2 positions; she aborts if any opened position with matching bases shows a different bit.",
+    "Wait Δt (bounded- and noisy-storage variants). Alice then announces her bases for the remaining positions.",
+    "Bob forms the good set G (bases matched) and the bad set B (bases differed), trims both to the same size k, and sends Alice the ordered pair (I₀, I₁) with I_c = G and I₁₋c = B.",
+    "Alice draws two hash functions f₀ and f₁ that map k bits to ℓ bits and sends f₀, f₁, s₀ = m₀ ⊕ f₀(x restricted to I₀) and s₁ = m₁ ⊕ f₁(x restricted to I₁). With noise, she also sends one-way error-correction syndromes for both sets.",
+    "Bob outputs m_c = s_c ⊕ f_c(y restricted to I_c).",
+  ],
+  workedExample: [
+    "An illustrative noiseless run with n = 32, simulated in NumPy (seed 2042) on 29 December 2026. Alice’s messages are m₀ = 1011 and m₁ = 0110 (ℓ = 4), and Bob wants m₁, so c = 1. Bob’s bases matched Alice’s on 15 positions and differed on 17. He keeps all 15 good positions as I₁, the first 15 bad ones as I₀, and drops positions 28 and 31.",
+    "Alice hashes with two random 4 × 15 binary matrices of rank 4. Her pads are 1000 (set 0) and 1010 (set 1), so she sends s₀ = 0011 and s₁ = 1100. Honest Bob’s bits equal Alice’s on I₁, so 1100 ⊕ 1010 = 0110 = m₁. On I₀ they agree in only 9 of 15 places; his attempt at m₀ gives 0111, and all 16 pads are equally likely to him.",
+    "A Bob who stores all 32 qubits and measures each in Alice’s announced basis decodes both 1011 and 0110. A Bob with no memory who measures in the intermediate (Breidbart) basis gets each bit right with probability 0.854, yet guesses both 4-bit pads with probability only 0.021. The deep sections trace every position.",
+  ],
+  complexity: [
+    { label: "Quantum states sent", value: "n BB84 qubits; each set keeps about n/2 positions (expected 13.8 for n = 32, our computation), and the secure ℓ is below about n/4 − γn in the bounded-storage analysis summarised by Santos et al. (2022)." },
+    { label: "Honest parties’ quantum hardware", value: "Prepare-and-measure only: single-qubit states and single-qubit measurements, no quantum memory (Damgård et al., 2005; König et al., 2012)." },
+    { label: "Unconditional security (no assumptions)", value: "Impossible for 1-out-of-2 OT against a cheater with unbounded quantum memory and computation (Lo, 1997)." },
+    { label: "Bounded quantum storage", value: "Secure if the cheater stores fewer than γn qubits: γ < 1/2 for Rabin OT (Damgård et al., 2005); γ < 1/4 for the first 1-out-of-2 analysis, later improved to γ < 1/2 (as summarised by Santos et al., 2022)." },
+    { label: "Noisy quantum storage", value: "Secure if C_N · ν < 1/2, where C_N is the storage channel’s classical capacity and ν the storage rate, for channels with the strong-converse property (König, Wehner and Wullschleger, 2012)." },
+    { label: "Cut-and-choose check against a storing Bob", value: "Each stored qubit that is tested is caught with probability 1/4, so a Bob storing everything survives t tests with probability (3/4)^t: 0.010 for t = 16 (our computation)." },
+    { label: "Computational security", value: "Quantum-secure one-way functions plus quantum communication suffice for simulation-secure OT (Grilo et al.; Bartusek et al., 2021); classical OT is believed to need public-key assumptions." },
+  ],
+  hardwareNeeds: [
+    "The honest parties need the same equipment as BB84 key distribution: a source of single photons, weak laser pulses or entangled pairs, and polarisation or phase measurements in two bases. Erven and colleagues adapted an entangled-photon QKD system.",
+    "Error correction must be one-way. Interactive methods such as Cascade, standard in QKD, would leak which set Bob is correcting and therefore his choice bit, as Erven and colleagues point out.",
+    "Tolerances are tight. In the 2014 experiment, a positive OT rate at the measured 1.5% transmittance needed an error rate below 0.954%; the setup achieved 0.93%. The authors report that the tolerable error rate stays below 2.38% even at 25% transmittance.",
+  ],
+  applications: [
+    "Secure two-party computation: OT is complete for it, so any joint function of private inputs (a comparison, an auction, a set intersection) can be built from enough OTs. The Santos review cites a genomics use case needing about 12 million OTs, reducible to about 25 thousand base OTs with classical OT extension.",
+    "Secure identification, such as an ATM checking a PIN without either side revealing it on failure. Wehner, Schaffner and Terhal list identification among the tasks their model supports, and Erven and colleagues use an ATM at about 30 cm as the motivating scenario.",
+  ],
+  limitations: [
+    "There is no unconditional security: every working protocol rests on a storage assumption, a computational assumption, or relativistic timing. Lo’s 1997 theorem rules out the rest.",
+    "Storage assumptions age. A bound such as “no adversary stores 0.2% of 8 × 10⁷ qubits for one second” has to be revisited as quantum memories improve, although a run that was secure when it happened stays secure.",
+    "The computational protocols of 2021 are feasibility results that rely on commitments plus zero-knowledge machinery. Neither paper reports an implementation, and the experiments listed in the 2022 Santos review are all of other protocols.",
+    "Device imperfections matter as much as in QKD. The 2014 analysis used a simplified detector model and did not cover known detector attacks; the device-independent protocols listed in the Santos review are theoretical proposals.",
+    "Rates are low. 1,366 secure bits in about three minutes is about 7.6 bits per second and amounts to a single transfer of two 1,366-bit pads, while a secure-computation workload can need millions of OTs.",
+  ],
+  misconceptions: [
+    "“Quantum OT is unconditionally secure like QKD.” QKD protects honest parties from an outsider. OT protects each party from the other, and Lo proved that this cannot be secured by quantum mechanics alone.",
+    "“Noisy storage means the honest parties’ storage is noisy.” It is an assumption about the cheater’s memory. Honest parties store nothing quantum.",
+    "“The bounded-storage model just postpones the attack.” What a cheater fails to store during Δt is gone; a better memory bought later does not help with that run.",
+    "“One-way functions already gave classical OT.” Classically it is widely believed that one-way functions alone cannot give OT; the 2021 quantum results are notable because quantum communication closes that gap.",
+  ],
+  howItCompares: [
+    "Against classical OT: classical protocols are fast and need no special hardware but rest on public-key assumptions; those built on factoring or discrete logarithms would fall to a large quantum computer running Shor’s algorithm. Quantum OT needs a quantum channel and either a physical storage assumption or only one-way functions.",
+    "Against quantum coin flipping: coin flipping survives the no-go theorems with a bounded bias and no extra assumptions. OT does not; its imperfect assumption-free versions (“weak OT”) leave cheating probabilities of 0.75 in the Chailloux–Kerenidis–Sikora protocol cited by Santos and colleagues.",
+  ],
+  whyItMatters: [
+    "Oblivious transfer is the gateway to general secure computation, so whatever assumption OT needs, all two-party computation needs. Quantum OT pins down that assumption precisely: impossible from physics alone, possible from small or noisy memories, and possible from one-way functions once qubits can be sent.",
+  ],
+  faq: [
+    { q: "What is quantum oblivious transfer in simple terms?", a: "A way for Alice to give Bob one of two messages of his choice, using qubits, so that Bob cannot read the other message and Alice cannot tell which one he took. The qubits act as lockboxes that can be opened once: Bob can read only those he measured in the basis Alice used." },
+    { q: "Why is quantum oblivious transfer impossible without assumptions?", a: "Lo proved in 1997 that any protocol in which only one party learns a result can be broken by a cheater who keeps his quantum operations coherent and measures only at the end. In the BB84-style protocol this is the memory attack: Bob stores the qubits until Alice announces her bases, then reads both messages." },
+    { q: "What is the noisy-storage model?", a: "An assumption that a cheater’s quantum memory loses information over the waiting time Δt. König, Wehner and Wullschleger proved security whenever the memory’s classical capacity times the storage rate is below 1/2; a perfect memory (capacity 1) may then hold up to half the transmitted qubits." },
+    { q: "Has quantum oblivious transfer been demonstrated?", a: "Yes, in the noisy-storage model. Erven et al. (2014) produced a 1,366-bit random OT string in about three minutes with entangled photons. Furrer et al. (2018) used squeezed light and reported rates of about 0.1 bit per transmitted state." },
+    { q: "What does “OT is in MiniQCrypt” mean?", a: "MiniQCrypt is the world in which quantum-secure one-way functions exist and parties can send qubits. Grilo, Lin, Song and Vaikuntanathan showed that OT, and hence secure computation, exists there. Classically, one-way functions alone are not believed to be enough." },
+    { q: "How is quantum oblivious transfer different from QKD?", a: "QKD lets two honest parties share a key against an eavesdropper. In OT the two parties distrust each other and the cheater is one of them, which is why OT needs extra assumptions that QKD does not." },
+  ],
+  related: ["bb84-protocol", "quantum-coin-flipping", "blind-quantum-computation", "quantum-secret-sharing", "wiesner-quantum-money"],
+  relatedLearnSlug: "quantum-cryptography-lesson",
+  lessonLinks: [
+    { slug: "quantum-cryptography-lesson", title: "Quantum Cryptography" },
+    { slug: "measurement-in-other-bases", title: "Measurement in Other Bases" },
+    { slug: "no-cloning-theorem", title: "The No-Cloning Theorem" },
+    { slug: "project-bb84-simulation-with-noise", title: "Project: A BB84 Simulation with Noise" },
+  ],
+  termLinks: [
+    { slug: "bb84-protocol", title: "BB84 Protocol" },
+    { slug: "quantum-memory", title: "Quantum Memory" },
+    { slug: "quantum-key-distribution", title: "Quantum Key Distribution" },
+    { slug: "uncertainty-principle", title: "Uncertainty Principle" },
+  ],
+};
