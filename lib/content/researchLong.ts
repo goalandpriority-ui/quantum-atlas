@@ -80,6 +80,26 @@ import { caoQuantumChemistryAgeOfQuantumComputing2019Long } from "./researchLong
 import { caoQuantumChemistryAgeOfQuantumComputing2019Deep } from "./deepResearch/cao-quantum-chemistry-age-of-quantum-computing-2019";
 import { leeEvidenceExponentialAdvantageChemistry2023Long } from "./researchLong/lee-evidence-exponential-advantage-chemistry-2023";
 import { leeEvidenceExponentialAdvantageChemistry2023Deep } from "./deepResearch/lee-evidence-exponential-advantage-chemistry-2023";
+import { mccleanTheoryVariationalHybridAlgorithms2016Long } from "./researchLong/mcclean-theory-variational-hybrid-algorithms-2016";
+import { mccleanTheoryVariationalHybridAlgorithms2016Deep } from "./deepResearch/mcclean-theory-variational-hybrid-algorithms-2016";
+import { cerezoVariationalQuantumAlgorithms2021Long } from "./researchLong/cerezo-variational-quantum-algorithms-2021";
+import { cerezoVariationalQuantumAlgorithms2021Deep } from "./deepResearch/cerezo-variational-quantum-algorithms-2021";
+import { bhartiNisqAlgorithmsReview2022Long } from "./researchLong/bharti-nisq-algorithms-review-2022";
+import { bhartiNisqAlgorithmsReview2022Deep } from "./deepResearch/bharti-nisq-algorithms-review-2022";
+import { liBenjaminVariationalSimulator2017Long } from "./researchLong/li-benjamin-variational-simulator-2017";
+import { liBenjaminVariationalSimulator2017Deep } from "./deepResearch/li-benjamin-variational-simulator-2017";
+import { kandalaErrorMitigationExtendsReach2019Long } from "./researchLong/kandala-error-mitigation-extends-reach-2019";
+import { kandalaErrorMitigationExtendsReach2019Deep } from "./deepResearch/kandala-error-mitigation-extends-reach-2019";
+import { endoBenjaminLiPracticalErrorMitigation2018Long } from "./researchLong/endo-benjamin-li-practical-error-mitigation-2018";
+import { endoBenjaminLiPracticalErrorMitigation2018Deep } from "./deepResearch/endo-benjamin-li-practical-error-mitigation-2018";
+import { cerezoCostFunctionBarrenPlateaus2021Long } from "./researchLong/cerezo-cost-function-barren-plateaus-2021";
+import { cerezoCostFunctionBarrenPlateaus2021Deep } from "./deepResearch/cerezo-cost-function-barren-plateaus-2021";
+import { wangNoiseInducedBarrenPlateaus2021Long } from "./researchLong/wang-noise-induced-barren-plateaus-2021";
+import { wangNoiseInducedBarrenPlateaus2021Deep } from "./deepResearch/wang-noise-induced-barren-plateaus-2021";
+import { harriganQaoaNonPlanarGraphs2021Long } from "./researchLong/harrigan-qaoa-non-planar-graphs-2021";
+import { harriganQaoaNonPlanarGraphs2021Deep } from "./deepResearch/harrigan-qaoa-non-planar-graphs-2021";
+import { zhouQaoaPerformanceMechanism2020Long } from "./researchLong/zhou-qaoa-performance-mechanism-2020";
+import { zhouQaoaPerformanceMechanism2020Deep } from "./deepResearch/zhou-qaoa-performance-mechanism-2020";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -124,5 +144,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "mcardle-quantum-computational-chemistry-2020": { long: mcardleQuantumComputationalChemistry2020Long, deep: mcardleQuantumComputationalChemistry2020Deep },
   "cao-quantum-chemistry-age-of-quantum-computing-2019": { long: caoQuantumChemistryAgeOfQuantumComputing2019Long, deep: caoQuantumChemistryAgeOfQuantumComputing2019Deep },
   "lee-evidence-exponential-advantage-chemistry-2023": { long: leeEvidenceExponentialAdvantageChemistry2023Long, deep: leeEvidenceExponentialAdvantageChemistry2023Deep },
+  "mcclean-theory-variational-hybrid-algorithms-2016": { long: mccleanTheoryVariationalHybridAlgorithms2016Long, deep: mccleanTheoryVariationalHybridAlgorithms2016Deep },
+  "cerezo-variational-quantum-algorithms-2021": { long: cerezoVariationalQuantumAlgorithms2021Long, deep: cerezoVariationalQuantumAlgorithms2021Deep },
+  "bharti-nisq-algorithms-review-2022": { long: bhartiNisqAlgorithmsReview2022Long, deep: bhartiNisqAlgorithmsReview2022Deep },
+  "li-benjamin-variational-simulator-2017": { long: liBenjaminVariationalSimulator2017Long, deep: liBenjaminVariationalSimulator2017Deep },
+  "kandala-error-mitigation-extends-reach-2019": { long: kandalaErrorMitigationExtendsReach2019Long, deep: kandalaErrorMitigationExtendsReach2019Deep },
+  "endo-benjamin-li-practical-error-mitigation-2018": { long: endoBenjaminLiPracticalErrorMitigation2018Long, deep: endoBenjaminLiPracticalErrorMitigation2018Deep },
+  "cerezo-cost-function-barren-plateaus-2021": { long: cerezoCostFunctionBarrenPlateaus2021Long, deep: cerezoCostFunctionBarrenPlateaus2021Deep },
+  "wang-noise-induced-barren-plateaus-2021": { long: wangNoiseInducedBarrenPlateaus2021Long, deep: wangNoiseInducedBarrenPlateaus2021Deep },
+  "harrigan-qaoa-non-planar-graphs-2021": { long: harriganQaoaNonPlanarGraphs2021Long, deep: harriganQaoaNonPlanarGraphs2021Deep },
+  "zhou-qaoa-performance-mechanism-2020": { long: zhouQaoaPerformanceMechanism2020Long, deep: zhouQaoaPerformanceMechanism2020Deep },
   // REGISTER-LIST
 };
