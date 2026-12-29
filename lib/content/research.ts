@@ -1,38 +1,9 @@
-export type ResearchFaq = { q: string; a: string };
+import type { ResearchPaper, ResearchFaq } from "./researchTypes";
+import { newResearchPapers } from "./researchNew";
 
-export type ResearchPaper = {
-  slug: string;
-  title: string;
-  authors: string;
-  institution: string;
-  date: string;
-  category: "hardware" | "algorithms" | "error-correction" | "applications" | "theory";
-  difficulty: 1 | 2 | 3 | 4 | 5;
-  plainSummary: string;
-  keyFindings: string[];
-  realWorldImpact: string;
-  technicalAbstract: string;
-  // Citation information
-  venue?: string;
-  arxiv?: string;
-  reference?: string;
-  lastUpdated?: string;
-  // Long-form explanation sections. Pages render each section only when present.
-  background?: string[];
-  whatTheyDid?: string[];
-  results?: string[];
-  limitations?: string[];
-  legacy?: string[];
-  keyNumbers?: { label: string; value: string }[];
-  howToRead?: string[];
-  faq?: ResearchFaq[];
-  relatedAlgorithms?: string[];
-  relatedHardware?: string[];
-  relatedTerms?: string[];
-  relatedIndustries?: string[];
-};
+export type { ResearchPaper, ResearchFaq };
 
-export const researchPapers: ResearchPaper[] = [
+const baseResearchPapers: ResearchPaper[] = [
   {
     slug: "feynman-simulating-physics-1982",
     title: "Simulating Physics with Computers",
@@ -7800,6 +7771,10 @@ export const researchPapers: ResearchPaper[] = [
     ],
   },
 ];
+
+// Summaries added from December 2026: short card fields live in researchNew/, the long
+// text in researchLong/ (loaded only by the paper page, so the index and search stay small).
+export const researchPapers: ResearchPaper[] = [...baseResearchPapers, ...newResearchPapers];
 
 export function getResearchBySlug(slug: string) {
   return researchPapers.find((p) => p.slug === slug);

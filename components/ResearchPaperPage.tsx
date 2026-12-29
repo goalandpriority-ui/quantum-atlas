@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ResearchPaper } from "@/lib/content/research";
+import { ResearchPaper, researchPapers } from "@/lib/content/research";
+import { researchLong } from "@/lib/content/researchLong";
 import { algorithms } from "@/lib/content/algorithms";
 import { processors } from "@/lib/content/hardware";
 import { dictionaryTerms } from "@/lib/content/dictionary";
@@ -13,7 +14,15 @@ const categoryLabels: Record<string, string> = {
   theory: "Theory",
 };
 
-export default function ResearchPaperPage({ paper }: { paper: ResearchPaper }) {
+export default function ResearchPaperPage({ paper: card }: { paper: ResearchPaper }) {
+  // Summaries added from December 2026 keep their long text in researchLong (server only).
+  const extra = researchLong[card.slug];
+  const paper: ResearchPaper = extra ? { ...card, ...extra.long } : card;
+  const deep = extra?.deep;
+  const relPapers = (extra?.long.relatedPapers ?? [])
+    .map((s) => researchPapers.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const lessonLinks = extra?.long.lessonLinks ?? [];
   const relAlgos = (paper.relatedAlgorithms ?? [])
     .map((s) => algorithms.find((a) => a.slug === s))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -129,6 +138,56 @@ export default function ResearchPaperPage({ paper }: { paper: ResearchPaper }) {
         <p>{paper.realWorldImpact}</p>
 
         {section("What happened next", paper.legacy)}
+        {deep &&
+          deep.sections.map((sec) => (
+            <section key={sec.heading}>
+              <h2>{sec.heading}</h2>
+              {sec.body.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              {sec.bullets && sec.bullets.length > 0 ? (
+                <ul>
+                  {sec.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {sec.table ? (
+                <div className="rounded-xl border border-line overflow-x-auto not-prose my-4">
+                  <table className="w-full text-sm">
+                    <caption className="text-left text-xs text-ink-soft p-2">{sec.table.caption}</caption>
+                    <thead>
+                      <tr>
+                        {sec.table.headers.map((h, i) => (
+                          <th key={i} className="text-left font-normal text-ink-soft py-1 px-2">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((r, i) => (
+                        <tr key={i}>
+                          {r.map((c, j) => (
+                            <td key={j} className="py-1 px-2 border-t border-line">{c}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+              {sec.code ? (
+                <figure className="not-prose my-4">
+                  <pre className="rounded-xl border border-line bg-line/30 p-3 text-xs text-ink overflow-x-auto whitespace-pre font-mono">{sec.code.lines.join("\n")}</pre>
+                  <figcaption className="text-xs text-ink-soft mt-1">{sec.code.caption}</figcaption>
+                </figure>
+              ) : null}
+              {sec.after
+                ? sec.after.map((p, i) => (
+                    <p key={`a${i}`}>{p}</p>
+                  ))
+                : null}
+            </section>
+          ))}
         {section("How to read the original paper", paper.howToRead)}
 
         <h2>Original abstract (paraphrased)</h2>
@@ -146,7 +205,7 @@ export default function ResearchPaperPage({ paper }: { paper: ResearchPaper }) {
           </>
         )}
 
-        {(relAlgos.length > 0 || relHw.length > 0 || relTerms.length > 0 || relInd.length > 0) && (
+        {(relAlgos.length > 0 || relHw.length > 0 || relTerms.length > 0 || relInd.length > 0 || relPapers.length > 0 || lessonLinks.length > 0) && (
           <>
             <h2>Keep exploring</h2>
             <ul>
@@ -174,6 +233,22 @@ export default function ResearchPaperPage({ paper }: { paper: ResearchPaper }) {
                   </Link>
                 </li>
               ))}
+              {relPapers.map((r) => (
+                <li key={r.slug}>
+                  Paper:{" "}
+                  <Link href={`/research/${r.slug}`} className="text-quantum hover:underline">
+                    {r.title}
+                  </Link>
+                </li>
+              ))}
+              {lessonLinks.map((l) => (
+                <li key={l.slug}>
+                  Lesson:{" "}
+                  <Link href={`/learn/${l.slug}`} className="text-quantum hover:underline">
+                    {l.title}
+                  </Link>
+                </li>
+              ))}
               {relInd.map((i) => (
                 <li key={i.slug}>
                   Industry:{" "}
@@ -186,10 +261,27 @@ export default function ResearchPaperPage({ paper }: { paper: ResearchPaper }) {
           </>
         )}
 
+        {deep && deep.refs.length > 0 ? (
+          <section>
+            <h2>References and further reading</h2>
+            <p className="text-sm text-ink-soft">Sources opened and checked on {deep.checkedOn}. Later work may update these results, so check the originals before citing.</p>
+            <ol>
+              {deep.refs.map((r) => (
+                <li key={r.url}>
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-quantum hover:underline">{r.title}</a>{" "}
+                  <span className="text-ink-soft">({r.publisher})</span>
+                  {r.note ? <span className="text-ink-soft"> {r.note}</span> : null}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
         <blockquote>
           Explanations on this page summarize published work for education{paper.lastUpdated ? ` (last reviewed ${paper.lastUpdated})` : ""}.
-          Numbers are taken from the cited paper or from widely reported follow-up work, and later results may
-          have updated or challenged them. Check the reference above before citing.
+          {deep
+            ? "Numbers are taken from the sources listed above or computed for this page, and later results may have updated or challenged them. Check the original paper before citing."
+            : "Numbers are taken from the cited paper or from widely reported follow-up work, and later results may have updated or challenged them. Check the reference above before citing."}
         </blockquote>
 
         <p>
