@@ -19,6 +19,16 @@ import { ambainisElementDistinctness2004 } from "./researchNew/ambainis-element-
 import { szegedyQuantumMarkovChainSpeedup2004 } from "./researchNew/szegedy-quantum-markov-chain-speedup-2004";
 import { farhiGoldstoneGutmannNandTree2007 } from "./researchNew/farhi-goldstone-gutmann-nand-tree-2007";
 import { kuperbergDihedralHiddenSubgroup2003 } from "./researchNew/kuperberg-dihedral-hidden-subgroup-2003";
+import { abramsLloydEigenvaluesEigenvectors1999 } from "./researchNew/abrams-lloyd-eigenvalues-eigenvectors-1999";
+import { aharonovTaShmaAdiabaticStateGeneration2003 } from "./researchNew/aharonov-ta-shma-adiabatic-state-generation-2003";
+import { berryAhokasCleveSandersSparseHamiltonians2007 } from "./researchNew/berry-ahokas-cleve-sanders-sparse-hamiltonians-2007";
+import { childsWiebeLinearCombinationsOfUnitaries2012 } from "./researchNew/childs-wiebe-linear-combinations-of-unitaries-2012";
+import { berryTruncatedTaylorSeries2015 } from "./researchNew/berry-truncated-taylor-series-2015";
+import { lowChuangQubitization2019 } from "./researchNew/low-chuang-qubitization-2019";
+import { campbellQdriftRandomCompiler2019 } from "./researchNew/campbell-qdrift-random-compiler-2019";
+import { childsTheoryOfTrotterError2021 } from "./researchNew/childs-theory-of-trotter-error-2021";
+import { lanyonDigitalQuantumSimulationTrappedIons2011 } from "./researchNew/lanyon-digital-quantum-simulation-trapped-ions-2011";
+import { childsKothariSommaLinearSystemsPrecision2017 } from "./researchNew/childs-kothari-somma-linear-systems-precision-2017";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -42,5 +52,15 @@ export const newResearchPapers: ResearchPaper[] = [
   szegedyQuantumMarkovChainSpeedup2004,
   farhiGoldstoneGutmannNandTree2007,
   kuperbergDihedralHiddenSubgroup2003,
+  abramsLloydEigenvaluesEigenvectors1999,
+  aharonovTaShmaAdiabaticStateGeneration2003,
+  berryAhokasCleveSandersSparseHamiltonians2007,
+  childsWiebeLinearCombinationsOfUnitaries2012,
+  berryTruncatedTaylorSeries2015,
+  lowChuangQubitization2019,
+  campbellQdriftRandomCompiler2019,
+  childsTheoryOfTrotterError2021,
+  lanyonDigitalQuantumSimulationTrappedIons2011,
+  childsKothariSommaLinearSystemsPrecision2017,
   // REGISTER-LIST
 ];

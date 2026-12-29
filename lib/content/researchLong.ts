@@ -40,6 +40,26 @@ import { farhiGoldstoneGutmannNandTree2007Long } from "./researchLong/farhi-gold
 import { farhiGoldstoneGutmannNandTree2007Deep } from "./deepResearch/farhi-goldstone-gutmann-nand-tree-2007";
 import { kuperbergDihedralHiddenSubgroup2003Long } from "./researchLong/kuperberg-dihedral-hidden-subgroup-2003";
 import { kuperbergDihedralHiddenSubgroup2003Deep } from "./deepResearch/kuperberg-dihedral-hidden-subgroup-2003";
+import { abramsLloydEigenvaluesEigenvectors1999Long } from "./researchLong/abrams-lloyd-eigenvalues-eigenvectors-1999";
+import { abramsLloydEigenvaluesEigenvectors1999Deep } from "./deepResearch/abrams-lloyd-eigenvalues-eigenvectors-1999";
+import { aharonovTaShmaAdiabaticStateGeneration2003Long } from "./researchLong/aharonov-ta-shma-adiabatic-state-generation-2003";
+import { aharonovTaShmaAdiabaticStateGeneration2003Deep } from "./deepResearch/aharonov-ta-shma-adiabatic-state-generation-2003";
+import { berryAhokasCleveSandersSparseHamiltonians2007Long } from "./researchLong/berry-ahokas-cleve-sanders-sparse-hamiltonians-2007";
+import { berryAhokasCleveSandersSparseHamiltonians2007Deep } from "./deepResearch/berry-ahokas-cleve-sanders-sparse-hamiltonians-2007";
+import { childsWiebeLinearCombinationsOfUnitaries2012Long } from "./researchLong/childs-wiebe-linear-combinations-of-unitaries-2012";
+import { childsWiebeLinearCombinationsOfUnitaries2012Deep } from "./deepResearch/childs-wiebe-linear-combinations-of-unitaries-2012";
+import { berryTruncatedTaylorSeries2015Long } from "./researchLong/berry-truncated-taylor-series-2015";
+import { berryTruncatedTaylorSeries2015Deep } from "./deepResearch/berry-truncated-taylor-series-2015";
+import { lowChuangQubitization2019Long } from "./researchLong/low-chuang-qubitization-2019";
+import { lowChuangQubitization2019Deep } from "./deepResearch/low-chuang-qubitization-2019";
+import { campbellQdriftRandomCompiler2019Long } from "./researchLong/campbell-qdrift-random-compiler-2019";
+import { campbellQdriftRandomCompiler2019Deep } from "./deepResearch/campbell-qdrift-random-compiler-2019";
+import { childsTheoryOfTrotterError2021Long } from "./researchLong/childs-theory-of-trotter-error-2021";
+import { childsTheoryOfTrotterError2021Deep } from "./deepResearch/childs-theory-of-trotter-error-2021";
+import { lanyonDigitalQuantumSimulationTrappedIons2011Long } from "./researchLong/lanyon-digital-quantum-simulation-trapped-ions-2011";
+import { lanyonDigitalQuantumSimulationTrappedIons2011Deep } from "./deepResearch/lanyon-digital-quantum-simulation-trapped-ions-2011";
+import { childsKothariSommaLinearSystemsPrecision2017Long } from "./researchLong/childs-kothari-somma-linear-systems-precision-2017";
+import { childsKothariSommaLinearSystemsPrecision2017Deep } from "./deepResearch/childs-kothari-somma-linear-systems-precision-2017";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -64,5 +84,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "szegedy-quantum-markov-chain-speedup-2004": { long: szegedyQuantumMarkovChainSpeedup2004Long, deep: szegedyQuantumMarkovChainSpeedup2004Deep },
   "farhi-goldstone-gutmann-nand-tree-2007": { long: farhiGoldstoneGutmannNandTree2007Long, deep: farhiGoldstoneGutmannNandTree2007Deep },
   "kuperberg-dihedral-hidden-subgroup-2003": { long: kuperbergDihedralHiddenSubgroup2003Long, deep: kuperbergDihedralHiddenSubgroup2003Deep },
+  "abrams-lloyd-eigenvalues-eigenvectors-1999": { long: abramsLloydEigenvaluesEigenvectors1999Long, deep: abramsLloydEigenvaluesEigenvectors1999Deep },
+  "aharonov-ta-shma-adiabatic-state-generation-2003": { long: aharonovTaShmaAdiabaticStateGeneration2003Long, deep: aharonovTaShmaAdiabaticStateGeneration2003Deep },
+  "berry-ahokas-cleve-sanders-sparse-hamiltonians-2007": { long: berryAhokasCleveSandersSparseHamiltonians2007Long, deep: berryAhokasCleveSandersSparseHamiltonians2007Deep },
+  "childs-wiebe-linear-combinations-of-unitaries-2012": { long: childsWiebeLinearCombinationsOfUnitaries2012Long, deep: childsWiebeLinearCombinationsOfUnitaries2012Deep },
+  "berry-truncated-taylor-series-2015": { long: berryTruncatedTaylorSeries2015Long, deep: berryTruncatedTaylorSeries2015Deep },
+  "low-chuang-qubitization-2019": { long: lowChuangQubitization2019Long, deep: lowChuangQubitization2019Deep },
+  "campbell-qdrift-random-compiler-2019": { long: campbellQdriftRandomCompiler2019Long, deep: campbellQdriftRandomCompiler2019Deep },
+  "childs-theory-of-trotter-error-2021": { long: childsTheoryOfTrotterError2021Long, deep: childsTheoryOfTrotterError2021Deep },
+  "lanyon-digital-quantum-simulation-trapped-ions-2011": { long: lanyonDigitalQuantumSimulationTrappedIons2011Long, deep: lanyonDigitalQuantumSimulationTrappedIons2011Deep },
+  "childs-kothari-somma-linear-systems-precision-2017": { long: childsKothariSommaLinearSystemsPrecision2017Long, deep: childsKothariSommaLinearSystemsPrecision2017Deep },
   // REGISTER-LIST
 };
