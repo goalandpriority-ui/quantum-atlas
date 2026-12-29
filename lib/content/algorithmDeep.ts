@@ -112,6 +112,16 @@ import { measurementBasedQuantumComputation } from "./deepAlgo/measurement-based
 import { magicStateDistillation } from "./deepAlgo/magic-state-distillation";
 import { latticeSurgery } from "./deepAlgo/lattice-surgery";
 import { randomizedBenchmarking } from "./deepAlgo/randomized-benchmarking";
+import { groverAdaptiveSearch } from "./deepAlgo/grover-adaptive-search";
+import { decodedQuantumInterferometry } from "./deepAlgo/decoded-quantum-interferometry";
+import { recursiveQaoa } from "./deepAlgo/recursive-qaoa";
+import { warmStartQaoa } from "./deepAlgo/warm-start-qaoa";
+import { certifiedRandomness } from "./deepAlgo/certified-randomness";
+import { yamakawaZhandryAdvantage } from "./deepAlgo/yamakawa-zhandry-advantage";
+import { bravyiGossetKoenigShallowCircuits } from "./deepAlgo/bravyi-gosset-koenig-shallow-circuits";
+import { jonesPolynomialApproximation } from "./deepAlgo/jones-polynomial-approximation";
+import { quantumMatrixProductVerification } from "./deepAlgo/quantum-matrix-product-verification";
+import { quantumFingerprinting } from "./deepAlgo/quantum-fingerprinting";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -228,4 +238,14 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "magic-state-distillation": magicStateDistillation,
   "lattice-surgery": latticeSurgery,
   "randomized-benchmarking": randomizedBenchmarking,
+  "grover-adaptive-search": groverAdaptiveSearch,
+  "decoded-quantum-interferometry": decodedQuantumInterferometry,
+  "recursive-qaoa": recursiveQaoa,
+  "warm-start-qaoa": warmStartQaoa,
+  "certified-randomness": certifiedRandomness,
+  "yamakawa-zhandry-advantage": yamakawaZhandryAdvantage,
+  "bravyi-gosset-koenig-shallow-circuits": bravyiGossetKoenigShallowCircuits,
+  "jones-polynomial-approximation": jonesPolynomialApproximation,
+  "quantum-matrix-product-verification": quantumMatrixProductVerification,
+  "quantum-fingerprinting": quantumFingerprinting,
 };
