@@ -100,6 +100,26 @@ import { harriganQaoaNonPlanarGraphs2021Long } from "./researchLong/harrigan-qao
 import { harriganQaoaNonPlanarGraphs2021Deep } from "./deepResearch/harrigan-qaoa-non-planar-graphs-2021";
 import { zhouQaoaPerformanceMechanism2020Long } from "./researchLong/zhou-qaoa-performance-mechanism-2020";
 import { zhouQaoaPerformanceMechanism2020Deep } from "./deepResearch/zhou-qaoa-performance-mechanism-2020";
+import { biamonteQuantumMachineLearning2017Long } from "./researchLong/biamonte-quantum-machine-learning-2017";
+import { biamonteQuantumMachineLearning2017Deep } from "./deepResearch/biamonte-quantum-machine-learning-2017";
+import { lloydMohseniRebentrostQuantumPca2014Long } from "./researchLong/lloyd-mohseni-rebentrost-quantum-pca-2014";
+import { lloydMohseniRebentrostQuantumPca2014Deep } from "./deepResearch/lloyd-mohseni-rebentrost-quantum-pca-2014";
+import { rebentrostQuantumSvm2014Long } from "./researchLong/rebentrost-quantum-svm-2014";
+import { rebentrostQuantumSvm2014Deep } from "./deepResearch/rebentrost-quantum-svm-2014";
+import { kerenidisPrakashRecommendationSystems2017Long } from "./researchLong/kerenidis-prakash-recommendation-systems-2017";
+import { kerenidisPrakashRecommendationSystems2017Deep } from "./deepResearch/kerenidis-prakash-recommendation-systems-2017";
+import { schuldKilloranFeatureHilbertSpaces2019Long } from "./researchLong/schuld-killoran-feature-hilbert-spaces-2019";
+import { schuldKilloranFeatureHilbertSpaces2019Deep } from "./deepResearch/schuld-killoran-feature-hilbert-spaces-2019";
+import { mitaraiQuantumCircuitLearning2018Long } from "./researchLong/mitarai-quantum-circuit-learning-2018";
+import { mitaraiQuantumCircuitLearning2018Deep } from "./deepResearch/mitarai-quantum-circuit-learning-2018";
+import { farhiNevenQuantumNeuralNetworks2018Long } from "./researchLong/farhi-neven-quantum-neural-networks-2018";
+import { farhiNevenQuantumNeuralNetworks2018Deep } from "./deepResearch/farhi-neven-quantum-neural-networks-2018";
+import { congChoiLukinQuantumConvolutionalNetworks2019Long } from "./researchLong/cong-choi-lukin-quantum-convolutional-networks-2019";
+import { congChoiLukinQuantumConvolutionalNetworks2019Deep } from "./deepResearch/cong-choi-lukin-quantum-convolutional-networks-2019";
+import { liuArunachalamTemmeRigorousSpeedup2021Long } from "./researchLong/liu-arunachalam-temme-rigorous-speedup-2021";
+import { liuArunachalamTemmeRigorousSpeedup2021Deep } from "./deepResearch/liu-arunachalam-temme-rigorous-speedup-2021";
+import { huangQuantumAdvantageLearningExperiments2022Long } from "./researchLong/huang-quantum-advantage-learning-experiments-2022";
+import { huangQuantumAdvantageLearningExperiments2022Deep } from "./deepResearch/huang-quantum-advantage-learning-experiments-2022";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -154,5 +174,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "wang-noise-induced-barren-plateaus-2021": { long: wangNoiseInducedBarrenPlateaus2021Long, deep: wangNoiseInducedBarrenPlateaus2021Deep },
   "harrigan-qaoa-non-planar-graphs-2021": { long: harriganQaoaNonPlanarGraphs2021Long, deep: harriganQaoaNonPlanarGraphs2021Deep },
   "zhou-qaoa-performance-mechanism-2020": { long: zhouQaoaPerformanceMechanism2020Long, deep: zhouQaoaPerformanceMechanism2020Deep },
+  "biamonte-quantum-machine-learning-2017": { long: biamonteQuantumMachineLearning2017Long, deep: biamonteQuantumMachineLearning2017Deep },
+  "lloyd-mohseni-rebentrost-quantum-pca-2014": { long: lloydMohseniRebentrostQuantumPca2014Long, deep: lloydMohseniRebentrostQuantumPca2014Deep },
+  "rebentrost-quantum-svm-2014": { long: rebentrostQuantumSvm2014Long, deep: rebentrostQuantumSvm2014Deep },
+  "kerenidis-prakash-recommendation-systems-2017": { long: kerenidisPrakashRecommendationSystems2017Long, deep: kerenidisPrakashRecommendationSystems2017Deep },
+  "schuld-killoran-feature-hilbert-spaces-2019": { long: schuldKilloranFeatureHilbertSpaces2019Long, deep: schuldKilloranFeatureHilbertSpaces2019Deep },
+  "mitarai-quantum-circuit-learning-2018": { long: mitaraiQuantumCircuitLearning2018Long, deep: mitaraiQuantumCircuitLearning2018Deep },
+  "farhi-neven-quantum-neural-networks-2018": { long: farhiNevenQuantumNeuralNetworks2018Long, deep: farhiNevenQuantumNeuralNetworks2018Deep },
+  "cong-choi-lukin-quantum-convolutional-networks-2019": { long: congChoiLukinQuantumConvolutionalNetworks2019Long, deep: congChoiLukinQuantumConvolutionalNetworks2019Deep },
+  "liu-arunachalam-temme-rigorous-speedup-2021": { long: liuArunachalamTemmeRigorousSpeedup2021Long, deep: liuArunachalamTemmeRigorousSpeedup2021Deep },
+  "huang-quantum-advantage-learning-experiments-2022": { long: huangQuantumAdvantageLearningExperiments2022Long, deep: huangQuantumAdvantageLearningExperiments2022Deep },
   // REGISTER-LIST
 };
