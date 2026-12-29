@@ -20,6 +20,26 @@ import { bennettWiesnerSuperdenseCoding1992Long } from "./researchLong/bennett-w
 import { bennettWiesnerSuperdenseCoding1992Deep } from "./deepResearch/bennett-wiesner-superdense-coding-1992";
 import { barencoElementaryGates1995Long } from "./researchLong/barenco-elementary-gates-1995";
 import { barencoElementaryGates1995Deep } from "./deepResearch/barenco-elementary-gates-1995";
+import { cleveEkertMacchiavelloMoscaAlgorithmsRevisited1998Long } from "./researchLong/cleve-ekert-macchiavello-mosca-algorithms-revisited-1998";
+import { cleveEkertMacchiavelloMoscaAlgorithmsRevisited1998Deep } from "./deepResearch/cleve-ekert-macchiavello-mosca-algorithms-revisited-1998";
+import { bennettBernsteinBrassardVaziraniStrengthsWeaknesses1997Long } from "./researchLong/bennett-bernstein-brassard-vazirani-strengths-weaknesses-1997";
+import { bennettBernsteinBrassardVaziraniStrengthsWeaknesses1997Deep } from "./deepResearch/bennett-bernstein-brassard-vazirani-strengths-weaknesses-1997";
+import { bealsLowerBoundsByPolynomials1998Long } from "./researchLong/beals-lower-bounds-by-polynomials-1998";
+import { bealsLowerBoundsByPolynomials1998Deep } from "./deepResearch/beals-lower-bounds-by-polynomials-1998";
+import { ambainisQuantumAdversaryLowerBounds2000Long } from "./researchLong/ambainis-quantum-adversary-lower-bounds-2000";
+import { ambainisQuantumAdversaryLowerBounds2000Deep } from "./deepResearch/ambainis-quantum-adversary-lower-bounds-2000";
+import { farhiGutmannDecisionTrees1998Long } from "./researchLong/farhi-gutmann-decision-trees-1998";
+import { farhiGutmannDecisionTrees1998Deep } from "./deepResearch/farhi-gutmann-decision-trees-1998";
+import { childsExponentialSpeedupQuantumWalk2003Long } from "./researchLong/childs-exponential-speedup-quantum-walk-2003";
+import { childsExponentialSpeedupQuantumWalk2003Deep } from "./deepResearch/childs-exponential-speedup-quantum-walk-2003";
+import { ambainisElementDistinctness2004Long } from "./researchLong/ambainis-element-distinctness-2004";
+import { ambainisElementDistinctness2004Deep } from "./deepResearch/ambainis-element-distinctness-2004";
+import { szegedyQuantumMarkovChainSpeedup2004Long } from "./researchLong/szegedy-quantum-markov-chain-speedup-2004";
+import { szegedyQuantumMarkovChainSpeedup2004Deep } from "./deepResearch/szegedy-quantum-markov-chain-speedup-2004";
+import { farhiGoldstoneGutmannNandTree2007Long } from "./researchLong/farhi-goldstone-gutmann-nand-tree-2007";
+import { farhiGoldstoneGutmannNandTree2007Deep } from "./deepResearch/farhi-goldstone-gutmann-nand-tree-2007";
+import { kuperbergDihedralHiddenSubgroup2003Long } from "./researchLong/kuperberg-dihedral-hidden-subgroup-2003";
+import { kuperbergDihedralHiddenSubgroup2003Deep } from "./deepResearch/kuperberg-dihedral-hidden-subgroup-2003";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -34,5 +54,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "wootters-zurek-no-cloning-1982": { long: woottersZurekNoCloning1982Long, deep: woottersZurekNoCloning1982Deep },
   "bennett-wiesner-superdense-coding-1992": { long: bennettWiesnerSuperdenseCoding1992Long, deep: bennettWiesnerSuperdenseCoding1992Deep },
   "barenco-elementary-gates-1995": { long: barencoElementaryGates1995Long, deep: barencoElementaryGates1995Deep },
+  "cleve-ekert-macchiavello-mosca-algorithms-revisited-1998": { long: cleveEkertMacchiavelloMoscaAlgorithmsRevisited1998Long, deep: cleveEkertMacchiavelloMoscaAlgorithmsRevisited1998Deep },
+  "bennett-bernstein-brassard-vazirani-strengths-weaknesses-1997": { long: bennettBernsteinBrassardVaziraniStrengthsWeaknesses1997Long, deep: bennettBernsteinBrassardVaziraniStrengthsWeaknesses1997Deep },
+  "beals-lower-bounds-by-polynomials-1998": { long: bealsLowerBoundsByPolynomials1998Long, deep: bealsLowerBoundsByPolynomials1998Deep },
+  "ambainis-quantum-adversary-lower-bounds-2000": { long: ambainisQuantumAdversaryLowerBounds2000Long, deep: ambainisQuantumAdversaryLowerBounds2000Deep },
+  "farhi-gutmann-decision-trees-1998": { long: farhiGutmannDecisionTrees1998Long, deep: farhiGutmannDecisionTrees1998Deep },
+  "childs-exponential-speedup-quantum-walk-2003": { long: childsExponentialSpeedupQuantumWalk2003Long, deep: childsExponentialSpeedupQuantumWalk2003Deep },
+  "ambainis-element-distinctness-2004": { long: ambainisElementDistinctness2004Long, deep: ambainisElementDistinctness2004Deep },
+  "szegedy-quantum-markov-chain-speedup-2004": { long: szegedyQuantumMarkovChainSpeedup2004Long, deep: szegedyQuantumMarkovChainSpeedup2004Deep },
+  "farhi-goldstone-gutmann-nand-tree-2007": { long: farhiGoldstoneGutmannNandTree2007Long, deep: farhiGoldstoneGutmannNandTree2007Deep },
+  "kuperberg-dihedral-hidden-subgroup-2003": { long: kuperbergDihedralHiddenSubgroup2003Long, deep: kuperbergDihedralHiddenSubgroup2003Deep },
   // REGISTER-LIST
 };
