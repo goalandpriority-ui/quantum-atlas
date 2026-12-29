@@ -122,6 +122,13 @@ import { bravyiGossetKoenigShallowCircuits } from "./deepAlgo/bravyi-gosset-koen
 import { jonesPolynomialApproximation } from "./deepAlgo/jones-polynomial-approximation";
 import { quantumMatrixProductVerification } from "./deepAlgo/quantum-matrix-product-verification";
 import { quantumFingerprinting } from "./deepAlgo/quantum-fingerprinting";
+import { quantumRepeaterProtocols } from "./deepAlgo/quantum-repeater-protocols";
+import { probabilisticErrorCancellation } from "./deepAlgo/probabilistic-error-cancellation";
+import { zeroNoiseExtrapolation } from "./deepAlgo/zero-noise-extrapolation";
+import { quantumObliviousTransfer } from "./deepAlgo/quantum-oblivious-transfer";
+import { quantumPositionVerification } from "./deepAlgo/quantum-position-verification";
+import { surfaceCodeDecoding } from "./deepAlgo/surface-code-decoding";
+import { iqpSampling } from "./deepAlgo/iqp-sampling";
 
 // Deep-dive profiles for algorithms. Add a slug here after writing its file in lib/content/deepAlgo/.
 export const algorithmDeep: Record<string, DeepProfile> = {
@@ -248,4 +255,11 @@ export const algorithmDeep: Record<string, DeepProfile> = {
   "jones-polynomial-approximation": jonesPolynomialApproximation,
   "quantum-matrix-product-verification": quantumMatrixProductVerification,
   "quantum-fingerprinting": quantumFingerprinting,
+  "quantum-repeater-protocols": quantumRepeaterProtocols,
+  "probabilistic-error-cancellation": probabilisticErrorCancellation,
+  "zero-noise-extrapolation": zeroNoiseExtrapolation,
+  "quantum-oblivious-transfer": quantumObliviousTransfer,
+  "quantum-position-verification": quantumPositionVerification,
+  "surface-code-decoding": surfaceCodeDecoding,
+  "iqp-sampling": iqpSampling,
 };
