@@ -123,6 +123,13 @@ import { bravyiGossetKoenigShallowCircuitsAlgorithm } from "./algos/bravyi-gosse
 import { jonesPolynomialApproximationAlgorithm } from "./algos/jones-polynomial-approximation";
 import { quantumMatrixProductVerificationAlgorithm } from "./algos/quantum-matrix-product-verification";
 import { quantumFingerprintingAlgorithm } from "./algos/quantum-fingerprinting";
+import { quantumRepeaterProtocolsAlgorithm } from "./algos/quantum-repeater-protocols";
+import { probabilisticErrorCancellationAlgorithm } from "./algos/probabilistic-error-cancellation";
+import { zeroNoiseExtrapolationAlgorithm } from "./algos/zero-noise-extrapolation";
+import { quantumObliviousTransferAlgorithm } from "./algos/quantum-oblivious-transfer";
+import { quantumPositionVerificationAlgorithm } from "./algos/quantum-position-verification";
+import { surfaceCodeDecodingAlgorithm } from "./algos/surface-code-decoding";
+import { iqpSamplingAlgorithm } from "./algos/iqp-sampling";
 
 export const algorithms: Algorithm[] = [
   shorsAlgorithmAlgorithm,
@@ -248,6 +255,13 @@ export const algorithms: Algorithm[] = [
   jonesPolynomialApproximationAlgorithm,
   quantumMatrixProductVerificationAlgorithm,
   quantumFingerprintingAlgorithm,
+  quantumRepeaterProtocolsAlgorithm,
+  probabilisticErrorCancellationAlgorithm,
+  zeroNoiseExtrapolationAlgorithm,
+  quantumObliviousTransferAlgorithm,
+  quantumPositionVerificationAlgorithm,
+  surfaceCodeDecodingAlgorithm,
+  iqpSamplingAlgorithm,
 ];
 
 export function getAlgorithmBySlug(slug: string) {

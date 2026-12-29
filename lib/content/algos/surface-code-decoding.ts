@@ -1,0 +1,101 @@
+import type { Algorithm } from "../algorithmTypes";
+
+export const surfaceCodeDecodingAlgorithm: Algorithm = {
+  slug: "surface-code-decoding",
+  name: "Surface-Code Decoding: Matching, Union-Find, Maximum-Likelihood and Neural Decoders",
+  year: "2001 (matching proposed for surface codes); 2014 (tensor-network maximum likelihood); 2017 (union-find); 2023–2024 (Sparse Blossom, AlphaQubit, real-time decoding below threshold)",
+  inventor: "Eric Dennis, Alexei Kitaev, Andrew Landahl and John Preskill (minimum-weight matching for surface codes); Sergey Bravyi, Martin Suchara and Alexander Vargo; Nicolas Delfosse and Naomi Nickerson; Oscar Higgott and Craig Gidney; Johannes Bausch and colleagues at Google DeepMind and Google Quantum AI",
+  category: "foundational",
+  speedupType: "none-proven",
+  difficulty: 4,
+  summary: "A surface-code decoder is the classical algorithm that reads which checks of a surface-code patch flipped and decides which correction to apply; the main families, minimum-weight matching, union-find, maximum-likelihood (tensor-network) and neural decoders, trade accuracy against speed. This entry compares them with an original exact calculation at distance 5 and Monte Carlo runs at distances 7 and 9.",
+  problem: "Given only the syndrome, the list of checks that report −1, choose a Pauli correction that returns the patch to its code space without changing the stored logical qubit. Many errors share each syndrome, and those that differ by a logical operator lead to opposite outcomes, so the decoder must guess the likelier class of explanations. It must also be fast: Google Quantum AI reported a 1.1 µs syndrome cycle in 2024, and a decoder slower than the data stream builds an unbounded backlog.",
+  howItWorks: "Every single data-qubit error flips at most two checks of each type, so the flipped checks, called defects, mark the ends of error chains, and a chain may also end on the patch boundary. Matching builds a graph of checks plus a boundary node, with one weighted edge per possible fault, and pairs defects with each other or with the boundary at minimum total weight. Union-find grows clusters around defects until each holds an even number of defects or touches the boundary, then picks a correction inside each cluster. Maximum-likelihood decoders sum the probabilities of all errors in each logical class, which tensor networks make tractable for moderate sizes. Neural decoders learn the map from syndrome history to logical outcome from data.",
+  realWorldImpact: "Dennis, Kitaev, Landahl and Preskill proposed matching for surface codes in 2001, and Higgott and Gidney’s Sparse Blossom (PyMatching version 2) reports under one microsecond per round on one core for distance-17 circuits at 0.1% noise. In Google Quantum AI’s 2024 below-threshold experiment a neural decoder gave the best distance-7 result, a suppression factor Λ = 2.14 ± 0.02 (the factor by which the error per cycle falls for each step of 2 in distance), and a matching-based real-time decoder kept a distance-5 code below threshold for up to a million cycles with 63 µs average latency. On the same chip the decoder choice moved logical error rates by about 20%, so every reported logical error rate describes a code, a noise model and a decoder together.",
+  relatedLearnSlug: "magic-states-and-decoders",
+  lastUpdated: "December 29, 2026",
+  overview: [
+    "This entry covers the classical half of surface-code error correction: what a computer does with the checks once they are measured, how well each method works, how fast it runs and what experiments have shown. The code itself is covered in the Surface Code lesson and the code-families entry. Decoding is classical computation, so no quantum speedup is involved or claimed; the figures of merit are accuracy, threshold, throughput and latency.",
+    "The decoder sees a syndrome and nothing else. The rotated distance-5 patch used on this page has 12 Z checks, so 2¹² = 4,096 bit-flip syndromes, against 2²⁵ ≈ 33.6 million X-error patterns on its 25 data qubits. Each syndrome is shared by 8,192 patterns, split into two classes of 4,096 that differ by a logical X. Decoding succeeds when the correction lands in the same class as the real error; it never needs to find the error itself.",
+    "Minimum-weight perfect matching (MWPM) finds the single most likely error under independent noise. Union-find gives up a little accuracy for almost-linear running time. Maximum-likelihood decoding (MLD) picks the more probable class outright and is the accuracy ceiling. Neural networks learn from data and can absorb correlated noise. Belief propagation with ordered-statistics post-processing (BP+OSD), built for qLDPC codes, also reaches a threshold on the toric code.",
+  ],
+  history: [
+    "Dennis, Kitaev, Landahl and Preskill’s “Topological quantum memory”, posted on arXiv on 24 October 2001, proposed decoding by the lightest error chain with the observed boundary, found with Edmonds’ matching algorithm in polynomial time, and tied the optimal threshold with perfect checks to the random-bond Ising model, quoting p_c = 0.1094 ± 0.0002. Wang, Harrington and Preskill (2002) reported 0.1031 ± 0.0001 at zero temperature, the point linked with minimum-weight decoding, and 0.0293 ± 0.0002 once measurement errors are included.",
+    "Bravyi, Suchara and Vargo (2014) gave exact and tensor-network maximum-likelihood decoders. Delfosse and Nickerson posted union-find in September 2017 (Quantum, 2021). Roffe, White, Burton and Campbell (2020) tested BP+OSD across code families. Higgott and Gidney posted Sparse Blossom in 2023 (Quantum, 2025). In 2024 Bausch and colleagues published the AlphaQubit neural decoder in Nature, Caune and colleagues reported an FPGA decoder inside a superconducting control system, and Google Quantum AI reported a distance-7 memory below threshold with real-time decoding at distance 5.",
+  ],
+  intuition: [
+    "Picture the defects as dots on a map and the data qubits as roads between neighbouring checks. Each road carrying an error costs a factor p/(1 − p) in probability, so when errors are rare the likeliest story uses the fewest roads. Matching draws the cheapest set of roads ending at every dot, where a road may also leave the map at the top or bottom edge, because those edges have no Z checks to report an end point.",
+    "Matching finds the most likely single error, not quite the most likely class: one class may hold one short chain and the other many slightly longer ones that add up to more probability. In this page’s distance-5 calculation the gap is 1.0% in logical error rate at p = 0.15 and under 0.1% at p = 0.05, small for pure bit flips; Bravyi and colleagues found it far larger when X, Y and Z errors all occur. Union-find is cheaper still: each odd cluster grows until it can be neutralised on its own, which needs no global search but sometimes merges defects that a global optimiser would keep apart.",
+  ],
+  steps: [
+    "Measure every check each round and compare it with the previous round; a change is a detection event (a defect). With perfect checks, as in this page’s examples, the defects are the checks that read −1.",
+    "Build the decoding graph: one node per check (per round once measurement errors count) plus boundary nodes, one edge per elementary fault, weighted w = ln((1 − p_e)/p_e) for a fault of probability p_e.",
+    "Find a correction: pair defects at minimum weight (MWPM); grow, merge and peel clusters (union-find); compare summed class probabilities (MLD); or run a trained network on the detection history (neural).",
+    "Track the correction in software rather than applying gates, as Fowler and colleagues describe, and reinterpret later measurements through it.",
+    "Keep pace: throughput per round must stay below the cycle time, and latency must be short before any step that depends on the correction, such as completing a T gate.",
+  ],
+  workedExample: [
+    "Take the rotated distance-5 patch, data qubit (r, c) in row r and column c from 0 to 4. In this page’s numbering Z1 acts on (0,2), (0,3), (1,2), (1,3); Z4 on (1,1), (1,2), (2,1), (2,2); Z5 on (1,3), (1,4), (2,3), (2,4); Z6 on (2,0), (2,1), (3,0), (3,1). X errors on (1,3) and (2,1) fire Z1, Z5 and Z4, Z6: four defects.",
+    "Distances on the matching graph are Z1–Z4 = 1, Z1–Z5 = 1, Z4–Z6 = 1, Z1–Z6 = 2, Z4–Z5 = 2, Z5–Z6 = 3; Z1 is 1 step from the top boundary, the others 2 from the nearest boundary. The 10 possible pairings (each defect may also go to the boundary) weigh from 2 to 7.",
+    "Matching takes Z1–Z5 and Z4–Z6 at weight 2 and removes the error exactly. A greedy decoder that commits to the cheapest link first faces four links of cost 1, takes Z1–Z4 by its fixed order, must then send Z5 and Z6 to the boundary, and ends at weight 5 with a residual running from the top edge to the bottom edge: a logical X error. Union-find grows all four clusters half an edge, completing (1,2), (1,3) and (2,1) in one step; the merged cluster holds four defects, growth stops, and peeling returns (1,3) and (2,1), as matching did.",
+    "QuantumAtlas then enumerated all 33,554,432 bit-flip patterns at d = 5, decoding each of the 4,096 syndromes once. Greedy fails on 35 two-error patterns, so it acts like a distance-3 code; matching and union-find fail on none of weight 1 or 2, and on 292 and 390 of weight 3. At p = 0.10 the exact logical error rates are 0.1239 (maximum likelihood), 0.1244 (matching), 0.1387 (union-find) and 0.1974 (greedy).",
+  ],
+  complexity: [
+    { label: "Lookup table", value: "2^m rows for m checks per basis: 4,096 at d = 5, about 1.2 × 10¹⁸ at d = 11 for one perfect round (QuantumAtlas count)" },
+    { label: "Minimum-weight perfect matching", value: "Naive implementation O(N³ log N) worst case on N nodes; Sparse Blossom at most O(n⁴) worst case and linear expected time at low error rates (Higgott and Gidney’s analysis)" },
+    { label: "Union-find", value: "O(n α(n)) worst case, α the inverse Ackermann function, at most 3 in practice; corrects every error of weight up to (d − 1)/2 (Delfosse and Nickerson)" },
+    { label: "Maximum likelihood", value: "Exact O(n²) for independent X and Z flips; approximate O(n χ³) with bond dimension χ for general noise (Bravyi, Suchara and Vargo)" },
+    { label: "Thresholds, perfect checks", value: "Toric code: MWPM 10.3%, union-find 9.9% (Delfosse and Nickerson), BP+OSD 9.9 ± 0.2% (Roffe and colleagues); optimum about 10.9% for bit flips and 18.9% for depolarising noise (as quoted by Bravyi and colleagues)" },
+    { label: "Thresholds, faulty checks", value: "Toric code, phenomenological noise: MWPM 2.9%, union-find 2.6% (Delfosse and Nickerson); circuit-level 0.57% per step in Fowler and colleagues’ 2012 model" },
+    { label: "Reported speed", value: "Sparse Blossom under 1 µs per round at d = 17 and 0.1% noise on one core; Google 2024 real-time decoder 63 ± 17 µs average latency at d = 5 against a 1.1 µs cycle" },
+  ],
+  hardwareNeeds: [
+    "Decoders run on classical hardware beside the quantum processor: Google’s 2024 real-time decoder ran as optimised C++ on dedicated CPU cores of a workstation reached over low-latency Ethernet, with input latency below 10 µs, while Caune and colleagues’ 2024 system used an FPGA and reports a mean decoding time per round below 1 µs for an 8-qubit stability experiment.",
+    "A matching decoder for distance d over d rounds handles about d(d² − 1)/2 nodes per basis: 60 at d = 5, 660 at d = 11 and 7,800 at d = 25 (QuantumAtlas count), multiplied by the number of logical qubits.",
+  ],
+  applications: [
+    "Every surface-code memory and logic experiment, since the decoder turns raw syndromes into the reported logical error rate.",
+    "Lattice surgery and magic-state injection, where a merged measurement or a correction must be known before the next step.",
+    "Threshold and qubit-count simulations, and hardware diagnosis through correlated-matching error budgets, as in Google’s 2024 paper.",
+  ],
+  limitations: [
+    "Matching assumes each fault flips at most two detectors per basis. A Y error flips an X-type and a Z-type check together; decoding the two bases separately ignores that link. In this page’s exact distance-3 depolarising calculation, independent decoding gives a logical error rate 15.5% higher than maximum likelihood at p = 0.05.",
+    "Union-find’s speed costs accuracy: Delfosse and Nickerson’s thresholds drop from 10.3% to 9.9%, and in this page’s distance-5 calculation its logical error rate is about 11% above matching at p = 0.10.",
+    "Maximum-likelihood decoders are the accuracy benchmark but, in Higgott and Gidney’s words, impractical for real-time use. Neural decoders are not yet fast enough either: Bausch and colleagues state that AlphaQubit is slower than the 1 µs target, and Google reports about 24 µs per cycle for its neural decoder.",
+    "Thresholds depend on the noise model: code-capacity figures near 10% and circuit-level figures below 1% describe different problems.",
+  ],
+  misconceptions: [
+    "“The decoder finds the error.” It only needs the class: a correction that differs from the real error by a stabilizer is perfect.",
+    "“Matching is optimal.” It finds the likeliest single error, not class. For depolarising noise at distance 25, Bravyi and colleagues report their tensor-network decoder giving more than two orders of magnitude lower logical error than matching.",
+    "“Crossing points of small codes are thresholds.” Here the union-find curves for d = 5 and 7 cross near p ≈ 0.06 but those for d = 7 and 9 near 0.095; small-size crossings drift.",
+  ],
+  howItCompares: [
+    "The code-families entry compares codes with the decoder fixed; this entry holds the code fixed and compares decoders, with new numbers.",
+    "Against classical LDPC decoding: Roffe and colleagues report that belief propagation alone shows no threshold on the toric code, because quantum codes are degenerate and their graphs have four-cycles; ordered-statistics post-processing restores a 9.9 ± 0.2% threshold.",
+  ],
+  whyItMatters: [
+    "A fault-tolerant computer is as fast as its decoder allows, and as reliable as its decoder is accurate. In Google’s 2024 distance-7 data, ensembled matching gave 1.71 × 10⁻³ errors per cycle against 1.43 × 10⁻³ for the neural decoder, about 20% more on the same chip (QuantumAtlas ratio). Engineering the decoder is part of building the machine.",
+  ],
+  faq: [
+    { q: "Why is minimum-weight perfect matching the standard surface-code decoder?", a: "Each single fault flips at most two detectors per basis, so decoding reduces to pairing defects in a graph, which Edmonds’ blossom algorithm solves exactly in polynomial time. It reaches a 10.3% toric-code threshold with perfect checks in Delfosse and Nickerson’s table, and Sparse Blossom processes distance-17 data in under a microsecond per round on one core, by its authors’ benchmark." },
+    { q: "How much worse is union-find than matching?", a: "Slightly: 9.9% against 10.3% with perfect checks and 2.6% against 2.9% with faulty checks in Delfosse and Nickerson’s table. In this page’s exact distance-5 calculation it gives 0.1387 against 0.1244 at p = 0.10, and both correct every error of weight 1 or 2." },
+    { q: "Why are maximum-likelihood decoders not used in hardware?", a: "Exact computation is expensive except for special noise models: Bravyi, Suchara and Vargo give O(n²) for independent bit and phase flips and an approximate O(n χ³) tensor-network method otherwise. That is too slow for microsecond rounds, so MLD serves as a benchmark." },
+    { q: "Are neural-network decoders better than matching?", a: "On Google’s data they have been more accurate: AlphaQubit reported 2.748 × 10⁻² errors per round at distance 5 on Sycamore data against 2.915 × 10⁻² for a tensor-network decoder, and Google’s 2024 distance-7 memory gave Λ = 2.14 with a neural decoder against 2.04 with ensembled matching. They are not yet fast enough for real time." },
+    { q: "What is the difference between decoder latency and throughput?", a: "Throughput must at least match the rate at which the hardware produces rounds, or a backlog grows without limit. Latency is the delay from the last needed round to the answer, which sets how long a dependent step waits. Google reported 63 µs average latency at distance 5 while keeping up with a 1.1 µs cycle." },
+    { q: "What threshold does the surface code have?", a: "It depends on noise model and decoder: about 10.9% optimum and 10.3% for matching with perfect checks and bit flips, about 18.9% optimum for depolarising noise, and below 1% with circuit-level noise, such as 0.57% per step in Fowler and colleagues’ 2012 model." },
+  ],
+  related: ["quantum-error-correction-codes", "lattice-surgery", "magic-state-distillation", "randomized-benchmarking", "quantum-error-mitigation"],
+  lessonLinks: [
+    { slug: "magic-states-and-decoders", title: "Magic States and Decoders" },
+    { slug: "the-surface-code", title: "The Surface Code" },
+    { slug: "project-small-surface-code-simulation", title: "Project: A Small Surface Code Simulation" },
+    { slug: "path-to-fault-tolerance", title: "The Path to Fault Tolerance" },
+  ],
+  termLinks: [
+    { slug: "minimum-weight-perfect-matching", title: "Minimum-Weight Perfect Matching (MWPM)" },
+    { slug: "union-find-decoder", title: "Union-Find Decoder" },
+    { slug: "real-time-decoding", title: "Real-Time Decoding" },
+    { slug: "decoder", title: "Decoder (Quantum Error Correction)" },
+    { slug: "threshold-theorem", title: "Threshold Theorem" },
+  ],
+};
