@@ -1,0 +1,76 @@
+import type { ResearchLong } from "../researchTypes";
+
+export const bealsLowerBoundsByPolynomials1998Long: ResearchLong = {
+  background: [
+    "By the end of 1997 the query model was where quantum computing had its clearest wins. An algorithm gets an N-bit string X only through an oracle that answers “what is bit i?”, and its cost is the number of oracle calls. Deutsch and Jozsa had a one-query test that deterministic classical algorithms need many queries to match, Simon had a gap of (log N)^O(1) quantum queries against N^Ω(1) for randomised classical algorithms, and Grover had computed the OR of N bits with about √N queries. Bennett, Bernstein, Brassard and Vazirani had shown that √N is the best possible for search, with an argument built for that one problem.",
+    "Two kinds of input set appear in that list. Deutsch–Jozsa and Simon only work under a promise: the input is guaranteed to be constant-or-balanced, or to hide an XOR pattern. Their functions are partial, defined on a small part of the 2ᴺ possible inputs. Grover search is total: OR is defined on every string. The exponential gaps were all on the partial side and the total side showed only a square root. Nobody knew whether that was a coincidence or a law.",
+    "Classical complexity theory already had a tool for the classical version of the question. Minsky and Papert had shown, by averaging a polynomial over all orderings of its variables, that parity cannot be approximated by low-degree polynomials, and Nisan and Szegedy had turned degree and approximate degree (the lowest degree of a polynomial that stays within 1/3 of f on every input) into measures that bound decision-tree cost. Nisan had also shown that randomised and deterministic decision trees are polynomially related for total functions; the Buhrman–de Wolf survey records the relation as D ≤ 27·R₂³.",
+    "The authors, working between CWI in Amsterdam, Calgary, Oxford and Arizona (part of the work was done during a December 1997 visit by Cleve and Mosca to CWI, according to a footnote), asked whether that classical toolkit could be pointed at quantum algorithms. The preprint went to arXiv on 18 February 1998, a revised version on 30 September 1998, the conference version appeared at FOCS 1998, and the journal version in the Journal of the ACM in 2001.",
+  ],
+  whatTheyDid: [
+    "Section 3 fixes the model. A quantum network alternates fixed unitaries with oracle calls that map |i, b, z⟩ to |i, b ⊕ xᵢ, z⟩, where z is any workspace. Three standards of success are compared: exact (always right), zero-error (may say “inconclusive” with probability below 1/2 but is never wrong) and bounded-error (right with probability at least 2/3 on every input). Their query costs are written Q_E(f), Q₀(f) and Q₂(f), and the paper notes the chain Q₂ ≤ Q₀ ≤ Q_E ≤ D ≤ N, with D the classical deterministic cost.",
+    "Section 4 contains the central lemma. Before any query the amplitudes do not depend on X. A query takes the amplitudes α and β of |i, 0, z⟩ and |i, 1, z⟩ to (1 − xᵢ)α + xᵢβ and xᵢα + (1 − xᵢ)β, which raises the degree in the variables by at most one; the fixed unitaries only form linear combinations. So after T queries each amplitude is a polynomial of degree at most T (Lemma 4.1), and the probability of any set of outcomes, being a sum of squared magnitudes, has degree at most 2T (Lemma 4.2). Because xᵢ² = xᵢ on bits, every such polynomial can be made multilinear without changing its values.",
+    "With that lemma the lower bounds follow in a few lines. An exact algorithm’s acceptance probability equals f, so deg(f) ≤ 2T and Q_E(f) ≥ deg(f)/2 (Theorem 4.3). A bounded-error algorithm’s acceptance probability stays within 1/3 of f, so Q₂(f) ≥ deg̃(f)/2 (Theorem 4.8). The authors then import known degree facts: Paturi’s theorem on symmetric functions, the von zur Gathen–Roche bound on exact degree, and the Minsky–Papert symmetrisation argument for parity.",
+    "A second route in Section 4.3 uses block sensitivity, bs(f): the largest number of disjoint blocks of input bits that can each, flipped on its own, change the value of f at one input. Using an approximation-theory inequality due to Ehlich and Zeller and to Rivlin and Cheney, they prove Q_E(f) ≥ √(bs(f)/8) and Q₂(f) ≥ √(bs(f)/16) (Theorem 4.13). Section 5 then joins this to two classical facts about certificate complexity and decision trees to get the polynomial relation, and Section 6 works through OR, AND, PARITY and MAJORITY.",
+  ],
+  results: [
+    "The headline result, Theorem 5.4, is D(f) ≤ 4096·Q₂(f)⁶ for every total Boolean function. A bounded-error quantum algorithm with T queries can therefore be replaced by a classical algorithm that always gives the right answer with at most 4096·T⁶ queries. The same section gives D(f) ≤ 32·Q_E(f)⁴ for exact algorithms (using an unpublished bound of Nisan and Smolensky, D ≤ 2·deg⁴), D(f) ≤ 256·Q₂(f)⁴ for monotone functions, and D(f) = O(Q₂(f)²) for symmetric ones.",
+    "Table 1 of the paper lists the specific costs. OR and AND take exactly N queries in the exact and zero-error settings and Θ(√N) with bounded error. PARITY takes exactly N/2 in all three settings: degree alone gives N/2 for exact algorithms, and the Minsky–Papert lemma, that the approximate degree of PARITY is N, gives the same N/2 with bounded error. MAJORITY takes Θ(N) in all three. So a quantum computer that must never err gains nothing on OR, and on PARITY it saves exactly a factor of 2.",
+    "For symmetric functions, whose value depends only on the number of 1s in the input, Theorem 4.10 gives Q₂(f) = Θ(√(N(N − Γ(f)))), with Γ(f) measuring how far from the middle weight f changes value; the matching upper bound uses quantum counting. Theorem 4.5 shows Q₀(f) ≥ (N + 1)/4 for any non-constant symmetric f, and Corollary 4.7 gives Q_E(f) ≥ N/2 whenever N + 1 is prime. As a by-product, Corollary 5.5 tightens a purely classical relation: D(f) ≤ 216·deg̃(f)⁶, improving the exponent 8 of Nisan and Szegedy.",
+    "Section 6 adds finer facts. Exact search with the promise that there are either 0 or K solutions takes O(√(N/K)) queries and this is optimal up to a constant. For MAJORITY the paper reports an exact algorithm of van Melkebeek and of Hayes and Kutin using N + 1 − e(N) queries, where e(N) is the number of 1s in the binary expansion of N, and cites van Dam’s result that every function on N bits has Q₂(f) ≤ N/2 + √N.",
+  ],
+  limitations: [
+    "The polynomial relation is loose and the paper says so: the authors do not know whether the sixth power is tight and suspect it is not, since the largest gap known to them was the quadratic one for OR. The constants are also large. For OR on 1,024 bits, Grover needs 25 iterations for a single marked item, and 4096 × 25⁶ is about 10¹², while the true classical cost is 1,024 (computed for this page). The theorem is about the shape of the growth, not a usable conversion.",
+    "Everything is in the query model. Gates between queries are free, so the results say nothing about circuit size or running time, and nothing about whether BQP is larger than BPP for ordinary computations. A total function with only polynomial query savings may still be much faster quantumly in time, and a function with exponential query savings may still need exponential time. The paper bounds one resource.",
+    "The results cover total functions only. They do not limit what is possible under a promise, which is where Simon’s and Shor’s exponential gaps live. The paper’s point is the reverse: an exponential query speed-up needs a promise. It does not say how much structure a promise must carry, a question later work studied separately.",
+    "Degree bounds are lower bounds, not formulas for the answer. Polynomial degree can sit well below true quantum query cost: in 2003 Ambainis gave a function of degree M whose quantum query complexity is Ω(M^1.321…). And the clean bounds hide subtleties of error model. The exact-OR result Q_E(OR) = N does not follow from deg(OR)/2, which only gives N/2; the paper needs a separate zero-error argument that yields a degree-T rather than degree-2T polynomial.",
+  ],
+  legacy: [
+    "The polynomial method became the standard first tool for quantum query lower bounds. Its best-known later success is the collision problem. Aaronson proved an Ω((n/r)^(1/5)) bound for finding a collision in an r-to-one function, and Yaoyun Shi, in a preprint of 15 December 2001, raised it to Ω((n/r)^(1/3)), tight up to a constant, and deduced Ω(n^(2/3)) for element distinctness. Shi’s proof symmetrises the algorithm, applies the Beals et al. lemma to get a low-degree polynomial in two parameters, and finishes with Paturi’s theorem.",
+    "The method’s limits drove the second main tool. Ambainis introduced the quantum adversary method in 2000, and in 2003 used a stronger version of it to show that degree and quantum query complexity can differ by a power. The two methods are now complementary. Neither dominates: Ambainis’s function is a case where the adversary bound is higher, while the tight collision bound came from polynomials.",
+    "The open question about the exponent was settled in two steps. In 2019 Hao Huang proved the sensitivity conjecture of Nisan and Szegedy, and in October 2020 Aaronson, Ben-David, Kothari, Rao and Tal used it to show deg(f) = O(deg̃(f)²) and D(f) = O(Q(f)⁴) for all total functions. Their abstract notes that the quartic relation matches a known separation up to logarithmic factors. The 1998 shape, a polynomial relation for total functions, survived; its exponent dropped from 6 to 4.",
+    "A converse also arrived. Arunachalam, Briët and Palazuelos showed in 2017 that T-query algorithms correspond exactly to a restricted class of degree-2T polynomials, those in the unit ball of a particular norm (the completely bounded norm), so a refined version of approximate degree equals quantum query complexity. The ordinary degree of the 1998 paper is the coarse version of that characterisation.",
+  ],
+  keyNumbers: [
+    { label: "Degree of acceptance probability after T queries", value: "At most 2T, multilinear (Lemma 4.2)" },
+    { label: "Classical simulation of bounded-error quantum queries", value: "D(f) ≤ 4096·Q₂(f)⁶, with 4096 = 16³ (Theorem 5.4)" },
+    { label: "Classical simulation of exact quantum queries", value: "D(f) ≤ 32·Q_E(f)⁴ (Section 5)" },
+    { label: "OR and AND on N bits", value: "Exact and zero-error N; bounded-error Θ(√N) (Table 1)" },
+    { label: "PARITY on N bits", value: "N/2 in all three settings (Proposition 6.4)" },
+    { label: "Block sensitivity bound", value: "Q₂(f) ≥ √(bs(f)/16), Q_E(f) ≥ √(bs(f)/8) (Theorem 4.13)" },
+    { label: "Zero-error cost of a non-constant symmetric function", value: "At least (N + 1)/4 queries (Theorem 4.5)" },
+    { label: "Best exponent known today for D versus Q", value: "D(f) = O(Q(f)⁴), Aaronson, Ben-David, Kothari, Rao and Tal (2020)" },
+    { label: "Approximate degree of OR on 400 bits", value: "18, so at least 9 queries with error 1/3 (computed for this page)" },
+  ],
+  howToRead: [
+    "Read Section 2, a two-page summary of results with Table 1, and then Lemmas 4.1 and 4.2 with their proofs, which take under a page and carry the whole paper. Theorems 4.3 and 4.8 follow immediately. Section 6 is the easiest place to see the method used, especially Proposition 6.1 on OR and Lemma 6.3 with Proposition 6.4 on PARITY.",
+    "Notation: X = (x₀, …, x_{N−1}) is the input, |X| its Hamming weight, deg(f) the degree of the unique multilinear polynomial equal to f on all inputs, deg̃(f) the approximate degree, s, bs and C sensitivity, block sensitivity and certificate complexity, and Γ(f) the symmetric-function parameter. Θ, O and Ω hide constant factors; several statements give the constants explicitly, which is worth noticing.",
+    "Section 5 is a chain of short lemmas; write the inequalities down in a row and multiply, and the constant 4096 appears. The paper has no figures. If the classical background is unfamiliar, the Buhrman–de Wolf survey on complexity measures and decision trees collects the same definitions and relations with proofs.",
+  ],
+  faq: [
+    { q: "What is the polynomial method in quantum computing?", a: "It is the observation that after T oracle queries, the probability that a quantum algorithm accepts is a polynomial of degree at most 2T in the input bits. If a function can only be computed or approximated by polynomials of high degree, every quantum algorithm for it needs many queries. The method was introduced for quantum algorithms in this paper." },
+    { q: "Does this paper prove that Grover’s algorithm is optimal?", a: "It gives a second proof, after Bennett, Bernstein, Brassard and Vazirani, that bounded-error OR needs Θ(√N) queries, and it adds that exact or zero-error search needs all N queries. Both concern the number of oracle calls, not gate count." },
+    { q: "Does the result mean quantum computers can never give exponential speed-ups?", a: "No. It means that in the query model, for functions defined on every input, the quantum saving is at most polynomial. Exponential query savings remain possible for promise problems such as Simon’s, which underlie Shor’s algorithm, and the result says nothing about running time outside the query model." },
+    { q: "Where does the number 4096 come from?", a: "It is 16³. Theorem 4.13 gives bs(f) ≤ 16·Q₂(f)², and two classical lemmas give D(f) ≤ bs(f)³. Substituting gives D(f) ≤ 4096·Q₂(f)⁶." },
+    { q: "Is the sixth power tight?", a: "No. In 2020 Aaronson, Ben-David, Kothari, Rao and Tal proved D(f) = O(Q(f)⁴) using Huang’s sensitivity theorem, and their abstract states that this matches a known separation up to logarithmic factors." },
+    { q: "Why does parity get no square-root speed-up?", a: "Parity of N bits has approximate degree N, a result of Minsky and Papert that the paper reproves by symmetrisation. Half of N, rounded up, is therefore a lower bound even for bounded error, and pairing bits with one query each achieves it." },
+    { q: "Is approximate degree always equal to quantum query complexity?", a: "No. It is a lower bound up to the factor 2, and Ambainis showed in 2003 that the true cost can be larger by a power of the degree. A refined, norm-restricted notion of degree found by Arunachalam, Briët and Palazuelos in 2017 does equal it." },
+  ],
+  relatedAlgorithms: ["grovers-algorithm", "quantum-counting", "quantum-collision-finding", "deutsch-jozsa"],
+  relatedHardware: [],
+  relatedTerms: ["query-complexity", "quantum-oracle", "oracle-separation", "bqp"],
+  relatedIndustries: [],
+  lessonLinks: [
+    { slug: "quantum-complexity-theory", title: "Quantum Complexity Theory" },
+    { slug: "grovers-algorithm", title: "Grover’s Algorithm" },
+    { slug: "quantum-counting", title: "Quantum Counting" },
+    { slug: "deutsch-jozsa-algorithm", title: "The Deutsch-Jozsa Algorithm" },
+  ],
+  relatedPapers: [
+    "grover-database-search-1996",
+    "bennett-bernstein-brassard-vazirani-strengths-weaknesses-1997",
+    "ambainis-quantum-adversary-lower-bounds-2000",
+    "deutsch-jozsa-rapid-solution-1992",
+    "simon-power-of-quantum-computation-1994",
+  ],
+};
