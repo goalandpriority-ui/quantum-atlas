@@ -113,6 +113,16 @@ import { measurementBasedQuantumComputationAlgorithm } from "./algos/measurement
 import { magicStateDistillationAlgorithm } from "./algos/magic-state-distillation";
 import { latticeSurgeryAlgorithm } from "./algos/lattice-surgery";
 import { randomizedBenchmarkingAlgorithm } from "./algos/randomized-benchmarking";
+import { groverAdaptiveSearchAlgorithm } from "./algos/grover-adaptive-search";
+import { decodedQuantumInterferometryAlgorithm } from "./algos/decoded-quantum-interferometry";
+import { recursiveQaoaAlgorithm } from "./algos/recursive-qaoa";
+import { warmStartQaoaAlgorithm } from "./algos/warm-start-qaoa";
+import { certifiedRandomnessAlgorithm } from "./algos/certified-randomness";
+import { yamakawaZhandryAdvantageAlgorithm } from "./algos/yamakawa-zhandry-advantage";
+import { bravyiGossetKoenigShallowCircuitsAlgorithm } from "./algos/bravyi-gosset-koenig-shallow-circuits";
+import { jonesPolynomialApproximationAlgorithm } from "./algos/jones-polynomial-approximation";
+import { quantumMatrixProductVerificationAlgorithm } from "./algos/quantum-matrix-product-verification";
+import { quantumFingerprintingAlgorithm } from "./algos/quantum-fingerprinting";
 
 export const algorithms: Algorithm[] = [
   shorsAlgorithmAlgorithm,
@@ -228,6 +238,16 @@ export const algorithms: Algorithm[] = [
   magicStateDistillationAlgorithm,
   latticeSurgeryAlgorithm,
   randomizedBenchmarkingAlgorithm,
+  groverAdaptiveSearchAlgorithm,
+  decodedQuantumInterferometryAlgorithm,
+  recursiveQaoaAlgorithm,
+  warmStartQaoaAlgorithm,
+  certifiedRandomnessAlgorithm,
+  yamakawaZhandryAdvantageAlgorithm,
+  bravyiGossetKoenigShallowCircuitsAlgorithm,
+  jonesPolynomialApproximationAlgorithm,
+  quantumMatrixProductVerificationAlgorithm,
+  quantumFingerprintingAlgorithm,
 ];
 
 export function getAlgorithmBySlug(slug: string) {
