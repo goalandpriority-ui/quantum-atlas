@@ -220,6 +220,26 @@ import { xuConstantOverheadAtomArrays2024Long } from "./researchLong/xu-constant
 import { xuConstantOverheadAtomArrays2024Deep } from "./deepResearch/xu-constant-overhead-atom-arrays-2024";
 import { gidneyYokedSurfaceCodes2023Long } from "./researchLong/gidney-yoked-surface-codes-2023";
 import { gidneyYokedSurfaceCodes2023Deep } from "./deepResearch/gidney-yoked-surface-codes-2023";
+import { blaisCavityQedSuperconductingCircuits2004Long } from "./researchLong/blais-cavity-qed-superconducting-circuits-2004";
+import { blaisCavityQedSuperconductingCircuits2004Deep } from "./deepResearch/blais-cavity-qed-superconducting-circuits-2004";
+import { wallraffStrongCouplingCircuitQed2004Long } from "./researchLong/wallraff-strong-coupling-circuit-qed-2004";
+import { wallraffStrongCouplingCircuitQed2004Deep } from "./deepResearch/wallraff-strong-coupling-circuit-qed-2004";
+import { manucharyanFluxonium2009Long } from "./researchLong/manucharyan-fluxonium-2009";
+import { manucharyanFluxonium2009Deep } from "./deepResearch/manucharyan-fluxonium-2009";
+import { dicarloTwoQubitAlgorithmsSuperconducting2009Long } from "./researchLong/dicarlo-two-qubit-algorithms-superconducting-2009";
+import { dicarloTwoQubitAlgorithmsSuperconducting2009Deep } from "./deepResearch/dicarlo-two-qubit-algorithms-superconducting-2009";
+import { paik3dTransmonCoherence2011Long } from "./researchLong/paik-3d-transmon-coherence-2011";
+import { paik3dTransmonCoherence2011Deep } from "./deepResearch/paik-3d-transmon-coherence-2011";
+import { barendsSurfaceCodeThresholdSuperconducting2014Long } from "./researchLong/barends-surface-code-threshold-superconducting-2014";
+import { barendsSurfaceCodeThresholdSuperconducting2014Deep } from "./deepResearch/barends-surface-code-threshold-superconducting-2014";
+import { krantzQuantumEngineersGuide2019Long } from "./researchLong/krantz-quantum-engineers-guide-2019";
+import { krantzQuantumEngineersGuide2019Deep } from "./deepResearch/krantz-quantum-engineers-guide-2019";
+import { kjaergaardSuperconductingQubitsStateOfPlay2020Long } from "./researchLong/kjaergaard-superconducting-qubits-state-of-play-2020";
+import { kjaergaardSuperconductingQubitsStateOfPlay2020Deep } from "./deepResearch/kjaergaard-superconducting-qubits-state-of-play-2020";
+import { placeTantalumTransmonCoherence2021Long } from "./researchLong/place-tantalum-transmon-coherence-2021";
+import { placeTantalumTransmonCoherence2021Deep } from "./deepResearch/place-tantalum-transmon-coherence-2021";
+import { blaisCircuitQedReview2021Long } from "./researchLong/blais-circuit-qed-review-2021";
+import { blaisCircuitQedReview2021Deep } from "./deepResearch/blais-circuit-qed-review-2021";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -334,5 +354,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "beverland-requirements-practical-advantage-2022": { long: beverlandRequirementsPracticalAdvantage2022Long, deep: beverlandRequirementsPracticalAdvantage2022Deep },
   "xu-constant-overhead-atom-arrays-2024": { long: xuConstantOverheadAtomArrays2024Long, deep: xuConstantOverheadAtomArrays2024Deep },
   "gidney-yoked-surface-codes-2023": { long: gidneyYokedSurfaceCodes2023Long, deep: gidneyYokedSurfaceCodes2023Deep },
+  "blais-cavity-qed-superconducting-circuits-2004": { long: blaisCavityQedSuperconductingCircuits2004Long, deep: blaisCavityQedSuperconductingCircuits2004Deep },
+  "wallraff-strong-coupling-circuit-qed-2004": { long: wallraffStrongCouplingCircuitQed2004Long, deep: wallraffStrongCouplingCircuitQed2004Deep },
+  "manucharyan-fluxonium-2009": { long: manucharyanFluxonium2009Long, deep: manucharyanFluxonium2009Deep },
+  "dicarlo-two-qubit-algorithms-superconducting-2009": { long: dicarloTwoQubitAlgorithmsSuperconducting2009Long, deep: dicarloTwoQubitAlgorithmsSuperconducting2009Deep },
+  "paik-3d-transmon-coherence-2011": { long: paik3dTransmonCoherence2011Long, deep: paik3dTransmonCoherence2011Deep },
+  "barends-surface-code-threshold-superconducting-2014": { long: barendsSurfaceCodeThresholdSuperconducting2014Long, deep: barendsSurfaceCodeThresholdSuperconducting2014Deep },
+  "krantz-quantum-engineers-guide-2019": { long: krantzQuantumEngineersGuide2019Long, deep: krantzQuantumEngineersGuide2019Deep },
+  "kjaergaard-superconducting-qubits-state-of-play-2020": { long: kjaergaardSuperconductingQubitsStateOfPlay2020Long, deep: kjaergaardSuperconductingQubitsStateOfPlay2020Deep },
+  "place-tantalum-transmon-coherence-2021": { long: placeTantalumTransmonCoherence2021Long, deep: placeTantalumTransmonCoherence2021Deep },
+  "blais-circuit-qed-review-2021": { long: blaisCircuitQedReview2021Long, deep: blaisCircuitQedReview2021Deep },
   // REGISTER-LIST
 };

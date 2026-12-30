@@ -109,6 +109,16 @@ import { campbellTerhalVuillotRoadsToFaultTolerance2017 } from "./researchNew/ca
 import { beverlandRequirementsPracticalAdvantage2022 } from "./researchNew/beverland-requirements-practical-advantage-2022";
 import { xuConstantOverheadAtomArrays2024 } from "./researchNew/xu-constant-overhead-atom-arrays-2024";
 import { gidneyYokedSurfaceCodes2023 } from "./researchNew/gidney-yoked-surface-codes-2023";
+import { blaisCavityQedSuperconductingCircuits2004 } from "./researchNew/blais-cavity-qed-superconducting-circuits-2004";
+import { wallraffStrongCouplingCircuitQed2004 } from "./researchNew/wallraff-strong-coupling-circuit-qed-2004";
+import { manucharyanFluxonium2009 } from "./researchNew/manucharyan-fluxonium-2009";
+import { dicarloTwoQubitAlgorithmsSuperconducting2009 } from "./researchNew/dicarlo-two-qubit-algorithms-superconducting-2009";
+import { paik3dTransmonCoherence2011 } from "./researchNew/paik-3d-transmon-coherence-2011";
+import { barendsSurfaceCodeThresholdSuperconducting2014 } from "./researchNew/barends-surface-code-threshold-superconducting-2014";
+import { krantzQuantumEngineersGuide2019 } from "./researchNew/krantz-quantum-engineers-guide-2019";
+import { kjaergaardSuperconductingQubitsStateOfPlay2020 } from "./researchNew/kjaergaard-superconducting-qubits-state-of-play-2020";
+import { placeTantalumTransmonCoherence2021 } from "./researchNew/place-tantalum-transmon-coherence-2021";
+import { blaisCircuitQedReview2021 } from "./researchNew/blais-circuit-qed-review-2021";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -222,5 +232,15 @@ export const newResearchPapers: ResearchPaper[] = [
   beverlandRequirementsPracticalAdvantage2022,
   xuConstantOverheadAtomArrays2024,
   gidneyYokedSurfaceCodes2023,
+  blaisCavityQedSuperconductingCircuits2004,
+  wallraffStrongCouplingCircuitQed2004,
+  manucharyanFluxonium2009,
+  dicarloTwoQubitAlgorithmsSuperconducting2009,
+  paik3dTransmonCoherence2011,
+  barendsSurfaceCodeThresholdSuperconducting2014,
+  krantzQuantumEngineersGuide2019,
+  kjaergaardSuperconductingQubitsStateOfPlay2020,
+  placeTantalumTransmonCoherence2021,
+  blaisCircuitQedReview2021,
   // REGISTER-LIST
 ];
