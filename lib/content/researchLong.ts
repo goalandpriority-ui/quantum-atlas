@@ -160,6 +160,26 @@ import { terhalDivincenzoNoninteractingFermions2002Long } from "./researchLong/t
 import { terhalDivincenzoNoninteractingFermions2002Deep } from "./deepResearch/terhal-divincenzo-noninteracting-fermions-2002";
 import { bravyiGossetCliffordDominatedSimulation2016Long } from "./researchLong/bravyi-gosset-clifford-dominated-simulation-2016";
 import { bravyiGossetCliffordDominatedSimulation2016Deep } from "./deepResearch/bravyi-gosset-clifford-dominated-simulation-2016";
+import { knillLaflammeTheoryOfCodes1997Long } from "./researchLong/knill-laflamme-theory-of-codes-1997";
+import { knillLaflammeTheoryOfCodes1997Deep } from "./deepResearch/knill-laflamme-theory-of-codes-1997";
+import { laflammePerfectFiveQubitCode1996Long } from "./researchLong/laflamme-perfect-five-qubit-code-1996";
+import { laflammePerfectFiveQubitCode1996Deep } from "./deepResearch/laflamme-perfect-five-qubit-code-1996";
+import { bennettDivincenzoSmolinWoottersMixedStateEntanglement1996Long } from "./researchLong/bennett-divincenzo-smolin-wootters-mixed-state-entanglement-1996";
+import { bennettDivincenzoSmolinWoottersMixedStateEntanglement1996Deep } from "./deepResearch/bennett-divincenzo-smolin-wootters-mixed-state-entanglement-1996";
+import { bravyiKitaevCodesLatticeWithBoundary1998Long } from "./researchLong/bravyi-kitaev-codes-lattice-with-boundary-1998";
+import { bravyiKitaevCodesLatticeWithBoundary1998Deep } from "./deepResearch/bravyi-kitaev-codes-lattice-with-boundary-1998";
+import { bombinMartinDelgadoColorCodes2006Long } from "./researchLong/bombin-martin-delgado-color-codes-2006";
+import { bombinMartinDelgadoColorCodes2006Deep } from "./deepResearch/bombin-martin-delgado-color-codes-2006";
+import { raussendorfHarringtonHighThreshold2007Long } from "./researchLong/raussendorf-harrington-high-threshold-2007";
+import { raussendorfHarringtonHighThreshold2007Deep } from "./deepResearch/raussendorf-harrington-high-threshold-2007";
+import { tillichZemorHypergraphProductCodes2014Long } from "./researchLong/tillich-zemor-hypergraph-product-codes-2014";
+import { tillichZemorHypergraphProductCodes2014Deep } from "./deepResearch/tillich-zemor-hypergraph-product-codes-2014";
+import { gottesmanConstantOverheadFaultTolerance2014Long } from "./researchLong/gottesman-constant-overhead-fault-tolerance-2014";
+import { gottesmanConstantOverheadFaultTolerance2014Deep } from "./deepResearch/gottesman-constant-overhead-fault-tolerance-2014";
+import { breuckmannEberhardtQldpcReview2021Long } from "./researchLong/breuckmann-eberhardt-qldpc-review-2021";
+import { breuckmannEberhardtQldpcReview2021Deep } from "./deepResearch/breuckmann-eberhardt-qldpc-review-2021";
+import { terhalQecForQuantumMemories2015Long } from "./researchLong/terhal-qec-for-quantum-memories-2015";
+import { terhalQecForQuantumMemories2015Deep } from "./deepResearch/terhal-qec-for-quantum-memories-2015";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -244,5 +264,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "vidal-slightly-entangled-simulation-2003": { long: vidalSlightlyEntangledSimulation2003Long, deep: vidalSlightlyEntangledSimulation2003Deep },
   "terhal-divincenzo-noninteracting-fermions-2002": { long: terhalDivincenzoNoninteractingFermions2002Long, deep: terhalDivincenzoNoninteractingFermions2002Deep },
   "bravyi-gosset-clifford-dominated-simulation-2016": { long: bravyiGossetCliffordDominatedSimulation2016Long, deep: bravyiGossetCliffordDominatedSimulation2016Deep },
+  "knill-laflamme-theory-of-codes-1997": { long: knillLaflammeTheoryOfCodes1997Long, deep: knillLaflammeTheoryOfCodes1997Deep },
+  "laflamme-perfect-five-qubit-code-1996": { long: laflammePerfectFiveQubitCode1996Long, deep: laflammePerfectFiveQubitCode1996Deep },
+  "bennett-divincenzo-smolin-wootters-mixed-state-entanglement-1996": { long: bennettDivincenzoSmolinWoottersMixedStateEntanglement1996Long, deep: bennettDivincenzoSmolinWoottersMixedStateEntanglement1996Deep },
+  "bravyi-kitaev-codes-lattice-with-boundary-1998": { long: bravyiKitaevCodesLatticeWithBoundary1998Long, deep: bravyiKitaevCodesLatticeWithBoundary1998Deep },
+  "bombin-martin-delgado-color-codes-2006": { long: bombinMartinDelgadoColorCodes2006Long, deep: bombinMartinDelgadoColorCodes2006Deep },
+  "raussendorf-harrington-high-threshold-2007": { long: raussendorfHarringtonHighThreshold2007Long, deep: raussendorfHarringtonHighThreshold2007Deep },
+  "tillich-zemor-hypergraph-product-codes-2014": { long: tillichZemorHypergraphProductCodes2014Long, deep: tillichZemorHypergraphProductCodes2014Deep },
+  "gottesman-constant-overhead-fault-tolerance-2014": { long: gottesmanConstantOverheadFaultTolerance2014Long, deep: gottesmanConstantOverheadFaultTolerance2014Deep },
+  "breuckmann-eberhardt-qldpc-review-2021": { long: breuckmannEberhardtQldpcReview2021Long, deep: breuckmannEberhardtQldpcReview2021Deep },
+  "terhal-qec-for-quantum-memories-2015": { long: terhalQecForQuantumMemories2015Long, deep: terhalQecForQuantumMemories2015Deep },
   // REGISTER-LIST
 };

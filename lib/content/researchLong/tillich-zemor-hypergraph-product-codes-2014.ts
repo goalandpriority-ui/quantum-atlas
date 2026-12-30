@@ -1,0 +1,76 @@
+import type { ResearchLong } from "../researchTypes";
+
+export const tillichZemorHypergraphProductCodes2014Long: ResearchLong = {
+  background: [
+    "A classical low-density parity-check (LDPC) code protects bits with a list of parity checks, each touching only a few bits, and each bit sits in only a few checks. Classical coding theory had long known sparse families with a fixed rate (a constant fraction of the bits carry information) and a distance that grows in proportion to the length. Such codes are called asymptotically good, and random sparse constructions produce them easily.",
+    "The quantum version is harder for one structural reason. A CSS code, the most common kind of quantum stabilizer code, needs two sets of checks, one made of X operators and one made of Z operators, written as binary matrices H_X and H_Z. Every X check must overlap every Z check in an even number of qubits, which is the condition H_X H_Zᵀ = 0. Pick two random sparse matrices and this condition almost never holds. Tillich and Zémor put it bluntly in their introduction: the random constructions that serve classical coding so well do not help here, because of these orthogonality constraints.",
+    "By 2009 the known quantum LDPC families fell into two groups. The toric code and its relatives had distance growing like the square root of the length, but encoded only a fixed number of logical qubits, so their rate fell to zero as they grew. Codes built on surfaces of large genus, which the paper credits to Zémor’s own work on Cayley graphs and to Kim’s thesis on Hurwitz surfaces, kept a fixed rate but had distance only logarithmic in the length. Other proposals, including those of MacKay and co-workers, Camara and co-workers, and Couvreur, Delfosse and Zémor, had small or unknown distance.",
+    "So the open question was concrete: is there a family of quantum LDPC codes with fixed non-zero rate whose distance grows faster than log n? The paper’s abstract states the starting point in exactly these terms, and answers it with a family whose distance grows like √n.",
+  ],
+  whatTheyDid: [
+    "The authors start from the toric code and ask what structure makes its checks commute. In their Section 3 they show that the toric code’s qubits can be read as the vertices of a product of two cycle graphs, where each cycle is the Tanner graph of a small classical repetition-type code. A Tanner graph is the bipartite picture of a code: one node per bit, one node per check, and an edge whenever the check involves the bit.",
+    "They then replace the two cycles by the Tanner graphs of two arbitrary classical codes. If the first code has an r₁ × n₁ parity-check matrix H₁ and the second an r₂ × n₂ matrix H₂, the quantum code has one qubit for every (bit, bit) pair and one for every (check, check) pair, so n₁n₂ + r₁r₂ qubits in all. The X checks are indexed by (check of code 1, bit of code 2) pairs and the Z checks by (bit of code 1, check of code 2) pairs. In matrix form H_X = [H₁ ⊗ I, I ⊗ H₂ᵀ] and H_Z = [I ⊗ H₂, H₁ᵀ ⊗ I], and the product H_X H_Zᵀ equals H₁ ⊗ H₂ᵀ added to itself, which is zero modulo 2. That is the whole validity proof (their Proposition 4), and it needs no condition on H₁ or H₂.",
+    "Section 4 computes the dimension. Each classical code has a transpose code, the set of vectors killed by Hᵀ, which is non-trivial exactly when H has redundant rows. Proposition 14 shows that the number of logical qubits is k₁k₂ + k₁ᵀk₂ᵀ. Section 4 also explains the name: the dual of the graph product is naturally a hypergraph, so the product is really a product of hypergraphs, which is how the 2009 conference version described the construction.",
+    "Section 5 bounds the distance. Lemma 16 shows that no logical operator is lighter than the smallest of the four classical distances d₁, d₂, d₁ᵀ, d₂ᵀ (a transpose code with only the zero vector counts as having infinite distance). Lemma 17 gives a matching upper bound; logical operators made of a codeword of one classical code laid along a single row or column of the qubit grid, which this page also built, show how the bound is reached. Theorem 15 combines the two. Section 6 compares the result with earlier CSS and generalised Shor constructions.",
+  ],
+  results: [
+    "Theorem 1 states the case most people quote. Take a classical [n, k, d] LDPC code with a full-rank (n − k) × n check matrix H and form its product with itself. The quantum code has N = n² + (n − k)² qubits, K = k² logical qubits and distance d, and its checks have weight i + j, where i is a row weight and j a column weight of H. Because N grows like n² while the distance stays at d, a classical family with linear distance gives quantum distance proportional to √N.",
+    "For two different full-rank codes the paper’s Section 6 writes the parameters as [[n₁n₂ + r₁r₂, k₁k₂, min(d₁, d₂)]]. Rate is preserved in a weakened form: if both classical codes have rate R, the quantum rate is R² divided by 1 + (1 − R)². A (3,4)-regular classical code, with three checks per bit and four bits per check, has rate at least 1/4, which gives a quantum rate of 1/25 when the check matrix has full rank. This page checked that arithmetic in Python, and the same 1/25 figure appears as a lower bound in the 2023 atom-array study by Xu and co-authors.",
+    "Sparsity carries over: by Proposition 5, each X check’s weight is a row weight of H₁ plus a column weight of H₂. For (3,4)-regular inputs every check has weight 7 and every qubit sits in 6 or 8 checks, as this page’s computation confirms and as Roffe and co-authors report when they call such codes (8,7)-QLDPC.",
+    "The toric code appears as the special case of two cycle codes. Each length-m cycle code has m bits and m checks, so the product has 2m² qubits, 2 logical qubits and distance m, matching the paper’s Section 3. Its dimension stays at 2 however large m becomes, which is the zero-rate behaviour the paper set out to fix.",
+  ],
+  limitations: [
+    "The distance is only √N, not linear. For a fixed relative distance δ of the classical input, this page’s calculation gives D/√N = δ divided by √(1 + (1 − R)²), which is 0.8δ at classical rate 1/4. That is a constant-factor improvement over the toric code’s scaling, not a change of exponent. Asymptotically good quantum LDPC codes, with both rate and distance linear in N, needed different constructions and arrived only in 2021.",
+    "The paper proves nothing about decoding. The authors say explicitly that decoding issues are left for later work, and they mention only that Kovalev and Pryadko had shown a large enough growing distance implies a non-zero error threshold. Whether these codes could be decoded efficiently and well under realistic noise was an open problem when the paper appeared.",
+    "The checks are sparse but not local in two dimensions. A hypergraph product of expander-like classical codes cannot be laid out on a flat chip with only nearest-neighbour connections without long-range links, so the construction trades the surface code’s geometric locality for rate. The paper does not discuss hardware layouts, logical gates or fault-tolerant syndrome measurement.",
+    "Finally, the quantum code is only as good as its classical seed, and at finite sizes a random seed’s distance must be checked by computer; this page’s own random draws, below, vary from seed to seed at the same length.",
+  ],
+  legacy: [
+    "The follow-up literature attacked the gaps one by one. In 2012 Kovalev and Pryadko improved the rate of hypergraph-product codes, by nearly a factor of four in their abstract’s words, and introduced rotated toric layouts, and in a second paper they proved that LDPC families with distance growing as a power of n correct errors below a non-zero error rate, applying it to hypergraph-product codes. In 2015 Leverrier, Tillich and Zémor gave a linear-time decoder for quantum expander codes, hypergraph products of classical expander codes, which provably corrects adversarial errors of weight of order √n.",
+    "In 2018 Fawzi, Grospellier and Leverrier showed that the same codes, with a decoder that tolerates noisy syndrome measurements, give fault-tolerant quantum computation with constant qubit overhead, working in the framework of Gottesman’s 2014 constant-overhead paper and supplying the efficient, noise-robust decoder that framework needed. In 2020 Roffe, White, Burton and Campbell showed numerically that belief propagation with ordered-statistics post-processing decodes random hypergraph-product codes such as [[400, 16, 6]], with a code-capacity threshold of 7.1 ± 0.1% against 9.9 ± 0.2% for the toric code.",
+    "The √n ceiling itself fell in stages. Hastings, Haah and O’Donnell’s fiber bundle codes (2020) passed the N^{1/2} polylog N barrier with distance about N^{3/5}, and Panteleev and Kalachev’s lifted product codes (2021) reached linear distance with constant rate, the asymptotically good quantum LDPC codes summarised on this site’s page for their paper. Breuckmann and Eberhardt’s 2021 review presents these as twisted generalisations of the hypergraph product.",
+    "On the hardware side, Xu and co-authors (2023) built a neutral-atom architecture study around hypergraph-product codes, with qubit savings over the surface code that grow with the number of logical qubits. An IonQ team reported 2026 trapped-ion memory experiments that include the [[18, 2, 3]] toric code, a product of two 3-cycles.",
+  ],
+  keyNumbers: [
+    { label: "Qubits from a full-rank [n, k, d] code with itself", value: "N = n² + (n − k)² (Theorem 1)" },
+    { label: "Logical qubits, general case", value: "k₁k₂ + k₁ᵀk₂ᵀ (Proposition 14)" },
+    { label: "Distance lower bound", value: "min(d₁, d₂, d₁ᵀ, d₂ᵀ) (Theorem 15, Lemma 16)" },
+    { label: "Quantum rate from two (3,4)-regular full-rank codes", value: "1/25 = 0.04 (computed for this page from Theorem 1)" },
+    { label: "Distance scaling at fixed relative distance δ, classical rate 1/4", value: "D = 0.8δ√N (computed for this page)" },
+    { label: "Toric code as a product of two length-m cycle codes", value: "2m² qubits, 2 logical qubits, distance m (Section 3)" },
+    { label: "Smallest example built on this page", value: "[[11, 2, 2]] from a [3, 2, 2] parity check and a [3, 1, 3] repetition code (computed for this page)" },
+    { label: "BP+OSD-CS code-capacity threshold, random hypergraph-product codes", value: "7.1 ± 0.1% (Roffe and co-authors, 2020)" },
+    { label: "Circuit-level threshold, hypergraph-product codes in an atom-array architecture", value: "0.63 ± 0.01% without idling errors (Xu and co-authors, 2023)" },
+  ],
+  howToRead: [
+    "Read Section 1 and the statement of Theorem 1 first; together they give the whole result for the square case. Then read Section 3 on the toric code, because the general construction is easiest to see as the same picture with the cycles replaced by arbitrary Tanner graphs. Section 4.1 is a short proof that the checks commute, and is worth working through with the Kronecker-product form of H_X and H_Z next to it.",
+    "The notation to know is standard coding theory: [n, k, d] for a classical code, ker H for the code defined by a check matrix H, and the transpose code ker Hᵀ, whose dimension kᵀ and distance dᵀ appear throughout Sections 4 and 5. A transpose code that contains only the zero vector is assigned infinite distance, which is why full-rank inputs give the clean formula of Theorem 1.",
+    "Sections 4.3 and 4.4 on hypergraphs and product codes can be skimmed on a first pass. The distance proof in Section 5 is the technical core: Lemma 16 gives the lower bound and Lemma 17 the matching upper bound. Breuckmann and Eberhardt’s 2021 review restates it in chain-complex language.",
+  ],
+  faq: [
+    { q: "What is a hypergraph product code?", a: "A quantum CSS code built from two classical codes. With check matrices H₁ and H₂, it places qubits on (bit, bit) and (check, check) pairs and defines H_X = [H₁ ⊗ I, I ⊗ H₂ᵀ] and H_Z = [I ⊗ H₂, H₁ᵀ ⊗ I]. These always commute, so any pair of classical codes gives a valid quantum code." },
+    { q: "Why is it called a hypergraph product?", a: "The paper shows that the construction is naturally a product of hypergraphs rather than ordinary graphs, because the dual of the graph product of two Tanner graphs is a hypergraph. The 2009 conference version described it in those terms." },
+    { q: "Is the toric code a hypergraph product code?", a: "Yes. The paper’s Section 3 shows that the product of two length-m cycle codes is the toric code with 2m² qubits, 2 logical qubits and distance m. For m = 3 that is the [[18, 2, 3]] code, which this page rebuilt in Python." },
+    { q: "Why is the distance only √n?", a: "The number of qubits grows like the square of the classical length n, while the quantum distance equals the classical distance, which is at most proportional to n. So the distance is proportional to the square root of the number of qubits." },
+    { q: "Are hypergraph product codes good quantum LDPC codes?", a: "No. They have constant rate but distance about √n, while asymptotically good codes need distance proportional to n. Panteleev and Kalachev’s 2021 lifted product codes were the first family proved to be good." },
+    { q: "How are hypergraph product codes decoded?", a: "The paper gives no decoder. Leverrier, Tillich and Zémor’s 2015 small-set-flip decoder works for products of classical expander codes, and belief propagation with ordered-statistics post-processing (BP+OSD) is the common numerical choice, as in Roffe and co-authors’ 2020 study." },
+    { q: "Have hypergraph product codes been run on hardware?", a: "In their simplest form, yes: the toric code is a hypergraph product, and IonQ reported a 2026 trapped-ion experiment with the [[18, 2, 3]] toric code. Constant-rate members built from expander-like classical codes had not been reported in hardware in the sources this page checked." },
+  ],
+  relatedAlgorithms: ["quantum-error-correction-codes", "quantum-belief-propagation", "surface-code-decoding"],
+  relatedHardware: [],
+  relatedTerms: ["qldpc-code", "css-code", "toric-code", "code-distance", "stabilizer-code"],
+  relatedIndustries: [],
+  lessonLinks: [
+    { slug: "qldpc-codes", title: "qLDPC Codes" },
+    { slug: "the-surface-code", title: "The Surface Code" },
+    { slug: "the-stabilizer-formalism", title: "The Stabilizer Formalism" },
+    { slug: "magic-states-and-decoders", title: "Magic States and Decoders" },
+  ],
+  relatedPapers: [
+    "panteleev-kalachev-good-qldpc-codes-2022",
+    "gottesman-constant-overhead-fault-tolerance-2014",
+    "breuckmann-eberhardt-qldpc-review-2021",
+    "dennis-topological-quantum-memory-2002",
+    "calderbank-shor-good-codes-exist-1996",
+  ],
+};
