@@ -1,0 +1,78 @@
+import type { ResearchLong } from "../researchTypes";
+
+export const zhaoSurfaceCodeZuchongzhi2022Long: ResearchLong = {
+  background: [
+    "A surface code stores one logical qubit in a square patch of physical qubits. Data qubits hold the information; measure qubits (ancillas) sit between them and repeatedly check the parity of their neighbours, either the X parity or the Z parity. A single fault flips one or two of these checks, and a classical decoder looks at the pattern of flips over time and guesses which correction to apply. The code distance d is the smallest number of physical errors that can change the logical state without being noticed. At d = 3 the code can correct any one error, which makes it the smallest surface code that corrects rather than only detects.",
+    "By late 2021 several pieces existed on superconducting hardware, but not the whole thing. Earlier experiments had repeated one-dimensional repetition codes, which protect against only one kind of error; this site’s summaries of Kelly and colleagues (2015) and Chen and colleagues (2021) cover them. In February 2021 the Delft group of Leonardo DiCarlo (Marques and colleagues) posted a distance-2 surface code that detects errors through repeated cycles and supports logical operations, but cannot correct them. What was missing was a two-dimensional code that corrects both X and Z errors and runs for several cycles in a row, with the decoder working on the full space-time record of checks.",
+    "Fowler, Mariantoni, Martinis and Cleland had written a long 2012 guide to the surface code in Physical Review A, including estimates of the size and speed of a surface-code computer. The distance-3 rotated layout needs 9 data qubits and 8 measure qubits, 17 in all. The practical obstacles were gate and readout errors near the 1% level, slow readout compared with gates, leakage out of the qubit subspace, and the need to keep the cycle short compared with coherence times.",
+    "The USTC group of Jian-Wei Pan and Xiaobo Zhu had built the Zuchongzhi processors for random-circuit sampling. Zhu and colleagues described Zuchongzhi 2.1 in a September 2021 preprint as a 66-qubit two-dimensional array with tunable couplers, used for sampling on up to 60 qubits with an average readout fidelity of 97.74%. This paper reused that chip for a different purpose: a 17-qubit corner of it was configured as a distance-3 surface code. ETH Zurich (Krinner and colleagues) posted a similar 17-qubit experiment on 7 December 2021; the USTC preprint followed on 27 December and cites the ETH work in a note added as independent.",
+  ],
+  whatTheyDid: [
+    "The team picked 17 qubits and 24 couplers of the 66-qubit chip, according to the supplement. Nine were data qubits D1 to D9, four were Z-type measure qubits and four were X-type. Before the code experiments they calibrated the subsystem and reported average errors of 0.098% for 25 ns single-qubit gates, 1.035% for 32 ns CZ gates and 4.752% for a 1.5 μs readout. As a whole-system check they ran random circuits on the same qubits and got a cross-entropy fidelity of 0.021, against 0.028 predicted from the individual gate errors.",
+    "One surface-code cycle had nine time steps: single-qubit layers, four layers of CZ gates that entangle each measure qubit with its data neighbours, and then measurement of the 8 measure qubits. Each measurement was followed by a 2.4 μs idle, so the measurement step took 3.9 μs, and dynamical decoupling pulses (six Y gates in the configuration the supplement calls optimal) were applied to the data qubits to limit dephasing while they waited. The authors give the cycle time as 5 single-qubit steps plus 4 CZ steps plus the measurement step, 4.153 μs.",
+    "The circuit had no reset of the measure qubits between cycles. Instead each measure-qubit result was XOR-ed with the result from the previous cycle, which recovers the stabilizer value; the paper says this classical step plays the role of the missing reset. A detection event is recorded when a stabilizer value changes from one cycle to the next. At the end, all data qubits were measured in the basis of the prepared state, and the stabilizer values computed from those data results were compared with the last measured round.",
+    "They prepared two logical states, |0_L⟩ for the Z basis and |−_L⟩ for the X basis, using one cycle of the code (the supplement describes a gate-based preparation with similar results). The cycle was repeated up to 11 times, with 480,000 shots per experiment set. Decoding used minimum-weight perfect matching, applied after the experiment rather than in real time. To compare with and without correction, they fitted the logical fidelity after k cycles to F = ½(1 + (1 − 2ε_L)^(k − k₀)), where ε_L is the logical error per cycle.",
+    "They also tried four post-selection schemes, which throw away runs flagged by data-qubit results, by ancilla results, by either, or by none, and compared them with a bound based on physical T1. Post-selection is not error correction; it shows how good the surviving runs are, at the price of a retained fraction that shrinks with every cycle.",
+  ],
+  results: [
+    "The average detection-event fraction was about 37% per check per cycle, which the authors attribute mainly to the long measurement step. The first and last rounds showed fewer detections than the middle rounds, which the paper ties to how those rounds are formed: the first has no earlier value to compare with, and the last measurement skips the 2.4 μs idle.",
+    "Figure 4 plots the correlation matrix of detection events for both logical states, with negative values set to zero. A matrix of this kind estimates how often a pair of detection events is caused by one fault, which is the information a matching decoder weighs; the paper uses it to display correlations and does not spell out how its decoder weights were set.",
+    "The headline result: applying the matching corrections reduced the fitted logical error by 19% for |0_L⟩ and 21% for |−_L⟩, rounded to about 20% in the introduction. The exact ε_L values are printed only as labels inside Figure 5. A 2025 review in National Science Review (Jiang and colleagues) tabulates the USTC result as a logical error of about 3% per cycle.",
+    "With the strictest post-selection, discarding any run with a detection in data or ancilla results, the |0_L⟩ lifetime was 64.4 μs, longer than the 35.9 μs T1 of the best physical qubit on the patch. Using the paper’s own conversion T_L = τ/(2ε_L) with τ = 4.153 μs, 64.4 μs corresponds to about 3.2% per cycle, computed for this page. Because those runs were selected after the fact, this does not show a logical qubit beating its parts.",
+    "The authors are direct about the bottom line: the logical error rate was still higher than the physical error rate. The experiment showed that decoding the check record helps; it did not show protection good enough to beat an unencoded qubit, and with one distance it could not test whether larger codes would do better.",
+  ],
+  limitations: [
+    "Only one code size was run. The signature of working below threshold is that the logical error falls as d grows, and that needs at least two distances on the same device. Google Quantum AI made that comparison in 2022, finding 3.028% per cycle at d = 3 and 2.914% at d = 5.",
+    "The correction was applied in post-processing. A real fault-tolerant machine has to decode as fast as cycles arrive and feed results into later gates; the paper lists real-time feedback from digital electronics as something still to build.",
+    "The 3.9 μs measurement step took about 94% of each 4.153 μs cycle, computed for this page. Idle time on data qubits is where T1 and dephasing errors accumulate, and the authors name the long measurement as the likely cause of the high detection rate. ETH’s cycle was 1.1 μs.",
+    "Without ancilla reset, an error that changes a measure qubit’s state carries over into the next cycle, and a readout error leaves a different footprint in the detection record than it would with reset. The XOR step fixes the stabilizer values but not the extra time correlations; the deep section below traces this case by case.",
+    "Leakage is described only as low, with no number. The paper shows memory only: no logical gates, no lattice surgery, no second logical qubit. And as a team result reported in one paper, its figures depend on the authors’ calibration and fitting choices, which the text does not fully spell out for the decoder weights.",
+  ],
+  legacy: [
+    "The paper is usually cited as one of two near-simultaneous distance-3 surface-code memories on superconducting chips in 2022, with ETH Zurich’s Nature paper. The Physics Viewpoint by Luigi Frunzio and Shraddha Singh of Yale, dated 11 July 2022, discussed both together and stressed that neither reached break-even or fault tolerance.",
+    "In July 2022 Google Quantum AI posted its distance-3 versus distance-5 comparison, in which the larger code did slightly better (2.914% against 3.028% per cycle). In August 2024 the same group reported a distance-7 code on a newer chip with 0.143% error per cycle, an error-suppression factor Λ = 2.14 per distance step and a lifetime 2.4 times its best physical qubit, using real-time decoding at distance 5.",
+    "USTC continued along the same line. Quantum Computing Report summarised a December 2025 Physical Review Letters paper in which a 107-qubit Zuchongzhi 3.2 processor ran a distance-7 surface code with Λ = 1.40(6), helped by an all-microwave leakage-suppression scheme with fast ancilla reset; a July 2026 preprint by Lin and colleagues from the same group reported distance-3 logical operations, including lattice surgery and a logical CNOT, on a 107-qubit processor with neural-network decoding and no post-selection.",
+    "Seen from 2026, the 2022 paper marks the point where USTC moved from sampling demonstrations to error correction. Two of its weak spots, the missing reset and the slow readout, are exactly what the later work changed: the 2025 result added fast unconditional reset and a 300 ns readout window.",
+  ],
+  keyNumbers: [
+    { label: "Qubits used", value: "17 of 66 (9 data, 4 Z-type and 4 X-type measure qubits), 24 couplers; authors’ supplement" },
+    { label: "Code", value: "Rotated surface code, distance 3, one logical qubit" },
+    { label: "Physical errors (authors’ averages)", value: "0.098% single-qubit gate, 1.035% CZ, 4.752% readout" },
+    { label: "Cycle time", value: "4.153 μs, of which 3.9 μs measurement plus idle (authors)" },
+    { label: "Rounds and shots", value: "Up to 11 cycles run, 480,000 shots per set; fidelity analysis to round 5" },
+    { label: "Detection-event fraction", value: "About 37% on average (authors)" },
+    { label: "Effect of correction", value: "Logical error reduced by 19% (|0_L⟩) and 21% (|−_L⟩) versus no correction (authors)" },
+    { label: "Post-selected lifetime", value: "64.4 μs for |0_L⟩ versus 35.9 μs best physical T1 (authors); about 3.2% per cycle by T_L = τ/(2ε_L), computed for this page" },
+    { label: "System check", value: "Random-circuit XEB fidelity 0.021 measured, 0.028 predicted (authors)" },
+  ],
+  howToRead: [
+    "Start with Figure 1, which shows the 17-qubit layout and one cycle of the circuit, then read the paragraph on how stabilizer values are formed without reset. Figure 5 holds the main result; its lower panels compare corrected and uncorrected logical fidelity, and its upper panels the post-selection schemes. The Supplement’s Sections I and V give the device tables and the dynamical-decoupling choice.",
+    "The notation is standard: |0_L⟩ and |−_L⟩ are logical states, ε_L is the fitted logical error per cycle, and T_L = τ/(2ε_L) converts it to a lifetime. A detection event is a change in a stabilizer value between consecutive rounds. Knowing how minimum-weight perfect matching pairs detection events helps; this site’s Surface Code lesson and its surface-code decoding page cover it.",
+    "Read it next to Krinner and colleagues’ ETH paper, which used a 1.1 μs cycle, preserved four cardinal logical states and rejected runs with detected leakage, and then Google Quantum AI’s 2022 distance-5 paper, to see which choices mattered.",
+  ],
+  faq: [
+    { q: "What did the Zuchongzhi surface code experiment actually show?", a: "That a 17-qubit distance-3 surface code could run several cycles in a row on Zuchongzhi 2.1, and that decoding the check results with matching reduced the logical error by about 20% compared with ignoring them. It did not beat a single physical qubit." },
+    { q: "Was this the first surface code error correction experiment?", a: "The authors present it as the first demonstration of repeated surface-code error correction, but ETH Zurich posted a comparable distance-3 experiment on 7 December 2021, twenty days before this preprint, and the USTC paper acknowledges it as independent work. The 2022 Physics Viewpoint and a 2025 review list the two side by side." },
+    { q: "Did the logical qubit last longer than a physical qubit?", a: "Only after post-selection. Keeping runs with no detected error gave 64.4 μs against 35.9 μs for the best physical qubit, but that discards data. Without post-selection the authors say the logical error rate was still above the physical one." },
+    { q: "Why was the detection rate as high as 37%?", a: "The authors point to the long 3.9 μs measurement step, during which data qubits idle and decay. A rough calculation on this page shows that readout errors alone would explain only about 9% of detections." },
+    { q: "Why did they not reset the measure qubits?", a: "The paper says reset was missing from their circuit and uses a classical XOR of consecutive measurement results instead. That recovers stabilizer values, but errors on the measure qubit then carry into the next cycle." },
+    { q: "How does it compare with Google’s 2024 distance-7 result?", a: "Google’s 2024 distance-7 code had 0.143% error per cycle and beat its best physical qubit by a factor of 2.4. The 2022 USTC code was distance 3 with a logical error of a few percent per cycle, so the gap is more than a factor of 20." },
+    { q: "Did USTC follow up?", a: "Yes. A December 2025 Physical Review Letters paper reported a distance-7 code on the 107-qubit Zuchongzhi 3.2 with error-suppression factor 1.40, and a July 2026 preprint reported distance-3 logical operations including a logical CNOT." },
+  ],
+  relatedAlgorithms: ["surface-code-decoding", "quantum-error-correction-codes"],
+  relatedHardware: ["google-sycamore", "google-willow"],
+  relatedTerms: ["surface-code", "code-distance", "logical-error-rate", "syndrome-measurement", "leakage-error"],
+  relatedIndustries: [],
+  lessonLinks: [
+    { slug: "the-surface-code", title: "The Surface Code" },
+    { slug: "magic-states-and-decoders", title: "Magic States and Decoders" },
+    { slug: "path-to-fault-tolerance", title: "The Path to Fault Tolerance" },
+  ],
+  relatedPapers: [
+    "krinner-repeated-qec-distance-three-2022",
+    "google-suppressing-errors-surface-code-2023",
+    "google-below-threshold-2024",
+    "fowler-surface-codes-2012",
+    "kelly-repetitive-error-detection-2015",
+  ],
+};

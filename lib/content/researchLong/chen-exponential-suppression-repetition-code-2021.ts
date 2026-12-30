@@ -1,0 +1,76 @@
+import type { ResearchLong } from "../researchTypes";
+
+export const chenExponentialSuppressionRepetitionCode2021Long: ResearchLong = {
+  background: [
+    "The promise of quantum error correction is a scaling law. If every physical operation fails with a probability below some threshold, then adding qubits to a code should make the encoded, or logical, qubit fail exponentially less often. Theory had said this since the late 1990s. By 2020 experiments had shown error detection and small codes, but no group had shown the exponential law itself over many rounds of repeated checks on real hardware, where errors can be correlated, drift over time or leak out of the qubit’s two working levels.",
+    "Google’s earlier attempt was the 2015 nine-qubit experiment led by Julian Kelly. Its arXiv abstract reports that a linear chain of five qubits cut the failure rate for preserving a classical bit by a factor of 2.7 relative to a single physical qubit after eight cycles, and nine qubits by a factor of 8.5. That was a promising sign but too short a chain, and too few rounds, to measure how the error fell with size. In 2020 Christian Kraglund Andersen, Andreas Wallraff and colleagues reported in Nature Physics repeated error detection in the smallest surface code, four data qubits and three ancillas, which can flag any single error but cannot correct it.",
+    "The 2021 paper set out to measure the scaling law directly. The quantity it reports is the suppression factor Λ, defined in its supplement as the ratio of the logical error per round at distance d to the logical error per round at distance d + 2. If Λ is larger than 1 and stays constant, the logical error falls exponentially with distance. A larger Λ means fewer qubits are needed for a given target, which is why the paper treats Λ, not any single error rate, as the figure of merit.",
+    "The code it used is the repetition code, the simplest code there is: one logical bit is copied onto a line of data qubits, and measure qubits between them check whether neighbours agree. It protects against one kind of error only. Run with ZZ checks it catches bit flips; run with XX checks, by adding Hadamard gates, it catches phase flips. Because both versions are also the one-dimensional building blocks of the surface code, measuring Λ for them is a test of the hardware’s readiness for the surface code, not a full logical qubit.",
+  ],
+  whatTheyDid: [
+    "The device was a Sycamore processor with 54 transmon qubits, each tunably coupled to four neighbours. The authors used at most 21 qubits, picked as a one-dimensional chain inside the two-dimensional grid: 11 data qubits alternating with 10 measure qubits. The supplement gives the distance as one more than the number of measure qubits, so the 21-qubit chain is a distance-11 code. Smaller codes of 5, 9, 13 and 17 qubits were not run separately. They were cut out of the same 21-qubit data as shorter segments of the chain, which is called subsampling.",
+    "In each round of the phase-flip code, Hadamard and CZ gates copy the X parity of each pair of neighbouring data qubits onto the measure qubit between them, which is then measured and reset. Up to 10 CZ gates run in parallel. The paper gives a CZ gate time of 26 ns, a measure-and-reset window of 880 ns and a reset that returns the qubit to its ground state within 280 ns. During that long window, the idle data qubits receive dynamical decoupling pulses to slow their dephasing. Each experiment ran from 1 to 50 rounds, then read out all the data qubits.",
+    "The reset is not a small detail. It is the multi-level reset described in a companion paper by Matt McEwen and colleagues, posted the same day, which sweeps the qubit past its readout resonator so that population in the second and third excited states is also returned to the ground state. Leakage into those states makes errors that last many rounds and spread between qubits, which breaks the assumption of independent errors that the scaling law needs.",
+    "From the raw measurements the authors build detection events: a measure qubit’s outcome in one round XORed with its outcome in the round before. With no errors, nothing fires. A data-qubit error lights two neighbouring detectors in the same round; a measurement error lights one detector in two consecutive rounds. A minimum-weight perfect matching decoder pairs up the fired detectors, and the resulting correction is applied to the final data readout in post-processing, not in real time.",
+    "Two further analyses support the headline. The first estimates, for every pair of detection events, the probability p_ij that one physical error triggered both, using only the averages and pair correlations of the events. The second is an error budget: the authors simulate the circuits with a Pauli error model built from measured component error rates and express 1/Λ as a weighted sum of those rates, to see which operations cost the most. They also ran a distance-2 surface code on seven qubits, with one weight-4 X check and two weight-2 Z checks.",
+  ],
+  results: [
+    "Google reports Λ = 3.18 ± 0.08 for the phase-flip code and Λ = 2.99 ± 0.09 for the bit-flip code. The logical error per round fell from 8.7 × 10⁻³ for the 5-qubit code to 6.7 × 10⁻⁵ for the 21-qubit code, the more than hundredfold drop in the abstract. The fit form in the main text is a constant divided by Λ raised to the power (d + 1)/2. The authors fitted only experiments with more than 10 rounds, because the first and last rounds behave differently from the bulk.",
+    "The detection-event fraction, the share of detectors that fire in a round, stayed near 11% for the phase-flip code and 12% for the bit-flip code through all 50 rounds. The paper credits the per-round reset: without it, leaked population would build up and the fraction would creep upward. The correlation matrix showed that spacelike and timelike pairs, the ones expected from ordinary errors, sat near 3 × 10⁻², while unexpected correlations from crosstalk and leakage were about 3 × 10⁻³, an order of magnitude smaller.",
+    "The circuit simulations, which leave out leakage, crosstalk and drift, gave Λ ≈ 3.34 for the bit-flip code and Λ ≈ 3.78 for the phase-flip code. The error budget put the largest share of 1/Λ on the data qubits idling under dynamical decoupling during measurement and reset (58% for the bit-flip code, 54% for phase-flip), then CZ gates (25% and 29%) and measurement (10% and 11%). The model accounted for about 85% of the observed 1/Λ, leaving about 15% labelled as unexplained.",
+    "For the distance-2 surface code, about 27% of runs showed a detection and were discarded in each round. Among the runs kept, the logical error per round was 0.0016 ± 0.0001 in the X basis and 0.0027 ± 0.0001 in the Z basis. The supplement compares this with the 2020 experiment of Andersen and colleagues, which discarded about 60% of runs per round and had a logical error near 0.03.",
+  ],
+  limitations: [
+    "A repetition code corrects only one type of error. The phase-flip code is blind to bit flips and the bit-flip code is blind to phase flips, so neither is a protected quantum memory. The title’s “bit or phase” is exact: not both at once. A real logical qubit needs a code such as the surface code, which this paper ran only at distance 2, where it can detect but not correct.",
+    "The roughly 0.5% of data hit by high-energy events was removed. The supplement says Λ is unchanged within fit uncertainty when that data is kept, but the events themselves are not handled. A separate Google paper by McEwen and colleagues measured about one such impact every 10 seconds on a 26-qubit Sycamore chip, each one raising errors across the whole chip for tens of milliseconds, and called them an existential challenge for error correction at scale.",
+    "Decoding was done afterwards on stored data, not during the experiment. The paper did not show logical gates, only a memory, and its Λ near 3 is far from the Λ ≈ 10 that its own outlook says a practical machine would want. The authors also note that their projections did not yet predict a distance-5 surface code beating distance 3 on this hardware.",
+    "The error model is a Pauli approximation. Measured Λ came out below simulated Λ, and the supplement attributes most of the gap to leakage and crosstalk that the simulation omits. The budget is a linearisation around the operating point, so its percentages are a guide to priorities rather than exact accounting.",
+  ],
+  legacy: [
+    "The paper’s methods became the template for Google’s later work. The 2023 Nature paper on scaling a surface code from distance 3 to 5 reported 2.914% ± 0.016% logical error per cycle at distance 5 against 3.028% ± 0.023% for the distance-3 average, and also ran a distance-25 repetition code whose error per round reached a floor of 1.7 × 10⁻⁶, set by a single high-energy event; excluding it gave 1.6 × 10⁻⁷.",
+    "In 2024 Google Quantum AI reported a distance-7 surface code on 101 qubits with 0.143% ± 0.003% error per cycle, Λ = 2.14 ± 0.02, and a logical memory that outlived its best physical qubit by a factor of 2.4 ± 0.3. The same paper ran repetition codes up to distance 29 on a 72-qubit processor with Λ = 8.4 ± 0.1 and found an apparent floor near 10⁻¹⁰ per cycle from rare correlated bursts, about once an hour. It attributes the removal of the earlier high-energy floor to gap-engineered Josephson junctions.",
+    "The analysis tools have travelled further than the numbers. Detection events, p_ij matrices, error budgets for 1/Λ and the habit of subsampling small codes from a large one appear throughout later experiments. A 2025 survey of experimental progress by François-Marie Le Régent groups this paper with the early repetition-code demonstrations that served as test beds for the surface code.",
+  ],
+  keyNumbers: [
+    { label: "Suppression factor Λ (Google’s reported values)", value: "3.18 ± 0.08 phase-flip code; 2.99 ± 0.09 bit-flip code" },
+    { label: "Logical error per round", value: "8.7 × 10⁻³ at 5 qubits (d = 3); 6.7 × 10⁻⁵ at 21 qubits (d = 11)" },
+    { label: "Code sizes and rounds", value: "5, 9, 13, 17 and 21 qubits (d = 3 to 11), 1 to 50 rounds" },
+    { label: "Device", value: "Sycamore, 54 transmons; at most 21 used; typical T1 15 µs, T2 19 µs" },
+    { label: "CZ error (median)", value: "0.62% Pauli error, 0.50% average error" },
+    { label: "Detection-event fraction", value: "About 11% (phase-flip) and 12% (bit-flip) per round, steady over 50 rounds" },
+    { label: "Data removed for high-energy events", value: "About 0.5% of all data" },
+    { label: "Distance-2 surface code", value: "About 27% of runs discarded per round; 0.0016 (X) and 0.0027 (Z) logical error per round after post-selection" },
+    { label: "Simulated Λ (no leakage or crosstalk)", value: "About 3.34 bit-flip, 3.78 phase-flip" },
+    { label: "Implied round length", value: "About 0.96 µs, computed for this page from 880 ns being 92% of the stabilizer duration as stated in the supplement" },
+  ],
+  howToRead: [
+    "Start with Figure 1 for the layout and the definition of a detection event, then go straight to Figure 3, which shows logical error against rounds for each code size and the fitted Λ. Figure 2, the correlation matrix, is the evidence that errors are local; read its caption slowly, because the upper and lower triangles use different colour scales.",
+    "The notation is light. d is the code distance, L or ε_L the logical error per round, Λ the ratio between successive odd distances, x a detection event and p_ij the pair probability. Knowing the difference between spacelike edges (two detectors in the same round, from a data error) and timelike edges (one detector in two rounds, from a measurement error) makes the supplement readable.",
+    "The supplement holds most of the substance: the subsampling method, the boundary effects that justify fitting only rounds above 10, the p_ij estimator, the error budget tables and the distance-2 surface code. Read the companion leakage paper alongside it, since the reset it describes is why the detection fraction stays flat.",
+  ],
+  faq: [
+    { q: "What does Λ = 3 actually mean?", a: "Each time the code distance grows by two, which here means adding two data qubits and two measure qubits, the logical error per round is divided by about 3. Four such steps took the reported error from 8.7 × 10⁻³ to 6.7 × 10⁻⁵." },
+    { q: "Is this a working logical qubit?", a: "No. A repetition code protects a stored bit against either bit flips or phase flips, chosen in advance, but not both. It is a test of whether the hardware obeys the scaling law, not a protected quantum memory." },
+    { q: "Why is it called exponential suppression?", a: "Because the logical error falls by a constant factor for each fixed increase in size, so it shrinks exponentially in the distance. A polynomial improvement would shrink more slowly as the code grew." },
+    { q: "Did the paper show the surface code works below threshold?", a: "No. It ran only a distance-2 surface code, which detects errors and throws away flagged runs. Google reported a distance-5 surface code beating distance 3 in 2023, and clear below-threshold scaling to distance 7 in 2024." },
+    { q: "Why were the 5- to 17-qubit codes not run separately?", a: "They were cut out of the 21-qubit data as shorter stretches of the same chain. This saves time and compares codes under the same conditions, though it means the small codes share qubits with the large one." },
+    { q: "What was removed from the data?", a: "Stretches affected by high-energy events, which Google’s separate study links to impacts that raise errors across the whole chip for tens of milliseconds. The paper says about 0.5% of data was affected and that Λ is unchanged within uncertainty if it is kept." },
+    { q: "Why did the reset matter so much?", a: "Transmons can leak into higher energy levels and stay there for several rounds, causing correlated errors. The multi-level reset returns measure qubits to the ground state each round; the companion paper reports Λ rising from 1.98 to 2.80 in a bit-flip code once it was used." },
+  ],
+  relatedAlgorithms: ["quantum-error-correction-codes", "surface-code-decoding"],
+  relatedHardware: ["google-sycamore", "google-willow"],
+  relatedTerms: ["repetition-code", "minimum-weight-perfect-matching", "leakage-error", "correlated-errors", "code-distance"],
+  relatedIndustries: [],
+  lessonLinks: [
+    { slug: "repetition-code-and-steane-code", title: "The Repetition Code and the Steane Code" },
+    { slug: "path-to-fault-tolerance", title: "The Path to Fault Tolerance" },
+    { slug: "the-surface-code", title: "The Surface Code" },
+  ],
+  relatedPapers: [
+    "kelly-repetitive-error-detection-2015",
+    "google-suppressing-errors-surface-code-2023",
+    "google-below-threshold-2024",
+    "krinner-repeated-qec-distance-three-2022",
+    "terhal-qec-for-quantum-memories-2015",
+  ],
+};
