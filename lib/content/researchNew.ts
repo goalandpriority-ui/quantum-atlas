@@ -59,6 +59,16 @@ import { farhiNevenQuantumNeuralNetworks2018 } from "./researchNew/farhi-neven-q
 import { congChoiLukinQuantumConvolutionalNetworks2019 } from "./researchNew/cong-choi-lukin-quantum-convolutional-networks-2019";
 import { liuArunachalamTemmeRigorousSpeedup2021 } from "./researchNew/liu-arunachalam-temme-rigorous-speedup-2021";
 import { huangQuantumAdvantageLearningExperiments2022 } from "./researchNew/huang-quantum-advantage-learning-experiments-2022";
+import { bremnerJozsaShepherdIqp2011 } from "./researchNew/bremner-jozsa-shepherd-iqp-2011";
+import { aaronsonChenFoundationsOfSupremacy2017 } from "./researchNew/aaronson-chen-foundations-of-supremacy-2017";
+import { harrowMontanaroQuantumComputationalSupremacy2017 } from "./researchNew/harrow-montanaro-quantum-computational-supremacy-2017";
+import { hamiltonGaussianBosonSampling2017 } from "./researchNew/hamilton-gaussian-boson-sampling-2017";
+import { bravyiGossetKoenigShallowCircuits2018 } from "./researchNew/bravyi-gosset-koenig-shallow-circuits-2018";
+import { brakerskiCryptographicTestOfQuantumness2018 } from "./researchNew/brakerski-cryptographic-test-of-quantumness-2018";
+import { yamakawaZhandryVerifiableAdvantage2022 } from "./researchNew/yamakawa-zhandry-verifiable-advantage-2022";
+import { wuZuchongzhiStrongAdvantage2021 } from "./researchNew/wu-zuchongzhi-strong-advantage-2021";
+import { panChenZhangSolvingSycamoreSampling2022 } from "./researchNew/pan-chen-zhang-solving-sycamore-sampling-2022";
+import { morvanPhaseTransitionsRandomCircuitSampling2024 } from "./researchNew/morvan-phase-transitions-random-circuit-sampling-2024";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -122,5 +132,15 @@ export const newResearchPapers: ResearchPaper[] = [
   congChoiLukinQuantumConvolutionalNetworks2019,
   liuArunachalamTemmeRigorousSpeedup2021,
   huangQuantumAdvantageLearningExperiments2022,
+  bremnerJozsaShepherdIqp2011,
+  aaronsonChenFoundationsOfSupremacy2017,
+  harrowMontanaroQuantumComputationalSupremacy2017,
+  hamiltonGaussianBosonSampling2017,
+  bravyiGossetKoenigShallowCircuits2018,
+  brakerskiCryptographicTestOfQuantumness2018,
+  yamakawaZhandryVerifiableAdvantage2022,
+  wuZuchongzhiStrongAdvantage2021,
+  panChenZhangSolvingSycamoreSampling2022,
+  morvanPhaseTransitionsRandomCircuitSampling2024,
   // REGISTER-LIST
 ];
