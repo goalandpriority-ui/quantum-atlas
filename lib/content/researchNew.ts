@@ -39,6 +39,16 @@ import { vonBurgQuantumCatalysis2021 } from "./researchNew/von-burg-quantum-cata
 import { mcardleQuantumComputationalChemistry2020 } from "./researchNew/mcardle-quantum-computational-chemistry-2020";
 import { caoQuantumChemistryAgeOfQuantumComputing2019 } from "./researchNew/cao-quantum-chemistry-age-of-quantum-computing-2019";
 import { leeEvidenceExponentialAdvantageChemistry2023 } from "./researchNew/lee-evidence-exponential-advantage-chemistry-2023";
+import { mccleanTheoryVariationalHybridAlgorithms2016 } from "./researchNew/mcclean-theory-variational-hybrid-algorithms-2016";
+import { cerezoVariationalQuantumAlgorithms2021 } from "./researchNew/cerezo-variational-quantum-algorithms-2021";
+import { bhartiNisqAlgorithmsReview2022 } from "./researchNew/bharti-nisq-algorithms-review-2022";
+import { liBenjaminVariationalSimulator2017 } from "./researchNew/li-benjamin-variational-simulator-2017";
+import { kandalaErrorMitigationExtendsReach2019 } from "./researchNew/kandala-error-mitigation-extends-reach-2019";
+import { endoBenjaminLiPracticalErrorMitigation2018 } from "./researchNew/endo-benjamin-li-practical-error-mitigation-2018";
+import { cerezoCostFunctionBarrenPlateaus2021 } from "./researchNew/cerezo-cost-function-barren-plateaus-2021";
+import { wangNoiseInducedBarrenPlateaus2021 } from "./researchNew/wang-noise-induced-barren-plateaus-2021";
+import { harriganQaoaNonPlanarGraphs2021 } from "./researchNew/harrigan-qaoa-non-planar-graphs-2021";
+import { zhouQaoaPerformanceMechanism2020 } from "./researchNew/zhou-qaoa-performance-mechanism-2020";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -82,5 +92,15 @@ export const newResearchPapers: ResearchPaper[] = [
   mcardleQuantumComputationalChemistry2020,
   caoQuantumChemistryAgeOfQuantumComputing2019,
   leeEvidenceExponentialAdvantageChemistry2023,
+  mccleanTheoryVariationalHybridAlgorithms2016,
+  cerezoVariationalQuantumAlgorithms2021,
+  bhartiNisqAlgorithmsReview2022,
+  liBenjaminVariationalSimulator2017,
+  kandalaErrorMitigationExtendsReach2019,
+  endoBenjaminLiPracticalErrorMitigation2018,
+  cerezoCostFunctionBarrenPlateaus2021,
+  wangNoiseInducedBarrenPlateaus2021,
+  harriganQaoaNonPlanarGraphs2021,
+  zhouQaoaPerformanceMechanism2020,
   // REGISTER-LIST
 ];
