@@ -120,6 +120,26 @@ import { liuArunachalamTemmeRigorousSpeedup2021Long } from "./researchLong/liu-a
 import { liuArunachalamTemmeRigorousSpeedup2021Deep } from "./deepResearch/liu-arunachalam-temme-rigorous-speedup-2021";
 import { huangQuantumAdvantageLearningExperiments2022Long } from "./researchLong/huang-quantum-advantage-learning-experiments-2022";
 import { huangQuantumAdvantageLearningExperiments2022Deep } from "./deepResearch/huang-quantum-advantage-learning-experiments-2022";
+import { bremnerJozsaShepherdIqp2011Long } from "./researchLong/bremner-jozsa-shepherd-iqp-2011";
+import { bremnerJozsaShepherdIqp2011Deep } from "./deepResearch/bremner-jozsa-shepherd-iqp-2011";
+import { aaronsonChenFoundationsOfSupremacy2017Long } from "./researchLong/aaronson-chen-foundations-of-supremacy-2017";
+import { aaronsonChenFoundationsOfSupremacy2017Deep } from "./deepResearch/aaronson-chen-foundations-of-supremacy-2017";
+import { harrowMontanaroQuantumComputationalSupremacy2017Long } from "./researchLong/harrow-montanaro-quantum-computational-supremacy-2017";
+import { harrowMontanaroQuantumComputationalSupremacy2017Deep } from "./deepResearch/harrow-montanaro-quantum-computational-supremacy-2017";
+import { hamiltonGaussianBosonSampling2017Long } from "./researchLong/hamilton-gaussian-boson-sampling-2017";
+import { hamiltonGaussianBosonSampling2017Deep } from "./deepResearch/hamilton-gaussian-boson-sampling-2017";
+import { bravyiGossetKoenigShallowCircuits2018Long } from "./researchLong/bravyi-gosset-koenig-shallow-circuits-2018";
+import { bravyiGossetKoenigShallowCircuits2018Deep } from "./deepResearch/bravyi-gosset-koenig-shallow-circuits-2018";
+import { brakerskiCryptographicTestOfQuantumness2018Long } from "./researchLong/brakerski-cryptographic-test-of-quantumness-2018";
+import { brakerskiCryptographicTestOfQuantumness2018Deep } from "./deepResearch/brakerski-cryptographic-test-of-quantumness-2018";
+import { yamakawaZhandryVerifiableAdvantage2022Long } from "./researchLong/yamakawa-zhandry-verifiable-advantage-2022";
+import { yamakawaZhandryVerifiableAdvantage2022Deep } from "./deepResearch/yamakawa-zhandry-verifiable-advantage-2022";
+import { wuZuchongzhiStrongAdvantage2021Long } from "./researchLong/wu-zuchongzhi-strong-advantage-2021";
+import { wuZuchongzhiStrongAdvantage2021Deep } from "./deepResearch/wu-zuchongzhi-strong-advantage-2021";
+import { panChenZhangSolvingSycamoreSampling2022Long } from "./researchLong/pan-chen-zhang-solving-sycamore-sampling-2022";
+import { panChenZhangSolvingSycamoreSampling2022Deep } from "./deepResearch/pan-chen-zhang-solving-sycamore-sampling-2022";
+import { morvanPhaseTransitionsRandomCircuitSampling2024Long } from "./researchLong/morvan-phase-transitions-random-circuit-sampling-2024";
+import { morvanPhaseTransitionsRandomCircuitSampling2024Deep } from "./deepResearch/morvan-phase-transitions-random-circuit-sampling-2024";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -184,5 +204,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "cong-choi-lukin-quantum-convolutional-networks-2019": { long: congChoiLukinQuantumConvolutionalNetworks2019Long, deep: congChoiLukinQuantumConvolutionalNetworks2019Deep },
   "liu-arunachalam-temme-rigorous-speedup-2021": { long: liuArunachalamTemmeRigorousSpeedup2021Long, deep: liuArunachalamTemmeRigorousSpeedup2021Deep },
   "huang-quantum-advantage-learning-experiments-2022": { long: huangQuantumAdvantageLearningExperiments2022Long, deep: huangQuantumAdvantageLearningExperiments2022Deep },
+  "bremner-jozsa-shepherd-iqp-2011": { long: bremnerJozsaShepherdIqp2011Long, deep: bremnerJozsaShepherdIqp2011Deep },
+  "aaronson-chen-foundations-of-supremacy-2017": { long: aaronsonChenFoundationsOfSupremacy2017Long, deep: aaronsonChenFoundationsOfSupremacy2017Deep },
+  "harrow-montanaro-quantum-computational-supremacy-2017": { long: harrowMontanaroQuantumComputationalSupremacy2017Long, deep: harrowMontanaroQuantumComputationalSupremacy2017Deep },
+  "hamilton-gaussian-boson-sampling-2017": { long: hamiltonGaussianBosonSampling2017Long, deep: hamiltonGaussianBosonSampling2017Deep },
+  "bravyi-gosset-koenig-shallow-circuits-2018": { long: bravyiGossetKoenigShallowCircuits2018Long, deep: bravyiGossetKoenigShallowCircuits2018Deep },
+  "brakerski-cryptographic-test-of-quantumness-2018": { long: brakerskiCryptographicTestOfQuantumness2018Long, deep: brakerskiCryptographicTestOfQuantumness2018Deep },
+  "yamakawa-zhandry-verifiable-advantage-2022": { long: yamakawaZhandryVerifiableAdvantage2022Long, deep: yamakawaZhandryVerifiableAdvantage2022Deep },
+  "wu-zuchongzhi-strong-advantage-2021": { long: wuZuchongzhiStrongAdvantage2021Long, deep: wuZuchongzhiStrongAdvantage2021Deep },
+  "pan-chen-zhang-solving-sycamore-sampling-2022": { long: panChenZhangSolvingSycamoreSampling2022Long, deep: panChenZhangSolvingSycamoreSampling2022Deep },
+  "morvan-phase-transitions-random-circuit-sampling-2024": { long: morvanPhaseTransitionsRandomCircuitSampling2024Long, deep: morvanPhaseTransitionsRandomCircuitSampling2024Deep },
   // REGISTER-LIST
 };
