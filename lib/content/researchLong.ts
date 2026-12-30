@@ -60,6 +60,26 @@ import { lanyonDigitalQuantumSimulationTrappedIons2011Long } from "./researchLon
 import { lanyonDigitalQuantumSimulationTrappedIons2011Deep } from "./deepResearch/lanyon-digital-quantum-simulation-trapped-ions-2011";
 import { childsKothariSommaLinearSystemsPrecision2017Long } from "./researchLong/childs-kothari-somma-linear-systems-precision-2017";
 import { childsKothariSommaLinearSystemsPrecision2017Deep } from "./deepResearch/childs-kothari-somma-linear-systems-precision-2017";
+import { bravyiKitaevFermionicQuantumComputation2002Long } from "./researchLong/bravyi-kitaev-fermionic-quantum-computation-2002";
+import { bravyiKitaevFermionicQuantumComputation2002Deep } from "./deepResearch/bravyi-kitaev-fermionic-quantum-computation-2002";
+import { seeleyRichardLoveBravyiKitaevTransformation2012Long } from "./researchLong/seeley-richard-love-bravyi-kitaev-transformation-2012";
+import { seeleyRichardLoveBravyiKitaevTransformation2012Deep } from "./deepResearch/seeley-richard-love-bravyi-kitaev-transformation-2012";
+import { omalleyScalableMolecularEnergies2016Long } from "./researchLong/omalley-scalable-molecular-energies-2016";
+import { omalleyScalableMolecularEnergies2016Deep } from "./deepResearch/omalley-scalable-molecular-energies-2016";
+import { grimsleyAdaptVqe2019Long } from "./researchLong/grimsley-adapt-vqe-2019";
+import { grimsleyAdaptVqe2019Deep } from "./deepResearch/grimsley-adapt-vqe-2019";
+import { googleHartreeFockSuperconducting2020Long } from "./researchLong/google-hartree-fock-superconducting-2020";
+import { googleHartreeFockSuperconducting2020Deep } from "./deepResearch/google-hartree-fock-superconducting-2020";
+import { babbushLinearTComplexitySpectra2018Long } from "./researchLong/babbush-linear-t-complexity-spectra-2018";
+import { babbushLinearTComplexitySpectra2018Deep } from "./deepResearch/babbush-linear-t-complexity-spectra-2018";
+import { vonBurgQuantumCatalysis2021Long } from "./researchLong/von-burg-quantum-catalysis-2021";
+import { vonBurgQuantumCatalysis2021Deep } from "./deepResearch/von-burg-quantum-catalysis-2021";
+import { mcardleQuantumComputationalChemistry2020Long } from "./researchLong/mcardle-quantum-computational-chemistry-2020";
+import { mcardleQuantumComputationalChemistry2020Deep } from "./deepResearch/mcardle-quantum-computational-chemistry-2020";
+import { caoQuantumChemistryAgeOfQuantumComputing2019Long } from "./researchLong/cao-quantum-chemistry-age-of-quantum-computing-2019";
+import { caoQuantumChemistryAgeOfQuantumComputing2019Deep } from "./deepResearch/cao-quantum-chemistry-age-of-quantum-computing-2019";
+import { leeEvidenceExponentialAdvantageChemistry2023Long } from "./researchLong/lee-evidence-exponential-advantage-chemistry-2023";
+import { leeEvidenceExponentialAdvantageChemistry2023Deep } from "./deepResearch/lee-evidence-exponential-advantage-chemistry-2023";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -94,5 +114,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "childs-theory-of-trotter-error-2021": { long: childsTheoryOfTrotterError2021Long, deep: childsTheoryOfTrotterError2021Deep },
   "lanyon-digital-quantum-simulation-trapped-ions-2011": { long: lanyonDigitalQuantumSimulationTrappedIons2011Long, deep: lanyonDigitalQuantumSimulationTrappedIons2011Deep },
   "childs-kothari-somma-linear-systems-precision-2017": { long: childsKothariSommaLinearSystemsPrecision2017Long, deep: childsKothariSommaLinearSystemsPrecision2017Deep },
+  "bravyi-kitaev-fermionic-quantum-computation-2002": { long: bravyiKitaevFermionicQuantumComputation2002Long, deep: bravyiKitaevFermionicQuantumComputation2002Deep },
+  "seeley-richard-love-bravyi-kitaev-transformation-2012": { long: seeleyRichardLoveBravyiKitaevTransformation2012Long, deep: seeleyRichardLoveBravyiKitaevTransformation2012Deep },
+  "omalley-scalable-molecular-energies-2016": { long: omalleyScalableMolecularEnergies2016Long, deep: omalleyScalableMolecularEnergies2016Deep },
+  "grimsley-adapt-vqe-2019": { long: grimsleyAdaptVqe2019Long, deep: grimsleyAdaptVqe2019Deep },
+  "google-hartree-fock-superconducting-2020": { long: googleHartreeFockSuperconducting2020Long, deep: googleHartreeFockSuperconducting2020Deep },
+  "babbush-linear-t-complexity-spectra-2018": { long: babbushLinearTComplexitySpectra2018Long, deep: babbushLinearTComplexitySpectra2018Deep },
+  "von-burg-quantum-catalysis-2021": { long: vonBurgQuantumCatalysis2021Long, deep: vonBurgQuantumCatalysis2021Deep },
+  "mcardle-quantum-computational-chemistry-2020": { long: mcardleQuantumComputationalChemistry2020Long, deep: mcardleQuantumComputationalChemistry2020Deep },
+  "cao-quantum-chemistry-age-of-quantum-computing-2019": { long: caoQuantumChemistryAgeOfQuantumComputing2019Long, deep: caoQuantumChemistryAgeOfQuantumComputing2019Deep },
+  "lee-evidence-exponential-advantage-chemistry-2023": { long: leeEvidenceExponentialAdvantageChemistry2023Long, deep: leeEvidenceExponentialAdvantageChemistry2023Deep },
   // REGISTER-LIST
 };

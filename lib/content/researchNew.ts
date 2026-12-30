@@ -29,6 +29,16 @@ import { campbellQdriftRandomCompiler2019 } from "./researchNew/campbell-qdrift-
 import { childsTheoryOfTrotterError2021 } from "./researchNew/childs-theory-of-trotter-error-2021";
 import { lanyonDigitalQuantumSimulationTrappedIons2011 } from "./researchNew/lanyon-digital-quantum-simulation-trapped-ions-2011";
 import { childsKothariSommaLinearSystemsPrecision2017 } from "./researchNew/childs-kothari-somma-linear-systems-precision-2017";
+import { bravyiKitaevFermionicQuantumComputation2002 } from "./researchNew/bravyi-kitaev-fermionic-quantum-computation-2002";
+import { seeleyRichardLoveBravyiKitaevTransformation2012 } from "./researchNew/seeley-richard-love-bravyi-kitaev-transformation-2012";
+import { omalleyScalableMolecularEnergies2016 } from "./researchNew/omalley-scalable-molecular-energies-2016";
+import { grimsleyAdaptVqe2019 } from "./researchNew/grimsley-adapt-vqe-2019";
+import { googleHartreeFockSuperconducting2020 } from "./researchNew/google-hartree-fock-superconducting-2020";
+import { babbushLinearTComplexitySpectra2018 } from "./researchNew/babbush-linear-t-complexity-spectra-2018";
+import { vonBurgQuantumCatalysis2021 } from "./researchNew/von-burg-quantum-catalysis-2021";
+import { mcardleQuantumComputationalChemistry2020 } from "./researchNew/mcardle-quantum-computational-chemistry-2020";
+import { caoQuantumChemistryAgeOfQuantumComputing2019 } from "./researchNew/cao-quantum-chemistry-age-of-quantum-computing-2019";
+import { leeEvidenceExponentialAdvantageChemistry2023 } from "./researchNew/lee-evidence-exponential-advantage-chemistry-2023";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -62,5 +72,15 @@ export const newResearchPapers: ResearchPaper[] = [
   childsTheoryOfTrotterError2021,
   lanyonDigitalQuantumSimulationTrappedIons2011,
   childsKothariSommaLinearSystemsPrecision2017,
+  bravyiKitaevFermionicQuantumComputation2002,
+  seeleyRichardLoveBravyiKitaevTransformation2012,
+  omalleyScalableMolecularEnergies2016,
+  grimsleyAdaptVqe2019,
+  googleHartreeFockSuperconducting2020,
+  babbushLinearTComplexitySpectra2018,
+  vonBurgQuantumCatalysis2021,
+  mcardleQuantumComputationalChemistry2020,
+  caoQuantumChemistryAgeOfQuantumComputing2019,
+  leeEvidenceExponentialAdvantageChemistry2023,
   // REGISTER-LIST
 ];
