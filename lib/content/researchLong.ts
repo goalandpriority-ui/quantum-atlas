@@ -140,6 +140,26 @@ import { panChenZhangSolvingSycamoreSampling2022Long } from "./researchLong/pan-
 import { panChenZhangSolvingSycamoreSampling2022Deep } from "./deepResearch/pan-chen-zhang-solving-sycamore-sampling-2022";
 import { morvanPhaseTransitionsRandomCircuitSampling2024Long } from "./researchLong/morvan-phase-transitions-random-circuit-sampling-2024";
 import { morvanPhaseTransitionsRandomCircuitSampling2024Deep } from "./deepResearch/morvan-phase-transitions-random-circuit-sampling-2024";
+import { kempeKitaevRegevLocalHamiltonian2006Long } from "./researchLong/kempe-kitaev-regev-local-hamiltonian-2006";
+import { kempeKitaevRegevLocalHamiltonian2006Deep } from "./deepResearch/kempe-kitaev-regev-local-hamiltonian-2006";
+import { aaronsonPostselectionPp2005Long } from "./researchLong/aaronson-postselection-pp-2005";
+import { aaronsonPostselectionPp2005Deep } from "./deepResearch/aaronson-postselection-pp-2005";
+import { watrousZeroKnowledgeQuantumAttacks2009Long } from "./researchLong/watrous-zero-knowledge-quantum-attacks-2009";
+import { watrousZeroKnowledgeQuantumAttacks2009Deep } from "./deepResearch/watrous-zero-knowledge-quantum-attacks-2009";
+import { mahadevClassicalVerification2018Long } from "./researchLong/mahadev-classical-verification-2018";
+import { mahadevClassicalVerification2018Deep } from "./deepResearch/mahadev-classical-verification-2018";
+import { jiMipStarEqualsRe2020Long } from "./researchLong/ji-mip-star-equals-re-2020";
+import { jiMipStarEqualsRe2020Deep } from "./deepResearch/ji-mip-star-equals-re-2020";
+import { gottesmanHeisenbergRepresentation1998Long } from "./researchLong/gottesman-heisenberg-representation-1998";
+import { gottesmanHeisenbergRepresentation1998Deep } from "./deepResearch/gottesman-heisenberg-representation-1998";
+import { aaronsonGottesmanStabilizerSimulation2004Long } from "./researchLong/aaronson-gottesman-stabilizer-simulation-2004";
+import { aaronsonGottesmanStabilizerSimulation2004Deep } from "./deepResearch/aaronson-gottesman-stabilizer-simulation-2004";
+import { vidalSlightlyEntangledSimulation2003Long } from "./researchLong/vidal-slightly-entangled-simulation-2003";
+import { vidalSlightlyEntangledSimulation2003Deep } from "./deepResearch/vidal-slightly-entangled-simulation-2003";
+import { terhalDivincenzoNoninteractingFermions2002Long } from "./researchLong/terhal-divincenzo-noninteracting-fermions-2002";
+import { terhalDivincenzoNoninteractingFermions2002Deep } from "./deepResearch/terhal-divincenzo-noninteracting-fermions-2002";
+import { bravyiGossetCliffordDominatedSimulation2016Long } from "./researchLong/bravyi-gosset-clifford-dominated-simulation-2016";
+import { bravyiGossetCliffordDominatedSimulation2016Deep } from "./deepResearch/bravyi-gosset-clifford-dominated-simulation-2016";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -214,5 +234,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "wu-zuchongzhi-strong-advantage-2021": { long: wuZuchongzhiStrongAdvantage2021Long, deep: wuZuchongzhiStrongAdvantage2021Deep },
   "pan-chen-zhang-solving-sycamore-sampling-2022": { long: panChenZhangSolvingSycamoreSampling2022Long, deep: panChenZhangSolvingSycamoreSampling2022Deep },
   "morvan-phase-transitions-random-circuit-sampling-2024": { long: morvanPhaseTransitionsRandomCircuitSampling2024Long, deep: morvanPhaseTransitionsRandomCircuitSampling2024Deep },
+  "kempe-kitaev-regev-local-hamiltonian-2006": { long: kempeKitaevRegevLocalHamiltonian2006Long, deep: kempeKitaevRegevLocalHamiltonian2006Deep },
+  "aaronson-postselection-pp-2005": { long: aaronsonPostselectionPp2005Long, deep: aaronsonPostselectionPp2005Deep },
+  "watrous-zero-knowledge-quantum-attacks-2009": { long: watrousZeroKnowledgeQuantumAttacks2009Long, deep: watrousZeroKnowledgeQuantumAttacks2009Deep },
+  "mahadev-classical-verification-2018": { long: mahadevClassicalVerification2018Long, deep: mahadevClassicalVerification2018Deep },
+  "ji-mip-star-equals-re-2020": { long: jiMipStarEqualsRe2020Long, deep: jiMipStarEqualsRe2020Deep },
+  "gottesman-heisenberg-representation-1998": { long: gottesmanHeisenbergRepresentation1998Long, deep: gottesmanHeisenbergRepresentation1998Deep },
+  "aaronson-gottesman-stabilizer-simulation-2004": { long: aaronsonGottesmanStabilizerSimulation2004Long, deep: aaronsonGottesmanStabilizerSimulation2004Deep },
+  "vidal-slightly-entangled-simulation-2003": { long: vidalSlightlyEntangledSimulation2003Long, deep: vidalSlightlyEntangledSimulation2003Deep },
+  "terhal-divincenzo-noninteracting-fermions-2002": { long: terhalDivincenzoNoninteractingFermions2002Long, deep: terhalDivincenzoNoninteractingFermions2002Deep },
+  "bravyi-gosset-clifford-dominated-simulation-2016": { long: bravyiGossetCliffordDominatedSimulation2016Long, deep: bravyiGossetCliffordDominatedSimulation2016Deep },
   // REGISTER-LIST
 };
