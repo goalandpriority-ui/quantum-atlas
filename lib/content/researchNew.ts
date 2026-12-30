@@ -49,6 +49,16 @@ import { cerezoCostFunctionBarrenPlateaus2021 } from "./researchNew/cerezo-cost-
 import { wangNoiseInducedBarrenPlateaus2021 } from "./researchNew/wang-noise-induced-barren-plateaus-2021";
 import { harriganQaoaNonPlanarGraphs2021 } from "./researchNew/harrigan-qaoa-non-planar-graphs-2021";
 import { zhouQaoaPerformanceMechanism2020 } from "./researchNew/zhou-qaoa-performance-mechanism-2020";
+import { biamonteQuantumMachineLearning2017 } from "./researchNew/biamonte-quantum-machine-learning-2017";
+import { lloydMohseniRebentrostQuantumPca2014 } from "./researchNew/lloyd-mohseni-rebentrost-quantum-pca-2014";
+import { rebentrostQuantumSvm2014 } from "./researchNew/rebentrost-quantum-svm-2014";
+import { kerenidisPrakashRecommendationSystems2017 } from "./researchNew/kerenidis-prakash-recommendation-systems-2017";
+import { schuldKilloranFeatureHilbertSpaces2019 } from "./researchNew/schuld-killoran-feature-hilbert-spaces-2019";
+import { mitaraiQuantumCircuitLearning2018 } from "./researchNew/mitarai-quantum-circuit-learning-2018";
+import { farhiNevenQuantumNeuralNetworks2018 } from "./researchNew/farhi-neven-quantum-neural-networks-2018";
+import { congChoiLukinQuantumConvolutionalNetworks2019 } from "./researchNew/cong-choi-lukin-quantum-convolutional-networks-2019";
+import { liuArunachalamTemmeRigorousSpeedup2021 } from "./researchNew/liu-arunachalam-temme-rigorous-speedup-2021";
+import { huangQuantumAdvantageLearningExperiments2022 } from "./researchNew/huang-quantum-advantage-learning-experiments-2022";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -102,5 +112,15 @@ export const newResearchPapers: ResearchPaper[] = [
   wangNoiseInducedBarrenPlateaus2021,
   harriganQaoaNonPlanarGraphs2021,
   zhouQaoaPerformanceMechanism2020,
+  biamonteQuantumMachineLearning2017,
+  lloydMohseniRebentrostQuantumPca2014,
+  rebentrostQuantumSvm2014,
+  kerenidisPrakashRecommendationSystems2017,
+  schuldKilloranFeatureHilbertSpaces2019,
+  mitaraiQuantumCircuitLearning2018,
+  farhiNevenQuantumNeuralNetworks2018,
+  congChoiLukinQuantumConvolutionalNetworks2019,
+  liuArunachalamTemmeRigorousSpeedup2021,
+  huangQuantumAdvantageLearningExperiments2022,
   // REGISTER-LIST
 ];
