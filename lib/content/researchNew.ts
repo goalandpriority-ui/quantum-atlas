@@ -99,6 +99,16 @@ import { postlerFaultTolerantUniversalGates2022 } from "./researchNew/postler-fa
 import { niBeatingBreakEvenDiscreteVariable2023 } from "./researchNew/ni-beating-break-even-discrete-variable-2023";
 import { daSilvaLogicalQubitsBetterThanPhysical2024 } from "./researchNew/da-silva-logical-qubits-better-than-physical-2024";
 import { puttermanConcatenatedBosonicQubits2025 } from "./researchNew/putterman-concatenated-bosonic-qubits-2025";
+import { jonesLayeredArchitecture2012 } from "./researchNew/jones-layered-architecture-2012";
+import { litinskiGameOfSurfaceCodes2019 } from "./researchNew/litinski-game-of-surface-codes-2019";
+import { litinskiMagicStateDistillationCost2019 } from "./researchNew/litinski-magic-state-distillation-cost-2019";
+import { bravyiHaahLowOverheadDistillation2012 } from "./researchNew/bravyi-haah-low-overhead-distillation-2012";
+import { fowlerGidneyLowOverheadLatticeSurgery2018 } from "./researchNew/fowler-gidney-low-overhead-lattice-surgery-2018";
+import { gidneyFowlerCatalyzedCczFactories2019 } from "./researchNew/gidney-fowler-catalyzed-ccz-factories-2019";
+import { campbellTerhalVuillotRoadsToFaultTolerance2017 } from "./researchNew/campbell-terhal-vuillot-roads-to-fault-tolerance-2017";
+import { beverlandRequirementsPracticalAdvantage2022 } from "./researchNew/beverland-requirements-practical-advantage-2022";
+import { xuConstantOverheadAtomArrays2024 } from "./researchNew/xu-constant-overhead-atom-arrays-2024";
+import { gidneyYokedSurfaceCodes2023 } from "./researchNew/gidney-yoked-surface-codes-2023";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -202,5 +212,15 @@ export const newResearchPapers: ResearchPaper[] = [
   niBeatingBreakEvenDiscreteVariable2023,
   daSilvaLogicalQubitsBetterThanPhysical2024,
   puttermanConcatenatedBosonicQubits2025,
+  jonesLayeredArchitecture2012,
+  litinskiGameOfSurfaceCodes2019,
+  litinskiMagicStateDistillationCost2019,
+  bravyiHaahLowOverheadDistillation2012,
+  fowlerGidneyLowOverheadLatticeSurgery2018,
+  gidneyFowlerCatalyzedCczFactories2019,
+  campbellTerhalVuillotRoadsToFaultTolerance2017,
+  beverlandRequirementsPracticalAdvantage2022,
+  xuConstantOverheadAtomArrays2024,
+  gidneyYokedSurfaceCodes2023,
   // REGISTER-LIST
 ];
