@@ -79,6 +79,16 @@ import { aaronsonGottesmanStabilizerSimulation2004 } from "./researchNew/aaronso
 import { vidalSlightlyEntangledSimulation2003 } from "./researchNew/vidal-slightly-entangled-simulation-2003";
 import { terhalDivincenzoNoninteractingFermions2002 } from "./researchNew/terhal-divincenzo-noninteracting-fermions-2002";
 import { bravyiGossetCliffordDominatedSimulation2016 } from "./researchNew/bravyi-gosset-clifford-dominated-simulation-2016";
+import { knillLaflammeTheoryOfCodes1997 } from "./researchNew/knill-laflamme-theory-of-codes-1997";
+import { laflammePerfectFiveQubitCode1996 } from "./researchNew/laflamme-perfect-five-qubit-code-1996";
+import { bennettDivincenzoSmolinWoottersMixedStateEntanglement1996 } from "./researchNew/bennett-divincenzo-smolin-wootters-mixed-state-entanglement-1996";
+import { bravyiKitaevCodesLatticeWithBoundary1998 } from "./researchNew/bravyi-kitaev-codes-lattice-with-boundary-1998";
+import { bombinMartinDelgadoColorCodes2006 } from "./researchNew/bombin-martin-delgado-color-codes-2006";
+import { raussendorfHarringtonHighThreshold2007 } from "./researchNew/raussendorf-harrington-high-threshold-2007";
+import { tillichZemorHypergraphProductCodes2014 } from "./researchNew/tillich-zemor-hypergraph-product-codes-2014";
+import { gottesmanConstantOverheadFaultTolerance2014 } from "./researchNew/gottesman-constant-overhead-fault-tolerance-2014";
+import { breuckmannEberhardtQldpcReview2021 } from "./researchNew/breuckmann-eberhardt-qldpc-review-2021";
+import { terhalQecForQuantumMemories2015 } from "./researchNew/terhal-qec-for-quantum-memories-2015";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -162,5 +172,15 @@ export const newResearchPapers: ResearchPaper[] = [
   vidalSlightlyEntangledSimulation2003,
   terhalDivincenzoNoninteractingFermions2002,
   bravyiGossetCliffordDominatedSimulation2016,
+  knillLaflammeTheoryOfCodes1997,
+  laflammePerfectFiveQubitCode1996,
+  bennettDivincenzoSmolinWoottersMixedStateEntanglement1996,
+  bravyiKitaevCodesLatticeWithBoundary1998,
+  bombinMartinDelgadoColorCodes2006,
+  raussendorfHarringtonHighThreshold2007,
+  tillichZemorHypergraphProductCodes2014,
+  gottesmanConstantOverheadFaultTolerance2014,
+  breuckmannEberhardtQldpcReview2021,
+  terhalQecForQuantumMemories2015,
   // REGISTER-LIST
 ];
