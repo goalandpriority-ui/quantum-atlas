@@ -89,6 +89,16 @@ import { tillichZemorHypergraphProductCodes2014 } from "./researchNew/tillich-ze
 import { gottesmanConstantOverheadFaultTolerance2014 } from "./researchNew/gottesman-constant-overhead-fault-tolerance-2014";
 import { breuckmannEberhardtQldpcReview2021 } from "./researchNew/breuckmann-eberhardt-qldpc-review-2021";
 import { terhalQecForQuantumMemories2015 } from "./researchNew/terhal-qec-for-quantum-memories-2015";
+import { kellyRepetitiveErrorDetection2015 } from "./researchNew/kelly-repetitive-error-detection-2015";
+import { eganFaultTolerantControlErrorCorrectedQubit2021 } from "./researchNew/egan-fault-tolerant-control-error-corrected-qubit-2021";
+import { chenExponentialSuppressionRepetitionCode2021 } from "./researchNew/chen-exponential-suppression-repetition-code-2021";
+import { krinnerRepeatedQecDistanceThree2022 } from "./researchNew/krinner-repeated-qec-distance-three-2022";
+import { zhaoSurfaceCodeZuchongzhi2022 } from "./researchNew/zhao-surface-code-zuchongzhi-2022";
+import { ryanAndersonRealTimeFaultTolerantQec2021 } from "./researchNew/ryan-anderson-real-time-fault-tolerant-qec-2021";
+import { postlerFaultTolerantUniversalGates2022 } from "./researchNew/postler-fault-tolerant-universal-gates-2022";
+import { niBeatingBreakEvenDiscreteVariable2023 } from "./researchNew/ni-beating-break-even-discrete-variable-2023";
+import { daSilvaLogicalQubitsBetterThanPhysical2024 } from "./researchNew/da-silva-logical-qubits-better-than-physical-2024";
+import { puttermanConcatenatedBosonicQubits2025 } from "./researchNew/putterman-concatenated-bosonic-qubits-2025";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -182,5 +192,15 @@ export const newResearchPapers: ResearchPaper[] = [
   gottesmanConstantOverheadFaultTolerance2014,
   breuckmannEberhardtQldpcReview2021,
   terhalQecForQuantumMemories2015,
+  kellyRepetitiveErrorDetection2015,
+  eganFaultTolerantControlErrorCorrectedQubit2021,
+  chenExponentialSuppressionRepetitionCode2021,
+  krinnerRepeatedQecDistanceThree2022,
+  zhaoSurfaceCodeZuchongzhi2022,
+  ryanAndersonRealTimeFaultTolerantQec2021,
+  postlerFaultTolerantUniversalGates2022,
+  niBeatingBreakEvenDiscreteVariable2023,
+  daSilvaLogicalQubitsBetterThanPhysical2024,
+  puttermanConcatenatedBosonicQubits2025,
   // REGISTER-LIST
 ];

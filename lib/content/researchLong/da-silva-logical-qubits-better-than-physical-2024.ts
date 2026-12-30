@@ -1,0 +1,76 @@
+import type { ResearchLong } from "../researchTypes";
+
+export const daSilvaLogicalQubitsBetterThanPhysical2024Long: ResearchLong = {
+  background: [
+    "Error correction only pays for itself when an encoded qubit fails less often than the bare qubits it is built from. Encoding multiplies the number of qubits, gates and measurements, and every added operation is a new chance for a fault. Until about 2023, most experiments that encoded a qubit and then used it ended up worse than simply running the same task on unencoded hardware. A logical qubit that only matches its parts is a demonstration of the machinery, not yet a gain.",
+    "The bar is easier to state than to clear. A fair comparison runs the same logical task twice, once on encoded qubits and once on bare ones, on the same machine and on the same day, and counts how often each gives the wrong answer. Paetznick and colleagues, who list 32 authors from Microsoft Azure Quantum and Quantinuum, chose a simple task: prepare an entangled Bell pair and measure it. In their introduction they note that earlier logical Bell-pair preparations had been worse than physical, with one exception that was only modestly better.",
+    "Two earlier experiments set the immediate context. In 2021 Quantinuum’s Ryan-Anderson and colleagues ran repeated real-time correction on one logical qubit of the [[7,1,3]] colour code on a ten-qubit trapped-ion machine; Paetznick and co-authors quote that work as reaching about 1.75% logical error per correction cycle. Google Quantum AI reported in 2022, in work published in 2023, a distance-5 surface code at 2.914% error per cycle, a modest gain over distance 3. Both were far above the error of a single good physical gate.",
+    "The hardware for the new work was Quantinuum’s H2, a trapped-ion machine in which ions are moved between zones of a chip for gates and readout, the quantum charge-coupled device (QCCD) design. The paper gives its two-qubit gate error as 0.14(1)% and its state-preparation-and-measurement (SPAM) error as 0.15%. Moses and co-authors, describing H2 at launch in 2023, reported 32 qubits and a two-qubit infidelity of 1.84(5) × 10⁻³, so the gates had improved by about a quarter in the year between.",
+  ],
+  whatTheyDid: [
+    "The team used two codes. The [[7,1,3]] Steane code stores one logical qubit in seven data qubits and can correct any single error. The [[12,2,4]] code, which the authors nickname carbon, stores two logical qubits in twelve data qubits; it is built by placing Knill’s four-qubit C4 code inside his six-qubit C6 code, and its distance of 4 lets it correct one error and detect two. Each carbon block therefore carries a pair of logical qubits, and two blocks hold four.",
+    "For the Steane experiment, each logical |0⟩ was made by a non-fault-tolerant encoding circuit followed by a check: an extra ion measured the logical Z operator, and a bad result meant trying again, up to three times. A transversal Hadamard on one block and a transversal CNOT between blocks then made the logical Bell pair, followed by one round of flagged syndrome extraction in the style of Chao and Reichardt and a destructive measurement of all data qubits. The experiment used 20 physical qubits.",
+    "For the carbon experiment, two blocks were prepared and entangled to give two logical Bell pairs at once, using 30 physical qubits: 24 data ions and 6 ancillas. In both experiments a lookup-table decoder ran on the device during the program. The physical baseline was the same Bell-pair circuit on bare qubits, run in four parallel copies across H2’s four gate zones, with no checks and no runs discarded.",
+    "Two kinds of discarding were used and reported separately. Pre-selection throws away a run when the state-preparation check fires, before any logical work is done. Post-selection throws away a run after the final measurement when the syndrome is one the decoder cannot resolve with confidence. The authors stress that pre-selection rejects at first order in the physical error rate, while post-selection rejects only at second order, because single faults are corrected rather than discarded.",
+    "The repeated-correction experiment used the carbon code for one, two and three rounds. Each round extracted syndromes by two one-bit teleportations, moving the logical information into a fresh block, so only two encoded blocks were needed at a time. The baselines were a chain of physical one-bit teleportations and a chain of physical CNOTs of matching length.",
+  ],
+  results: [
+    "For the Steane Bell pair, the bare-qubit circuit gave 1,367 wrong outcomes in 274,400 runs, an error of 0.50%. With pre-selection and correction, 9 of 18,035 kept runs were wrong, 0.05%, which the authors report as a gain of 9.8. With post-selection as well, none of 17,389 kept runs was wrong, and the authors report 0.001% with an upper error bar of 0.013%, a gain of 500.",
+    "For the carbon Bell pairs, the bare-qubit circuit gave 125 wrong outcomes in 16,000 runs, 0.8%. With pre-selection and correction, 26 of 15,483 kept runs were wrong, 0.17%, a reported gain of 4.7. With post-selection, none of 15,409 runs was wrong, a reported 0.001% with an upper bar of 0.015%, and a gain of 800. Only 74 runs were removed by post-selection; about 30% had already been removed by pre-selection.",
+    "In repeated correction, the logical error after one, two and three carbon rounds was 0.017%, 0.3% and 0.5%, against physical teleportation baselines of 1.0%, 1.7% and 2.5% and CNOT baselines of 0.43%, 0.76% and 1.2%. After one round the authors give a gain of 25 to 58. Fitting a straight line through the rounds, they report 0.3% ± 0.1% per round for the logical qubits, 0.42% ± 0.02% for the CNOT chain and 0.7% ± 0.1% for the teleportation chain.",
+    "The authors are careful with that last comparison. They write that the per-round differences are not statistically significant, mainly because of the uncertainty in the logical fit. The abstract’s claim is that the error per correction cycle, a cycle of more than 100 physical CNOTs, approaches the error of two physical CNOTs; two CNOTs at the reported 0.14% each give about 0.28%, computed for this page.",
+  ],
+  limitations: [
+    "The largest gains come from post-selection, and post-selection is not available to a long computation in the same form. A program that throws away a run whenever a syndrome is ambiguous must restart from scratch, and the fraction of surviving runs falls with every round: computed for this page from the paper’s Table III, 70.1%, 50.1% and 35.9% of runs survived one, two and three rounds. The authors present this as a demonstration of the components, not of a scheme that scales as it stands.",
+    "The 500 and 800 figures rest on zero observed errors. With no errors seen, the measured rate is set by the number of runs and the statistical method, not by any failure that was observed. The paper uses a Jeffreys-prior Beta posterior and reports its median; this page’s own calculation of that posterior gives medians of 0.0013% and 0.0015% and upper 97.5% limits of 0.0144% and 0.0163%. Divided into the baselines, those give gains of about 380 and 530 at the median and 35 and 48 at the conservative end.",
+    "The task was short. A Bell pair is prepared, checked once and measured; there are no long sequences of logical gates, no non-Clifford gates and no logical memory held for many cycles. The repeated-correction runs stop at three rounds in the main text, although the summary section of version 3 mentions up to ten, a mismatch a reader should note. Three points are too few to establish how logical error grows with time.",
+    "These are small, fixed-size codes. A distance-3 or distance-4 code can show that logical beats physical, but it cannot show the threshold behaviour that matters for scaling, where adding qubits makes the logical error drop further. That kind of evidence came from surface-code experiments that compare several distances, such as Google Quantum AI’s 2024 report.",
+  ],
+  legacy: [
+    "Microsoft announced the result on 3 April 2024 under the headline of logical qubits with an error rate 800 times better than physical, and described it as a move from what it calls Level 1, the noisy era, to Level 2, resilient quantum computing. Those labels are Microsoft’s own framework and claims, not a measured property. The paper itself uses the more cautious language of gains that depend on how much post-selection is applied.",
+    "The same teams posted a follow-up in September 2024. Reichardt and co-authors used a tesseract code, a distance-4 subsystem colour code with four logical qubits in 16 physical qubits, prepared encoded graph states on up to 12 logical qubits and protected states through up to five rounds of correction, reporting about ten times less error than unencoded circuits for moderate-depth logical circuits. In November 2024 a Microsoft and Atom Computing team reported 24 logical qubits entangled in 48 neutral atoms.",
+    "In parallel, other platforms passed different milestones. Bluvstein and colleagues at Harvard reported 48 logical qubits on up to 280 atoms in December 2023, and Google Quantum AI reported in August 2024 a distance-7 surface code with 0.143% error per cycle, an error-suppression factor of 2.14 per step in distance and a logical lifetime 2.4 times that of its best physical qubit. Le Régent’s 2025 survey of experiments tracks this growth in realised [[n,k,d]] codes across platforms.",
+  ],
+  keyNumbers: [
+    { label: "Hardware", value: "Quantinuum H2 trapped-ion QCCD processor, four gate zones (paper)" },
+    { label: "Two-qubit gate error / SPAM error", value: "0.14(1)% / 0.15% (paper)" },
+    { label: "Steane Bell pair, bare vs encoded", value: "0.50% vs 0.05% (9 of 18,035), gain 9.8 (paper, Table I)" },
+    { label: "Carbon Bell pairs, bare vs encoded", value: "0.8% vs 0.17% (26 of 15,483), gain 4.7 (paper, Table II)" },
+    { label: "With post-selection", value: "0 errors in 17,389 (Steane) and 15,409 (carbon); quoted gains 500 and 800 (paper)" },
+    { label: "Physical qubits used", value: "20 for two Steane logical qubits; 30 for four carbon logical qubits (paper)" },
+    { label: "Runs kept after pre-selection", value: "74.5% (Steane), 70.4% (carbon), computed for this page from Tables I and II" },
+    { label: "Repeated correction, 1–3 rounds", value: "0.017%, 0.3%, 0.5% logical; fitted 0.3% ± 0.1% per round (paper, Table III)" },
+    { label: "Conservative gain, carbon post-selected", value: "About 48, using the 97.5% Jeffreys limit (computed for this page)" },
+  ],
+  howToRead: [
+    "Start with Figure 1 and Table I for the Steane experiment, then Table II for carbon. The tables carry the whole Bell-state result: raw run counts, how many survived each kind of selection, how many errors were seen and the resulting gains. Read the columns as counts first and percentages second, because the counts show how few errors the large gains rest on. Appendix B explains the Jeffreys interval behind every error bar.",
+    "Section IV and Table III cover repeated correction, and Figure 5 shows how syndrome extraction by one-bit teleportation works. Figure 8 is the per-round fit, where the uncertainty bands matter more than the central lines. Appendix A defines the carbon code, lists its stabilizer generators in Table IV and explains the decoder.",
+    "Notation to know: [[n,k,d]] means n physical qubits, k logical qubits and distance d; Exz is the fraction of wrong outcomes in the XX and ZZ parity checks of a Bell pair; a transversal gate acts qubit by qubit across blocks. Version 3 of 17 November 2024 adds carbon details, a better decoder, more data and a corrected physical teleportation baseline, so use it rather than the April versions.",
+  ],
+  faq: [
+    { q: "Who wrote this paper, and why is it filed under da Silva?", a: "The first author on arXiv is A. Paetznick, followed by M. P. da Silva and C. Ryan-Anderson, with 32 authors from Microsoft and Quantinuum in all. This site’s page address uses da Silva’s name, but citations should start with Paetznick." },
+    { q: "Does 800 times better mean the qubits are 800 times better?", a: "No. It is the ratio of two error rates for one short task, a Bell pair, after discarding runs with ambiguous syndromes. The encoded rate is a statistical estimate from zero observed errors in 15,409 runs. Without post-selection the reported gain was 4.7." },
+    { q: "What is the carbon code?", a: "A [[12,2,4]] code: 12 physical qubits holding 2 logical qubits at distance 4. It comes from nesting Knill’s four-qubit C4 code inside his six-qubit C6 code, and the authors nicknamed it carbon after the C12 label." },
+    { q: "How many physical qubits did the experiments use?", a: "The paper gives 20 physical qubits for the two-logical-qubit Steane experiment and 30 for the four-logical-qubit carbon experiment, of which 24 were data ions and 6 were ancillas." },
+    { q: "What is the difference between pre-selection and post-selection here?", a: "Pre-selection discards a run when the check on state preparation fires, before the logical task starts; about 30% of runs were lost this way. Post-selection discards a run after measurement when the decoder meets an ambiguous syndrome; for carbon Bell pairs it removed 74 of 15,483 runs." },
+    { q: "Is this the same as the tesseract code result?", a: "No. The tesseract code, a distance-4 subsystem colour code with four logical qubits in 16 physical qubits, appeared in a separate September 2024 paper by Reichardt and colleagues, which went to 12 logical qubits on H2. This paper uses the Steane and carbon codes." },
+    { q: "Was this below the error-correction threshold?", a: "The paper does not test a threshold. It uses one size of each code. Showing that bigger codes give lower logical errors needs several code distances, as in Google Quantum AI’s 2024 surface-code work." },
+  ],
+  relatedAlgorithms: ["quantum-error-correction-codes", "quantum-teleportation-protocol"],
+  relatedHardware: ["quantinuum-h2"],
+  relatedTerms: ["logical-error-rate", "steane-code", "concatenated-code", "flag-qubit", "qccd-architecture"],
+  relatedIndustries: [],
+  lessonLinks: [
+    { slug: "repetition-code-and-steane-code", title: "The Repetition Code and the Steane Code" },
+    { slug: "path-to-fault-tolerance", title: "The Path to Fault Tolerance" },
+    { slug: "trapped-ion-qubits", title: "Trapped-Ion Qubits" },
+    { slug: "quantum-error-correction", title: "Quantum Error Correction" },
+  ],
+  relatedPapers: [
+    "ryan-anderson-real-time-fault-tolerant-qec-2021",
+    "google-suppressing-errors-surface-code-2023",
+    "bluvstein-logical-quantum-processor-2023",
+    "google-below-threshold-2024",
+    "postler-fault-tolerant-universal-gates-2022",
+  ],
+};

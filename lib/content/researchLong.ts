@@ -180,6 +180,26 @@ import { breuckmannEberhardtQldpcReview2021Long } from "./researchLong/breuckman
 import { breuckmannEberhardtQldpcReview2021Deep } from "./deepResearch/breuckmann-eberhardt-qldpc-review-2021";
 import { terhalQecForQuantumMemories2015Long } from "./researchLong/terhal-qec-for-quantum-memories-2015";
 import { terhalQecForQuantumMemories2015Deep } from "./deepResearch/terhal-qec-for-quantum-memories-2015";
+import { kellyRepetitiveErrorDetection2015Long } from "./researchLong/kelly-repetitive-error-detection-2015";
+import { kellyRepetitiveErrorDetection2015Deep } from "./deepResearch/kelly-repetitive-error-detection-2015";
+import { eganFaultTolerantControlErrorCorrectedQubit2021Long } from "./researchLong/egan-fault-tolerant-control-error-corrected-qubit-2021";
+import { eganFaultTolerantControlErrorCorrectedQubit2021Deep } from "./deepResearch/egan-fault-tolerant-control-error-corrected-qubit-2021";
+import { chenExponentialSuppressionRepetitionCode2021Long } from "./researchLong/chen-exponential-suppression-repetition-code-2021";
+import { chenExponentialSuppressionRepetitionCode2021Deep } from "./deepResearch/chen-exponential-suppression-repetition-code-2021";
+import { krinnerRepeatedQecDistanceThree2022Long } from "./researchLong/krinner-repeated-qec-distance-three-2022";
+import { krinnerRepeatedQecDistanceThree2022Deep } from "./deepResearch/krinner-repeated-qec-distance-three-2022";
+import { zhaoSurfaceCodeZuchongzhi2022Long } from "./researchLong/zhao-surface-code-zuchongzhi-2022";
+import { zhaoSurfaceCodeZuchongzhi2022Deep } from "./deepResearch/zhao-surface-code-zuchongzhi-2022";
+import { ryanAndersonRealTimeFaultTolerantQec2021Long } from "./researchLong/ryan-anderson-real-time-fault-tolerant-qec-2021";
+import { ryanAndersonRealTimeFaultTolerantQec2021Deep } from "./deepResearch/ryan-anderson-real-time-fault-tolerant-qec-2021";
+import { postlerFaultTolerantUniversalGates2022Long } from "./researchLong/postler-fault-tolerant-universal-gates-2022";
+import { postlerFaultTolerantUniversalGates2022Deep } from "./deepResearch/postler-fault-tolerant-universal-gates-2022";
+import { niBeatingBreakEvenDiscreteVariable2023Long } from "./researchLong/ni-beating-break-even-discrete-variable-2023";
+import { niBeatingBreakEvenDiscreteVariable2023Deep } from "./deepResearch/ni-beating-break-even-discrete-variable-2023";
+import { daSilvaLogicalQubitsBetterThanPhysical2024Long } from "./researchLong/da-silva-logical-qubits-better-than-physical-2024";
+import { daSilvaLogicalQubitsBetterThanPhysical2024Deep } from "./deepResearch/da-silva-logical-qubits-better-than-physical-2024";
+import { puttermanConcatenatedBosonicQubits2025Long } from "./researchLong/putterman-concatenated-bosonic-qubits-2025";
+import { puttermanConcatenatedBosonicQubits2025Deep } from "./deepResearch/putterman-concatenated-bosonic-qubits-2025";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -274,5 +294,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "gottesman-constant-overhead-fault-tolerance-2014": { long: gottesmanConstantOverheadFaultTolerance2014Long, deep: gottesmanConstantOverheadFaultTolerance2014Deep },
   "breuckmann-eberhardt-qldpc-review-2021": { long: breuckmannEberhardtQldpcReview2021Long, deep: breuckmannEberhardtQldpcReview2021Deep },
   "terhal-qec-for-quantum-memories-2015": { long: terhalQecForQuantumMemories2015Long, deep: terhalQecForQuantumMemories2015Deep },
+  "kelly-repetitive-error-detection-2015": { long: kellyRepetitiveErrorDetection2015Long, deep: kellyRepetitiveErrorDetection2015Deep },
+  "egan-fault-tolerant-control-error-corrected-qubit-2021": { long: eganFaultTolerantControlErrorCorrectedQubit2021Long, deep: eganFaultTolerantControlErrorCorrectedQubit2021Deep },
+  "chen-exponential-suppression-repetition-code-2021": { long: chenExponentialSuppressionRepetitionCode2021Long, deep: chenExponentialSuppressionRepetitionCode2021Deep },
+  "krinner-repeated-qec-distance-three-2022": { long: krinnerRepeatedQecDistanceThree2022Long, deep: krinnerRepeatedQecDistanceThree2022Deep },
+  "zhao-surface-code-zuchongzhi-2022": { long: zhaoSurfaceCodeZuchongzhi2022Long, deep: zhaoSurfaceCodeZuchongzhi2022Deep },
+  "ryan-anderson-real-time-fault-tolerant-qec-2021": { long: ryanAndersonRealTimeFaultTolerantQec2021Long, deep: ryanAndersonRealTimeFaultTolerantQec2021Deep },
+  "postler-fault-tolerant-universal-gates-2022": { long: postlerFaultTolerantUniversalGates2022Long, deep: postlerFaultTolerantUniversalGates2022Deep },
+  "ni-beating-break-even-discrete-variable-2023": { long: niBeatingBreakEvenDiscreteVariable2023Long, deep: niBeatingBreakEvenDiscreteVariable2023Deep },
+  "da-silva-logical-qubits-better-than-physical-2024": { long: daSilvaLogicalQubitsBetterThanPhysical2024Long, deep: daSilvaLogicalQubitsBetterThanPhysical2024Deep },
+  "putterman-concatenated-bosonic-qubits-2025": { long: puttermanConcatenatedBosonicQubits2025Long, deep: puttermanConcatenatedBosonicQubits2025Deep },
   // REGISTER-LIST
 };
