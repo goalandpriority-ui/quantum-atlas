@@ -109,6 +109,26 @@ import { campbellTerhalVuillotRoadsToFaultTolerance2017 } from "./researchNew/ca
 import { beverlandRequirementsPracticalAdvantage2022 } from "./researchNew/beverland-requirements-practical-advantage-2022";
 import { xuConstantOverheadAtomArrays2024 } from "./researchNew/xu-constant-overhead-atom-arrays-2024";
 import { gidneyYokedSurfaceCodes2023 } from "./researchNew/gidney-yoked-surface-codes-2023";
+import { blaisCavityQedSuperconductingCircuits2004 } from "./researchNew/blais-cavity-qed-superconducting-circuits-2004";
+import { wallraffStrongCouplingCircuitQed2004 } from "./researchNew/wallraff-strong-coupling-circuit-qed-2004";
+import { manucharyanFluxonium2009 } from "./researchNew/manucharyan-fluxonium-2009";
+import { dicarloTwoQubitAlgorithmsSuperconducting2009 } from "./researchNew/dicarlo-two-qubit-algorithms-superconducting-2009";
+import { paik3dTransmonCoherence2011 } from "./researchNew/paik-3d-transmon-coherence-2011";
+import { barendsSurfaceCodeThresholdSuperconducting2014 } from "./researchNew/barends-surface-code-threshold-superconducting-2014";
+import { krantzQuantumEngineersGuide2019 } from "./researchNew/krantz-quantum-engineers-guide-2019";
+import { kjaergaardSuperconductingQubitsStateOfPlay2020 } from "./researchNew/kjaergaard-superconducting-qubits-state-of-play-2020";
+import { placeTantalumTransmonCoherence2021 } from "./researchNew/place-tantalum-transmon-coherence-2021";
+import { blaisCircuitQedReview2021 } from "./researchNew/blais-circuit-qed-review-2021";
+import { haffnerRoosBlattTrappedIons2008 } from "./researchNew/haffner-roos-blatt-trapped-ions-2008";
+import { debnathProgrammableAtomicQubits2016 } from "./researchNew/debnath-programmable-atomic-qubits-2016";
+import { bruzewiczTrappedIonProgressChallenges2019 } from "./researchNew/bruzewicz-trapped-ion-progress-challenges-2019";
+import { pinoQccdArchitecture2021 } from "./researchNew/pino-qccd-architecture-2021";
+import { mosesRaceTrackTrappedIonProcessor2023 } from "./researchNew/moses-race-track-trapped-ion-processor-2023";
+import { lukinDipoleBlockade2001 } from "./researchNew/lukin-dipole-blockade-2001";
+import { saffmanWalkerMolmerRydbergReview2010 } from "./researchNew/saffman-walker-molmer-rydberg-review-2010";
+import { barredoAtomByAtom2dArrays2016 } from "./researchNew/barredo-atom-by-atom-2d-arrays-2016";
+import { bernien51AtomQuantumSimulator2017 } from "./researchNew/bernien-51-atom-quantum-simulator-2017";
+import { levineParallelMultiqubitGatesNeutralAtoms2019 } from "./researchNew/levine-parallel-multiqubit-gates-neutral-atoms-2019";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -222,5 +242,25 @@ export const newResearchPapers: ResearchPaper[] = [
   beverlandRequirementsPracticalAdvantage2022,
   xuConstantOverheadAtomArrays2024,
   gidneyYokedSurfaceCodes2023,
+  blaisCavityQedSuperconductingCircuits2004,
+  wallraffStrongCouplingCircuitQed2004,
+  manucharyanFluxonium2009,
+  dicarloTwoQubitAlgorithmsSuperconducting2009,
+  paik3dTransmonCoherence2011,
+  barendsSurfaceCodeThresholdSuperconducting2014,
+  krantzQuantumEngineersGuide2019,
+  kjaergaardSuperconductingQubitsStateOfPlay2020,
+  placeTantalumTransmonCoherence2021,
+  blaisCircuitQedReview2021,
+  haffnerRoosBlattTrappedIons2008,
+  debnathProgrammableAtomicQubits2016,
+  bruzewiczTrappedIonProgressChallenges2019,
+  pinoQccdArchitecture2021,
+  mosesRaceTrackTrappedIonProcessor2023,
+  lukinDipoleBlockade2001,
+  saffmanWalkerMolmerRydbergReview2010,
+  barredoAtomByAtom2dArrays2016,
+  bernien51AtomQuantumSimulator2017,
+  levineParallelMultiqubitGatesNeutralAtoms2019,
   // REGISTER-LIST
 ];

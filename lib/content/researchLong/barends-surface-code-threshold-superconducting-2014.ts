@@ -1,0 +1,76 @@
+import type { ResearchLong } from "../researchTypes";
+
+export const barendsSurfaceCodeThresholdSuperconducting2014Long: ResearchLong = {
+  background: [
+    "By 2013 the surface code had become the leading plan for a large superconducting quantum computer. Its appeal is practical: every check involves only a qubit and its four nearest neighbours on a square grid, and simulations showed that the scheme keeps working when each step fails with probability up to roughly 1%. Fowler, Mariantoni, Martinis and Cleland’s 2012 guide, written partly by the same group, put the threshold of their own simulated model at 0.57% per step and noted that the often-quoted figure near 1% came from other studies. Either way the target was a two-qubit gate fidelity of about 99% or better.",
+    "The open problem was to reach it on a chip that could grow. A fidelity below the threshold makes error correction counter-productive: adding qubits adds more faults than the code can remove. So the open question was not whether a transmon could be good in isolation, but whether a multi-qubit chip with the coupling layout a surface code needs could run all of its gates near 99% at once.",
+    "Two tools made the question answerable. The Xmon, the group’s cross-shaped transmon, combines a microwave drive, a flux line for frequency tuning, a readout resonator and couplings to its neighbours in one compact qubit. And randomized benchmarking, with the interleaved variant that Magesan and colleagues described in 2012, measures the average error of a gate while pushing state-preparation and readout errors into separate fit constants. On a chip whose readout errors are of order 1%, ten times the single-qubit gate errors, that separation is essential.",
+    "The paper is therefore a measurement paper. It does not run an error-correcting code, and its central number is a fidelity, not a logical error rate. Its claim is that every operation a surface code would use, measured on a chip that could in principle be tiled into a grid, sits at the level the code needs.",
+  ],
+  whatTheyDid: [
+    "The chip held five Xmon qubits, Q0 to Q4, in a line, each capacitively coupled to its neighbours with a design coupling of 30 MHz and read out through its own resonator on one shared measurement line. The idle frequencies alternated between about 5.5 and 4.7 GHz so that neighbours stayed detuned and their interaction stayed small, about 0.3 MHz effective, until a gate brought them together. Energy-relaxation times were typically 20–40 µs.",
+    "Single-qubit gates were microwave pulses of 10–20 ns about the x and y axes, plus 10 ns frequency shifts for rotations about z. The two-qubit gate was a controlled-phase (CZ) gate made by moving one qubit’s frequency so that the state |11⟩ approaches the state |02⟩, in which the second qubit holds two excitations, and moving it back. Done adiabatically, this leaves |11⟩ with a phase of π and the other states unchanged. Martinis and Geller’s companion paper of the same month gives the theory of shaping that frequency trajectory so that little population is left in |02⟩. The CZ gates took 38–45 ns.",
+    "Every gate was then measured with Clifford randomized benchmarking. Random sequences of Clifford operations, followed by the one that undoes them, are run at many lengths, and the probability of getting back the starting state decays exponentially with length. The decay rate gives the average error per Clifford; interleaving a specific gate after every random Clifford and comparing decay rates gives that gate’s error. The team used 40 random sequences per length for one qubit and 100 for two, with sequences up to about 500 single-qubit or 80 two-qubit Cliffords.",
+    "They added three checks around the main numbers: simultaneous benchmarking of neighbouring and next-nearest qubits, to see whether gates disturb each other; an error budget for the CZ gate, splitting its error into decoherence, phase error and leakage by separate measurements; and preparation of Bell and GHZ states on two to five qubits, analysed by state tomography. A surface-code simulation fed with the measured error rates closed the argument.",
+  ],
+  results: [
+    "Averaged over all gates and all five qubits, the single-qubit gate fidelity was 0.9992, with individual values in the supplement’s table between 0.9981 (the Hadamard, a composite gate) and 0.9998. For qubit Q2 the reference error per Clifford was 0.0011, which with 1.875 physical gates per average Clifford corresponds to a gate fidelity of 0.9994.",
+    "The CZ gates came in at 0.9924, 0.9936, 0.9944 and 0.9900 for the pairs Q0–Q1, Q1–Q2, Q2–Q3 and Q3–Q4. The headline 99.4% is the best pair; the mean of the four, computed for this page, is 0.9926. For the Q2–Q3 pair the reference error per two-qubit Clifford was 0.0189 and the interleaved value 0.0244. The authors checked these against a simple model in which a two-qubit Clifford contains on average 1.5 CZ gates and 8.25 single-qubit gates: with 0.6% CZ error and 0.1% single-qubit error the model predicts 0.0173 and 0.0233, close to the measured values.",
+    "The error budget assigned 55% of the CZ error to decoherence of the two qubits and 45% to control: a residual single-qubit phase error of at most 0.0017 and leakage out of the qubit space of 0.0015. Simultaneous operation added less than 2 × 10⁻⁴ error per Clifford. A long two-qubit sequence of over 500 gates lasting over 7 µs was shown to run coherently.",
+    "Tomography gave state fidelities of 99.5% for the Bell state and 96.0%, 86.3% and 81.7% for GHZ states on three, four and five qubits. The surface-code simulation, using the slowest CZ (45 ns), a measurement fidelity of 0.99 in 200 ns as an assumption, and the measured gate errors, found the same logical error rate for arrays of 5 × 5, 9 × 9 and 13 × 13 qubits. Growing the code neither helped nor hurt, which is what operating at threshold means.",
+  ],
+  limitations: [
+    "No error correction was performed. The chip was a line of five qubits; the surface code needs a two-dimensional grid with measurement qubits interleaved among data qubits. The authors themselves describe the two-dimensional grid as a significant engineering challenge that lies ahead.",
+    "Measurement was not benchmarked at the threshold level. The surface-code simulation assumed 99% readout in 200 ns, citing the group’s separate readout work, rather than measuring it on this chip during the gate experiments. Repeated measurement of ancilla qubits mid-circuit, which a code needs every cycle, was not shown here.",
+    "Randomized benchmarking reports an average error under assumptions about the noise. Interleaved benchmarking, as Magesan and colleagues state, gives a bounded estimate whose bound is tight only when the noise varies little across the Clifford gates. Hashim and colleagues argued later that thresholds are defined by worst-case error, which for coherent errors can be far above the average, so a 99.4% average does not by itself prove operation at threshold.",
+    "Being at threshold is not enough to build anything. At threshold the logical error stays flat with code size; useful error correction needs gates well below threshold, typically by a factor of several, so that each increase in code distance divides the logical error by a factor Λ well above 1. How leakage and slow drift accumulate over many cycles of a running code was outside the scope of a gate-benchmarking paper.",
+  ],
+  legacy: [
+    "The same group extended the line to nine qubits and in 2015 reported repetitive error detection: after eight cycles of checks, the chance of failing to recover the stored state was 8.5 times lower than for a single physical qubit (Kelly and colleagues). That experiment is the direct descendant of this paper’s claim that the gates were good enough.",
+    "The benchmarking style spread. Google’s 2019 Sycamore paper reported median simultaneous two-qubit errors of 0.60% by cross-entropy benchmarking on 53 qubits, and Sung and colleagues reported a CZ fidelity of 99.76% with a tunable coupler (preprint 2020, published 2021). Google’s Willow specification sheet of December 2024 claims a mean simultaneous CZ error of 0.33% across 105 qubits, and the accompanying error-correction paper reported a surface-code suppression factor Λ = 2.14 from distance 3 to 7.",
+    "The paper also prompted a methodological debate about what a benchmarking number certifies. Hashim and colleagues (arXiv 2022) pointed out that randomized benchmarking reports an average error while thresholds are defined by worst-case error, and argued that comparisons with thresholds need randomized compiling or another way to bound worst-case error. The 2014 numbers are still quoted as the moment superconducting gates reached the threshold, but careful reviews treat that as a statement about averages.",
+  ],
+  keyNumbers: [
+    { label: "Qubits on the chip", value: "5 Xmon transmons in a line (paper)" },
+    { label: "Average single-qubit gate fidelity", value: "0.9992 over all gates and qubits (paper)" },
+    { label: "Error per single-qubit Clifford, qubit Q2", value: "0.0011, giving 0.9994 per gate with 1.875 gates per Clifford (paper)" },
+    { label: "CZ fidelity by pair", value: "0.9924, 0.9936, 0.9944, 0.9900 (paper, Table S4)" },
+    { label: "CZ gate duration", value: "38–45 ns (paper)" },
+    { label: "Added error from simultaneous operation", value: "below 2 × 10⁻⁴ per Clifford (paper)" },
+    { label: "GHZ state fidelity, 3 / 4 / 5 qubits", value: "96.0% / 86.3% / 81.7% (paper)" },
+    { label: "Typical T1", value: "20–40 µs (paper)" },
+    { label: "Surface-code threshold in Fowler and colleagues’ 2012 model", value: "0.57% per step (Fowler et al. 2012)" },
+    { label: "Mean CZ error across the four pairs", value: "0.74% (computed for this page)" },
+  ],
+  howToRead: [
+    "Read the main text’s figures in order. Figure 1 shows the chip and the CZ idea; Figure 2 is single-qubit benchmarking on qubit Q2, with the reference curve and one curve per interleaved gate; Figure 3 shows the |11⟩–|02⟩ avoided crossing, the two-qubit benchmarking curves for the Q2–Q3 pair and a 500-gate sequence; Figure 4 shows the GHZ density matrices. The decay formula A·pᵐ + B and the conversion r = (1 − p)(d − 1)/d, with d = 2 for one qubit and 4 for two, are all the notation needed.",
+    "The supplement holds most of what a careful reader wants: per-qubit gate times, the table of all single-qubit fidelities (Table S2), the CZ fidelity per pair (Table S4), the CZ error budget (Table S5), the decomposition of the 24 single-qubit Cliffords into physical gates (Table S6) and the details of the surface-code simulation. Read the simulation section to see which numbers were measured and which, like readout, were assumed.",
+    "When comparing with later papers, check three things: whether a fidelity is for one pair or an average, whether it was measured with neighbours idle or active, and whether it came from Clifford benchmarking, cross-entropy benchmarking or another method. The deep sections below do this comparison with named sources.",
+  ],
+  faq: [
+    { q: "Did this paper show quantum error correction?", a: "No. It measured the gates a surface code would need and found them at the threshold level, then simulated a surface code with those error rates. The first repeated error detection with this architecture came in Kelly and colleagues’ 2015 nine-qubit repetition-code paper." },
+    { q: "What does “at the surface code threshold” mean here?", a: "It means the measured errors are about equal to the error rate at which the surface code stops helping. In the authors’ simulation the logical error was the same for 5 × 5, 9 × 9 and 13 × 13 arrays: bigger codes did not reduce it. Being below threshold, where bigger codes win, came later." },
+    { q: "Is 99.4% the fidelity of every two-qubit gate on the chip?", a: "No. It is the best of four pairs (Q2–Q3, 0.9944). The others were 0.9924, 0.9936 and 0.9900, so the mean is 0.9926 and the worst pair has almost twice the error of the best." },
+    { q: "What is an Xmon?", a: "A transmon qubit shaped like a cross, the Martinis group’s design, whose arms connect to a microwave drive line, a flux line for frequency tuning, a readout resonator and neighbouring qubits. Tuning the frequency is what makes the CZ gate possible." },
+    { q: "How was the CZ gate made?", a: "By quickly but adiabatically lowering one qubit’s frequency so that |11⟩ comes close to |02⟩ and then returning, which adds a phase of π to |11⟩ only. Martinis and Geller’s 2014 paper describes how to shape the trajectory so that population does not leak into |02⟩." },
+    { q: "Why use randomized benchmarking instead of process tomography?", a: "Tomography’s accuracy is limited by state-preparation and readout errors, and readout errors of order 1% (the value the authors assume in their simulation) are ten times the single-qubit gate errors being measured. Benchmarking puts those errors into the constants A and B of the decay A·pᵐ + B, so the decay rate p reflects the gates alone, on average." },
+    { q: "How do today’s superconducting gates compare?", a: "Google’s December 2024 Willow specification sheet claims mean simultaneous errors of 0.035% for single-qubit gates and 0.33% for CZ on 105 qubits. Against this paper’s 0.08% average and 0.56% best CZ error, that is about 2.3 and 1.7 times lower, on a chip twenty times larger (ratios computed for this page; the methods differ)." },
+  ],
+  relatedAlgorithms: ["randomized-benchmarking", "surface-code-decoding", "quantum-error-correction-codes"],
+  relatedHardware: ["google-sycamore", "google-willow"],
+  relatedTerms: ["randomized-benchmarking", "surface-code", "threshold-theorem", "transmon", "gate-fidelity"],
+  relatedIndustries: [],
+  lessonLinks: [
+    { slug: "gate-fidelity-and-benchmarking", title: "Gate Fidelity and Benchmarking" },
+    { slug: "superconducting-qubits", title: "Superconducting Qubits" },
+    { slug: "the-surface-code", title: "The Surface Code" },
+    { slug: "path-to-fault-tolerance", title: "The Path to Fault Tolerance" },
+  ],
+  relatedPapers: [
+    "fowler-surface-codes-2012",
+    "kelly-repetitive-error-detection-2015",
+    "koch-transmon-charge-insensitive-qubit-2007",
+    "dicarlo-two-qubit-algorithms-superconducting-2009",
+    "google-below-threshold-2024",
+  ],
+};

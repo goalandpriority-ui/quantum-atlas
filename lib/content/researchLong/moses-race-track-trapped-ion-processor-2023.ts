@@ -1,0 +1,77 @@
+import type { ResearchLong } from "../researchTypes";
+
+export const mosesRaceTrackTrappedIonProcessor2023Long: ResearchLong = {
+  background: [
+    "Trapped-ion qubits have long had very low gate errors, but a single chain of ions gets harder to control as it grows: more ions means more shared vibrational modes, slower gates and more crosstalk. In 2002 Kielpinski, Monroe and Wineland proposed a way round this, the quantum charge-coupled device (QCCD): keep ions in small groups and move them between zones of a segmented trap, so that any two qubits can be brought together for a gate. Moving ions costs time and adds heating, which then has to be removed by cooling, so the design trades speed for connectivity and control.",
+    "Honeywell, and from 2021 Quantinuum, built the H1 line of QCCD machines on that idea. Pino and colleagues described the first version in Nature in 2021; its abstract reports a quantum volume of 2⁶ = 64. H1 then grew to 20 qubits, and Quantinuum’s own news page of 27 September 2022 reports a quantum volume of 8,192 (2¹³) on H1-1, with an average two-qubit fidelity of 99.71(3)%. The H2 paper itself says the largest quantum volume reported before it was 2¹⁵, also from H1.",
+    "H1 used a straight linear trap. Ions reaching one end had to come back the same way, and growing the machine meant a longer line with more electrodes, each needing its own voltage source. The open question for a second generation was whether a QCCD machine could hold more qubits with fewer control resources per qubit while keeping, or improving, the error rates that made H1 competitive.",
+    "There was also a benchmarking question. A machine of 32 all-to-all connected qubits can be tested in many ways: randomized benchmarking of single parts, quantum volume, mirror circuits, random circuit sampling, entangled-state preparation. Each test weighs errors differently. A paper that reports all of them on one device, and checks whether the component numbers predict the system numbers, lets readers see where the errors really come from.",
+  ],
+  whatTheyDid: [
+    "The team built a new surface-electrode trap whose linear channel is closed into an oval loop, the “race track.” Two concentric radio-frequency electrodes, at about 200 V and 42 MHz according to the paper, hold the ions 70 µm above the chip surface. Tunnels in the RF electrodes let control electrodes line the whole perimeter. The trap has 376 electrodes but only 268 independent voltage sources and one RF drive, because the curved conveyor sections share three broadcast signals across 20 potential wells on each side.",
+    "Each qubit is a ¹⁷¹Yb⁺ ion, using two hyperfine clock states as |0⟩ and |1⟩, and each travels with a ¹³⁸Ba⁺ ion that is laser-cooled to remove heat picked up in transport. The authors call these Yb–Ba pairs “YB” units; a two-qubit gate merges two pairs into a four-ion crystal. Four gate zones on one straight side (DG01 to DG04) do gates, state preparation and measurement; four zones on the other side (UG01 to UG04) are used only for sorting ions. For 32-qubit circuits, the ions sit in four batches of eight, and batches are shifted into the gate zones in turn.",
+    "A compiler groups two-qubit gates into layers and sorts qubits with a parallel bubble-sort routine that can move them both ways around the loop. Two-qubit gates are phase-sensitive Mølmer–Sørensen interactions wrapped into a native gate UZZ(θ) = exp(−iθZZ/2), with any angle θ allowed, so circuits can use small-angle entanglers instead of decomposing them.",
+    "They then measured component errors: single- and two-qubit randomized benchmarking, two-qubit gates at a range of angles, leakage out of the qubit states, a transport test that moves all 32 qubits around between single-qubit gates to expose memory error, crosstalk from mid-circuit measurement and reset, and state preparation and measurement. Next came four system-level benchmarks on up to 32 qubits: mirror benchmarking, quantum volume, random circuit sampling scored by linear cross-entropy, and GHZ-state preparation. Finally they ran application circuits: transverse-field Ising dynamics on 32 spins, QAOA for MaxCut (including 130 nodes reached by reusing qubits), bit-flip and phase-flip repetition codes up to distance 31, and a holographic simulation of dual-unitary dynamics.",
+  ],
+  results: [
+    "In the authors’ component table, the average two-qubit gate infidelity is 18.3(5) × 10⁻⁴, the single-qubit gate infidelity 0.25(3) × 10⁻⁴, and state preparation and measurement error 16(1) × 10⁻⁴. Two-qubit leakage is 3.9(2) × 10⁻⁴ per gate. The transport test gives 2.2(3) × 10⁻⁴ per single-qubit Clifford, which the authors read as mostly memory error. Crosstalk on idle qubits from measuring or resetting other qubits is 0.045(6) × 10⁻⁴ and 0.038(6) × 10⁻⁴, a few parts per million. Per-zone two-qubit numbers range from about 17.5 to 19 × 10⁻⁴.",
+    "The parameterized two-qubit gate gets better at smaller angles. The authors fit its infidelity as (2.9(2) θ/π + 0.46(6)) × 10⁻³, so a gate at θ = π/8 is predicted to cost about 0.82 × 10⁻³ against about 1.9 × 10⁻³ at θ = π/2. Adding twice the transport error to this fit gives their Equation 1, an effective error per two-qubit gate that depends on the average angle in a circuit.",
+    "At the system level, mirror benchmarking gave an effective two-qubit error of 2.6(2) × 10⁻³ at 32 qubits, against 2.4(1) × 10⁻³ predicted from components, and the authors report no growth with qubit number between 20 and 32. Quantum volume reached 2¹⁶ with a heavy-output probability of 68.2%, from 200 random 16-qubit circuits with 100 shots each and an average of 296 two-qubit gates. Random circuit sampling on up to 32 qubits at depth 14 fitted to an average two-qubit error of 1.9(2) × 10⁻³. A 32-qubit GHZ state reached fidelity 0.82(1) with a log-depth circuit and 0.74(1) with a constant-depth adaptive circuit, without correcting for measurement error.",
+    "The applications were sanity checks more than records. The Ising simulation tracked the exact average ⟨X⟩ up to Jt = 7 without error mitigation, in the authors’ words with “reasonably good agreement.” On a 32-node MaxCut graph, QAOA at p = 2 found cuts of 42, the best possible for that graph. With qubit reuse, a 130-node graph at p = 1 converged to the best average energy any p = 1 circuit can reach, and the best sampled cut was 148 against an exact maximum of 178. Larger repetition codes gave higher logical fidelity, and the bit-flip code beat the phase-flip code, which the authors link to biased noise.",
+    "The time budget is a result in itself. In the authors’ Table I, transport takes 30% to 74% of each shot and cooling 25% to 68%, while quantum operations take 1% to 2%. A 32-qubit random circuit with 172 two-qubit gates takes 0.72 s per shot; a full load of 32 ion pairs takes about three to four minutes, and replacing one lost pair takes 10 to 15 s.",
+  ],
+  limitations: [
+    "Every number in the paper is Quantinuum’s own measurement on its own machine. The authors publish their methods and data, but no outside group re-ran the benchmarks on H2 for this paper. Readers should treat records and comparisons as the company’s claims, measured with care but not independently confirmed.",
+    "At 32 qubits, H2 was well within reach of classical simulation, and the paper says so for random circuit sampling. Quantum volume and random circuit sampling both need classical simulation to score, and the cost grows exponentially with qubit number, so neither benchmark scales. The quantum volume result used 16 of the 32 qubits, so it says nothing direct about circuits on all 32.",
+    "The machine is slow by gate count. With most time spent moving and cooling ions, a single shot of a few hundred two-qubit gates takes about a second, so a full quantum volume run of 20,000 shots takes hours. Faster transport, two-dimensional traps and junctions are named by the authors as future work, not shown here.",
+    "Component predictions do not match system results exactly. Equation 1 overestimates the quantum volume error and underestimates the mirror-benchmarking error. The authors explain this by memory error that depends on how a particular circuit moves ions, which means the simple error model is a guide, not a precise predictor. The repetition-code results show distance trends but do not claim logical error below physical error, and this was not a fault-tolerance experiment.",
+  ],
+  legacy: [
+    "H2 became the platform for many later Quantinuum results. On the same day as this preprint, Iqbal and colleagues posted a study, later published in Nature, that prepared non-Abelian D4 topological order on 27 qubits of H2 and detected braiding by interferometry. In April 2024 Paetznick and colleagues from Microsoft and Quantinuum reported logical qubits on a trapped-ion QCCD processor with logical error rates up to 800 times below physical baselines when post-selection is used.",
+    "The machine grew as the paper promised. DeCross and colleagues reported in 2024 that H2 could run up to 56 qubits with arbitrary connectivity and a two-qubit gate fidelity of 99.843(5)%, and argued that their random circuit sampling data were beyond state-of-the-art classical algorithms. In May 2025 Quantinuum’s blog reported a quantum volume of 2²³ = 8,388,608 on H2, its company claim of keeping a promise to raise quantum volume tenfold each year.",
+    "The successor kept the QCCD idea and changed the layout. In November 2025 Ransford and colleagues described Helios, a 98-qubit machine with ¹³⁷Ba⁺ qubits, a rotatable storage ring linked through a junction to two operation regions, and an average two-qubit infidelity of 7.9(2) × 10⁻⁴. The race track was a step between the straight trap of H1 and that junction-based design.",
+  ],
+  keyNumbers: [
+    { label: "Qubits", value: "32 ¹⁷¹Yb⁺ qubits, each paired with a ¹³⁸Ba⁺ coolant ion (paper)" },
+    { label: "Trap hardware", value: "376 electrodes, 268 independent voltage sources, 1 RF drive; 4 gate zones and 4 sorting zones (paper)" },
+    { label: "Two-qubit gate error", value: "1.83(5) × 10⁻³ average infidelity by randomized benchmarking (paper)" },
+    { label: "Single-qubit gate error", value: "2.5(3) × 10⁻⁵ (paper)" },
+    { label: "State preparation and measurement error", value: "1.6(1) × 10⁻³ (paper)" },
+    { label: "Quantum volume", value: "2¹⁶ = 65,536; heavy-output probability 68.2% over 200 circuits (paper)" },
+    { label: "Mirror benchmarking, 32 qubits", value: "Effective two-qubit error 2.6(2) × 10⁻³; 2.4(1) × 10⁻³ predicted (paper)" },
+    { label: "GHZ state, 32 qubits", value: "Fidelity 0.82(1), not corrected for measurement error (paper)" },
+    { label: "Share of shot time on quantum operations", value: "1% to 2%; transport 30% to 74%, cooling 25% to 68% (paper, Table I)" },
+    { label: "Time per two-qubit gate in a 32-qubit random circuit", value: "About 4.2 ms of wall-clock time (0.72 s ÷ 172 gates, computed for this page)" },
+  ],
+  howToRead: [
+    "Start with the overview of the trap and the table of component benchmarks, then read the section comparing the effective two-qubit errors from Equation 1 with those inferred from mirror benchmarking, quantum volume and random circuit sampling. That comparison, set out in Table III, is the paper’s main argument: the component numbers roughly add up to the system numbers.",
+    "Know three ideas before you start: randomized benchmarking (a way to get an average error per gate from how fast random sequences decay), the difference between average and process infidelity (for two qubits, process infidelity is 5/4 of average infidelity), and the heavy-output test behind quantum volume. Table I, the circuit time budget, is easy to skip but explains why QCCD machines are slow.",
+    "The application sections can be read separately. Each is short and compares the hardware result with an exact or tensor-network calculation; they show that the machine runs real workloads but are not claims of advantage over classical computers.",
+  ],
+  faq: [
+    { q: "What is the “race track” in the title?", a: "It is the shape of the ion trap: a linear trap channel closed into an oval loop, so ions can travel all the way round in either direction instead of shuttling back and forth along a straight line. The paper gives its long axis as 6.58 mm." },
+    { q: "How many qubits did H2 have in this paper?", a: "32 ytterbium-ion qubits, each travelling with a barium ion used only for cooling. Quantinuum later ran H2 with up to 56 qubits, as reported by DeCross and colleagues in 2024." },
+    { q: "What quantum volume did H2 reach?", a: "The paper reports 2¹⁶ = 65,536, using 16-qubit circuits with a heavy-output probability of 68.2%. Quantinuum later reported 2²³ on H2 in May 2025, a company claim on its blog." },
+    { q: "Was H2 beyond classical simulation in 2023?", a: "No. The authors say 32 qubits is well within the classically feasible regime for their random circuit sampling, and Quantinuum’s launch post says the launch configuration could still be emulated classically." },
+    { q: "Why use barium ions alongside ytterbium?", a: "Moving ions heats them, and hot ions make worse gates. The ¹³⁸Ba⁺ ions can be laser-cooled without disturbing the ytterbium qubits, so each pair is cooled during transport and again before two-qubit gates." },
+    { q: "Why is H2 slow compared with its gate times?", a: "Because ions have to be moved and re-cooled between gates. In the paper’s time budget, quantum operations take only 1% to 2% of each shot; transport and cooling take the rest." },
+    { q: "Is H2 a fault-tolerant quantum computer?", a: "Not in this paper. It reports physical-qubit benchmarks and repetition-code tests that protect against only one type of error. Later logical-qubit experiments on Quantinuum hardware went further, but those are separate papers." },
+    { q: "How does H2 differ from Helios?", a: "Helios, described in 2025, uses ¹³⁷Ba⁺ qubits, 98 of them, and a storage ring linked through a junction to two operation regions. H2 uses ytterbium qubits with barium coolants on a looped trap without junctions." },
+  ],
+  relatedAlgorithms: ["randomized-benchmarking", "quantum-supremacy-sampling", "qaoa"],
+  relatedHardware: ["quantinuum-h2", "ionq-forte"],
+  relatedTerms: ["qccd-architecture", "quantum-volume", "ion-shuttling", "mirror-circuits", "cross-entropy-benchmarking"],
+  relatedIndustries: [],
+  lessonLinks: [
+    { slug: "trapped-ion-qubits", title: "Trapped-Ion Qubits" },
+    { slug: "gate-fidelity-and-benchmarking", title: "Gate Fidelity and Benchmarking" },
+    { slug: "ghz-and-w-states", title: "GHZ and W States" },
+  ],
+  relatedPapers: [
+    "pino-qccd-architecture-2021",
+    "kielpinski-ion-trap-architecture-2002",
+    "cross-quantum-volume-2019",
+    "ryan-anderson-real-time-fault-tolerant-qec-2021",
+    "bruzewicz-trapped-ion-progress-challenges-2019",
+  ],
+};
