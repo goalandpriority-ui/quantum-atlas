@@ -69,6 +69,16 @@ import { yamakawaZhandryVerifiableAdvantage2022 } from "./researchNew/yamakawa-z
 import { wuZuchongzhiStrongAdvantage2021 } from "./researchNew/wu-zuchongzhi-strong-advantage-2021";
 import { panChenZhangSolvingSycamoreSampling2022 } from "./researchNew/pan-chen-zhang-solving-sycamore-sampling-2022";
 import { morvanPhaseTransitionsRandomCircuitSampling2024 } from "./researchNew/morvan-phase-transitions-random-circuit-sampling-2024";
+import { kempeKitaevRegevLocalHamiltonian2006 } from "./researchNew/kempe-kitaev-regev-local-hamiltonian-2006";
+import { aaronsonPostselectionPp2005 } from "./researchNew/aaronson-postselection-pp-2005";
+import { watrousZeroKnowledgeQuantumAttacks2009 } from "./researchNew/watrous-zero-knowledge-quantum-attacks-2009";
+import { mahadevClassicalVerification2018 } from "./researchNew/mahadev-classical-verification-2018";
+import { jiMipStarEqualsRe2020 } from "./researchNew/ji-mip-star-equals-re-2020";
+import { gottesmanHeisenbergRepresentation1998 } from "./researchNew/gottesman-heisenberg-representation-1998";
+import { aaronsonGottesmanStabilizerSimulation2004 } from "./researchNew/aaronson-gottesman-stabilizer-simulation-2004";
+import { vidalSlightlyEntangledSimulation2003 } from "./researchNew/vidal-slightly-entangled-simulation-2003";
+import { terhalDivincenzoNoninteractingFermions2002 } from "./researchNew/terhal-divincenzo-noninteracting-fermions-2002";
+import { bravyiGossetCliffordDominatedSimulation2016 } from "./researchNew/bravyi-gosset-clifford-dominated-simulation-2016";
 // REGISTER-IMPORTS
 
 export const newResearchPapers: ResearchPaper[] = [
@@ -142,5 +152,15 @@ export const newResearchPapers: ResearchPaper[] = [
   wuZuchongzhiStrongAdvantage2021,
   panChenZhangSolvingSycamoreSampling2022,
   morvanPhaseTransitionsRandomCircuitSampling2024,
+  kempeKitaevRegevLocalHamiltonian2006,
+  aaronsonPostselectionPp2005,
+  watrousZeroKnowledgeQuantumAttacks2009,
+  mahadevClassicalVerification2018,
+  jiMipStarEqualsRe2020,
+  gottesmanHeisenbergRepresentation1998,
+  aaronsonGottesmanStabilizerSimulation2004,
+  vidalSlightlyEntangledSimulation2003,
+  terhalDivincenzoNoninteractingFermions2002,
+  bravyiGossetCliffordDominatedSimulation2016,
   // REGISTER-LIST
 ];
