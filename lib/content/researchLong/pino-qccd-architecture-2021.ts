@@ -1,0 +1,78 @@
+import type { ResearchLong } from "../researchTypes";
+
+export const pinoQccdArchitecture2021Long: ResearchLong = {
+  background: [
+    "Trapped ions make excellent qubits one or two at a time. The hard part is growing the machine. In a single linear trap, all ions share their modes of motion, and two-qubit gates use those shared modes as a bus. As the chain gets longer the modes crowd together in frequency, gates slow down, and laser beams must pick out one ion among many with little light falling on its neighbours.",
+    "In 2002 Kielpinski, Monroe and Wineland proposed a way round this in Nature. Their quantum charge-coupled device, or QCCD, is a network of connected trap regions. Changing the voltages on the trap electrodes holds a few ions in one region or carries them to another. Qubits wait in memory regions, are brought into an interaction region for a gate, and are cooled there by ions of a second species that absorb the heat picked up during transport. The proposal named its parts but gave no gate times or error targets for the whole machine.",
+    "For almost two decades the parts were shown separately: transport through junctions, splitting and merging of crystals, sympathetic cooling, and gates in separate zones. In 2019 Wan and colleagues at NIST teleported a CNOT gate between two qubits held in separate locations of one trap, with an entanglement fidelity between 0.845 and 0.872 at 95% confidence. What no one had shown was a programmable computer that used all the QCCD parts at once, ran arbitrary circuits on them, and was benchmarked as a whole.",
+    "That is the gap Pino and colleagues at Honeywell Quantum Solutions set out to close. Their paper says plainly that earlier QCCD efforts lacked parallel zones or sympathetic cooling, or were limited to one pair of qubits. The question was not whether each piece worked, but whether the whole design could run general circuits with competitive error rates, and what would limit it.",
+  ],
+  whatTheyDid: [
+    "The trap is a surface trap: all 198 independently controlled gold DC electrodes lie in one plane on a chip made in Honeywell’s Plymouth, Minnesota fabrication facility, and the ions float 70 µm above it. The chip sits at 12.6 K on a liquid-helium flow cryostat. The full text lists sixteen zones (gate, extended gate, auxiliary and loading zones), of which only two were used for quantum operations, called gate zones 1 and 2.",
+    "Each qubit is a ¹⁷¹Yb⁺ ion, with the qubit stored in the hyperfine clock states |F=0, m_F=0⟩ and |F=1, m_F=0⟩, whose splitting does not change with magnetic field to first order; the authors report a spin-echo coherence time of about 2 s in both zones. Each qubit ion is paired with a ¹³⁸Ba⁺ ion, which is cooled with light near 493.5 nm without disturbing the ytterbium qubit. In four-qubit mode, each gate zone holds one Ba–Yb–Yb–Ba crystal; for six qubits, extra Yb–Ba pairs wait in the loading and first auxiliary zones.",
+    "Three kinds of transport move qubits around: linear shifts along the trap, splitting a four-ion crystal into two pairs and combining them again, and a swap that rotates a crystal to exchange the order of ions. Before each layer of gates, the control system rearranges the qubits with a parallel odd–even sort. After transport, the crystals are re-cooled in three stages using the barium ions. Two-qubit gates are Mølmer–Sørensen interactions wrapped in single-qubit pulses so that they do not depend on the optical phase, driven by Raman beams at 370.3 nm delivered to both gate zones in parallel.",
+    "The authors then benchmarked the machine at three levels. Component level: randomized benchmarking of single-qubit gates, two-qubit gates in each zone alone and in both at once, plus state preparation and measurement (SPAM), crosstalk and the effect of measuring one qubit on idle neighbours. Circuit level: a teleported CNOT that needs two mid-circuit measurements and conditional gates. System level: the quantum volume test defined by Cross and colleagues at IBM, run for two, three, four and six qubits.",
+  ],
+  results: [
+    "Component errors, as the authors report them in their Table I: SPAM error 3(1) × 10⁻³ (zone average); single-qubit gate error 1.1(3) × 10⁻⁴ from simultaneous randomized benchmarking; two-qubit gate error 7.9(4) × 10⁻³ with each zone benchmarked alone and 8.0(4) × 10⁻³ with both zones running at once. The near-identical values show that running two gate zones in parallel cost almost nothing in accuracy. Crosstalk per gate is reported as below 10⁻⁴ and consistent with zero.",
+    "Their error budget for one two-qubit gate (Table IV) puts position fluctuations of the ions caused by electrode voltage noise at 5 × 10⁻³, by far the largest term, with spontaneous emission from the Raman beams at 1.5 × 10⁻³ and heating below 1.0 × 10⁻³. They give the total as below 8.2 × 10⁻³, in line with the measured 8.0 × 10⁻³.",
+    "The teleported CNOT acted on four qubits with three entangling operations, two mid-circuit measurements and two conditional single-qubit gates, so that the CNOT acts between two qubits that never interact directly. Testing four input states in each of two bases, the authors find basis fidelities f₁ = 0.933(6) and f₂ = 0.941(5), giving an average gate fidelity of at least 0.899(6), without correcting for SPAM. Measuring a qubit while others sat nearby disturbed those idle qubits by 0.35% to 1.5%, about 1% from a Ramsey experiment, which is a real cost of mid-circuit measurement in this trap.",
+    "In the quantum volume test the device passed at every size tried. The heavy-output fractions were 77.58% for two qubits, 83.28% for three, 76.77% for four and 72.96% for six, each above the two-thirds threshold with two-sigma confidence. The six-qubit test ran 400 random circuits 100 times each over five hours, with about 10⁷ transport operations; three crystal-reordering or ion-loss events were detected and their data discarded. The authors state that the quantum volume of 2⁶ = 64 was limited by the number of qubits, not by errors.",
+    "The version history matters for anyone quoting this paper. The first arXiv version, posted on 3 March 2020, reported a quantum volume of 2⁴ = 16 with four qubits. The Nature version of April 2021 (arXiv v4, 9 April 2021) adds the six-qubit run and reports 64. The published text notes that IBM reported a quantum volume of 64 on a superconducting machine after the manuscript was first submitted.",
+  ],
+  limitations: [
+    "The machine is small. With four or six qubits, the experiment shows that the architecture works, not that it scales. Only two of the sixteen zones were used for gates, and the trap is linear, with no junctions, so a demanding QCCD element, steering ions around corners in a two-dimensional network, was not part of this demonstration.",
+    "The machine is slow. A two-qubit gate takes 25 µs, but the three cooling stages take 550, 850 and 650 µs, and transport primitives take 58 to 283 µs each. The authors call cooling the runtime bottleneck. Averaged over the five-hour six-qubit test, one shot took about 0.45 s, computed for this page from 40,000 shots in five hours; that figure includes calibrations, which the authors say use about 25% of the duty cycle, and other overheads.",
+    "A two-qubit error of 8 × 10⁻³ was competitive in 2020 but far from the roughly 10⁻³ or lower that most error-correction plans want. The authors’ own budget shows where it came from (electrode voltage noise and spontaneous emission) and what they planned to try (better filtering and larger Raman detunings), but the paper does not show those fixes working.",
+    "Quantum volume is a single pass/fail number on random circuits that are checked by classical simulation, and at six qubits that simulation is trivial. It says nothing about speed, and a value of 64 does not mean the device can do anything a laptop cannot. The teleported CNOT fidelity is a lower bound from eight input states, not a full process tomography.",
+    "All numbers come from the device’s builders. The paper is peer reviewed, but there was no independent reproduction on the same hardware, which is normal for a first hardware demonstration.",
+  ],
+  legacy: [
+    "The paper is now read as the starting point of a commercial line. Ryan-Anderson and colleagues at Honeywell reported in July 2021 a ten-qubit QCCD machine running a seven-qubit colour code with repeated syndrome measurement and a real-time decoder, which depends on exactly the mid-circuit measurement and conditional operations first shown here at small scale.",
+    "In 2023 Moses and colleagues at Quantinuum described the H2 processor: 32 ytterbium qubits with barium coolants on a race-track-shaped trap with eight gate zones, a two-qubit error of 1.84(5) × 10⁻³ and a quantum volume of 2¹⁶. Their paper reports that transport takes about 60% of circuit time on average, so moving ions is still the main time cost two years later. In a product update dated 3 November 2025, Quantinuum states that its H2-2 system reached a quantum volume of 33.5 million (2²⁵); this is the company’s claim.",
+    "In November 2025 Ransford and colleagues described Helios, a 98-qubit QCCD machine that switches the qubit to ¹³⁷Ba⁺ and connects two operating regions through a junction and a rotatable storage ring. They report a two-qubit error of 7.9(2) × 10⁻⁴, about ten times lower than the 2021 value. The junction is the two-dimensional element the 2021 paper listed as a future route.",
+    "The architecture has a competitor inside the trapped-ion field: long chains with individually focused beams, linked by photons between separate traps. A 2024 survey by Strohm and colleagues reviews trapped-ion hardware from an end-user point of view, covering qubit types, trap architectures, gate times and errors, and scalability. Neither approach has yet produced a fault-tolerant computer of useful size.",
+  ],
+  keyNumbers: [
+    { label: "Qubits used", value: "4 or 6 ¹⁷¹Yb⁺ qubits, each with a ¹³⁸Ba⁺ coolant (Pino et al., 2021)" },
+    { label: "Trap", value: "Surface trap, 198 DC electrodes, 12.6 K, 16 zones, 2 used for gates (Pino et al.)" },
+    { label: "Two-qubit gate error", value: "7.9(4) × 10⁻³ alone; 8.0(4) × 10⁻³ with both zones running (Pino et al., Table I)" },
+    { label: "Single-qubit gate error", value: "1.1(3) × 10⁻⁴, simultaneous randomized benchmarking (Pino et al.)" },
+    { label: "SPAM error", value: "3(1) × 10⁻³ zone average (Pino et al.)" },
+    { label: "Teleported CNOT", value: "Average fidelity ≥ 0.899(6), from f₁ = 0.933(6) and f₂ = 0.941(5) (Pino et al.)" },
+    { label: "Quantum volume", value: "2⁶ = 64 at six qubits, 72.96% heavy outputs (Nature version); 2⁴ = 16 in the March 2020 preprint" },
+    { label: "Gate versus cooling time", value: "Two-qubit gate 25 µs; cooling stages 550 + 850 + 650 µs (Pino et al., Table III)" },
+    { label: "Average time per shot, six-qubit QV run", value: "About 0.45 s including calibration (computed for this page from 40,000 shots in five hours)" },
+  ],
+  howToRead: [
+    "Read the first figure and the two paragraphs around it first: they show the trap, the zones and how a general circuit is split into transport, cooling and gate steps. Then read the paragraph on benchmarks and Table I, which gathers the component errors. The quantum volume figure (Fig. 3) is the headline, and the time-budget figures (Figs. 2, 9 and 10) are what support the claim that cooling is the bottleneck.",
+    "Most physics detail sits in the Methods: trap construction, the transport primitives in Table II, cooling and gate durations in Table III, and the two-qubit error budget in Table IV. You need to know what randomized benchmarking is (it estimates average error per gate from how fast random sequences decay), what a heavy output is in the quantum volume test, and the Mølmer–Sørensen gate, which entangles ions through their shared motion.",
+    "Check which version you are reading. The arXiv first version reports quantum volume 16 with four qubits; the Nature version and arXiv v4 report 64 with six. Numbers quoted from the earlier version are still correct for that version but are not the paper’s final result.",
+  ],
+  faq: [
+    { q: "What does QCCD stand for and who proposed it?", a: "Quantum charge-coupled device. Kielpinski, Monroe and Wineland proposed it in Nature in 2002: ions are kept in small groups in many trap zones and moved between zones by changing electrode voltages, much as charge packets are passed along in a camera sensor." },
+    { q: "Was the quantum volume 16 or 64?", a: "Both appear, in different versions. The first arXiv version (March 2020) reported 2⁴ = 16 with four qubits. The published Nature paper (April 2021) adds a six-qubit run with 72.96% heavy outputs and reports 2⁶ = 64." },
+    { q: "Why does each qubit ion have a barium ion next to it?", a: "Moving ions heats their motion, and the entangling gate needs cold ions. Barium can be laser-cooled with light that does not touch the ytterbium qubit states, so it removes the heat without erasing the stored qubit. This is called sympathetic cooling." },
+    { q: "What is a teleported CNOT and why test it?", a: "It is a CNOT between two qubits that never meet, built from a shared entangled pair, two mid-circuit measurements and single-qubit corrections chosen from the results. It tests the features error correction needs: measuring some qubits during a circuit and acting on the results while other qubits keep their state." },
+    { q: "How good were the gates?", a: "The authors report a two-qubit gate error of about 8 × 10⁻³ (99.2% fidelity), single-qubit error of about 1.1 × 10⁻⁴ and SPAM error of about 3 × 10⁻³. Later Quantinuum machines report two-qubit errors of 1.84 × 10⁻³ (H2, 2023) and 7.9 × 10⁻⁴ (Helios, 2025)." },
+    { q: "What limited the speed of the machine?", a: "Re-cooling the ions after transport. A two-qubit gate took 25 µs, while the three cooling stages took 550, 850 and 650 µs. The authors name cooling as the runtime bottleneck." },
+    { q: "Is this the same as Quantinuum’s H1 computer?", a: "It is the same architecture and the same ion species, from the same Honeywell group, whose later papers appear under the Quantinuum name. The paper describes an early system with up to six qubits, not the later 20-qubit H1 configuration." },
+    { q: "Did the paper show quantum advantage?", a: "No. Six-qubit circuits are easy to simulate on any laptop. The paper shows that the architecture works and lists error correction and quantum advantage as future milestones it could enable." },
+  ],
+  relatedAlgorithms: ["randomized-benchmarking", "quantum-teleportation-protocol", "quantum-error-correction-codes"],
+  relatedHardware: ["quantinuum-h2"],
+  relatedTerms: ["qccd-architecture", "ion-shuttling", "quantum-volume", "mid-circuit-measurement", "gate-teleportation"],
+  relatedIndustries: [],
+  lessonLinks: [
+    { slug: "trapped-ion-qubits", title: "Trapped-Ion Qubits" },
+    { slug: "gate-fidelity-and-benchmarking", title: "Gate Fidelity and Benchmarking" },
+    { slug: "quantum-teleportation-lesson", title: "Quantum Teleportation" },
+  ],
+  relatedPapers: [
+    "kielpinski-ion-trap-architecture-2002",
+    "cross-quantum-volume-2019",
+    "moses-race-track-trapped-ion-processor-2023",
+    "ryan-anderson-real-time-fault-tolerant-qec-2021",
+    "gottesman-chuang-teleportation-gates-1999",
+  ],
+};

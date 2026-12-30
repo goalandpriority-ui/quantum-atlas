@@ -240,6 +240,26 @@ import { placeTantalumTransmonCoherence2021Long } from "./researchLong/place-tan
 import { placeTantalumTransmonCoherence2021Deep } from "./deepResearch/place-tantalum-transmon-coherence-2021";
 import { blaisCircuitQedReview2021Long } from "./researchLong/blais-circuit-qed-review-2021";
 import { blaisCircuitQedReview2021Deep } from "./deepResearch/blais-circuit-qed-review-2021";
+import { haffnerRoosBlattTrappedIons2008Long } from "./researchLong/haffner-roos-blatt-trapped-ions-2008";
+import { haffnerRoosBlattTrappedIons2008Deep } from "./deepResearch/haffner-roos-blatt-trapped-ions-2008";
+import { debnathProgrammableAtomicQubits2016Long } from "./researchLong/debnath-programmable-atomic-qubits-2016";
+import { debnathProgrammableAtomicQubits2016Deep } from "./deepResearch/debnath-programmable-atomic-qubits-2016";
+import { bruzewiczTrappedIonProgressChallenges2019Long } from "./researchLong/bruzewicz-trapped-ion-progress-challenges-2019";
+import { bruzewiczTrappedIonProgressChallenges2019Deep } from "./deepResearch/bruzewicz-trapped-ion-progress-challenges-2019";
+import { pinoQccdArchitecture2021Long } from "./researchLong/pino-qccd-architecture-2021";
+import { pinoQccdArchitecture2021Deep } from "./deepResearch/pino-qccd-architecture-2021";
+import { mosesRaceTrackTrappedIonProcessor2023Long } from "./researchLong/moses-race-track-trapped-ion-processor-2023";
+import { mosesRaceTrackTrappedIonProcessor2023Deep } from "./deepResearch/moses-race-track-trapped-ion-processor-2023";
+import { lukinDipoleBlockade2001Long } from "./researchLong/lukin-dipole-blockade-2001";
+import { lukinDipoleBlockade2001Deep } from "./deepResearch/lukin-dipole-blockade-2001";
+import { saffmanWalkerMolmerRydbergReview2010Long } from "./researchLong/saffman-walker-molmer-rydberg-review-2010";
+import { saffmanWalkerMolmerRydbergReview2010Deep } from "./deepResearch/saffman-walker-molmer-rydberg-review-2010";
+import { barredoAtomByAtom2dArrays2016Long } from "./researchLong/barredo-atom-by-atom-2d-arrays-2016";
+import { barredoAtomByAtom2dArrays2016Deep } from "./deepResearch/barredo-atom-by-atom-2d-arrays-2016";
+import { bernien51AtomQuantumSimulator2017Long } from "./researchLong/bernien-51-atom-quantum-simulator-2017";
+import { bernien51AtomQuantumSimulator2017Deep } from "./deepResearch/bernien-51-atom-quantum-simulator-2017";
+import { levineParallelMultiqubitGatesNeutralAtoms2019Long } from "./researchLong/levine-parallel-multiqubit-gates-neutral-atoms-2019";
+import { levineParallelMultiqubitGatesNeutralAtoms2019Deep } from "./deepResearch/levine-parallel-multiqubit-gates-neutral-atoms-2019";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -364,5 +384,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "kjaergaard-superconducting-qubits-state-of-play-2020": { long: kjaergaardSuperconductingQubitsStateOfPlay2020Long, deep: kjaergaardSuperconductingQubitsStateOfPlay2020Deep },
   "place-tantalum-transmon-coherence-2021": { long: placeTantalumTransmonCoherence2021Long, deep: placeTantalumTransmonCoherence2021Deep },
   "blais-circuit-qed-review-2021": { long: blaisCircuitQedReview2021Long, deep: blaisCircuitQedReview2021Deep },
+  "haffner-roos-blatt-trapped-ions-2008": { long: haffnerRoosBlattTrappedIons2008Long, deep: haffnerRoosBlattTrappedIons2008Deep },
+  "debnath-programmable-atomic-qubits-2016": { long: debnathProgrammableAtomicQubits2016Long, deep: debnathProgrammableAtomicQubits2016Deep },
+  "bruzewicz-trapped-ion-progress-challenges-2019": { long: bruzewiczTrappedIonProgressChallenges2019Long, deep: bruzewiczTrappedIonProgressChallenges2019Deep },
+  "pino-qccd-architecture-2021": { long: pinoQccdArchitecture2021Long, deep: pinoQccdArchitecture2021Deep },
+  "moses-race-track-trapped-ion-processor-2023": { long: mosesRaceTrackTrappedIonProcessor2023Long, deep: mosesRaceTrackTrappedIonProcessor2023Deep },
+  "lukin-dipole-blockade-2001": { long: lukinDipoleBlockade2001Long, deep: lukinDipoleBlockade2001Deep },
+  "saffman-walker-molmer-rydberg-review-2010": { long: saffmanWalkerMolmerRydbergReview2010Long, deep: saffmanWalkerMolmerRydbergReview2010Deep },
+  "barredo-atom-by-atom-2d-arrays-2016": { long: barredoAtomByAtom2dArrays2016Long, deep: barredoAtomByAtom2dArrays2016Deep },
+  "bernien-51-atom-quantum-simulator-2017": { long: bernien51AtomQuantumSimulator2017Long, deep: bernien51AtomQuantumSimulator2017Deep },
+  "levine-parallel-multiqubit-gates-neutral-atoms-2019": { long: levineParallelMultiqubitGatesNeutralAtoms2019Long, deep: levineParallelMultiqubitGatesNeutralAtoms2019Deep },
   // REGISTER-LIST
 };
