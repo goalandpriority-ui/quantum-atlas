@@ -200,6 +200,26 @@ import { daSilvaLogicalQubitsBetterThanPhysical2024Long } from "./researchLong/d
 import { daSilvaLogicalQubitsBetterThanPhysical2024Deep } from "./deepResearch/da-silva-logical-qubits-better-than-physical-2024";
 import { puttermanConcatenatedBosonicQubits2025Long } from "./researchLong/putterman-concatenated-bosonic-qubits-2025";
 import { puttermanConcatenatedBosonicQubits2025Deep } from "./deepResearch/putterman-concatenated-bosonic-qubits-2025";
+import { jonesLayeredArchitecture2012Long } from "./researchLong/jones-layered-architecture-2012";
+import { jonesLayeredArchitecture2012Deep } from "./deepResearch/jones-layered-architecture-2012";
+import { litinskiGameOfSurfaceCodes2019Long } from "./researchLong/litinski-game-of-surface-codes-2019";
+import { litinskiGameOfSurfaceCodes2019Deep } from "./deepResearch/litinski-game-of-surface-codes-2019";
+import { litinskiMagicStateDistillationCost2019Long } from "./researchLong/litinski-magic-state-distillation-cost-2019";
+import { litinskiMagicStateDistillationCost2019Deep } from "./deepResearch/litinski-magic-state-distillation-cost-2019";
+import { bravyiHaahLowOverheadDistillation2012Long } from "./researchLong/bravyi-haah-low-overhead-distillation-2012";
+import { bravyiHaahLowOverheadDistillation2012Deep } from "./deepResearch/bravyi-haah-low-overhead-distillation-2012";
+import { fowlerGidneyLowOverheadLatticeSurgery2018Long } from "./researchLong/fowler-gidney-low-overhead-lattice-surgery-2018";
+import { fowlerGidneyLowOverheadLatticeSurgery2018Deep } from "./deepResearch/fowler-gidney-low-overhead-lattice-surgery-2018";
+import { gidneyFowlerCatalyzedCczFactories2019Long } from "./researchLong/gidney-fowler-catalyzed-ccz-factories-2019";
+import { gidneyFowlerCatalyzedCczFactories2019Deep } from "./deepResearch/gidney-fowler-catalyzed-ccz-factories-2019";
+import { campbellTerhalVuillotRoadsToFaultTolerance2017Long } from "./researchLong/campbell-terhal-vuillot-roads-to-fault-tolerance-2017";
+import { campbellTerhalVuillotRoadsToFaultTolerance2017Deep } from "./deepResearch/campbell-terhal-vuillot-roads-to-fault-tolerance-2017";
+import { beverlandRequirementsPracticalAdvantage2022Long } from "./researchLong/beverland-requirements-practical-advantage-2022";
+import { beverlandRequirementsPracticalAdvantage2022Deep } from "./deepResearch/beverland-requirements-practical-advantage-2022";
+import { xuConstantOverheadAtomArrays2024Long } from "./researchLong/xu-constant-overhead-atom-arrays-2024";
+import { xuConstantOverheadAtomArrays2024Deep } from "./deepResearch/xu-constant-overhead-atom-arrays-2024";
+import { gidneyYokedSurfaceCodes2023Long } from "./researchLong/gidney-yoked-surface-codes-2023";
+import { gidneyYokedSurfaceCodes2023Deep } from "./deepResearch/gidney-yoked-surface-codes-2023";
 // REGISTER-IMPORTS
 
 // Server-only: imported by components/ResearchPaperPage.tsx, never by a client component.
@@ -304,5 +324,15 @@ export const researchLong: Record<string, { long: ResearchLong; deep: DeepProfil
   "ni-beating-break-even-discrete-variable-2023": { long: niBeatingBreakEvenDiscreteVariable2023Long, deep: niBeatingBreakEvenDiscreteVariable2023Deep },
   "da-silva-logical-qubits-better-than-physical-2024": { long: daSilvaLogicalQubitsBetterThanPhysical2024Long, deep: daSilvaLogicalQubitsBetterThanPhysical2024Deep },
   "putterman-concatenated-bosonic-qubits-2025": { long: puttermanConcatenatedBosonicQubits2025Long, deep: puttermanConcatenatedBosonicQubits2025Deep },
+  "jones-layered-architecture-2012": { long: jonesLayeredArchitecture2012Long, deep: jonesLayeredArchitecture2012Deep },
+  "litinski-game-of-surface-codes-2019": { long: litinskiGameOfSurfaceCodes2019Long, deep: litinskiGameOfSurfaceCodes2019Deep },
+  "litinski-magic-state-distillation-cost-2019": { long: litinskiMagicStateDistillationCost2019Long, deep: litinskiMagicStateDistillationCost2019Deep },
+  "bravyi-haah-low-overhead-distillation-2012": { long: bravyiHaahLowOverheadDistillation2012Long, deep: bravyiHaahLowOverheadDistillation2012Deep },
+  "fowler-gidney-low-overhead-lattice-surgery-2018": { long: fowlerGidneyLowOverheadLatticeSurgery2018Long, deep: fowlerGidneyLowOverheadLatticeSurgery2018Deep },
+  "gidney-fowler-catalyzed-ccz-factories-2019": { long: gidneyFowlerCatalyzedCczFactories2019Long, deep: gidneyFowlerCatalyzedCczFactories2019Deep },
+  "campbell-terhal-vuillot-roads-to-fault-tolerance-2017": { long: campbellTerhalVuillotRoadsToFaultTolerance2017Long, deep: campbellTerhalVuillotRoadsToFaultTolerance2017Deep },
+  "beverland-requirements-practical-advantage-2022": { long: beverlandRequirementsPracticalAdvantage2022Long, deep: beverlandRequirementsPracticalAdvantage2022Deep },
+  "xu-constant-overhead-atom-arrays-2024": { long: xuConstantOverheadAtomArrays2024Long, deep: xuConstantOverheadAtomArrays2024Deep },
+  "gidney-yoked-surface-codes-2023": { long: gidneyYokedSurfaceCodes2023Long, deep: gidneyYokedSurfaceCodes2023Deep },
   // REGISTER-LIST
 };
